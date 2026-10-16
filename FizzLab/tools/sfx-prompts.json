@@ -1,0 +1,94 @@
+{
+  "ui_click": {
+    "s": 0.5,
+    "t": "short soft cartoon UI button click, bubbly glass pop, casual game interface, clean, no reverb"
+  },
+  "land": {
+    "s": 0.5,
+    "t": "soft rubbery thud of a gummy candy dropping onto a wooden table, short, cartoon, no reverb"
+  },
+  "burst": {
+    "s": 0.6,
+    "t": "juicy bubbly pop burst of a gummy candy, small splash, cartoon slot game cluster win pop"
+  },
+  "win_chime": {
+    "s": 1.2,
+    "t": "bright short magical win chime, glockenspiel and celesta sparkle, small slot game win"
+  },
+  "orb_fly": {
+    "s": 0.8,
+    "t": "magical sparkly whoosh, glowing energy orb flying through the air, short"
+  },
+  "mult_hit": {
+    "s": 0.6,
+    "t": "bright metallic magical ding impact, multiplier power up hit, cartoon game"
+  },
+  "coin_tick": {
+    "s": 0.5,
+    "t": "single light coin clink, small gold coin, short and dry"
+  },
+  "scatter": {
+    "s": 0.9,
+    "t": "magical cauldron bubbling hit with a shimmering bell, special bonus symbol lands, cartoon"
+  },
+  "antic": {
+    "s": 2.0,
+    "t": "rising magical tension riser, shimmering swell building suspense, slot reel anticipation"
+  },
+  "bonus_trigger": {
+    "s": 2.5,
+    "t": "triumphant magical fanfare sting, bubbly alchemy laboratory, bonus round triggered, cartoon brass and bells"
+  },
+  "stage_up": {
+    "s": 1.6,
+    "t": "level up power up sound, rising sweep into a sparkling burst, video game upgrade"
+  },
+  "spins_add": {
+    "s": 0.8,
+    "t": "magical swoosh with sparkles landing into a counter, extra lives reward collected, cartoon"
+  },
+  "big_win": {
+    "s": 4.0,
+    "t": "big win celebration fanfare with a shower of coins, slot machine jackpot, cheerful cartoon orchestra"
+  },
+  "bonus_total": {
+    "s": 2.5,
+    "t": "short victory jingle with coins, celebratory, end of bonus round, cartoon"
+  },
+  "max_letter": {
+    "s": 1.2,
+    "t": "deep golden magical gong shimmer, rare important symbol lands, mysterious"
+  },
+  "max_ignite": {
+    "s": 3.0,
+    "t": "massive magical golden explosion with shimmering choir swell, jackpot max win, epic"
+  },
+  "fizzle": {
+    "s": 1.0,
+    "t": "soft fizzle out, deflating bubbles and a small sad sizzle, cartoon"
+  },
+  "chain": {
+    "s": 0.5,
+    "t": "quick rising bubbly pop, combo counter increases, cartoon game"
+  },
+  "storm_surge": {
+    "s": 1.6,
+    "t": "electric magical storm crackle with a charging hum, thunder sparkle, power surge"
+  },
+  "panel": {
+    "s": 0.5,
+    "t": "soft light whoosh, UI menu panel slides open, clean"
+  },
+  "studio_sting": {
+    "s": 3.0,
+    "t": "elegant magical logo sting, shimmering celesta and harp glissando rising into a soft golden chime, game studio intro, warm and mysterious"
+  },
+  "spin_start": {
+    "s": 0.7,
+    "t": "quick bubbly whoosh with a glassy shimmer, slot spin starts, cartoon laboratory, short"
+  },
+  "heavy_land": {
+    "s": 0.8,
+    "t": "deep heavy magical thump with a sparkle, a big glowing orb lands hard, cartoon game impact"
+  }
+}

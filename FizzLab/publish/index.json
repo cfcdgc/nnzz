@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1,
+      "events": "books_base.jsonl.zst",
+      "weights": "lookUpTable_base_0.csv"
+    },
+    {
+      "name": "catalyst",
+      "cost": 3,
+      "events": "books_catalyst.jsonl.zst",
+      "weights": "lookUpTable_catalyst_0.csv"
+    },
+    {
+      "name": "mystery",
+      "cost": 750,
+      "events": "books_mystery.jsonl.zst",
+      "weights": "lookUpTable_mystery_0.csv"
+    },
+    {
+      "name": "storm",
+      "cost": 150,
+      "events": "books_storm.jsonl.zst",
+      "weights": "lookUpTable_storm_0.csv"
+    },
+    {
+      "name": "lab",
+      "cost": 250,
+      "events": "books_lab.jsonl.zst",
+      "weights": "lookUpTable_lab_0.csv"
+    },
+    {
+      "name": "super",
+      "cost": 500,
+      "events": "books_super.jsonl.zst",
+      "weights": "lookUpTable_super_0.csv"
+    }
+  ]
+}

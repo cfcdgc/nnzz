@@ -1,0 +1,16 @@
+# Generated math books: large (28–60 MB each); rebuild with `npm run math` in FizzLab/
+FizzLab/publish/*.jsonl.zst
+
+# Release packages: rebuilt with `npm run release` (the math zip alone is ~200 MB)
+FizzLab/release/
+
+# Local tool and editor leftovers
+.playwright-mcp/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+
+# Never commit keys
+.env
+*.key

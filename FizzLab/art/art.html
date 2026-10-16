@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Fizz Lab store art</title>
+<link rel="stylesheet" href="../game/assets/fonts/fonts.css">
+<style>
+/* Store artwork for the Engine Studio tile editor, drawn with the game's own symbol code.
+   Open with ?view=bg169 | bg34 | fg | logo | tile34 | cover169 ; render.bat turns them into PNGs. */
+html,body{margin:0;padding:0;background:transparent;overflow:hidden}
+#art{position:relative}
+#art svg{display:block}
+.title{position:absolute;left:0;right:0;text-align:center;font-family:'Lilita One',sans-serif;color:#fff;line-height:.9;letter-spacing:1px;
+  -webkit-text-stroke:0;text-shadow:0 8px 0 #2a1435,6px 6px 0 #2a1435,-6px 6px 0 #2a1435,6px -6px 0 #2a1435,-6px -6px 0 #2a1435}
+.title b{display:block;font-weight:400;background:linear-gradient(#f6ff9a 10%,#9dff46 45%,#26a843 95%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 0 #2a1435) drop-shadow(5px 0 0 #2a1435) drop-shadow(-5px 0 0 #2a1435) drop-shadow(0 -5px 0 #2a1435);text-shadow:none}
+.title small{display:block;font-family:'Saira Semi Condensed',sans-serif;font-weight:700;letter-spacing:6px;font-size:.18em;margin-top:.25em;text-shadow:0 2px 6px rgba(42,20,53,.7)}
+</style></head>
+<body><div id="art"></div>
+<script src="symbols.js"></script>
+<script>
+const {IMG,ORB,awLogo}=window.ART;
+const view=new URLSearchParams(location.search).get('view')||'cover169';
+const INK='#2a1435';
+let seed=7;const rnd=(a,b)=>{seed=(seed*16807)%2147483647;return a+(seed/2147483647)*(b-a)};
+const star4=(x,y,r,fill,op=1)=>`<path d="M${x} ${y-r}L${x+r*.24} ${y-r*.24} ${x+r} ${y} ${x+r*.24} ${y+r*.24} ${x} ${y+r} ${x-r*.24} ${y+r*.24} ${x-r} ${y} ${x-r*.24} ${y-r*.24}Z" fill="${fill}" opacity="${op}"/>`;
+const img=(src,x,y,w,rot=0,extra='')=>`<image href="${src}" x="${x-w/2}" y="${y-w/2}" width="${w}" height="${w}" transform="rotate(${rot} ${x} ${y})" ${extra}/>`;
+
+/* glassware in the cartoon ink style of the game */
+function flask(x,y,s,liq,glow){ // erlenmeyer
+  const w=120*s,h=150*s,n=30*s;
+  return `<g filter="url(#drop)">
+    <path d="M${x-n/2} ${y-h}H${x+n/2}V${y-h*.55}L${x+w/2} ${y-10*s}Q${x+w/2+4*s} ${y} ${x+w/2-10*s} ${y}H${x-w/2+10*s}Q${x-w/2-4*s} ${y} ${x-w/2} ${y-10*s}L${x-n/2} ${y-h*.55}Z" fill="rgba(235,248,255,.35)" stroke="${INK}" stroke-width="${6*s}" stroke-linejoin="round"/>
+    <path d="M${x-w*.36} ${y-h*.3}Q${x} ${y-h*.36} ${x+w*.36} ${y-h*.3}L${x+w/2-4*s} ${y-12*s}Q${x+w/2} ${y-3*s} ${x+w/2-12*s} ${y-3*s}H${x-w/2+12*s}Q${x-w/2} ${y-3*s} ${x-w/2+4*s} ${y-12*s}Z" fill="${liq}" opacity=".95"/>
+    <ellipse cx="${x}" cy="${y-h*.3}" rx="${w*.36}" ry="${7*s}" fill="#fff" opacity=".35"/>
+    <rect x="${x-n/2-6*s}" y="${y-h-14*s}" width="${n+12*s}" height="${16*s}" rx="${5*s}" fill="#d8b089" stroke="${INK}" stroke-width="${5*s}"/>
+    <path d="M${x-w*.28} ${y-22*s}L${x-n*.3} ${y-h*.52}" stroke="#fff" stroke-width="${7*s}" stroke-linecap="round" opacity=".55"/>
+    ${[0,1,2].map(i=>`<circle cx="${x-w*.15+i*w*.15}" cy="${y-h*.18+i*6*s}" r="${(4+i*2)*s}" fill="#fff" opacity=".7"/>`).join('')}
+  </g>${glow?`<ellipse cx="${x}" cy="${y-h*.2}" rx="${w*.9}" ry="${h*.5}" fill="${liq}" opacity=".22" filter="url(#blur)"/>`:''}`;
+}
+function tube(x,y,s,liq){
+  const w=34*s,h=170*s;
+  return `<g filter="url(#drop)"><rect x="${x-w/2}" y="${y-h}" width="${w}" height="${h}" rx="${w/2}" fill="rgba(235,248,255,.35)" stroke="${INK}" stroke-width="${5*s}"/>
+    <rect x="${x-w/2+4*s}" y="${y-h*.55}" width="${w-8*s}" height="${h*.55-4*s}" rx="${(w-8*s)/2}" fill="${liq}"/>
+    <rect x="${x-w/2-5*s}" y="${y-h-10*s}" width="${w+10*s}" height="${14*s}" rx="${4*s}" fill="#d8b089" stroke="${INK}" stroke-width="${4*s}"/>
+    <path d="M${x-w*.18} ${y-h+18*s}V${y-24*s}" stroke="#fff" stroke-width="${5*s}" stroke-linecap="round" opacity=".55"/></g>`;
+}
+function beaker(x,y,s,liq){
+  const w=110*s,h=120*s;
+  return `<g filter="url(#drop)"><path d="M${x-w/2} ${y-h}H${x+w/2}V${y-12*s}Q${x+w/2} ${y} ${x+w/2-12*s} ${y}H${x-w/2+12*s}Q${x-w/2} ${y} ${x-w/2} ${y-12*s}Z" fill="rgba(235,248,255,.35)" stroke="${INK}" stroke-width="${6*s}" stroke-linejoin="round"/>
+    <path d="M${x-w/2+5*s} ${y-h*.5}H${x+w/2-5*s}V${y-14*s}Q${x+w/2-5*s} ${y-5*s} ${x+w/2-15*s} ${y-5*s}H${x-w/2+15*s}Q${x-w/2+5*s} ${y-5*s} ${x-w/2+5*s} ${y-14*s}Z" fill="${liq}"/>
+    ${[0,1,2].map(i=>`<path d="M${x+w/2} ${y-h*.3-i*22*s}h${-16*s}" stroke="${INK}" stroke-width="${4*s}"/>`).join('')}
+    <path d="M${x-w*.32} ${y-h+16*s}V${y-20*s}" stroke="#fff" stroke-width="${6*s}" stroke-linecap="round" opacity=".5"/></g>`;
+}
+const DEFS=`<defs>
+  <filter id="drop" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="8" stdDeviation="0" flood-color="${INK}" flood-opacity=".35"/></filter>
+  <filter id="blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4d8ff"/><stop offset=".55" stop-color="#b79cff"/><stop offset="1" stop-color="#8a67e4"/></linearGradient>
+  <radialGradient id="glowG" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#fffbe6" stop-opacity=".95"/><stop offset=".45" stop-color="#fff2c4" stop-opacity=".45"/><stop offset="1" stop-color="#fff2c4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="benchG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2a46a"/><stop offset=".3" stop-color="#c98a4f"/><stop offset="1" stop-color="#7a4424"/></linearGradient>
+  <linearGradient id="cuG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc79a"/><stop offset=".45" stop-color="#d77a40"/><stop offset="1" stop-color="#8a4420"/></linearGradient>
+  <pattern id="bricksP" width="120" height="58" patternUnits="userSpaceOnUse"><path d="M0 1H120M0 30H120M40 1V30M100 30V58" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" fill="none"/></pattern>
+</defs>`;
+
+/* bright lab environment; the middle is kept clear for the foreground and the title */
+function background(W,H){
+  seed=11;const s=Math.min(W,H)/1080,benchY=H*.82;
+  const portrait=H>W;
+  const rays=Array.from({length:14},(_,i)=>{const a=-90+(i-6.5)*11;const r=Math.max(W,H)*1.2,x=W/2,y=-H*.05,a1=(a-2.2)*Math.PI/180,a2=(a+2.2)*Math.PI/180;
+    return `<path d="M${x} ${y}L${x+Math.cos(a1)*r} ${y-Math.sin(a1)*r*-1}L${x+Math.cos(a2)*r} ${y-Math.sin(a2)*r*-1}Z" fill="#fff" opacity=".09"/>`}).join('');
+  const bubbles=Array.from({length:portrait?26:34},()=>{const x=rnd(0,W),y=rnd(0,benchY),r=rnd(6,22)*s;return `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.18)" stroke="#fff" stroke-opacity=".55" stroke-width="${2.5*s}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.22}" fill="#fff" opacity=".7"/>`}).join('');
+  const sparkles=Array.from({length:18},()=>star4(rnd(0,W),rnd(0,benchY*.9),rnd(8,20)*s,rnd(0,1)>.5?'#fff':'#ffe58a',rnd(.5,.95))).join('');
+  // shelves high on both walls with small bottles and gummies
+  const shelf=(x,y,w,dir)=>{const items=[];for(let i=0;i<4;i++){const ix=x+w*(.14+i*.24);
+      items.push(i%2?tube(ix,y,.55*s,['#ff6fb5','#4cc3ff','#ffd23f','#9dff46'][i]):beaker(ix,y,.5*s,['#c27bff','#7cf05a','#ff9a3c','#3fe0cf'][i]))}
+    return `<rect x="${x}" y="${y}" width="${w}" height="${20*s}" rx="${5*s}" fill="url(#benchG)" stroke="${INK}" stroke-width="${5*s}"/>
+      <path d="M${x+w*.12} ${y+20*s}l${18*s} ${26*s}h${-18*s}Z M${x+w*.88} ${y+20*s}l${-18*s} ${26*s}h${18*s}Z" fill="#7a4424" stroke="${INK}" stroke-width="${4*s}" stroke-linejoin="round"/>${items.join('')}`};
+  const sw=portrait?W*.36:W*.24;
+  const shelves=shelf(W*.03,H*(portrait?.34:.42),sw)+shelf(W*.97-sw,H*(portrait?.30:.38),sw);
+  // bench with big glassware in the corners
+  const bench=`<rect x="${-20}" y="${benchY}" width="${W+40}" height="${H-benchY+20}" fill="url(#benchG)" stroke="${INK}" stroke-width="${7*s}"/>
+    <rect x="${-20}" y="${benchY}" width="${W+40}" height="${16*s}" fill="#f0bb84" opacity=".55"/>`;
+  const glass=portrait
+    ? flask(W*.18,benchY+6*s,1.3*s,'#7cf05a',true)+tube(W*.33,benchY+4*s,.9*s,'#ff6fb5')+beaker(W*.8,benchY+6*s,1.1*s,'#4cc3ff')+flask(W*.66,benchY+6*s,.9*s,'#c27bff',true)
+    : flask(W*.1,benchY+6*s,1.6*s,'#7cf05a',true)+tube(W*.2,benchY+4*s,1.1*s,'#ff6fb5')+beaker(W*.27,benchY+6*s,.9*s,'#ffd23f')
+      +beaker(W*.74,benchY+6*s,1.1*s,'#4cc3ff')+flask(W*.85,benchY+6*s,1.4*s,'#c27bff',true)+tube(W*.93,benchY+4*s,1*s,'#ff9a3c');
+  // a few game gummies tumbling in the air, out of focus at the edges
+  const floaters=(portrait?[[.12,.15,'L6',-14],[.88,.13,'L3',12],[.1,.6,'H2',8],[.9,.62,'H4',-10]]:[[.07,.17,'H2',-10],[.93,.15,'L3',12],[.05,.53,'L6',6],[.95,.56,'H4',-6]])
+    .map(([fx,fy,k,r])=>img(IMG[k],W*fx,H*fy,150*s,r,'opacity=".9"')).join('');
+  const pipe=`<rect x="-20" y="${30*s}" width="${W+40}" height="${34*s}" fill="url(#cuG)" stroke="${INK}" stroke-width="${6*s}"/>
+    ${[.18,.5,.82].map(f=>`<rect x="${W*f-22*s}" y="${20*s}" width="${44*s}" height="${54*s}" rx="${8*s}" fill="url(#cuG)" stroke="${INK}" stroke-width="${6*s}"/>`).join('')}`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${DEFS}
+    <rect width="${W}" height="${H}" fill="url(#wallG)"/><rect width="${W}" height="${H}" fill="url(#bricksP)"/>
+    ${rays}<rect width="${W}" height="${H}" fill="url(#glowG)"/>${pipe}${shelves}${floaters}${bubbles}${sparkles}${bench}${glass}</svg>`;
+}
+
+/* the key item: the bubbling potion flask with a Golden Orb, a top multiplier burst and gummies */
+function foreground(S){
+  seed=5;const k=S/1400;
+  const fizz=Array.from({length:22},()=>{const x=rnd(470,930)*k,y=rnd(120,420)*k,r=rnd(10,28)*k;return `<circle cx="${x}" cy="${y}" r="${r}" fill="rgba(255,255,255,.35)" stroke="#fff" stroke-width="${4*k}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${r*.25}" fill="#fff"/>`}).join('');
+  const splash=`<path d="${Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2,r=(i%2?300:390)*k;return (i?'L':'M')+(700*k+Math.cos(a)*r)+' '+(760*k+Math.sin(a)*r)}).join('')}Z" fill="#c6ff6a" stroke="${INK}" stroke-width="${12*k}" stroke-linejoin="round" opacity=".95"/>
+    <path d="${Array.from({length:28},(_,i)=>{const a=i/28*Math.PI*2+.11,r=(i%2?220:300)*k;return (i?'L':'M')+(700*k+Math.cos(a)*r)+' '+(760*k+Math.sin(a)*r)}).join('')}Z" fill="#9dff46"/>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">${DEFS}
+    ${splash}
+    ${img(ORB[2],330*k,980*k,380*k,-12)}
+    ${img(IMG.H1,720*k,700*k,860*k,-6)}
+    ${fizz}
+    ${img(IMG.G,1060*k,1000*k,420*k,10)}
+    ${img(IMG.L4,250*k,430*k,260*k,-16)}
+    ${img(IMG.L1,1140*k,450*k,250*k,14)}
+    ${img(IMG.L2,1180*k,690*k,200*k,10)}
+    ${img(IMG.L5,190*k,700*k,210*k,-8)}
+    ${star4(1010*k,250*k,46*k,'#fff')}${star4(380*k,250*k,30*k,'#ffe58a')}${star4(1250*k,1130*k,34*k,'#fff')}${star4(160*k,1120*k,28*k,'#ffe58a')}
+  </svg>`;
+}
+
+function logo(W){
+  const svg=awLogo().replace(/fill="url\(#[^)]+\)"/,'fill="#ffffff"');
+  return `<div style="width:${W}px;padding:0">${svg.replace('class="awlogo"',`class="awlogo" width="${W}"`)}</div>`;
+}
+
+const el=document.getElementById('art');
+if(view==='bg169')el.innerHTML=background(1920,1080);
+else if(view==='bg34')el.innerHTML=background(1224,1638);
+else if(view==='fg')el.innerHTML=foreground(1400);
+else if(view==='logo')el.innerHTML=logo(1800);
+else{ // previews of how the tile editor will compose them (title band added by the editor)
+  const p=view==='tile34',W=p?408*2:640*2,H=p?546*2:360*2;
+  const fgS=p?W*1.02:H*1.02;
+  el.style.cssText=`width:${W}px;height:${H}px;overflow:hidden`;
+  el.innerHTML=`<div style="position:absolute;inset:0">${background(W,H)}</div>
+    <div style="position:absolute;left:${(W-fgS)/2}px;top:${p?H*.06:-H*.06}px">${foreground(fgS)}</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:${p?H*.32:H*.36}px;background:linear-gradient(transparent,rgba(110,60,200,.85) 45%,rgba(70,30,150,.95))"></div>
+    <div class="title" style="bottom:${p?H*.06:H*.07}px;font-size:${p?150:120}px"><b>FIZZ LAB</b><small>ASTERAWORKS</small></div>`;
+}
+</script>
+</body></html>

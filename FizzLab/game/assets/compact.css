@@ -1,0 +1,189 @@
+/* Viewport-sized controls and readable panels for phones and small popouts. */
+#compactUI{display:none}
+body.compact #compactUI{display:block;position:fixed;inset:0;z-index:40;pointer-events:none}
+#compactUI>*{pointer-events:auto}
+body.loading #compactUI>:not(#fatal){visibility:hidden}
+
+#compactUI>#bar{position:absolute;left:6px;right:64px;top:auto;bottom:6px;width:auto;height:50px;
+  padding:4px;gap:4px;border-width:2px;border-radius:12px}
+#compactUI #bar>.vsep,#compactUI #bar>span,#compactUI #bar>.awmark{display:none}
+#compactUI #bar .ib{width:28px;height:34px;border-width:2px;border-radius:8px}
+#compactUI #bar .ib svg{width:16px;height:16px}
+#compactUI #bar .fld{flex:1;min-width:0}
+#compactUI #bar .baseOnly{flex:1.6}
+#compactUI #bar .fld small{font-size:9px;letter-spacing:.3px;line-height:12px}
+#compactUI #bar .fld b{font-size:12px;line-height:13px;min-width:0;max-width:100%}
+#compactUI #bar .betc{gap:2px}
+#compactUI #bar .arrow{width:24px;height:28px;flex:none;border-width:2px;font-size:16px}
+#compactUI #betV{flex:1;min-width:0;text-align:center}
+#compactUI #featChip{display:none}
+#compactUI #autoN{right:-4px;top:-6px;font-size:10px;line-height:12px}
+#compactUI>#spin{position:absolute;left:auto;right:6px;top:auto;bottom:7px;width:50px;height:50px;border-width:3px}
+#compactUI>#spin svg{width:30px;height:30px}
+#compactUI>#buy{position:absolute;left:8px;top:auto;bottom:64px;width:auto;height:30px;scale:1;
+  padding:3px 8px;border:2px solid var(--ink);border-radius:9px;background:linear-gradient(#5c4688,#3e2d61);
+  color:var(--cream);font-family:var(--display);font-size:12px;line-height:20px}
+#compactUI>#buy>*{display:none}
+#compactUI>#buy::after{content:attr(aria-label)}
+#compactUI>#featBtn{position:absolute;left:auto;right:8px;top:auto;bottom:64px;width:auto;height:30px;
+  padding:3px 8px;border-width:2px;border-radius:9px;display:flex;align-items:center;gap:6px}
+#compactUI #featBtn .lab{position:static;transform:none;font-size:12px;line-height:18px}
+#compactUI #featBtn img,#compactUI #featBtn .q{display:none}
+#compactUI #featBtn .x{position:static;width:14px;height:14px}
+body.compact.fs #compactUI>#buy{display:none}
+body.compact.fs:not(.portrait):not(.storm) #stage{left:calc(50% - 11vw)}
+body.compact.fs:not(.portrait):not(.storm) #logo{display:none}
+#compactUI>#railHUD{position:absolute;left:auto;right:8px;top:calc((100% - 60px)/2);bottom:auto;transform:translateY(-50%);width:180px;min-height:140px;padding:12px;border-width:2px;border-radius:14px;gap:10px;pointer-events:none}
+#compactUI #railHUD .rail-head{flex-wrap:wrap;font-size:15px;gap:8px}
+#compactUI #railNext{flex-basis:100%}
+#compactUI #railCount{font-size:13px}
+#compactUI #railHUD .rail-rewards{flex-direction:column;align-items:flex-start;gap:7px;font-size:13px}
+#compactUI #railRemove{font-size:11px}
+#compactUI #hiddenBadge{font-size:12px;padding:4px}
+body.portrait #compactUI>#railHUD{left:8px;right:8px;top:auto;bottom:65px;width:auto;min-height:0;transform:none;padding:9px 12px;gap:6px}
+body.portrait #compactUI #railHUD .rail-head{flex-wrap:nowrap;font-size:14px}
+body.portrait #compactUI #railNext{flex-basis:auto}
+body.portrait #compactUI #railHUD .rail-rewards{flex-direction:row;align-items:center;gap:12px;font-size:12px}
+#compactUI #sumHint{font-size:12px}
+body.replay #compactUI>#bar{right:auto;width:auto}
+
+#compactUI>.ov{position:absolute;inset:0;box-sizing:border-box;padding:12px;overflow:auto;overscroll-behavior:contain}
+#compactUI .ov,#compactUI .ov *{animation:none!important}
+#compactUI .aw-btn{font-size:14px;min-height:34px;padding:6px 12px;border-width:2px;border-radius:9px}
+#compactUI .aw-ib{width:34px;height:34px;border-width:2px;border-radius:9px}
+#compactUI .go{font-size:18px;min-height:38px;padding:6px 22px;border-width:3px}
+#compactUI .bm-close{right:10px;top:10px}
+#compactUI #info{place-items:stretch}
+#compactUI #info .box{width:100%;height:100%;max-height:100%;padding:14px;gap:12px;overflow:hidden;
+  grid-template-rows:auto minmax(0,1fr);border-width:2px;border-radius:14px}
+#compactUI #info h2{font-size:22px;line-height:28px;padding-right:34px;gap:6px}
+#compactUI #info .cols{display:block;overflow:auto;overscroll-behavior:contain;min-height:0}
+#compactUI .pt{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px}
+#compactUI .pt .r{grid-template-columns:32px minmax(0,1fr);gap:5px}
+#compactUI .pt img{width:32px}
+#compactUI .pt dl{font-size:12px;gap:0 4px}
+#compactUI .pt dd{overflow-wrap:anywhere}
+#compactUI #ptHead{font-size:11px;letter-spacing:.3px;line-height:1.4}
+#compactUI #info .rules{font-size:14px;line-height:1.5;gap:14px;overflow:visible;padding:18px 0 0}
+#compactUI .rules h4{font-size:18px}
+#compactUI .rules .rid,#compactUI .rules .rtps span{font-size:12px}
+#compactUI .rules .modes b,#compactUI .rules .modes em{font-size:15px}
+#compactUI .rules .modes span{font-size:13px}
+
+#compactUI #buyMenu{display:block;padding:48px 12px 16px}
+#compactUI #buyMenu>.bm-close{position:fixed!important;right:10px;top:8px}
+#compactUI .bm-head{margin-bottom:14px}
+#compactUI .bm-head h2{font-size:26px}
+#compactUI .bm-head p{font-size:13px;text-align:center}
+#compactUI .bm-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#compactUI .fc{height:auto;min-height:0;border-width:2px;border-radius:14px}
+#compactUI .fc .in{grid-template-rows:auto auto 68px auto auto;padding:10px;gap:6px}
+#compactUI .fc h3{font-size:19px}
+#compactUI .fc .kind{font-size:11px;letter-spacing:.5px}
+#compactUI .fc .d{font-size:13px;line-height:1.4}
+#compactUI .fc .art{scale:.65;transform-origin:50% 0}
+#compactUI .fc .price{font-size:22px;padding:8px 4px}
+#compactUI .fc .price small{font-size:12px}
+#compactUI .fc .act{min-height:38px;border-radius:0;font-size:16px}
+#compactUI .bm-bet{padding:8px;margin-top:14px;gap:10px}
+#compactUI .chev{width:32px;height:34px}
+#compactUI #confirm{position:fixed;inset:0;padding:12px;box-sizing:border-box}
+#compactUI #confirm .box,#compactUI #fatal .box{box-sizing:border-box;width:min(100%,440px);max-height:100%;
+  overflow:auto;padding:16px;gap:10px;border-width:2px;border-radius:14px}
+#compactUI #confirm h3,#compactUI #fatal h3{font-size:24px}
+#compactUI #confirm p,#compactUI #fatal p{font-size:14px;line-height:1.5}
+#compactUI #cfDesc{min-height:0;overflow:auto}
+#compactUI #confirm .cost{font-size:30px}
+#compactUI #confirm .btns{gap:10px;margin:0}
+
+#compactUI #replay .rp{box-sizing:border-box;width:min(100%,440px);max-height:100%;overflow:auto;
+  padding:14px 18px;gap:8px;border-width:2px;border-radius:14px}
+#compactUI #replay h3{font-size:24px}
+#compactUI .rpRows{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;width:100%;margin:2px 0}
+#compactUI .rpRows dt{font-size:12px;letter-spacing:.4px}
+#compactUI .rpRows dd{font-size:18px;overflow-wrap:anywhere}
+
+#compactUI>#autoPop,#compactUI>#volPop,#compactUI>#betPop{position:absolute;left:10px;right:10px;top:auto;bottom:66px;
+  width:auto;max-height:calc(100% - 80px);box-sizing:border-box;overflow:auto;padding:12px;gap:8px;z-index:60;border-width:2px}
+#compactUI #autoPop .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#compactUI #volPop{flex-wrap:wrap}
+#compactUI #volPop input{flex:1;min-width:80px;width:100px}
+#compactUI #volPop b{font-size:16px;min-width:40px}
+#compactUI #betGrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#compactUI #betGrid .aw-btn{font-size:13px;padding:6px 2px}
+#compactUI>#toast{position:absolute;top:10px;max-width:calc(100% - 24px);box-sizing:border-box;
+  font-size:14px;line-height:1.4;white-space:normal}
+#compactUI>#jur{left:10px;top:10px;font-size:11px;padding:6px;border-width:2px}
+#compactUI #jur b{font-size:14px}
+
+#compactUI #intro{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:12px}
+#compactUI #intro .head{margin:0}
+#compactUI #intro .head .lw{font-size:24px}
+#compactUI #intro .shelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;padding:0;
+  gap:10px;overflow:auto;align-items:start;box-sizing:border-box;min-height:0;height:100%;align-self:stretch}
+#compactUI #intro .shelf::after,#compactUI #intro .jar,#compactUI .tag::before{display:none}
+#compactUI .spec{width:auto;opacity:1!important;animation:none!important}
+#compactUI .tag{width:100%;margin:0;padding:12px;border-width:2px;transform:none}
+#compactUI .tag h3{font-size:17px}
+#compactUI .tag p{font-size:14px;line-height:1.4}
+#compactUI #intro .foot{margin:0;gap:8px}
+#compactUI #intro .go{font-size:18px;padding:6px 22px}
+
+#compactUI .p2{width:100%;max-width:600px;gap:10px}
+#compactUI .p2 .p2-title .lw{font-size:28px;white-space:normal}
+#compactUI .p2-stage{margin:0}
+#compactUI .bulb{width:120px;height:76px;margin:0}
+#compactUI .bulb .glass,#compactUI .bulb .neck,#compactUI .p2 .scats{display:none}
+#compactUI .bulb .num span{font-size:46px;line-height:1}
+#compactUI .bulb .num small{font-size:16px}
+#compactUI .p2-chips{gap:6px}
+#compactUI .p2-chips span{font-size:12px;padding:5px;border-width:2px;gap:4px}
+#compactUI .p2-chips span b{font-size:14px}
+#compactUI .p2-chips span img{width:20px;height:20px}
+#compactUI .sq-in{opacity:1!important}
+#compactUI #lvl .lvrow{gap:10px;justify-content:center}
+#compactUI #lvl .lvcard{padding:8px;border-width:2px}
+#compactUI #lvl .lbl{font-size:12px;letter-spacing:.5px}
+#compactUI #lvl .gone,#compactUI #lvl .gone img,#compactUI #lvl .gone svg{width:50px;height:50px}
+#compactUI #lvl .orbx{width:64px;height:64px}
+#compactUI #lvl .up{height:64px}
+#compactUI #lvl .gone .x{stroke-dashoffset:0}
+#compactUI #lvl .orbx img{width:52px;height:52px}
+#compactUI #lvl .orbx b{font-size:13px}
+#compactUI #lvl .chipwin{padding:6px 12px}
+#compactUI #lvl .chipwin .ol-s{font-size:16px}
+
+#compactUI .medal .mwrap{box-sizing:border-box;width:min(100%,420px);max-height:100%;overflow:auto;gap:8px;
+  padding:14px;border:2px solid var(--ink);border-radius:20px;background:linear-gradient(#433065,#22183a)}
+#compactUI .medal .mtitle .lw{font-size:28px;white-space:normal}
+#compactUI .medal .mtitle{margin:0;white-space:normal}
+#compactUI .medal .go{margin:0}
+#compactUI .ringM{width:100%;height:auto;min-height:66px}
+#compactUI .ringM>:not(.inner),#compactUI .medal .stars3,#compactUI .medal .aw-lockup,#compactUI .mrib svg{display:none}
+#compactUI .ringM .inner{position:static;gap:8px;padding:10px}
+#compactUI .ringM .lbl2{font-size:12px}
+#compactUI .ringM .amt{font-size:clamp(24px,6vw,38px)!important;white-space:normal;overflow-wrap:anywhere}
+#compactUI .mrib{width:auto;height:auto;margin:0}
+#compactUI .mrib .ol-s{position:static;font-size:14px;line-height:1.4}
+
+@media(max-height:300px){
+  #compactUI>#railHUD{width:140px;min-height:0;padding:9px;gap:7px}
+  #compactUI #railHUD .rail-head{font-size:13px}
+  #compactUI #railHUD .rail-rewards{font-size:12px;gap:5px}
+  #compactUI #confirm .box{height:100%;padding:12px;gap:6px;grid-template-rows:auto auto auto minmax(0,1fr) auto}
+  body.compact #board,body.compact:not(.fs) #rail{display:none}
+  body.compact #marq,body.compact #rcap,body.compact #gaugeL,body.compact .seg b,body.compact .seg .cnt{visibility:hidden}
+  body.compact #plank{width:480px;height:64px;top:-30px}
+  body.compact #plankVal{font-size:calc(12px / var(--s))}
+  body.compact #plankVal.idle{font-size:calc(10px / var(--s))}
+  #compactUI #intro .foot .aw-lockup{display:none}
+  #compactUI .p2{gap:6px}
+  #compactUI .p2 .p2-title .lw,#compactUI .medal .mtitle .lw{font-size:23px}
+  #compactUI .bulb{height:54px}
+  #compactUI .bulb .num span{font-size:34px}
+  #compactUI .bulb .num small{font-size:13px}
+  #compactUI .medal .mwrap{padding:8px;gap:4px}
+  #compactUI .ringM .inner{padding:4px;gap:4px}
+  #compactUI .fc .art{display:none}
+  #compactUI .fc .in{grid-template-rows:auto auto auto auto}
+}

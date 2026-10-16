@@ -1,0 +1,156 @@
+{
+  "version": "0.7.0",
+  "checkedAt": "2026-10-16T22:36:43.106Z",
+  "passed": true,
+  "environment": "Headless Microsoft Edge (CDP), 1280x780 ve 1024x576 / 800x450 / 400x225 / 425x812 (mobil emülasyon). Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
+  "sourceHashes": {
+    "art/art.html": "8aff43f6288af91d6c958bba5967b06c186c1ff3961a4b5d1ec39620edd99f5d",
+    "art/out/background-16x9.png": "441080e0d6aec85a6edd2e87997dc74875592654b978942789b58715afdc7fec",
+    "art/out/background-3x4.png": "0be77c2cf9e42b85466f5929c9372f7e103ca452c7703577fe673a2fbb8e8292",
+    "art/out/foreground.png": "d6cd01e5b7fffd2b89acec28fcd358f62ce9f11cec5168f803352b8ad2f949aa",
+    "art/out/preview-cover-16x9.png": "9f703ee43589716cb7ba878883e2709fba2b1a14f3139254af4086a091edcb6a",
+    "art/out/preview-tile-3x4.png": "067f9a419c5856032c60c81c038c6cd906846dcaf1431afb9806aa4d3771a653",
+    "art/out/studio-logo-white.png": "9bd875e853cac5c00c66efb9e781d4f679d98fcfa461a8fb7dbc20fc563d0a1f",
+    "engine.js": "91a39608a03884abce285a2fc606c8a35e496af4833d8316c4f07bd108a80cc9",
+    "game/assets/compact.css": "21355f9acf5f794f0563b5e7fe8a5e9e7fe21381d9649127ca27e571bb86d207",
+    "game/assets/favicon.svg": "2a4e0a173b4efd3988e6158a3d9d1f2309041dde0182fa16ab187c3b0ff00374",
+    "game/assets/fonts/OFL-baloo2.txt": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
+    "game/assets/fonts/OFL-lilitaone.txt": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+    "game/assets/fonts/OFL-sairasemicondensed.txt": "0e2ccc5da1dd979f08ba82bca2fb61592506a1e58d3cbfc26d904f0db71bd812",
+    "game/assets/fonts/baloo-2-var-devanagari.woff2": "5fb797102a3b9462d5ad4b9e937660a8c6a888fa25556045806ff8f97bb9d9be",
+    "game/assets/fonts/baloo-2-var-latin-ext.woff2": "dfd52ee2e67ff597c9a47238d59adcee2b27d8adf9245e2d53a46dd73db99dde",
+    "game/assets/fonts/baloo-2-var-latin.woff2": "26fb4610d4bc976d2584ca15e66c11465dbc1f267a10dca668fcb3080dfe59c1",
+    "game/assets/fonts/baloo-2-var-vietnamese.woff2": "fb54af34d6ce6b7c4211b20052150a7a01567cfa75818ac9cdd125e056fe861c",
+    "game/assets/fonts/fonts.css": "59769920a64e9dd43d79dd04a3fbe737087bb793fe46db25beb18a512cce8acf",
+    "game/assets/fonts/lilita-one-400-latin-ext.woff2": "f40903e46b04b3f1f423fd1416e89c17fddaf4c75afc6cb4b2f83c5a487a6db1",
+    "game/assets/fonts/lilita-one-400-latin.woff2": "d2575d4fa3632580aafcbcdf6978b3b57e144b90cf5bd9c2c98194f28b869704",
+    "game/assets/fonts/saira-semi-condensed-300-latin-ext.woff2": "3c63485186fc46536f62cd2b41c92cfc3459575ca71b0e0bb5cbc08a07361898",
+    "game/assets/fonts/saira-semi-condensed-300-latin.woff2": "3e96b7a435303f942281aceaa9ae453830eb1295fc9350094e4ac76f13e94934",
+    "game/assets/fonts/saira-semi-condensed-300-vietnamese.woff2": "97aee6ccb1bf0b72a962a90b6135a16925b4ba57fa9fd626bc47aa7a2468326f",
+    "game/assets/fonts/saira-semi-condensed-500-latin-ext.woff2": "1b048b6d7086975d1a4ebc346763b7e3d5d0e7ac3682a8dadec1b8fef8dceab6",
+    "game/assets/fonts/saira-semi-condensed-500-latin.woff2": "d5adc47713eef25ae9a51d888d6477e18f95c0cd49bba03f5e14a7d2ebcb0f6b",
+    "game/assets/fonts/saira-semi-condensed-500-vietnamese.woff2": "9fe232823fe420a11d15c4dff12b4d1ff78def638a2d0bc3aef9cd7f55f52abe",
+    "game/assets/fonts/saira-semi-condensed-700-latin-ext.woff2": "2f2715e1116012d30be0c58e81ce104b3807d0628ebe6ed6e9e305f54ff75b42",
+    "game/assets/fonts/saira-semi-condensed-700-latin.woff2": "0a9365135efb8da7a2c5c831788227a484ada6448b5bf0d02918c119c8958d94",
+    "game/assets/fonts/saira-semi-condensed-700-vietnamese.woff2": "5581bb57162ccbb2671dfecd61698f0b7cc137259ee84c147017d62f1259e35b",
+    "game/demo-pack.js": "2eae9fba4ef3ce9d6837b9dc876f9dc81d882b785446e62d2db8e3bd36ca3e98",
+    "game/engine.js": "91a39608a03884abce285a2fc606c8a35e496af4833d8316c4f07bd108a80cc9",
+    "game/index.html": "850f5746719157f27bce87afd68b0daf606629fc7816cac04d792a29b095886e",
+    "game/rgs/client.js": "b86bb2b7097df151bac97075abd42861fc01a1af42ca0198623dc0873bfb39ca",
+    "game/rgs/launch.js": "34f6de13a95e9e3bdf2fa53b4025070926da17442e60755112a40b03a7643242",
+    "game/rgs/money.js": "e620772e1efb5fe02d355cf9c1a20f535be7d36b5a0b7e5dd983b8ad54c720b9",
+    "game/rgs/strings.js": "74097f00bed11bd4c377b8bf47450c2785829c7e9a2c1e8244e451286f7baa54"
+  },
+  "unitTests": {
+    "command": "npm test",
+    "passed": 16,
+    "failed": 0
+  },
+  "math": {
+    "passed": true,
+    "validationFile": "math/validation.json"
+  },
+  "browser": {
+    "assertions": [
+      {
+        "name": "Bakiye 1000 iken 6 bahiste Lab (1500) ve Mystery (4500) kartları kapalı; zorlanan onay play göndermez, bakiye değişmez",
+        "passed": true
+      },
+      {
+        "name": "Demo bakiyesi yetmeyen alımda sessizce doldurulmaz",
+        "passed": true
+      },
+      {
+        "name": "Mystery satın alındıktan sonra seçili kalır (MYSTERY ×750)",
+        "passed": true
+      },
+      {
+        "name": "Toplam kazanç ekranı COLLECT dışına dokunulunca kapanır, ödeme bir kez bakiyeye eklenir (750 + 2052.80 = 2802.80)",
+        "passed": true
+      },
+      {
+        "name": "Fizz Rail odacıkları ve +2/+3/+3/+4 FS madalyonları görünür; geçilen madalyon yeşil, sıradaki altın",
+        "passed": true
+      },
+      {
+        "name": "Orb toplamı rozeti rail altında kalmaz",
+        "passed": true
+      },
+      {
+        "name": "Hidden Lab: sağ kapakta kalıcı LAB MULT, spinler arası birikir (×50 -> ×65)",
+        "passed": true
+      },
+      {
+        "name": "Mystery Hidden turu: 1000 - 750 + 1625 = 1875",
+        "passed": true
+      },
+      {
+        "name": "Geçersiz rgs_url (example.com): Connection problem + Reload, oyun devam etmez",
+        "passed": true
+      },
+      {
+        "name": "Kayıp tur yalnızca /wallet/play; kazançlı tur play + end-round",
+        "passed": true
+      },
+      {
+        "name": "social=true + XSC: görünür metinde $ ve kısıtlı kelime yok; lang=zz İngilizceye düşer",
+        "passed": true
+      },
+      {
+        "name": "Replay 400x225: bahis €1.00, ×750, gerçek maliyet €750.00, PLAY",
+        "passed": true
+      },
+      {
+        "name": "1024x576, 800x450, 400x225, 425x812: sayfa kaydırması yok, free spins rail sığıyor",
+        "passed": true
+      },
+      {
+        "name": "5 Bonus ile tetiklemede beş Bonus da parlar (trig sınıfı)",
+        "passed": true
+      },
+      {
+        "name": "Orb toplama paralel; zincir, ALMOST, 1 BONUS AWAY, +SPINS uçuşu çalışır; Lab bonusu + 40 base spinde JS hatası yok",
+        "passed": true
+      },
+      {
+        "name": "Ses paneli: ayrı Müzik ve Oyun sesleri kaydırıcıları; Sessiz ikisini kapatır ve kaydedilir",
+        "passed": true
+      },
+      {
+        "name": "Bonus sembolü ışık hüzmesi, hale, kabarcık ve etiketle çizilir",
+        "passed": true
+      },
+      {
+        "name": "150 rastgele base spin + Lab bonusu: takılma ve JS hatası yok",
+        "passed": true
+      },
+      {
+        "name": "Fitilsiz orb kuralı: kazanan spinde her orb çarpar; kurallar ve Lab Notes güncel",
+        "passed": true
+      },
+      {
+        "name": "Hidden Lab: LAB +N birikir, 4. aşamada LAB ×N UNLOCKED; Mystery 1 turu 4.133,95× ödedi",
+        "passed": true
+      },
+      {
+        "name": "Orb Storm Final Surge: son spinde 3 büyük yapışık orb; storm 4 turu 590× ödedi",
+        "passed": true
+      },
+      {
+        "name": "Mystery açıklaması yalnızca yüzdeler",
+        "passed": true
+      },
+      {
+        "name": "60 rastgele base spin: takılma ve JS hatası yok",
+        "passed": true
+      },
+      {
+        "name": "Orb Storm giriş ekranı yok; storm sırasında STORM ON görünür; Storm kartı taşmıyor",
+        "passed": true
+      }
+    ]
+  },
+  "storeArt": {
+    "source": "art/art.html (kodla çizilmiş SVG, AI görseli yok)"
+  }
+}
