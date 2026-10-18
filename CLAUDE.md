@@ -31,9 +31,12 @@ semboller, arka plan, sağdaki ve üstteki parçalar "gerçek sanat" olmalı, so
 - **Animasyonlar:** iniş jöle ezilmesi (`squash`), patlama `popFx` (renkli flaş + mürekkep konturlu "pow" yıldızı +
   şeker damlaları + sembol parçaları), çarpan `collectOrbs`/`flyArc` (orb hücreden kalkar, izli yayla rozete uçar,
   ortada büyük ×TOPLAM damgası). Üst üste binen bulanık glow'lar kaldırıldı; karartma .58.
-- **SFX:** `art/audio/make_sfx.py` ile koddan sentez (Blender Python + numpy, MP3), tutarlı ses seviyesi, gecikmesiz.
-  ElevenLabs ücretsiz plan dosyaları değiştirildi → lisans sorunu kalmadı. Kullanıcı dinledi ve onayladı.
-  Müzik (Suno) dosyalarının lisansı hâlâ kontrol edilmeli.
+- **SFX (güncel, 18 Ekim 2026):** kullanıcı ElevenLabs'in ücretli planını aldı. 28 ses `tools/make-sfx.js`
+  (`--force --out <ham klasör>`, prompt'lar `tools/sfx-prompts.json`) ile üretilir, sonra `art/audio/master_sfx.py`
+  (başı/sonu kırpar, role göre ses seviyesi, en fazla ~4 dB sınırlama, tepe -2 dBFS) ile `game/assets/sfx`'e yazılır.
+  API anahtarı dosyaya yazılmaz (ortam değişkeni `ELEVENLABS_API_KEY`). Koddan sentez seti `art/audio/make_sfx.py` yedek.
+  Yeni sesler: `orb_absorb` (orb kadrana düşer), `mult_stamp` (ortadaki ×TOPLAM damgası). Kullanıcı Suno'nun da
+  ücretli planını aldı; abonelikten önce üretilen müzikler kapsanmayabilir, gerekirse yeniden üretilmeli.
 - **Render:** Blender 5.2, `blender --background --factory-startup --python <script> -- <çıktı klasörü> [parçalar]`.
   RTX 5060, GIGABYTE Control Center'da açık olmalı (kapalıyken Windows onu "phantom" görür, Radeon 780M'e düşer).
 - **Eksik:** `qa/browser-validation.json` hash'leri eski; release paketinden önce tarayıcı kontrolleri yeniden yapılmalı.
@@ -76,8 +79,8 @@ semboller, arka plan, sağdaki ve üstteki parçalar "gerçek sanat" olmalı, so
   `game/assets/sfx/*.mp3` (~480 KB). Promptlar `tools/sfx-prompts.json`, üretici `tools/make-sfx.js`
   (`ELEVENLABS_API_KEY=... node tools/make-sfx.js [--force] [isim]`; anahtar dosyaya yazılmaz). Oyunda
   Dosyalar sayfa açılınca indirilir; http'de örnek hazır değilse SESSİZ kalır (eski seslerle karışmasın), eski kod sesleri
-  (`SYN`) yalnızca file:// (play.bat) açılışında çalar. Stüdyo jingle'ı da örnek (studio_sting). **18 Ekim 2026: bu
-  ElevenLabs dosyalarının hepsi `art/audio/make_sfx.py` sentezleriyle değiştirildi (yukarıya bak).**
+  (`SYN`) yalnızca file:// (play.bat) açılışında çalar. Stüdyo jingle'ı da örnek (studio_sting). **18 Ekim 2026: bu ücretsiz
+  plan dosyalarının yerine ücretli planla yeniden üretilmiş ve mastering'den geçmiş set geldi (yukarıya bak).**
 - **Stage hissi:** stage atlamada riser sesi, rail titremesi, beyaz flaş, aşama renginde çerçeve parıltısı
   (1 yeşil, 2 mavi, 3 mor, 4 altın) ve çerçevede "STAGE N" rozeti (`setStageLook`).
 - **Tempo:** normal hızda kazanan küme ~1 sn parlayıp patlar, düşüşler ağır, orb'lar önce birlikte şarj olur

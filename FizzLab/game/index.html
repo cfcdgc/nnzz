@@ -1680,7 +1680,7 @@ const sfx={
 // ---------- sampled sound effects ----------
 // ElevenLabs-generated samples in assets/sfx (tools/make-sfx.js). Each sound plays its sample when it is
 // loaded and falls back to the synthesized tone above (for example when opened from disk).
-const SFX_FILES=['ui_click','land','burst','win_chime','orb_fly','mult_hit','coin_tick','scatter','antic','bonus_trigger','stage_up','spins_add','big_win','bonus_total','max_letter','max_ignite','fizzle','chain','storm_surge','panel','studio_sting','spin_start','heavy_land','max_letter_m','max_letter_a','max_letter_x'];
+const SFX_FILES=['ui_click','land','burst','win_chime','orb_fly','mult_hit','coin_tick','scatter','antic','bonus_trigger','stage_up','spins_add','big_win','bonus_total','max_letter','max_ignite','fizzle','chain','storm_surge','panel','studio_sting','spin_start','heavy_land','max_letter_m','max_letter_a','max_letter_x','orb_absorb','mult_stamp'];
 // the files are fetched as soon as the page loads and decoded when audio starts. Over http a sound whose
 // sample is not ready yet stays silent (no mix of old and new sounds); opened from disk the synthesized
 // tones are used, because the browser blocks loading the files there.
@@ -1732,6 +1732,9 @@ Object.assign(sfx,{
     if(n>=2)tone({f:196*up,f2:392*up,d:.45,type:'sawtooth',v:.03,delay:.05})},
   surge:()=>samp('storm_surge',{v:.8})||SYN.antic(),
   panel:()=>samp('panel',{v:.35}),
+  // multiplier collection: an orb splashes into the dial, then the big total stamp
+  absorb:()=>samp('orb_absorb',{v:.7,rate:jit(.1)})||SYN.coin(),
+  stamp:()=>samp('mult_stamp',{v:.85})||SYN.level(),
 });
 
 // ---------- particles ----------
@@ -1985,7 +1988,7 @@ async function collectOrbs(orbs,before,after,carry=0){
     const cx=(x0+tg.x)/2+(x0<tg.x?-60:60),cy=Math.min(y0,tg.y)-110;
     await flyArc(fly,x0,y0,cx,cy,tg.x,tg.y,560,FK,.45,col);
     fly.remove();
-    P.push({t:'flash',x:tg.x,y:tg.y,life:0,max:14,r:14,grow:70,col});burst(tg.x,tg.y,col,14);sfx.coin();
+    P.push({t:'flash',x:tg.x,y:tg.y,life:0,max:14,r:14,grow:70,col});burst(tg.x,tg.y,col,14);sfx.absorb();
     if(v>=10){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake')}
     sum+=v;bump();
   })()));
@@ -1993,7 +1996,7 @@ async function collectOrbs(orbs,before,after,carry=0){
   // the total is stamped big in the middle of the board, then drops into the badge
   const stamp=document.createElement('div');stamp.className='multStamp';stamp.textContent='×'+sum;stamp.style.setProperty('--sc',tierFor(sum));$('#stage').appendChild(stamp);
   const w=stamp.offsetWidth,h=stamp.offsetHeight,mx=GCX-w/2,my=GCY-h/2;
-  sfx.level();P.push({t:'flash',x:GCX,y:GCY,life:0,max:18,r:30,grow:150,col:tierFor(sum)});astars(10+Math.min(14,sum/4),GCX,GCY);
+  sfx.stamp();P.push({t:'flash',x:GCX,y:GCY,life:0,max:18,r:30,grow:150,col:tierFor(sum)});astars(10+Math.min(14,sum/4),GCX,GCY);
   if(sum>=20){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake');coins(14,GCX,GCY)}
   await animEl(stamp,[{transform:`translate(${mx}px,${my}px) scale(0) rotate(-14deg)`},{transform:`translate(${mx}px,${my}px) scale(1.35) rotate(5deg)`,offset:.55},{transform:`translate(${mx}px,${my}px) scale(1) rotate(-3deg)`}],{duration:380,easing:'ease-out'});
   await sleep(420);
