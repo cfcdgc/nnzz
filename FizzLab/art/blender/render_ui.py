@@ -308,13 +308,174 @@ def badge(col):
         bpy.context.active_object.data.materials.append(K.plastic('brv', '#ffe7a8', rough=0.25, metal=0.8, coat=0.4))
 
 
+# ---------------------------------------------------------------- overlay screens: intro jars, shelf, tags, medal, bonus flask
+def box_scene(w, h, top=0, margin=8):
+    """Front camera on a w x h design-px box whose top-left is (0, top); returns px -> Blender mapping."""
+    front_scene(w, h - top, margin=margin)
+    cy = (top + h) / 2
+
+    def at(x, y, d=0.0):
+        return ((x - w / 2) / 100, d, (cy - y) / 100)
+    return at
+
+
+def lathe_front(name, prof, mat, at_xy, keep='front', steps=96):
+    """Revolve (radius_px, y_px) around a vertical axis at at_xy=(x_px, ...) and keep only the half facing
+    the camera (front) or the far half (back)."""
+    import bmesh as _bm
+    bm = _bm.new(); rings = []
+    for k in range(steps):
+        a = k / steps * 2 * math.pi
+        rings.append([bm.verts.new((r / 100 * math.cos(a), r / 100 * math.sin(a), -y / 100)) for r, y in prof])
+    for k in range(steps):
+        r0, r1 = rings[k], rings[(k + 1) % steps]
+        for i in range(len(prof) - 1):
+            bm.faces.new((r0[i], r1[i], r1[i + 1], r0[i + 1]))
+    geom = bm.verts[:] + bm.edges[:] + bm.faces[:]
+    if keep == 'front':
+        _bm.ops.bisect_plane(bm, geom=geom, plane_co=(0, 0, 0), plane_no=(0, 1, 0), clear_outer=True)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    for p in me.polygons:
+        p.use_smooth = True
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    o.location = at_xy; o.data.materials.append(mat)
+    return o
+
+
+def jar_front(gold=False):
+    """Glass specimen jar, front half only (the CSS liquid and symbol show through), with a screw lid."""
+    w, h = 190, 200
+    at = box_scene(w, h, top=0, margin=8)
+    glassm = K.glass('jarglass', '#eef6ff', edge=0.28, clear=0.0)
+    # profile: radius px vs y px from the jar top (0); glass from y 20 down to 200, 91 px wide radius
+    prof = [(0, 200), (51, 200)] + [(51 + 40 * math.sin(t), 160 + 40 * math.cos(t)) for t in [i / 10 * math.pi / 2 for i in range(1, 11)]]
+    prof += [(91, 52)] + [(91 - 21 * (1 - math.cos(t)), 52 - 30 * math.sin(t)) for t in [i / 8 * math.pi / 2 for i in range(1, 9)]]
+    prof += [(70, 20)]
+    lathe_front('jar', prof, glassm, at(95, 0, 0.0))
+    # thick glass base: a darker rim at the bottom
+    lathe_front('base', [(0, 199), (52, 199), (60, 192), (0, 192)], K.glass('jarbase', '#cfe3ff', edge=0.5, clear=0.25), at(95, 0, 0.0))
+    # lid: ribbed screw cap
+    lid = K.plastic('lid', '#ffd66b' if gold else '#d9dee8', rough=0.22, metal=0.85, coat=0.6)
+    lathe_front('lid', [(0, 0), (66, 0), (72, 4), (72, 22), (68, 26), (0, 26)], lid, at(95, 0, -0.01))
+    for i in range(-4, 5):
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.012, depth=0.18, vertices=8, location=at(95 + i * 15, 13, -math.sqrt(max(0.72 ** 2 - (i * 0.15) ** 2, 0)) - 0.005))
+        o = bpy.context.active_object; o.data.materials.append(K.plastic('rib', '#9aa3b4' if not gold else '#b98a35', rough=0.4, metal=0.7))
+
+
+def shelf_plank():
+    w, h = 1200, 26
+    box_scene(w, h, margin=4)
+    m = wood('shelfwood')
+    K.candy('plank', rect(w - 14, h - 14, 6), m, depth=0.12, bevel=0.035)
+
+
+def tag_paper(purple=False):
+    w, h = 236, 150
+    box_scene(w, h, margin=6)
+    col = '#e9d6ff' if purple else '#fff4dc'
+    m = K.plastic('tagp', col, rough=0.85, coat=0.0)
+    K.setin(K.bsdf_of(m), 'Emission Color', K.srgb(col)); K.setin(K.bsdf_of(m), 'Emission Strength', 0.55)
+    K.candy('tag', rect(w - 14, h - 14, 12), m, depth=0.01, bevel=0.025)
+
+
+def medal_bezel():
+    w = h = 390
+    at = box_scene(w, h, margin=10)
+    b = brass('mbrass')
+    # flat annulus 165..195 px with a rounded brass torus on it, rivets around
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.8, minor_radius=0.16, major_segments=128, minor_segments=32, location=at(195, 195, -0.05), rotation=(math.radians(90), 0, 0))
+    t = bpy.context.active_object; t.data.materials.append(b)
+    for p in t.data.polygons: p.use_smooth = True
+    bpy.ops.mesh.primitive_torus_add(major_radius=1.67, minor_radius=0.035, major_segments=128, minor_segments=12, location=at(195, 195, -0.12), rotation=(math.radians(90), 0, 0))
+    bpy.context.active_object.data.materials.append(K.plastic('mlip', '#ffd76a', rough=0.18, metal=0.85, coat=0.8))
+    rv = K.plastic('mrv', '#fff0c0', rough=0.22, metal=0.85, coat=0.5)
+    for i in range(12):
+        a = i / 12 * 2 * math.pi
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.07, location=at(195 + 180 * math.cos(a), 195 + 180 * math.sin(a), -0.2), segments=20, ring_count=10)
+        o = bpy.context.active_object; o.scale = (1, 0.45, 1); o.data.materials.append(rv)
+
+
+def medal_glass():
+    w = h = 330
+    at = box_scene(w, h, margin=4)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1.65, location=at(165, 165, 0.6), segments=96, ring_count=48)
+    g = bpy.context.active_object; g.scale = (1, 0.42, 1); g.data.materials.append(K.glass('dome', '#ffffff', edge=0.18, clear=0.0))
+    for p in g.data.polygons: p.use_smooth = True
+
+
+def flask_glass():
+    """Round-bottom flask for the bonus start screen: glass front, neck and cork (250 px bulb, neck above)."""
+    w, h, top = 250, 250, -52
+    at = box_scene(w, h, top=top, margin=6)
+    glassm = K.glass('fglass', '#eef6ff', edge=0.25, clear=0.0)
+    R = 122
+    a = math.asin(30 / R)
+    # from the bottom centre (t = 0) round the bulb up to where it meets the 30 px neck
+    prof = [(R * math.sin(t), 125 + R * math.cos(t)) for t in [i / 48 * (math.pi - a) for i in range(49)]]
+    prof += [(30, -30), (36, -36)]
+    lathe_front('flask', prof, glassm, at(125, 0, 0.0))
+    cork = K.plastic('fcork', '#c98a52', rough=0.7, coat=0.0)
+    lathe_front('cork', [(0, -30), (31, -30), (40, -44), (42, -52), (0, -52)], cork, at(125, 0, -0.02), keep='front')
+
+
+def coin_strip(out_path, frames=8, size=96):
+    """Spinning gold coin: `frames` views from face-on to edge-on and back, side by side in one strip."""
+    import numpy as np
+    paths = []
+    for i in range(frames):
+        sc = K.reset_scene(res=size, samples=48)
+        gold = K.plastic('cgold', '#ffcf3a', rough=0.2, metal=0.9, coat=0.6)
+        K.setin(K.bsdf_of(gold), 'Emission Color', K.srgb('#ffae00')); K.setin(K.bsdf_of(gold), 'Emission Strength', 0.25)
+        bpy.ops.mesh.primitive_cylinder_add(radius=0.8, depth=0.14, vertices=64, location=(0, 0, 0), rotation=(math.radians(90), 0, 0))
+        c = bpy.context.active_object; c.data.materials.append(gold)
+        bv = c.modifiers.new('b', 'BEVEL'); bv.width = 0.05; bv.segments = 4
+        rim = K.plastic('crim', '#e09a1e', rough=0.25, metal=0.9, coat=0.4)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.66, minor_radius=0.04, major_segments=64, minor_segments=10, location=(0, -0.07, 0), rotation=(math.radians(90), 0, 0))
+        bpy.context.active_object.data.materials.append(rim)
+        star = K.candy('star', K.fillet([(x / 100, y / 100) for x, y in
+                                          [(math.cos(-math.pi / 2 + k * math.pi / 4) * (40 if k % 2 == 0 else 13),
+                                            math.sin(-math.pi / 2 + k * math.pi / 4) * (40 if k % 2 == 0 else 13)) for k in range(8)]], 0.02),
+                       rim, depth=0.02, bevel=0.02, loc=(0, -0.08, 0))
+        root = bpy.data.objects.new('root', None); sc.collection.objects.link(root)
+        for o in (c, star) + tuple(o for o in sc.objects if o.name.startswith('Torus')):
+            o.parent = root
+        root.rotation_euler = (0, 0, math.radians(i / frames * 180))
+        sc.camera.location = (0, -8, 0); sc.camera.rotation_euler = (math.radians(90), 0, 0); sc.camera.data.ortho_scale = 2.0
+        p = os.path.join(OUT, f'_coin{i}.png'); K.render(p); K.outline(p, px=4, fit=False); paths.append(p)
+    strip = np.zeros((size, size * frames, 4), dtype=np.float32)
+    for i, p in enumerate(paths):
+        im = bpy.data.images.load(p); a = np.array(im.pixels[:], dtype=np.float32).reshape(size, size, 4)
+        strip[:, i * size:(i + 1) * size] = a; bpy.data.images.remove(im); os.remove(p)
+    o = bpy.data.images.new('strip', size * frames, size, alpha=True); o.pixels[:] = strip.ravel().tolist()
+    o.filepath_raw = out_path; o.file_format = 'PNG'; o.save()
+
+
+SCREENS = {'jar': (jar_front, 'jar-front'), 'jar-gold': (lambda: jar_front(True), 'jar-front-gold'),
+           'shelf': (shelf_plank, 'intro-shelf'), 'tag': (tag_paper, 'tag-paper'), 'tag-purple': (lambda: tag_paper(True), 'tag-paper-purple'),
+           'medal': (medal_bezel, 'medal-bezel'), 'medal-glass': (medal_glass, 'medal-glass'), 'flask': (flask_glass, 'flask-glass')}
+
 PIECES = {'board': (board, 'notes-board', 3),
           'frame': (slot_frame, 'slot-frame', 4), 'plank': (plank, 'plank', 3),
           'badge-gold': (lambda: badge('#ffb21a'), 'badge-gold', 3), 'badge-pink': (lambda: badge('#ff4f9e'), 'badge-pink', 3),
           'badge-purple': (lambda: badge('#a35cff'), 'badge-purple', 3), 'clip': (clip, 'notes-clip', 3), 'paper': (paper, 'notes-paper', 2),
           'rail': (rail, 'rail-bar', 4), 'gauge': (gauge, 'rail-gauge', 4), 'glass': (glasstube, 'rail-glass', 0),
           'cap': (cap, 'rail-cap', 3)}
+if 'coins' in WHAT:
+    coin_strip(os.path.join(OUT, 'coin-strip.png'))
+    print('RENDERED coin-strip')
+    WHAT = [w for w in WHAT if w != 'coins']
+INK = {'jar': 3, 'jar-gold': 3, 'shelf': 2, 'tag': 3, 'tag-purple': 3, 'medal': 4, 'medal-glass': 0, 'flask': 4}
 for what in WHAT:
+    if what in SCREENS:
+        # exact boxes (no crop): CSS places each image on its element
+        fn, name = SCREENS[what]
+        fn()
+        path = os.path.join(OUT, name + '.png')
+        K.render(path)
+        if INK[what]:
+            K.outline(path, px=INK[what] * PX, fit=False)
+        print('RENDERED', name)
+        continue
     fn, name, ink = PIECES[what]
     fn()
     path = os.path.join(OUT, name + '.png')

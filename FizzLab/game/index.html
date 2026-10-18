@@ -264,6 +264,8 @@ body.fs #meter{transform:none;opacity:1}
 @keyframes tense{25%{transform:translate(1px,-1px)}75%{transform:translate(-1px,1px)}}
 
 #fx{position:absolute;left:0;top:0;width:1280px;height:780px;z-index:20;pointer-events:none}
+/* big win and bonus total: coins and stars fly over the medal screen (it used to hide them) */
+body.fxTop #fx{z-index:60}
 .float{position:absolute;z-index:25;pointer-events:none;font-family:var(--display);font-size:40px;white-space:nowrap;transform:translate(-50%,-50%)}
 .flyorb{position:absolute;left:0;top:0;z-index:30;width:110px;height:110px;pointer-events:none}
 .flyorb img{width:98px;height:98px;margin:6px}
@@ -828,6 +830,23 @@ body.portrait #intro .spec.hid{order:9}
 .bulb .num{position:absolute;inset:0;display:grid;place-items:center;align-content:center;z-index:2}
 .bulb .num span{font-family:var(--display);font-size:118px;line-height:.85;color:#fff}
 .bulb .num small{font-family:var(--display);font-size:26px;color:#ffe066;margin-top:4px}
+/* overlay screens, rendered pieces (art/blender/render_ui.py jar / shelf / tag / medal / flask).
+   Each image sits exactly on its element; liquids, numbers and text stay live underneath or on top. */
+.jar .lid,.jar .sheen{display:none}
+.jar .glass{border-color:transparent}
+.jar::after{content:"";position:absolute;inset:-8px;z-index:3;pointer-events:none;background:url(assets/ui/jar-front.png) 0 0/100% 100% no-repeat}
+.spec.hid .jar::after{background-image:url(assets/ui/jar-front-gold.png)}
+#intro .shelf::after{border:0;border-radius:0;height:26px;background:url(assets/ui/intro-shelf.png) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
+.tag{border-color:transparent;background:url(assets/ui/tag-paper.png) center/100% 100% no-repeat}
+.spec.hid .tag{background:url(assets/ui/tag-paper-purple.png) center/100% 100% no-repeat}
+.ringM .bez{inset:-10px;border:0;background:url(assets/ui/medal-bezel.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 0 rgba(0,0,0,.45)) drop-shadow(0 0 40px rgba(255,207,46,.35))}
+.ringM .rv{display:none}
+.ringM .disc{border-color:transparent}
+.ringM .disc::after{content:"";position:absolute;inset:-4px;z-index:1;pointer-events:none;background:url(assets/ui/medal-glass.png) center/100% 100% no-repeat}
+.bulb .neck{display:none}
+.bulb .glass{border-color:transparent}
+.bulb::after{content:"";position:absolute;left:-6px;top:-58px;width:262px;height:314px;z-index:1;pointer-events:none;background:url(assets/ui/flask-glass.png) 0 0/100% 100% no-repeat}
+.bulb .num{z-index:2}
 .p2 .scats{position:absolute;left:50%;top:186px;transform:translateX(-50%);display:flex;gap:2px;height:auto;z-index:3;align-items:flex-end}
 .p2 .scats img{width:76px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
 .p2 .scats img:nth-child(odd){margin-bottom:8px}
@@ -1758,7 +1777,9 @@ function popFx(x,y,col,src){
   shards(x,y,src,4);
   for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-26,26),y:y+rnd(-26,26),life:0,max:rnd(16,24),r:rnd(8,13)});
 }
-function coins(n,x=640,y=420){for(let i=0;i<n;i++)P.push({t:'coin',x:x+rnd(-60,60),y,vx:rnd(-7,7),vy:rnd(-17,-9),g:.42,life:0,max:rnd(70,100),r:rnd(9,14),spin:rnd(0,6)})}
+// coins: a rendered gold coin spinning through 8 frames (art/blender/render_ui.py coins)
+const COIN=Object.assign(new Image(),{src:'assets/ui/coin-strip.png'});
+function coins(n,x=640,y=420){for(let i=0;i<n;i++)P.push({t:'coin',x:x+rnd(-60,60),y,vx:rnd(-7,7),vy:rnd(-17,-9),g:.42,life:0,max:rnd(70,100),r:rnd(12,19),spin:rnd(0,6)})}
 function astars(n,x=640,y=390){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=rnd(3,11);P.push({t:'astar',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.04,life:0,max:rnd(50,80),r:rnd(6,14)})}}
 function star4(x,y,r){ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.22,y-r*.22);ctx.lineTo(x+r,y);ctx.lineTo(x+r*.22,y+r*.22);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.22,y+r*.22);ctx.lineTo(x-r,y);ctx.lineTo(x-r*.22,y-r*.22);ctx.closePath()}
 function tick(){
@@ -1785,7 +1806,9 @@ function tick(){
       ctx.beginPath();for(let i=0;i<24;i++){const rr=i%2?R*.6:R,an=i/24*Math.PI*2;ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}ctx.closePath();
       ctx.fillStyle=p.col;ctx.strokeStyle=O;ctx.lineWidth=4;ctx.lineJoin='round';ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,R*.4,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
     else if(p.t==='img'){if(p.im.complete&&p.im.naturalWidth){p.ang+=p.spin*k;ctx.globalAlpha=Math.min(1,a*2.2);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ang);const r=p.r*(1-f*.35);ctx.drawImage(p.im,-r/2,-r/2,r,r);ctx.restore()}}
-    else if(p.t==='coin'){p.spin+=.25*k;ctx.globalAlpha=Math.min(1,a*3);const w=Math.abs(Math.cos(p.spin))*p.r+1.5;ctx.fillStyle='#ffcf2e';ctx.strokeStyle=O;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(p.x,p.y,w,p.r,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.ellipse(p.x-w*.25,p.y-p.r*.3,w*.3,p.r*.3,0,0,7);ctx.fill()}
+    else if(p.t==='coin'){p.spin+=.25*k;ctx.globalAlpha=Math.min(1,a*3);
+      if(COIN.complete&&COIN.naturalWidth){const fr=Math.floor((((p.spin%Math.PI)+Math.PI)%Math.PI)/Math.PI*8)%8,R=p.r*1.2;ctx.drawImage(COIN,fr*96,0,96,96,p.x-R,p.y-R,R*2,R*2)}
+      else{const w=Math.abs(Math.cos(p.spin))*p.r+1.5;ctx.fillStyle='#ffcf2e';ctx.strokeStyle=O;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(p.x,p.y,w,p.r,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.ellipse(p.x-w*.25,p.y-p.r*.3,w*.3,p.r*.3,0,0,7);ctx.fill()}}
     ctx.globalAlpha=1;
   }
   requestAnimationFrame(tick);
@@ -2153,7 +2176,7 @@ async function bigWin(u){docCheer();
   const setTier=i=>{tier=i;setLw(title.firstElementChild,TW[i][0],TW[i][1]);title.classList.remove('swap');void title.offsetWidth;title.classList.add('swap');
     stars.forEach((s,j)=>s.classList.toggle('on',j<=i));ov.classList.remove('shake');void ov.offsetWidth;ov.classList.add('shake');astars(26);coins(24,640,520);sfx.level()};
   stars.forEach(s=>s.classList.remove('on'));fitAmt(amt,fmt(0));liq.style.transition='none';liq.style.height='0';void liq.offsetWidth;liq.style.transition='';
-  playOv(ov);setTier(0);sfx.bigWin();
+  playOv(ov);document.body.classList.add('fxTop');setTier(0);sfx.bigWin();
   const dur=1600+Math.min(3,Math.floor(x/50))*900;
   setTimeout(()=>liq.style.height=Math.min(42,18+x/6)+'%',100);
   const ci=setInterval(()=>{sfx.coin();coins(3,640,600);astars(2)},170);
@@ -2164,7 +2187,7 @@ async function bigWin(u){docCheer();
   fitAmt(amt,fmt(money(u)));for(let i=2;i>tier;i--)if(x>=TW[i][2]){setTier(i);break}
   clearInterval(ci);offSkip();
   await waitTap(2200*speed());
-  await hideOv(ov);
+  document.body.classList.remove('fxTop');await hideOv(ov);
 }
 async function spinCelebrate(u){
   if(u<=0)return;
@@ -2178,7 +2201,7 @@ async function bonusTotal(u,kind,capped){
   setLw($('#sumTitle').firstElementChild,capped?T('win.max'):KIND[kind].name,capped?'gold':KIND[kind].cls);
   $('#sumRib').textContent=capped?T('win.reached',{x:(E.WINCAP/100).toLocaleString('en-US')}):T('win.total');ring.querySelector('.lbl2').textContent=T('win.youWon');
   fitAmt(amt,fmt(0));go.hidden=true;liq.style.transition='none';liq.style.height='0';void liq.offsetWidth;liq.style.transition='';
-  $('#sumHint').hidden=true;playOv(ov);
+  $('#sumHint').hidden=true;playOv(ov);document.body.classList.add('fxTop');
   let skip=false;const offSkip=onAnyTap(()=>skip=true,0);
   await sleep(650);
   setTimeout(()=>liq.style.height=Math.min(42,16+u/100/6)+'%',50);
@@ -2190,7 +2213,7 @@ async function bonusTotal(u,kind,capped){
   go.hidden=false;go.style.animation='sqIn .5s cubic-bezier(.3,1.6,.5,1)';
   $('#sumHint').hidden=false;
   await waitTap(state.auto?2500*speed():0);sfx.click();
-  await hideOv(ov);
+  document.body.classList.remove('fxTop');await hideOv(ov);
 }
 
 // ---------- free spins ----------
