@@ -60,31 +60,31 @@ Stage 0 orb'ları 2–10×'dir.
 
 | Mod | Maliyet | RTP | İsabet | Max win (25.000×) olasılığı |
 |---|---:|---:|---:|---:|
-| Base | 1× | %96,50 | 1/4,85 | 1/4.499.877 |
-| Catalyst | 3× | %96,50 | 1/4,89 | 1/3.000.100 |
-| Mystery Bonus | 750× | %96,50 | 1/1,13 | 1/3.426 |
-| Orb Storm | 150× | %96,50 | 1/1,05 | 1/54.347 |
-| Lab Bonus | 250× | %96,50 | 1/1,01 | 1/21.144 |
-| Super Lab Bonus | 500× | %96,50 | 1/1,02 | 1/4.936 |
+| Base | 1× | %96,15 | 1/2,36 | 1/4.500.572 |
+| Catalyst | 3× | %96,15 | 1/2,39 | 1/121.209 |
+| Mystery Bonus | 500× | %96,15 | 1/1,67 | 1/6.764 |
+| Orb Storm | 125× | %96,15 | 1/1,01 | 1/86.377 |
+| Lab Bonus | 100× | %96,15 | 1/1,00 | 1/59.391 |
+| Super Lab Bonus | 500× | %96,15 | 1/1,00 | 1/8.880 |
 
 **Bonus ortalamaları (temel bahsin katı):**
-- Lab 241,25×.
-- Super 482,50×.
-- Mystery içinde Lab 224,5×, Super 480,5×, **Hidden 1.459,1×**. Hidden, Super'ın ~3 katı ödüyor.
+- Lab 96,15×.
+- Super 480,75×.
+- Mystery içinde Lab 99,1×, Super 518,4×, **Hidden 3.688,1×**. Hidden, Super'ın ~7,1 katı ödüyor.
 
 Mystery sonuçları tam olarak yayınlandığı gibi: %10 boş, %20 Lab, %35 Super, %35 Hidden.
 
 **Doğal RTP'ler ve eğme:**
-- Doğal (ağırlıksız) RTP'ler %90–100 arasında.
-- Ağırlık eğmesi küçük, |λ| ≤ 0,13. Codex sürümünde bu sapma %72–513 idi.
+- Doğal (ağırlıksız) RTP'ler %88,4–110,2 arasında.
+- Ağırlık eğmesi küçük, |λ| ≤ 0,05. Codex sürümünde bu sapma %72–513 idi.
 
 **Risk göstergeleri:**
 - Base std sapması 19,6 (≥0,6).
 - Catalyst ETL>40× 0,769 (<0,8).
 - Max ödeme 25.000× (≤1.000.000×).
-- En yüksek maliyet 750× (≤50.000×).
+- En yüksek maliyet 500× (≤50.000×).
 
-Kaynaklar: [math/report.json](math/report.json) ve bağımsız doğrulama [math/validation.json](math/validation.json). Doğrulama 600.036 book/CSV satırını tek tek okudu; RTP CSV'den %96,499958–96,500016 çıktı. Sonuç: **All checks passed.**
+Kaynaklar: [math/report.json](math/report.json) ve bağımsız doğrulama [math/validation.json](math/validation.json). Doğrulama 600.036 book/CSV satırını tek tek okudu; RTP CSV'den %96,149927–96,150008 çıktı. Book/CSV/motor eşleşmesi bütün modlarda tamam. Sonuç: **Some checks failed**: base oyunda tetiklenen Super bonusların %55,4'ü stage geçiyor (kural: %50'nin altı, `stagesMostlyNotCleared`).
 
 ## 4. Studio'ya yükleme sırası
 

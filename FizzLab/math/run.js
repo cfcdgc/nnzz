@@ -21,7 +21,7 @@ const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] :
 const SIMS = +opt('--sims', 100000);
 const ONLY = opt('--modes', null);
 const BOOKS = !args.includes('--no-books');
-const TARGET_RTP = 0.965;             // Stake critical test: every mode 96.0%–96.7%
+const TARGET_RTP = 0.9615;             // Stake critical test: every mode 96.0%–96.7%
 const CAP_ROUNDS = 6;                 // forced max-win rounds kept per mode
 // extra probability given to the forced max-win rounds, by mode. Natural max wins (mostly Golden Orb
 // ignitions) are already inside the simulated rounds; base is set near its natural ignition rate.

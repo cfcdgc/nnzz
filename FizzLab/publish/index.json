@@ -14,19 +14,19 @@
     },
     {
       "name": "mystery",
-      "cost": 750,
+      "cost": 500,
       "events": "books_mystery.jsonl.zst",
       "weights": "lookUpTable_mystery_0.csv"
     },
     {
       "name": "storm",
-      "cost": 150,
+      "cost": 125,
       "events": "books_storm.jsonl.zst",
       "weights": "lookUpTable_storm_0.csv"
     },
     {
       "name": "lab",
-      "cost": 250,
+      "cost": 100,
       "events": "books_lab.jsonl.zst",
       "weights": "lookUpTable_lab_0.csv"
     },

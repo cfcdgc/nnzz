@@ -43,6 +43,19 @@ html{overflow:hidden}
 #wrap{position:relative;width:100%;height:100%;overflow:hidden}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:780px;transform:translate(-50%,-50%) scale(var(--s,1));transform-origin:center;overflow:hidden;border-radius:18px;background:#241b45}
 #bg{position:absolute;inset:0;z-index:0}
+/* the lab scientist: stands on the counter left of the slot; sways while idle, hops on big wins and bonuses */
+#doc{position:absolute;left:8px;top:280px;width:268px;height:auto;z-index:1;pointer-events:none;user-select:none;transform-origin:50% 100%;
+  animation:docIdle 4.6s ease-in-out infinite;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45))}
+#docShadow{position:absolute;left:30px;top:684px;width:220px;height:30px;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent)}
+@keyframes docIdle{0%,100%{transform:rotate(0) scaleY(1)}50%{transform:rotate(-1.2deg) scaleY(1.012)}}
+#doc.cheer{animation:docCheer .95s cubic-bezier(.3,1.5,.5,1),docIdle 4.6s ease-in-out .95s infinite}
+@keyframes docCheer{0%{transform:none}30%{transform:translateY(-30px) rotate(-3deg) scale(1.04)}62%{transform:translateY(0) scale(1.03,.94)}80%{transform:translateY(-6px)}100%{transform:none}}
+body.portrait #doc,body.portrait #docShadow{display:none}
+/* phones: the portrait lab plate (art/blender/render_bg.py portrait), stage px 0..780 x -80..1430 */
+#bgP{display:none;position:absolute;left:0;top:-80px;width:780px;height:1510px;z-index:0;pointer-events:none;user-select:none;
+  -webkit-mask:linear-gradient(transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(transparent,#000 4%,#000 96%,transparent)}
+body.portrait #bgP{display:block}
+@media (prefers-reduced-motion:reduce){#doc,#doc.cheer{animation:none}}
 #fsTint{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .8s;
   background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(140,255,70,.22),transparent 70%),linear-gradient(rgba(40,120,60,.15),rgba(10,40,20,.25))}
 body.fs #fsTint{opacity:1}
@@ -81,7 +94,9 @@ button{font:inherit}
 .ib.super{background:linear-gradient(#ff8fc4,#e2338a);color:#fff;opacity:1}
 .ib:disabled{opacity:.4;cursor:default}
 .ib:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.35)}
-.fld{display:grid;line-height:1.05;min-width:0}
+.fld{display:grid;grid-template-columns:minmax(0,1fr);line-height:1.05;min-width:0}
+#bar .fld b{overflow:hidden}
+
 .fld small{font-weight:800;font-size:11px;letter-spacing:1.5px;color:#b9a8dc;display:flex;align-items:center;gap:6px}
 .fld b{font-family:var(--display);font-weight:400;font-size:24px;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
 .betc{display:flex;align-items:center;gap:7px}
@@ -118,6 +133,11 @@ body.fs .baseOnly{display:none!important}
 .lw span{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lw.a{font-size:104px;--g:linear-gradient(#f6ff9a 10%,#9dff46 45%,#26a843 95%)}
 .lw.b{font-size:86px;margin-left:58px;--g:linear-gradient(#ffd0ec 10%,#ff5fa8 50%,#a01b6a 95%)}
+/* logo words are 3D renders (art/blender/render_logo.py); the CSS ink stroke is baked into the image */
+.lw.lwimg::before{display:none}
+.lw.lwimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 0 rgba(42,20,53,.9))}
+#logo .lw.a.lwimg{width:238px}#logo .lw.b.lwimg{width:172px;margin-top:-4px}
+#loadLogo .lw.a.lwimg{width:344px}#loadLogo .lw.b.lwimg{width:248px;margin-top:-6px}
 #logo .flask{position:absolute;width:86px;left:-6px;top:118px;transform:rotate(-12deg);filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:rotate(-6deg) translateY(-6px)}}
 
@@ -155,6 +175,7 @@ body.fs .baseOnly{display:none!important}
   background:linear-gradient(#5b4580,#33244f);box-shadow:0 5px 0 rgba(0,0,0,.35),inset 0 3px 0 rgba(255,255,255,.18);display:grid;place-items:center}
 #plankVal{font-family:var(--display);font-size:36px;color:#ffe066;line-height:1}
 #plankVal.idle{font-size:22px;color:#cbb8ff;letter-spacing:1px}
+#plankVal.eq{font-size:30px;color:#fff;white-space:nowrap}
 #plankMult{position:absolute;right:-34px;top:-20px;font-family:var(--display);font-size:34px;color:#fff;transform:rotate(10deg) scale(0);transition:transform .25s cubic-bezier(.3,1.8,.5,1)}
 #plankMult.on{transform:rotate(10deg) scale(1)}
 
@@ -162,9 +183,13 @@ body.fs .baseOnly{display:none!important}
 .sym img{position:absolute;left:6px;top:6px;width:98px;height:98px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35));transition:filter .25s}
 .s-L1{--gl:#ffd23f}.s-L2{--gl:#4cc3ff}.s-L3{--gl:#7cf05a}.s-L4{--gl:#ff6fb5}.s-L5{--gl:#ff9a3c}.s-L6{--gl:#3fe0cf}
 .s-H1{--gl:#c27bff}.s-H2{--gl:#ff5a4b}.s-H3{--gl:#b4ff3e}.s-H4{--gl:#ffd23f}.s-S{--gl:#9dff46}.s-B{--gl:#fff}
-.sym.win img{animation:wob .55s ease-in-out infinite!important;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 14px var(--gl)) drop-shadow(0 0 22px var(--gl))}
+.sym.win img{animation:wob .55s ease-in-out infinite!important;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px var(--gl))}
 @keyframes wob{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.13) rotate(-5deg)}65%{transform:scale(1.08) rotate(4deg)}}
-#grid.dim .sym:not(.win) img{filter:brightness(.4) saturate(.5)}
+/* the dim goes on the cell, not on its img: on animated imgs (the swaying flask and atom) Chrome sometimes
+   kept the dim painted after it was removed, so those symbols stayed grey */
+/* #grid.dim .sym:not(.win) img{filter:brightness(.4) saturate(.5)} */
+.sym{transition:filter .25s}
+#grid.dim .sym:not(.win){filter:brightness(.58) saturate(.7)}
 .badge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%) rotate(-5deg);font-family:var(--display);font-size:24px;color:var(--pink);letter-spacing:.5px;pointer-events:none}
 .mult{position:absolute;left:0;right:0;top:40px;text-align:center;font-family:var(--display);font-size:31px;color:#fff;pointer-events:none}
 .s-B img{animation:fizz 1.6s ease-in-out infinite}
@@ -403,9 +428,22 @@ body.fs #meter{transform:none;opacity:1}
 .rules p{margin:0}
 #info .bm-close{right:24px;top:22px}
 
-#autoPop{position:absolute;left:560px;top:604px;z-index:12;padding:12px 14px;display:grid;gap:8px}
-#autoPop .opts{display:flex;gap:8px}
+#autoPop{position:absolute;left:540px;top:356px;z-index:12;padding:14px 16px;display:grid;gap:10px;width:330px;box-sizing:border-box}
+#autoPop .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#autoPop .aw-btn.sel{background:var(--goo);color:var(--ink);box-shadow:0 0 0 3px var(--aw-gold)}
+#autoPop .asep{height:2px;border-radius:2px;background:rgba(255,255,255,.1);margin:2px 0}
+#autoPop .aswitch{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:700;font-size:13px;color:var(--cream)}
+#autoPop .aswitch input{position:absolute;opacity:0;width:0;height:0}
+#autoPop .aswitch .track{position:relative;flex:none;width:50px;height:28px;border-radius:14px;border:3px solid var(--ink);background:#4d3a74;box-sizing:border-box;transition:background .2s}
+#autoPop .aswitch .track i{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;border:2px solid var(--ink);box-sizing:border-box;transition:left .2s}
+#autoPop .aswitch input:checked+.track{background:var(--goo)}
+#autoPop .aswitch input:checked+.track i{left:24px}
+#autoPop .aswitch input:focus-visible+.track{outline:2px solid var(--aw-gold)}
+#autoPop #autoGo{font-size:18px;padding:10px;margin-top:2px}
+#autoPop #autoGo:disabled{opacity:.45;cursor:default}
 #autoPop .aw-btn{padding:9px 14px;font-size:14px}
+/* the infinity sign is small in the display font */
+#autoPop .aw-btn[data-n="inf"]{font-size:26px;line-height:14px}
 
 
 /* ================= splash + loader ================= */
@@ -519,6 +557,14 @@ body.fs .med.done .ck{display:grid}
   display:grid;place-items:center;text-align:center;line-height:1}
 #rcap b{font-family:var(--display);font-weight:400;font-size:20px;color:#fff;white-space:nowrap}
 #rcap small{font-weight:800;font-size:8.5px;letter-spacing:1.3px;color:#c6ff6a;white-space:nowrap}
+/* Fizz Rail art: rendered brass housing, porthole gauge, glass tube and plaque (art/blender/render_ui.py).
+   Borders stay (transparent) so every child keeps its exact position. */
+#rail{border-color:transparent;background:url(assets/ui/rail-bar.png) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#rail .bolt{display:none}
+#gauge{border-color:transparent;background:url(assets/ui/rail-gauge.png) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+#gauge .face{border-color:transparent;background:none;box-shadow:none}
+#glass .sheen{inset:0;left:0;right:0;top:0;height:auto;border-radius:0;background:url(assets/ui/rail-glass.png) center/100% 100% no-repeat}
+#rcap{border-color:transparent;background:url(assets/ui/rail-cap.png) center/100% 100% no-repeat border-box}
 
 /* ---- buy feature badge ---- */
 #buy{left:56px;top:262px;width:176px;height:176px;border-radius:50%}
@@ -733,6 +779,33 @@ body:not(.fs) #rliq{width:0!important}
 .tag p b{color:#d0187a}
 #intro .foot{display:grid;justify-items:center;gap:16px;margin-top:22px}
 #intro .go{font-size:32px;padding:12px 56px}
+/* five jars on the shelf; the Hidden Lab jar in the middle is bigger, locked and glowing */
+#intro .shelf{gap:10px}
+#intro .head{margin-bottom:46px}
+.spec{width:230px}
+.tag{width:216px;padding:12px 12px}
+.spec.hid{z-index:2}
+.spec.hid .jar{transform:scale(1.12);transform-origin:50% 100%}
+.spec.hid .jar::before{content:"";position:absolute;inset:-46px -40px -20px;border-radius:50%;z-index:0;
+  background:radial-gradient(closest-side,rgba(190,120,255,.6),rgba(190,120,255,0));animation:hidPulse 2.6s ease-in-out infinite}
+@keyframes hidPulse{50%{opacity:.45;transform:scale(.92)}}
+.spec.hid .jar .lid{background:linear-gradient(#fff1b8,#e1a640 60%,#9a6018)}
+.spec.hid .jar .art img{width:104px}
+.spec.hid .tag{background:linear-gradient(#f6ecff,#dcc2ff);margin-top:4px}
+.spec.hid .tag h3{color:#4a1a8c}
+.spec.hid .tag p b{color:#8b2fd6}
+body.portrait #intro .spec.hid{order:9}
+/* Hidden Lab door in the background */
+#hidSign{font-family:var(--display);font-size:11px;letter-spacing:.5px;fill:#ffe9b0}
+#hidDoor .hglow{animation:hidGlow 3.2s ease-in-out infinite}
+@keyframes hidGlow{50%{opacity:.5}}
+#hidDoor .hleak{animation:hidGlow 2.2s ease-in-out infinite}
+#hidDoor .hl{fill:#3d2d63;transition:fill .25s}
+#hidDoor .hl.on{fill:#d9a8ff;filter:drop-shadow(0 0 6px #b56bff)}
+#hidDoor.all .hl{fill:#ffe066;filter:drop-shadow(0 0 8px #ffb300)}
+#hidLeaf{transform-box:fill-box;transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.3,1)}
+#hidDoor.open #hidLeaf{transform:scaleX(.12)}
+#hidDoor.open .hglow{animation:none;opacity:1}
 
 /* ================= v6: game popups without the box ================= */
 .p2{position:relative;display:grid;justify-items:center;gap:14px;text-align:center}
@@ -775,12 +848,20 @@ body:not(.fs) #rliq{width:0!important}
 #board .paper{position:relative;border-radius:6px;border:4px solid var(--ink);padding:12px 12px 10px 16px;
   background:repeating-linear-gradient(#fffaf0 0 25px,#d9e6f7 25px 27px),#fffaf0;background-position:0 30px}
 #board .paper::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#ff9fb4}
+/* Lab Notes: rendered clipboard, clip and paper (art/blender/render_ui.py); the text stays live on top */
+#board .clip{border:0;border-radius:0;background:url(assets/ui/notes-board.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
+#board .clip::before{border:0;border-radius:0;box-shadow:none;width:104px;height:54px;margin-left:-52px;top:-24px;background:url(assets/ui/notes-clip.png) center/contain no-repeat}
+#board .clip::after{display:none}
+#board .paper{border:0;border-radius:0;background:url(assets/ui/notes-paper.png) center/100% 100% no-repeat}
+#board .paper::before{left:11px;top:6px;bottom:6px;opacity:.8}
 #board h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink);letter-spacing:1px;opacity:1}
-#board ul{gap:7px}
-#board li{gap:8px;font-weight:800;font-size:13.5px;line-height:1.15;color:#3a2a4a}
-#board li img{width:36px}
+#board ul{gap:5px}
+#board li{gap:8px;font-weight:800;font-size:13px;line-height:1.12;color:#3a2a4a}
+#board li img{width:33px}
 #board li b{font-family:var(--display);font-weight:400;color:#d0187a;font-size:16px}
 #board li.gold b{color:#c27a00}
+#board li.hid b{color:#8b2fd6}
+#board li.hid b.nw{white-space:nowrap}
 #board .stamp{position:absolute;right:-8px;bottom:-12px;font-family:var(--display);font-size:15px;color:#d0187a;border:3px solid #d0187a;border-radius:8px;padding:0 6px;
   transform:rotate(-12deg);opacity:.85;background:rgba(255,250,240,.8)}
 
@@ -811,8 +892,17 @@ body:not(.fs) #rliq{width:0!important}
 #plankMult{right:-60px;top:-18px;width:78px;height:78px;display:grid;place-items:center;font-size:28px;color:#fff;z-index:4;
   background:radial-gradient(circle,#ffe8a0,#ff9f1a 60%,#d4580a);clip-path:polygon(50% 0,61% 22%,85% 15%,78% 39%,100% 50%,78% 61%,85% 85%,61% 78%,50% 100%,39% 78%,15% 85%,22% 61%,0 50%,22% 39%,15% 15%,39% 22%);
   text-shadow:0 2px 0 var(--ink),2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink)}
-#plankMult.big{background:radial-gradient(circle,#fff,#ff5fa8 55%,#a01b6a);font-size:30px}
-#plankMult.huge{background:radial-gradient(circle,#fff,#c27bff 50%,#5a1aa8);font-size:30px}
+/* the badge used to start at top:-18px and slid 13px under the Fizz Rail (z-index 6), whose edge and shadow
+   clipped and greyed its top; it now sits fully below the rail */
+#plankMult{top:2px;right:-54px}
+/* the star shape lives on a layer behind the text: clipping the badge itself also cut the digits of a wide
+   value such as x83 at the star's points */
+#plankMult{clip-path:none;background:none;white-space:nowrap}
+#plankMult::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#ffe8a0,#ff9f1a 60%,#d4580a);
+  clip-path:polygon(50% 0,61% 22%,85% 15%,78% 39%,100% 50%,78% 61%,85% 85%,61% 78%,50% 100%,39% 78%,15% 85%,22% 61%,0 50%,22% 39%,15% 15%,39% 22%)}
+#plankMult.big,#plankMult.huge{font-size:30px}
+#plankMult.big::before{background:radial-gradient(circle,#fff,#ff5fa8 55%,#a01b6a)}
+#plankMult.huge::before{background:radial-gradient(circle,#fff,#c27bff 50%,#5a1aa8)}
 #plankMult.tick{animation:multTick .3s cubic-bezier(.3,1.8,.5,1)}
 @keyframes multTick{40%{transform:rotate(10deg) scale(1.35)}}
 #plankMult.slamM{animation:multSlam .7s cubic-bezier(.3,1.8,.5,1)}
@@ -855,6 +945,12 @@ body{padding:0;touch-action:manipulation}
     linear-gradient(transparent calc(var(--ey) + var(--floorY) - 2px),#2a1435 0 calc(var(--ey) + var(--floorY) + 2px),#1a1024 0),
     repeating-linear-gradient(rgba(255,255,255,.05) 0 2px,transparent 2px 23px),
     linear-gradient(#30245a var(--ey),#140f2a calc(var(--ey) + var(--sh,780px)))}
+/* wide screens: the rendered lab wall (art/blender/render_bg.py tile) repeats around the stage, in brick phase with the plate.
+   It spans stage y -200..1000; the CSS wall above stays as the far fallback. */
+#world::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ey) - 200px);height:1200px;
+  background:url(assets/bg/lab-wall-tile.jpg) 0 0/384px 1200px repeat-x;
+  -webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+body.portrait #world::before{display:none}
 .ov,#splash,#loader{left:calc(-1 * var(--ex));right:calc(-1 * var(--ex));top:calc(-1 * var(--ey));bottom:calc(-1 * var(--ey))}
 #buyMenu{padding-top:calc(var(--ey) + 36px)}
 #buyMenu>.bm-close{right:calc(var(--ex) + 28px);top:calc(var(--ey) + 26px)}
@@ -892,7 +988,16 @@ body.portrait #spin{left:333px;top:962px}
 body.portrait #buy{left:84px;top:964px}
 body.portrait #featBtn{left:600px;top:980px}
 body.portrait #bar{left:30px;top:1110px;width:720px;padding:0 20px 0 18px}
-body.portrait #autoPop{left:260px;top:1010px}
+/* phones: the bar is drawn bigger so its text stays readable once the portrait stage is scaled down */
+body.portrait #bar{height:100px;gap:14px;border-radius:22px}
+body.portrait #bar .ib{width:60px;height:60px;border-radius:16px}
+body.portrait #bar .ib svg{width:30px;height:30px}
+body.portrait #bar .vsep{height:54px}
+body.portrait #bar .fld small{font-size:16px;letter-spacing:1.2px}
+body.portrait #bar .fld b{font-size:32px}
+body.portrait #bar .arrow{width:40px;height:40px;font-size:24px;border-radius:11px}
+body.portrait #bar .chip{font-size:14px;line-height:20px}
+body.portrait #autoPop{left:150px;top:560px;scale:1.45;transform-origin:0 0}
 body.portrait #volPop{left:40px;top:908px}
 body.portrait #betPop{left:80px;top:470px}
 body.portrait #jur{left:30px;top:40px}
@@ -994,9 +1099,35 @@ body.fs #rail .rw.won{background:radial-gradient(circle at 40% 30%,#efffc4,#9dff
 body.fs .seg{padding:0 19px 0 17px;box-sizing:border-box;gap:3px}
 body.fs .seg img{width:19px;height:19px}
 body.fs .seg b{font-size:16px}
+/* five chambers: labels sit between the +FS medallions (no orb icons, they no longer fit); the top-stage chamber reads in gold */
+body.fs .seg{padding:0 22px;gap:2px}
+body.fs .seg img{display:none}
+body.fs .seg b{font-size:12px}
+body.fs .seg.top{padding:0 4px 0 22px}
+body.fs .seg.top b{color:#ffe066}
+body.fs .seg.top.locked b{color:#b99a4a}
 body.fs .seg .cnt{left:0;right:2px;bottom:1px;text-align:center;font-size:9px}
+/* the stage counter reads at phone size: bigger and outlined (was 9px) */
+body.fs .seg .cnt{font-family:var(--display);font-weight:400;font-size:16px;line-height:16px;bottom:2px;
+  text-shadow:0 2px 0 var(--ink),1.5px 1.5px 0 var(--ink),-1.5px 1.5px 0 var(--ink),1.5px -1.5px 0 var(--ink),-1.5px -1.5px 0 var(--ink)}
+body.fs .seg.cur{padding-bottom:12px}
+body.fs .seg.cur b{font-size:15px}
+body.fs .seg.cur:not(.nolab) .cnt{font-size:12px;line-height:12px}
 body.fs .seg.cur{padding-bottom:7px}
+/* Hidden Lab chambers carry no orb range: the counter sits in the middle, bigger */
+body.fs .seg.cur.nolab{padding-bottom:0}
+body.fs .seg.cur.nolab .cnt{top:0;bottom:0;display:grid;place-items:center;font-size:21px;line-height:1}
+/* phones: the whole rail is drawn small, so the counter gets more room in the current chamber */
+body.portrait.fs .seg.cur{padding-bottom:15px}
+body.portrait.fs .seg.cur b{font-size:19px}
+body.portrait.fs .seg b{font-size:16px}
+body.portrait.fs .seg .cnt{font-size:16px;line-height:15px;bottom:1px}
+body.portrait.fs .seg.cur.nolab{padding-bottom:0}
+body.portrait.fs .seg.cur.nolab .cnt{font-size:27px}
+body.portrait.fs .seg.cur:not(.nolab) .cnt{font-size:16px;line-height:15px}
 #rcap.lab b{color:#ffe066;font-size:22px}
+#rcap.goal b{color:#ffe066;font-size:24px}
+#rcap.goal small{color:#ffb84a}
 #rcap.lab.locked b{color:#d9c8ff}
 #rcap.lab.locked small{color:#ffb84a}
 #rcap.bump{animation:bump .5s cubic-bezier(.3,1.8,.5,1)}
@@ -1038,14 +1169,22 @@ body.fs #rail .rw.near{animation:rwPulse .5s ease-in-out infinite}
 @keyframes sTag{50%{transform:translateX(-50%) rotate(-5deg) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.s-S .srays,.s-S .shalo,.s-S img,.s-S .sbub,.s-S .sbadge{animation:none!important}}
 /* build-up before a burst or an orb flight */
-.sym.charge img{animation:chargeUp .35s ease-in-out infinite alternate!important;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 20px var(--gl,#fff)) drop-shadow(0 0 30px var(--tc,#fff))!important}
+.sym.charge img{animation:chargeUp .35s ease-in-out infinite alternate!important;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 10px var(--gl,#fff))!important}
+/* an orb that has flown to the multiplier leaves an empty, faintly glowing socket */
+.sym.spent img,.sym.spent .mult{opacity:.18;filter:grayscale(.7);transition:opacity .15s}
+.flyorb{position:absolute;left:0;top:0;width:100px;height:100px;z-index:31;pointer-events:none;will-change:transform}
+.flyorb img{position:absolute;left:5px;top:5px;width:90px;height:90px;filter:drop-shadow(0 0 8px var(--tc,#fff))}
+/* the total multiplier stamped in the middle of the board before it joins the win */
+.multStamp{position:absolute;z-index:32;left:0;top:0;font-family:var(--display);font-size:104px;line-height:1;color:var(--sc,#ffd23f);white-space:nowrap;pointer-events:none;
+  -webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:0 9px 0 var(--ink);will-change:transform}
 @keyframes chargeUp{to{transform:scale(1.14)}}
 /* bonus skip */
 #skipBtn{position:absolute;left:1046px;top:448px;z-index:9;display:none;padding:7px 18px 8px;border-radius:14px;border:4px solid var(--ink);cursor:pointer;
   font-family:var(--display);font-size:20px;letter-spacing:1px;color:#fff;background:linear-gradient(#6b5596,#3e2d61);box-shadow:0 4px 0 var(--ink)}
 #skipBtn:hover{filter:brightness(1.15)}#skipBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
 body.fs #skipBtn{display:block}body.skipping #skipBtn,body.replay #skipBtn{display:none}
-body.portrait #skipBtn{left:640px;top:240px}
+/* portrait: SKIP sits under the board, right of Spin (at 640/240 it covered the rail's max-win cap) */
+body.portrait #skipBtn{left:486px;top:1052px}
 #skipAsk{display:grid;place-items:center;background:rgba(14,8,24,.72);z-index:40}#skipAsk[hidden]{display:none}
 #skipAsk .box{width:420px;padding:26px 28px 22px;display:grid;justify-items:center;gap:12px;text-align:center}
 #skipAsk p{margin:0;font-weight:600;font-size:17px;color:#e3d8fb;line-height:1.4}
@@ -1067,6 +1206,8 @@ body.fs:not(.storm)[data-stage="4"] #frame{box-shadow:0 0 0 6px #ffd23fcc,0 0 60
 #stageTag{position:absolute;right:34px;top:-24px;z-index:4;padding:5px 12px;border-radius:14px;border:4px solid var(--ink);font-family:var(--display);font-size:22px;color:var(--ink);
   background:var(--sc,#c6ff6a);box-shadow:0 0 14px var(--sc,#c6ff6a);display:none}
 body.fs:not(.storm) #stageTag.show{display:block}
+/* the win plank (and its multiplier badge) sits above the STAGE tag, so the badge is never hidden under it */
+#plank{z-index:5}
 #stageTag.pop{animation:stagePop .9s cubic-bezier(.3,1.8,.5,1)}
 @keyframes stagePop{0%{transform:scale(.4) rotate(-10deg)}45%{transform:scale(1.6) rotate(6deg)}100%{transform:none}}
 #rail.surge{animation:railSurge .65s ease-in-out}
@@ -1083,61 +1224,31 @@ body.fs:not(.storm) #stageTag.show{display:block}
   <div id="world" aria-hidden="true"></div>
   <svg id="bg" viewBox="0 0 1280 780" width="1280" height="780" aria-hidden="true">
     <defs>
-      <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#30245a"/><stop offset="1" stop-color="#140f2a"/></linearGradient>
-      <pattern id="bricks" width="96" height="46" patternUnits="userSpaceOnUse"><path d="M0 1H96M0 24H96M32 1V24M80 24V46" stroke="#fff" stroke-opacity=".05" stroke-width="2" fill="none"/></pattern>
-      <radialGradient id="glow" cx=".5" cy=".7" r=".6"><stop offset="0" stop-color="#8cff4a" stop-opacity=".22"/><stop offset="1" stop-color="#8cff4a" stop-opacity="0"/></radialGradient>
-      <radialGradient id="lamp" cx=".5" cy="0" r=".7"><stop offset="0" stop-color="#ffcf6a" stop-opacity=".22"/><stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/></radialGradient>
       <linearGradient id="cu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb47a"/><stop offset=".45" stop-color="#c46a33"/><stop offset="1" stop-color="#6e3416"/></linearGradient>
       <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a5532"/><stop offset="1" stop-color="#4a2716"/></linearGradient>
-      <linearGradient id="gooBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ff6a"/><stop offset="1" stop-color="#1f8f36"/></linearGradient>
-      <clipPath id="bkClip"><path d="M98 548H146V606L214 734Q217 742 207 742H37Q27 742 30 734L98 606Z"/></clipPath>
     </defs>
-    <rect width="1280" height="780" fill="url(#wall)"/>
-    <rect width="1280" height="780" fill="url(#bricks)"/>
-    <rect width="1280" height="780" fill="url(#glow)"/>
-    <rect x="0" y="0" width="640" height="420" fill="url(#lamp)"/>
-    <rect x="-10" y="16" width="1300" height="24" fill="url(#cu)" stroke="#2a1435" stroke-width="4"/>
-    <g fill="url(#cu)" stroke="#2a1435" stroke-width="4"><rect x="150" y="10" width="28" height="36" rx="5"/><rect x="560" y="10" width="28" height="36" rx="5"/><rect x="1180" y="10" width="28" height="36" rx="5"/></g>
-    <circle cx="372" cy="46" r="5" fill="#9dff46" stroke="#2a1435" stroke-width="2.5"><animate attributeName="cy" values="44;44;70" keyTimes="0;.7;1" dur="3.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="3.2s" repeatCount="indefinite"/></circle>
-    <g transform="translate(0,-22)">
-      <rect x="-10" y="490" width="262" height="18" rx="4" fill="url(#wood)" stroke="#2a1435" stroke-width="4"/>
-      <path d="M40 508L40 532L64 508Z M200 508L200 532L176 508Z" fill="#4a2716" stroke="#2a1435" stroke-width="3" stroke-linejoin="round"/>
-      <g stroke="#2a1435" stroke-width="4" stroke-linejoin="round">
-        <rect x="22" y="420" width="42" height="70" rx="9" fill="#3fa9ff"/><rect x="34" y="400" width="18" height="22" fill="#cfe9ff"/><rect x="31" y="390" width="24" height="12" rx="3" fill="#c98a4f"/>
-        <circle cx="112" cy="460" r="30" fill="#ff5fa8"/><rect x="104" y="414" width="16" height="20" fill="#cfe9ff"/><rect x="101" y="404" width="22" height="12" rx="3" fill="#c98a4f"/>
-        <rect x="160" y="392" width="26" height="98" rx="11" fill="#ffd23f"/><rect x="164" y="380" width="18" height="14" rx="3" fill="#c98a4f"/>
-        <rect x="198" y="448" width="40" height="42" rx="7" fill="#8b4dff"/><rect x="194" y="440" width="48" height="10" rx="3" fill="#cdb6ff"/>
+    <!-- lab wall, pipe, shelf, bottles, flask and counter: one Blender render (art/blender/render_bg.py) -->
+    <image href="assets/bg/lab-plate.jpg" x="0" y="0" width="1280" height="780" preserveAspectRatio="none"/>
+    <!-- Hidden Lab door: its 5 lamps show the Bonus symbols on the grid in the base game; 5 open the door -->
+    <g id="hidDoor" transform="translate(1004,500)">
+      <defs>
+        <radialGradient id="hidGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#b56bff" stop-opacity=".55"/><stop offset="1" stop-color="#b56bff" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hidWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2366"/><stop offset=".5" stop-color="#4f2f86"/><stop offset="1" stop-color="#2e1b52"/></linearGradient>
+        <radialGradient id="hidWin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4dcff"/><stop offset=".45" stop-color="#b56bff"/><stop offset="1" stop-color="#4a1a8c"/></radialGradient>
+      </defs>
+      <ellipse class="hglow" cx="56" cy="110" rx="96" ry="130" fill="url(#hidGlow)"/>
+      <image href="assets/bg/door-frame.png" x="0" y="0" width="112" height="200" preserveAspectRatio="none"/>
+      <path d="M14 200V58A42 42 0 0 1 98 58V200Z" fill="#c88bff" stroke="#2a1435" stroke-width="4"/>
+      <g id="hidLeaf">
+        <image href="assets/bg/door-leaf.png" x="14" y="16" width="84" height="184" preserveAspectRatio="none"/>
+        <text id="hidSign" x="56" y="137" text-anchor="middle">HIDDEN LAB</text>
       </g>
-      <g stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55" fill="none"><path d="M30 432V470"/><path d="M95 446Q98 438 106 436"/><path d="M167 404V450"/><path d="M205 458V478"/></g>
-    </g>
-    <rect x="0" y="700" width="1280" height="80" fill="#1a1024"/>
-    <path d="M0 700H1280" stroke="#2a1435" stroke-width="4"/>
-    <g transform="translate(0,-44)">
-      <g clip-path="url(#bkClip)">
-        <rect x="20" y="548" width="210" height="200" fill="#cfe9ff" opacity=".14"/>
-        <path d="M20 660Q60 648 100 660T230 660V760H20Z" fill="url(#gooBg)"/>
-        <g fill="#fff" opacity=".7">
-          <circle cx="80" cy="730" r="5"><animate attributeName="cy" values="735;655" dur="2.2s" repeatCount="indefinite"/><animate attributeName="r" values="3;7" dur="2.2s" repeatCount="indefinite"/></circle>
-          <circle cx="130" cy="730" r="4"><animate attributeName="cy" values="735;660" dur="1.7s" begin=".6s" repeatCount="indefinite"/></circle>
-          <circle cx="168" cy="730" r="6"><animate attributeName="cy" values="735;662" dur="2.6s" begin="1.1s" repeatCount="indefinite"/></circle>
-        </g>
-      </g>
-      <path d="M98 548H146V606L214 734Q217 742 207 742H37Q27 742 30 734L98 606Z" fill="none" stroke="#2a1435" stroke-width="5" stroke-linejoin="round"/>
-      <rect x="92" y="538" width="60" height="14" rx="5" fill="#cfe9ff" stroke="#2a1435" stroke-width="4"/>
-      <path d="M58 700L96 624" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"/>
-      <g fill="#c6ff6a" opacity=".25">
-        <circle cx="122" cy="520" r="10"><animate attributeName="cy" values="530;440" dur="4s" repeatCount="indefinite"/><animate attributeName="r" values="8;26" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".35;0" dur="4s" repeatCount="indefinite"/></circle>
-        <circle cx="130" cy="520" r="10"><animate attributeName="cy" values="530;430" dur="4s" begin="2s" repeatCount="indefinite"/><animate attributeName="r" values="8;30" dur="4s" begin="2s" repeatCount="indefinite"/><animate attributeName="opacity" values=".35;0" dur="4s" begin="2s" repeatCount="indefinite"/></circle>
+      <rect class="hleak" x="16" y="196" width="80" height="4" fill="#d9a8ff"/>
+      <g stroke="#2a1435" stroke-width="3">
+        <circle class="hl" cx="2" cy="58" r="7"/><circle class="hl" cx="17.8" cy="19.8" r="7"/><circle class="hl" cx="56" cy="2" r="7"/><circle class="hl" cx="94.2" cy="19.8" r="7"/><circle class="hl" cx="110" cy="58" r="7"/>
       </g>
     </g>
-    <g id="decorR" transform="translate(-24,-60)">
-      <g stroke="#2a1435" stroke-width="4" stroke-linejoin="round">
-        <rect x="1150" y="712" width="96" height="30" rx="4" fill="#c0392b"/><rect x="1160" y="686" width="84" height="27" rx="4" fill="#2e86de"/><rect x="1154" y="662" width="92" height="25" rx="4" fill="#e1b12c"/>
-        <rect x="1186" y="610" width="22" height="53" rx="4" fill="#fff4dc"/>
-      </g>
-      <path d="M1163 727H1230M1172 700H1228M1166 675H1230" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
-      <path d="M1197 584Q1186 600 1197 610Q1208 600 1197 584Z" fill="#ffcf2e" stroke="#2a1435" stroke-width="3"/>
-    </g>
+    <g id="decorR"><image href="assets/bg/lab-decor.png" x="1153.5" y="517.5" width="101" height="167" preserveAspectRatio="none"/></g>
     <g fill="none" stroke="#9dff46" stroke-width="2.5" opacity=".35">
       <circle cx="40" cy="800" r="8"><animate attributeName="cy" values="800;-20" dur="14s" repeatCount="indefinite"/></circle>
       <circle cx="258" cy="800" r="5"><animate attributeName="cy" values="800;-20" dur="11s" begin="3s" repeatCount="indefinite"/></circle>
@@ -1146,11 +1257,14 @@ body.fs:not(.storm) #stageTag.show{display:block}
     </g>
   </svg>
 
+  <img id="bgP" src="assets/bg/lab-portrait.jpg" alt="" aria-hidden="true" draggable="false">
+  <div id="docShadow" aria-hidden="true"></div>
+  <img id="doc" src="assets/char/scientist.webp" alt="" aria-hidden="true" draggable="false">
   <div id="fsTint"></div>
 
   <div id="logo" aria-label="Fizz Lab">
-    <span class="lw a" data-t="FIZZ"><span>FIZZ</span></span>
-    <span class="lw b" data-t="LAB"><span>LAB</span></span>
+    <span class="lw a lwimg"><img src="assets/logo/fizz.png" alt="FIZZ"></span>
+    <span class="lw b lwimg"><img src="assets/logo/lab.png" alt="LAB"></span>
     <img class="flask" alt="">
   </div>
 
@@ -1200,6 +1314,7 @@ body.fs:not(.storm) #stageTag.show{display:block}
     <div class="clip"><div class="paper">
       <h4 data-i="notes.title">LAB NOTES</h4>
       <ul>
+        <li class="hid"><img id="bnE" alt=""><span data-i="notes.5"></span></li>
         <li><img id="bnA" alt=""><span data-i="notes.1"></span></li>
         <li><img id="bnC" alt=""><span data-i="notes.2"></span></li>
         <li class="gold"><img id="bnD" alt=""><span data-i="notes.3"></span></li>
@@ -1240,7 +1355,11 @@ body.fs:not(.storm) #stageTag.show{display:block}
   <div id="betPop" class="aw" hidden><span class="aw-label" data-i="bet.choose">Choose your bet</span><div id="betGrid"></div></div>
   <div id="autoPop" class="aw" hidden>
     <span class="aw-label" data-i="auto.title">Autoplay spins</span>
-    <div class="opts"><button class="aw-btn ghost" data-n="10" type="button">10</button><button class="aw-btn ghost" data-n="25" type="button">25</button><button class="aw-btn ghost" data-n="50" type="button">50</button><button class="aw-btn ghost" data-n="100" type="button">100</button></div>
+    <div class="opts"><button class="aw-btn ghost" data-n="10" type="button">10</button><button class="aw-btn ghost" data-n="25" type="button">25</button><button class="aw-btn ghost" data-n="50" type="button">50</button><button class="aw-btn ghost" data-n="75" type="button">75</button><button class="aw-btn ghost" data-n="100" type="button">100</button><button class="aw-btn ghost" data-n="250" type="button">250</button><button class="aw-btn ghost" data-n="500" type="button">500</button><button class="aw-btn ghost" data-n="1000" type="button">1000</button><button class="aw-btn ghost" data-n="inf" type="button" aria-label="Until stopped" data-ia="aria.autoInf">∞</button></div>
+    <div class="asep"></div>
+    <span class="aw-label" data-i="auto.stopBonus">Stop on bonus</span>
+    <label class="aswitch"><input type="checkbox" id="autoStopB"><span class="track"><i></i></span><span data-i="auto.stopBonusD">Autoplay stops when a bonus starts</span></label>
+    <button class="aw-btn go" id="autoGo" type="button" data-i="auto.start" disabled>START AUTOPLAY</button>
   </div>
 
   <canvas id="fx" width="2560" height="1560"></canvas>
@@ -1358,7 +1477,7 @@ body.fs:not(.storm) #stageTag.show{display:block}
 
   <div id="loader" hidden>
     <div class="col">
-      <div id="loadLogo"><span class="lw a" data-t="FIZZ"><span>FIZZ</span></span><span class="lw b" data-t="LAB"><span>LAB</span></span><img class="flask" alt=""></div>
+      <div id="loadLogo"><span class="lw a lwimg"><img src="assets/logo/fizz.png" alt="FIZZ"></span><span class="lw b lwimg"><img src="assets/logo/lab.png" alt="LAB"></span><img class="flask" alt=""></div>
       <div class="aw lbar"><div class="fill" id="lfill"></div></div>
       <div id="loadTxt"></div>
     </div>
@@ -1465,82 +1584,28 @@ const cost=()=>state.feat?priceAt(state.feat):bet();
 const money=u=>bet()*u/100;
 const fmt=v=>AWM.format(v,currency);
 const fmtBal=v=>AWM.format(v,currency,{exact:false});
-const sleep=ms=>new Promise(r=>setTimeout(r,ms*speed()));
+// timers and animations that are already running: a slam stop speeds these up too, not only what starts later
+// (a long reveal such as the Mystery anticipation used to keep its slow pace after a tap or Space)
+const live={timers:new Set(),anims:new Set()};
+function after(ms,fn){const o={fn,end:performance.now()+ms};o.id=setTimeout(()=>{live.timers.delete(o);fn()},ms);live.timers.add(o);return o}
+function hurry(k){const now=performance.now();
+  live.timers.forEach(o=>{clearTimeout(o.id);const left=Math.max(0,(o.end-now)/k);o.end=now+left;o.id=setTimeout(()=>{live.timers.delete(o);o.fn()},left)});
+  live.anims.forEach(a=>{try{a.playbackRate*=k}catch(e){}})}
+// const sleep=ms=>new Promise(r=>setTimeout(r,ms*speed()));
+const sleep=ms=>new Promise(r=>after(ms*speed(),r));
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const tierOf=v=>v<=5?0:v<=10?1:v<=25?2:v<=60?3:4;
 const ORBS=E.ORBS, STAGES=E.STAGE_THRESHOLDS;
-let uid=0;
-const lg=(a,b)=>{const id='g'+(uid++);return [id,`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`]};
-const rg=(a,b,cx=.35,cy=.3)=>{const id='g'+(uid++);return [id,`<radialGradient id="${id}" cx="${cx}" cy="${cy}" r=".85"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient>`]};
-const svg=(defs,body)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs>${defs}</defs><g stroke-linejoin="round" stroke-linecap="round">${body}</g></svg>`);
-const st=(w=5)=>`stroke="${O}" stroke-width="${w}"`;
-const shine=(x,y,rot=-35,rx=10,ry=5.5)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".85" transform="rotate(${rot} ${x} ${y})"/>`;
-function gummy(shapeFn,light,dark,extra){
-  const [a,da]=lg(light[0],light[1]); const [b,db]=lg(dark[0],dark[1]);
-  return svg(da+db,`<g transform="translate(5,1) scale(.9)">${shapeFn(`fill="url(#${b})" ${st()} transform="translate(0,6)"`)}${shapeFn(`fill="url(#${a})" ${st()}`)}${extra}</g>`);
-}
-const starPts=(cx,cy,R,r,n=5)=>Array.from({length:n*2},(_,i)=>{const a=-Math.PI/2+i*Math.PI/n,d=i%2?r:R;return (cx+Math.cos(a)*d).toFixed(1)+','+(cy+Math.sin(a)*d).toFixed(1)}).join(' ');
+// symbol art: 3D renders made from code in Blender (art/blender/render_symbols.py), no AI and no downloaded models
+const SYM_DIR='assets/sym/';
 const IMG={};
-IMG.L1=gummy(p=>`<polygon points="60,5 20,57 45,57 36,94 82,39 56,39 68,5" ${p}/>`,['#fff58a','#ffb300'],['#e98a00','#a84c00'],`<polygon points="58,14 32,50 42,50" fill="#fff" opacity=".6"/><circle cx="63" cy="46" r="3" fill="#fff" opacity=".7"/>`);
-IMG.L2=gummy(p=>`<path d="M50 6C50 6 17 46 17 64A33 33 0 0 0 83 64C83 46 50 6 50 6Z" ${p}/>`,['#b2f4ff','#2f86f0'],['#1d5fc0','#0f3780'],`${shine(36,62,-70,12,6)}<circle cx="42" cy="44" r="3.5" fill="#fff" opacity=".8"/>`);
-IMG.L3=gummy(p=>`<polygon points="50,6 88,28 88,72 50,94 12,72 12,28" ${p}/>`,['#d4ff86','#34c04e'],['#1f8a36','#0f5a26'],`<polygon points="50,26 68,37 68,63 50,74 32,63 32,37" fill="#fff" opacity=".22"/><path d="M50 6V26M88 28L68 37M88 72L68 63M50 94V74M12 72L32 63M12 28L32 37" stroke="${O}" stroke-width="2.5" opacity=".35"/>${shine(32,26,-30,9,4.5)}`);
-IMG.L4=gummy(p=>`<path d="M50 88C20 66 8 50 8 34C8 20 19 10 32 10C41 10 47 15 50 22C53 15 59 10 68 10C81 10 92 20 92 34C92 50 80 66 50 88Z" ${p}/>`,['#ffc2e3','#ea3a95'],['#b81e6c','#700c40'],`${shine(27,30,-45,10,5.5)}<circle cx="38" cy="22" r="3" fill="#fff" opacity=".8"/>`);
-IMG.L5=gummy(p=>`<polygon points="${starPts(50,52,46,21)}" ${p}/>`,['#ffd2a0','#ff7a1a'],['#d4580a','#8f3504'],`<polygon points="${starPts(50,52,24,11)}" fill="#fff" opacity=".22"/>${shine(40,34,-35,7,4)}<circle cx="50" cy="20" r="2.6" fill="#fff" opacity=".8"/>`);
-IMG.L6=gummy(p=>`<path d="M62 6A44 44 0 1 0 94 64A34 34 0 0 1 62 6Z" ${p}/>`,['#b8fff4','#16b5a6'],['#0e8a80','#05554f'],`${shine(24,46,-70,12,5.5)}<circle cx="34" cy="24" r="3" fill="#fff" opacity=".8"/>`);
-(function(){
-  const [g,dg]=rg('#ffffff','#a9d8f5',.35,.3),[l,dl]=lg('#ef9cff','#6a12c4'),[k,dk]=lg('#eaa86e','#94531f');
-  const cid='c'+(uid++); const flask='M41 16V37A31 31 0 1 0 59 37V16Z';
-  IMG.H1=svg(dg+dl+dk+`<clipPath id="${cid}"><path d="${flask}"/></clipPath>`,
-   `<path d="${flask}" fill="url(#${g})"/><g clip-path="url(#${cid})"><path d="M8 62Q28 52 50 62T92 62V100H8Z" fill="url(#${l})"/><path d="M8 62Q28 52 50 62T92 62" fill="none" stroke="#f6c9ff" stroke-width="3"/>
-    <circle cx="38" cy="80" r="5" fill="#fff" opacity=".55"/><circle cx="60" cy="74" r="3" fill="#fff" opacity=".6"/><circle cx="52" cy="88" r="3.5" fill="#fff" opacity=".5"/><circle cx="66" cy="86" r="2" fill="#fff" opacity=".6"/></g>
-    <path d="${flask}" fill="none" ${st()}/><rect x="37" y="5" width="26" height="15" rx="4.5" fill="url(#${k})" ${st(4.5)}/>
-    <path d="M28 54Q31 44 41 40" stroke="#fff" stroke-width="5" fill="none" opacity=".85"/><circle cx="27" cy="63" r="2.8" fill="#fff" opacity=".85"/>`);
-})();
-(function(){
-  const [c,dc]=lg('#ff8a7b','#c80f2b'),[s,ds]=lg('#fffaf0','#e4c08e');
-  IMG.H2=svg(dc+ds,`<path d="M37 56Q33 84 38 93Q50 98 62 93Q67 84 63 56Z" fill="url(#${s})" ${st()}/><path d="M44 66Q43 80 45 88" stroke="#c9a06a" stroke-width="3" fill="none"/>
-    <path d="M7 60Q7 15 50 11Q93 15 93 60Q72 69 50 67Q28 69 7 60Z" fill="url(#${c})" ${st()}/>
-    <g fill="#fff6e8" stroke="${O}" stroke-width="2.5"><ellipse cx="30" cy="36" rx="9" ry="7"/><ellipse cx="54" cy="24" rx="7" ry="5"/><ellipse cx="72" cy="40" rx="10" ry="7.5"/><ellipse cx="48" cy="50" rx="6" ry="4.5"/><ellipse cx="18" cy="54" rx="4" ry="3.5"/><ellipse cx="85" cy="56" rx="3.5" ry="3"/></g>
-    <path d="M17 42Q20 26 34 19" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>`);
-})();
-(function(){
-  const [e,de]=rg('#ffffff','#e2bfd8',.4,.35),[i,di]=rg('#e4ff7a','#16903a',.45,.4),[g,dg]=lg('#d4ff7a','#2fae43');
-  IMG.H3=svg(de+di+dg,`<circle cx="50" cy="56" r="37" fill="url(#${e})" ${st()}/>
-    <g stroke="#d2335a" stroke-width="2" fill="none" opacity=".85"><path d="M17 64Q25 60 30 66Q33 70 36 68"/><path d="M22 80Q30 74 34 80"/><path d="M84 66Q76 65 73 72"/><path d="M78 82Q72 78 68 84"/></g>
-    <circle cx="55" cy="61" r="17" fill="url(#${i})" ${st(3.5)}/><circle cx="56" cy="62" r="7.5" fill="${O}"/><circle cx="51" cy="56" r="4" fill="#fff"/>
-    <path d="M15 44Q18 18 50 15Q82 18 85 44Q79 41 77 49Q74 58 69 48Q63 41 57 45Q51 52 46 43Q39 37 35 49Q31 60 27 47Q22 40 15 44Z" fill="url(#${g})" ${st(4.5)}/>
-    <path d="M26 33Q32 23 44 21" stroke="#fff" stroke-width="4.5" fill="none" opacity=".75"/>`);
-})();
-(function(){
-  const [n,dn]=rg('#fff7b8','#e08a00',.38,.32); const rots=[0,60,120];
-  IMG.H4=svg(dn,rots.map(r=>`<ellipse cx="50" cy="50" rx="43" ry="15" fill="none" stroke="${O}" stroke-width="11" transform="rotate(${r} 50 50)"/>`).join('')+
-    rots.map(r=>`<ellipse cx="50" cy="50" rx="43" ry="15" fill="none" stroke="#ffd84a" stroke-width="5" transform="rotate(${r} 50 50)"/>`).join('')+
-    `<circle cx="50" cy="50" r="18" fill="url(#${n})" ${st()}/><g fill="#7ff0ff" ${st(3)}><circle cx="92" cy="50" r="6"/><circle cx="29" cy="86" r="6"/><circle cx="29" cy="14" r="6"/></g>${shine(43,42,-35,6,3.5)}`);
-})();
-(function(){
-  const [b,db]=rg('#7a63a2','#1f1436',.4,.25),[g,dg]=lg('#e2ff80','#2fb84a'),[r,dr]=lg('#9e8fbc','#3e2f5a');
-  IMG.S=svg(db+dg+dr,`<rect x="22" y="84" width="10" height="12" rx="3" fill="${O}"/><rect x="68" y="84" width="10" height="12" rx="3" fill="${O}"/>
-    <path d="M14 46H86Q93 82 68 91H32Q7 82 14 46Z" fill="url(#${b})" ${st()}/><path d="M15 44Q17 22 32 30Q37 13 52 26Q62 10 70 28Q84 21 85 44Z" fill="url(#${g})" ${st()}/>
-    <g fill="#fff" opacity=".75"><circle cx="34" cy="31" r="3.5"/><circle cx="62" cy="26" r="2.5"/><circle cx="74" cy="35" r="3"/></g>
-    <rect x="7" y="40" width="86" height="13" rx="6.5" fill="url(#${r})" ${st()}/><path d="M24 62Q22 72 28 80" stroke="#fff" stroke-width="4" fill="none" opacity=".35"/>`);
-})();
-// Fizz multipliers: a fizzing starburst in the tier colour (more spikes as tiers rise); the number sits on top as text
-const TIERS=[['#f4ffb8','#5fe04a','#1a7f30'],['#dff7ff','#3fa9ff','#1046b8'],['#f8dcff','#b45cff','#4f0fa8'],['#ffe0cc','#ff5a3c','#a60f1c'],['#fffbe0','#ffcc22','#c45a00']];
+['L1','L2','L3','L4','L5','L6','H1','H2','H3','H4','S','G','HID','M','A','X'].forEach(k=>IMG[k]=SYM_DIR+k+'.png');
+// Fizz multipliers: a candy ball on a starburst in the tier colour (more spikes as tiers rise); the number sits on top as text
 const TIERCOL=['#9dff46','#4cc3ff','#c27bff','#ff5a4b','#ffd23f'];
-const ORB=TIERS.map(([a,b,c],t)=>{const [o,d]=rg(a,b,.4,.3),[g,dg]=rg(b,c,.5,.5);
-  return svg(d+dg,`<polygon points="${starPts(50,51,48,35,[10,11,12,14,16][t])}" fill="url(#${g})" ${st(4.5)}/>
-    <circle cx="50" cy="51" r="30" fill="url(#${o})" ${st(4)}/>
-    <path d="M29 41Q35 27 51 24" stroke="#fff" stroke-width="5" fill="none" opacity=".75"/>
-    <circle cx="70" cy="67" r="4" fill="#fff" opacity=".5"/><circle cx="32" cy="68" r="2.6" fill="#fff" opacity=".55"/>
-    ${t>=3?`<path d="M82 8L84.5 15.5 92 18 84.5 20.5 82 28 79.5 20.5 72 18 79.5 15.5Z" fill="#fff" ${st(2)}/><path d="M14 74L15.8 79.2 21 81 15.8 82.8 14 88 12.2 82.8 7 81 12.2 79.2Z" fill="#fff" ${st(1.6)}/>`:''}`)});
+const ORB=[0,1,2,3,4].map(t=>SYM_DIR+'B'+t+'.png');
 const multSize=v=>[0,0,36,32,27,23][Math.min(5,String(v).length+1)];
-// Golden Orb: gold sphere, brass cap, a star glint
-IMG.G=(()=>{const [o,d]=rg('#fffbe0','#d98200',.38,.3),[m,dm]=lg('#fff3c4','#a8661c'),[k,dk]=lg('#ffe680','#c98a00');
-  return svg(d+dm+dk,`<rect x="38" y="3" width="24" height="15" rx="3.5" fill="url(#${m})" ${st(4)}/><circle cx="50" cy="57" r="38" fill="url(#${o})" ${st()}/>
-    <circle cx="50" cy="57" r="29" fill="none" stroke="url(#${k})" stroke-width="4" opacity=".8"/>
-    <path d="M22 64Q36 48 54 58Q70 67 79 52" stroke="#fff" stroke-width="4" fill="none" opacity=".4"/>${shine(34,38,-35,11,6)}
-    <path d="M78 22L80.5 29.5 88 32 80.5 34.5 78 42 75.5 34.5 68 32 75.5 29.5Z" fill="#fff" ${st(2.5)}/>`)})();
-
+// fetch every symbol up front so the first spin never shows an empty cell
+Object.values(IMG).concat(ORB).forEach(src=>{const i=new Image();i.src=src});
 // ---------- audio ----------
 let actx=null,masterGain=null,sfxGain=null,musicGain=null;
 function audio(){try{if(!actx){actx=new(window.AudioContext||window.webkitAudioContext)();masterGain=actx.createGain();masterGain.gain.value=muted?0:1;masterGain.connect(actx.destination);
@@ -1598,7 +1663,7 @@ const sfx={
 // ---------- sampled sound effects ----------
 // ElevenLabs-generated samples in assets/sfx (tools/make-sfx.js). Each sound plays its sample when it is
 // loaded and falls back to the synthesized tone above (for example when opened from disk).
-const SFX_FILES=['ui_click','land','burst','win_chime','orb_fly','mult_hit','coin_tick','scatter','antic','bonus_trigger','stage_up','spins_add','big_win','bonus_total','max_letter','max_ignite','fizzle','chain','storm_surge','panel','studio_sting','spin_start','heavy_land'];
+const SFX_FILES=['ui_click','land','burst','win_chime','orb_fly','mult_hit','coin_tick','scatter','antic','bonus_trigger','stage_up','spins_add','big_win','bonus_total','max_letter','max_ignite','fizzle','chain','storm_surge','panel','studio_sting','spin_start','heavy_land','max_letter_m','max_letter_a','max_letter_x'];
 // the files are fetched as soon as the page loads and decoded when audio starts. Over http a sound whose
 // sample is not ready yet stays silent (no mix of old and new sounds); opened from disk the synthesized
 // tones are used, because the browser blocks loading the files there.
@@ -1637,7 +1702,17 @@ Object.assign(sfx,{
   stageUp:n=>samp('stage_up',{v:.9,rate:1+(n-1)*.05})||SYN.stageUp(n),
   bigWin:()=>samp('big_win',{v:.8}),
   total:()=>samp('bonus_total',{v:.8}),
-  letter:()=>samp('max_letter',{v:.7})||SYN.thunk(),
+  // MAX letters: each letter has its own rising call (M, then A a step higher, X the highest), a golden gong
+  // under a bell arpeggio; it goes through the game-sound channel, so mute and skip silence it
+  // (was: letter:()=>samp('max_letter',{v:.7})||SYN.thunk(),)
+  letter:n=>{n=Math.max(1,Math.min(3,n||1));const up=[1,1.19,1.41][n-1];
+    // each letter has its own ElevenLabs sample (max_letter_m / _a / _x); the coded call below is the fallback
+    if(samp('max_letter_'+'max'[n-1],{v:.9}))return;
+    samp('max_letter',{v:.85,rate:[1,1.12,1.26][n-1]})||SYN.thunk();
+    tone({f:98*up,f2:65*up,d:.7,type:'sine',v:.2});
+    [523,659,784,1046,1318].slice(0,2+n).forEach((f,i)=>tone({f:f*up,d:.55,type:'triangle',v:.075,delay:.04+i*.07}));
+    tone({f:2093*up,d:.9,type:'sine',v:.04,delay:.12+n*.07});
+    if(n>=2)tone({f:196*up,f2:392*up,d:.45,type:'sawtooth',v:.03,delay:.05})},
   surge:()=>samp('storm_surge',{v:.8})||SYN.antic(),
   panel:()=>samp('panel',{v:.35}),
 });
@@ -1650,6 +1725,18 @@ function burst(x,y,col,n=14){
   for(let i=0;i<5;i++){const a=rnd(0,Math.PI*2),s=rnd(2,5);P.push({t:'blob',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-3,g:.3,life:0,max:rnd(30,44),r:rnd(5,9),col})}
   for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-30,30),y:y+rnd(-30,30),life:0,max:rnd(18,28),r:rnd(7,12)});
   P.push({t:'ring',x,y,life:0,max:22,r:18,col});
+}
+// candy pieces: small spinning copies of the symbol that just burst
+const SPR={};const spr=src=>SPR[src]||(SPR[src]=Object.assign(new Image(),{src}));
+function shards(x,y,src,n){if(reduce)return;const im=spr(src);for(let i=0;i<n;i++){const a=rnd(-Math.PI*.95,-Math.PI*.05),s=rnd(3,6.5);
+  P.push({t:'img',im,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.45,life:0,max:rnd(26,34),r:rnd(28,40),spin:rnd(-.35,.35),ang:rnd(0,6)})}}
+// a cluster symbol pops: coloured flash, juicy candy drops, pieces of the symbol and a few glints (no confetti dust)
+function popFx(x,y,col,src){
+  P.push({t:'flash',x,y,life:0,max:15,r:18,grow:70,col});
+  P.push({t:'pow',x,y,life:0,max:13,r:52,ang:rnd(0,1),col});
+  for(let i=0;i<6;i++){const a=rnd(-Math.PI,0),s=rnd(2,5.5);P.push({t:'blob',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,g:.34,life:0,max:rnd(22,30),r:rnd(5,9),col})}
+  shards(x,y,src,4);
+  for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-26,26),y:y+rnd(-26,26),life:0,max:rnd(16,24),r:rnd(8,13)});
 }
 function coins(n,x=640,y=420){for(let i=0;i<n;i++)P.push({t:'coin',x:x+rnd(-60,60),y,vx:rnd(-7,7),vy:rnd(-17,-9),g:.42,life:0,max:rnd(70,100),r:rnd(9,14),spin:rnd(0,6)})}
 function astars(n,x=640,y=390){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=rnd(3,11);P.push({t:'astar',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.04,life:0,max:rnd(50,80),r:rnd(6,14)})}}
@@ -1672,6 +1759,12 @@ function tick(){
     else if(p.t==='ring'){ctx.globalAlpha=a;ctx.strokeStyle=p.col;ctx.lineWidth=6*a+1;ctx.beginPath();ctx.arc(p.x,p.y,p.r+f*60,0,7);ctx.stroke()}
     else if(p.t==='star'){ctx.globalAlpha=Math.sin(f*Math.PI);ctx.fillStyle='#fff';star4(p.x,p.y,p.r*Math.sin(f*Math.PI));ctx.fill()}
     else if(p.t==='astar'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a*1.5);ctx.fillStyle='#f3cf7e';star4(p.x,p.y,p.r);ctx.fill();ctx.fillStyle='#fff6dc';star4(p.x,p.y,p.r*.45);ctx.fill();ctx.globalCompositeOperation='source-over'}
+    else if(p.t==='flash'){const R=p.r+f*p.grow,g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);g.addColorStop(0,'#ffffff');g.addColorStop(.4,p.col);g.addColorStop(1,'rgba(0,0,0,0)');
+      ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.95;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
+    else if(p.t==='pow'){const e=1-Math.pow(1-f,3),R=p.r*(.3+e*.85);ctx.globalAlpha=f<.55?1:Math.max(0,(1-f)/.45);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ang);
+      ctx.beginPath();for(let i=0;i<24;i++){const rr=i%2?R*.6:R,an=i/24*Math.PI*2;ctx.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}ctx.closePath();
+      ctx.fillStyle=p.col;ctx.strokeStyle=O;ctx.lineWidth=4;ctx.lineJoin='round';ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(0,0,R*.4,0,7);ctx.fillStyle='#fff';ctx.fill();ctx.restore()}
+    else if(p.t==='img'){if(p.im.complete&&p.im.naturalWidth){p.ang+=p.spin*k;ctx.globalAlpha=Math.min(1,a*2.2);ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ang);const r=p.r*(1-f*.35);ctx.drawImage(p.im,-r/2,-r/2,r,r);ctx.restore()}}
     else if(p.t==='coin'){p.spin+=.25*k;ctx.globalAlpha=Math.min(1,a*3);const w=Math.abs(Math.cos(p.spin))*p.r+1.5;ctx.fillStyle='#ffcf2e';ctx.strokeStyle=O;ctx.lineWidth=2.5;ctx.beginPath();ctx.ellipse(p.x,p.y,w,p.r,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff6b0';ctx.beginPath();ctx.ellipse(p.x-w*.25,p.y-p.r*.3,w*.3,p.r*.3,0,0,7);ctx.fill()}
     ctx.globalAlpha=1;
   }
@@ -1682,7 +1775,7 @@ requestAnimationFrame(tick);
 
 // ---------- helpers ----------
 function tween(from,to,dur,cb,stop=()=>false){return new Promise(res=>{const t0=performance.now();dur*=speed();const f=n=>{if(stop()){cb(to);res();return}const t=Math.max(0,Math.min(1,(n-t0)/dur)),e=1-Math.pow(1-t,3);cb(from+(to-from)*e);t<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)})}
-async function animEl(el,kf,opt,final){const a=el.animate(kf,{...opt,duration:opt.duration*speed(),delay:(opt.delay||0)*speed(),fill:'both'});try{await a.finished}catch(e){}if(final!==undefined)el.style.transform=final;a.cancel()}
+async function animEl(el,kf,opt,final){const a=el.animate(kf,{...opt,duration:opt.duration*speed(),delay:(opt.delay||0)*speed(),fill:'both'});live.anims.add(a);try{await a.finished}catch(e){}live.anims.delete(a);if(final!==undefined)el.style.transform=final;a.cancel()}
 const tr=(c,r)=>`translate(${c*C}px,${r*C}px)`;
 const cellX=c=>fxp(GX+c*C+C/2), cellY=r=>fyp(GY+r*C+C/2);
 // centre of an element in stage coordinates
@@ -1709,7 +1802,7 @@ function makeCell(tok,c,r){
   const cell={sym,el,val:0,c,r};
   if(sym==='B'){const v=+tok.slice(1),t=tierOf(v);cell.val=v;img.src=ORB[t];el.classList.add('tier'+t);if(v>=500)el.classList.add('mega');
     if(v>=E.BIG_MIN)el.classList.add('big');const m=document.createElement('span');m.className='mult';m.textContent=v+'x';m.style.fontSize=multSize(v)+'px';el.appendChild(m)}
-  if(isLet(sym)){img.src=IMG.G;el.classList.add('s-G');el.insertAdjacentHTML('beforeend',`<span class="gmax letter">${sym}</span>`)}
+  if(isLet(sym)){img.src=IMG[sym];el.classList.add('s-G')}
   else if(sym!=='B')img.src=IMG[sym];
   if(sym==='S'){el.insertAdjacentHTML('afterbegin','<span class="srays"></span><span class="shalo"></span>');el.insertAdjacentHTML('beforeend','<span class="sbub"></span><span class="sbub"></span><span class="sbub"></span>');
     const b=document.createElement('span');b.className='badge sbadge';b.textContent='BONUS';el.appendChild(b)}
@@ -1717,14 +1810,20 @@ function makeCell(tok,c,r){
   el.style.transform=tr(c,r);gridEl.appendChild(el);return cell;
 }
 const allCells=()=>board.flat().filter(Boolean);
+// jelly squash when a symbol hits the pile; a longer fall squashes harder
+function squash(k,delay,amt){const img=k.el.querySelector('img');if(!img||reduce)return;
+  const o='50% 92%',a=img.animate([{transform:'scale(1,1)',transformOrigin:o},{transform:`scale(${1+.18*amt},${1-.22*amt})`,transformOrigin:o,offset:.22},
+    {transform:`scale(${1-.07*amt},${1+.09*amt})`,transformOrigin:o,offset:.55},{transform:`scale(${1+.02*amt},${1-.02*amt})`,transformOrigin:o,offset:.8},{transform:'scale(1,1)',transformOrigin:o}],
+    {duration:380*speed(),delay:delay*speed(),easing:'ease-out'});
+  live.anims.add(a);a.finished.then(()=>live.anims.delete(a),()=>live.anims.delete(a))}
 function fall(k,c,fromR,toR,delay,dur){
-  const x=c*C;k.c=c;k.r=toR;
+  const x=c*C;k.c=c;k.r=toR;squash(k,delay+dur*.74,Math.min(1,.45+(toR-fromR)*.1));
   return animEl(k.el,[{transform:`translate(${x}px,${fromR*C}px)`,easing:'cubic-bezier(.5,0,.85,.55)'},{transform:`translate(${x}px,${toR*C}px)`,offset:.74,easing:'ease-out'},{transform:`translate(${x}px,${toR*C-13}px)`,offset:.87,easing:'ease-in'},{transform:`translate(${x}px,${toR*C}px)`}],{duration:dur,delay},`translate(${x}px,${toR*C}px)`);
 }
 async function clearBoard(keep){await Promise.all(allCells().filter(k=>!(keep&&keep.has(k.c*ROWS+k.r))).map(k=>animEl(k.el,[{transform:tr(k.c,k.r)},{transform:`translate(${k.c*C}px,${k.r*C+600}px)`}],{duration:320,delay:k.c*45,easing:'cubic-bezier(.55,0,1,.45)'}).then(()=>k.el.remove())))}
 function anticOn(c,t){
   const a=document.createElement('div');a.className='antic';a.id='antic'+c;a.style.left=(c*C)+'px';$('#grid').insertBefore(a,gridEl);
-  setTimeout(()=>{a.classList.add('on');$('#frame').classList.add('tense');sfx.antic()},t*speed());
+  after(t*speed(),()=>{a.classList.add('on');$('#frame').classList.add('tense');sfx.antic()});
 }
 function anticOff(c){const a=$('#antic'+c);if(!a)return;a.classList.remove('on');setTimeout(()=>a.remove(),300);$('#frame').classList.remove('tense')}
 // sticky: [[c,r]] cells that stay in place (Orb Storm); everything else drops in fresh
@@ -1732,19 +1831,21 @@ async function dropBoard(tokens,ant,sticky){
   $('#spin').classList.add('spinning');
   const keep=new Set((sticky||[]).map(([c,r])=>c*ROWS+r)),old=board;
   await clearBoard(keep);
-  board=[];const ps=[];let t=0,seen=0;curFuse=0;
+  board=[];const ps=[];let t=0,seen=0,nAnt=0;curFuse=0;
   for(let c=0;c<COLS;c++){board[c]=[];
     const antic=ant&&ant[c];
-    if(antic){anticOn(c,t);t+=950}
-    const dur=antic?760:520;
+    // each anticipation column drops slower than the one before: 1× · 0.85× · 0.75× · 0.7× speed
+    const slow=antic?1/[1,.85,.75,.7][Math.min(nAnt++,3)]:1;
+    if(antic){anticOn(c,t);t+=950*slow}
+    const dur=antic?760*slow:520;
     for(let r=0;r<ROWS;r++){
       const was=keep.has(c*ROWS+r)&&old[c]&&old[c][r];
-      if(was&&was.sym==='B'&&'B'+was.val===tokens[c][r]){board[c][r]=was;was.el.classList.add('stuck');continue}
+      if(was&&was.sym==='B'&&'B'+was.val===tokens[c][r]){board[c][r]=was;was.el.classList.remove('fizzle','win','ready','charge','spent');was.el.classList.add('stuck');continue}
       if(was)was.el.remove();
       const k=makeCell(tokens[c][r],c,r-ROWS-1);board[c][r]=k;if(keep.has(c*ROWS+r))k.el.classList.add('stuck');ps.push(fall(k,c,r-ROWS-1,r,t+(ROWS-1-r)*30,dur))}
     const hasS=board[c].filter(k=>k.sym==='S'),loud=board[c].filter(k=>(k.sym==='B'&&k.val>=25)||isLet(k.sym));
-    setTimeout(()=>{sfx.land();if(antic)anticOff(c);if(hasS.length){seen+=hasS.length;sfx.scatHit(seen);if(seen>=3){const k=hasS[hasS.length-1];winPop(T('pop.bonusN',{n:seen}),cellX(k.c),cellY(k.r)-62,'#c6ff6a',30+seen*3);astars(8+seen*3,cellX(k.c),cellY(k.r))}hasS.forEach(k=>{k.el.classList.add('win');burst(cellX(k.c),cellY(k.r),'#9dff46',seen>=3?24:12);setTimeout(()=>k.el.classList.remove('win'),600*speed())})}
-      loud.forEach(landFx)},(t+dur*.74)*speed());
+    after((t+dur*.74)*speed(),()=>{sfx.land();if(antic)anticOff(c);if(hasS.length){seen+=hasS.length;sfx.scatHit(seen);doorLamps(seen);if(seen>=3){const k=hasS[hasS.length-1];winPop(T('pop.bonusN',{n:seen}),cellX(k.c),cellY(k.r)-62,'#c6ff6a',30+seen*3);astars(8+seen*3,cellX(k.c),cellY(k.r))}hasS.forEach(k=>{k.el.classList.add('win');burst(cellX(k.c),cellY(k.r),'#9dff46',seen>=3?24:12);setTimeout(()=>k.el.classList.remove('win'),600*speed())})}
+      loud.forEach(landFx)});
     t+=antic?260:80;
   }
   await Promise.all(ps);
@@ -1768,12 +1869,16 @@ async function showClusters(wins,before,after){
   let i=0;const ps=[];
   for(const g of groups)for(const k of g.cells){
     const idx=i++,x=cellX(k.c),y=cellY(k.r);
-    ps.push(animEl(k.el,[{transform:tr(k.c,k.r)+' scale(1)'},{transform:tr(k.c,k.r)+' scale(1.4)',offset:.4},{transform:tr(k.c,k.r)+' scale(0) rotate(30deg)',opacity:0}],{duration:380,delay:idx*34,easing:'ease-in'}).then(()=>k.el.remove()));
-    setTimeout(()=>{burst(x,y,COL[g.sym],18);if(state.mode==='fs')flyToRail(x,y,COL[g.sym]);if(idx%2===0)sfx.pop(idx%10)},(idx*34+150)*speed());
+    const src=k.el.querySelector('img').src;
+    ps.push(animEl(k.el,[{transform:tr(k.c,k.r)+' scale(1,1)',filter:'brightness(1)'},{transform:tr(k.c,k.r)+' scale(1.2,.84)',filter:'brightness(1.5)',offset:.3},{transform:tr(k.c,k.r)+' scale(1.06,1.08)',filter:'brightness(2)',offset:.5},{transform:tr(k.c,k.r)+' scale(1.6,1.6)',filter:'brightness(2.6)',opacity:0}],{duration:300,delay:idx*34,easing:'ease-out'}).then(()=>k.el.remove()));
+    setTimeout(()=>{popFx(x,y,COL[g.sym],src);if(state.mode==='fs')flyToRail(x,y,COL[g.sym]);if(idx%2===0)sfx.pop(idx%10)},(idx*34+150)*speed());
     board[k.c][k.r]=null;
   }
   await Promise.all(ps);grid.classList.remove('dim');
 }
+// Hidden Lab door: one lamp per Bonus symbol on the grid in the base game (5 = Hidden Lab)
+function doorLamps(n){const d=$('#hidDoor');if(!d)return;if(state.mode==='fs')n=0;
+  d.querySelectorAll('.hl').forEach((l,i)=>l.classList.toggle('on',i<n));d.classList.toggle('all',n>=5)}
 async function refill(drop){
   const ps=[];
   for(let c=0;c<COLS;c++){
@@ -1785,16 +1890,19 @@ async function refill(drop){
     if(loud.length)setTimeout(()=>loud.forEach(landFx),(c*65+520)*speed());
   }
   await Promise.all(ps);
+  doorLamps(allCells().filter(k=>k.sym==='S').length);
 }
 // big orbs and Golden Orbs land with a thump
-function landFx(k){k.el.classList.remove('land');void k.el.offsetWidth;k.el.classList.add('land');isLet(k.sym)?sfx.letter():sfx.thunk();
+function landFx(k){k.el.classList.remove('land');void k.el.offsetWidth;k.el.classList.add('land');isLet(k.sym)?sfx.letter('MAX'.indexOf(k.sym)+1):sfx.thunk();
   burst(cellX(k.c),cellY(k.r),isLet(k.sym)?'#ffd23f':TIERCOL[tierOf(k.val)],18);if(isLet(k.sym)){astars(8,cellX(k.c),cellY(k.r));maxHud()}}
 // Golden Orb fuse: one light per tumble in the current spin
 let curFuse=0;
 function fuseTick(n){curFuse=n}
 // tumble chain: from the second tumble on, a rising call and a hotter frame
 function chainFx(n){if(n<2)return;$('#frame').dataset.heat=Math.min(3,n-1);sfx.chain(n);
-  winPop(T('pop.chain',{n}),GCX,fyp(GY+70),n>=5?'#ff8fc4':n>=4?'#ffb84a':'#ffe066',30+Math.min(4,n)*4)}
+  // "CHAIN ×N" text hidden for now (user request); uncomment to bring it back
+  // winPop(T('pop.chain',{n}),GCX,fyp(GY+70),n>=5?'#ff8fc4':n>=4?'#ffb84a':'#ffe066',30+Math.min(4,n)*4)
+}
 // M + A + X on the grid: the letters flare one after another, then the max win
 async function goldIgnite(e){
   const ps=Array.isArray(e.pos[0])?e.pos:[e.pos];
@@ -1807,6 +1915,8 @@ async function goldIgnite(e){
   await sleep(1800);$('#grid').classList.remove('dim');
 }
 async function orbFizzle(e){
+  // Orb Storm: orbs stick to the next spin, so they don't fizzle out (it used to grey out a sticky orb for good)
+  if(state.mode==='fs'&&fsv.kind==='storm')return;
   const ks=e.orbs.map(([c,r])=>board[c]&&board[c][r]).filter(k=>k&&k.sym==='B');if(!ks.length)return;
   ks.forEach(k=>{k.el.classList.add('fizzle');burst(cellX(k.c),cellY(k.r)-10,'#9a8fb0',8)});
   const top=ks.reduce((a,k)=>k.val>a.val?k:a,ks[0]);
@@ -1831,27 +1941,51 @@ function maxHud(all){
 }
 // carry: the Hidden Lab multiplier this spin starts from (0 elsewhere).
 // All orbs fly together a beat apart; the multiplier climbs as each one lands.
+// an orb flies along an arc (p0 -> control -> p1) and draws its own glowing trail on the effects canvas
+function flyArc(el,x0,y0,cx,cy,x1,y1,dur,s0,s1,col){
+  return new Promise(res=>{const t0=performance.now(),D=dur*speed();let last=0;
+    const step=n=>{const t=Math.min(1,(n-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2,u=1-e;
+      const x=u*u*x0+2*u*e*cx+e*e*x1,y=u*u*y0+2*u*e*cy+e*e*y1,sc=s0+(s1-s0)*e+Math.sin(Math.PI*e)*.35;
+      el.style.transform=`translate(${x-50}px,${y-50}px) scale(${sc}) rotate(${e*300}deg)`;
+      if(n-last>14){last=n;P.push({t:'dot',x,y,vx:rnd(-.6,.6),vy:rnd(-.6,.6),g:0,life:0,max:16,r:9*sc,col})}
+      t<1?requestAnimationFrame(step):res()};requestAnimationFrame(step)})}
 async function collectOrbs(orbs,before,after,carry=0){
   let sum=carry;const pm=$('#plankMult');const tg=stagePt(pm);
+  const tierFor=n=>n>=50?'#c27bff':n>=20?'#ff5fa8':'#ffd23f';
   const bump=()=>{pm.textContent='×'+sum;pm.classList.add('on');pm.classList.toggle('big',sum>=20&&sum<50);pm.classList.toggle('huge',sum>=50);
     pm.classList.remove('tick');void pm.offsetWidth;pm.classList.add('tick');sfx.mult(sum)};
   if(carry){bump();await sleep(320)}
   // charge-up: every orb that will multiply pulses together with a rising tone
-  orbs.forEach(([c,r])=>{const k=board[c][r];if(k)k.el.classList.add('charge')});if(orbs.length){sfx.antic();await sleep(700)}
+  orbs.forEach(([c,r])=>{const k=board[c][r];if(k)k.el.classList.add('charge')});if(orbs.length){sfx.antic();await sleep(650)}
+  // each orb lifts out of its cell and flies into the multiplier badge, one after another
   await Promise.all(orbs.map(([c,r,v],i)=>(async()=>{
-    await sleep(i*340);
-    const k=board[c][r];if(k)k.el.classList.add('win');sfx.orb();
-    const fly=document.createElement('div');fly.className='flyorb';fly.innerHTML=k?k.el.innerHTML:'';const im=fly.querySelector('img');if(im)im.style.cssText='';
-    const sx=fxp(GX+c*C),sy=fyp(GY+r*C),ex=tg.x-50,ey=tg.y-50;fly.style.transformOrigin='50px 50px';fly.style.transform=`translate(${sx}px,${sy}px) scale(${FK})`;$('#stage').appendChild(fly);
-    await animEl(fly,[{transform:`translate(${sx}px,${sy}px) scale(${FK})`},{transform:`translate(${(sx+ex)/2}px,${Math.min(sy,ey)-50}px) scale(1.25)`,offset:.45},{transform:`translate(${ex}px,${ey}px) scale(.5)`}],{duration:620,easing:'cubic-bezier(.5,0,.3,1)'});
-    fly.remove();burst(tg.x,tg.y,TIERCOL[tierOf(v)],22);sfx.coin();if(v>=10){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake')}
-    sum+=v;bump();if(k)k.el.classList.remove('win','ready','charge');
+    await sleep(i*260);
+    const k=board[c][r],col=TIERCOL[tierOf(v)];
+    const fly=document.createElement('div');fly.className='flyorb';fly.style.setProperty('--tc',col);fly.innerHTML=k?k.el.innerHTML:'';
+    const x0=cellX(c),y0=cellY(r);fly.style.transform=`translate(${x0-50}px,${y0-50}px) scale(${FK})`;$('#stage').appendChild(fly);
+    if(k){k.el.classList.remove('charge','win','ready');k.el.classList.add('spent')}
+    P.push({t:'flash',x:x0,y:y0,life:0,max:10,r:10,grow:40,col});sfx.orb();
+    const cx=(x0+tg.x)/2+(x0<tg.x?-60:60),cy=Math.min(y0,tg.y)-110;
+    await flyArc(fly,x0,y0,cx,cy,tg.x,tg.y,560,FK,.45,col);
+    fly.remove();
+    P.push({t:'flash',x:tg.x,y:tg.y,life:0,max:14,r:14,grow:70,col});burst(tg.x,tg.y,col,14);sfx.coin();
+    if(v>=10){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake')}
+    sum+=v;bump();
   })()));
-  await sleep(140);
-  pm.classList.remove('tick','slamM');void pm.offsetWidth;pm.classList.add('slamM');
-  if(sum>=20){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake');coins(18,tg.x,tg.y+20);astars(12,tg.x,tg.y);sfx.level()}
-  winPop('×'+sum,tg.x,tg.y+80,sum>=50?'#c27bff':sum>=20?'#ff5fa8':'#ffd23f');
-  await sleep(260);
+  await sleep(160);
+  // the total is stamped big in the middle of the board, then drops into the badge
+  const stamp=document.createElement('div');stamp.className='multStamp';stamp.textContent='×'+sum;stamp.style.setProperty('--sc',tierFor(sum));$('#stage').appendChild(stamp);
+  const w=stamp.offsetWidth,h=stamp.offsetHeight,mx=GCX-w/2,my=GCY-h/2;
+  sfx.level();P.push({t:'flash',x:GCX,y:GCY,life:0,max:18,r:30,grow:150,col:tierFor(sum)});astars(10+Math.min(14,sum/4),GCX,GCY);
+  if(sum>=20){const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake');coins(14,GCX,GCY)}
+  await animEl(stamp,[{transform:`translate(${mx}px,${my}px) scale(0) rotate(-14deg)`},{transform:`translate(${mx}px,${my}px) scale(1.35) rotate(5deg)`,offset:.55},{transform:`translate(${mx}px,${my}px) scale(1) rotate(-3deg)`}],{duration:380,easing:'ease-out'});
+  await sleep(420);
+  await animEl(stamp,[{transform:`translate(${mx}px,${my}px) scale(1) rotate(-3deg)`,opacity:1},{transform:`translate(${tg.x-w/2}px,${tg.y-h/2}px) scale(.3) rotate(8deg)`,opacity:.2}],{duration:330,easing:'cubic-bezier(.5,0,.8,.4)'});
+  stamp.remove();
+  pm.classList.remove('tick','slamM');void pm.offsetWidth;pm.classList.add('slamM');burst(tg.x,tg.y,tierFor(sum),20);sfx.coin();
+  await sleep(200);
+  // the plank first reads "$1.30 × 132", then counts up to the result, so the multiplication is visible
+  const pv=$('#plankVal');pv.className='eq';pv.textContent=`${fmt(money(before))} × ${sum}`;sfx.mult(sum);await sleep(900);
   await tweenPlank(money(before),money(after),650+Math.min(750,sum*8));pm.classList.remove('on','big','huge','slamM');
 }
 
@@ -1864,42 +1998,60 @@ function tweenPlank(a,b,d=520){
   return tween(a,b,d,v=>{p.textContent=fmt(v);plankGlow(v);const n=performance.now();if(n-last>65&&v<b){last=n;sfx.tick()}}).then(()=>{
     pl.classList.remove('pump');if(b-a>=bet()*5){const q=stagePt(pl);coins(Math.min(14,4+Math.floor((b-a)/bet()/10)),q.x,q.y)}});
 }
-function setBalance(v){state.balance=v;$('#bal').textContent=fmtBal(v)}
+function setBalance(v){state.balance=v;$('#bal').textContent=fmtBal(v);requestAnimationFrame(fitHudAmounts)}
 const glassW=690-10-84-94;
-const MEDX=k=>84+glassW*k/4;           // collar x inside the rail
-const SEGS=[0,1,2,3].map(k=>{
-  const d=document.createElement('div');d.className='seg';d.style.left=(k*25)+'%';d.style.width='25%';
-  const a=ORBS[k+1];d.innerHTML=`<i class="fill">${'<i></i>'.repeat(3)}</i><img src="${ORB[tierOf(a[a.length-1])]}" alt=""><b class="ol-s">${a[0]}–${a[a.length-1]}×</b><span class="cnt"></span>`;
+// five chambers: stages 1-4 fill up, the fifth is the top stage (50-1000x orbs) you reach at the end (user request:
+// the 1000x goal sits on the rail itself; it used to be four chambers with the goal on the right cap)
+const NSEG=5;
+const MEDX=k=>84+glassW*k/NSEG;        // collar x inside the rail
+const SEGS=[0,1,2,3,4].map(k=>{
+  const d=document.createElement('div');d.className='seg'+(k===4?' top':'');d.style.left=(k*100/NSEG)+'%';d.style.width=(100/NSEG)+'%';
+  // each chamber shows the orbs that land while you are in it, so the glowing chamber matches the grid
+  // (it used to show the next stage's orbs: const a=ORBS[k+1];)
+  const a=ORBS[k];d.innerHTML=`<i class="fill">${'<i></i>'.repeat(3)}</i><img src="${ORB[tierOf(a[a.length-1])]}" alt=""><b class="ol-s">${a[0]}–${a[a.length-1]}×</b><span class="cnt"></span>`;
   d.querySelectorAll('.fill i').forEach((b,j)=>{b.style.top=(10+j*11)+'px';b.style.animationDelay=(j*.7)+'s'});
   $('#glass').insertBefore(d,$('#glass .sheen'));
   if(k>0){const cl=document.createElement('div');cl.className='collar';cl.style.left=MEDX(k)+'px';$('#rail').appendChild(cl)}
-  // reward for filling this chamber (entering stage k+1)
-  const rw=document.createElement('div');rw.className='rw';rw.style.left=MEDX(k+1)-(k===3?10:0)+'px';
-  rw.innerHTML=`<b>+${E.STAGE_SPINS[k+1]}</b><small>${T('rail.fs')}</small>`;$('#rail').appendChild(rw);d.rw=rw;
+  // reward for filling this chamber (entering stage k+1); the top chamber has none
+  if(k<4){const rw=document.createElement('div');rw.className='rw';rw.style.left=MEDX(k+1)+'px';
+    rw.innerHTML=`<b>+${E.STAGE_SPINS[k+1]}</b><small>${T('rail.fs')}</small>`;$('#rail').appendChild(rw);d.rw=rw}
   return d;
 });
 (function(){const l=$('#rliq');for(let i=0;i<6;i++){const b=document.createElement('i');b.style.top=(8+i*5)+'px';b.style.animationDelay=(i*.45)+'s';b.style.animationDuration=(2+i*.35)+'s';l.appendChild(b)}})();
 // the rail is four chambers: each stage fills its own chamber, slowly, from the left
 let nearLvl=-1;
 const railOn=()=>state.mode==='fs'&&fsv.kind!=='storm';
-const chamberFill=k=>railOn()?Math.max(0,Math.min(1,(fsv.meter-STAGES[k])/(STAGES[k+1]-STAGES[k]))):0;
+const chamberFill=k=>!railOn()?0:k>=4?(fsv.level>=4?1:0):Math.max(0,Math.min(1,(fsv.meter-STAGES[k])/(STAGES[k+1]-STAGES[k])));
+// chamber orb label: the last chamber shows the top-stage orbs once the rail is full; Hidden Lab orbs
+// don't follow the stages, so its chambers carry no orb range
+function segOrbs(m,k){const hid=fsv.kind==='hidden',a=ORBS[k],img=m.querySelector('img'),b=m.querySelector('b');
+  img.style.visibility=b.style.visibility=hid?'hidden':'';m.classList.toggle('nolab',hid);if(!hid){img.src=ORB[tierOf(a[a.length-1])];b.textContent=`${a[0]}–${a[a.length-1]}×`}}
 function updateRail(){
-  SEGS.forEach((m,k)=>{const f=chamberFill(k);m.querySelector('.fill').style.width=(f*100)+'%';
+  SEGS.forEach((m,k)=>{segOrbs(m,k);const f=chamberFill(k);m.querySelector('.fill').style.width=(f*100)+'%';
     m.classList.toggle('done',k<fsv.level);m.classList.toggle('cur',k===fsv.level);m.classList.toggle('locked',k>fsv.level);
-    m.querySelector('.cnt').textContent=k===fsv.level?`${Math.max(0,fsv.meter-STAGES[k])}/${STAGES[k+1]-STAGES[k]}`:''});
-  if(railOn()){$('#rcapB').textContent=`${fsv.level}/4`;$('#rcapS').textContent=fsv.level<4?T('rail.stage'):T('rail.full')}
-  else{$('#rcapB').textContent=(E.WINCAP/100).toLocaleString('en-US')+'×';$('#rcapS').textContent=T('rail.max')}
+    m.querySelector('.cnt').textContent=k===fsv.level&&k<4?`${Math.floor(Math.max(0,fsv.meter-STAGES[k]))}/${STAGES[k+1]-STAGES[k]}`:''});
+  // stage counter ("0/4") on the right cap removed for now (user request); it shows the max win in free spins too
+  // if(railOn()){$('#rcapB').textContent=`${fsv.level}/4`;$('#rcapS').textContent=fsv.level<4?T('rail.stage'):T('rail.full')}
+  // else
+  {$('#rcapB').textContent=(E.WINCAP/100).toLocaleString('en-US')+'×';$('#rcapS').textContent=T('rail.max')}
+  // Lab / Super below the top stage: the cap shows the top-stage orb goal (the chambers only show the stages you are in)
+  // (no longer needed with the fifth chamber) const topGoal=railOn()&&fsv.kind!=='hidden'&&fsv.kind!=='storm'&&fsv.level<4;
+  const topGoal=false;$('#rcap').classList.toggle('goal',topGoal);
+  if(topGoal){const a=ORBS[4];$('#rcapB').textContent=a[a.length-1]+'×';$('#rcapS').textContent=T('rail.topGoal')}
   // close to the next stage: the chamber and its medallion glow, once per stage a popup says so
-  SEGS.forEach((m,k)=>{const near=railOn()&&k===fsv.level&&chamberFill(k)>=.7;m.classList.toggle('near',near);m.rw.classList.toggle('near',near);
+  SEGS.forEach((m,k)=>{if(!m.rw)return;const near=railOn()&&k===fsv.level&&chamberFill(k)>=.7;m.classList.toggle('near',near);m.rw.classList.toggle('near',near);
     if(near&&nearLvl!==k){nearLvl=k;sfx.antic()}});
-  SEGS.forEach((m,k)=>{m.rw.classList.toggle('won',k<fsv.level);m.rw.classList.toggle('next',railOn()&&k===fsv.level);m.rw.classList.toggle('locked',k>fsv.level)});
+  SEGS.forEach((m,k)=>{if(!m.rw)return;m.rw.classList.toggle('won',k<fsv.level);m.rw.classList.toggle('next',railOn()&&k===fsv.level);m.rw.classList.toggle('locked',k>fsv.level)});
   // Hidden Lab: the cap shows the multiplier that carries through the whole bonus
-  const lab=railOn()&&fsv.kind==='hidden';$('#rcap').classList.toggle('lab',lab);
+  // the Lab multiplier shows on the cap only once it is unlocked (engine stage 4 = STAGE 5); while it is
+  // still being stored the cap keeps showing the max win (user request)
+  // const lab=railOn()&&fsv.kind==='hidden';
+  const lab=railOn()&&fsv.kind==='hidden'&&fsv.level>=4;$('#rcap').classList.toggle('lab',lab);
   $('#rcap').classList.toggle('locked',lab&&fsv.level<4);
   if(lab){$('#rcapB').textContent='×'+fsv.labMult;$('#rcapS').textContent=T(fsv.level>=4?'rail.labMult':'rail.labLocked')}
-  $('#rail').setAttribute('aria-label',railOn()?T('rail.aria',{stage:fsv.level,have:Math.max(0,fsv.meter-STAGES[Math.min(3,fsv.level)]),need:fsv.level<4?STAGES[fsv.level+1]-STAGES[fsv.level]:0,n:fsv.level<4?E.STAGE_SPINS[fsv.level+1]:0}):'Fizz Rail');
+  $('#rail').setAttribute('aria-label',railOn()?T('rail.aria',{stage:fsv.level+1,have:Math.floor(Math.max(0,fsv.meter-STAGES[Math.min(3,fsv.level)])),need:fsv.level<4?STAGES[fsv.level+1]-STAGES[fsv.level]:0,n:fsv.level<4?E.STAGE_SPINS[fsv.level+1]:0}):'Fizz Rail');
 }
-function railFront(){const k=Math.min(3,fsv.level);return{x:railX(300+5+84+glassW*(k+Math.max(.06,chamberFill(k)))/4),y:railY(6+5+36)}}
+function railFront(){const k=Math.min(3,fsv.level);return{x:railX(300+5+84+glassW*(k+Math.max(.06,chamberFill(k)))/NSEG),y:railY(6+5+36)}}
 function updateStorm(){const s=allCells().filter(k=>k.sym==='B').reduce((a,k)=>a+k.val,0);$('#stormSum').textContent='×'+s}
 function flyToRail(x,y,col){const f=railFront();P.push({t:'home',x0:x,y0:y,cx:(x+f.x)/2+rnd(-80,80),cy:Math.min(y,f.y)-rnd(40,120),tx:f.x,ty:f.y,life:0,max:rnd(32,46),col,r:6,trail:[]})}
 function setGauge(){
@@ -1916,17 +2068,24 @@ function refreshUI(){
   if(F){$('#featLab').textContent=T('feat.on',{short:F.short});$('#featImg').src=featIcon(F.id);$('#featQ').hidden=F.id!=='mystery'}
   const sp=$('#spin');sp.classList.toggle('stop',state.auto>0);sp.disabled=state.mode==='fs'||(state.busy&&state.auto===0);
   sp.setAttribute('aria-label',state.auto>0?T('aria.stopAuto'):T('aria.spin'));
-  $('#autoBtn').disabled=state.mode==='fs'||(state.busy&&state.auto===0);$('#autoBtn').classList.toggle('lit',state.auto>0);$('#autoN').hidden=!state.auto;$('#autoN').textContent=state.auto;
+  $('#autoBtn').disabled=state.mode==='fs'||(state.busy&&state.auto===0);$('#autoBtn').classList.toggle('lit',state.auto>0);$('#autoN').hidden=!state.auto;$('#autoN').textContent=state.auto===Infinity?'∞':state.auto;
   $('#fsTot').textContent=fmt(money(fsv.total));$('#fsKindL').textContent=KIND[fsv.kind].name;$('#fsLeft').textContent=fsv.left;
   setGauge();renderCards();requestAnimationFrame(fitHudAmounts);
 }
+// bar amounts shrink to fit their field as digits grow (a large balance used to run into the next field);
+// works on every layout, down to half the normal size
 function fitHudAmounts(){
-  ['#bal','#betV','#fsTot'].forEach(id=>{
-    const el=$(id);el.style.fontSize='';el.style.whiteSpace='';el.style.overflowWrap='';
-    if(!document.body.classList.contains('compact')||!el.clientWidth)return;
-    let size=12;el.style.fontSize=size+'px';
-    while(el.scrollWidth>el.clientWidth&&size>10){size-=.5;el.style.fontSize=size+'px'}
-    if(el.scrollWidth>el.clientWidth){el.style.whiteSpace='normal';el.style.overflowWrap='anywhere'}
+  const ids=['#bal','#betV','#fsTot','#fsLeft'],flds=[...document.querySelectorAll('#bar>.fld')];
+  flds.forEach(f=>f.style.flex='');
+  ids.forEach(id=>{const el=$(id);el.style.fontSize='';el.style.whiteSpace='';el.style.overflowWrap=''});
+  // lay the fields out at full size first, then freeze those widths: shrinking a font must not shrink its own field
+  // (that loop squeezed the balance down to a sliver)
+  flds.map(f=>f.offsetWidth).forEach((w,i)=>{if(w)flds[i].style.flex=`0 0 ${w}px`});
+  ids.forEach(id=>{
+    const el=$(id);if(!el.clientWidth)return;
+    const base=parseFloat(getComputedStyle(el).fontSize);let size=base;
+    while(el.scrollWidth>el.clientWidth+1&&size>base*.5){size-=.5;el.style.fontSize=size+'px'}
+    if(el.scrollWidth>el.clientWidth+1&&document.body.classList.contains('compact')){el.style.whiteSpace='normal';el.style.overflowWrap='anywhere'}
   });
 }
 const featIcon=id=>id==='storm'?ORB[2]:id==='mystery'?IMG.H1:IMG.S;
@@ -1965,7 +2124,8 @@ function onAnyTap(fn,delay=250){
 }
 function waitTap(ms,delay){return new Promise(r=>{let off,timer;const done=()=>{clearTimeout(timer);off();r()};off=onAnyTap(done,delay);if(ms)timer=setTimeout(done,ms)})}
 function fitAmt(el,txt){el.textContent=txt;el.style.fontSize=Math.min(84,Math.floor(560/Math.max(5,txt.length)))+'px'}
-async function bigWin(u){
+function docCheer(){const d=$('#doc');if(!d)return;d.classList.remove('cheer');void d.offsetWidth;d.classList.add('cheer')}
+async function bigWin(u){docCheer();
   const x=u/100,TW=[[T('win.big'),'gold',25],[T('win.mega'),'pink',50],[T('win.epic'),'green',100]];
   const ov=$('#big'),ring=$('#bigRing');buildRing(ring);
   const amt=ring.querySelector('.amt'),liq=ring.querySelector('.liq'),title=$('#bigTitle'),stars=$$('#bigStars i');
@@ -2014,7 +2174,8 @@ async function bonusTotal(u,kind,capped){
 }
 
 // ---------- free spins ----------
-async function fsTrigger(e){
+async function fsTrigger(e){docCheer();
+  if(e.kind==='hidden')$('#hidDoor').classList.add('open');
   const sc=e.pos.map(([c,r])=>board[c]&&board[c][r]).filter(Boolean);
   sc.forEach(k=>{k.el.classList.remove('win');k.el.classList.add('trig')});sfx.scatter();sc.forEach(k=>burst(cellX(k.c),cellY(k.r),'#9dff46',20));
   await sleep(1400);sc.forEach(k=>k.el.classList.remove('trig'));nearLvl=-1;
@@ -2025,10 +2186,10 @@ async function fsTrigger(e){
 }
 // what each bonus starts with, as chips under the flask
 function chipsFor(kind,stage){
-  const a=ORBS[stage],orb=`<img src="${ORB[tierOf(a[a.length-1])]}" alt="">`,c=(img,txt)=>`<span>${img}${txt}</span>`;
+  const a=kind==='hidden'?E.HIDDEN_ORBS:ORBS[stage],orb=`<img src="${ORB[tierOf(a[a.length-1])]}" alt="">`,c=(img,txt)=>`<span>${img}${txt}</span>`;
   if(kind==='storm')return c(`<img src="${ORB[2]}" alt="">`,T('chip.stormStart',{n:E.STORM.start}))+c(`<img src="${ORB[3]}" alt="">`,T('chip.sticks'))+c(`<img src="${ORB[4]}" alt="">`,T('chip.surge',{n:E.STORM.surge.n}));
   const out=[c(orb,T('chip.orbs',{a:a[0],b:a[a.length-1]}))];
-  if(stage>0)out.unshift(c(`<img src="${IMG.H1}" alt="">`,T('chip.stage',{n:stage})));
+  if(stage>0)out.unshift(c(`<img src="${IMG.H1}" alt="">`,T('chip.stage',{n:stage+1})));
   out.push(c(`<img src="${IMG.S}" alt="">`,T('chip.retrig')));
   if(kind==='hidden')out.push(c(`<img src="${ORB[4]}" alt="">`,T('chip.hidden')));
   return out.join('');
@@ -2058,7 +2219,7 @@ const STAGECOL=['#c6ff6a','#9dff46','#4cc3ff','#c27bff','#ffd23f'];
 function setStageLook(n,pop){
   const b=$('#stageTag');
   if(n===null||n===undefined){delete document.body.dataset.stage;b.classList.remove('show');return}
-  document.body.dataset.stage=n;b.textContent=T('lvl.stage',{n});b.style.setProperty('--sc',STAGECOL[n]);b.classList.add('show');
+  document.body.dataset.stage=n;b.textContent=T('lvl.stage',{n:n+1});b.style.setProperty('--sc',STAGECOL[n]);b.classList.add('show');
   if(pop){b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
 }
 async function stageUp(e){
@@ -2074,10 +2235,11 @@ async function stageUp(e){
   const st0=$('#stage');st0.classList.remove('quake');void st0.offsetWidth;st0.classList.add('quake');
   setStageLook(e.stage,true);coins(18,GCX,GCY);astars(24,GCX,GCY);
   await sleep(450);
-  setLw($('#lvlTitle'),T('lvl.stage',{n:e.stage}));
+  setLw($('#lvlTitle'),T('lvl.stage',{n:e.stage+1}));
   $('#lvlSpins').textContent=T('lvl.spins',{n:e.addSpins});
   $('#goneCol').hidden=!e.removed;if(e.removed)$('#lvlGone').src=IMG[e.removed];
   $('#orbOld').innerHTML=orbBox(e.stage-1);$('#orbNew').innerHTML=orbBox(e.stage);
+  $('#orbOld').closest('.lvcard').style.display=fsv.kind==='hidden'?'none':'';
   setTimeout(()=>{coins(30,640,400);astars(26,640,380)},700*speed());setTimeout(()=>{coins(20,640,400);sfx.level()},1300*speed());
   setTimeout(()=>sfx.orb(),1400*speed());
   await showOv('#lvl',3600);
@@ -2085,7 +2247,9 @@ async function stageUp(e){
   // Hidden Lab reaching the top stage unlocks the stored multiplier
   if(fsv.kind==='hidden'&&e.stage===4&&fsv.labMult>0){const q=stagePt($('#rcap'));sfx.ignite();astars(30,q.x,q.y);coins(20,GCX,GCY);
     const st=$('#stage');st.classList.remove('quake');void st.offsetWidth;st.classList.add('quake');
-    winPop(T('pop.labUnlock',{n:fsv.labMult}),GCX,GCY,'#ffe066',48);await sleep(1600)}
+    // was a single popup: winPop(T('pop.labUnlock',{n:fsv.labMult}),GCX,GCY,'#ffe066',48);await sleep(1600)
+    winPop(T('pop.labAll'),GCX,GCY-78,'#e6c8ff',34);winPop(T('pop.labUnlock',{n:fsv.labMult}),GCX,GCY,'#ffe066',58);
+    winPop(T('pop.labEvery'),GCX,GCY+70,'#ffffff',24);await sleep(2200)}
 }
 // Orb Storm Final Surge: big orbs drop in before the last spin (they show on the next reveal as stuck orbs)
 async function stormSurge(e){
@@ -2104,7 +2268,7 @@ async function spinsFly(n,x,y){
   fsv.left+=n;refreshUI();
 }
 function orbBox(k){const a=ORBS[k];return `<img src="${ORB[tierOf(a[a.length-1])]}" alt=""><b class="ol-s">${a[0]}–${a[a.length-1]}×</b>`}
-function exitFS(){state.mode='base';document.body.classList.remove('fs','storm');setStageLook(null);musicSync();fsv.total=0;updateRail();setPlank(0);refreshUI()}
+function exitFS(){$('#hidDoor').classList.remove('open','all');state.mode='base';document.body.classList.remove('fs','storm');setStageLook(null);musicSync();fsv.total=0;updateRail();setPlank(0);refreshUI()}
 
 // ---------- book player ----------
 // Plays the events of one round exactly as the RGS would return them.
@@ -2120,6 +2284,7 @@ async function playBook(book){
     const e=ev[i];
     switch(e.type){
       case 'reveal':
+        doorLamps(0);
         await closeSpin();state.slam=false;maxTwo=false;$('#maxHud').classList.remove('show','hot');spinOpen=true;spinWin=0;tumbles=0;setPlank(0);$('#frame').dataset.heat=0;
         revealS=e.board.flat().filter(t=>t==='S').length;
         await dropBoard(e.board,e.anticipation,e.sticky);maxHud();if(fsv.kind==='storm'&&state.mode==='fs')updateStorm();break;
@@ -2149,8 +2314,11 @@ async function playBook(book){
         endSkip();await sleep(500);await bonusTotal(e.win,'storm',capped);exitFS();inFS=false;break;
       case 'labStore':{
         // Hidden Lab below stage 4: the orbs are also stored in the Lab multiplier for later
-        fsv.labMult=e.total;updateRail();const rc=$('#rcap'),q=stagePt(rc);rc.classList.remove('bump');void rc.offsetWidth;rc.classList.add('bump');
-        burst(q.x,q.y,'#ffd23f',16);winPop(T('pop.labStore',{n:e.add}),q.x,q.y+60,'#ffe066',30);sfx.mult(fsv.labMult);break;}
+        // it is stored quietly: the "LAB +N" popup and cap bump are hidden for now (user request)
+        fsv.labMult=e.total;updateRail();
+        // const rc=$('#rcap'),q=stagePt(rc);rc.classList.remove('bump');void rc.offsetWidth;rc.classList.add('bump');
+        // burst(q.x,q.y,'#ffd23f',16);winPop(T('pop.labStore',{n:e.add}),q.x,q.y+60,'#ffe066',30);sfx.mult(fsv.labMult);
+        break;}
       case 'stormSurge':
         await stormSurge(e);break;
       case 'orbs':
@@ -2158,6 +2326,8 @@ async function playBook(book){
         if(e.carry!==undefined){fsv.labMult=e.sum;updateRail();const rc=$('#rcap');rc.classList.remove('bump');void rc.offsetWidth;rc.classList.add('bump')}
         break;
       case 'fsTrigger':
+        // Stop on bonus: autoplay ends here and the bonus waits for the player
+        if(state.auto>0&&$('#autoStopB').checked){state.auto=0;refreshUI();toast(T('auto.stopBonusT'))}
         await closeSpin();await fsTrigger(e);inFS=true;break;
       case 'fsSpin':
         await closeSpin();fsv.left=e.left;refreshUI();await sleep(260);break;
@@ -2239,7 +2409,7 @@ let pending=null;
 function artFor(id){
   const im=(src,s)=>`<img src="${src}" alt="" style="${s}">`;
   switch(id){
-    case'catalyst':return im(IMG.S,'width:86px;left:6px;top:14px')+im(IMG.H1,'width:58px;left:78px;top:2px;transform:rotate(14deg)')+`<span class="mult ol" style="top:58px;left:auto;right:4px;font-size:28px;color:#c6ff6a">×5</span>`;
+    case'catalyst':return im(IMG.S,'width:86px;left:6px;top:14px')+im(IMG.H1,'width:58px;left:78px;top:2px;transform:rotate(14deg)')+`<span class="mult ol" style="top:58px;left:auto;right:4px;font-size:28px;color:#c6ff6a">×4.5</span>`;
     case'mystery':return im(IMG.H1,'width:96px;left:22px;top:4px;transform:rotate(-8deg)')+`<span class="mult ol" style="top:10px;font-size:54px;color:#ff8fc4">?</span>`;
     case'storm':return im(ORB[2],'width:56px;left:6px;top:44px')+im(ORB[3],'width:66px;left:37px;top:0')+im(ORB[2],'width:56px;left:78px;top:46px')+`<span class="mult ol" style="top:72px;font-size:20px;color:#bff1ff">STICKY</span>`;
     case'lab':return [0,1,2].map(i=>im(IMG.S,`width:58px;left:${6+i*38}px;top:${i===1?6:40}px`)).join('');
@@ -2292,9 +2462,9 @@ function renderPaytable(){
     FEATURES.map(f=>`<div><b>${f.name}</b><em>${fmt(priceAt(f.id))}${f.toggle?' / '+T('per.'+(f.per||'spin')):''}</em><span>${T('rules.costX',{x:E.MODES[f.id].cost})} ${f.desc}</span></div>`).join('');
   const rtps=Object.keys(E.MODES).filter(m=>rep[m]).map(m=>`<span>${m==='base'?T('rules.base.n'):(featOf(m)||{name:E.MODES[m].label}).name} <b>${rep[m].rtp.toFixed(2)}%</b></span>`).join('');
   $('#rulesText').innerHTML=
-    sec(T('rules.cluster.h'),`<p>${T('rules.cluster.p')}</p>`)+sec(T('rules.orbs.h'),`<p>${T('rules.orbs.p')}</p><p class="rid">${T('rules.orbVals',{base:E.BASE_ORBS.map(v=>v+'×').join(' · '),fs:E.ORBS.map((a,i)=>T('lvl.stage',{n:i})+': '+a.map(v=>v+'×').join(' · ')).join(' | ')})}</p>`)+
+    sec(T('rules.cluster.h'),`<p>${T('rules.cluster.p')}</p>`)+sec(T('rules.orbs.h'),`<p>${T('rules.orbs.p')}</p><p class="rid">${T('rules.orbVals',{base:E.BASE_ORBS.map(v=>v+'×').join(' · '),fs:E.ORBS.map((a,i)=>T('lvl.stage',{n:i+1})+': '+a.map(v=>v+'×').join(' · ')).join(' | ')})}</p>`)+
     sec(T('rules.gold.h'),`<p>${T('rules.gold.p',{max})}</p>`)+
-    sec(T('rules.fs.h'),`<p>${T('rules.fs.p',{lab:E.FS.lab.spins,sup:E.FS.super.spins,hid:E.FS.hidden.spins,hs:E.FS.hidden.stage})}</p>`)+
+    sec(T('rules.fs.h'),`<p>${T('rules.fs.p',{lab:E.FS.lab.spins,sup:E.FS.super.spins,hid:E.FS.hidden.spins,hs:E.FS.hidden.stage+1})}</p>`)+
     sec(T('rules.rail.h'),`<p>${T('rules.rail.p',{steps:STAGES.slice(1).map((n,i)=>n-STAGES[i]).join(' / '),rewards:E.STAGE_SPINS.slice(1).map(n=>'+'+n).join(' / ')})}</p>`)+sec(T('rules.modes.h'),`<div class="modes">${modes}</div>`)+
     sec(T('rules.ui.h'),`<p>${T('rules.ui.p')}</p>`)+
     sec(T('rules.rtp.h'),`<p>${T('rules.rtp.p',{max})}</p><p class="rtps">${rtps}</p>`)+
@@ -2311,7 +2481,7 @@ function renderPaytable(){
 
 // ---------- wire up ----------
 $$('.flask').forEach(i=>i.src=IMG.H1);
-$('#buyImg').src=IMG.S;$('#gaugeImg').src=IMG.H1;$('#bnA').src=IMG.L6;$('#bnB').src=IMG.S;$('#bnC').src=ORB[2];$('#bnD').src=IMG.G;
+$('#buyImg').src=IMG.S;$('#gaugeImg').src=IMG.H1;$('#bnA').src=IMG.L6;$('#bnB').src=IMG.S;$('#bnC').src=ORB[2];$('#bnD').src=IMG.G;$('#bnE').src=IMG.S;
 // AsteraWorks wordmark, drawn as vectors so it stays sharp at any size (A as an open Λ, hard-cut letters)
 const AW_GLYPH={A:[38,'M0 40L15 0H25L38 40H28L20 15L11 40Z'],S:[34,'M2 0H34V8H11V16H28L34 22V40H0V32H24V24H8L2 18Z'],T:[34,'M0 0H34V8H21V40H13V8H0Z'],
   E:[30,'M0 0H30V8H8V16H26V24H8V32H30V40H0Z'],R:[35,'M0 0H28L34 6V18L29 23L35 40H26L21 25H8V40H0Z M8 8V17H26V8Z'],W:[54,'M0 0H9L16 27L23 2H31L38 27L45 0H54L43 40H34L27 15L20 40H11Z'],
@@ -2333,7 +2503,7 @@ function applyText(){
   $('#bmCards').replaceChildren();
   setLw($('#introT'),T('intro.title'));
   $('#marqTxt').innerHTML=T('marq',{max:(E.WINCAP/100).toLocaleString('en-US')});
-  $$('#jars .tag').forEach((el,i)=>{el.querySelector('h3').textContent=T('jar.'+(i+1)+'.t');el.querySelector('p').innerHTML=T('jar.'+(i+1)+'.p')});
+  $$('#jars .tag').forEach(el=>{const k=el.dataset.k;el.querySelector('h3').textContent=T('jar.'+k+'.t');el.querySelector('p').innerHTML=T('jar.'+k+'.p')});$('#hidSign').textContent=T('door.sign');
   $$('.aw-lockup small').forEach(el=>el.textContent=T('lockup.by'));
   $('#turbo').setAttribute('aria-label',T('aria.speed')+': '+T('speed.'+turbo));
   applyVol();setPlank(0);renderPaytable();refreshUI();
@@ -2347,13 +2517,15 @@ $('#splashLogo').insertAdjacentHTML('afterbegin',awLogo());
 const JARS=[
   {t:T('jar.1.t'),p:T('jar.1.p'),img:IMG.L2,lq:['#8fdcff','#2f86f0']},
   {t:T('jar.2.t'),p:T('jar.2.p'),img:ORB[4],mult:'1000x',lq:['#ffe7a0','#e07a00']},
+  {k:'hid',t:T('jar.hid.t'),p:T('jar.hid.p'),img:IMG.S,lq:['#d2a6ff','#5b1fa8']},
   {t:T('jar.3.t'),p:T('jar.3.p'),img:IMG.G,mult:'MAX',lq:['#fff3a0','#e08a00']},
   {t:T('jar.4.t'),p:T('jar.4.p'),img:IMG.H1,lq:['#d4ff86','#2fb84a']},
 ];
-$('#jars').innerHTML=JARS.map((j,i)=>`<div class="spec" style="--d:${(.15+i*.14).toFixed(2)}s"><div class="jar" style="--lq1:${j.lq[0]};--lq2:${j.lq[1]}"><div class="lid"></div>
+JARS.forEach((j,i)=>{if(!j.k)j.k=String(i+1-(i>2?1:0))});
+$('#jars').innerHTML=JARS.map((j,i)=>`<div class="spec${j.k==='hid'?' hid':''}" style="--d:${(.15+i*.14).toFixed(2)}s"><div class="jar" style="--lq1:${j.lq[0]};--lq2:${j.lq[1]}"><div class="lid"></div>
   <div class="glass"><div class="liq">${[18,40,62,80].map((x,k)=>`<i style="left:${x}%;animation-delay:${(k*.6+i*.3).toFixed(1)}s"></i>`).join('')}</div><div class="sheen"></div></div>
   <div class="art"><img src="${j.img}" alt="" style="animation-delay:${-i*.8}s">${j.mult?`<span class="mult ol" style="font-size:30px">${j.mult}</span>`:''}</div></div>
-  <div class="tag" style="--r:${[-2,1.5,-1,2][i]}deg"><h3>${j.t}</h3><p>${j.p}</p></div></div>`).join('');
+  <div class="tag" data-k="${j.k}" style="--r:${[-2,1.5,0,-1,2][i]}deg"><h3>${j.t}</h3><p>${j.p}</p></div></div>`).join('');
 applyText();
 // splash wordmark letters rise one by one
 let chI=0;$$('#splash [data-split]').forEach(el=>{el.innerHTML=[...el.textContent].map(ch=>`<span class="ch" style="--i:${chI++}">${ch}</span>`).join('')});
@@ -2372,7 +2544,7 @@ $('#turbo').addEventListener('click',()=>{turbo=(turbo+1)%(J.disabledSuperTurbo?
   const n=T('speed.'+turbo);b.setAttribute('aria-label',T('aria.speed')+': '+n);toast(n);audio();sfx.click()});
 $('#featBtn').addEventListener('click',featOff);
 // slam stop: a tap on the game (not a button) or Space during a spin finishes that spin fast
-function slam(){if(J.disabledSlamstop||state.skip||!state.busy)return;state.slam=true}
+function slam(){if(J.disabledSlamstop||state.skip||!state.busy)return;const before=speed();state.slam=true;const k=before/speed();if(k>1)hurry(k)}
 addEventListener('pointerdown',e=>{if(LAUNCH.kind==='replay'||e.target.closest('button,input,#bar,#buyMenu,#info,#volPop,#betPop,#autoPop')||$$('.ov').some(el=>!el.hidden))return;slam()});
 // bonus skip: asks first, then plays the rest of the bonus near-instantly and shows its total
 function endSkip(){state.skip=false;document.body.classList.remove('skipping')}
@@ -2401,7 +2573,14 @@ $('#infoClose').addEventListener('click',()=>{sfx.click();closePanel('#info')});
 $('#info').addEventListener('click',e=>{if(e.target.id==='info')closePanel('#info')});
 $('#buyMenu').addEventListener('click',e=>{if(e.target.id==='buyMenu')closePanel('#buyMenu')});
 $('#autoBtn').addEventListener('click',e=>{e.stopPropagation();audio();sfx.click();if(state.auto>0){state.auto=0;refreshUI();return}if(state.busy)return;$('#autoPop').hidden=!$('#autoPop').hidden});
-$$('#autoPop [data-n]').forEach(b=>b.addEventListener('click',()=>{$('#autoPop').hidden=true;runAuto(+b.dataset.n)}));
+// pick a count, then START AUTOPLAY; "inf" runs until the player stops it (Spin or Autoplay), the balance runs short
+// or a round fails. Stop on bonus ends autoplay when free spins start.
+let autoPick=null;
+$$('#autoPop [data-n]').forEach(b=>b.addEventListener('click',()=>{sfx.click();autoPick=b.dataset.n==='inf'?Infinity:+b.dataset.n;
+  $$('#autoPop [data-n]').forEach(x=>x.classList.toggle('sel',x===b));$('#autoGo').disabled=false}));
+$('#autoGo').addEventListener('click',()=>{if(autoPick===null)return;sfx.click();$('#autoPop').hidden=true;runAuto(autoPick)});
+try{$('#autoStopB').checked=localStorage.getItem('fizzlab.autoStopBonus')==='1'}catch(e){}
+$('#autoStopB').addEventListener('change',e=>{sfx.click();try{localStorage.setItem('fizzlab.autoStopBonus',e.target.checked?'1':'0')}catch(err){}});
 document.addEventListener('click',e=>{if(!$('#autoPop').hidden&&!e.target.closest('#autoPop')&&!e.target.closest('#autoBtn'))$('#autoPop').hidden=true;
   if(!$('#volPop').hidden&&!e.target.closest('#volPop')&&!e.target.closest('#snd'))$('#volPop').hidden=true;
   if(!$('#betPop').hidden&&!e.target.closest('#betPop')&&!e.target.closest('#betV')&&!e.target.closest('#bmBet'))$('#betPop').hidden=true});
@@ -2415,25 +2594,35 @@ $('#betGrid').addEventListener('click',e=>{const b=e.target.closest('[data-i]');
 addEventListener('keydown',e=>{
   if(e.code==='Escape'){if(!$('#confirm').hidden){closePanel('#confirm');pending=null}else['#buyMenu','#info'].forEach(id=>closePanel(id));$('#autoPop').hidden=true;$('#volPop').hidden=true;$('#betPop').hidden=true}
   if(e.code!=='Space')return;
-  const button=e.target.closest&&e.target.closest('button');
-  if(button&&button.id!=='spin')return;
+  // Space only ever spins: it used to press whichever button was clicked last (it kept the focus)
+  // const button=e.target.closest&&e.target.closest('button');
+  // if(button&&button.id!=='spin')return;
   if(e.target.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
   e.preventDefault();
+  const fe=document.activeElement;if(fe&&fe!==document.body&&fe.blur)fe.blur();
   if(J.disabledSpacebar||LAUNCH.kind==='replay'||e.repeat||$$('.ov').some(el=>!el.hidden)||['#splash','#loader','#betPop','#autoPop','#volPop'].some(id=>!$(id).hidden))return;
   if(state.busy&&!state.auto){slam();return}
   onSpin();
 });
+// browsers press a focused button when Space is released, so that is blocked too
+addEventListener('keyup',e=>{if(e.code==='Space'&&e.target.closest&&e.target.closest('button'))e.preventDefault()},true);
 // landscape screens use the 1280x780 stage; portrait screens (phones) a 780x1350 one with the slot on top of the controls
 // Small screens keep interactive UI in viewport pixels instead of shrinking it with the artwork.
+const PANEL_IDS=new Set(['info','buyMenu','replay','fatal']);
 const compactUI=document.createElement('div');compactUI.id='compactUI';$('#wrap').appendChild(compactUI);
 const uiHomes=['bar','spin','buy','featBtn','volPop','betPop','autoPop','info','buyMenu','replay','fatal','intro','fsIntro','lvl','big','sum','toast','jur'].map(id=>{
-  const el=$('#'+id),home=document.createComment('home:'+id);el.before(home);return{el,home};
+  const el=$('#'+id),home=document.createComment('home:'+id);el.before(home);return{id,el,home};
 });
 function fit(){
-  const w=$('#wrap').clientWidth,h=$('#wrap').clientHeight,por=h>w,compact=w<=850||h<=500;
+  // the viewport-sized compact controls are only for tiny landscape popouts (e.g. 400x225); phones and tablets use
+  // the designed portrait stage and other screens the full stage, scaled (was: compact=w<=850||h<=500)
+  const w=$('#wrap').clientWidth,h=$('#wrap').clientHeight,por=h>w,compact=!por&&(h<=320||w<=560);
   document.body.classList.toggle('portrait',por);
   document.body.classList.toggle('compact',compact);
-  uiHomes.forEach(({el,home})=>{if(compact){if(el.parentNode!==compactUI)compactUI.appendChild(el)}else if(el.parentNode===compactUI)home.after(el)});
+  // on phones in portrait the stage is too small for long text: the rules, feature menu and replay/error panels
+  // become screen-sized and readable, while the game itself keeps the designed portrait layout
+  const panels=!compact&&por&&w<600;document.body.classList.toggle('compactPanels',panels);
+  uiHomes.forEach(({id,el,home})=>{const move=compact||(panels&&PANEL_IDS.has(id));if(move){if(el.parentNode!==compactUI)compactUI.appendChild(el)}else if(el.parentNode===compactUI)home.after(el)});
   SW=por?780:1280;SH=por?1350:780;
   const visibleH=compact?(por?1100:700):(por?SH:800),availableH=compact?Math.max(1,h-60):h,scale=Math.min(w/SW,availableH/visibleH);
   const st=$('#stage');st.style.setProperty('--sw',SW+'px');st.style.setProperty('--sh',SH+'px');st.style.setProperty('--s',scale);
@@ -2444,7 +2633,20 @@ function fit(){
   requestAnimationFrame(fitHudAmounts);
 }
 addEventListener('resize',fit);fit();
-(function(){const b=E.playRound('base',PACK.modes.base[0]).events[0].board;board=b.map((col,c)=>col.map((t,r)=>makeCell(t,c,r)))})();
+// opening board: a hand-made showcase (big orbs, Bonus, MAX letters) shown before the first spin.
+// It is decoration only, not a round: no cluster of 8 and only 2 Bonus. M-A-X sit on a diagonal.
+const SHOWCASE=[
+  ['S','H2','L4','L5','L3'],
+  ['L5','H1','B1000','L2','H4'],
+  ['H3','L6','M','H2','S'],
+  ['L2','L4','H4','A','L1'],
+  ['L3','B500','H3','L5','X'],
+  ['H4','L1','L6','B50','H3'],
+];
+// previous opening board (first reveal of a sampled base round):
+// (function(){const b=E.playRound('base',PACK.modes.base[0]).events[0].board;board=b.map((col,c)=>col.map((t,r)=>makeCell(t,c,r)))})();
+board=SHOWCASE.map((col,c)=>col.map((t,r)=>makeCell(t,c,r)));
+doorLamps(SHOWCASE.flat().filter(t=>t==='S').length);
 [[4,12],[628,12],[4,527],[628,527]].forEach(([x,y])=>{const r=document.createElement('div');r.className='rivet';r.style.left=x+'px';r.style.top=y+'px';$('#frame').appendChild(r)});
 [[22,8],[22,56],[652,8],[652,56]].forEach(([x,y])=>{const b=document.createElement('span');b.className='bolt';b.style.left=x+'px';b.style.top=y+'px';$('#rail').appendChild(b)});
 updateRail();refreshUI();
@@ -2479,7 +2681,8 @@ function applyJurisdiction(){
 async function boot(){
   if(LAUNCH.kind==='invalid'){showFatal(T('fatal.launch'));return}
   if(LAUNCH.kind==='replay'){bootReplay();return}
-  const client=LAUNCH.kind==='live'?AW.rgs.live(LAUNCH):AW.rgs.preview({engine:E,pack:PACK,currency:LAUNCH.currency||(LAUNCH.social?'XGC':'USD'),
+  // test build: the play-money preview starts at 1,000,000 (default was 1,000)
+  const client=LAUNCH.kind==='live'?AW.rgs.live(LAUNCH):AW.rgs.preview({engine:E,pack:PACK,currency:LAUNCH.currency||(LAUNCH.social?'XGC':'USD'),balance:AW.money.fromUnits('1000000'),
     levels:[.1,.2,.3,.4,.5,.6,.8,1,1.2,1.5,2,2.5,3,4,5,6,8,10,12,15,20,25,30,40,50,60,80,100,150,200,250,300,400,500,750,1000]});
   let a;
   try{a=await client.authenticate()}catch(err){showFatal(T.error(err));return}

@@ -1,6 +1,6 @@
 /* Viewport-sized controls and readable panels for phones and small popouts. */
 #compactUI{display:none}
-body.compact #compactUI{display:block;position:fixed;inset:0;z-index:40;pointer-events:none}
+body.compact #compactUI,body.compactPanels #compactUI{display:block;position:fixed;inset:0;z-index:40;pointer-events:none}
 #compactUI>*{pointer-events:auto}
 body.loading #compactUI>:not(#fatal){visibility:hidden}
 
@@ -20,11 +20,8 @@ body.loading #compactUI>:not(#fatal){visibility:hidden}
 #compactUI #autoN{right:-4px;top:-6px;font-size:10px;line-height:12px}
 #compactUI>#spin{position:absolute;left:auto;right:6px;top:auto;bottom:7px;width:50px;height:50px;border-width:3px}
 #compactUI>#spin svg{width:30px;height:30px}
-#compactUI>#buy{position:absolute;left:8px;top:auto;bottom:64px;width:auto;height:30px;scale:1;
-  padding:3px 8px;border:2px solid var(--ink);border-radius:9px;background:linear-gradient(#5c4688,#3e2d61);
-  color:var(--cream);font-family:var(--display);font-size:12px;line-height:20px}
-#compactUI>#buy>*{display:none}
-#compactUI>#buy::after{content:attr(aria-label)}
+/* the round Buy Feature badge stays a badge, scaled down (it used to become a plain "Open features" text button) */
+#compactUI>#buy{position:absolute;left:4px;top:auto;bottom:58px;scale:.38;transform-origin:0 100%}
 #compactUI>#featBtn{position:absolute;left:auto;right:8px;top:auto;bottom:64px;width:auto;height:30px;
   padding:3px 8px;border-width:2px;border-radius:9px;display:flex;align-items:center;gap:6px}
 #compactUI #featBtn .lab{position:static;transform:none;font-size:12px;line-height:18px}
@@ -102,10 +99,19 @@ body.replay #compactUI>#bar{right:auto;width:auto}
 #compactUI .rpRows{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px;width:100%;margin:2px 0}
 #compactUI .rpRows dt{font-size:12px;letter-spacing:.4px}
 #compactUI .rpRows dd{font-size:18px;overflow-wrap:anywhere}
+/* short popouts (400x225): rows side by side so PLAY AGAIN stays on screen after the WIN row is added */
+@media (max-height:320px){
+  #compactUI #replay .rp{padding:10px 14px;gap:6px}
+  #compactUI #replay h3{font-size:20px}
+  #compactUI .rpRows{grid-template-columns:repeat(4,auto);justify-content:center;gap:4px 10px;margin:0}
+  #compactUI .rpRows dd{font-size:16px;overflow-wrap:normal}
+  #compactUI #replay .go{font-size:22px;padding:6px 34px;border-width:4px;box-shadow:0 4px 0 var(--ink)}
+}
 
 #compactUI>#autoPop,#compactUI>#volPop,#compactUI>#betPop{position:absolute;left:10px;right:10px;top:auto;bottom:66px;
   width:auto;max-height:calc(100% - 80px);box-sizing:border-box;overflow:auto;padding:12px;gap:8px;z-index:60;border-width:2px}
-#compactUI #autoPop .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#compactUI #autoPop .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+#compactUI>#autoPop{width:auto}
 #compactUI #volPop{flex-wrap:wrap}
 #compactUI #volPop input{flex:1;min-width:80px;width:100px}
 #compactUI #volPop b{font-size:16px;min-width:40px}

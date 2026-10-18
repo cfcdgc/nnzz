@@ -14,6 +14,30 @@ Bölüm 2, 2.1, 2.2'deki orb/oran değerleri, 4.4, 5.3 ve 10.2'deki sayılar **e
 `FizzLab/engine.js` (T bloğu), `FizzLab/math/report.json`, `FizzLab/PUBLISH.md` (yayın rehberi),
 `FizzLab/qa/SON-KONTROLLER-TR.md` (Engine öz-denetim sonucu).
 
+### ★★ 18 Ekim 2026: görsel ve ses yenilemesi (bu bölüm aşağıdakilerden de günceldir)
+
+Stake değerlendirmesi **3,7/9** ile reddetti: "düşük kaliteli varlıklar ×3, kötü animasyonlar ×2". Hakemin notu:
+semboller, arka plan, sağdaki ve üstteki parçalar "gerçek sanat" olmalı, sonra SFX. UI ve feature outro'yu beğendi.
+- **Semboller:** Blender'da koddan modellenmiş 3D (`art/blender/render_symbols.py` + `fizzkit.py`) →
+  `game/assets/sym/*.png`. Eski SVG sembol kodu silindi; `IMG`/`ORB` artık dosya yolu. M·A·X harfleri ayrı görseller.
+- **Arka plan:** `art/blender/render_bg.py` → `game/assets/bg/`: `lab-plate.jpg` (yatay; tuğla + ahşap lambri + vana +
+  manometre), `lab-portrait.jpg` (telefon, `#bgP`), `lab-wall-tile.jpg` (geniş ekran kenarları, `#world::before`,
+  384 px'te tuğla fazıyla tekrar eder), `lab-decor.png` (kitap+mum, FS'de gizlenir), `door-frame/leaf.png` (Gizli Lab
+  kapısı; lambalar ve tabela yazısı canlı SVG). Koordinat: 1 Blender birimi = 100 sahne px.
+- **Logo** FIZZ/LAB: `render_logo.py` → `assets/logo/`. **Lab Notes panosu** ve **Fizz Rail** (pirinç gövde, lomboz
+  gösterge, cam, plaka): `render_ui.py` → `assets/ui/`; yazılar canlı HTML (çeviri çalışır), kenarlıklar şeffaf.
+- **Bilim insanı:** kullanıcının verdiği görsel `assets/char/scientist.webp`, yatayda solda (`#doc`), büyük kazanç ve
+  bonus tetiklemede zıplar; telefonda gizli. Kaynağı bilinmiyor: ticari kullanım hakkı kullanıcıda olmalı.
+- **Animasyonlar:** iniş jöle ezilmesi (`squash`), patlama `popFx` (renkli flaş + mürekkep konturlu "pow" yıldızı +
+  şeker damlaları + sembol parçaları), çarpan `collectOrbs`/`flyArc` (orb hücreden kalkar, izli yayla rozete uçar,
+  ortada büyük ×TOPLAM damgası). Üst üste binen bulanık glow'lar kaldırıldı; karartma .58.
+- **SFX:** `art/audio/make_sfx.py` ile koddan sentez (Blender Python + numpy, MP3), tutarlı ses seviyesi, gecikmesiz.
+  ElevenLabs ücretsiz plan dosyaları değiştirildi → lisans sorunu kalmadı. Kullanıcı dinledi ve onayladı.
+  Müzik (Suno) dosyalarının lisansı hâlâ kontrol edilmeli.
+- **Render:** Blender 5.2, `blender --background --factory-startup --python <script> -- <çıktı klasörü> [parçalar]`.
+  RTX 5060, GIGABYTE Control Center'da açık olmalı (kapalıyken Windows onu "phantom" görür, Radeon 780M'e düşer).
+- **Eksik:** `qa/browser-validation.json` hash'leri eski; release paketinden önce tarayıcı kontrolleri yeniden yapılmalı.
+
 - **Modlar** (`engine.js` MODES): base 1× · catalyst 3× (aç/kapa ante) · storm 150× "Orb Storm" (aç/kapa) ·
   lab 250× "Lab Bonus" · super 500× "Super Lab Bonus" · mystery 750× "Mystery Bonus" (ilk alım onaylı, sonra
   kapatılana kadar seçili kalır). Mystery sonuçları %10 boş / %20 Lab / %35 Super / %35 Hidden.
@@ -31,7 +55,8 @@ Bölüm 2, 2.1, 2.2'deki orb/oran değerleri, 4.4, 5.3 ve 10.2'deki sayılar **e
   ağırlıkları `[2, 0.6, 0.2, 0.07]` (100/250/500/1000): 1000× ~6.800 spinde bir görünür. Kullanıcı "büyük x ve MAX sık
   gelsin ama yalnızca kaybeden spinlerde" istedi; bu yapay near-miss olduğu için yapılmadı ve kullanıcıya söylendi.
   Görünme sıklıkları doğal. Tekrar isterse aynı gerekçeyle açıkla.
-- **⚠ MATEMATİK BEKLİYOR (17 Ekim 2026):** kullanıcı "matematiği en son yapalım" dedi. Motor değişti ama
+- **(Çözüldü, 17 Ekim 2026: matematik yeniden derlendi; güncel fiyat ve oranlar `engine.js` ve `report.json`'da:
+  Mystery 500× ve %40/20/32/8, RTP her modda %96,15.)** Eski not: kullanıcı "matematiği en son yapalım" dedi. Motor değişti ama
   `publish/` yeniden derlenmedi; `verify.js` şu an motorla uyuşmaz, release paketi yeniden üretilmemeli.
   Bekleyenler: (1) Mystery oranları **%40 boş / %20 Lab / %30 Super / %10 Hidden** (kullanıcı kararı; önceki
   10/20/35/35'i ben sormadan koymuştum, kullanıcı itiraz etti). Bu oranlarla Mystery ortalaması ~340× olur,
@@ -51,8 +76,8 @@ Bölüm 2, 2.1, 2.2'deki orb/oran değerleri, 4.4, 5.3 ve 10.2'deki sayılar **e
   `game/assets/sfx/*.mp3` (~480 KB). Promptlar `tools/sfx-prompts.json`, üretici `tools/make-sfx.js`
   (`ELEVENLABS_API_KEY=... node tools/make-sfx.js [--force] [isim]`; anahtar dosyaya yazılmaz). Oyunda
   Dosyalar sayfa açılınca indirilir; http'de örnek hazır değilse SESSİZ kalır (eski seslerle karışmasın), eski kod sesleri
-  (`SYN`) yalnızca file:// (play.bat) açılışında çalar. Stüdyo jingle'ı da örnek (studio_sting). ⚠ Hesap ÜCRETSİZ planda
-  üretildi: ticari kullanım yok. Yayından önce ücretli planla `--force` ile yeniden üretilmeli.
+  (`SYN`) yalnızca file:// (play.bat) açılışında çalar. Stüdyo jingle'ı da örnek (studio_sting). **18 Ekim 2026: bu
+  ElevenLabs dosyalarının hepsi `art/audio/make_sfx.py` sentezleriyle değiştirildi (yukarıya bak).**
 - **Stage hissi:** stage atlamada riser sesi, rail titremesi, beyaz flaş, aşama renginde çerçeve parıltısı
   (1 yeşil, 2 mavi, 3 mor, 4 altın) ve çerçevede "STAGE N" rozeti (`setStageLook`).
 - **Tempo:** normal hızda kazanan küme ~1 sn parlayıp patlar, düşüşler ağır, orb'lar önce birlikte şarj olur
@@ -98,7 +123,9 @@ Bölüm 2, 2.1, 2.2'deki orb/oran değerleri, 4.4, 5.3 ve 10.2'deki sayılar **e
 - Stüdyonun bütün oyunlarında ortak, tanınır bir **AsteraWorks imza stili** olsun istiyor: oyuncu oyunu görünce "bu bir AsteraWorks oyunu" desin. Ayrıntılar Bölüm 6.4'te.
 - İşletim sistemi **Windows**. Proje yolu: `C:\Users\cifci\Desktop\asteraworks`
 - Silme gibi geri alınamayan işlemlerden önce kullanıcıya listeyi göster ve onay al.
-- Klasör bir git deposu değil. Geri dönüş noktası yok, o yüzden dikkatli ol.
+- Klasör artık bir git deposu (17 Ekim 2026): `main` → private `https://github.com/croton438/nnzz.git`.
+  `.gitignore` book'ları (`publish/*.jsonl.zst`) ve `release/`'i dışarıda tutar; `.gitattributes` satır sonlarını
+  LF'de sabitler (paket kontrolleri dosya hash'lerine bakıyor). Commit/push yalnızca kullanıcı isteyince.
 
 ---
 
@@ -609,6 +636,7 @@ sorgulamadan bozma.
 | Max win sembolü | Altın Orb, üzerinde MAX; 5 tumble ile ateşlenir. Yapay near-miss yok, oranlar doğal |
 | Diller | Şimdilik yalnızca İngilizce |
 | Max win | **25.000×** |
+| Kuyruk olasılığı (Studio risk kontrolü, 17 Ekim 2026) | 5.000×+ tur oranı Mystery %2,86, Super %2,00 → 2★ sınırı (%1) geçilmiyor, 3★ (%5) geçiyor. Studio 2★ maksimum pozlamayı 15M → 10M indiriyor. **Kullanıcı olduğu gibi bıraktı**, fiyat/matematik değişmeyecek |
 | Hidden Lab | Satın alınamaz |
 | Catalyst / Mystery | Aç/kapa modlar; kapatma tuşu alt barın solunda yuvarlak buton |
 | Turbo | Tek buton: normal, turbo, süper turbo |

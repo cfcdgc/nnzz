@@ -1,41 +1,41 @@
 {
   "base": {
-    "loss": 1,
-    "normalWin": 14,
-    "bigWin": 13057,
-    "maxWin": 10000005,
-    "bonusTrigger": 185
+    "loss": 2,
+    "normalWin": 11,
+    "bigWin": 5964,
+    "maxWin": 10000000,
+    "bonusTrigger": 551
   },
   "catalyst": {
-    "loss": 1,
-    "normalWin": 20,
-    "bigWin": 12115,
-    "maxWin": 10000005,
-    "bonusTrigger": 652
+    "loss": 2,
+    "normalWin": 30,
+    "bigWin": 85132,
+    "maxWin": 99848,
+    "bonusTrigger": 67
   },
   "mystery": {
-    "loss": 12,
-    "normalWin": 3,
-    "bigWin": 53856,
-    "maxWin": 2300,
+    "loss": 7,
+    "normalWin": 33,
+    "bigWin": 77661,
+    "maxWin": 19531,
     "bonusTrigger": 1
   },
   "storm": {
-    "loss": 28,
-    "normalWin": 2,
-    "bigWin": 56332,
-    "maxWin": 84913
+    "loss": 68,
+    "normalWin": 5,
+    "bigWin": 42170,
+    "maxWin": 66265
   },
   "lab": {
-    "loss": 306,
+    "loss": 72,
     "normalWin": 3,
-    "bigWin": 13438,
-    "maxWin": 13260
+    "bigWin": 54916,
+    "maxWin": 45626
   },
   "super": {
-    "loss": 54,
-    "normalWin": 7,
-    "bigWin": 2700,
-    "maxWin": 7810
+    "loss": 305,
+    "normalWin": 16,
+    "bigWin": 52373,
+    "maxWin": 7288
   }
 }

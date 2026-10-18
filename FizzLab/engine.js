@@ -12,25 +12,32 @@
     weight: { L1: 12, L2: 12, L3: 11, L4: 11, L5: 10, L6: 10, H1: 7, H2: 6, H3: 5, H4: 4 },
     // pays in 1/100 of bet for cluster sizes 8-9 / 10-11 / 12+
     pay: {
-      L1: [25, 60, 150], L2: [30, 75, 180], L3: [40, 100, 240], L4: [50, 125, 300], L5: [60, 150, 360],
-      L6: [75, 190, 450], H1: [100, 250, 600], H2: [150, 375, 900], H3: [250, 625, 1500], H4: [500, 1250, 3000],
+      // provisional (stacked-symbol test), sized so the base game sits near 96.15% before the tilt
+      L1: [7, 16, 40], L2: [8, 20, 48], L3: [11, 27, 64], L4: [13, 34, 80], L5: [16, 40, 96],
+      L6: [20, 51, 120], H1: [65, 165, 400], H2: [100, 250, 600], H3: [165, 415, 1000], H4: [335, 835, 2000],
     },
     hotP: 0.25, hotPFS: 0.5, hotB: 2.2, hotBFS: 5.0, // hot symbol: chance per spin and weight boost (base / free spins)
     stormHotB: 3.6,                             // Orb Storm spins always have a hot symbol with this boost
-    scBase: 0.0081, scCat: 0.0136, scFS: 0.008, // Bonus symbol rate: base, Catalyst, free spins
+    scBase: 0.010,  scCat: 0.0182, scFS: 0.008, // Bonus symbol rate: base, Catalyst, free spins
     orbBase: 0.004, orbFS: 0.07,                // Fizz Orb rate (base / free spins); math to be rebalanced
+    // Lab and Super Lab: orbs mostly arrive with the tumble refills (during a chain), rarely on the opening board
+    orbFSReveal: 0.01, orbFSDrop: 0.09,
     baseOrb: { v: [2, 3, 5, 10, 25, 50, 100, 250, 500, 1000], w: [22, 13, 7.5, 4, 1.25, 0.6, 2, 0.6, 0.2, 0.07] }, // Fizz Orb values outside free spins, with weights
-    goldBase: 0.0005, goldFS: 0.001, goldHidden: 0.003, // M / A / X letter rate (all three letters together): base, free spins, Hidden Lab
-    stormSpins: 5, stormOrb: 0.04, stormLevel: 2, stormStart: 1, // Orb Storm: spins, orb rate, orb level, orbs placed at start
+    goldBase: 0.0003, goldFS: 0.0006, goldHidden: 0.0018, // MAX letter rate: base, free spins, Hidden Lab (x0.6 since the letters land in order, same max-win odds)
+    stormSpins: 6, stormOrb: 0.04, stormLevel: 2, stormStart: 1, // Orb Storm: spins, orb rate, orb level, orbs placed at start
     stormSurge: { n: 3, v: [25, 50, 100, 250], w: [30, 30, 25, 15] }, // Final Surge: big orbs that stick before the last storm spin
-    hiddenOrb: 0.03, hiddenOrbs: [2, 3, 5, 10], // Hidden Lab orb rate and values (they feed the Lab multiplier)
+    hiddenOrb: 0.04, hiddenOrbs: [5, 8, 10, 15], // Hidden Lab orb rate and values (they feed the Lab multiplier)
     hiddenMeter: 2.2,                             // Hidden Lab: every burst symbol fills the rail this many times over
-    mystery: [0.40, 0.20, 0.30, 0.10],          // Mystery Bonus: no bonus / Lab / Super / Hidden (user decision)
+    mystery: [0.40, 0.20, 0.32, 0.08],          // Mystery Bonus: no bonus / Lab / Super / Hidden (user decision)
     bigMin: 100,                                // orbs of this value and up get the big landing and fizzle effects
-    fs: { lab: [10, 0], super: [7, 1], hidden: [6, 1] }, // free spins: [spins, starting stage]
-    stageGoal: [50, 60, 70, 80],                // burst symbols needed to clear each stage (stage 0 -> 1 ... 3 -> 4)
+    fs: { lab: [9, 0], super: [8, 1], hidden: [8, 1] }, // free spins: [spins, starting stage]
+    // free-spin orb values by stage: fewer orbs, so the first two stages start higher (were 2-10x and 5-20x)
+    orbs: [[5, 8, 10, 15], [8, 10, 15, 25], [10, 20, 30, 50], [25, 50, 75, 100], [50, 100, 250, 500, 1000]],
+    stageGoal: [65, 75, 85, 95],                // burst symbols needed to clear each stage (stage 0 -> 1 ... 3 -> 4)
     stageSpins: [0, 2, 3, 3, 4],                // extra spins when entering each stage
-    orbW4: [46, 34, 14, 4.8, 1.2],                // top-stage orb odds for 50 / 100 / 250 / 500 / 1000
+    orbW4: [60, 32, 6.6, 1.2, 0.2],                // top-stage orb odds for 50 / 100 / 250 / 500 / 1000
+    // stacked symbols: chance a new regular symbol repeats the one below it
+    stack: 0.3, stackFS: 0.085, stackSuper: 0.08, stackHidden: 0.18, stackStorm: 0.41, // base / Lab / Super Lab / Hidden Lab / Orb Storm
   };
 
   // ---------------- configuration ----------------
@@ -38,7 +45,7 @@
   const REG = ['L1', 'L2', 'L3', 'L4', 'L5', 'L6', 'H1', 'H2', 'H3', 'H4'];
   const WEIGHT = T.weight;
   const PAYTABLE = T.pay;
-  const ORBS = [[2, 3, 5, 10], [5, 10, 15, 20], [10, 20, 30, 50], [25, 50, 75, 100], [50, 100, 250, 500, 1000]];
+  const ORBS = T.orbs;
   // top stage uses explicit odds so the 250x / 500x orbs stay rare
   const ORB_W4 = T.orbW4;
   const BASE_ORB_W = T.baseOrb.w.reduce((a, b) => a + b, 0);
@@ -64,9 +71,10 @@
   const MODES = {
     base:     { cost: 1,   label: 'Base game' },
     catalyst: { cost: 3,   label: 'Catalyst' },
-    mystery:  { cost: 750, label: 'Mystery Bonus' },
-    storm:    { cost: 150, label: 'Orb Storm' },
-    lab:      { cost: 250, label: 'Lab Bonus' },
+    // feature prices (user decision); each feature's payouts are tuned to 96.15% of its price
+    mystery:  { cost: 500, label: 'Mystery Bonus' },
+    storm:    { cost: 125, label: 'Orb Storm' },
+    lab:      { cost: 100, label: 'Lab Bonus' },
     super:    { cost: 500, label: 'Super Lab Bonus' },
   };
   const MODE_SALT = { base: 11, catalyst: 23, mystery: 53, storm: 37, lab: 67, super: 79 };
@@ -118,7 +126,8 @@
     const x = ctx.rng();
     if (x < ctx.sc) return 'S';
     if (x < ctx.sc + ctx.gold) return 'MAX'[Math.floor(ctx.rng() * 3)];
-    if (x < ctx.sc + ctx.gold + ctx.orbRate) return pickOrb(ctx, ctx.isFS ? ctx.level : ctx.orbLevel);
+    const orbRate = ctx.isFS && !ctx.storm && ctx.labMult === null && !ctx.boost ? (ctx.refill ? T.orbFSDrop : T.orbFSReveal) : ctx.orbRate;
+    if (x < ctx.sc + ctx.gold + orbRate) return pickOrb(ctx, ctx.isFS ? ctx.level : ctx.orbLevel);
     const pool = ctx.pool;
     let tot = 0;
     const hb = ctx.boost ? 7 : ctx.storm ? RATE.stormHotB : ctx.isFS ? RATE.hotBFS : RATE.hotB;
@@ -146,12 +155,24 @@
   // a new symbol for the grid; each MAX letter can only be on the grid once
   function freshSym(ctx, have) {
     let s = randSym(ctx);
-    if (isGold(s)) { if (have.has(s)) s = plainSym(ctx); else have.add(s); }
+    // MAX letters land in order: the first is always M, then A, then X (was a random letter, a repeat became a plain symbol)
+    if (isGold(s)) { const next = ['M', 'A', 'X'].find(l => !have.has(l)); if (next) { s = next; have.add(s); } else s = plainSym(ctx); }
     return s;
+  }
+  // stacked symbols: a new regular symbol repeats the one below it, so symbols mostly come in stacks
+  function stackSym(ctx, below, have) {
+    const p = ctx.storm ? T.stackStorm : !ctx.isFS ? T.stack : ctx.labMult !== null ? T.stackHidden : ctx.kind === 'super' ? T.stackSuper : T.stackFS;
+    return below && ctx.pool.includes(below) && ctx.rng() < p ? below : freshSym(ctx, have);
+  }
+  // n new symbols for the top of a column, built upwards from the symbol they land on
+  function freshCol(ctx, n, below, have) {
+    const col = [];
+    for (let i = 0; i < n; i++) { const s = stackSym(ctx, below, have); col.unshift(s); below = s; }
+    return col;
   }
   function randomBoard(ctx) {
     const b = [], have = new Set();
-    for (let c = 0; c < COLS; c++) { b.push([]); for (let r = 0; r < ROWS; r++) b[c].push(freshSym(ctx, have)); }
+    for (let c = 0; c < COLS; c++) b.push(freshCol(ctx, ROWS, null, have));
     return b;
   }
   function placeScatters(ctx, b, cols) {
@@ -223,7 +244,7 @@
       const drop = [], have = new Set(positions(b, isGold).map(([c, r]) => b[c][r]));
       for (let c = 0; c < COLS; c++) {
         const keep = []; for (let r = 0; r < ROWS; r++) if (!gone.has(c * ROWS + r)) keep.push(b[c][r]);
-        const fresh = []; for (let i = 0; i < ROWS - keep.length; i++) fresh.push(freshSym(ctx, have));
+        ctx.refill = true; const fresh = freshCol(ctx, ROWS - keep.length, keep[0], have); ctx.refill = false;
         drop.push(fresh);
         b[c] = fresh.concat(keep);
       }
@@ -352,7 +373,7 @@
     return { id, payoutMultiplier: pm, events: ev };
   }
 
-  const API = { playRound, MODES, FS, STORM, REG, PAYTABLE, ORBS, STAGE_THRESHOLDS, STAGE_SPINS, WINCAP, MYSTERY_ODDS, COLS, ROWS, FORCED_ID, RATE, BIG_MIN: T.bigMin, BASE_ORBS: T.baseOrb.v };
+  const API = { playRound, MODES, FS, STORM, REG, PAYTABLE, ORBS, STAGE_THRESHOLDS, STAGE_SPINS, WINCAP, MYSTERY_ODDS, COLS, ROWS, FORCED_ID, RATE, BIG_MIN: T.bigMin, BASE_ORBS: T.baseOrb.v, HIDDEN_ORBS: T.hiddenOrbs };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   else root.FizzEngine = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

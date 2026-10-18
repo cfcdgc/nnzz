@@ -90,5 +90,17 @@
   "heavy_land": {
     "s": 0.8,
     "t": "deep heavy magical thump with a sparkle, a big glowing orb lands hard, cartoon game impact"
+  },
+  "max_letter_m": {
+    "s": 1.3,
+    "t": "deep magical golden gong hit with a soft shimmering sparkle tail, first rare symbol lands, mysterious and heavy, cartoon slot game, no voice"
+  },
+  "max_letter_a": {
+    "s": 1.3,
+    "t": "bright magical golden bell hit one step higher, rising shimmering sparkle and tension swell, second rare symbol lands, cartoon slot game, no voice"
+  },
+  "max_letter_x": {
+    "s": 1.5,
+    "t": "brilliant triumphant golden chime burst, high sparkling bells and magical whoosh, climactic third rare symbol lands, cartoon slot game, no voice"
   }
 }

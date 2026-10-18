@@ -1,115 +1,135 @@
 {
-  "checkedAt": "2026-10-16T21:58:35.299Z",
+  "checkedAt": "2026-10-17T06:26:43.341Z",
   "fullVerification": true,
-  "engineSha256": "91a39608a03884abce285a2fc606c8a35e496af4833d8316c4f07bd108a80cc9",
+  "engineSha256": "9d07f2e2aa057fb44677836688f1d84beb062ae980c6f16a337cd71a105ff3f8",
   "modes": {
     "base": {
-      "passed": true,
+      "passed": false,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.500016,
-      "hitPct": 20.606044,
+      "rtp": 96.149927,
+      "hitPct": 42.409543,
       "maxWin": 25000,
-      "maxWinOneIn": 4499876,
+      "maxWinOneIn": 4500571,
       "bonuses": {
         "lab": {
-          "meanWinX": 202.6283,
-          "upgradePct": 33.995964,
+          "meanWinX": 123.7044,
+          "upgradePct": 46.492308,
           "endStagePct": [
-            66.004035,
-            33.463109,
-            0.532854,
-            0,
-            0
+            53.507691,
+            40.919536,
+            3.93739,
+            0.397501,
+            1.237879
           ]
         },
         "super": {
-          "meanWinX": 289.3355,
-          "upgradePct": 14.325954,
+          "meanWinX": 306.5062,
+          "upgradePct": 55.355258,
           "endStagePct": [
             0,
-            85.674045,
-            14.325954,
-            0,
+            44.644741,
+            36.561798,
+            18.79346,
             0
+          ]
+        },
+        "hidden": {
+          "meanWinX": 1635.64,
+          "upgradePct": 100,
+          "endStagePct": [
+            0,
+            0,
+            0,
+            0,
+            100
           ]
         }
       },
       "examples": {
-        "loss": 1,
-        "win": 3,
+        "win": 1,
+        "loss": 2,
         "lab": {
-          "noUpgrade": 185,
-          "upgrade": 2161
+          "upgrade": 551,
+          "noUpgrade": 622,
+          "topStage": 25577
         },
         "super": {
-          "noUpgrade": 6852,
-          "upgrade": 22017
+          "upgrade": 5338,
+          "noUpgrade": 34413
         },
-        "maxWin": 10000005
+        "hidden": {
+          "upgrade": 72023,
+          "topStage": 72023
+        },
+        "maxWin": 10000000
       },
-      "errors": []
+      "errors": [
+        "most super bonuses upgrade"
+      ]
     },
     "catalyst": {
       "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.499958,
-      "hitPct": 20.466984,
+      "rtp": 96.149998,
+      "hitPct": 41.791257,
       "maxWin": 25000,
-      "maxWinOneIn": 3000099,
+      "maxWinOneIn": 121208,
       "bonuses": {
         "lab": {
-          "meanWinX": 219.669,
-          "upgradePct": 38.426142,
+          "meanWinX": 96.7603,
+          "upgradePct": 42.288609,
           "endStagePct": [
-            61.573857,
-            36.472496,
-            1.845658,
-            0.107987,
-            0
+            57.71139,
+            37.89168,
+            3.81475,
+            0.295407,
+            0.286771
           ]
         },
         "super": {
-          "meanWinX": 472.5461,
-          "upgradePct": 11.968277,
+          "meanWinX": 682.3151,
+          "upgradePct": 41.991953,
           "endStagePct": [
             0,
-            88.031722,
-            10.886982,
-            1.081295,
-            0
+            58.008046,
+            29.345244,
+            7.343455,
+            5.303253
           ]
         },
         "hidden": {
-          "meanWinX": 898.7723,
-          "upgradePct": 63.03574,
+          "meanWinX": 2975.7852,
+          "upgradePct": 92.021838,
           "endStagePct": [
             0,
-            36.964259,
-            9.214117,
-            9.104747,
-            44.716875
+            7.978161,
+            7.570956,
+            7.528994,
+            76.921887
           ]
         }
       },
       "examples": {
-        "loss": 1,
-        "win": 3,
+        "win": 1,
+        "loss": 2,
         "lab": {
-          "noUpgrade": 652,
-          "upgrade": 705
+          "noUpgrade": 67,
+          "upgrade": 147,
+          "topStage": 38861
         },
         "super": {
-          "noUpgrade": 1392,
-          "upgrade": 11117
+          "noUpgrade": 132,
+          "upgrade": 550,
+          "topStage": 2895
         },
         "hidden": {
-          "upgrade": 8707,
-          "topStage": 8707,
-          "noUpgrade": 15701
+          "upgrade": 3777,
+          "topStage": 3777,
+          "noUpgrade": 39522
         },
-        "maxWin": 10000005
+        "maxWin": 99848
       },
       "errors": []
     },
@@ -117,64 +137,64 @@
       "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.499998,
-      "hitPct": 88.769872,
+      "rtp": 96.150008,
+      "hitPct": 59.922536,
       "maxWin": 25000,
-      "maxWinOneIn": 3425,
+      "maxWinOneIn": 6764,
       "bonuses": {
-        "hidden": {
-          "meanWinX": 1459.0759,
-          "upgradePct": 78.669209,
-          "endStagePct": [
-            0,
-            21.33079,
-            10.329014,
-            2.453528,
-            65.886666
-          ]
-        },
         "super": {
-          "meanWinX": 480.476,
-          "upgradePct": 13.635868,
+          "meanWinX": 518.4039,
+          "upgradePct": 43.231717,
           "endStagePct": [
             0,
-            86.364131,
-            12.866471,
-            0.699175,
-            0.070221
+            56.768282,
+            31.422201,
+            6.316983,
+            5.492532
           ]
         },
         "lab": {
-          "meanWinX": 224.5339,
-          "upgradePct": 37.057605,
+          "meanWinX": 99.0786,
+          "upgradePct": 41.824705,
           "endStagePct": [
-            62.942394,
-            34.953259,
-            1.990136,
-            0.100255,
-            0.013953
+            58.175294,
+            37.259464,
+            3.748273,
+            0.487455,
+            0.329512
+          ]
+        },
+        "hidden": {
+          "meanWinX": 3688.0627,
+          "upgradePct": 93.246329,
+          "endStagePct": [
+            0,
+            6.75367,
+            4.332034,
+            1.549617,
+            87.364677
           ]
         }
       },
       "examples": {
-        "hidden": {
-          "upgrade": 1,
-          "topStage": 1,
-          "noUpgrade": 22
-        },
         "super": {
-          "noUpgrade": 2,
-          "upgrade": 53,
-          "topStage": 475
+          "upgrade": 1,
+          "topStage": 10,
+          "noUpgrade": 11
         },
         "lab": {
-          "upgrade": 7,
-          "noUpgrade": 13,
-          "topStage": 38815
+          "noUpgrade": 2,
+          "upgrade": 4,
+          "topStage": 1330
         },
-        "loss": 12,
-        "win": 22,
-        "maxWin": 2300
+        "hidden": {
+          "upgrade": 3,
+          "topStage": 3,
+          "noUpgrade": 122
+        },
+        "loss": 7,
+        "win": 11,
+        "maxWin": 19531
       },
       "errors": []
     },
@@ -182,15 +202,15 @@
       "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.5,
-      "hitPct": 95.219995,
+      "rtp": 96.149999,
+      "hitPct": 99.277705,
       "maxWin": 25000,
-      "maxWinOneIn": 54347,
+      "maxWinOneIn": 86376,
       "bonuses": {},
       "examples": {
-        "win": 20,
-        "loss": 28,
-        "maxWin": 84913
+        "win": 2,
+        "loss": 68,
+        "maxWin": 66265
       },
       "errors": []
     },
@@ -198,32 +218,32 @@
       "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.499999,
-      "hitPct": 99.244012,
+      "rtp": 96.15,
+      "hitPct": 99.786307,
       "maxWin": 25000,
-      "maxWinOneIn": 21143,
+      "maxWinOneIn": 59390,
       "bonuses": {
         "lab": {
-          "meanWinX": 241.2499,
-          "upgradePct": 38.911245,
+          "meanWinX": 96.15,
+          "upgradePct": 41.92701,
           "endStagePct": [
-            61.088754,
-            36.465326,
-            2.262987,
-            0.167066,
-            0.015866
+            58.072989,
+            37.567107,
+            3.553795,
+            0.483062,
+            0.323045
           ]
         }
       },
       "examples": {
         "lab": {
-          "noUpgrade": 1,
-          "upgrade": 3,
-          "topStage": 5717
+          "upgrade": 1,
+          "noUpgrade": 2,
+          "topStage": 312
         },
-        "win": 13,
-        "loss": 306,
-        "maxWin": 13260
+        "win": 2,
+        "loss": 72,
+        "maxWin": 45626
       },
       "errors": []
     },
@@ -231,36 +251,36 @@
       "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.5,
-      "hitPct": 98.318153,
+      "rtp": 96.15,
+      "hitPct": 99.888883,
       "maxWin": 25000,
-      "maxWinOneIn": 4936,
+      "maxWinOneIn": 8879,
       "bonuses": {
         "super": {
-          "meanWinX": 482.5,
-          "upgradePct": 13.529705,
+          "meanWinX": 480.75,
+          "upgradePct": 42.572483,
           "endStagePct": [
             0,
-            86.470294,
-            12.766595,
-            0.671698,
-            0.09141
+            57.427516,
+            31.430823,
+            6.223565,
+            4.918094
           ]
         }
       },
       "examples": {
         "super": {
-          "noUpgrade": 1,
-          "upgrade": 9,
-          "topStage": 1739
+          "upgrade": 1,
+          "noUpgrade": 2,
+          "topStage": 15
         },
-        "win": 14,
-        "loss": 54,
-        "maxWin": 7810
+        "win": 49,
+        "loss": 305,
+        "maxWin": 7288
       },
       "errors": []
     }
   },
   "errors": [],
-  "passed": true
+  "passed": false
 }
