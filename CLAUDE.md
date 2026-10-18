@@ -73,13 +73,16 @@ semboller, arka plan, sağdaki ve üstteki parçalar "gerçek sanat" olmalı, so
   oynar, toplam ekranından önce `endSkip()`. Orb Storm giriş ekranı/yazısı yok.
 - **Müzik (17 Ekim 2026):** kullanıcının Suno parçaları `game/assets/audio/music_base.mp3` (175 sn) ve
   `music_bonus.mp3` (179 sn), ~4 MB'lık 2 dosya. `musicSync()` modda (base/fs+storm) parçayı seçer; http'de
-  decode edilip kesintisiz döngüde musicGain'den çalar, file:// (play.bat) için Audio öğesine düşer. SFX hâlâ
-  kodla (`tone()`); kalan sesler için öneri: ElevenLabs MCP (efektler) + Suno (müzik/stinger).
+  decode edilip kesintisiz döngüde musicGain'den çalar, file:// (play.bat) için Audio öğesine düşer.
 - **Ses efektleri (17 Ekim 2026):** 20 efekt ElevenLabs sound-generation API ile üretildi →
   `game/assets/sfx/*.mp3` (~480 KB). Promptlar `tools/sfx-prompts.json`, üretici `tools/make-sfx.js`
   (`ELEVENLABS_API_KEY=... node tools/make-sfx.js [--force] [isim]`; anahtar dosyaya yazılmaz). Oyunda
-  Dosyalar sayfa açılınca indirilir; http'de örnek hazır değilse SESSİZ kalır (eski seslerle karışmasın), eski kod sesleri
-  (`SYN`) yalnızca file:// (play.bat) açılışında çalar. Stüdyo jingle'ı da örnek (studio_sting). **18 Ekim 2026: bu ücretsiz
+  Dosyalar sayfa açılınca indirilir; örnek hazır değilse SESSİZ kalır (eski seslerle karışmasın), eski kod sesleri
+  (`SYN`) yalnızca örnek yüklenemezse çalar. Stüdyo jingle'ı da örnek (studio_sting). **18 Ekim 2026 düzeltmesi:** eskiden
+  file:// (play.bat) açılışında örnekler hiç yüklenmiyor, TÜM efektler kod sesine düşüyordu (kullanıcı "sesler ElevenLabs
+  değil gibi" dedi). Artık `play.bat` önce `node tools/pack-sfx.js` ile mp3'leri base64 olarak `FizzLab/play-cache/sfx-disk.js`'e
+  yazar (gitignore'da, game/ dışında, yüklemeye girmez); file:// açılışında oyun bu dosyayı `<script>` ile yükleyip aynı
+  örnekleri decode eder. Sesler değişince play.bat bunu kendisi yeniler; index.html'i elle açarsan önce pack-sfx.js çalıştır. **18 Ekim 2026: bu ücretsiz
   plan dosyalarının yerine ücretli planla yeniden üretilmiş ve mastering'den geçmiş set geldi (yukarıya bak).**
 - **Stage hissi:** stage atlamada riser sesi, rail titremesi, beyaz flaş, aşama renginde çerçeve parıltısı
   (1 yeşil, 2 mavi, 3 mor, 4 altın) ve çerçevede "STAGE N" rozeti (`setStageLook`).
@@ -167,7 +170,7 @@ Eski projede değerli olan tek şey **gerçek Stake RGS istemci kodu** ve onay g
 
 - `.tools\node-v22.23.2-win-x64\node.exe` taşınabilir bir Node. Eski README'ye göre bu bilgisayarda **Node PATH'te kurulu değil**.
 - `FizzLab\build-math.bat` düz `node` komutunu çağırıyor ve **Node ≥ 22.15** istiyor (zstd için yerleşik `zlib.createZstdCompress` gerekiyor).
-- Yani `.tools` silinirse matematik yeniden üretilemez. Oyunu oynamak (`play.bat`) ise Node istemez.
+- Yani `.tools` silinirse matematik yeniden üretilemez. Oyunu oynamak (`play.bat`) Node olmadan da açılır, ama ses kopyasını (`tools/pack-sfx.js`) yenilemek için Node ister.
 - Önce `node -v` ile PATH'te Node olup olmadığını kontrol et. Sonra kullanıcıya şu seçenekleri sun:
   1. **(Önerilen)** Node LTS'i (≥ 22.15) normal şekilde kurmak, ardından `.tools`'u silmek.
   2. Taşınabilir Node'u `FizzLab\.tools\` altına taşımak ve `build-math.bat`'ı onu kullanacak şekilde güncellemek. `node.zip` ve `SHASUMS256.txt` gereksiz, onlar silinebilir.
@@ -281,7 +284,7 @@ FizzLab\
 ├── RGS-PLAN.md          Stake RGS entegrasyon planı (resmi dokümandan; fazlar ve durumları)
 ├── tests\rgs.test.js    game\rgs\*.js testleri (`npm test`)
 ├── README.md            Türkçe kısa doküman (bir kısmı eski, Bölüm 8'e bak)
-├── play.bat             game\index.html'i varsayılan tarayıcıda açar
+├── play.bat             sesleri play-cache\sfx-disk.js'e paketler, game\index.html'i varsayılan tarayıcıda açar
 ├── build-math.bat       node math\run.js --sims 100000  →  node math\verify.js
 ├── game\
 │   ├── index.html       Bütün arayüz tek dosyada (~139 KB, 1705 satır: CSS + HTML + JS)

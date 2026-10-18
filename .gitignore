@@ -17,3 +17,6 @@ Thumbs.db
 
 # Python bytecode (Blender scripts in FizzLab/art)
 __pycache__/
+
+# Sound copy for play.bat (file://); rebuilt by tools/pack-sfx.js
+FizzLab/play-cache/

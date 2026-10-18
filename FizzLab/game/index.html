@@ -1700,17 +1700,22 @@ const sfx={
 // ElevenLabs-generated samples in assets/sfx (tools/make-sfx.js). Each sound plays its sample when it is
 // loaded and falls back to the synthesized tone above (for example when opened from disk).
 const SFX_FILES=['ui_click','land','burst','win_chime','orb_fly','mult_hit','coin_tick','scatter','antic','bonus_trigger','stage_up','spins_add','big_win','bonus_total','max_letter','max_ignite','fizzle','chain','storm_surge','panel','studio_sting','spin_start','heavy_land','max_letter_m','max_letter_a','max_letter_x','orb_absorb','mult_stamp'];
-// the files are fetched as soon as the page loads and decoded when audio starts. Over http a sound whose
-// sample is not ready yet stays silent (no mix of old and new sounds); opened from disk the synthesized
-// tones are used, because the browser blocks loading the files there.
+// the files are fetched as soon as the page loads and decoded when audio starts; a sound whose sample is not
+// ready yet stays silent (no mix of old and new sounds). Opened from disk (play.bat) the browser blocks fetch,
+// so the same files come from ../play-cache/sfx-disk.js, a base64 copy that tools/pack-sfx.js writes (play.bat
+// runs it). Only a sample that failed to load falls back to its synthesized tone.
 const FROM_DISK=location.protocol==='file:';
 const SAMP={},SAMP_RAW={};let sampPromise=null;
-if(!FROM_DISK)SFX_FILES.forEach(n=>SAMP_RAW[n]=fetch('assets/sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
-function loadSamples(){if(FROM_DISK||!actx)return Promise.resolve();
+const b64buf=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer};
+const DISK_SFX=FROM_DISK&&new Promise(res=>{const sc=document.createElement('script');sc.src='../play-cache/sfx-disk.js';
+  sc.onload=()=>res(window.FIZZ_SFX||{});sc.onerror=()=>res({});document.head.appendChild(sc)});
+SFX_FILES.forEach(n=>SAMP_RAW[n]=FROM_DISK?DISK_SFX.then(d=>d[n]?b64buf(d[n]):null)
+  :fetch('assets/sfx/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():null).catch(()=>null));
+function loadSamples(){if(!actx)return Promise.resolve();
   return sampPromise||(sampPromise=Promise.all(SFX_FILES.map(async n=>{try{const a=await SAMP_RAW[n];SAMP[n]=a?await actx.decodeAudioData(a):null}catch(e){SAMP[n]=null}})))}
 function samp(name,{v=1,rate=1}={}){
   if(!actx)return false;
-  if(!SAMP[name])return !(FROM_DISK||SAMP[name]===null);
+  if(!SAMP[name])return SAMP[name]!==null;
   if(vol<=0||muted||state.skip)return true;
   const s=actx.createBufferSource(),g=actx.createGain();s.buffer=SAMP[name];s.playbackRate.value=rate;g.gain.value=v;s.connect(g).connect(sfxGain);s.start();return true}
 const SYN={...sfx},jit=(a=.08)=>1-a/2+Math.random()*a;
