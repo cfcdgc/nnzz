@@ -907,6 +907,23 @@ body.portrait #intro .spec.hid{order:9}
 @keyframes multTick{40%{transform:rotate(10deg) scale(1.35)}}
 #plankMult.slamM{animation:multSlam .7s cubic-bezier(.3,1.8,.5,1)}
 @keyframes multSlam{0%{transform:rotate(10deg) scale(1)}35%{transform:rotate(-8deg) scale(1.9)}100%{transform:rotate(10deg) scale(1)}}
+/* rendered slot frame, win plank and multiplier dial (art/blender/render_ui.py frame / plank / badge-*).
+   The frame art covers the 660x565 box plus a 20 px overhang; borders stay (transparent) so nothing inside moves. */
+#frame{background:none;border-color:transparent;box-shadow:none}
+#frame::before{content:"";position:absolute;left:-24.8px;top:-24.8px;width:700px;height:605px;z-index:-1;pointer-events:none;
+  background:url(assets/ui/slot-frame.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+#frame .rivet{display:none}
+#plank{background:url(assets/ui/plank.png) center/100% 100% no-repeat;border-color:transparent;box-shadow:none}
+#plankMult{transform:scale(0);font-size:29px;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
+#plankMult.on{transform:scale(1)}
+#plankMult::before{clip-path:none;background:url(assets/ui/badge-gold.png) center/contain no-repeat}
+#plankMult.big::before{background:url(assets/ui/badge-pink.png) center/contain no-repeat}
+#plankMult.huge::before{background:url(assets/ui/badge-purple.png) center/contain no-repeat}
+#plankMult.big,#plankMult.huge{font-size:29px}
+#plankMult.tick{animation:multTick2 .3s cubic-bezier(.3,1.8,.5,1)}
+@keyframes multTick2{40%{transform:scale(1.3)}}
+#plankMult.slamM{animation:multSlam2 .7s cubic-bezier(.3,1.8,.5,1)}
+@keyframes multSlam2{0%{transform:scale(1)}35%{transform:scale(1.8) rotate(-6deg)}100%{transform:scale(1)}}
 .wpop.gold{background:linear-gradient(#fff6b0,#ffcf2e 55%,#e08200);font-size:34px}
 #stage.quake{animation:shake2 .5s}
 
@@ -1952,7 +1969,7 @@ function flyArc(el,x0,y0,cx,cy,x1,y1,dur,s0,s1,col){
 async function collectOrbs(orbs,before,after,carry=0){
   let sum=carry;const pm=$('#plankMult');const tg=stagePt(pm);
   const tierFor=n=>n>=50?'#c27bff':n>=20?'#ff5fa8':'#ffd23f';
-  const bump=()=>{pm.textContent='×'+sum;pm.classList.add('on');pm.classList.toggle('big',sum>=20&&sum<50);pm.classList.toggle('huge',sum>=50);
+  const bump=()=>{pm.textContent='×'+sum;const dg=String(sum).length;pm.style.fontSize=dg>=4?'20px':dg===3?'24px':'';pm.classList.add('on');pm.classList.toggle('big',sum>=20&&sum<50);pm.classList.toggle('huge',sum>=50);
     pm.classList.remove('tick');void pm.offsetWidth;pm.classList.add('tick');sfx.mult(sum)};
   if(carry){bump();await sleep(320)}
   // charge-up: every orb that will multiply pulses together with a rising tone

@@ -217,7 +217,101 @@ def cap():
     K.candy('plaque', rect(w - 12, h - 12, 12), K.plastic('plaque', '#3a2b5e', rough=0.3, coat=0.8), depth=0.03, bevel=0.03)
 
 
-PIECES = {'board': (board, 'notes-board', 3), 'clip': (clip, 'notes-clip', 3), 'paper': (paper, 'notes-paper', 2),
+# ---------------------------------------------------------------- the slot frame (lab apparatus), win plank, multiplier badge
+FW, FH, FM = 660, 565, 20      # #frame outer box (design px) and the overhang rendered around it
+
+
+def floc(x, y, d=0.0):
+    """#frame-local px (top-left origin) -> Blender location (front camera centred on the box)."""
+    return (x - FW / 2) / 100, d, (FH / 2 - y) / 100
+
+
+def frame_tube(name, x, y0, y1, r, col):
+    """Glass tube with glowing liquid standing in a side of the frame, held by brass clamps."""
+    glass_m = K.glass(name + 'g', '#eef6ff', edge=0.3, clear=0.05)
+    liq = K.gummy(name + 'l', col, col, sss=0.4, rough=0.08, coat=0.0)
+    K.setin(K.bsdf_of(liq), 'Emission Color', K.srgb(col)); K.setin(K.bsdf_of(liq), 'Emission Strength', 1.6)
+    for nm, rad, mat, d in ((name + 'G', r, glass_m, -0.12), (name + 'L', r * 0.62, liq, -0.12)):
+        bpy.ops.mesh.primitive_cylinder_add(radius=rad / 100, depth=(y1 - y0) / 100, vertices=32, location=floc(x, (y0 + y1) / 2, d))
+        o = bpy.context.active_object; o.name = nm; o.data.materials.append(mat)
+        for p in o.data.polygons: p.use_smooth = True
+    # rounded glass ends
+    for y in (y0, y1):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=r / 100, location=floc(x, y, -0.12), segments=24, ring_count=12)
+        bpy.context.active_object.data.materials.append(glass_m)
+    b = brass('clampb')
+    for y in (y0 + 12, (y0 + y1) / 2, y1 - 12):
+        bpy.ops.mesh.primitive_torus_add(major_radius=(r + 1.5) / 100, minor_radius=0.022, major_segments=32, minor_segments=10,
+                                         location=floc(x, y, -0.12))
+        bpy.context.active_object.data.materials.append(b)
+
+
+def boss(x, y, r=13):
+    """Corner boss: a brass disc with a slotted screw."""
+    b = brass('bossb')
+    bpy.ops.mesh.primitive_cylinder_add(radius=r / 100, depth=0.05, vertices=48, location=floc(x, y, -0.14), rotation=(math.radians(90), 0, 0))
+    o = bpy.context.active_object; o.data.materials.append(b)
+    bv = o.modifiers.new('b', 'BEVEL'); bv.width = 0.012; bv.segments = 3
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=(r - 4) / 100, location=floc(x, y, -0.16), segments=32, ring_count=16)
+    s = bpy.context.active_object; s.scale = (1, 0.35, 1); s.data.materials.append(K.plastic('screw', '#f3d48a', rough=0.2, metal=0.9, coat=0.5))
+    bpy.ops.mesh.primitive_cube_add(size=1, location=floc(x, y, -0.19))
+    slot = bpy.context.active_object; slot.scale = ((r - 5) * 1.6 / 100, 0.01, 0.012); slot.rotation_euler = (0, math.radians(35), 0)
+    slot.data.materials.append(K.plastic('slot', '#3a2410', rough=0.6))
+
+
+def slot_frame():
+    front_scene(FW, FH, margin=FM)
+    # a big flat piece: push the studio lights back (and up their power) so the brass is lit evenly, no hot glare
+    for o in bpy.context.scene.objects:
+        if o.type == 'LIGHT':
+            o.location *= 3.0; o.data.energy *= 7.0
+    b = brass('fbrass')
+    # body: reaches 12 px past the frame box on every side (shape + 6 px bevel + 4 px ink)
+    K.candy('body', rect(FW + 24 - 20, FH + 24 - 20, 22), b, depth=0.08, bevel=0.06)
+    # an engraved bead just inside the edge, a dark channel and a gold lip around the grid opening (30,40)-(638,548)
+    cu = K.plastic('fcopper', '#b8682e', rough=0.3, metal=0.85, coat=0.4)
+    ring_rect('bead', -2, -2, 662, 567, 26, 2.6, cu, FW, FH, d=-0.15)
+    ring_rect('lip', 26, 36, 642, 552, 16, 4.2, K.plastic('flip', '#ffd76a', rough=0.18, metal=0.8, coat=0.8), FW, FH, d=-0.16)
+    # raised mount behind the win plank (the plank covers its middle)
+    K.candy('mount', [(x + (330 - FW / 2) / 100, z + (FH / 2 - 8) / 100) for x, z in rect(372, 40, 14)], b, depth=0.04, bevel=0.04, loc=(0, -0.12, 0))
+    for x in (160, 500):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.06, location=floc(x, 8, -0.2), segments=24, ring_count=12)
+        o = bpy.context.active_object; o.scale = (1, 0.45, 1); o.data.materials.append(K.plastic('fbolt', '#f3d48a', rough=0.2, metal=0.9, coat=0.5))
+    for x, y in ((8, 8), (652, 8), (8, 557), (652, 557)):
+        boss(x, y, r=15)
+    frame_tube('tl', 8, 74, 516, 11, '#7dff3a')
+    frame_tube('tr', 652, 74, 516, 9.5, '#ff5fa8')
+
+
+def plank():
+    w, h = 290, 58
+    front_scene(w, h, margin=6)
+    K.candy('pframe', rect(w - 20, h - 20, 8), brass('pbrass'), depth=0.04, bevel=0.06)
+    K.candy('pglass', rect(w - 32, h - 30, 6), K.plastic('pdark', '#2a1d4c', rough=0.12, coat=1.0), depth=0.01, bevel=0.03, loc=(0, -0.08, 0))
+
+
+def badge(col):
+    w = h = 120
+    front_scene(w, h, margin=4)
+    b = brass('bbrass')
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.48, minor_radius=0.075, major_segments=96, minor_segments=24, location=(0, -0.05, 0), rotation=(math.radians(90), 0, 0))
+    t = bpy.context.active_object; t.data.materials.append(b)
+    for p in t.data.polygons: p.use_smooth = True
+    liq = K.gummy('bliq', col, col, sss=0.4, rough=0.06, coat=1.0)
+    K.setin(K.bsdf_of(liq), 'Emission Color', K.srgb(col)); K.setin(K.bsdf_of(liq), 'Emission Strength', 0.9)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=0.44, location=(0, 0.02, 0), segments=64, ring_count=32)
+    d = bpy.context.active_object; d.scale = (1, 0.32, 1); d.data.materials.append(liq)
+    for p in d.data.polygons: p.use_smooth = True
+    for a in range(10):
+        ang = a / 10 * 2 * math.pi
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.025, location=(0.48 * math.cos(ang), -0.13, 0.48 * math.sin(ang)), segments=12, ring_count=6)
+        bpy.context.active_object.data.materials.append(K.plastic('brv', '#ffe7a8', rough=0.25, metal=0.8, coat=0.4))
+
+
+PIECES = {'board': (board, 'notes-board', 3),
+          'frame': (slot_frame, 'slot-frame', 4), 'plank': (plank, 'plank', 3),
+          'badge-gold': (lambda: badge('#ffb21a'), 'badge-gold', 3), 'badge-pink': (lambda: badge('#ff4f9e'), 'badge-pink', 3),
+          'badge-purple': (lambda: badge('#a35cff'), 'badge-purple', 3), 'clip': (clip, 'notes-clip', 3), 'paper': (paper, 'notes-paper', 2),
           'rail': (rail, 'rail-bar', 4), 'gauge': (gauge, 'rail-gauge', 4), 'glass': (glasstube, 'rail-glass', 0),
           'cap': (cap, 'rail-cap', 3)}
 for what in WHAT:
@@ -225,7 +319,11 @@ for what in WHAT:
     fn()
     path = os.path.join(OUT, name + '.png')
     K.render(path)
-    if ink:
+    if what == 'frame':
+        # no crop: the image covers the frame box plus a fixed FM px overhang, so CSS can place it exactly
+        K.outline(path, px=ink * PX, fit=False)
+        print('RENDERED', name, 'box', FW + 2 * FM, FH + 2 * FM)
+    elif ink:
         save_outline(path, ink)
     else:
         print('RENDERED', name)
