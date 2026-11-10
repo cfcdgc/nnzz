@@ -1069,3 +1069,12 @@ export function createLiveClient(launch: LiveLaunch) {
   };
 }
 ```
+
+## 10 Kasım 2026 (2): ikinci ret (5,3/9) ve v0.8.1
+
+- İkinci inceleme 5,3/9 (eşik 6). Kalan tek etiket "Low quality assets": "generic or AI art, standard fonts, emoji icons or gradient fills". "Poor animations" etiketi kalktı.
+- v0.8.1: font + CSS gradyanı olan parçalar boyanmış sanata çevrildi (`art/gen/build.py lettering`):
+  başlıklar (`assets/title`, `setLw` İngilizce sabit metinler için resim koyar, diğer dillerde canlı metin kalır),
+  kazanç/orb/plank rakamları (`assets/num`, `gtext()`), pencereler (`ui/panel.webp`, border-image), düğmeler (`ui/pill-*.webp`).
+- Küçük pencerede (400x225) kazanç ve replay katmanlarındaki kaydırma çubukları kaldırıldı (`compact.css`).
+- Matematik değişmedi; yalnızca ön yüz yeniden yüklenecek (153 dosya). Kapak hâlâ eski (kullanıcı öyle istedi).

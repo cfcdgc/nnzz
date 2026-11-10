@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cut import split, clean, fit_square, nine
+from cut import split, clean, fit_square, nine, _runs
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.join(HERE, 'src')
@@ -255,6 +255,16 @@ if on('store'):
     doc = doc.resize((round(doc.width * 1300 / doc.height), 1300), Image.LANCZOS)
     fg.alpha_composite(doc, ((1400 - doc.width) // 2, 70))
     out(fg, 'foreground.png')
+    # tile version: the title covers the lower part of a tile, so the character is drawn large from the waist up
+    ft = Image.new('RGBA', (1400, 1400), (0, 0, 0, 0))
+    for im, size, pos in ((orbs[4], 400, (985, 190)), (sheet_hi[0], 360, (20, 330))):
+        im = im.copy(); im.thumbnail((size, size), Image.LANCZOS)
+        ft.alpha_composite(im, pos)
+    big = Image.open(os.path.join(OUT, 'char', 'scientist.webp')).convert('RGBA')
+    big = big.resize((round(big.width * 2050 / big.height), 2050), Image.LANCZOS)
+    x = (1400 - big.width) // 2
+    ft.alpha_composite(big.crop((max(0, -x), 0, min(big.width, 1400 - x), 1400)), (max(0, x), 40))
+    out(ft.crop((0, 0, 1400, 1400)), 'foreground-tile.png')
 
 if on('controls'):
     # control bar pieces: painted spin button, bar plate, small button plate and the buy-feature badge
@@ -284,3 +294,70 @@ if on('controls'):
     save(nine(badge, bw, (120, 120), (round(bw[0] * k), round(bw[1] * k), 120 - round((badge.width - bw[2]) * k), 120 - round((badge.height - bw[3]) * k))), 'ui/btn.webp', q=92)
     c = port.width // 2
     save(port.crop((c - port.height // 2, 0, c + port.height // 2, port.height)).resize((360, 360), Image.LANCZOS), 'ui/buy-badge.webp', q=92)
+
+if on('lettering'):
+    # painted word-art titles, number glyphs, dialog panel and pill buttons (11 Nov 2026)
+    def bands(im, min_gap=10, min_size=40):
+        a = np.asarray(im)[:, :, 3] > 120
+        return [r for r in _runs(a.any(axis=1), min_gap) if r[1] - r[0] >= min_size]
+
+    def row(im, y0, y1, pad=6):
+        a = np.asarray(im)[y0:y1, :, 3] > 120
+        xs = np.nonzero(a.any(axis=0))[0]
+        return im.crop((max(0, xs[0] - pad), max(0, y0 - pad), min(im.width, xs[-1] + 1 + pad), min(im.height, y1 + pad)))
+
+    TITLES = {'t_gold': ['big-win', 'max-win', 'hidden-lab'], 't_pink': ['mega-win', 'super-lab-bonus'],
+              't_green': ['epic-win', 'lab-bonus', 'welcome-to-the-lab'], 't_cyan': ['orb-storm', 'buy-features', 'features'],
+              't_stage': ['stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5']}
+    for name, keys in TITLES.items():
+        im = clean(src(name + '.png').convert('RGBA'))
+        bs = bands(im)
+        if len(bs) != len(keys):                     # rows touch (bubbles): cut at the emptiest line between equal parts
+            prof = (np.asarray(im)[:, :, 3] > 120).sum(1)
+            y0, y1 = bs[0][0], bs[-1][1]
+            step = (y1 - y0) / len(keys)
+            cuts = [y0] + [int(c - step * .3 + np.argmin(prof[int(c - step * .3):int(c + step * .3)])) for c in (y0 + step * i for i in range(1, len(keys)))] + [y1]
+            bs = list(zip(cuts[:-1], cuts[1:]))
+        for (y0, y1), k in zip(bs, keys):
+            t = row(im, y0, y1, pad=0 if len(bs) > 3 else 6)
+            if t.height > 180:
+                t = t.resize((round(t.width * 180 / t.height), 180), Image.LANCZOS)
+            save(t, f'title/{k}.webp', q=84)
+    # number glyphs: one common scale, every glyph on a canvas of the digit height so baselines line up
+    im = clean(src('digits.png').convert('RGBA'))
+    bs = bands(im)
+    assert len(bs) == 3, bs
+    a = np.asarray(im)[:, :, 3] > 120
+    H = 150
+    dh = max(bs[0][1] - bs[0][0], bs[1][1] - bs[1][0])
+    k = (H - 8) / dh
+    names = [list('01234'), list('56789'), ['x', 'plus', 'comma', 'dot']]
+    for (y0, y1), ks in zip(bs, names):
+        cols = [c for c in _runs(a[y0:y1].any(axis=0), 2) if c[1] - c[0] >= (60 if ks[0].isdigit() else 12)]
+        while len(cols) < len(ks):                   # two glyphs touch: cut the widest run at its thinnest column
+            i = max(range(len(cols)), key=lambda j: cols[j][1] - cols[j][0])
+            x0, x1 = cols[i]
+            w = x1 - x0
+            prof = a[y0:y1, x0 + int(w * .3):x0 + int(w * .7)].sum(0)
+            m = x0 + int(w * .3) + int(np.argmin(prof))
+            cols[i:i + 1] = [(x0, m), (m, x1)]
+        assert len(cols) == len(ks), (ks, cols)
+        for (x0, x1), n in zip(cols, ks):
+            ys = np.nonzero(a[y0:y1, x0:x1].any(axis=1))[0]
+            g = im.crop((x0 - 4, y0 + ys[0] - 4, x1 + 4, y0 + ys[-1] + 5))
+            g = g.resize((max(1, round(g.width * k)), max(1, round(g.height * k))), Image.LANCZOS)
+            c = Image.new('RGBA', (g.width, H), (0, 0, 0, 0))
+            top = (H - g.height) // 2 if n in ('x', 'plus') or n.isdigit() else (H - 10 - g.height if n == 'dot' else H - g.height)
+            c.alpha_composite(g, (0, max(0, top)))
+            save(c, f'num/{n}.webp', q=90)
+    p = clean(src('ui_panel.png').convert('RGBA'))
+    p = p.crop(bbox_solid(p))
+    p = p.resize((round(p.width * 0.5), round(p.height * 0.5)), Image.LANCZOS)
+    save(p, 'ui/panel.webp', q=92)
+    b = clean(src('ui_btns.png').convert('RGBA'))
+    bs = bands(b)
+    assert len(bs) == 4, bs
+    for (y0, y1), n in zip(bs, ['green', 'pink', 'purple', 'gold']):
+        t = row(b, y0, y1, pad=0)
+        t = t.resize((round(t.width * 120 / t.height), 120), Image.LANCZOS)
+        save(t, f'ui/pill-{n}.webp', q=92)

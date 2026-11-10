@@ -194,3 +194,6 @@ body.replay #compactUI>#bar{right:auto;width:auto}
   #compactUI .fc .art{display:none}
   #compactUI .fc .in{grid-template-rows:auto auto auto auto}
 }
+
+/* decorations inside these overlays are larger than the window; the panels scroll on their own */
+#compactUI>.ov.medal,#compactUI>#replay{overflow:hidden}

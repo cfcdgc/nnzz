@@ -1328,6 +1328,32 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
 #buy .badgeSvg{filter:none}
 #buy .badgeSvg>circle,#buy .badgeSvg>g{display:none}
 #buy.featon{filter:drop-shadow(0 0 16px rgba(255,95,168,.9)) drop-shadow(0 7px 6px rgba(0,0,0,.55))}
+
+/* ================= painted lettering, panels and buttons (11 Nov 2026) =================
+   Titles, win numbers, dialog panels and buttons are painted art (art/gen/build.py lettering), not font + gradient. */
+.lw.art::before{display:none}
+.lw.art>span{position:absolute;opacity:0;pointer-events:none}
+.lw .lwArt{display:block;height:1.6em;width:auto;margin:-.2em 0;filter:drop-shadow(0 .07em 0 rgba(20,8,30,.55))}
+#intro .head .lw .lwArt{height:1.7em}
+body.portrait #intro .head .lw .lwArt{height:auto;width:660px}
+body.portrait .p2 .p2-title .lw .lwArt,body.portrait .mtitle .lw .lwArt{max-width:680px;height:auto;max-height:1.9em}
+.bm-head h2.art .aw-star{display:none}.bm-head h2.art{width:100%;display:grid;justify-items:center}.bm-head h2.art .lwArt{display:block;height:auto;max-height:92px;width:auto;max-width:92%;margin:-14px 0 -10px}
+#buyMenu{overflow-x:hidden}
+.ov.medal{overflow:hidden}
+.gt img.g{height:1.12em;width:auto;vertical-align:-.26em;margin:0 -.075em;pointer-events:none}
+.gt img.g-comma,.gt img.g-dot{margin:0 -.13em}
+.gt{color:#ffd54a}
+.aw{border-color:transparent;background:none;box-shadow:none;border-image:url(assets/ui/panel.webp) 62 fill / 30px / 12px stretch}
+.card{border-color:transparent;background:none;box-shadow:none;border-image:url(assets/ui/panel.webp) 62 fill / 32px / 12px stretch}
+.aw-btn,.go{border-color:transparent;background:none;box-shadow:none;border-radius:0;border-image:url(assets/ui/pill-gold.webp) 59 60 fill / 300px stretch;text-shadow:0 2px 0 rgba(42,20,53,.7),0 0 6px rgba(42,20,53,.45)}
+.aw-btn:active,.go:active{box-shadow:none}
+.aw-btn.ghost{background:none;border-image-source:url(assets/ui/pill-purple.webp)}
+.aw-btn.buy,.go,#betGrid .aw-btn.on{background:none;border-image-source:url(assets/ui/pill-green.webp)}
+.aw-btn.on{background:none;border-image-source:url(assets/ui/pill-pink.webp)}
+#betGrid .aw-btn{border-radius:0}
+.aw.fc{border-image-width:22px;border-image-outset:5px}
+.fc .act{border-width:3px;width:calc(100% - 24px);margin:0 12px 12px;padding:9px 0}
+.aw-ib{border:0;border-radius:0;background:url(assets/ui/btn.webp) center/100% 100% no-repeat;box-shadow:none}
 </style>
 </head><body>
 
@@ -1935,7 +1961,17 @@ function showOv(id,autoMs){
 }
 function openPanel(id){dismissToast();sfx.panel&&sfx.panel();const o=$(id);o.classList.remove('out');o.hidden=false}
 function closePanel(id){const o=$(id);if(o.hidden)return;o.classList.add('out');setTimeout(()=>{o.hidden=true;o.classList.remove('out')},230)}
-function setLw(el,text,cls){el.dataset.t=text;el.firstElementChild.textContent=text;if(cls)el.className='lw '+cls}
+const TITLE_ART={};['BIG WIN','MAX WIN','HIDDEN LAB','MEGA WIN','SUPER LAB BONUS','EPIC WIN','LAB BONUS','WELCOME TO THE LAB','ORB STORM','BUY FEATURES','FEATURES','STAGE 1','STAGE 2','STAGE 3','STAGE 4','STAGE 5']
+  .forEach(t=>{TITLE_ART[t]='assets/title/'+t.toLowerCase().replace(/ /g,'-')+'.webp'});
+const warmTitles=()=>Object.values(TITLE_ART).forEach(src=>{new Image().src=src});
+function setLw(el,text,cls){el.dataset.t=text;el.firstElementChild.textContent=text;if(cls)el.className='lw '+cls;
+  const a=TITLE_ART[text];let im=el.querySelector('img.lwArt');el.classList.toggle('art',!!a);
+  if(a){if(!im){im=new Image();im.className='lwArt';im.alt='';im.draggable=false;el.appendChild(im)}if(im.getAttribute('src')!==a)im.src=a}else if(im)el.removeChild(im)}
+// painted number glyphs (assets/num): digits, x, +, comma and full stop are images, anything else (currency signs) stays text
+const GLY={'x':'x','×':'x','+':'plus',',':'comma','.':'dot'};for(let i=0;i<10;i++)GLY[i]=''+i;
+const GIMG={};Object.values(GLY).forEach(g=>{if(!GIMG[g]){const im=new Image();im.src='assets/num/'+g+'.webp';im.className='g g-'+g;im.draggable=false;GIMG[g]=im}});
+function gtext(el,str){str=''+str;if(el._g===str&&el.firstChild)return;el._g=str;el.classList.add('gt');el.textContent='';
+  for(const c of str){const g=GLY[c];if(g){const im=GIMG[g].cloneNode();im.alt=c;el.appendChild(im)}else el.appendChild(document.createTextNode(c))}}
 
 // ---------- board rendering ----------
 const gridEl=$('#gridInner');
@@ -1946,7 +1982,7 @@ function makeCell(tok,c,r){
   const img=new Image();img.alt='';img.draggable=false;el.appendChild(img);
   const cell={sym,el,val:0,c,r};
   if(sym==='B'){const v=+tok.slice(1),t=tierOf(v);cell.val=v;img.src=ORB[t];el.classList.add('tier'+t);if(v>=500)el.classList.add('mega');
-    if(v>=E.BIG_MIN)el.classList.add('big');const m=document.createElement('span');m.className='mult';m.textContent=v+'x';m.style.fontSize=multSize(v)+'px';el.appendChild(m)}
+    if(v>=E.BIG_MIN)el.classList.add('big');const m=document.createElement('span');m.className='mult';gtext(m,v+'x');m.style.fontSize=multSize(v)+'px';el.appendChild(m)}
   if(isLet(sym)){img.src=IMG[sym];el.classList.add('s-G')}
   else if(sym!=='B')img.src=IMG[sym];
   if(sym==='S'){el.insertAdjacentHTML('afterbegin','<span class="srays"></span><span class="shalo"></span>');el.insertAdjacentHTML('beforeend','<span class="sbub"></span><span class="sbub"></span><span class="sbub"></span>');
@@ -2133,18 +2169,18 @@ async function collectOrbs(orbs,before,after,carry=0){
   pm.classList.remove('tick','slamM');void pm.offsetWidth;pm.classList.add('slamM');burst(tg.x,tg.y,tierFor(sum),20);sfx.coin();
   await sleep(200);
   // the plank first reads "$1.30 × 132", then counts up to the result, so the multiplication is visible
-  const pv=$('#plankVal');pv.className='eq';pv.textContent=`${fmt(money(before))} × ${sum}`;sfx.mult(sum);await sleep(900);
+  const pv=$('#plankVal');pv.className='eq';gtext(pv,`${fmt(money(before))} × ${sum}`);sfx.mult(sum);await sleep(900);
   await tweenPlank(money(before),money(after),650+Math.min(750,sum*8));pm.classList.remove('on','big','huge','slamM');
 }
 
 // ---------- plank, bar, rail ----------
-function setPlank(v){const p=$('#plankVal');if(v<=0){$('#plank').classList.remove('g1','g2','g3');p.className='idle';p.textContent=state.mode==='fs'?KIND[fsv.kind].name:T('board.idle')}else{p.className='';p.textContent=fmt(v)}}
+function setPlank(v){const p=$('#plankVal');if(v<=0){$('#plank').classList.remove('g1','g2','g3');p.className='idle';p._g=null;p.textContent=state.mode==='fs'?KIND[fsv.kind].name:T('board.idle')}else{p.className='';gtext(p,fmt(v))}}
 // the win counts up with coin ticks, the plank pumps, and it glows as the win grows (in bets)
 function plankGlow(v){const x=v/bet(),pl=$('#plank');pl.classList.toggle('g1',x>=10&&x<50);pl.classList.toggle('g2',x>=50&&x<200);pl.classList.toggle('g3',x>=200)}
 function tweenPlank(a,b,d=520){
   const p=$('#plankVal'),pl=$('#plank');p.className='';pl.classList.add('pump');let last=0;
   const long=d*speed()>=500&&b>a;if(long)sfx.countOn();
-  return tween(a,b,d,v=>{p.textContent=fmt(v);plankGlow(v);const n=performance.now();if(!long&&n-last>65&&v<b){last=n;sfx.tick()}}).then(()=>{if(long)sfx.countOff();
+  return tween(a,b,d,v=>{gtext(p,fmt(v));plankGlow(v);const n=performance.now();if(!long&&n-last>65&&v<b){last=n;sfx.tick()}}).then(()=>{if(long)sfx.countOff();
     pl.classList.remove('pump');if(b-a>=bet()*5){const q=stagePt(pl);coins(Math.min(14,4+Math.floor((b-a)/bet()/10)),q.x,q.y)}});
 }
 function setBalance(v){state.balance=v;$('#bal').textContent=fmtBal(v);requestAnimationFrame(fitHudAmounts)}
@@ -2272,7 +2308,7 @@ function onAnyTap(fn,delay=250){
   return()=>{clearTimeout(t0);removeEventListener('click',tap,true);removeEventListener('keydown',key,true)};
 }
 function waitTap(ms,delay){return new Promise(r=>{let off,timer;const done=()=>{clearTimeout(timer);off();r()};off=onAnyTap(done,delay);if(ms)timer=setTimeout(done,ms)})}
-function fitAmt(el,txt){el.textContent=txt;el.style.fontSize=Math.min(84,Math.floor(560/Math.max(5,txt.length)))+'px'}
+function fitAmt(el,txt){gtext(el,txt);el.style.fontSize=Math.min(84,Math.floor(560/Math.max(5,txt.length)))+'px'}
 function docCheer(){const d=$('#doc');if(!d)return;d.classList.remove('cheer');void d.offsetWidth;d.classList.add('cheer')}
 async function bigWin(u){docCheer();
   const x=u/100,TW=[[T('win.big'),'gold',25],[T('win.mega'),'pink',50],[T('win.epic'),'green',100]];
@@ -2647,6 +2683,8 @@ function awLogo(){
 function applyText(){
   document.documentElement.lang=T.lang;
   $$('[data-i]').forEach(el=>{if(T.has(el.dataset.i))el.innerHTML=T(el.dataset.i)});
+  {const h=$('[data-i="buy.title"]'),a=h&&TITLE_ART[h.textContent.toUpperCase()];if(a){h.parentElement.classList.add('art');h.innerHTML=`<img class="lwArt" alt="${h.textContent}" src="${a}">`}}
+  warmTitles();
   $$('[data-ia]').forEach(el=>el.setAttribute('aria-label',T(el.dataset.ia)));
   Object.keys(KIND).forEach(k=>KIND[k].name=T('kind.'+k));
   FEATURES.forEach(f=>{const vars=f.id==='storm'?stormVars():E.FS[f.id]?{spins:E.FS[f.id].spins}:f.id==='mystery'?odds:undefined;

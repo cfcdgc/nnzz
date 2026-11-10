@@ -60,5 +60,45 @@
   "ref": "src/style-target.png",
   "transparent": true,
   "prompt": "Use the reference image only as the art style, colour palette, lighting and material guide (premium hand-painted casino slot game art, glossy candy and glass, brass and copper, magical purple laboratory). A sprite sheet of exactly 6 separate glowing visual effect sprites for a slot game arranged in a tidy 3 by 2 grid, all pure white to pale yellow so they can be tinted later: 1) a four-pointed sparkle star with soft glow, 2) a round soft bubble with a highlight, 3) a comic-style liquid splash burst seen from the front with droplets flying outward, 4) a ring shockwave, 5) a spray of small round droplets, 6) a starburst of light rays. Painted, crisp, juicy cartoon effects. Fully transparent background, no ground shadows, no text, nothing else in the image. Wide landscape image, 3:2 aspect ratio, high quality."
+ },
+ "t_gold": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sheet of exactly 3 separate game title word-art lines, each written on ONE single line, all in glossy golden yellow to warm orange candy letters. Row 1: the words \"BIG WIN\". Row 2: the words \"MAX WIN\". Row 3: the words \"HIDDEN LAB\". Every line is on its own row, perfectly horizontal, centred, with a wide empty gap between rows; rows never touch or overlap. Spelling must be exact, all capital letters, no other text. Fully transparent background, no ground shadows, no frames, no characters, nothing else in the image. Square image, 1:1 aspect ratio, high quality."
+ },
+ "t_pink": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sheet of exactly 2 separate game title word-art lines, each written on ONE single line, all in glossy hot pink to magenta candy letters. Row 1: the words \"MEGA WIN\". Row 2: the words \"SUPER LAB BONUS\". Every line is on its own row, perfectly horizontal, centred, with a wide empty gap between rows; rows never touch or overlap. Spelling must be exact, all capital letters, no other text. Fully transparent background, no ground shadows, no frames, no characters, nothing else in the image. Wide landscape image, 3:2 aspect ratio, high quality."
+ },
+ "t_green": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sheet of exactly 3 separate game title word-art lines, each written on ONE single line, all in glossy lime green slime letters. Row 1: the words \"EPIC WIN\". Row 2: the words \"LAB BONUS\". Row 3: the words \"WELCOME TO THE LAB\". Every line is on its own row, perfectly horizontal, centred, with a wide empty gap between rows; rows never touch or overlap. Spelling must be exact, all capital letters, no other text. Fully transparent background, no ground shadows, no frames, no characters, nothing else in the image. Wide landscape image, 3:2 aspect ratio, high quality."
+ },
+ "t_cyan": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sheet of exactly 3 separate game title word-art lines, each written on ONE single line, all in glossy electric cyan to deep blue candy letters for row 1, and glossy golden yellow candy letters for rows 2 and 3. Row 1: the words \"ORB STORM\". Row 2: the words \"BUY FEATURES\". Row 3: the words \"FEATURES\". Every line is on its own row, perfectly horizontal, centred, with a wide empty gap between rows; rows never touch or overlap. Spelling must be exact, all capital letters, no other text. Fully transparent background, no ground shadows, no frames, no characters, nothing else in the image. Wide landscape image, 3:2 aspect ratio, high quality."
+ },
+ "t_stage": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sheet of exactly 5 separate game title word-art lines, each written on ONE single line, all in glossy golden yellow to warm orange candy letters. Row 1: the words \"STAGE 1\". Row 2: the words \"STAGE 2\". Row 3: the words \"STAGE 3\". Row 4: the words \"STAGE 4\". Row 5: the words \"STAGE 5\". Every line is on its own row, perfectly horizontal, centred, with a wide empty gap between rows; rows never touch or overlap. Spelling must be exact, all capital letters, no other text. Fully transparent background, no ground shadows, no frames, no characters, nothing else in the image. Tall portrait image, 2:3 aspect ratio, high quality."
+ },
+ "digits": {
+  "ref": "src/logo.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style guide: premium hand-painted casino slot game lettering exactly like this logo (chunky bubbly 3D cartoon letters, glossy candy highlights, thick dark plum outline, soft painted shading, a few small bubbles and sparkles hugging the letters). A sprite sheet of game number glyphs in glossy golden yellow to warm orange candy lettering, all the same height and style, well separated from each other with wide empty gaps, never touching. Row 1: the digits 0 1 2 3 4. Row 2: the digits 5 6 7 8 9. Row 3: a multiplication sign ×, a plus sign +, a comma , and a full stop . (the comma and full stop are small and sit on the baseline). Exactly these 14 glyphs, each exactly once, no letters, no other text. Fully transparent background, no ground shadows, nothing else in the image. Square image, 1:1 aspect ratio, high quality."
+ },
+ "ui_panel": {
+  "ref": "src/style-target.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style, colour palette, lighting and material guide (premium hand-painted casino slot game art, glossy candy and glass, brass and copper, magical purple laboratory). ONLY one empty game dialog panel, seen straight from the front, a perfectly symmetrical rounded rectangle almost filling the image: a deep violet-purple enamelled plate with a very subtle painted vignette and faint darker inner bevel, held in a slim polished brass and copper frame with small round rivets at the corners and along the edges, soft painted highlights on the metal. The purple centre is completely plain and empty: no text, no icons, no ornaments inside. Fully transparent background outside the panel, no ground shadow, nothing else in the image. Landscape image, 3:2 aspect ratio, high quality."
+ },
+ "ui_btns": {
+  "ref": "src/style-target.png",
+  "transparent": true,
+  "prompt": "Use the reference image only as the art style, colour palette, lighting and material guide (premium hand-painted casino slot game art, glossy candy and glass, brass and copper, magical purple laboratory). A sprite sheet of exactly 4 separate blank game buttons stacked in one column with wide empty gaps, all the same size and shape, seen straight from the front: wide horizontal pill-shaped capsules of glossy candy glass with a bright painted highlight along the top and soft inner glow, each set in a slim polished brass rim. Row 1: lime green. Row 2: hot pink. Row 3: deep violet purple. Row 4: golden orange. The buttons are completely plain: no text, no icons. Fully transparent background, no ground shadows, nothing else in the image. Square image, 1:1 aspect ratio, high quality."
  }
 }
