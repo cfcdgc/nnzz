@@ -16,7 +16,31 @@ on = lambda n: not want or n in want
 src = lambda n: Image.open(os.path.join(SRC, n))
 
 
+def grade(im, sat, hi, glob=1.0, dark=1.0):
+    """Calm the brass: less saturation and softer highlights in the orange-yellow hues only (plus an overall trim for
+    backgrounds). The raw model output glows too yellow next to the symbols."""
+    rgba = im.convert('RGBA')
+    hsv = np.asarray(rgba.convert('RGB').convert('HSV')).astype(np.float32) / 255
+    h, s_, v = hsv[:, :, 0] * 360, hsv[:, :, 1], hsv[:, :, 2]
+    m = np.clip((h - 12) / 10, 0, 1) * np.clip((66 - h) / 10, 0, 1) * np.clip((s_ - .2) / .3, 0, 1)
+    s2 = s_ * (1 - sat * m) * glob
+    v2 = (v - hi * m * np.clip((v - .5) / .5, 0, 1) * v) * dark
+    out = np.stack([hsv[:, :, 0], np.clip(s2, 0, 1), np.clip(v2, 0, 1)], 2)
+    rgb = Image.fromarray((out * 255 + .5).astype(np.uint8), 'HSV').convert('RGB')
+    rgb.putalpha(rgba.getchannel('A'))
+    return rgb
+
+
+# which outputs get calmed, and how much: (saturation cut, highlight cut, overall saturation, overall brightness)
+GRADE = [('bg/', (.34, .20, .90, .93)), ('ui/slot-frame', (.32, .16, 1, 1)), ('ui/coin', (.10, .04, 1, 1)), ('ui/medal', (.14, .06, 1, 1)),
+         ('ui/pill', (.22, .08, 1, 1)), ('ui/', (.28, .12, 1, 1))]
+
+
 def save(im, rel, **kw):
+    for k, g in GRADE:
+        if rel.startswith(k):
+            im = grade(im, *g)
+            break
     p = os.path.join(OUT, rel)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     if rel.endswith('.jpg'):
