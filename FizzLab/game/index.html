@@ -2860,7 +2860,7 @@ async function resumeRound(){
 // replay: one recorded round, no session and no wallet calls
 async function bootReplay(){
   document.body.classList.add('replay');
-  currency=LAUNCH.currency||'';levels=[LAUNCH.amount||AWM.fromUnits('1')];state.betIdx=0;
+  currency=LAUNCH.currency||'';levels=[LAUNCH.amount||AWM.fromUnits('1')];state.betIdx=0;renderPaytable();
   try{replayData=await AW.rgs.replay(LAUNCH).load()}catch(err){showFatal(T(err&&err.code==='NOT_FOUND'?'err.NOT_FOUND':(T.has('err.'+(err&&err.code))?'err.'+err.code:'err.unknown')));return}
   refreshUI();launchReady=true;finishLoading();
 }

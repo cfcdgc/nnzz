@@ -1,6 +1,6 @@
 {
   "version": "0.8.0",
-  "checkedAt": "2026-11-10T02:11:20.925203+00:00",
+  "checkedAt": "2026-11-10T02:18:31.068185+00:00",
   "passed": true,
   "environment": "Headless Microsoft Edge (CDP), 1024x576 / 800x450 / 400x225 / 425x812. Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
   "sourceHashes": {
@@ -35,7 +35,7 @@
     "game/assets/fonts/saira-semi-condensed-700-vietnamese.woff2": "5581bb57162ccbb2671dfecd61698f0b7cc137259ee84c147017d62f1259e35b",
     "game/demo-pack.js": "107ecdc2862f4432e65f8c00b303ebb3fa68c0ea1c8d279489fd485699cba4de",
     "game/engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
-    "game/index.html": "e195319477bf0fc43cc125ff7380a2978c014f0c5c3b5cb9eaed79ab59856386",
+    "game/index.html": "68f3add28b1e884e5ee34685b59fd495cd4ca7ef6864e33d8635f33964e4b299",
     "game/rgs/client.js": "b86bb2b7097df151bac97075abd42861fc01a1af42ca0198623dc0873bfb39ca",
     "game/rgs/launch.js": "34f6de13a95e9e3bdf2fa53b4025070926da17442e60755112a40b03a7643242",
     "game/rgs/money.js": "fb42ea7fb0730ed326e5d387d51e4c1a14356b11087982c02fb30f5c7d6e1dd9",
