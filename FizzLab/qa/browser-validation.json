@@ -1,8 +1,8 @@
 {
-  "version": "0.9.1",
-  "checkedAt": "2026-11-10T08:11:53.214446+00:00",
+  "version": "0.9.2",
+  "checkedAt": "2026-11-10T08:53:54.345744+00:00",
   "passed": true,
-  "environment": "Headless Microsoft Edge (CDP), 1024x576 / 800x450 / 400x225 / 425x812. Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
+  "environment": "Headless Microsoft Edge (CDP), 1920x990 / 1280x720 / 800x450 / 568x320 / 400x225 / 425x812. tools/mock-rgs.js; gerçek Studio RGS ve gerçek cihaz değil.",
   "sourceHashes": {
     "art/art.html": "8aff43f6288af91d6c958bba5967b06c186c1ff3961a4b5d1ec39620edd99f5d",
     "art/out/background-16x9.png": "aa5eae06f18a1784ee75db7863c696d559e0262f5fc93a759f01718a31bd3240",
@@ -12,7 +12,7 @@
     "art/out/preview-tile-3x4.png": "665abcc25cbcfff1fea5a0cf0c1f586b05c5a69d218b642cdd4c5ed8b5592e57",
     "art/out/studio-logo-white.png": "9bd875e853cac5c00c66efb9e781d4f679d98fcfa461a8fb7dbc20fc563d0a1f",
     "engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
-    "game/assets/compact.css": "a09097ca21f99613c7f349048c5380a822bff0131ff48c4143bd0b9b0f21a42d",
+    "game/assets/compact.css": "d5f329a0080f0cc057ecc0e3b897cc8bf54fc52d377e9a40084d6de2d2f2e7bb",
     "game/assets/favicon.svg": "2a4e0a173b4efd3988e6158a3d9d1f2309041dde0182fa16ab187c3b0ff00374",
     "game/assets/fonts/OFL-baloo2.txt": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
     "game/assets/fonts/OFL-lilitaone.txt": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
@@ -35,7 +35,7 @@
     "game/assets/fonts/saira-semi-condensed-700-vietnamese.woff2": "5581bb57162ccbb2671dfecd61698f0b7cc137259ee84c147017d62f1259e35b",
     "game/demo-pack.js": "107ecdc2862f4432e65f8c00b303ebb3fa68c0ea1c8d279489fd485699cba4de",
     "game/engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
-    "game/index.html": "8aee2557e6cec8e1b1786fdfbfbb33ec9ea2edfeb8ac33c0279a3effdf70f6e8",
+    "game/index.html": "8d0e75a5d6faaeff2f8d3cca9909b86db90e92125b4a10d09e211b15d232a10b",
     "game/rgs/client.js": "b86bb2b7097df151bac97075abd42861fc01a1af42ca0198623dc0873bfb39ca",
     "game/rgs/launch.js": "34f6de13a95e9e3bdf2fa53b4025070926da17442e60755112a40b03a7643242",
     "game/rgs/money.js": "fb42ea7fb0730ed326e5d387d51e4c1a14356b11087982c02fb30f5c7d6e1dd9",
@@ -196,8 +196,8 @@
   },
   "browser": {
     "date": "2026-11-11",
-    "checks": "v0.9.0: yeniden tasarlanan giriş, bonus başlangıcı, büyük kazanç ve bonus toplamı ekranları 1280x720, 800x450, 400x225 ve 425x812'de bakıldı; taşma yok. Lab replay (68031) ve base replay (2003) oynandı. Hidden Lab replay (mystery 3): kalıcı Lab rozeti kilitli hâlde ×0, ×15, ×30 olarak görüldü. v0.9.1: kullanılmayan 11 görsel silindi; giriş, buy menüsü, Lab replay, base replay (1280x720 ve 400x225) yeniden açıldı, kırık görsel ve yükleme hatası yok.",
-    "notTested": "Hidden Lab rozetinin 5. aşamadan sonraki açık hâli, Storm ekranları, gerçek cihazlar, Safari/Firefox, sesler (kulakla), gerçek Studio RGS."
+    "checks": "v0.9.2 tam denetim: altı pencere boyutunun her birinde 33 ekran (giriş, ana oyun, bahis/autoplay/ses pencereleri, kurallar, buy menüsü, onay, Lab/Super/Storm/Hidden Lab başlangıç ve oyun içi, aşama ekranı, büyük kazanç, bonus toplamı, max win, social giriş ve menü, replay panelleri). Sayfa hatası yok, taşma yok, kırık görsel yok. Hidden Lab rozeti kilitli ve açık (5. aşama) hâlde görüldü. Giriş ekranı herhangi bir yere dokununca kapanıyor.",
+    "notTested": "Gerçek cihazlar, Safari/Firefox, sesler (kulakla), gerçek Studio RGS."
   },
   "storeArt": {
     "date": "2026-11-10",

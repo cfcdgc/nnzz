@@ -1090,3 +1090,11 @@ export function createLiveClient(launch: LiveLaunch) {
 - Hidden Lab: kalıcı Lab çarpanı rozeti (`#labBadge`, `setLab`) plankın solunda bonus boyunca durur; 5. aşamadan önce "STORED", sonra "STAYS · EVERY WIN". Rail başlığı artık hep max win gösterir.
 - Kullanıcı parlaklığı sevmiyor: pirinç tonları `grade()` ile kısık, ışınlar %42.
 - Artık kullanılmayan ama repoda duran dosyalar: `ui/jar-front*.webp`, `ui/intro-shelf.webp`, `ui/tag-paper*.webp`, `ui/flask-glass.webp`, `ui/medal-bezel.webp`, `ui/coin-pile.webp` (silmek için kullanıcı onayı gerek).
+
+## 11 Kasım 2026 (2): v0.9.2, tam ekran denetimi
+
+- Kullanıcı kazanç ekranını bozuk buldu: madalyalar kırpıktı (eski `.stars3 i.on{background:…}` kısaltması boyutu sıfırlıyordu), altın yığını dikdörtgen duruyordu ve geniş ekranda altında boşluk kalıyordu, giriş ekranında logo kafayı kapatıyordu.
+- Katmanlar (`.ov`) ekrandan çok büyük (`--ex`, `--ey`). Ekran kenarına oturan parçalar için `fit()` görünür kenarları sahne pikseli olarak verir: `--vl`, `--vr`, `--vb`. Altın yığını ve karakterler bunlarla konumlanır.
+- Giriş ekranı artık herhangi bir yere dokununca kapanır.
+- Ders: bir ekranı değiştirdikten sonra mutlaka gözle bak (kırık görsel sayacı kırpılmış görseli yakalamaz) ve kullanıcının ekran oranında (1920x990) da dene.
+- Denetim betiği oturum dışı (`scratchpad/audit.sh`): 8 senaryo × 33 ekran, her boyutta. Kabuk tırnakları bozulursa adımlar beklemeden akar ve sahte "takılma" görüntüsü verir.
