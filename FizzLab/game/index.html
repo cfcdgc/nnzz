@@ -840,15 +840,8 @@ body.portrait #intro .spec.hid{order:9}
    Each image sits exactly on its element; liquids, numbers and text stay live underneath or on top. */
 .jar .lid,.jar .sheen{display:none}
 .jar .glass{border-color:transparent}
-.jar::after{content:"";position:absolute;inset:-8px;z-index:3;pointer-events:none;background:url(assets/ui/jar-front.webp) 0 0/100% 100% no-repeat}
-.spec.hid .jar::after{background-image:url(assets/ui/jar-front-gold.webp)}
-#intro .shelf::after{border:0;border-radius:0;height:26px;background:url(assets/ui/intro-shelf.webp) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
-.tag{border-color:transparent;background:url(assets/ui/tag-paper.webp) center/100% 100% no-repeat}
-.spec.hid .tag{background:url(assets/ui/tag-paper-purple.webp) center/100% 100% no-repeat}
 /* painted medal frame (art/gen/build.py screens): its round opening sits on the live disc */
-.ringM .bez{inset:auto;left:-64.4px;top:-67.7px;width:518.8px;height:518.8px;z-index:3;pointer-events:none;border:0;border-radius:0;background:url(assets/ui/medal-bezel.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5)) drop-shadow(0 0 40px rgba(255,207,46,.35))}
 .ringM .inner{z-index:4}
-.ringM::after{content:"";position:absolute;left:50%;bottom:-92px;width:300px;height:150px;margin-left:-150px;z-index:5;pointer-events:none;background:url(assets/ui/coin-pile.webp) center bottom/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
 #sum .ringM::after{display:none}
 .medal .rays{background:url(assets/fx/win-rays.webp) center/78% 78% no-repeat;-webkit-mask:none;mask:none;mix-blend-mode:screen;opacity:.8}
 .ringM .rv{display:none}
@@ -861,7 +854,6 @@ body.portrait #intro .spec.hid{order:9}
 .p2 .p2-stage .scats{top:338px}
 .p2 .p2-title{position:relative;z-index:4}.p2 .p2-title .lw{font-size:80px}
 .p2{gap:10px}
-.bulb::after{content:"";position:absolute;left:-115.8px;top:-177.3px;width:482.3px;height:482.3px;z-index:1;pointer-events:none;background:url(assets/ui/flask-glass.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
 .bulb .num{z-index:2}
 .p2 .scats{position:absolute;left:50%;top:186px;transform:translateX(-50%);display:flex;gap:2px;height:auto;z-index:3;align-items:flex-end}
 .p2 .scats img{width:76px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
@@ -1394,8 +1386,8 @@ body.fs .seg.gain .cnt{animation:cntGain .55s cubic-bezier(.3,1.8,.5,1)}
 .mrib{width:380px;height:78px;margin-top:-46px;background:url(assets/ui/ribbon-pink.webp) center/100% 100% no-repeat}
 .mrib span{line-height:56px}
 .mrib span.artx .lwArt{display:inline-block;height:46px;width:auto;vertical-align:middle;margin-top:-8px}
-.stars3 i{width:48px;height:48px;clip-path:none;background:url(assets/ui/star-off.webp) center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
-.stars3 i.on{background:url(assets/ui/star-on.webp) center/contain no-repeat;transform:scale(1.4);filter:drop-shadow(0 0 10px rgba(255,207,46,.8))}
+.stars3 i{width:48px;height:48px;clip-path:none;background:center/contain no-repeat;transition:transform .4s cubic-bezier(.3,1.8,.5,1)}
+
 #compactUI .mrib{background:none}#compactUI .mrib span.artx .lwArt{height:26px;margin:0}#compactUI .ringM .lbl2.artx .lwArt{height:22px}
 #compactUI .bulb .num span.gt{font-size:46px}#compactUI .bulb .num small.artx .lwArt{height:22px}
 

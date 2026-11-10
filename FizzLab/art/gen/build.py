@@ -36,7 +36,14 @@ GRADE = [('ui/tier', (.12, .05, 1, 1)), ('ui/coin-heap', (.22, .12, .95, .95)), 
          ('ui/pill', (.22, .08, 1, 1)), ('ui/', (.28, .12, 1, 1))]
 
 
+# pieces of earlier layouts that the game no longer uses: built by old sections, not written any more
+RETIRED = {'ui/jar-front.webp', 'ui/jar-front-gold.webp', 'ui/intro-shelf.webp', 'ui/tag-paper.webp', 'ui/tag-paper-purple.webp', 'ui/flask-glass.webp',
+           'ui/medal-bezel.webp', 'ui/coin-pile.webp', 'ui/ribbon-gold.webp', 'ui/star-on.webp', 'ui/star-off.webp'}
+
+
 def save(im, rel, **kw):
+    if rel in RETIRED:
+        return
     for k, g in GRADE:
         if rel.startswith(k):
             im = grade(im, *g)
