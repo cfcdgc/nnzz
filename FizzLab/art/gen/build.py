@@ -1,5 +1,5 @@
 """Turn the painted source art in art/gen/src into the game's files (game/assets).
-    python art/gen/build.py [symbols] [bg] [frame] [logo] [props] [top] [fx] [screens]      (no names = everything)
+    python art/gen/build.py [symbols] [bg] [frame] [logo] [props] [top] [fx] [screens] [store]      (no names = everything)
 The sources were painted with an image model from one style target (src/style-target.png); see art/gen/README.md."""
 import os, sys
 import numpy as np
@@ -226,3 +226,29 @@ if on('screens'):
     save(fit_square(rays, 768, 1.0), 'fx/win-rays.webp', q=88)
     pile.thumbnail((640, 640), Image.LANCZOS)
     save(pile, 'ui/coin-pile.webp', q=92)
+
+if on('store'):
+    # store art for the Engine game page (art/out): finished cover and tile, plus the layers for Studio's editor
+    ART = os.path.join(HERE, '..', 'out')
+
+    def out(im, name):
+        im.save(os.path.join(ART, name), optimize=True)
+        print(f'art/out/{name:28s} {im.size[0]}x{im.size[1]}')
+
+    c = src('store_cover.png').convert('RGB')
+    out(c.crop((0, 16, 1536, 16 + 864)).resize((1280, 720), Image.LANCZOS), 'preview-cover-16x9.png')
+    t = src('store_tile.png').convert('RGB')
+    out(t.crop((0, 40, 1024, 40 + 1365)).resize((816, 1092), Image.LANCZOS), 'preview-tile-3x4.png')
+    b = src('bg_land.png').convert('RGB')
+    out(b.crop((0, 80, 1536, 80 + 864)).resize((1920, 1080), Image.LANCZOS), 'background-16x9.png')
+    p = src('bg_port.png').convert('RGB')
+    out(p.crop((0, 83, 1024, 83 + 1370)).resize((1224, 1638), Image.LANCZOS), 'background-3x4.png')
+    fg = Image.new('RGBA', (1400, 1400), (0, 0, 0, 0))
+    doc = Image.open(os.path.join(OUT, 'char', 'scientist.webp')).convert('RGBA')
+    doc.thumbnail((840, 840), Image.LANCZOS)
+    fg.alpha_composite(doc, ((1400 - doc.width) // 2 + 120, 1400 - doc.height - 30))
+    logo = clean(src('logo.png').convert('RGBA'))
+    logo = logo.crop(logo.getbbox())
+    logo.thumbnail((660, 660), Image.LANCZOS)
+    fg.alpha_composite(logo, ((1400 - logo.width) // 2 - 60, 20))
+    out(fg, 'foreground.png')

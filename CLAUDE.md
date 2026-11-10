@@ -54,6 +54,23 @@ Kullanıcı kararı: Blender/kod görselleri hâlâ "düşük kaliteli varlık" 
 - **Fizz Rail (free spin görünümü):** her aşamanın sıvısı kendi renginde (yeşil/mavi/mor/kırmızı/altın, `.sg0..4`), boyanmış
   baloncuklar, büyük etiketler, +FS ödülleri pirinç lomboz; `index.html` stilinin sonundaki blok.
 
+- **v0.8.0 (10 Kasım 2026, ikinci tur):**
+  - **Bonuslarda büyük çarpanlar (kullanıcı: "kazanç büyük x'lerle gelsin, 1000× daha sık düşsün"):** FS orb değerleri
+    `[[15,30,60,150],[20,50,100,200],[50,100,200,300],[100,200,300,500],[100,250,500,750,1000]]`, `orbW4 [40,30,18,8,4]`,
+    Hidden 15–50×; dengelemek için `hotBFS 5.0→4.0` (sembol kazançları küçüldü). Super'de 1000× orb'un ödediği bonus oranı
+    %0,19 → ~%0,85, 250×+ %5,5 → ~%13. Her mod %96,15, `verify` "All checks passed". Max win sıklığı arttı: Super 1/2.029,
+    Mystery 1/3.209, Lab 1/25.061 (Studio pozlamayı düşürebilir). 5.000×+ payı: Mystery %3,04, Super %2,28.
+    `math/dist.js` dağılım şeklini ölçer.
+  - **Yalnızca kaybeden spinlerde sık 500×/1000× (yapay near-miss) üçüncü kez istendi, yine yapılmadı.** Orb'lar kazanan ve
+    kaybeden spinlere aynı olasılıkla düşer. Kullanıcı isterse kurallarda yazan dürüst bir mekanik (ör. büyük orb'un
+    çarpması için 2 tumble şartı) önerildi; karar kullanıcıda.
+  - **SKIP:** alt barda hız düğmesinin yanında pembe düğme (`#skipBtn`, yalnızca bonusta). Tek basış, onay yok; `playBook`
+    kalan olayları oynatmadan `fsEnd`/`stormEnd`'e atlar ve toplam ekranı açılır.
+  - **Müzik:** ElevenLabs müzik API'siyle iki yeni parça (`tools/make-music.js`), `art/audio/loop_music.py` sonunu başına
+    3 sn çapraz geçişle bağlar. `MUSIC_LEVEL .55`. Eski Suno parçaları git geçmişinde.
+  - **AsteraWorks açılışı siyah-beyaz** (stil bloğunun sonunda). **Mağaza kapakları** yeni sanatla: `build.py store`.
+  - `qa/browser-validation.json` yenilendi, `npm run release` → `release/v0.8.0/`.
+
 ### ★★ 18 Ekim 2026: görsel ve ses yenilemesi (bu bölüm aşağıdakilerden de günceldir)
 
 Stake değerlendirmesi **3,7/9** ile reddetti: "düşük kaliteli varlıklar ×3, kötü animasyonlar ×2". Hakemin notu:

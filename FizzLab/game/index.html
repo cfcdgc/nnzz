@@ -1232,12 +1232,9 @@ body.fs #rail .rw.near{animation:rwPulse .5s ease-in-out infinite}
   -webkit-text-stroke:12px var(--ink);paint-order:stroke fill;text-shadow:0 9px 0 var(--ink);will-change:transform}
 @keyframes chargeUp{to{transform:scale(1.14)}}
 /* bonus skip */
-#skipBtn{position:absolute;left:1046px;top:448px;z-index:9;display:none;padding:7px 18px 8px;border-radius:14px;border:4px solid var(--ink);cursor:pointer;
-  font-family:var(--display);font-size:20px;letter-spacing:1px;color:#fff;background:linear-gradient(#6b5596,#3e2d61);box-shadow:0 4px 0 var(--ink)}
-#skipBtn:hover{filter:brightness(1.15)}#skipBtn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-body.fs #skipBtn{display:block}body.skipping #skipBtn,body.replay #skipBtn{display:none}
-/* portrait: SKIP sits under the board, right of Spin (at 640/240 it covered the rail's max-win cap) */
-body.portrait #skipBtn{left:486px;top:1052px}
+/* SKIP: a bar button beside autoplay and speed, shown during a bonus. One press ends the bonus and opens its total. */
+#bar #skipBtn{display:none;color:#fff;background:linear-gradient(#ff7fc0,#d0187a)}
+body.fs #bar #skipBtn{display:grid}body.skipping #bar #skipBtn,body.replay #bar #skipBtn{display:none}
 #skipAsk{display:grid;place-items:center;background:rgba(14,8,24,.72);z-index:40}#skipAsk[hidden]{display:none}
 #skipAsk .box{width:420px;padding:26px 28px 22px;display:grid;justify-items:center;gap:12px;text-align:center}
 #skipAsk p{margin:0;font-weight:600;font-size:17px;color:#e3d8fb;line-height:1.4}
@@ -1304,6 +1301,17 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
 @keyframes rwPulse{50%{transform:scale(1.14);filter:drop-shadow(0 0 10px #ffe066) drop-shadow(0 3px 3px rgba(0,0,0,.55))}}
 #rail .collar{display:none}
 @media (prefers-reduced-motion:reduce){body.fs .seg .fill::before,body.fs .seg.near .fill{animation:none!important}}
+
+/* ================= AsteraWorks opening in black and white (10 Nov 2026, user request) =================
+   Same animation, monochrome: black stage, white star and wordmark, silver in place of gold. */
+#splash{background:radial-gradient(ellipse 70% 60% at 50% 46%,#1d1d1d,#070707 55%,#000 100%)}
+#splash .lock,#splash #sky,#splash .skip{filter:grayscale(1) contrast(1.2) brightness(1.12)}
+#splash .neb.n1{background:radial-gradient(circle,rgba(255,255,255,.16),transparent 65%)}
+#splash .neb.n2{background:radial-gradient(circle,rgba(255,255,255,.09),transparent 62%)}
+#splash .wm{color:#fff;text-shadow:0 0 22px rgba(255,255,255,.35)}
+#splash .wm span{color:#c9c9c9}
+#splash .rule{color:#9a9a9a}
+#splash::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 46%,transparent 55%,rgba(0,0,0,.55))}
 </style>
 </head><body>
 
@@ -1411,7 +1419,6 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
     </div></div>
   </div>
 
-  <button id="skipBtn" type="button" data-i="skip.btn" aria-label="Skip bonus">SKIP</button>
   <button id="featBtn" type="button" hidden aria-label="Turn off feature" data-ia="aria.featOff"><span class="lab" id="featLab">SURGE ON</span><img id="featImg" alt=""><span class="q" id="featQ" hidden>?</span><span class="x"><svg viewBox="0 0 12 12"><path d="M2 2l8 8M10 2L2 10" stroke="#2a1435" stroke-width="2.6" stroke-linecap="round"/></svg></span></button>
 
   <div id="bar">
@@ -1427,6 +1434,7 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
     <span style="flex:1"></span>
     <button class="ib" id="autoBtn" type="button" aria-label="Autoplay" data-ia="aria.auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg><span id="autoN" hidden></span></button>
     <button class="ib off" id="turbo" type="button" aria-label="Speed: normal"><svg viewBox="0 0 24 24"><path id="bolt1" d="M13 2L4 14h7l-1 8 9-12h-7z" fill="currentColor"/><path id="bolt2" d="M9 2L2 12h5l-1 6 6-8H7z M18 6l-5 7h4l-1 6 6-8h-4z" fill="currentColor" style="display:none"/></svg></button>
+    <button class="ib" id="skipBtn" type="button" aria-label="Skip bonus" data-ia="skip.btn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5l8 7-8 7zM11 5l8 7-8 7z"/><rect x="19" y="5" width="2.6" height="14" rx="1"/></svg></button>
   </div>
   <button id="spin" type="button" aria-label="Spin">
     <svg viewBox="0 0 64 64" fill="none" stroke="#2a1435" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1704,7 +1712,7 @@ const MUSIC={base:'assets/audio/music_base.mp3',bonus:'assets/audio/music_bonus.
 const mus={cur:null,buf:{},node:null,el:null,duck:1};
 const musicWant=()=>state.mode==='fs'?'bonus':'base';
 // the tracks are mastered loud; this keeps them under the sound effects at the same slider position
-const MUSIC_LEVEL=.42;
+const MUSIC_LEVEL=.55;
 const musicElVol=()=>muted?0:mvol*MUSIC_LEVEL*mus.duck;
 // duck(sec): pull the music down for a big moment (tension riser, bonus landing, win count) and let it back in
 let duckT=0;function duck(sec=1.5,to=.3){if(!actx||!musicGain)return;mus.duck=to;const n=actx.currentTime;musicGain.gain.cancelScheduledValues(n);musicGain.gain.setTargetAtTime(mvol*MUSIC_LEVEL*to,n,.08);
@@ -2407,6 +2415,8 @@ async function playBook(book){
   };
   for(let i=0;i<ev.length;i++){
     const e=ev[i];
+    // SKIP pressed: nothing more of the bonus is played; go straight to the events that end it and show its total
+    if(state.skip&&inFS&&e.type!=='fsEnd'&&e.type!=='stormEnd'&&e.type!=='wincap'&&e.type!=='finalWin'){spinOpen=false;continue}
     switch(e.type){
       case 'reveal':
         doorLamps(0);
@@ -2467,7 +2477,7 @@ async function playBook(book){
       case 'fsEnd':
         await closeSpin();fsv.total=e.win;refreshUI();
         // a chamber left nearly full: say how close the next stage was
-        if(!capped&&fsv.kind!=='storm'&&fsv.level<4&&chamberFill(fsv.level)>=.6){const k=fsv.level,q=stagePt(SEGS[k].rw);
+        if(!state.skip&&!capped&&fsv.kind!=='storm'&&fsv.level<4&&chamberFill(fsv.level)>=.6){const k=fsv.level,q=stagePt(SEGS[k].rw);
           SEGS[k].classList.add('near');await sleep(600)}
         endSkip();await sleep(500);await bonusTotal(capped?baseWin+e.win:e.win,fsv.kind,capped);exitFS();inFS=false;break;
       case 'finalWin':
@@ -2673,7 +2683,7 @@ function slam(){if(J.disabledSlamstop||state.skip||!state.busy)return;const befo
 addEventListener('pointerdown',e=>{if(LAUNCH.kind==='replay'||e.target.closest('button,input,#bar,#buyMenu,#info,#volPop,#betPop,#autoPop')||$$('.ov').some(el=>!el.hidden))return;slam()});
 // bonus skip: asks first, then plays the rest of the bonus near-instantly and shows its total
 function endSkip(){state.skip=false;document.body.classList.remove('skipping')}
-$('#skipBtn').addEventListener('click',e=>{e.stopPropagation();if(state.skip)return;sfx.click();$('#skipAsk').hidden=false});
+$('#skipBtn').addEventListener('click',e=>{e.stopPropagation();if(state.skip||state.mode!=='fs')return;sfx.click();state.skip=true;document.body.classList.add('skipping');hurry(60)});
 $('#skipNo').addEventListener('click',()=>{$('#skipAsk').hidden=true});
 $('#skipYes').addEventListener('click',()=>{$('#skipAsk').hidden=true;state.skip=true;document.body.classList.add('skipping')});
 // sound: the speaker button opens a volume slider (0% mutes every sound)

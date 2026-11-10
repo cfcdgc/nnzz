@@ -1,9 +1,11 @@
 {
   "name": "fizz-lab",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Fizz Lab by AsteraWorks: Stake Engine slot (6x5 cluster, Fizz Rail, Fizz Orbs)",
   "private": true,
-  "engines": { "node": ">=22.15" },
+  "engines": {
+    "node": ">=22.15"
+  },
   "scripts": {
     "math": "node math/run.js --sims 100000",
     "verify": "node math/verify.js",

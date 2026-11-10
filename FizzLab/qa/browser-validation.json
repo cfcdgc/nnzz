@@ -1,18 +1,18 @@
 {
-  "version": "0.7.0",
-  "checkedAt": "2026-10-16T22:36:43.106Z",
+  "version": "0.8.0",
+  "checkedAt": "2026-11-10T01:57:46.729789+00:00",
   "passed": true,
-  "environment": "Headless Microsoft Edge (CDP), 1280x780 ve 1024x576 / 800x450 / 400x225 / 425x812 (mobil emülasyon). Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
+  "environment": "Headless Microsoft Edge (CDP), 1024x576 / 800x450 / 400x225 / 425x812. Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
   "sourceHashes": {
     "art/art.html": "8aff43f6288af91d6c958bba5967b06c186c1ff3961a4b5d1ec39620edd99f5d",
-    "art/out/background-16x9.png": "441080e0d6aec85a6edd2e87997dc74875592654b978942789b58715afdc7fec",
-    "art/out/background-3x4.png": "0be77c2cf9e42b85466f5929c9372f7e103ca452c7703577fe673a2fbb8e8292",
-    "art/out/foreground.png": "d6cd01e5b7fffd2b89acec28fcd358f62ce9f11cec5168f803352b8ad2f949aa",
-    "art/out/preview-cover-16x9.png": "9f703ee43589716cb7ba878883e2709fba2b1a14f3139254af4086a091edcb6a",
-    "art/out/preview-tile-3x4.png": "067f9a419c5856032c60c81c038c6cd906846dcaf1431afb9806aa4d3771a653",
+    "art/out/background-16x9.png": "aa5eae06f18a1784ee75db7863c696d559e0262f5fc93a759f01718a31bd3240",
+    "art/out/background-3x4.png": "2b02749644429f42748cdf3a9cae93218f5eaf5695b83127b40c498cb22e63a9",
+    "art/out/foreground.png": "97f16189fa29b7c244c5deaafc0d82de3e5d934b48b1839cf0b72585f2898308",
+    "art/out/preview-cover-16x9.png": "cd55fc89510385036fbcc37424250b481e50d6b32cd63e34f65c471734086f23",
+    "art/out/preview-tile-3x4.png": "665abcc25cbcfff1fea5a0cf0c1f586b05c5a69d218b642cdd4c5ed8b5592e57",
     "art/out/studio-logo-white.png": "9bd875e853cac5c00c66efb9e781d4f679d98fcfa461a8fb7dbc20fc563d0a1f",
-    "engine.js": "91a39608a03884abce285a2fc606c8a35e496af4833d8316c4f07bd108a80cc9",
-    "game/assets/compact.css": "21355f9acf5f794f0563b5e7fe8a5e9e7fe21381d9649127ca27e571bb86d207",
+    "engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
+    "game/assets/compact.css": "182173a0cce8569e426b76a50f56d7ebd289c3ac56528274551c473dd00ec818",
     "game/assets/favicon.svg": "2a4e0a173b4efd3988e6158a3d9d1f2309041dde0182fa16ab187c3b0ff00374",
     "game/assets/fonts/OFL-baloo2.txt": "ad09b05dc8bc678c9daf7c4c5f7ef1f55e5726127f4330b2e98e40b9dffcb860",
     "game/assets/fonts/OFL-lilitaone.txt": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
@@ -33,16 +33,139 @@
     "game/assets/fonts/saira-semi-condensed-700-latin-ext.woff2": "2f2715e1116012d30be0c58e81ce104b3807d0628ebe6ed6e9e305f54ff75b42",
     "game/assets/fonts/saira-semi-condensed-700-latin.woff2": "0a9365135efb8da7a2c5c831788227a484ada6448b5bf0d02918c119c8958d94",
     "game/assets/fonts/saira-semi-condensed-700-vietnamese.woff2": "5581bb57162ccbb2671dfecd61698f0b7cc137259ee84c147017d62f1259e35b",
-    "game/demo-pack.js": "2eae9fba4ef3ce9d6837b9dc876f9dc81d882b785446e62d2db8e3bd36ca3e98",
-    "game/engine.js": "91a39608a03884abce285a2fc606c8a35e496af4833d8316c4f07bd108a80cc9",
-    "game/index.html": "850f5746719157f27bce87afd68b0daf606629fc7816cac04d792a29b095886e",
+    "game/demo-pack.js": "107ecdc2862f4432e65f8c00b303ebb3fa68c0ea1c8d279489fd485699cba4de",
+    "game/engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
+    "game/index.html": "f3b92aede857da42d9684bdbdfe4af7864b55a418b74008bebc53b1bf5927018",
     "game/rgs/client.js": "b86bb2b7097df151bac97075abd42861fc01a1af42ca0198623dc0873bfb39ca",
     "game/rgs/launch.js": "34f6de13a95e9e3bdf2fa53b4025070926da17442e60755112a40b03a7643242",
-    "game/rgs/money.js": "e620772e1efb5fe02d355cf9c1a20f535be7d36b5a0b7e5dd983b8ad54c720b9",
-    "game/rgs/strings.js": "74097f00bed11bd4c377b8bf47450c2785829c7e9a2c1e8244e451286f7baa54"
+    "game/rgs/money.js": "fb42ea7fb0730ed326e5d387d51e4c1a14356b11087982c02fb30f5c7d6e1dd9",
+    "game/rgs/strings.js": "8d1c47b74e16d2b6ce88335ee9820e662505c3487abb58706f9be091937e54d4",
+    "game/assets/audio/music_base.mp3": "22e13e6d3f5b84c04597d8e0e8bec60ad58d36c425bc673ec27ce72763656ff3",
+    "game/assets/audio/music_bonus.mp3": "507dbfbd2faa49d5ad21b7cc95dfef09431914c4de6858dbe8782e31a15ee35b",
+    "game/assets/bg/door-closed.webp": "05c9e5e532acb695a38987e517f64406013fed85c0ceb2b7d845cd3425d88584",
+    "game/assets/bg/door-frame.png": "e41aa09654ab34e906cdf605d92d50b994c05ae37a4012be2cb1c99cbeea96ea",
+    "game/assets/bg/door-leaf.png": "24425b78c367a605246d75910fe3fda5289a08f09029a2df3dd05ad7817daa89",
+    "game/assets/bg/door-open.webp": "9041553bcc6753c209cbd0d952b3476fcba173ca9b3c458aa2ece97f144b1da1",
+    "game/assets/bg/lab-decor.png": "07b416382a0d13f087cb5e8b80491b140f5bd127b3a501bff11f3266652e9c79",
+    "game/assets/bg/lab-plate.jpg": "b76a6e6e45f958e2ef80d62934c3696bbb07c473d0940cdbc5c480b5ebe5c605",
+    "game/assets/bg/lab-portrait.jpg": "94e0a1065d5a642221047cac8701f49b05ffc254ec943014881e3b7f8f980598",
+    "game/assets/bg/lab-wall-tile.jpg": "60ced5c6cba64e0d0d972d4a778832edaae1a35169f9ad03f4ea18d2bfd1a4b0",
+    "game/assets/bg/lab-wide.jpg": "39241c11233669af98e221fd0eb225efbb2d62bdb0bd2f290720260e8c8f39e7",
+    "game/assets/char/scientist.webp": "b73edf49d26adef1df415e6512e3f33f8985af3e2769270fe3509da92104c070",
+    "game/assets/fx/bubble.webp": "70bb8fe5a0f22e6db02d22c6c45f81c28f705789cc29b09f97b12f298a4cdc16",
+    "game/assets/fx/drops.webp": "a813c2547626b51ab5f57075d9ab38e609de6488bf645c4fdc282fa6f12cccdc",
+    "game/assets/fx/rays.webp": "5abb28def19f121122efa373b87ccc523fa0d2365a3f35ec3bdd6393292805ba",
+    "game/assets/fx/ring.webp": "31884bd8a3a927768c815cb6498ec9560acb4178dac558a542600608849f412d",
+    "game/assets/fx/spark.webp": "b913df9785650754c38f9fb188851686babffe05681fa24f655b586fd539d471",
+    "game/assets/fx/splash.webp": "1194c357c7c2c9df23f7e9fe6c5255873d62d99776efe14d6a1e41b1c3928ba3",
+    "game/assets/fx/win-rays.webp": "1d6f5826bbe979ca53d99d2dc0dbedcf1c1c1f97ac659b460e70382c78f7fa84",
+    "game/assets/logo/fizz.png": "f29fef2e395fdbb8551a142a6036c9fa7a9a6eea15caed0e993737be13639b89",
+    "game/assets/logo/lab.png": "8c345ea3f8494b1b18224e2e749d6271e5322e53acb0710dc4df564e388a58fe",
+    "game/assets/logo/logo.webp": "9aa6ac2db7352a3e8f5b0f2a0770fa86d38e1dc42b1c18efff12a606ae6da186",
+    "game/assets/sfx/antic.mp3": "7f369c90ab5113d7efbce082dc0e9d3d109f1cec998c635a9b567c1151fda4cc",
+    "game/assets/sfx/big_win.mp3": "91802ff39c5d3584ff4c909b13098437bdcb80c5afa1216564662ee99e65ee79",
+    "game/assets/sfx/bonus_total.mp3": "c7301395c9d835bc48f7ea08e4e9afd7beaecbd3627ccfb5bcb22a54126305e8",
+    "game/assets/sfx/bonus_trigger.mp3": "77ad9ed16aa8e92459e833f6c9ebf5afd3eeb2d0531c2d419275f000c564940b",
+    "game/assets/sfx/burst.mp3": "c7c3b9385a35bf9e202878fb59a31af5eab5dcbe3dba37ba377a6fe781aaf897",
+    "game/assets/sfx/chain.mp3": "f9e980be36027918bf73897eb0014bb2b92925119d9dada2ee31c0afd92ada60",
+    "game/assets/sfx/coin_tick.mp3": "f0d9983ea46b6073bcd6ee8aaf298d59496c1f1b15df65dadde0482c629b7bda",
+    "game/assets/sfx/coins_count.mp3": "048b885fe85336384b19b9d29c9a491b40d500ca70e5ef6ccba021e4e43f5d24",
+    "game/assets/sfx/fizzle.mp3": "baef85e278260b78a2fadf4f1fad300474bda80c87d48e9ca75924ff6311f4e1",
+    "game/assets/sfx/heavy_land.mp3": "9f5ddc48e576a68bf8b5f073a344b088ca1343b6418e3de1256b0fadb9c7a8ac",
+    "game/assets/sfx/land.mp3": "d8af6b36227e44c56de25659c531f4f5798aa68731465cba065fbd86a81baf33",
+    "game/assets/sfx/max_ignite.mp3": "3caa410a91ebc0fea9e6e908380222e0165c8a072ed3ef2675c135e86069979c",
+    "game/assets/sfx/max_letter.mp3": "aca4ef42fbafa535d28626aa858870f4dd7c9d89854fe408e5a1c00760873f89",
+    "game/assets/sfx/max_letter_a.mp3": "ad431f3700fdd982a31b4680e9f4e954885fe10fefbe8bca9434256d590d8975",
+    "game/assets/sfx/max_letter_m.mp3": "8c48c7c38337cb01276ed4a409683da038b46cffb6467c2b6046b96b70daaad0",
+    "game/assets/sfx/max_letter_x.mp3": "35549de6193b52ad5139d8ac19b8cf170e5d5ffe3f4983254e1bb52df483e522",
+    "game/assets/sfx/mult_hit.mp3": "2ee8d6a517eefdb6c5d278c40feec355f29f980f5d56b18a00a676639c799b03",
+    "game/assets/sfx/mult_stamp.mp3": "df7bb789d8a96795ab8349ac64348d50874ea31dfc8105e20c4ecd6d595aa1d1",
+    "game/assets/sfx/orb_absorb.mp3": "5ce7f24d1b06a972107664f11061833ee8d235e50331d0ee90e53d8e0c9ab6e1",
+    "game/assets/sfx/orb_fly.mp3": "b98af94efbb65cd3765606ca74c84ee7423dfc1720f7457c2c4d0f65d245cf62",
+    "game/assets/sfx/panel.mp3": "cd271e2e19a92a4afec99f752e7e5dcb0aa05b2026b5817589431f5597f86fcf",
+    "game/assets/sfx/payout_end.mp3": "69792195cb4a93e8481810750faac59b7ff7064a35b830579f1ca369e0dac266",
+    "game/assets/sfx/scatter.mp3": "8ba29bedc53ec582d99b0b0bd7592bdfe2752fb9cd1e558223510e15685bef6d",
+    "game/assets/sfx/spin_start.mp3": "19a72dc7a6accb263126db669752969d66f486a4a594d993e74959e0b9de9a8b",
+    "game/assets/sfx/spins_add.mp3": "8733ebc89a02fc31c78f513f828ccc58b905657275833a1e931032d218d2225d",
+    "game/assets/sfx/stage_up.mp3": "9c2141ef1dd1a7a4bb36a6c9396e8de6e031dc82b6065bf65b70c1e9531bc76e",
+    "game/assets/sfx/storm_surge.mp3": "0268110298809dc5f96cad040a4f5e2421daac83b73ad871b6b80e7ead3798d6",
+    "game/assets/sfx/studio_sting.mp3": "a8802c104a025667bf0c34fd3af69bf5d7ce78d47693e66d1e720d1379300eed",
+    "game/assets/sfx/ui_click.mp3": "230309a33169adb29d430e27a9f3cba4cb791da39a16de1a0b8334097e38998f",
+    "game/assets/sfx/win_chime.mp3": "aac6ee0440c8926e1b18a721f1bdb12faf92d31dcedfbedaf8f9e10443090ce9",
+    "game/assets/sym/A.png": "a572049c5995bfc8150283d721483df61592c16fce8439d9e64f1019df16985a",
+    "game/assets/sym/A.webp": "fb6c66fb2b0e3131b47bc47b8362f8ef504f4b7fe882bf94c1bd3c4cff5a27af",
+    "game/assets/sym/B0.png": "0f64ece28afc4a37c5262eb75e29c574c684fbeac346c8a898d6673799b2f76a",
+    "game/assets/sym/B0.webp": "e208fbd769d39fbb9e8a0021576eb14b9b15f36069eae3935d92c608de9964c1",
+    "game/assets/sym/B1.png": "d24b2f92c892f300616439d28bb3b9a7a2d7039fa39241bdbbe23fdd901fc0f3",
+    "game/assets/sym/B1.webp": "b196b1057fa8de9b9c2f89115ca874dbf5218dd99919522c85af9670db9664ac",
+    "game/assets/sym/B2.png": "8c94912d79cf4294e5fde67acc54cf928683fd37792d1301366eeafc24d0359b",
+    "game/assets/sym/B2.webp": "52b018417cadfaca608144574dedfe5078313743ebbb04e39a847a7617a18155",
+    "game/assets/sym/B3.png": "e0184a09961c8cacf95a0672ccf91e173ff05f834f39145fb9592d4782d59eb6",
+    "game/assets/sym/B3.webp": "2150c5dd5fe72d2ea588cfe2130e439d41e9b97b6e8829ad0e4bfd815569c5ce",
+    "game/assets/sym/B4.png": "0d63b53966596635be5d7df6a6f3676107f1f6d6914472bf067b165fbb238051",
+    "game/assets/sym/B4.webp": "b6cc961e85e14fa6c434193f3d85383c76460d95635361ebaf56a6484a2b5a01",
+    "game/assets/sym/G.png": "b5db0ec477059778a0842a52aba5901803a36f92a344308ec581a4589a713946",
+    "game/assets/sym/G.webp": "7db4d855058ad6e94489737b2d2b32a1235a66dc92f8270c6aa3a8e7ab6ec8a9",
+    "game/assets/sym/H1.png": "5c302381efc7a8f7386c451c336b3c9cde894159015e9f6383c10e44b465fcde",
+    "game/assets/sym/H1.webp": "8cdf6804ef77bd5886108f8aa3d14c7fe2797366a3c6517cd463d2cb5ab8735e",
+    "game/assets/sym/H2.png": "b2304f7bc2d6bca81d1ee77c775d28c44c0497f75ace5b836667eeb068733d34",
+    "game/assets/sym/H2.webp": "aaff0d1be7b792f0e4202d6152fda4d0e32eb9824da8a76f960f5077e62ae063",
+    "game/assets/sym/H3.png": "90fb9d602090114fd048a813d2e941e9fd4e14e54682c08710d45154eb6056ac",
+    "game/assets/sym/H3.webp": "5f2c6e1c2db6c8dba456f35f3bfc2d23e5f3858b42c46503bc1f7b2cf64d883e",
+    "game/assets/sym/H4.png": "063caffeb59718e509cc9b87d297b2094681ca546137a634f64a91917b8b55b0",
+    "game/assets/sym/H4.webp": "7435b6c9e399c7c95acd9ff3d79f33ba961bd4951af17b59d5c1a4e1e55ab70b",
+    "game/assets/sym/HID.png": "06187d3105d792bb228b2383025e06860cf90d69b3e0a651dcb9f19f9b2fa4e2",
+    "game/assets/sym/HID.webp": "2c3a86d9d82e063efdf9390775c4dc3c7f30d2b930cbc0c50e1c97a28a08de78",
+    "game/assets/sym/L1.png": "77d7103bbb37d5f3009332c492c23cc5d297640a7ba6958a5fe2619b469070bf",
+    "game/assets/sym/L1.webp": "bd49a9808f1a90a500125acbcf6dbe54ac64ae604de6c8f1653d5cb7427c8006",
+    "game/assets/sym/L2.png": "21123276c952aa8e4da3b5486f2497f0e941fde38edb4573e5895eba170d5e5f",
+    "game/assets/sym/L2.webp": "79440cb9c4e95d6a7e02eb1c42282beee21a4bf56d224440d61cbccd1e1d9f76",
+    "game/assets/sym/L3.png": "d4b5e845099fe70b0bcfef772423c6b3f34dbed77b1fd1587eda53e1ebf0d9dd",
+    "game/assets/sym/L3.webp": "89894c4ede9b1cfe247e3e9f57e3442c54f2295676cc0151d2f9c87e0c7f4ccc",
+    "game/assets/sym/L4.png": "8eef6587738e6ad30ecf2a959d7dd11bb00e0066d55d029058933eb05562eb16",
+    "game/assets/sym/L4.webp": "921e4d31f4354fa8da0a5c634e5d15592df058f1cf957ad8242b797a6ee44a54",
+    "game/assets/sym/L5.png": "b675012e2ba63167bf7392b852677b48bdbedcc4f99fc65799de3d1863f1fcba",
+    "game/assets/sym/L5.webp": "42def9f9465a2b520ed3c35e72cacc2cea584c3e83ae11d149935c726f87dd4d",
+    "game/assets/sym/L6.png": "7cc5c90ea8a3b532b2aeee5e231197e2983963f08d408a12a4fe23148c5e0c79",
+    "game/assets/sym/L6.webp": "29db9f91d329176b49c769d5ef1363a555654e7795f551e28a70ce42c15a0fc7",
+    "game/assets/sym/M.png": "905b597cb3432505aff846c21ca41a0cc3c27088650b3c493adef0443a91d944",
+    "game/assets/sym/M.webp": "5f60b20e68078a084b3d5857f38e212efd2f5d2ddeaacded00251571e07e3cb5",
+    "game/assets/sym/S.png": "bba240ddaa7edc2130a15438474e4afc7f53522e76d7d556ace3e0dfb599010a",
+    "game/assets/sym/S.webp": "6af4e04c8dd1b093ca40741c108725257ffff2495e3d0689a9f9c60354a2fb19",
+    "game/assets/sym/X.png": "cd05f527a4d11e16e13ffa8558850aadb7b6801630524ff656434a75373c0dcf",
+    "game/assets/sym/X.webp": "8474328571ab0179b4b3539661c257994c716d5d65025cc5b47d4949edb51c17",
+    "game/assets/ui/badge-gold.png": "9eea8d9841d9b0fa0096e5afd125ab90a676cc4a0984366aa387dadfe3a8f695",
+    "game/assets/ui/badge-pink.png": "6af6d77a3b636bdeaa1f9b11f3e2e2322d39d62a5c8cac2c7705a065d919a3a6",
+    "game/assets/ui/badge-purple.png": "fc9b5996cd9ea8981e51e980d611abe468dce685dcc08781eb1ef72d613cb6fb",
+    "game/assets/ui/coin-pile.webp": "a2d8592e2bb7665002de8079713a3e84e458dc1d32b869891da7548076a1c186",
+    "game/assets/ui/coin-strip.png": "81a953d9d1f5315d806389a2492358f2fcf62db214bd0cbaed9bc8c3a2e64ec4",
+    "game/assets/ui/flask-glass.png": "e81ed4dce1f981a22df8f28e597ab5af6e7b2b13b8ff72af3ed9ddc93dc258ec",
+    "game/assets/ui/flask-glass.webp": "62f5bbf36e50279b3ad49fc164a7fc91791f154544b927ae4836a7894fc01a06",
+    "game/assets/ui/intro-shelf.png": "6aea8c8cc8d663fece4a5da692877d7d25705257f746a48a3010fdc6c2aa6373",
+    "game/assets/ui/jar-front-gold.png": "bddbdfaeae992e4bb52d60b38c849f82f01999af4b2904de923f3cf7c63a23dc",
+    "game/assets/ui/jar-front.png": "56d1ce45530b72ce9e1029cdbe7744b5ab4b5824862bbd5bd90c72cf9283520b",
+    "game/assets/ui/medal-bezel.png": "5d2af12a29803edfdfc4ae02e1e1d101627d28f4996c8799e5a026d9513244b0",
+    "game/assets/ui/medal-bezel.webp": "0209d26296ce9c392664db75f2b1837ec1cd4908853cbee121d19b7b0c27a67b",
+    "game/assets/ui/medal-glass.png": "ad11e9f330163331210a06a54fc538c152b2d24fcebeaee8f2417f5663d7dbc9",
+    "game/assets/ui/notes-board.png": "ee132a310d733535ce5d36d32bffd7e4ea030b06d45c7c06c65fd6fb92805700",
+    "game/assets/ui/notes-board.webp": "65aa433037acac21d0dc264460617812135252205f69c3b8a9d7cf1de9feb071",
+    "game/assets/ui/notes-clip.png": "db35aec594b20e28db9b732169f8c948095ea6e7f2a4885827f9bfa219e3bdbf",
+    "game/assets/ui/notes-paper.png": "65d3bde03b08066209c8a6ba9b55525ee46df43c3e31854fca23802e0a9b0302",
+    "game/assets/ui/plank.png": "338b0e389e5a34fecff2634cc7f59d4cb501fa981545d5f8efe94271ed6e487a",
+    "game/assets/ui/plank.webp": "9dceddaccaaeaea86532236686f8a40504f61cebfe36dff237be1e4d215177e6",
+    "game/assets/ui/rail-bar.png": "e0237c45ba2e9c4770c88fa168e49ef18d4e43ff569280f045d642c602b5f80a",
+    "game/assets/ui/rail-bar.webp": "12515ceeae75c8ba5e98c912fd472d7315d25e01a78af99c394c50c5fe2f0b63",
+    "game/assets/ui/rail-cap.png": "c1fe244994cded4f558e1d166207b4af3e71b0b681d26ad54049a74106cdaa5a",
+    "game/assets/ui/rail-cap.webp": "57cf782b2dc66dadd87d685c16a0f23e7165cf78034d7fd86c15b1bc746a0c83",
+    "game/assets/ui/rail-gauge.png": "4da2843ac6307d8082e21e16df4ac07ff41621656baac113e926d60a176afe65",
+    "game/assets/ui/rail-gauge.webp": "9052e1913cbf57175c961441cf08d4eaa6ac777e8dc348a648b3329c59548a10",
+    "game/assets/ui/rail-glass.png": "05c79752056f38c17d88debfc9e15f627b1c8ecc494ee90fa212ca6b537fcb82",
+    "game/assets/ui/slot-frame.png": "0ebd8f0f47a45b2663a61d33fe398d44177ac84d35ec0c8ab2a972f35f77cd1f",
+    "game/assets/ui/slot-frame.webp": "0b0c66919553bd488a51365a03181a3020b3d55260483614d5c36d26cf9afffa",
+    "game/assets/ui/tag-paper-purple.png": "c2fa08dbcded9f29d62744c481b7dbf37305b788705300306880f4fc4d64d6e8",
+    "game/assets/ui/tag-paper.png": "a9ad768cf14296bc67fbcf011fcf369e2c5144b366579742f1083a3fedb62c2f"
   },
   "unitTests": {
-    "command": "npm test",
     "passed": 16,
     "failed": 0
   },
@@ -51,106 +174,12 @@
     "validationFile": "math/validation.json"
   },
   "browser": {
-    "assertions": [
-      {
-        "name": "Bakiye 1000 iken 6 bahiste Lab (1500) ve Mystery (4500) kartları kapalı; zorlanan onay play göndermez, bakiye değişmez",
-        "passed": true
-      },
-      {
-        "name": "Demo bakiyesi yetmeyen alımda sessizce doldurulmaz",
-        "passed": true
-      },
-      {
-        "name": "Mystery satın alındıktan sonra seçili kalır (MYSTERY ×750)",
-        "passed": true
-      },
-      {
-        "name": "Toplam kazanç ekranı COLLECT dışına dokunulunca kapanır, ödeme bir kez bakiyeye eklenir (750 + 2052.80 = 2802.80)",
-        "passed": true
-      },
-      {
-        "name": "Fizz Rail odacıkları ve +2/+3/+3/+4 FS madalyonları görünür; geçilen madalyon yeşil, sıradaki altın",
-        "passed": true
-      },
-      {
-        "name": "Orb toplamı rozeti rail altında kalmaz",
-        "passed": true
-      },
-      {
-        "name": "Hidden Lab: sağ kapakta kalıcı LAB MULT, spinler arası birikir (×50 -> ×65)",
-        "passed": true
-      },
-      {
-        "name": "Mystery Hidden turu: 1000 - 750 + 1625 = 1875",
-        "passed": true
-      },
-      {
-        "name": "Geçersiz rgs_url (example.com): Connection problem + Reload, oyun devam etmez",
-        "passed": true
-      },
-      {
-        "name": "Kayıp tur yalnızca /wallet/play; kazançlı tur play + end-round",
-        "passed": true
-      },
-      {
-        "name": "social=true + XSC: görünür metinde $ ve kısıtlı kelime yok; lang=zz İngilizceye düşer",
-        "passed": true
-      },
-      {
-        "name": "Replay 400x225: bahis €1.00, ×750, gerçek maliyet €750.00, PLAY",
-        "passed": true
-      },
-      {
-        "name": "1024x576, 800x450, 400x225, 425x812: sayfa kaydırması yok, free spins rail sığıyor",
-        "passed": true
-      },
-      {
-        "name": "5 Bonus ile tetiklemede beş Bonus da parlar (trig sınıfı)",
-        "passed": true
-      },
-      {
-        "name": "Orb toplama paralel; zincir, ALMOST, 1 BONUS AWAY, +SPINS uçuşu çalışır; Lab bonusu + 40 base spinde JS hatası yok",
-        "passed": true
-      },
-      {
-        "name": "Ses paneli: ayrı Müzik ve Oyun sesleri kaydırıcıları; Sessiz ikisini kapatır ve kaydedilir",
-        "passed": true
-      },
-      {
-        "name": "Bonus sembolü ışık hüzmesi, hale, kabarcık ve etiketle çizilir",
-        "passed": true
-      },
-      {
-        "name": "150 rastgele base spin + Lab bonusu: takılma ve JS hatası yok",
-        "passed": true
-      },
-      {
-        "name": "Fitilsiz orb kuralı: kazanan spinde her orb çarpar; kurallar ve Lab Notes güncel",
-        "passed": true
-      },
-      {
-        "name": "Hidden Lab: LAB +N birikir, 4. aşamada LAB ×N UNLOCKED; Mystery 1 turu 4.133,95× ödedi",
-        "passed": true
-      },
-      {
-        "name": "Orb Storm Final Surge: son spinde 3 büyük yapışık orb; storm 4 turu 590× ödedi",
-        "passed": true
-      },
-      {
-        "name": "Mystery açıklaması yalnızca yüzdeler",
-        "passed": true
-      },
-      {
-        "name": "60 rastgele base spin: takılma ve JS hatası yok",
-        "passed": true
-      },
-      {
-        "name": "Orb Storm giriş ekranı yok; storm sırasında STORM ON görünür; Storm kartı taşmıyor",
-        "passed": true
-      }
-    ]
+    "date": "2026-11-10",
+    "checks": "Dört boyutta: yükleme, giriş, iki spin, base replay (PLAY AGAIN görünür). Sayfa hatası yok, taşma yok, kırık görsel yok. Lab bonus girişi, MEGA WIN, bonus toplamı ve SKIP 1280x720'de bakıldı.",
+    "notTested": "Storm ve Hidden Lab ekranları, gerçek cihazlar, Safari/Firefox, ses kalitesi (kulakla)."
   },
   "storeArt": {
-    "source": "art/art.html (kodla çizilmiş SVG, AI görseli yok)"
+    "date": "2026-11-10",
+    "note": "Kapaklar art/gen/build.py store ile üretildi (görsel modeli); art/out."
   }
 }

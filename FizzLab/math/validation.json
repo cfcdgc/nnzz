@@ -1,41 +1,41 @@
 {
-  "checkedAt": "2026-11-10T01:18:02.627Z",
+  "checkedAt": "2026-11-10T01:58:18.259Z",
   "fullVerification": true,
-  "engineSha256": "e8e80a3e52b0f805f07e2c40545e6890a35cf787f99e6a8caec426be6c522767",
+  "engineSha256": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
   "modes": {
     "base": {
-      "passed": false,
+      "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.150025,
-      "hitPct": 42.582979,
+      "rtp": 96.149948,
+      "hitPct": 42.77577,
       "maxWin": 25000,
-      "maxWinOneIn": 4499793,
+      "maxWinOneIn": 4500420,
       "bonuses": {
         "lab": {
-          "meanWinX": 165.8981,
-          "upgradePct": 49.168075,
+          "meanWinX": 105.7119,
+          "upgradePct": 30.198849,
           "endStagePct": [
-            50.831924,
-            36.829897,
-            7.01937,
-            1.213996,
-            4.104811
+            69.80115,
+            25.945386,
+            2.897592,
+            0,
+            1.35587
           ]
         },
         "super": {
-          "meanWinX": 348.1497,
-          "upgradePct": 70.624863,
+          "meanWinX": 1243.3517,
+          "upgradePct": 42.116238,
           "endStagePct": [
             0,
-            29.375136,
-            19.633163,
-            30.493152,
-            20.498547
+            57.883761,
+            30.44359,
+            0,
+            11.672648
           ]
         },
         "hidden": {
-          "meanWinX": 3137.24,
+          "meanWinX": 4261.78,
           "upgradePct": 100,
           "endStagePct": [
             0,
@@ -51,8 +51,8 @@
         "loss": 2,
         "lab": {
           "noUpgrade": 551,
-          "upgrade": 622,
-          "topStage": 12253
+          "upgrade": 3192,
+          "topStage": 42325
         },
         "super": {
           "upgrade": 5338,
@@ -65,50 +65,48 @@
         },
         "maxWin": 10000000
       },
-      "errors": [
-        "most super bonuses upgrade"
-      ]
+      "errors": []
     },
     "catalyst": {
-      "passed": false,
+      "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.150001,
-      "hitPct": 41.920157,
+      "rtp": 96.15001,
+      "hitPct": 42.119745,
       "maxWin": 25000,
-      "maxWinOneIn": 2999950,
+      "maxWinOneIn": 2999910,
       "bonuses": {
         "lab": {
-          "meanWinX": 109.9617,
-          "upgradePct": 47.350962,
+          "meanWinX": 105.7268,
+          "upgradePct": 32.304136,
           "endStagePct": [
-            52.649037,
-            38.915349,
-            5.211418,
-            1.251191,
-            1.973002
+            67.695863,
+            28.287348,
+            2.943231,
+            0.329614,
+            0.743942
           ]
         },
         "super": {
-          "meanWinX": 476.7349,
-          "upgradePct": 54.941937,
+          "meanWinX": 405.589,
+          "upgradePct": 38.065357,
           "endStagePct": [
             0,
-            45.058062,
-            31.240279,
-            9.186219,
-            14.515438
+            61.934642,
+            28.318199,
+            4.528139,
+            5.219018
           ]
         },
         "hidden": {
-          "meanWinX": 4147.9268,
+          "meanWinX": 2987.2728,
           "upgradePct": 100,
           "endStagePct": [
             0,
             0,
+            11.610145,
             0,
-            0,
-            100
+            88.389854
           ]
         }
       },
@@ -118,12 +116,12 @@
         "lab": {
           "upgrade": 67,
           "noUpgrade": 147,
-          "topStage": 3498
+          "topStage": 32138
         },
         "super": {
           "noUpgrade": 132,
-          "upgrade": 243,
-          "topStage": 923
+          "upgrade": 923,
+          "topStage": 4091
         },
         "hidden": {
           "upgrade": 3777,
@@ -131,50 +129,48 @@
         },
         "maxWin": 10000027
       },
-      "errors": [
-        "most super bonuses upgrade"
-      ]
+      "errors": []
     },
     "mystery": {
-      "passed": false,
+      "passed": true,
       "books": 100006,
       "engineSamples": 106,
-      "rtp": 96.149996,
-      "hitPct": 59.928158,
+      "rtp": 96.150006,
+      "hitPct": 59.842877,
       "maxWin": 25000,
-      "maxWinOneIn": 6035,
+      "maxWinOneIn": 3208,
       "bonuses": {
         "super": {
-          "meanWinX": 520.2826,
-          "upgradePct": 51.11762,
+          "meanWinX": 493.8953,
+          "upgradePct": 36.276233,
           "endStagePct": [
             0,
-            48.882379,
-            30.540947,
-            7.204513,
-            13.372159
+            63.723766,
+            25.806251,
+            4.585716,
+            5.884265
           ]
         },
         "lab": {
-          "meanWinX": 96.9118,
-          "upgradePct": 49.113543,
+          "meanWinX": 80.4097,
+          "upgradePct": 31.391751,
           "endStagePct": [
-            50.886456,
-            40.72787,
-            5.766581,
-            1.068117,
-            1.550973
+            68.608248,
+            28.451087,
+            2.119986,
+            0.421895,
+            0.398782
           ]
         },
         "hidden": {
-          "meanWinX": 3685.9648,
-          "upgradePct": 95.360506,
+          "meanWinX": 3832.7691,
+          "upgradePct": 91.666432,
           "endStagePct": [
             0,
-            4.639493,
-            2.931668,
-            0.728289,
-            91.700548
+            8.333567,
+            5.168737,
+            1.181174,
+            85.31652
           ]
         }
       },
@@ -182,25 +178,23 @@
         "super": {
           "upgrade": 1,
           "noUpgrade": 9,
-          "topStage": 66
+          "topStage": 65
         },
         "lab": {
-          "upgrade": 2,
-          "noUpgrade": 4,
-          "topStage": 83
+          "noUpgrade": 2,
+          "upgrade": 4,
+          "topStage": 478
         },
         "hidden": {
           "upgrade": 3,
           "topStage": 3,
-          "noUpgrade": 520
+          "noUpgrade": 103
         },
-        "win": 4,
+        "win": 5,
         "loss": 7,
-        "maxWin": 4407
+        "maxWin": 1429
       },
-      "errors": [
-        "most super bonuses upgrade"
-      ]
+      "errors": []
     },
     "storm": {
       "passed": true,
@@ -223,70 +217,68 @@
       "books": 100006,
       "engineSamples": 106,
       "rtp": 96.149999,
-      "hitPct": 99.815744,
+      "hitPct": 99.604267,
       "maxWin": 25000,
-      "maxWinOneIn": 41827,
+      "maxWinOneIn": 25060,
       "bonuses": {
         "lab": {
           "meanWinX": 96.1499,
-          "upgradePct": 47.69173,
+          "upgradePct": 32.020459,
           "endStagePct": [
-            52.308269,
-            39.520102,
-            5.570707,
-            1.005908,
-            1.595011
+            67.97954,
+            28.678664,
+            2.458832,
+            0.376282,
+            0.506678
           ]
         }
       },
       "examples": {
         "lab": {
-          "noUpgrade": 1,
-          "upgrade": 4,
-          "topStage": 12
+          "upgrade": 1,
+          "noUpgrade": 2,
+          "topStage": 146
         },
-        "win": 2,
-        "loss": 1435,
-        "maxWin": 36590
+        "win": 1,
+        "loss": 240,
+        "maxWin": 55087
       },
       "errors": []
     },
     "super": {
-      "passed": false,
+      "passed": true,
       "books": 100006,
       "engineSamples": 106,
       "rtp": 96.149999,
-      "hitPct": 99.902056,
+      "hitPct": 99.800672,
       "maxWin": 25000,
-      "maxWinOneIn": 15591,
+      "maxWinOneIn": 2028,
       "bonuses": {
         "super": {
           "meanWinX": 480.7499,
-          "upgradePct": 50.101108,
+          "upgradePct": 36.001476,
           "endStagePct": [
             0,
-            49.898891,
-            30.541464,
-            6.951914,
-            12.607729
+            63.998523,
+            25.50486,
+            4.637951,
+            5.858665
           ]
         }
       },
       "examples": {
         "super": {
           "upgrade": 1,
-          "noUpgrade": 2,
-          "topStage": 8
+          "noUpgrade": 3,
+          "topStage": 28
         },
-        "win": 2,
-        "loss": 305,
-        "maxWin": 9792
+        "win": 3,
+        "maxWin": 94,
+        "loss": 305
       },
-      "errors": [
-        "most super bonuses upgrade"
-      ]
+      "errors": []
     }
   },
   "errors": [],
-  "passed": false
+  "passed": true
 }
