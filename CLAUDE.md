@@ -14,6 +14,36 @@ Bölüm 2, 2.1, 2.2'deki orb/oran değerleri, 4.4, 5.3 ve 10.2'deki sayılar **e
 `FizzLab/engine.js` (T bloğu), `FizzLab/math/report.json`, `FizzLab/PUBLISH.md` (yayın rehberi),
 `FizzLab/qa/SON-KONTROLLER-TR.md` (Engine öz-denetim sonucu).
 
+### ★★★ 10 Kasım 2026: boyanmış (görsel modeliyle üretilmiş) sanat — bu bölüm en güncelidir
+
+Kullanıcı kararı: Blender/kod görselleri hâlâ "düşük kaliteli varlık" sayıldığı için görseller **görsel modeliyle**
+üretildi (eski "AI görseli yok" kararı kullanıcı tarafından kaldırıldı). Ayrıntı: `FizzLab/art/gen/README.md`.
+- Tek stil hedefi (`art/gen/src/style-target.png`, bilim insanı referans verilerek) → semboller (webp, `SYM_EXT`),
+  arka plan (`lab-plate.jpg`, telefon `lab-portrait.jpg`, geniş ekran için 3×3 aynalı `lab-wide.jpg` = `#world::before`),
+  çerçeve (`slot-frame.webp`, açıklık ızgaraya `build.py` ile oturtulur), tek parça logo (`logo/logo.webp`, `.logoArt`),
+  Lab Notes panosu, Gizli Lab kapısı (kapalı/açık iki görsel, çapraz geçiş), ray gövdesi/gösterge/plaka, kazanç tabelası,
+  efekt sprite'ları (`assets/fx/`: patlama sıçraması, halka, baloncuk, parıltı, ışınlar; `fxSprite()` renge boyar).
+- Üretim: OpenRouter `openai/gpt-image-2.5-sunburst`; anahtar bobrek projesinin Unity editöründe saklı, çağrı
+  `C:/Users/cifci/bobrek/tools/sef/mcp_unity.py` köprüsüyle `generate_image` aracından yapıldı (Unity açık olmalı,
+  editör yeniden yüklenirse iş düşer, tekrar denenir). Boyut parametresi kabul edilmez; oran prompt'ta yazılır.
+- Animasyon: kazanan sembolün arkasında dönen ışınlar (`.sym.win::before`), patlamada boyanmış sıçrama + şok halkası +
+  baloncuklar (`popFx`, parçacık türü `spr`), arka planda yükselen baloncuklar, yumuşak sembol gölgesi.
+- Eski dosyalar (sym/*.png, logo/fizz|lab.png, door-frame/leaf, lab-decor, lab-wall-tile, notes-*, slot-frame.png,
+  rail-bar/gauge/cap.png, plank.png, rail-glass hariç) artık kullanılmıyor; silinmeleri kullanıcı onayı bekliyor.
+
+- **Orb'lar seyrek ve büyük (10 Kasım 2026, kullanıcı: "x sayısı çok fazla, daha az ama daha büyük x"):** `orbBase .004→.002`,
+  base ağırlıkları büyüklere kaydı, FS `orbFSReveal .003 / orbFSDrop .019` (eski .01/.09), FS değerleri
+  `[[10,15,20,30],[15,20,30,50],[20,40,60,100],[50,100,150,200],[100,150,250,500,1000]]`, `orbW4 [55,30,12,2.5,.5]`,
+  Hidden `.014` ve 10–30×, Orb Storm `.012`, orb'ları 6–25×, `stormHotB 3.0` (büyüyen orb'ları dengelemek için).
+  Matematik yeniden derlendi: her mod %96,15; `verify`'daki tek FAIL eski "super çoğunlukla aşama atlıyor" tasarım kuralı.
+  Oyundaki renk eşiği `tierOf`: <10 yeşil, ≤20 mavi, ≤50 mor, ≤150 kırmızı, üstü altın.
+- **Kazanç/bonus ekranları:** boyanmış madalya çerçevesi (`medal-bezel.webp`, defne + taç), altın ışın (`fx/win-rays.webp`),
+  madalyanın altında para yığını (`coin-pile.webp`), bonus girişinde boyanmış şişe (`flask-glass.webp`); ortaları delik,
+  canlı sıvı ve sayı içinden görünür (`build.py screens`). 400×225 kompakt görünümde bu süsler gizli.
+- **Sesler (10 Kasım 2026):** 28 ses yeni, sade prompt'larla yeniden üretildi; mastering'deki tanh sınırlayıcı kaldırıldı
+  (yüksek tonları bozuyordu), artık yalnızca düz kazanç. 12 temel sesin iki yedek çekimi `qa/sfx-takes/b|c`, dinleme sayfası
+  `qa/sfx-dinle.html`. ElevenLabs anahtarı `C:/Users/cifci/bobrek/tools/elevenlabs/.env.txt` içinden ortam değişkenine okunur.
+
 ### ★★ 18 Ekim 2026: görsel ve ses yenilemesi (bu bölüm aşağıdakilerden de günceldir)
 
 Stake değerlendirmesi **3,7/9** ile reddetti: "düşük kaliteli varlıklar ×3, kötü animasyonlar ×2". Hakemin notu:
@@ -647,7 +677,7 @@ sorgulamadan bozma.
 | Catalyst / Mystery | Aç/kapa modlar; kapatma tuşu alt barın solunda yuvarlak buton |
 | Turbo | Tek buton: normal, turbo, süper turbo |
 | Free spins metresi | Ekranın üstünde yatay **Fizz Rail** (sağda dikey çubuk istenmiyor) |
-| Görseller | Kodla çizilmiş vektör; AI üretimi görsel kullanılmıyor |
+| Görseller | 10 Kasım 2026: görsel modeliyle boyanmış sanat (kullanıcı kararı; önceki "AI görseli yok" kararı kalktı) |
 
 ### 10.3 Kullanıcının tercihleri ve hassasiyetleri
 

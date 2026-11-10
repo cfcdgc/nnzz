@@ -136,7 +136,8 @@ body.fs .baseOnly{display:none!important}
 /* logo words are 3D renders (art/blender/render_logo.py); the CSS ink stroke is baked into the image */
 .lw.lwimg::before{display:none}
 .lw.lwimg img{display:block;width:100%;height:auto;filter:drop-shadow(0 7px 0 rgba(42,20,53,.9))}
-#logo .lw.a.lwimg{width:238px}#logo .lw.b.lwimg{width:172px;margin-top:-4px}
+#logo .logoArt{display:block;width:232px;margin:-18px 0 0 -26px;filter:drop-shadow(0 8px 6px rgba(20,8,30,.55))}
+#loadLogo .logoArt{display:block;width:400px;filter:drop-shadow(0 10px 8px rgba(20,8,30,.55))}
 #loadLogo .lw.a.lwimg{width:344px}#loadLogo .lw.b.lwimg{width:248px;margin-top:-6px}
 #logo .flask{position:absolute;width:86px;left:-6px;top:118px;transform:rotate(-12deg);filter:drop-shadow(0 6px 0 rgba(0,0,0,.35));animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:rotate(-6deg) translateY(-6px)}}
@@ -180,10 +181,14 @@ body.fs .baseOnly{display:none!important}
 #plankMult.on{transform:rotate(10deg) scale(1)}
 
 .sym{position:absolute;left:0;top:0;width:110px;height:110px;will-change:transform}
-.sym img{position:absolute;left:6px;top:6px;width:98px;height:98px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35));transition:filter .25s}
+.sym img{position:absolute;left:6px;top:6px;width:98px;height:98px;filter:drop-shadow(0 5px 4px rgba(8,2,20,.55));transition:filter .25s}
 .s-L1{--gl:#ffd23f}.s-L2{--gl:#4cc3ff}.s-L3{--gl:#7cf05a}.s-L4{--gl:#ff6fb5}.s-L5{--gl:#ff9a3c}.s-L6{--gl:#3fe0cf}
 .s-H1{--gl:#c27bff}.s-H2{--gl:#ff5a4b}.s-H3{--gl:#b4ff3e}.s-H4{--gl:#ffd23f}.s-S{--gl:#9dff46}.s-B{--gl:#fff}
 .sym.win img{animation:wob .55s ease-in-out infinite!important;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 9px var(--gl))}
+/* painted rays (art/gen/build.py fx) turn behind every winning symbol */
+.sym.win::before{content:"";position:absolute;inset:-16%;opacity:.75;z-index:-1;pointer-events:none;background:url(assets/fx/rays.webp) center/contain no-repeat;
+  mix-blend-mode:screen;animation:winRays 2.6s linear infinite,winRaysIn .25s ease-out both}
+@keyframes winRays{to{rotate:360deg}}@keyframes winRaysIn{from{opacity:0;scale:.3}}
 @keyframes wob{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.13) rotate(-5deg)}65%{transform:scale(1.08) rotate(4deg)}}
 /* the dim goes on the cell, not on its img: on animated imgs (the swaying flask and atom) Chrome sometimes
    kept the dim painted after it was removed, so those symbols stayed grey */
@@ -193,7 +198,7 @@ body.fs .baseOnly{display:none!important}
 .badge{position:absolute;left:50%;bottom:6px;transform:translateX(-50%) rotate(-5deg);font-family:var(--display);font-size:24px;color:var(--pink);letter-spacing:.5px;pointer-events:none}
 .mult{position:absolute;left:0;right:0;top:40px;text-align:center;font-family:var(--display);font-size:31px;color:#fff;pointer-events:none}
 .s-B img{animation:fizz 1.6s ease-in-out infinite}
-@keyframes fizz{50%{filter:drop-shadow(0 5px 0 rgba(0,0,0,.35)) drop-shadow(0 0 12px var(--tc))}}
+@keyframes fizz{50%{filter:drop-shadow(0 5px 4px rgba(8,2,20,.55)) drop-shadow(0 0 12px var(--tc))}}
 .tier0{--tc:#9dff46}.tier1{--tc:#4cc3ff}.tier2{--tc:#c27bff}.tier3{--tc:#ff5a4b}.tier4{--tc:#ffd23f}
 /* idle life on high symbols */
 .s-H3 img{animation:blink 5s steps(1) infinite}
@@ -491,6 +496,7 @@ body.fxTop #fx{z-index:60}
 #loader .by{position:absolute;bottom:26px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:10px;font-family:var(--studio-font);font-size:12px;letter-spacing:5px;color:var(--aw-gold)}
 
 @media (prefers-reduced-motion:reduce){
+  .sym.win::before{animation:none!important}
   .sym.win img,#logo .flask,.s-B img,.s-H1 img,.s-H3 img,.s-H4 img,.stg.cur,#bigT,#liquid i,#spin .orbit,#big .rays,#mystFlask{animation:none!important}
 }
 
@@ -561,12 +567,12 @@ body.fs .med.done .ck{display:grid}
 #rcap small{font-weight:800;font-size:8.5px;letter-spacing:1.3px;color:#c6ff6a;white-space:nowrap}
 /* Fizz Rail art: rendered brass housing, porthole gauge, glass tube and plaque (art/blender/render_ui.py).
    Borders stay (transparent) so every child keeps its exact position. */
-#rail{border-color:transparent;background:url(assets/ui/rail-bar.png) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
+#rail{border-color:transparent;background:url(assets/ui/rail-bar.webp) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 6px 0 rgba(0,0,0,.35))}
 #rail .bolt{display:none}
-#gauge{border-color:transparent;background:url(assets/ui/rail-gauge.png) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
+#gauge{border-color:transparent;background:url(assets/ui/rail-gauge.webp) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
 #gauge .face{border-color:transparent;background:none;box-shadow:none}
 #glass .sheen{inset:0;left:0;right:0;top:0;height:auto;border-radius:0;background:url(assets/ui/rail-glass.png) center/100% 100% no-repeat}
-#rcap{border-color:transparent;background:url(assets/ui/rail-cap.png) center/100% 100% no-repeat border-box}
+#rcap{border-color:transparent;background:url(assets/ui/rail-cap.webp) center/100% 100% no-repeat border-box}
 
 /* ---- buy feature badge ---- */
 #buy{left:56px;top:262px;width:176px;height:176px;border-radius:50%}
@@ -737,7 +743,7 @@ body:not(.fs) #rliq{width:0!important}
 @keyframes splashOut{to{opacity:0;transform:scale(1.06);filter:blur(4px)}}
 
 /* ================= v6: loader (opaque: the game never shows behind it) ================= */
-#loader{background:radial-gradient(ellipse 70% 60% at 50% 42%,#33245c,#1a1131 55%,#0b0718 100%)}
+#loader{background:radial-gradient(ellipse 70% 60% at 50% 42%,rgba(51,36,92,.72),rgba(26,17,49,.9) 55%,#0b0718 100%),url(assets/bg/lab-wide.jpg) center/cover #0b0718}
 #loader::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
   background:radial-gradient(circle at 20% 80%,rgba(157,255,70,.12),transparent 30%),radial-gradient(circle at 82% 22%,rgba(255,95,168,.12),transparent 32%)}
 #loader .by.aw-lockup{bottom:24px;display:grid;gap:5px}
@@ -747,7 +753,7 @@ body:not(.fs) #rliq{width:0!important}
 #loadTxt{letter-spacing:4px}
 
 /* ================= v6: welcome screen = specimen jars ================= */
-#intro{background:radial-gradient(ellipse 75% 70% at 50% 45%,rgba(40,26,74,.94),rgba(9,6,20,.97));align-content:center;gap:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#intro{background:radial-gradient(ellipse 75% 70% at 50% 45%,rgba(40,26,74,.66),rgba(9,6,20,.86));align-content:center;gap:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #intro .head{display:grid;justify-items:center;margin-bottom:6px}
 #intro .head .lw{font-size:66px;transform:rotate(-2deg)}
 #intro .head .lw.sub{font-size:28px;margin-top:-2px;--g:linear-gradient(#fff,#e8dcff)}
@@ -798,15 +804,15 @@ body:not(.fs) #rliq{width:0!important}
 .spec.hid .tag p b{color:#8b2fd6}
 body.portrait #intro .spec.hid{order:9}
 /* Hidden Lab door in the background */
-#hidSign{font-family:var(--display);font-size:11px;letter-spacing:.5px;fill:#ffe9b0}
+#hidSign{font-family:var(--display);font-size:7.6px;letter-spacing:.2px;fill:#4a2408}
 #hidDoor .hglow{animation:hidGlow 3.2s ease-in-out infinite}
 @keyframes hidGlow{50%{opacity:.5}}
 #hidDoor .hleak{animation:hidGlow 2.2s ease-in-out infinite}
 #hidDoor .hl{fill:#3d2d63;transition:fill .25s}
 #hidDoor .hl.on{fill:#d9a8ff;filter:drop-shadow(0 0 6px #b56bff)}
 #hidDoor.all .hl{fill:#ffe066;filter:drop-shadow(0 0 8px #ffb300)}
-#hidLeaf{transform-box:fill-box;transform-origin:0 50%;transition:transform .9s cubic-bezier(.5,0,.3,1)}
-#hidDoor.open #hidLeaf{transform:scaleX(.12)}
+#hidLeaf{transition:opacity .7s}#hidDoor .hopen{opacity:0;transition:opacity .7s}
+#hidDoor.open #hidLeaf{opacity:0}#hidDoor.open .hopen{opacity:1}
 #hidDoor.open .hglow{animation:none;opacity:1}
 
 /* ================= v6: game popups without the box ================= */
@@ -839,13 +845,23 @@ body.portrait #intro .spec.hid{order:9}
 #intro .shelf::after{border:0;border-radius:0;height:26px;background:url(assets/ui/intro-shelf.png) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
 .tag{border-color:transparent;background:url(assets/ui/tag-paper.png) center/100% 100% no-repeat}
 .spec.hid .tag{background:url(assets/ui/tag-paper-purple.png) center/100% 100% no-repeat}
-.ringM .bez{inset:-10px;border:0;background:url(assets/ui/medal-bezel.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 0 rgba(0,0,0,.45)) drop-shadow(0 0 40px rgba(255,207,46,.35))}
+/* painted medal frame (art/gen/build.py screens): its round opening sits on the live disc */
+.ringM .bez{inset:auto;left:-64.4px;top:-67.7px;width:518.8px;height:518.8px;z-index:3;pointer-events:none;border:0;border-radius:0;background:url(assets/ui/medal-bezel.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5)) drop-shadow(0 0 40px rgba(255,207,46,.35))}
+.ringM .inner{z-index:4}
+.ringM::after{content:"";position:absolute;left:50%;bottom:-92px;width:300px;height:150px;margin-left:-150px;z-index:5;pointer-events:none;background:url(assets/ui/coin-pile.webp) center bottom/contain no-repeat;filter:drop-shadow(0 6px 6px rgba(0,0,0,.5))}
+#sum .ringM::after{display:none}
+.medal .rays{background:url(assets/fx/win-rays.webp) center/78% 78% no-repeat;-webkit-mask:none;mask:none;mix-blend-mode:screen;opacity:.8}
 .ringM .rv{display:none}
 .ringM .disc{border-color:transparent}
-.ringM .disc::after{content:"";position:absolute;inset:-4px;z-index:1;pointer-events:none;background:url(assets/ui/medal-glass.png) center/100% 100% no-repeat}
+.ringM .disc::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;border-radius:50%;background:radial-gradient(ellipse 60% 34% at 50% 14%,rgba(255,255,255,.22),transparent 70%)}
 .bulb .neck{display:none}
 .bulb .glass{border-color:transparent}
-.bulb::after{content:"";position:absolute;left:-6px;top:-58px;width:262px;height:314px;z-index:1;pointer-events:none;background:url(assets/ui/flask-glass.png) 0 0/100% 100% no-repeat}
+/* painted flask (art/gen/build.py screens): its round opening sits on the live liquid */
+.bulb{margin-top:146px}
+.p2 .p2-stage .scats{top:338px}
+.p2 .p2-title{position:relative;z-index:4}.p2 .p2-title .lw{font-size:80px}
+.p2{gap:10px}
+.bulb::after{content:"";position:absolute;left:-115.8px;top:-177.3px;width:482.3px;height:482.3px;z-index:1;pointer-events:none;background:url(assets/ui/flask-glass.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
 .bulb .num{z-index:2}
 .p2 .scats{position:absolute;left:50%;top:186px;transform:translateX(-50%);display:flex;gap:2px;height:auto;z-index:3;align-items:flex-end}
 .p2 .scats img{width:76px;filter:drop-shadow(0 5px 0 rgba(0,0,0,.45))}
@@ -867,12 +883,14 @@ body.portrait #intro .spec.hid{order:9}
 #board .paper{position:relative;border-radius:6px;border:4px solid var(--ink);padding:12px 12px 10px 16px;
   background:repeating-linear-gradient(#fffaf0 0 25px,#d9e6f7 25px 27px),#fffaf0;background-position:0 30px}
 #board .paper::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:#ff9fb4}
-/* Lab Notes: rendered clipboard, clip and paper (art/blender/render_ui.py); the text stays live on top */
-#board .clip{border:0;border-radius:0;background:url(assets/ui/notes-board.png) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.35))}
-#board .clip::before{border:0;border-radius:0;box-shadow:none;width:104px;height:54px;margin-left:-52px;top:-24px;background:url(assets/ui/notes-clip.png) center/contain no-repeat}
+/* Lab Notes: painted clipboard (art/gen/build.py props); the text stays live on top */
+#board{width:224px;left:1050px;top:100px}
+#board .strings{display:none}
+#board .clip{border:0;border-radius:0;padding:62px 14px 26px;aspect-ratio:469/687;box-sizing:border-box;background:url(assets/ui/notes-board.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 6px rgba(0,0,0,.45))}
+#board .clip::before{display:none}
 #board .clip::after{display:none}
-#board .paper{border:0;border-radius:0;background:url(assets/ui/notes-paper.png) center/100% 100% no-repeat}
-#board .paper::before{left:11px;top:6px;bottom:6px;opacity:.8}
+#board .paper{border:0;border-radius:0;background:none;padding:8px 8px 6px 12px}
+#board .paper::before{display:none}
 #board h4{margin:0 0 6px;font-family:var(--display);font-weight:400;font-size:24px;color:var(--ink);letter-spacing:1px;opacity:1}
 #board ul{gap:5px}
 #board li{gap:8px;font-weight:800;font-size:13px;line-height:1.12;color:#3a2a4a}
@@ -926,13 +944,13 @@ body.portrait #intro .spec.hid{order:9}
 @keyframes multTick{40%{transform:rotate(10deg) scale(1.35)}}
 #plankMult.slamM{animation:multSlam .7s cubic-bezier(.3,1.8,.5,1)}
 @keyframes multSlam{0%{transform:rotate(10deg) scale(1)}35%{transform:rotate(-8deg) scale(1.9)}100%{transform:rotate(10deg) scale(1)}}
-/* rendered slot frame, win plank and multiplier dial (art/blender/render_ui.py frame / plank / badge-*).
-   The frame art covers the 660x565 box plus a 20 px overhang; borders stay (transparent) so nothing inside moves. */
+/* painted slot frame and win plank (art/gen/build.py frame / top); the multiplier dial is still art/blender/render_ui.py.
+   build.py prints the frame box that puts its opening on the grid; borders stay (transparent) so nothing inside moves. */
 #frame{background:none;border-color:transparent;box-shadow:none}
-#frame::before{content:"";position:absolute;left:-24.8px;top:-24.8px;width:700px;height:605px;z-index:-1;pointer-events:none;
-  background:url(assets/ui/slot-frame.png) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 0 rgba(0,0,0,.35))}
+#frame::before{content:"";position:absolute;left:-44.6px;top:-19.5px;width:756.5px;height:625.5px;z-index:-1;pointer-events:none;
+  background:url(assets/ui/slot-frame.webp) 0 0/100% 100% no-repeat;filter:drop-shadow(0 10px 8px rgba(0,0,0,.45))}
 #frame .rivet{display:none}
-#plank{background:url(assets/ui/plank.png) center/100% 100% no-repeat;border-color:transparent;box-shadow:none}
+#plank{background:url(assets/ui/plank.webp) center/100% 100% no-repeat;border-color:transparent;box-shadow:none}
 #plankMult{transform:scale(0);font-size:29px;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
 #plankMult.on{transform:scale(1)}
 #plankMult::before{clip-path:none;background:url(assets/ui/badge-gold.png) center/contain no-repeat}
@@ -981,11 +999,10 @@ body{padding:0;touch-action:manipulation}
     linear-gradient(transparent calc(var(--ey) + var(--floorY) - 2px),#2a1435 0 calc(var(--ey) + var(--floorY) + 2px),#1a1024 0),
     repeating-linear-gradient(rgba(255,255,255,.05) 0 2px,transparent 2px 23px),
     linear-gradient(#30245a var(--ey),#140f2a calc(var(--ey) + var(--sh,780px)))}
-/* wide screens: the rendered lab wall (art/blender/render_bg.py tile) repeats around the stage, in brick phase with the plate.
-   It spans stage y -200..1000; the CSS wall above stays as the far fallback. */
-#world::before{content:"";position:absolute;left:0;right:0;top:calc(var(--ey) - 200px);height:1200px;
-  background:url(assets/bg/lab-wall-tile.jpg) 0 0/384px 1200px repeat-x;
-  -webkit-mask:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+/* wide and tall screens: the painted lab plate mirrored around the stage (art/gen/build.py bg -> lab-wide.jpg, 3x3
+   mirrored copies), so the room continues past the stage edges without a seam. The CSS wall above is the far fallback. */
+#world::before{content:"";position:absolute;left:calc(var(--ex) - 1280px);top:calc(var(--ey) - 780px);width:3840px;height:2340px;
+  background:url(assets/bg/lab-wide.jpg) 0 0/100% 100% no-repeat}
 body.portrait #world::before{display:none}
 .ov,#splash,#loader{left:calc(-1 * var(--ex));right:calc(-1 * var(--ex));top:calc(-1 * var(--ey));bottom:calc(-1 * var(--ey))}
 #buyMenu{padding-top:calc(var(--ey) + 36px)}
@@ -1266,30 +1283,29 @@ body.fs:not(.storm) #stageTag.show{display:block}
     <!-- lab wall, pipe, shelf, bottles, flask and counter: one Blender render (art/blender/render_bg.py) -->
     <image href="assets/bg/lab-plate.jpg" x="0" y="0" width="1280" height="780" preserveAspectRatio="none"/>
     <!-- Hidden Lab door: its 5 lamps show the Bonus symbols on the grid in the base game; 5 open the door -->
-    <g id="hidDoor" transform="translate(1004,500)">
+    <g id="hidDoor" transform="translate(1092,478)">
       <defs>
         <radialGradient id="hidGlow" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#b56bff" stop-opacity=".55"/><stop offset="1" stop-color="#b56bff" stop-opacity="0"/></radialGradient>
-        <linearGradient id="hidWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b2366"/><stop offset=".5" stop-color="#4f2f86"/><stop offset="1" stop-color="#2e1b52"/></linearGradient>
-        <radialGradient id="hidWin" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#f4dcff"/><stop offset=".45" stop-color="#b56bff"/><stop offset="1" stop-color="#4a1a8c"/></radialGradient>
       </defs>
-      <ellipse class="hglow" cx="56" cy="110" rx="96" ry="130" fill="url(#hidGlow)"/>
-      <image href="assets/bg/door-frame.png" x="0" y="0" width="112" height="200" preserveAspectRatio="none"/>
-      <path d="M14 200V58A42 42 0 0 1 98 58V200Z" fill="#c88bff" stroke="#2a1435" stroke-width="4"/>
+      <ellipse class="hglow" cx="73" cy="120" rx="118" ry="150" fill="url(#hidGlow)"/>
+      <!-- painted door (art/gen/build.py props): the open one sits under the closed one, which fades away -->
+      <image class="hopen" href="assets/bg/door-open.webp" x="0" y="-9" width="170" height="236.5" preserveAspectRatio="none"/>
       <g id="hidLeaf">
-        <image href="assets/bg/door-leaf.png" x="14" y="16" width="84" height="184" preserveAspectRatio="none"/>
-        <text id="hidSign" x="56" y="137" text-anchor="middle">HIDDEN LAB</text>
+        <image href="assets/bg/door-closed.webp" x="0" y="0" width="146" height="221" preserveAspectRatio="none"/>
+        <text id="hidSign" x="74" y="137.5" text-anchor="middle">HIDDEN LAB</text>
       </g>
-      <rect class="hleak" x="16" y="196" width="80" height="4" fill="#d9a8ff"/>
       <g stroke="#2a1435" stroke-width="3">
-        <circle class="hl" cx="2" cy="58" r="7"/><circle class="hl" cx="17.8" cy="19.8" r="7"/><circle class="hl" cx="56" cy="2" r="7"/><circle class="hl" cx="94.2" cy="19.8" r="7"/><circle class="hl" cx="110" cy="58" r="7"/>
+        <circle class="hl" cx="14" cy="92" r="7"/><circle class="hl" cx="30" cy="38" r="7"/><circle class="hl" cx="73" cy="12" r="7"/><circle class="hl" cx="116" cy="38" r="7"/><circle class="hl" cx="132" cy="92" r="7"/>
       </g>
     </g>
-    <g id="decorR"><image href="assets/bg/lab-decor.png" x="1153.5" y="517.5" width="101" height="167" preserveAspectRatio="none"/></g>
-    <g fill="none" stroke="#9dff46" stroke-width="2.5" opacity=".35">
-      <circle cx="40" cy="800" r="8"><animate attributeName="cy" values="800;-20" dur="14s" repeatCount="indefinite"/></circle>
-      <circle cx="258" cy="800" r="5"><animate attributeName="cy" values="800;-20" dur="11s" begin="3s" repeatCount="indefinite"/></circle>
-      <circle cx="1240" cy="800" r="7"><animate attributeName="cy" values="800;-20" dur="13s" begin="6s" repeatCount="indefinite"/></circle>
-      <circle cx="1018" cy="800" r="4"><animate attributeName="cy" values="800;-20" dur="10s" begin="1s" repeatCount="indefinite"/></circle>
+    <g id="decorR"></g>
+    <g id="bubbles">
+      <image href="assets/fx/bubble.webp" x="30" y="800" width="26" height="26" opacity="0.5"><animate attributeName="y" values="800;-60" dur="15s" begin="0s" repeatCount="indefinite"/></image>
+      <image href="assets/fx/bubble.webp" x="150" y="800" width="14" height="14" opacity="0.4"><animate attributeName="y" values="800;-60" dur="11s" begin="4s" repeatCount="indefinite"/></image>
+      <image href="assets/fx/bubble.webp" x="236" y="800" width="20" height="20" opacity="0.45"><animate attributeName="y" values="800;-60" dur="13s" begin="7s" repeatCount="indefinite"/></image>
+      <image href="assets/fx/bubble.webp" x="1030" y="800" width="16" height="16" opacity="0.4"><animate attributeName="y" values="800;-60" dur="12s" begin="2s" repeatCount="indefinite"/></image>
+      <image href="assets/fx/bubble.webp" x="1150" y="800" width="30" height="30" opacity="0.5"><animate attributeName="y" values="800;-60" dur="16s" begin="5s" repeatCount="indefinite"/></image>
+      <image href="assets/fx/bubble.webp" x="1232" y="800" width="18" height="18" opacity="0.45"><animate attributeName="y" values="800;-60" dur="10s" begin="8s" repeatCount="indefinite"/></image>
     </g>
   </svg>
 
@@ -1299,9 +1315,7 @@ body.fs:not(.storm) #stageTag.show{display:block}
   <div id="fsTint"></div>
 
   <div id="logo" aria-label="Fizz Lab">
-    <span class="lw a lwimg"><img src="assets/logo/fizz.png" alt="FIZZ"></span>
-    <span class="lw b lwimg"><img src="assets/logo/lab.png" alt="LAB"></span>
-    <img class="flask" alt="">
+    <img class="logoArt" src="assets/logo/logo.webp" alt="Fizz Lab" draggable="false">
   </div>
 
   <button id="buy" type="button" aria-label="Open Buy Features" data-ia="aria.buy">
@@ -1513,7 +1527,7 @@ body.fs:not(.storm) #stageTag.show{display:block}
 
   <div id="loader" hidden>
     <div class="col">
-      <div id="loadLogo"><span class="lw a lwimg"><img src="assets/logo/fizz.png" alt="FIZZ"></span><span class="lw b lwimg"><img src="assets/logo/lab.png" alt="LAB"></span><img class="flask" alt=""></div>
+      <div id="loadLogo"><img class="logoArt" src="assets/logo/logo.webp" alt="Fizz Lab" draggable="false"></div>
       <div class="aw lbar"><div class="fill" id="lfill"></div></div>
       <div id="loadTxt"></div>
     </div>
@@ -1630,15 +1644,15 @@ function hurry(k){const now=performance.now();
 // const sleep=ms=>new Promise(r=>setTimeout(r,ms*speed()));
 const sleep=ms=>new Promise(r=>after(ms*speed(),r));
 const rnd=(a,b)=>a+Math.random()*(b-a);
-const tierOf=v=>v<=5?0:v<=10?1:v<=25?2:v<=60?3:4;
+const tierOf=v=>v<10?0:v<=20?1:v<=50?2:v<=150?3:4;
 const ORBS=E.ORBS, STAGES=E.STAGE_THRESHOLDS;
 // symbol art: 3D renders made from code in Blender (art/blender/render_symbols.py), no AI and no downloaded models
-const SYM_DIR='assets/sym/';
+const SYM_DIR='assets/sym/',SYM_EXT='.webp';
 const IMG={};
-['L1','L2','L3','L4','L5','L6','H1','H2','H3','H4','S','G','HID','M','A','X'].forEach(k=>IMG[k]=SYM_DIR+k+'.png');
+['L1','L2','L3','L4','L5','L6','H1','H2','H3','H4','S','G','HID','M','A','X'].forEach(k=>IMG[k]=SYM_DIR+k+SYM_EXT);
 // Fizz multipliers: a candy ball on a starburst in the tier colour (more spikes as tiers rise); the number sits on top as text
 const TIERCOL=['#9dff46','#4cc3ff','#c27bff','#ff5a4b','#ffd23f'];
-const ORB=[0,1,2,3,4].map(t=>SYM_DIR+'B'+t+'.png');
+const ORB=[0,1,2,3,4].map(t=>SYM_DIR+'B'+t+SYM_EXT);
 const multSize=v=>[0,0,36,32,27,23][Math.min(5,String(v).length+1)];
 // fetch every symbol up front so the first spin never shows an empty cell
 Object.values(IMG).concat(ORB).forEach(src=>{const i=new Image();i.src=src});
@@ -1770,17 +1784,25 @@ function burst(x,y,col,n=14){
   for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-30,30),y:y+rnd(-30,30),life:0,max:rnd(18,28),r:rnd(7,12)});
   P.push({t:'ring',x,y,life:0,max:22,r:18,col});
 }
+// painted effect sprites (art/gen/build.py fx): pale art, tinted per colour once and cached
+const FXS={};['spark','bubble','splash','ring','drops','rays'].forEach(n=>FXS[n]=Object.assign(new Image(),{src:'assets/fx/'+n+'.webp'}));
+const TINT={};
+function fxSprite(n,col){const im=FXS[n];if(!im.complete||!im.naturalWidth)return null;if(!col)return im;const key=n+col;if(TINT[key])return TINT[key];
+  const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.filter='grayscale(1) brightness(1.25)';x.drawImage(im,0,0,256,256);x.filter='none';
+  x.globalCompositeOperation='multiply';x.fillStyle=col;x.fillRect(0,0,256,256);x.globalCompositeOperation='destination-in';x.drawImage(im,0,0,256,256);
+  x.globalCompositeOperation='lighter';x.globalAlpha=.14;x.drawImage(im,0,0,256,256);return TINT[key]=c}
 // candy pieces: small spinning copies of the symbol that just burst
 const SPR={};const spr=src=>SPR[src]||(SPR[src]=Object.assign(new Image(),{src}));
 function shards(x,y,src,n){if(reduce)return;const im=spr(src);for(let i=0;i<n;i++){const a=rnd(-Math.PI*.95,-Math.PI*.05),s=rnd(3,6.5);
   P.push({t:'img',im,x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.45,life:0,max:rnd(26,34),r:rnd(28,40),spin:rnd(-.35,.35),ang:rnd(0,6)})}}
-// a cluster symbol pops: coloured flash, juicy candy drops, pieces of the symbol and a few glints (no confetti dust)
+// a cluster symbol pops: flash, a painted splash and shock ring in the symbol's colour, bubbles, pieces of the symbol, glints
 function popFx(x,y,col,src){
-  P.push({t:'flash',x,y,life:0,max:15,r:18,grow:70,col});
-  P.push({t:'pow',x,y,life:0,max:13,r:52,ang:rnd(0,1),col});
-  for(let i=0;i<6;i++){const a=rnd(-Math.PI,0),s=rnd(2,5.5);P.push({t:'blob',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-1,g:.34,life:0,max:rnd(22,30),r:rnd(5,9),col})}
-  shards(x,y,src,4);
-  for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-26,26),y:y+rnd(-26,26),life:0,max:rnd(16,24),r:rnd(8,13)});
+  P.push({t:'flash',x,y,life:0,max:12,r:14,grow:46,col});
+  P.push({t:'spr',n:'ring',col,add:1,x,y,life:0,max:16,r:24,grow:1.5,ang:rnd(0,6),al:.6});
+  P.push({t:'spr',n:'splash',col,x,y,life:0,max:18,r:36,grow:.85,ang:rnd(0,6),spin:rnd(-.02,.02)});
+  for(let i=0;i<6;i++){const a=rnd(-Math.PI,0),v=rnd(2.2,6);P.push({t:'spr',n:'bubble',col,x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-1.5,g:.3,life:0,max:rnd(24,34),r:rnd(9,17),grow:-.3})}
+  shards(x,y,src,3);
+  for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-30,30),y:y+rnd(-30,30),life:0,max:rnd(16,26),r:rnd(9,15)});
 }
 // coins: a rendered gold coin spinning through 8 frames (art/blender/render_ui.py coins)
 const COIN=Object.assign(new Image(),{src:'assets/ui/coin-strip.png'});
@@ -1803,7 +1825,12 @@ function tick(){
     if(p.t==='dot'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.fillStyle=p.col;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}
     else if(p.t==='blob'){ctx.globalAlpha=Math.min(1,a*1.6);ctx.fillStyle=p.col;ctx.strokeStyle=O;ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*.85,0,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.7)';ctx.beginPath();ctx.arc(p.x-p.r*.35,p.y-p.r*.35,p.r*.28,0,7);ctx.fill()}
     else if(p.t==='ring'){ctx.globalAlpha=a;ctx.strokeStyle=p.col;ctx.lineWidth=6*a+1;ctx.beginPath();ctx.arc(p.x,p.y,p.r+f*60,0,7);ctx.stroke()}
-    else if(p.t==='star'){ctx.globalAlpha=Math.sin(f*Math.PI);ctx.fillStyle='#fff';star4(p.x,p.y,p.r*Math.sin(f*Math.PI));ctx.fill()}
+    else if(p.t==='star'){const sp=fxSprite('spark'),R=p.r*1.7*Math.sin(f*Math.PI);ctx.globalAlpha=Math.sin(f*Math.PI);
+      if(sp){ctx.globalCompositeOperation='lighter';ctx.drawImage(sp,p.x-R,p.y-R,R*2,R*2);ctx.globalCompositeOperation='source-over'}
+      else{ctx.fillStyle='#fff';star4(p.x,p.y,p.r*Math.sin(f*Math.PI));ctx.fill()}}
+    else if(p.t==='spr'){const sp=fxSprite(p.n,p.col);if(sp){const e=1-Math.pow(1-f,3),R=p.r*(1+(p.grow||0)*e);if(p.spin)p.ang=(p.ang||0)+p.spin*k;
+      ctx.globalAlpha=(p.al||1)*(f<.55?1:Math.max(0,(1-f)/.45));if(p.add)ctx.globalCompositeOperation='lighter';ctx.save();ctx.translate(p.x,p.y);if(p.ang)ctx.rotate(p.ang);
+      ctx.drawImage(sp,-R,-R,R*2,R*2);ctx.restore();ctx.globalCompositeOperation='source-over'}}
     else if(p.t==='astar'){ctx.globalCompositeOperation='lighter';ctx.globalAlpha=Math.min(1,a*1.5);ctx.fillStyle='#f3cf7e';star4(p.x,p.y,p.r);ctx.fill();ctx.fillStyle='#fff6dc';star4(p.x,p.y,p.r*.45);ctx.fill();ctx.globalCompositeOperation='source-over'}
     else if(p.t==='flash'){const R=p.r+f*p.grow,g=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,R);g.addColorStop(0,'#ffffff');g.addColorStop(.4,p.col);g.addColorStop(1,'rgba(0,0,0,0)');
       ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a*.95;ctx.fillStyle=g;ctx.beginPath();ctx.arc(p.x,p.y,R,0,7);ctx.fill();ctx.globalCompositeOperation='source-over'}

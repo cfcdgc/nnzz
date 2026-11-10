@@ -1,5 +1,5 @@
 """Master raw sound effects (e.g. from tools/make-sfx.js) for the game: start on the first audible sample,
-trim the tail, set loudness by role, keep peaks at -2 dBFS, write 160 kbps MP3.
+trim the tail, set loudness by role with plain gain (no limiter), keep peaks at -2 dBFS, write 160 kbps MP3.
 Runs in Blender's Python (its audio library decodes and encodes MP3):
     blender --background --factory-startup --python master_sfx.py -- <raw_dir> <out_dir> [names...]"""
 import sys, os, glob
@@ -52,11 +52,9 @@ def master(x, rms_db):
     c = np.concatenate([[0], np.cumsum(p)])
     rms = np.sqrt(((c[w:] - c[:-w]) / w).max()) + 1e-12
     ceil = 10 ** (-2 / 20)        # -2 dBFS: MP3 encoding can overshoot a -1 dB limit
-    # very sharp sounds (a pop) would need heavy limiting to reach the target; allow at most ~4 dB of it
-    gain = min(10 ** (rms_db / 20) / rms, ceil * 1.6 / (np.abs(x).max() + 1e-12))
-    x *= gain
-    if np.abs(x).max() > ceil * 0.7:
-        x = np.tanh(x / ceil) * ceil
+    # purely linear gain: a sharp sound that cannot reach its loudness target without clipping simply stays quieter.
+    # (An earlier version pushed peaks through a tanh limiter; that bent every loud tone and sounded harsh.)
+    x *= min(10 ** (rms_db / 20) / rms, ceil / (np.abs(x).max() + 1e-12))
     return x.astype(np.float32), start / SR
 
 

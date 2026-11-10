@@ -21,7 +21,7 @@ fs.mkdirSync(out, { recursive: true });
     if (!force && fs.existsSync(file)) { console.log('keep', name); continue; }
     const r = await fetch('https://api.elevenlabs.io/v1/sound-generation?output_format=mp3_44100_128', {
       method: 'POST', headers: { 'xi-api-key': key, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ text: p.t, duration_seconds: p.s, prompt_influence: 0.5 }),
+      body: JSON.stringify({ text: p.t, duration_seconds: p.s, prompt_influence: p.pi || 0.6 }),
     });
     if (!r.ok) {
       const body = (await r.text()).slice(0, 200);

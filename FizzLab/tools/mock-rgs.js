@@ -120,7 +120,7 @@ function replay(parts, res) {
   return send(res, 200, { payoutMultiplier: book.payoutMultiplier / 100, costMultiplier: E.MODES[mode].cost, state: book.events });
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain', '.svg': 'image/svg+xml', '.png': 'image/png' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css', '.woff2': 'font/woff2', '.txt': 'text/plain', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.mp3': 'audio/mpeg' };
 function serveFile(urlPath, res) {
   const rel = decodeURIComponent(urlPath === '/' ? '/index.html' : urlPath);
   const file = path.normalize(path.join(GAME, rel));

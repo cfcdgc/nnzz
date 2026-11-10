@@ -25,54 +25,54 @@
       "cost": 1,
       "label": "Base game",
       "rtp": 96.15,
-      "hitRate": 0.4241,
-      "hitOneIn": 2.36,
+      "hitRate": 0.4258,
+      "hitOneIn": 2.35,
       "maxWin": 25000,
-      "maxWinOneIn": 4500572,
-      "tilt": 0.0188,
+      "maxWinOneIn": 4499793,
+      "tilt": 0.0191,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 88.41,
+      "naturalRtp": 87.13,
       "freeSpins": {
-        "lab": 262,
-        "super": 11,
+        "lab": 265,
+        "super": 10,
         "hidden": 1
       },
-      "seconds": 6.3,
+      "seconds": 7.2,
       "goldenOrb": {
-        "seenOneIn": 123,
-        "igniteOneIn": 4500572
+        "seenOneIn": 121,
+        "igniteOneIn": 4499793
       },
       "bonuses": {
         "lab": {
-          "meanWinX": 123.7044,
-          "upgradePct": 46.4923,
-          "meanSpins": 10.2764,
+          "meanWinX": 165.8981,
+          "upgradePct": 49.1681,
+          "meanSpins": 10.7928,
           "endStagePct": [
-            53.5077,
-            40.9195,
-            3.9374,
-            0.3975,
-            1.2379
+            50.8319,
+            36.8299,
+            7.0194,
+            1.214,
+            4.1048
           ]
         },
         "super": {
-          "meanWinX": 306.5063,
-          "upgradePct": 55.3553,
-          "meanSpins": 10.2245,
+          "meanWinX": 348.1497,
+          "upgradePct": 70.6249,
+          "meanSpins": 12.4684,
           "endStagePct": [
             0,
-            44.6447,
-            36.5618,
-            18.7935,
-            0
+            29.3751,
+            19.6332,
+            30.4932,
+            20.4985
           ]
         },
         "hidden": {
-          "meanWinX": 1635.64,
+          "meanWinX": 3137.24,
           "upgradePct": 100,
-          "meanSpins": 18,
+          "meanSpins": 21,
           "endStagePct": [
             0,
             0,
@@ -87,60 +87,60 @@
       "cost": 3,
       "label": "Catalyst",
       "rtp": 96.15,
-      "hitRate": 0.4179,
+      "hitRate": 0.4192,
       "hitOneIn": 2.39,
       "maxWin": 25000,
-      "maxWinOneIn": 121209,
-      "tilt": -0.0262,
+      "maxWinOneIn": 2999950,
+      "tilt": -0.0321,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 110.2,
+      "naturalRtp": 115.27,
       "freeSpins": {
-        "lab": 1239,
-        "super": 154,
-        "hidden": 14
+        "lab": 1234,
+        "super": 156,
+        "hidden": 17
       },
-      "seconds": 6.8,
+      "seconds": 7.3,
       "goldenOrb": {
         "seenOneIn": 91,
-        "igniteOneIn": 3000141
+        "igniteOneIn": 2999950
       },
       "bonuses": {
         "lab": {
-          "meanWinX": 96.7604,
-          "upgradePct": 42.2886,
-          "meanSpins": 10.0705,
+          "meanWinX": 109.9617,
+          "upgradePct": 47.351,
+          "meanSpins": 10.4613,
           "endStagePct": [
-            57.7114,
-            37.8917,
-            3.8148,
-            0.2954,
-            0.2868
+            52.649,
+            38.9153,
+            5.2114,
+            1.2512,
+            1.973
           ]
         },
         "super": {
-          "meanWinX": 682.3152,
-          "upgradePct": 41.992,
-          "meanSpins": 9.9926,
+          "meanWinX": 476.7349,
+          "upgradePct": 54.9419,
+          "meanSpins": 11.1516,
           "endStagePct": [
             0,
-            58.008,
-            29.3452,
-            7.3435,
-            5.3033
+            45.0581,
+            31.2403,
+            9.1862,
+            14.5154
           ]
         },
         "hidden": {
-          "meanWinX": 2975.7853,
-          "upgradePct": 92.0218,
-          "meanSpins": 16.7865,
+          "meanWinX": 4147.9269,
+          "upgradePct": 100,
+          "meanSpins": 18.1742,
           "endStagePct": [
             0,
-            7.9782,
-            7.571,
-            7.529,
-            76.9219
+            0,
+            0,
+            0,
+            100
           ]
         }
       }
@@ -149,60 +149,60 @@
       "cost": 500,
       "label": "Mystery Bonus",
       "rtp": 96.15,
-      "hitRate": 0.5992,
+      "hitRate": 0.5993,
       "hitOneIn": 1.67,
       "maxWin": 25000,
-      "maxWinOneIn": 6764,
-      "tilt": -0.0102,
+      "maxWinOneIn": 6036,
+      "tilt": -0.0588,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 96.18,
+      "naturalRtp": 100.72,
       "freeSpins": {
         "super": 32155,
         "lab": 19881,
         "hidden": 7871
       },
-      "seconds": 51.5,
+      "seconds": 72,
       "goldenOrb": {
         "seenOneIn": 6,
-        "igniteOneIn": 11128
+        "igniteOneIn": 8103
       },
       "bonuses": {
         "super": {
-          "meanWinX": 518.4039,
-          "upgradePct": 43.2317,
-          "meanSpins": 9.981,
+          "meanWinX": 520.2827,
+          "upgradePct": 51.1176,
+          "meanSpins": 10.8265,
           "endStagePct": [
             0,
-            56.7683,
-            31.4222,
-            6.317,
-            5.4925
+            48.8824,
+            30.5409,
+            7.2045,
+            13.3722
           ]
         },
         "lab": {
-          "meanWinX": 99.0786,
-          "upgradePct": 41.8247,
-          "meanSpins": 10.1024,
+          "meanWinX": 96.9118,
+          "upgradePct": 49.1135,
+          "meanSpins": 10.4763,
           "endStagePct": [
-            58.1753,
-            37.2595,
-            3.7483,
-            0.4875,
-            0.3295
+            50.8865,
+            40.7279,
+            5.7666,
+            1.0681,
+            1.551
           ]
         },
         "hidden": {
-          "meanWinX": 3688.0628,
-          "upgradePct": 93.2463,
-          "meanSpins": 17.2277,
+          "meanWinX": 3685.9648,
+          "upgradePct": 95.3605,
+          "meanSpins": 17.6106,
           "endStagePct": [
             0,
-            6.7537,
-            4.332,
-            1.5496,
-            87.3647
+            4.6395,
+            2.9317,
+            0.7283,
+            91.7005
           ]
         }
       },
@@ -212,26 +212,26 @@
         "super": 32,
         "hidden": 8
       },
-      "hiddenToSuperMeanRatio": 7.1143
+      "hiddenToSuperMeanRatio": 7.0845
     },
     "storm": {
       "cost": 125,
       "label": "Orb Storm",
       "rtp": 96.15,
-      "hitRate": 0.9928,
+      "hitRate": 0.994,
       "hitOneIn": 1.01,
       "maxWin": 25000,
-      "maxWinOneIn": 86377,
-      "tilt": 0.0118,
+      "maxWinOneIn": 90811,
+      "tilt": 0.0002,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 95.47,
+      "naturalRtp": 96.11,
       "freeSpins": {},
-      "seconds": 37.3,
+      "seconds": 54.9,
       "goldenOrb": {
-        "seenOneIn": 13,
-        "igniteOneIn": 86377
+        "seenOneIn": 12,
+        "igniteOneIn": 90811
       },
       "bonuses": {}
     },
@@ -239,34 +239,34 @@
       "cost": 100,
       "label": "Lab Bonus",
       "rtp": 96.15,
-      "hitRate": 0.9979,
+      "hitRate": 0.9982,
       "hitOneIn": 1,
       "maxWin": 25000,
-      "maxWinOneIn": 59391,
-      "tilt": -0.0462,
+      "maxWinOneIn": 41828,
+      "tilt": -0.052,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 101.71,
+      "naturalRtp": 107.67,
       "freeSpins": {
         "lab": 100000
       },
-      "seconds": 84.3,
+      "seconds": 106.3,
       "goldenOrb": {
         "seenOneIn": 5,
-        "igniteOneIn": 1199997
+        "igniteOneIn": 118075
       },
       "bonuses": {
         "lab": {
           "meanWinX": 96.15,
-          "upgradePct": 41.927,
-          "meanSpins": 10.0894,
+          "upgradePct": 47.6917,
+          "meanSpins": 10.4344,
           "endStagePct": [
-            58.073,
-            37.5671,
-            3.5538,
-            0.4831,
-            0.323
+            52.3083,
+            39.5201,
+            5.5707,
+            1.0059,
+            1.595
           ]
         }
       }
@@ -275,34 +275,34 @@
       "cost": 500,
       "label": "Super Lab Bonus",
       "rtp": 96.15,
-      "hitRate": 0.9989,
+      "hitRate": 0.999,
       "hitOneIn": 1,
       "maxWin": 25000,
-      "maxWinOneIn": 8880,
-      "tilt": -0.046,
+      "maxWinOneIn": 15592,
+      "tilt": -0.1047,
       "sims": 100000,
       "maxWinRounds": 6,
       "sampledRounds": 100000,
-      "naturalRtp": 102.41,
+      "naturalRtp": 112.75,
       "freeSpins": {
         "super": 100000
       },
-      "seconds": 90.5,
+      "seconds": 119.9,
       "goldenOrb": {
         "seenOneIn": 5,
-        "igniteOneIn": 500003
+        "igniteOneIn": 44029
       },
       "bonuses": {
         "super": {
           "meanWinX": 480.75,
-          "upgradePct": 42.5725,
-          "meanSpins": 9.9128,
+          "upgradePct": 50.1011,
+          "meanSpins": 10.7321,
           "endStagePct": [
             0,
-            57.4275,
-            31.4308,
-            6.2236,
-            4.9181
+            49.8989,
+            30.5415,
+            6.9519,
+            12.6077
           ]
         }
       }

@@ -19,7 +19,7 @@ test('stage goals rise and Hidden Lab has its own mechanic', () => {
   assert.ok(E.FS.hidden.meterX > 1);
   assert.equal(E.FS.hidden.persistent, true);
   assert.equal(E.FS.super.persistent, undefined);
-  assert.deepEqual(E.STORM.orbs, [5, 8, 10, 15]);
+  assert.deepEqual(E.STORM.orbs, [6, 10, 15, 25]);
 });
 
 test('rounds conserve stage progress, spin awards and the Hidden Lab multiplier', () => {

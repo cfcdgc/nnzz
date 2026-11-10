@@ -17,25 +17,25 @@
       L6: [20, 51, 120], H1: [65, 165, 400], H2: [100, 250, 600], H3: [165, 415, 1000], H4: [335, 835, 2000],
     },
     hotP: 0.25, hotPFS: 0.5, hotB: 2.2, hotBFS: 5.0, // hot symbol: chance per spin and weight boost (base / free spins)
-    stormHotB: 3.6,                             // Orb Storm spins always have a hot symbol with this boost
+    stormHotB: 3.0,                             // Orb Storm spins always have a hot symbol with this boost
     scBase: 0.010,  scCat: 0.0182, scFS: 0.008, // Bonus symbol rate: base, Catalyst, free spins
-    orbBase: 0.004, orbFS: 0.07,                // Fizz Orb rate (base / free spins); math to be rebalanced
+    orbBase: 0.002, orbFS: 0.07,                // Fizz Orb rate (base / free spins); math to be rebalanced
     // Lab and Super Lab: orbs mostly arrive with the tumble refills (during a chain), rarely on the opening board
-    orbFSReveal: 0.01, orbFSDrop: 0.09,
-    baseOrb: { v: [2, 3, 5, 10, 25, 50, 100, 250, 500, 1000], w: [22, 13, 7.5, 4, 1.25, 0.6, 2, 0.6, 0.2, 0.07] }, // Fizz Orb values outside free spins, with weights
+    orbFSReveal: 0.003, orbFSDrop: 0.019,
+    baseOrb: { v: [2, 3, 5, 10, 25, 50, 100, 250, 500, 1000], w: [10, 10, 9, 7, 3, 1.4, 2, 0.6, 0.2, 0.07] }, // Fizz Orb values outside free spins, with weights
     goldBase: 0.0003, goldFS: 0.0006, goldHidden: 0.0018, // MAX letter rate: base, free spins, Hidden Lab (x0.6 since the letters land in order, same max-win odds)
-    stormSpins: 6, stormOrb: 0.04, stormLevel: 2, stormStart: 1, // Orb Storm: spins, orb rate, orb level, orbs placed at start
+    stormSpins: 6, stormOrb: 0.012, stormLevel: 2, stormStart: 1, // Orb Storm: spins, orb rate, orb level, orbs placed at start
     stormSurge: { n: 3, v: [25, 50, 100, 250], w: [30, 30, 25, 15] }, // Final Surge: big orbs that stick before the last storm spin
-    hiddenOrb: 0.04, hiddenOrbs: [5, 8, 10, 15], // Hidden Lab orb rate and values (they feed the Lab multiplier)
+    hiddenOrb: 0.014, hiddenOrbs: [10, 15, 20, 30], // Hidden Lab orb rate and values (they feed the Lab multiplier)
     hiddenMeter: 2.2,                             // Hidden Lab: every burst symbol fills the rail this many times over
     mystery: [0.40, 0.20, 0.32, 0.08],          // Mystery Bonus: no bonus / Lab / Super / Hidden (user decision)
     bigMin: 100,                                // orbs of this value and up get the big landing and fizzle effects
     fs: { lab: [9, 0], super: [8, 1], hidden: [8, 1] }, // free spins: [spins, starting stage]
-    // free-spin orb values by stage: fewer orbs, so the first two stages start higher (were 2-10x and 5-20x)
-    orbs: [[5, 8, 10, 15], [8, 10, 15, 25], [10, 20, 30, 50], [25, 50, 75, 100], [50, 100, 250, 500, 1000]],
+    // free-spin orb values by stage. 10 Nov 2026: orbs come about half as often and are worth about twice as much
+    orbs: [[10, 15, 20, 30], [15, 20, 30, 50], [20, 40, 60, 100], [50, 100, 150, 200], [100, 150, 250, 500, 1000]],
     stageGoal: [65, 75, 85, 95],                // burst symbols needed to clear each stage (stage 0 -> 1 ... 3 -> 4)
     stageSpins: [0, 2, 3, 3, 4],                // extra spins when entering each stage
-    orbW4: [60, 32, 6.6, 1.2, 0.2],                // top-stage orb odds for 50 / 100 / 250 / 500 / 1000
+    orbW4: [55, 30, 12, 2.5, 0.5],                 // top-stage orb odds for 100 / 150 / 250 / 500 / 1000
     // stacked symbols: chance a new regular symbol repeats the one below it
     stack: 0.3, stackFS: 0.085, stackSuper: 0.08, stackHidden: 0.18, stackStorm: 0.41, // base / Lab / Super Lab / Hidden Lab / Orb Storm
   };
@@ -64,7 +64,7 @@
     // Hidden Lab: every orb that multiplies joins the Lab multiplier, which stays for the whole bonus
     hidden: { spins: T.fs.hidden[0], stage: T.fs.hidden[1], scatters: 5, persistent: true, meterX: T.hiddenMeter },
   };
-  const STORM = { spins: T.stormSpins, orbRate: T.stormOrb, orbLevel: T.stormLevel, start: T.stormStart, orbs: [5, 8, 10, 15], surge: T.stormSurge };
+  const STORM = { spins: T.stormSpins, orbRate: T.stormOrb, orbLevel: T.stormLevel, start: T.stormStart, orbs: [6, 10, 15, 25], surge: T.stormSurge };
   const RETRIGGER = 3;
   const MYSTERY_ODDS = T.mystery; // after the two guaranteed Bonus: 0 / 1 / 2 / 3 extra
   // bet modes; cost is in multiples of the base bet

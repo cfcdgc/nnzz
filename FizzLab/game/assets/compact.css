@@ -140,6 +140,7 @@ body.replay #compactUI>#bar{right:auto;width:auto}
 #compactUI .p2-stage{margin:0}
 #compactUI .bulb{width:120px;height:76px;margin:0}
 #compactUI .bulb .glass,#compactUI .bulb .neck,#compactUI .p2 .scats{display:none}
+#compactUI .bulb::after,#compactUI .ringM::after{display:none}
 #compactUI .bulb .num span{font-size:46px;line-height:1}
 #compactUI .bulb .num small{font-size:16px}
 #compactUI .p2-chips{gap:6px}
