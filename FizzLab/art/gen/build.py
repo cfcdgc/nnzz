@@ -32,7 +32,7 @@ def grade(im, sat, hi, glob=1.0, dark=1.0):
 
 
 # which outputs get calmed, and how much: (saturation cut, highlight cut, overall saturation, overall brightness)
-GRADE = [('bg/', (.34, .20, .90, .93)), ('ui/slot-frame', (.32, .16, 1, 1)), ('ui/coin', (.10, .04, 1, 1)), ('ui/medal', (.14, .06, 1, 1)),
+GRADE = [('ui/tier', (.12, .05, 1, 1)), ('ui/coin-heap', (.22, .12, .95, .95)), ('ui/ribbon', (.08, .03, 1, 1)), ('ui/star', (.06, .02, 1, 1)), ('ui/feat-card-gold', (.12, .05, 1, 1)), ('bg/', (.34, .20, .90, .93)), ('ui/slot-frame', (.32, .16, 1, 1)), ('ui/coin', (.10, .04, 1, 1)), ('ui/medal', (.14, .06, 1, 1)),
          ('ui/pill', (.22, .08, 1, 1)), ('ui/', (.28, .12, 1, 1))]
 
 
@@ -332,7 +332,8 @@ if on('lettering'):
 
     TITLES = {'t_gold': ['big-win', 'max-win', 'hidden-lab'], 't_pink': ['mega-win', 'super-lab-bonus'],
               't_green': ['epic-win', 'lab-bonus', 'welcome-to-the-lab'], 't_cyan': ['orb-storm', 'buy-features', 'features'],
-              't_stage': ['stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5']}
+              't_stage': ['stage-1', 'stage-2', 'stage-3', 'stage-4', 'stage-5'],
+              't_feat': ['cluster-bursts', 'fizz-orbs', 'max', 'fizz-rail'], 't_white': ['free-spins', 'you-won', 'total-win']}
     for name, keys in TITLES.items():
         im = clean(src(name + '.png').convert('RGBA'))
         bs = bands(im)
@@ -399,3 +400,45 @@ if on('lettering'):
         t = row(b, y0, y1, pad=0)
         t = t.resize((round(t.width * 120 / t.height), 120), Image.LANCZOS)
         save(t, f'ui/pill-{n}.webp', q=92)
+
+if on('screens2'):
+    # welcome feature cards, award ribbons and win stars (11 Nov 2026)
+    r = split(clean(src('ribbons.png').convert('RGBA')), 3)
+    assert len(r) == 4, len(r)
+    for im, n, h in zip(r, ['ribbon-pink', 'ribbon-gold', 'star-on', 'star-off'], [150, 150, 160, 160]):
+        im = im.crop(bbox_solid(im))
+        save(im.resize((round(im.width * h / im.height), h), Image.LANCZOS), f'ui/{n}.webp', q=90)
+
+if on('screens3'):
+    # redesigned welcome, win and bonus-start screens (11 Nov 2026); mock_*.png in src are the layout targets
+    def fitw(im, w):
+        im = im.crop(bbox_solid(im))
+        return im.resize((w, round(im.height * w / im.width)), Image.LANCZOS)
+
+    pl = split(clean(src('w_plates.png').convert('RGBA')), 3)
+    assert len(pl) == 3, len(pl)
+    for im, n, w in zip(pl, ['feat-panel', 'win-plaque', 'win-tube'], [1000, 1100, 1000]):
+        save(fitw(im, w), f'ui/{n}.webp', q=90)
+    bd = split(clean(src('w_badges.png').convert('RGBA')), 2)
+    assert len(bd) == 6, len(bd)
+    for im, n in zip(bd, ['tier0', 'tier1', 'tier2', 'tier0-off', 'tier1-off', 'tier2-off']):
+        save(fit_square(im.crop(bbox_solid(im)), 220, 1.0), f'ui/{n}.webp', q=90)
+    ch = split(clean(src('w_chars.png').convert('RGBA')), 1)
+    assert len(ch) == 2, len(ch)
+    for im, n in zip(ch, ['cheer', 'lever']):
+        im = im.crop(bbox_solid(im))
+        save(im.resize((round(im.width * 760 / im.height), 760), Image.LANCZOS), f'char/{n}.webp', q=90)
+    save(fitw(clean(src('w_cauldron.png').convert('RGBA')), 900), 'ui/cauldron-big.webp', q=90)
+    save(fitw(clean(src('w_heap.png').convert('RGBA')), 1800), 'ui/coin-heap.webp', q=88)
+    im = clean(src('t_welcome.png').convert('RGBA'))
+    a = np.asarray(im)[:, :, 3] > 120
+    bs = [r for r in _runs(a.any(axis=1), 6) if r[1] - r[0] >= 30]
+    while len(bs) > 3:                               # the two lines of a block are closer than the blocks are
+        g = [bs[i + 1][0] - bs[i][1] for i in range(len(bs) - 1)]
+        i = int(np.argmin(g))
+        bs[i:i + 2] = [(bs[i][0], bs[i + 1][1])]
+    assert len(bs) == 3, bs
+    for (y0, y1), n in zip(bs, ['orbs-up-to-1000x', 'free-spins-5-stages', 'win-up-to-25000x']):
+        xs = np.nonzero(a[y0:y1].any(axis=0))[0]
+        t = im.crop((xs[0] - 6, y0 - 6, xs[-1] + 7, y1 + 6))
+        save(t.resize((round(t.width * 240 / t.height), 240), Image.LANCZOS), f'title/{n}.webp', q=86)

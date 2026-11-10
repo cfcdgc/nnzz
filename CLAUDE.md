@@ -1078,3 +1078,15 @@ export function createLiveClient(launch: LiveLaunch) {
   kazanç/orb/plank rakamları (`assets/num`, `gtext()`), pencereler (`ui/panel.webp`, border-image), düğmeler (`ui/pill-*.webp`).
 - Küçük pencerede (400x225) kazanç ve replay katmanlarındaki kaydırma çubukları kaldırıldı (`compact.css`).
 - Matematik değişmedi; yalnızca ön yüz yeniden yüklenecek (153 dosya). Kapak hâlâ eski (kullanıcı öyle istedi).
+
+## 11 Kasım 2026: v0.9.0, ekranlar baştan tasarlandı
+
+- Kullanıcı "aynı tasarımı süsleme, baştan tasarla" dedi. Önce tam ekran taslak çizdirip onay aldım (`art/gen/src/mock_*.png`), sonra kurdum.
+- Giriş: bilim insanı + logo solda, sağda üç özellik paneli (`#intro.i2`, `FEATS`, `intro.f1..3` metinleri). Kavanozlar kalktı.
+- Kazanç ve bonus toplamı: plaka + dolan tüp + BIG/MEGA/EPIC madalyaları, zıplayan bilim insanı, altın yığını (`.medal.w2`).
+- Bonus başlangıcı: taşan kazan, 5 aşamalı yol, kol çeken bilim insanı (`#fsIntro.b2`, `#fsTrack`).
+- Katmanlar sahneden büyük olduğu için karakter ve yığın sahne ortasından konumlanır (`--hw`, `--hh`).
+- Çarpan animasyonu tek sefer: ortadaki "×N" damgası tamamen kalktı.
+- Hidden Lab: kalıcı Lab çarpanı rozeti (`#labBadge`, `setLab`) plankın solunda bonus boyunca durur; 5. aşamadan önce "STORED", sonra "STAYS · EVERY WIN". Rail başlığı artık hep max win gösterir.
+- Kullanıcı parlaklığı sevmiyor: pirinç tonları `grade()` ile kısık, ışınlar %42.
+- Artık kullanılmayan ama repoda duran dosyalar: `ui/jar-front*.webp`, `ui/intro-shelf.webp`, `ui/tag-paper*.webp`, `ui/flask-glass.webp`, `ui/medal-bezel.webp`, `ui/coin-pile.webp` (silmek için kullanıcı onayı gerek).

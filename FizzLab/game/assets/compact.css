@@ -197,3 +197,31 @@ body.replay #compactUI>#bar{right:auto;width:auto}
 
 /* decorations inside these overlays are larger than the window; the panels scroll on their own */
 #compactUI>.ov.medal,#compactUI>#replay{overflow:hidden}
+
+/* painted welcome cards, bonus intro and win pieces in the small window: text plaques only, tighter sizes */
+#compactUI .lw .lwArt{height:1.35em;margin:-.1em 0}
+#compactUI .bulb .num span.gt{font-size:36px}
+#compactUI .p2-chips span{border-width:4px 10px;padding:0}
+#compactUI #sumHint{display:none}
+#compactUI .mrib span.artx .lwArt{height:22px}
+
+/* redesigned screens in the small window: no characters or big props, text and numbers only */
+#compactUI #intro.i2{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:8px}
+#compactUI .i2-l,#compactUI .w2-char,#compactUI .w2-heap,#compactUI .w2-tube,#compactUI .b2-char,#compactUI .b2-track{display:none}
+#compactUI .i2-r{display:contents}
+#compactUI .i2-rows{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:auto;min-height:0;align-content:center}
+#compactUI .i2-row{width:auto;height:auto;background:none;opacity:1!important;animation:none!important;filter:none;padding:8px 6px;border-radius:10px;background:rgba(20,12,40,.75)}
+#compactUI .i2-row .ic{display:none}
+#compactUI .i2-row .tx{position:static}
+#compactUI .i2-row h3{font-size:15px;-webkit-text-stroke:3px var(--ink)}
+#compactUI .i2-row h3.artx .lwArt{height:44px;margin:-2px 0}
+#compactUI .i2-row p{font-size:11px;line-height:1.3}
+#compactUI .w2-plq{width:auto;height:auto;background:none;filter:none}
+#compactUI .b2-pot{width:auto;height:auto;margin:0;background:none;filter:none}
+#compactUI .b2-pot .num{position:static}
+#compactUI .b2-pot .num span{font-size:38px}
+#compactUI .b2-pot .num small{margin:0}#compactUI .b2-pot .num small.artx .lwArt{height:24px}
+/* the ray disc is larger than the window: the overlay does not scroll, its panel does */
+#compactUI>#fsIntro,#compactUI>#lvl{overflow:hidden}
+#compactUI .b2 .p2,#compactUI #lvl .p2{max-height:100%;overflow:auto;gap:4px}
+#compactUI .b2-pot .num span{font-size:32px}
