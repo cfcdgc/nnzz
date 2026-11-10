@@ -100,5 +100,10 @@
   "ref": "src/style-target.png",
   "transparent": true,
   "prompt": "Use the reference image only as the art style, colour palette, lighting and material guide (premium hand-painted casino slot game art, glossy candy and glass, brass and copper, magical purple laboratory). A sprite sheet of exactly 4 separate blank game buttons stacked in one column with wide empty gaps, all the same size and shape, seen straight from the front: wide horizontal pill-shaped capsules of glossy candy glass with a bright painted highlight along the top and soft inner glow, each set in a slim polished brass rim. Row 1: lime green. Row 2: hot pink. Row 3: deep violet purple. Row 4: golden orange. The buttons are completely plain: no text, no icons. Fully transparent background, no ground shadows, nothing else in the image. Square image, 1:1 aspect ratio, high quality."
+ },
+ "cur": {
+  "ref": "src/digits.png",
+  "transparent": true,
+  "prompt": "Use the reference image as the exact lettering style: the same chunky bubbly 3D cartoon glyphs in glossy golden yellow to warm orange candy with thick dark plum outline, painted highlights and a few small bubbles hugging each glyph. A sprite sheet of exactly 4 currency symbols in that same style, same height as the digits in the reference, in ONE row, well separated with wide empty gaps, never touching: a dollar sign $, a euro sign €, a pound sign £, a yen sign ¥. Exactly these 4 glyphs, each once, no digits, no letters, no other text. Fully transparent background, no ground shadows, nothing else in the image. Wide landscape image, 3:2 aspect ratio, high quality."
  }
 }

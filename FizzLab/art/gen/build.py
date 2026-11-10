@@ -374,6 +374,20 @@ if on('lettering'):
             top = (H - g.height) // 2 if n in ('x', 'plus') or n.isdigit() else (H - 10 - g.height if n == 'dot' else H - g.height)
             c.alpha_composite(g, (0, max(0, top)))
             save(c, f'num/{n}.webp', q=90)
+    # currency symbols in the same lettering (their own sheet, scaled to the digit height)
+    im = clean(src('cur.png').convert('RGBA'))
+    a = np.asarray(im)[:, :, 3] > 120
+    y0, y1 = max(bands(im), key=lambda r: r[1] - r[0])
+    cols = [c for c in _runs(a[y0:y1].any(axis=0), 2) if c[1] - c[0] >= 60]
+    assert len(cols) == 4, cols
+    k = (H - 8) / (y1 - y0)
+    for (x0, x1), n in zip(cols, ['usd', 'eur', 'gbp', 'jpy']):
+        ys = np.nonzero(a[y0:y1, x0:x1].any(axis=1))[0]
+        g = im.crop((x0 - 4, y0 + ys[0] - 4, x1 + 4, y0 + ys[-1] + 5))
+        g = g.resize((max(1, round(g.width * k)), max(1, round(g.height * k))), Image.LANCZOS)
+        c = Image.new('RGBA', (g.width, H), (0, 0, 0, 0))
+        c.alpha_composite(g, (0, max(0, (H - g.height) // 2)))
+        save(c, f'num/{n}.webp', q=90)
     p = clean(src('ui_panel.png').convert('RGBA'))
     p = p.crop(bbox_solid(p))
     p = p.resize((round(p.width * 0.5), round(p.height * 0.5)), Image.LANCZOS)

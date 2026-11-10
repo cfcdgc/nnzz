@@ -1,6 +1,6 @@
 {
-  "version": "0.8.2",
-  "checkedAt": "2026-11-10T07:14:26.937579+00:00",
+  "version": "0.8.3",
+  "checkedAt": "2026-11-10T07:24:49.779224+00:00",
   "passed": true,
   "environment": "Headless Microsoft Edge (CDP), 1024x576 / 800x450 / 400x225 / 425x812. Preview istemcisi ve tools/mock-rgs.js; gerçek Studio RGS ve iOS Safari değil.",
   "sourceHashes": {
@@ -35,7 +35,7 @@
     "game/assets/fonts/saira-semi-condensed-700-vietnamese.woff2": "5581bb57162ccbb2671dfecd61698f0b7cc137259ee84c147017d62f1259e35b",
     "game/demo-pack.js": "107ecdc2862f4432e65f8c00b303ebb3fa68c0ea1c8d279489fd485699cba4de",
     "game/engine.js": "c5f8666c37828ef3f86e3586c8eee0cd30663b283a2122e6b01e7e10d2dab74c",
-    "game/index.html": "528ccdee2c5f78731c3acb8b3dc6116e7519555d2a4f916f73d8817f4d8ced05",
+    "game/index.html": "8ceeca5eb59688824d40228ee0d9bf1f3131ffb205fe3dca550561d1a0ca3ca5",
     "game/rgs/client.js": "b86bb2b7097df151bac97075abd42861fc01a1af42ca0198623dc0873bfb39ca",
     "game/rgs/launch.js": "34f6de13a95e9e3bdf2fa53b4025070926da17442e60755112a40b03a7643242",
     "game/rgs/money.js": "fb42ea7fb0730ed326e5d387d51e4c1a14356b11087982c02fb30f5c7d6e1dd9",
@@ -164,7 +164,11 @@
     "game/assets/ui/pill-gold.webp": "6350006f5416bb12c8ecd6837293ca125788169e91be4a997c956abeb9a41a15",
     "game/assets/ui/pill-green.webp": "5a46eb5657412e32c0cabb78c5a76078b21ce37f670b6e65cb80962afa915dea",
     "game/assets/ui/pill-pink.webp": "a3946bc6cc6777b603de2dacf2172b43b9edc28dd5b261116e7e1b9865d06dc3",
-    "game/assets/ui/pill-purple.webp": "e77af442b410359f212dcc9b72646dcbd798b7d9a75c9d9d39cd9c00f25d0495"
+    "game/assets/ui/pill-purple.webp": "e77af442b410359f212dcc9b72646dcbd798b7d9a75c9d9d39cd9c00f25d0495",
+    "game/assets/num/usd.webp": "13099b9478c541ee92c47604b7bd95ac1d6cf8b024cbb109165ec541158c7afe",
+    "game/assets/num/eur.webp": "948f57edda01bd8899bb2a5169196bba87c162a27b43aee0be08bc2f26ce8a99",
+    "game/assets/num/gbp.webp": "3e18b15e52045ac21814f518bbc989964db98f281851a676b08fe99cc2f06a4e",
+    "game/assets/num/jpy.webp": "9b02a8c847fee35e60d4d1d0ffda9ad886d0f2e5929e371bf4bc031ea6bcf326"
   },
   "unitTests": {
     "passed": 16,
@@ -176,7 +180,7 @@
   },
   "browser": {
     "date": "2026-11-10",
-    "checks": "v0.8.1 (boyanmış başlıklar, rakamlar, paneller, düğmeler): base replay dört boyutta (1024x576, 800x450, 400x225, 425x812) oynandı, PLAY AGAIN görünür, taşma yok. 1280x720'de giriş, bahis ve buy menüsü, onay penceresi, Lab bonus girişi, STAGE 2, EPIC WIN; social buy menüsü ve autoplay penceresi bakıldı. v0.8.2: yalnızca pirinç ve arka plan renkleri yumuşatıldı (art/gen/build.py grade); 1280x720 ana ekran bakıldı.",
+    "checks": "v0.8.1 (boyanmış başlıklar, rakamlar, paneller, düğmeler): base replay dört boyutta (1024x576, 800x450, 400x225, 425x812) oynandı, PLAY AGAIN görünür, taşma yok. 1280x720'de giriş, bahis ve buy menüsü, onay penceresi, Lab bonus girişi, STAGE 2, EPIC WIN; social buy menüsü ve autoplay penceresi bakıldı. v0.8.2: yalnızca pirinç ve arka plan renkleri yumuşatıldı (art/gen/build.py grade); 1280x720 ana ekran bakıldı. v0.8.3: rakam yerleşimi düzeltildi (plank, orb, madalya); USD ve EUR ile canlı spin, Lab replay, base replay (yatay ve dikey), Storm replay bakıldı.",
     "notTested": "Storm ve Hidden Lab ekranları, gerçek cihazlar, Safari/Firefox, ses kalitesi (kulakla), gerçek Studio RGS."
   },
   "storeArt": {

@@ -1340,9 +1340,12 @@ body.portrait .p2 .p2-title .lw .lwArt,body.portrait .mtitle .lw .lwArt{max-widt
 .bm-head h2.art .aw-star{display:none}.bm-head h2.art{width:100%;display:grid;justify-items:center}.bm-head h2.art .lwArt{display:block;height:auto;max-height:92px;width:auto;max-width:92%;margin:-14px 0 -10px}
 #buyMenu{overflow-x:hidden}
 .ov.medal{overflow:hidden}
-.gt img.g{height:1.12em;width:auto;vertical-align:-.26em;margin:0 -.075em;pointer-events:none}
-.gt img.g-comma,.gt img.g-dot{margin:0 -.13em}
-.gt{color:#ffd54a}
+/* glyphs sit in a flex row so they centre on the line whatever text is beside them */
+.gt{display:inline-flex;align-items:center;justify-content:center;line-height:1;color:#ffd54a;white-space:nowrap}
+b.g{display:block;flex:none;height:1.08em;margin:-.04em -.07em;pointer-events:none;background:center/100% 100% no-repeat}
+b.g-comma,b.g-dot{margin:-.04em -.12em}
+b.g-usd,b.g-eur,b.g-gbp,b.g-jpy{margin-right:-.02em}
+.gt span{-webkit-text-stroke:.16em var(--ink);paint-order:stroke fill;font-size:.8em}.gt span.sp{width:.28em}
 .aw{border-color:transparent;background:none;box-shadow:none;border-image:url(assets/ui/panel.webp) 62 fill / 30px / 12px stretch}
 .card{border-color:transparent;background:none;box-shadow:none;border-image:url(assets/ui/panel.webp) 62 fill / 32px / 12px stretch}
 .aw-btn,.go{border-color:transparent;background:none;box-shadow:none;border-radius:0;border-image:url(assets/ui/pill-gold.webp) 59 60 fill / 300px stretch;text-shadow:0 2px 0 rgba(42,20,53,.7),0 0 6px rgba(42,20,53,.45)}
@@ -1968,10 +1971,12 @@ function setLw(el,text,cls){el.dataset.t=text;el.firstElementChild.textContent=t
   const a=TITLE_ART[text];let im=el.querySelector('img.lwArt');el.classList.toggle('art',!!a);
   if(a){if(!im){im=new Image();im.className='lwArt';im.alt='';im.draggable=false;el.appendChild(im)}if(im.getAttribute('src')!==a)im.src=a}else if(im)el.removeChild(im)}
 // painted number glyphs (assets/num): digits, x, +, comma and full stop are images, anything else (currency signs) stays text
-const GLY={'x':'x','×':'x','+':'plus',',':'comma','.':'dot'};for(let i=0;i<10;i++)GLY[i]=''+i;
-const GIMG={};Object.values(GLY).forEach(g=>{if(!GIMG[g]){const im=new Image();im.src='assets/num/'+g+'.webp';im.className='g g-'+g;im.draggable=false;GIMG[g]=im}});
-function gtext(el,str){str=''+str;if(el._g===str&&el.firstChild)return;el._g=str;el.classList.add('gt');el.textContent='';
-  for(const c of str){const g=GLY[c];if(g){const im=GIMG[g].cloneNode();im.alt=c;el.appendChild(im)}else el.appendChild(document.createTextNode(c))}}
+const GLY={'x':'x','×':'x','+':'plus',',':'comma','.':'dot','$':'usd','€':'eur','£':'gbp','¥':'jpy'};for(let i=0;i<10;i++)GLY[i]=''+i;
+// glyphs are <b> boxes with a background, not <img>: the symbol rules style every img inside a symbol
+const GAR={0:0.747,1:0.613,2:0.68,3:0.66,4:0.74,5:0.68,6:0.727,7:0.66,8:0.72,9:0.693,'comma':0.387,'dot':0.427,'eur':0.7,'gbp':0.68,'jpy':0.747,'plus':0.847,'usd':0.613,'x':0.833};
+const GIMG={};Object.values(GLY).forEach(g=>{if(!GIMG[g]){new Image().src='assets/num/'+g+'.webp';const b=document.createElement('b');b.className='g g-'+g;b.style.backgroundImage=`url(assets/num/${g}.webp)`;b.style.width=(1.08*GAR[g]).toFixed(3)+'em';GIMG[g]=b}});
+function gtext(el,str){str=''+str;el.classList.add('gt');if(el._g===str&&el.firstChild)return;el._g=str;el.textContent='';el.setAttribute('aria-label',str);
+  for(const c of str){const g=GLY[c];if(g)el.appendChild(GIMG[g].cloneNode());else{const sp=document.createElement('span');if(c===' '||c==='\u00a0')sp.className='sp';else sp.textContent=c;el.appendChild(sp)}}}
 
 // ---------- board rendering ----------
 const gridEl=$('#gridInner');
