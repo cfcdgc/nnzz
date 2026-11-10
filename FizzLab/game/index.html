@@ -1357,6 +1357,30 @@ b.g-usd,b.g-eur,b.g-gbp,b.g-jpy{margin-right:-.02em}
 .aw.fc{border-image-width:22px;border-image-outset:5px}
 .fc .act{border-width:3px;width:calc(100% - 24px);margin:0 12px 12px;padding:9px 0}
 .aw-ib{border:0;border-radius:0;background:url(assets/ui/btn.webp) center/100% 100% no-repeat;box-shadow:none}
+
+/* ================= rail gains and slower stage-up screen (11 Nov 2026) ================= */
+body.fs .seg .fill{transition:width .85s cubic-bezier(.2,1.5,.4,1)}
+body.fs .seg.gain{animation:segGain .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes segGain{35%{transform:scaleY(1.28) scaleX(1.04)}}
+body.fs .seg.gain .fill{animation:fillGain .8s ease-out}
+@keyframes fillGain{0%{filter:brightness(2.4) saturate(1.3)}100%{filter:none}}
+body.fs .seg.gain .cnt{animation:cntGain .55s cubic-bezier(.3,1.8,.5,1)}
+@keyframes cntGain{40%{transform:scale(1.7);color:#ffe066}}
+.lvpips{display:flex;gap:14px;align-items:center;justify-content:center;margin:2px 0 6px}
+.lvpips i{position:relative;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:url(assets/ui/rail-gauge.webp) center/100% 100% no-repeat;filter:grayscale(.85) brightness(.55)}
+.lvpips i b{font-family:var(--display);font-weight:400;font-size:17px;color:#fff;-webkit-text-stroke:3px var(--ink);paint-order:stroke fill}
+.lvpips i+i::before{content:"";position:absolute;right:100%;top:50%;width:14px;height:4px;margin-top:-2px;background:#2a1b4a;border-radius:2px}
+.lvpips i.on{filter:drop-shadow(0 0 5px var(--pc))}.lvpips i.on+i::before{background:var(--pc)}
+.ov.play .lvpips i.new{animation:pipNew .7s cubic-bezier(.3,1.9,.5,1) 1.15s both}
+@keyframes pipNew{0%{filter:grayscale(.85) brightness(.55);transform:scale(1)}45%{filter:brightness(1.8) drop-shadow(0 0 14px var(--pc));transform:scale(1.7)}100%{filter:drop-shadow(0 0 9px var(--pc));transform:scale(1.25)}}
+#lvl.play .gone .x{animation-delay:2s}#lvl.play .gone .x.b{animation-delay:2.2s}#lvl.play .gone img{animation-delay:2.3s}
+#lvl.play .orbx.new{animation:orbNewIn .7s cubic-bezier(.3,1.9,.5,1) 3s both}
+@keyframes orbNewIn{0%{opacity:0;transform:scale(0) rotate(-30deg);filter:brightness(3)}60%{opacity:1;filter:brightness(1.8)}100%{opacity:1;transform:none;filter:none}}
+#lvl.play .up .arrowr{animation:arrowIn .4s ease-out 2.7s both}
+@keyframes arrowIn{from{opacity:0;transform:translateX(-14px)}}
+#lvl.play .orbx.old{animation:orbOldDim .5s ease 3s forwards}
+@keyframes orbOldDim{to{opacity:.45;transform:scale(.82);filter:grayscale(.6)}}
+@media (prefers-reduced-motion:reduce){body.fs .seg.gain,body.fs .seg.gain .fill,.ov.play .lvpips i.new{animation:none!important}}
 </style>
 </head><body>
 
@@ -1535,13 +1559,14 @@ b.g-usd,b.g-eur,b.g-gbp,b.g-jpy{margin-right:-.02em}
     <div class="rays" style="--rc:rgba(255,207,46,.13)"></div>
     <div class="p2">
       <div class="p2-title"><span class="lw gold" id="lvlTitle" data-t="STAGE 1"><span>STAGE 1</span></span></div>
-      <span class="lbl sq-in" style="--d:.3s" data-i="lvl.boiled">THE FIZZ RAIL BOILED OVER</span>
+      <span class="lbl sq-in" style="--d:.5s" data-i="lvl.boiled">THE FIZZ RAIL BOILED OVER</span>
+      <div class="lvpips sq-in" style="--d:.8s" id="lvlPips"></div>
       <div class="lvrow">
-        <div class="lvcard sq-in" style="--d:.45s" id="goneCol"><span class="lbl" data-i="lvl.removed">REMOVED</span>
+        <div class="lvcard sq-in" style="--d:1.3s" id="goneCol"><span class="lbl" data-i="lvl.removed">REMOVED</span>
           <div class="gone"><img id="lvlGone" alt=""><svg viewBox="0 0 110 110"><path class="x" d="M20 20L90 90" stroke="#2a1435" stroke-width="20" stroke-linecap="round"/><path class="x" d="M20 20L90 90" stroke="#ff3b4e" stroke-width="10" stroke-linecap="round"/><path class="x b" d="M90 20L20 90" stroke="#2a1435" stroke-width="20" stroke-linecap="round"/><path class="x b" d="M90 20L20 90" stroke="#ff3b4e" stroke-width="10" stroke-linecap="round"/></svg></div></div>
-        <div class="lvcard sq-in" style="--d:.6s"><span class="lbl" data-i="lvl.upgrade">ORB UPGRADE</span><div class="up"><div class="orbx old" id="orbOld"></div><span class="arrowr ol-s">›</span><div class="orbx new" id="orbNew"></div></div></div>
+        <div class="lvcard sq-in" style="--d:2s"><span class="lbl" data-i="lvl.upgrade">ORB UPGRADE</span><div class="up"><div class="orbx old" id="orbOld"></div><span class="arrowr ol-s">›</span><div class="orbx new" id="orbNew"></div></div></div>
       </div>
-      <div class="chipwin sq-in" style="--d:1.7s"><span class="ol-s" id="lvlSpins">+2 FREE SPINS</span></div>
+      <div class="chipwin sq-in" style="--d:3.9s"><span class="ol-s" id="lvlSpins">+2 FREE SPINS</span></div>
     </div>
   </div>
 
@@ -1849,6 +1874,7 @@ Object.assign(sfx,{
   mult:n=>samp('mult_hit',{v:.5,rate:1+Math.min(n,60)*.008})||SYN.mult(n),
   chain:n=>samp('chain',{v:.55,rate:1+Math.min(n,10)*.08})||SYN.chain(n),
   spinsIn:()=>samp('spins_add',{v:.7})||SYN.spinsIn(),
+  railGain:f=>{samp('coin_tick',{v:.6,rate:.85+f*.75})||SYN.tick();samp('orb_absorb',{v:.35,rate:.9+f*.5})},
   stageUp:n=>samp('stage_up',{v:.9,rate:1+(n-1)*.05})||SYN.stageUp(n),
   bigWin:()=>(duck(3.5,.2),samp('big_win',{v:1})),
   total:()=>(duck(3,.2),samp('bonus_total',{v:1})),
@@ -2241,6 +2267,15 @@ function updateRail(){
   if(lab){$('#rcapB').textContent='×'+fsv.labMult;$('#rcapS').textContent=T(fsv.level>=4?'rail.labMult':'rail.labLocked')}
   $('#rail').setAttribute('aria-label',railOn()?T('rail.aria',{stage:fsv.level+1,have:Math.floor(Math.max(0,fsv.meter-STAGES[Math.min(3,fsv.level)])),need:fsv.level<4?STAGES[fsv.level+1]-STAGES[fsv.level]:0,n:fsv.level<4?E.STAGE_SPINS[fsv.level+1]:0}):'Fizz Rail');
 }
+// a meter step: the chamber kicks and flashes, a "+N" pops under the liquid front, the tick rises as the chamber fills
+function railGain(v){
+  const d=v-fsv.meter;fsv.meter=v;updateRail();if(!(d>0)||!railOn()||fsv.level>=4)return;
+  const k=fsv.level,m=SEGS[k],f=railFront(),col=STAGECOL[k]||'#9dff46';
+  m.classList.remove('gain');void m.offsetWidth;m.classList.add('gain');
+  burst(f.x,f.y,col,14);astars(5,f.x,f.y);
+  if(d>=1)winPop('+'+Math.round(d),f.x,f.y+44,'#ffffff',26);
+  sfx.railGain(chamberFill(k));
+}
 function railFront(){const k=Math.min(3,fsv.level);return{x:railX(300+5+84+glassW*(k+Math.max(.06,chamberFill(k)))/NSEG),y:railY(6+5+36)}}
 function updateStorm(){const s=allCells().filter(k=>k.sym==='B').reduce((a,k)=>a+k.val,0);$('#stormSum').textContent='×'+s}
 function flyToRail(x,y,col){const f=railFront();P.push({t:'home',x0:x,y0:y,cx:(x+f.x)/2+rnd(-80,80),cy:Math.min(y,f.y)-rnd(40,120),tx:f.x,ty:f.y,life:0,max:rnd(32,46),col,r:6,trail:[]})}
@@ -2430,9 +2465,15 @@ async function stageUp(e){
   $('#goneCol').hidden=!e.removed;if(e.removed)$('#lvlGone').src=IMG[e.removed];
   $('#orbOld').innerHTML=orbBox(e.stage-1);$('#orbNew').innerHTML=orbBox(e.stage);
   $('#orbOld').closest('.lvcard').style.display=fsv.kind==='hidden'?'none':'';
-  setTimeout(()=>{coins(30,640,400);astars(26,640,380)},700*speed());setTimeout(()=>{coins(20,640,400);sfx.level()},1300*speed());
-  setTimeout(()=>sfx.orb(),1400*speed());
-  await showOv('#lvl',3600);
+  $('#lvlPips').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<e.stage?'on':i===e.stage?'new':''}" style="--pc:${STAGECOL[i]||'#ffe066'}"><b>${i+1}</b></i>`).join('');
+  // beats: title, tracker, removed symbol, orb upgrade, extra spins. Each has its own sound; a tap still skips ahead
+  const beat=(ms,fn)=>setTimeout(()=>{if(!$('#lvl').hidden)fn()},ms*speed());
+  beat(250,()=>{coins(30,640,400);astars(26,640,380)});
+  beat(1100,()=>sfx.level());
+  if(e.removed)beat(2050,()=>sfx.pop&&sfx.pop(0));
+  beat(3050,()=>{sfx.orb();astars(18,760,430)});
+  beat(4000,()=>{sfx.spinsIn();coins(22,640,520);astars(14,640,520)});
+  await showOv('#lvl',6400);
   const rp=stagePt(SEGS[e.stage-1].rw);await spinsFly(e.addSpins,rp.x,rp.y+30);
   // Hidden Lab reaching the top stage unlocks the stored multiplier
   if(fsv.kind==='hidden'&&e.stage===4&&fsv.labMult>0){const q=stagePt($('#rcap'));sfx.ignite();astars(30,q.x,q.y);coins(20,GCX,GCY);
@@ -2486,7 +2527,7 @@ async function playBook(book){
         allCells().filter(k=>k.sym==='B').forEach(k=>k.el.classList.add('ready'));break;
       case 'meter':
         // the chamber fills once the burst particles reach the rail
-        setTimeout(()=>{fsv.meter=e.value;updateRail()},600*speed());await sleep(420);break;
+        setTimeout(()=>railGain(e.value),600*speed());await sleep(420);break;
       case 'stageUp':
         await stageUp(e);break;
       case 'tumble':
