@@ -571,7 +571,7 @@ body.fs .med.done .ck{display:grid}
 #rail .bolt{display:none}
 #gauge{border-color:transparent;background:url(assets/ui/rail-gauge.webp) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 5px 0 rgba(0,0,0,.35))}
 #gauge .face{border-color:transparent;background:none;box-shadow:none}
-#glass .sheen{inset:0;left:0;right:0;top:0;height:auto;border-radius:0;background:url(assets/ui/rail-glass.png) center/100% 100% no-repeat}
+#glass .sheen{inset:0;left:0;right:0;top:0;height:auto;border-radius:0;background:url(assets/ui/rail-glass.webp) center/100% 100% no-repeat}
 #rcap{border-color:transparent;background:url(assets/ui/rail-cap.webp) center/100% 100% no-repeat border-box}
 
 /* ---- buy feature badge ---- */
@@ -840,11 +840,11 @@ body.portrait #intro .spec.hid{order:9}
    Each image sits exactly on its element; liquids, numbers and text stay live underneath or on top. */
 .jar .lid,.jar .sheen{display:none}
 .jar .glass{border-color:transparent}
-.jar::after{content:"";position:absolute;inset:-8px;z-index:3;pointer-events:none;background:url(assets/ui/jar-front.png) 0 0/100% 100% no-repeat}
-.spec.hid .jar::after{background-image:url(assets/ui/jar-front-gold.png)}
-#intro .shelf::after{border:0;border-radius:0;height:26px;background:url(assets/ui/intro-shelf.png) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
-.tag{border-color:transparent;background:url(assets/ui/tag-paper.png) center/100% 100% no-repeat}
-.spec.hid .tag{background:url(assets/ui/tag-paper-purple.png) center/100% 100% no-repeat}
+.jar::after{content:"";position:absolute;inset:-8px;z-index:3;pointer-events:none;background:url(assets/ui/jar-front.webp) 0 0/100% 100% no-repeat}
+.spec.hid .jar::after{background-image:url(assets/ui/jar-front-gold.webp)}
+#intro .shelf::after{border:0;border-radius:0;height:26px;background:url(assets/ui/intro-shelf.webp) 0 0/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 8px 0 rgba(0,0,0,.45))}
+.tag{border-color:transparent;background:url(assets/ui/tag-paper.webp) center/100% 100% no-repeat}
+.spec.hid .tag{background:url(assets/ui/tag-paper-purple.webp) center/100% 100% no-repeat}
 /* painted medal frame (art/gen/build.py screens): its round opening sits on the live disc */
 .ringM .bez{inset:auto;left:-64.4px;top:-67.7px;width:518.8px;height:518.8px;z-index:3;pointer-events:none;border:0;border-radius:0;background:url(assets/ui/medal-bezel.webp) center/100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 12px 10px rgba(0,0,0,.5)) drop-shadow(0 0 40px rgba(255,207,46,.35))}
 .ringM .inner{z-index:4}
@@ -953,9 +953,9 @@ body.portrait #intro .spec.hid{order:9}
 #plank{background:url(assets/ui/plank.webp) center/100% 100% no-repeat;border-color:transparent;box-shadow:none}
 #plankMult{transform:scale(0);font-size:29px;letter-spacing:-.5px;color:#fff;-webkit-text-stroke:7px var(--ink);paint-order:stroke fill;text-shadow:0 3px 0 var(--ink)}
 #plankMult.on{transform:scale(1)}
-#plankMult::before{clip-path:none;background:url(assets/ui/badge-gold.png) center/contain no-repeat}
-#plankMult.big::before{background:url(assets/ui/badge-pink.png) center/contain no-repeat}
-#plankMult.huge::before{background:url(assets/ui/badge-purple.png) center/contain no-repeat}
+#plankMult::before{clip-path:none;background:url(assets/ui/badge-gold.webp) center/contain no-repeat}
+#plankMult.big::before{background:url(assets/ui/badge-pink.webp) center/contain no-repeat}
+#plankMult.huge::before{background:url(assets/ui/badge-purple.webp) center/contain no-repeat}
 #plankMult.big,#plankMult.huge{font-size:29px}
 #plankMult.tick{animation:multTick2 .3s cubic-bezier(.3,1.8,.5,1)}
 @keyframes multTick2{40%{transform:scale(1.3)}}
@@ -1312,6 +1312,22 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
 #splash .wm span{color:#c9c9c9}
 #splash .rule{color:#9a9a9a}
 #splash::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 60% 55% at 50% 46%,transparent 55%,rgba(0,0,0,.55))}
+
+/* ================= painted controls (art/gen/build.py controls, 10 Nov 2026) =================
+   Spin button, bar plate, small buttons and the Buy Feature badge use the same brass-and-glass art as the frame.
+   Icons, labels and numbers stay live on top. */
+#bar{border-color:transparent;background:url(assets/ui/bar.webp) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 6px 5px rgba(0,0,0,.5))}
+.ib{border-color:transparent;background:url(assets/ui/btn.webp) center/100% 100% no-repeat border-box;box-shadow:0 3px 3px rgba(0,0,0,.45);color:#fff3c4}
+.ib.lit{background:url(assets/ui/btn.webp) center/100% 100% no-repeat border-box;color:#c6ff6a;filter:drop-shadow(0 0 6px #9dff46)}
+.ib.super{background:url(assets/ui/btn.webp) center/100% 100% no-repeat border-box;color:#ff8fc4;filter:drop-shadow(0 0 7px #ff5fa8)}
+#bar #skipBtn{background:url(assets/ui/btn.webp) center/100% 100% no-repeat border-box;color:#ff8fc4;filter:drop-shadow(0 0 6px #ff5fa8)}
+#spin{border-color:transparent;background:url(assets/ui/spin.webp) center/100% 100% no-repeat border-box;box-shadow:none;filter:drop-shadow(0 7px 6px rgba(0,0,0,.55))}
+#spin:disabled{filter:grayscale(.75) brightness(.72) drop-shadow(0 7px 6px rgba(0,0,0,.55))}
+#spin svg{width:56px;height:56px;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35))}
+#buy{background:url(assets/ui/buy-badge.webp) center/100% 100% no-repeat;filter:drop-shadow(0 7px 6px rgba(0,0,0,.55))}
+#buy .badgeSvg{filter:none}
+#buy .badgeSvg>circle,#buy .badgeSvg>g{display:none}
+#buy.featon{filter:drop-shadow(0 0 16px rgba(255,95,168,.9)) drop-shadow(0 7px 6px rgba(0,0,0,.55))}
 </style>
 </head><body>
 
@@ -1354,7 +1370,7 @@ body.fs #rail .rw.won b,body.fs #rail .rw.won small{color:#c6ff6a}
     </g>
   </svg>
 
-  <img id="bgP" src="assets/bg/lab-portrait.jpg" alt="" aria-hidden="true" draggable="false">
+  <img id="bgP" loading="lazy" src="assets/bg/lab-portrait.jpg" alt="" aria-hidden="true" draggable="false">
   <div id="docShadow" aria-hidden="true"></div>
   <img id="doc" src="assets/char/scientist.webp" alt="" aria-hidden="true" draggable="false">
   <div id="fsTint"></div>
@@ -1859,7 +1875,7 @@ function popFx(x,y,col,src){
   for(let i=0;i<3;i++)P.push({t:'star',x:x+rnd(-30,30),y:y+rnd(-30,30),life:0,max:rnd(16,26),r:rnd(9,15)});
 }
 // coins: a rendered gold coin spinning through 8 frames (art/blender/render_ui.py coins)
-const COIN=Object.assign(new Image(),{src:'assets/ui/coin-strip.png'});
+const COIN=Object.assign(new Image(),{src:'assets/ui/coin-strip.webp'});
 function coins(n,x=640,y=420){for(let i=0;i<n;i++)P.push({t:'coin',x:x+rnd(-60,60),y,vx:rnd(-7,7),vy:rnd(-17,-9),g:.42,life:0,max:rnd(70,100),r:rnd(12,19),spin:rnd(0,6)})}
 function astars(n,x=640,y=390){for(let i=0;i<n;i++){const a=rnd(0,Math.PI*2),s=rnd(3,11);P.push({t:'astar',x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.04,life:0,max:rnd(50,80),r:rnd(6,14)})}}
 function star4(x,y,r){ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r*.22,y-r*.22);ctx.lineTo(x+r,y);ctx.lineTo(x+r*.22,y+r*.22);ctx.lineTo(x,y+r);ctx.lineTo(x-r*.22,y+r*.22);ctx.lineTo(x-r,y);ctx.lineTo(x-r*.22,y-r*.22);ctx.closePath()}

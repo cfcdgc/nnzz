@@ -1,5 +1,5 @@
 """Make generated music tracks (tools/make-music.js) loop without a seam: trim silence, crossfade the last
-3 seconds into the first 3, level, write 160 kbps MP3. Runs in Blender's Python:
+3 seconds into the first 3, level, write 112 kbps MP3. Runs in Blender's Python:
     blender --background --factory-startup --python loop_music.py -- <raw_dir> <out_dir>"""
 import sys, os, glob
 import numpy as np
@@ -26,5 +26,5 @@ for f in sorted(glob.glob(os.path.join(RAW, 'music_*.mp3'))):
     y *= min(10 ** (-15 / 20) / loud, 10 ** (-1.5 / 20) / np.abs(y).max())
     name = os.path.basename(f)
     aud.Sound.buffer(np.ascontiguousarray(y.astype(np.float32)), SR).write(os.path.join(OUT, name), rate=SR, channels=aud.CHANNELS_STEREO,
-        format=aud.FORMAT_FLOAT32, container=aud.CONTAINER_MP3, codec=aud.CODEC_MP3, bitrate=160000)
+        format=aud.FORMAT_FLOAT32, container=aud.CONTAINER_MP3, codec=aud.CODEC_MP3, bitrate=112000)
     print('LOOPED', name, f'{len(y) / SR:.1f}s', f'peak {20 * np.log10(np.abs(y).max()):.1f} dB')

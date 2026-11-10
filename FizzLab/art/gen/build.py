@@ -49,15 +49,15 @@ if on('bg'):
     top = 70
     b = b.crop((0, top, b.width, top + h)).resize((1920, 1170), Image.LANCZOS)
     save(b, 'bg/lab-plate.jpg', q=88)
-    # wide and tall screens: the plate mirrored around itself (3x3), darker and softer, at half size
-    s = b.resize((960, 585), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.2))
+    # wide and tall screens: the plate mirrored around itself (3x3), darker and softer, at a third of the size (it is only seen blurred at the screen edges)
+    s = b.resize((640, 390), Image.LANCZOS).filter(ImageFilter.GaussianBlur(0.8))
     s = ImageEnhance.Brightness(s).enhance(0.72)
     fx, fy = s.transpose(Image.FLIP_LEFT_RIGHT), s.transpose(Image.FLIP_TOP_BOTTOM)
     fxy = fx.transpose(Image.FLIP_TOP_BOTTOM)
-    w = Image.new('RGB', (960 * 3, 585 * 3))
+    w = Image.new('RGB', (640 * 3, 390 * 3))
     for j, row in enumerate([(fxy, fy, fxy), (fx, s, fx), (fxy, fy, fxy)]):
         for i, t in enumerate(row):
-            w.paste(t, (i * 960, j * 585))
+            w.paste(t, (i * 640, j * 390))
     save(w, 'bg/lab-wide.jpg', q=78)
     # phone plate: #bgP is 780x1510
     p = src('bg_port.png').convert('RGB')
@@ -243,12 +243,44 @@ if on('store'):
     out(b.crop((0, 80, 1536, 80 + 864)).resize((1920, 1080), Image.LANCZOS), 'background-16x9.png')
     p = src('bg_port.png').convert('RGB')
     out(p.crop((0, 83, 1024, 83 + 1370)).resize((1224, 1638), Image.LANCZOS), 'background-3x4.png')
+    # foreground layer for the Studio tile editor: the character with a few key symbols and NO wording
+    # (the editor adds the title itself; the tile rules forbid extra text in the artwork)
     fg = Image.new('RGBA', (1400, 1400), (0, 0, 0, 0))
+    sheet_hi = split(clean(src('sym_high.png').convert('RGBA')), 2)
+    orbs = split(clean(src('sym_orbs.png').convert('RGBA')), 2)
+    for im, size, pos in ((sheet_hi[4], 430, (40, 900)), (orbs[4], 400, (960, 120)), (sheet_hi[0], 360, (60, 180)), (sheet_hi[3], 330, (1030, 980))):
+        im = im.copy(); im.thumbnail((size, size), Image.LANCZOS)
+        fg.alpha_composite(im, pos)
     doc = Image.open(os.path.join(OUT, 'char', 'scientist.webp')).convert('RGBA')
-    doc.thumbnail((840, 840), Image.LANCZOS)
-    fg.alpha_composite(doc, ((1400 - doc.width) // 2 + 120, 1400 - doc.height - 30))
-    logo = clean(src('logo.png').convert('RGBA'))
-    logo = logo.crop(logo.getbbox())
-    logo.thumbnail((660, 660), Image.LANCZOS)
-    fg.alpha_composite(logo, ((1400 - logo.width) // 2 - 60, 20))
+    doc = doc.resize((round(doc.width * 1300 / doc.height), 1300), Image.LANCZOS)
+    fg.alpha_composite(doc, ((1400 - doc.width) // 2, 70))
     out(fg, 'foreground.png')
+
+if on('controls'):
+    # control bar pieces: painted spin button, bar plate, small button plate and the buy-feature badge
+    sp = clean(src('spinbtn.png').convert('RGBA'))
+    sp = sp.crop(bbox_solid(sp))
+    save(fit_square(sp, 320, 1.0), 'ui/spin.webp', q=92)
+    parts = split(clean(src('ui_top.png').convert('RGBA')), 3)
+    both, port, badge = parts[0], parts[1], parts[2]
+    a = np.asarray(both)[:, :, 3] > 120
+    gap = [y for y in range(60, 300) if a[y].sum() < both.width * 0.2]
+    rows = np.nonzero(a.sum(1) > both.width * 0.6)[0]
+    sy0 = min(y for y in rows if y > gap[-1])
+    sign = both.crop((0, sy0 - 26, both.width, both.height))
+    sign = sign.crop(bbox_solid(sign))
+
+    def window(im):
+        d = np.asarray(im).astype(int)
+        w = (d[:, :, 3] > 200) & (d[:, :, 0] < 120) & (d[:, :, 1] < 70) & (d[:, :, 2] > 40)
+        ys, xs = np.nonzero(w.sum(1) > im.width * .3)[0], np.nonzero(w.sum(0) > im.height * .3)[0]
+        return xs[0], ys[0], xs[-1] + 1, ys[-1] + 1
+
+    sw = window(sign)
+    k = 0.3                                          # slim brass rim around the 720 x 66 bar
+    save(nine(sign, sw, (1440, 132), (round(sw[0] * k), round(sw[1] * k), 1440 - round((sign.width - sw[2]) * k), 132 - round((sign.height - sw[3]) * k))), 'ui/bar.webp', q=92)
+    bw = window(badge)
+    k = 0.2
+    save(nine(badge, bw, (120, 120), (round(bw[0] * k), round(bw[1] * k), 120 - round((badge.width - bw[2]) * k), 120 - round((badge.height - bw[3]) * k))), 'ui/btn.webp', q=92)
+    c = port.width // 2
+    save(port.crop((c - port.height // 2, 0, c + port.height // 2, port.height)).resize((360, 360), Image.LANCZOS), 'ui/buy-badge.webp', q=92)

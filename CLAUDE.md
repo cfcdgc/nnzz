@@ -71,6 +71,19 @@ Kullanıcı kararı: Blender/kod görselleri hâlâ "düşük kaliteli varlık" 
   - **AsteraWorks açılışı siyah-beyaz** (stil bloğunun sonunda). **Mağaza kapakları** yeni sanatla: `build.py store`.
   - `qa/browser-validation.json` yenilendi, `npm run release` → `release/v0.8.0/`.
 
+- **Stake hakem kılavuzu (10 Kasım 2026'da okundu, `studio.engine.io/docs/approval-guidelines/*`; sayfalar JS ile çizilir,
+  tarayıcıyla okunur; 51 maddelik asıl liste girişli Studio'da):** 3 hakem 0–3★ (üçte bir adımla), toplam ≥6/9 yayın,
+  **yalnızca 3★ New Releases/Slots'a girer**. Düşük puan nedenleri: sığ oynanış, "jenerik AI varlıkları" (standart font,
+  gradyan, emoji, kenarlık efekti), tutarsız görsel stil ve kötü animasyon, bonus eksikliği. 3★ ölçütleri: farklı
+  cihazlarda düzgün, takılmayan/kaliteli ses, **küçük paket (uzun yükleme kötü)**, temiz ve tutarlı sanat/animasyon.
+  Hakemler geri bildirim vermez; ret sonrası konu 3 gün kilitli. Kutucuk kuralları: parlak arka plan, ön plan öznesi
+  büyük, **görselde ek yazı/çarpan yok** (başlığı editör ekler). Matematik sayfası: özet istatistikler "yanıltıcı olmamalı".
+  - Buna göre yapılanlar: kontrol barı, spin, küçük düğmeler ve Buy Feature rozeti boyandı (`build.py controls`);
+    kullanılmayan 38 eski görsel `git rm` ile çıkarıldı, kalan PNG'ler webp, geniş arka plan küçültüldü, müzik 112 kbps,
+    telefon arka planı `loading="lazy"`: oyun klasörü 18 MB → 8,4 MB, ilk oturum yükü 7,1 MB → 5,6 MB.
+    Kutucuk ön planı yazısız (bilim insanı + semboller). Risk sınırları yerelde hesaplandı, hepsi içinde
+    (P≥5.000× en çok %3,04 / sınır %5; P≥10.000× %0,68 / %1; CVaR/bahis en çok 634 / 700; ETL>40× en çok 0,76 / 0,9).
+
 ### ★★ 18 Ekim 2026: görsel ve ses yenilemesi (bu bölüm aşağıdakilerden de günceldir)
 
 Stake değerlendirmesi **3,7/9** ile reddetti: "düşük kaliteli varlıklar ×3, kötü animasyonlar ×2". Hakemin notu:
