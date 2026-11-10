@@ -44,6 +44,16 @@ Kullanıcı kararı: Blender/kod görselleri hâlâ "düşük kaliteli varlık" 
   (yüksek tonları bozuyordu), artık yalnızca düz kazanç. 12 temel sesin iki yedek çekimi `qa/sfx-takes/b|c`, dinleme sayfası
   `qa/sfx-dinle.html`. ElevenLabs anahtarı `C:/Users/cifci/bobrek/tools/elevenlabs/.env.txt` içinden ortam değişkenine okunur.
 
+- **Ses karışımı (10 Kasım 2026, kullanıcı: "müzik, bonus düşme ve heyecan sesi yok gibi, patlama kötü, kazançta para sayma sesi olsun"):**
+  sesler çalıyordu ama müziğin altında kalıyordu. Müzik `MUSIC_LEVEL .42` ile kısıldı; `duck(sn, oran)` büyük anlarda
+  (gerilim, bonus inişi, tetikleme, büyük kazanç, para sayımı) müziği kısar. Mastering hedefleri ~5 dB yükseldi, temiz
+  ileri-bakışlı sınırlayıcı (en fazla 8 dB). Yeni sesler: `coins_count` (kazanç sayarken döngü, `sfx.countOn/countOff`),
+  `payout_end` (sayım bitince kasa sesi); `burst`, `scatter`, `antic` yeniden üretildi; her patlayan sembol ses verir.
+- **Çarpan animasyonu:** tek orb'da ortadaki ikinci "×N" damgası kaldırıldı (kullanıcı "iki kere giriyor" dedi); damga
+  yalnızca birden çok orb ya da taşınan Lab çarpanı varken toplamı gösterir.
+- **Fizz Rail (free spin görünümü):** her aşamanın sıvısı kendi renginde (yeşil/mavi/mor/kırmızı/altın, `.sg0..4`), boyanmış
+  baloncuklar, büyük etiketler, +FS ödülleri pirinç lomboz; `index.html` stilinin sonundaki blok.
+
 ### ★★ 18 Ekim 2026: görsel ve ses yenilemesi (bu bölüm aşağıdakilerden de günceldir)
 
 Stake değerlendirmesi **3,7/9** ile reddetti: "düşük kaliteli varlıklar ×3, kötü animasyonlar ×2". Hakemin notu:

@@ -12,10 +12,10 @@ RAW, OUT, ONLY = os.path.abspath(argv[0]), os.path.abspath(argv[1]), argv[2:]
 os.makedirs(OUT, exist_ok=True)
 
 # loudest-0.3 s RMS target per role (dBFS); the game's own per-sound volumes sit on top of this
-LEVEL = {'ui': -22, 'tick': -24, 'hit': -19, 'event': -17, 'big': -15}
+LEVEL = {'ui': -20, 'tick': -19, 'hit': -14, 'event': -13, 'big': -11}
 ROLE = {
     'ui_click': 'ui', 'panel': 'ui', 'spin_start': 'ui',
-    'coin_tick': 'tick',
+    'coin_tick': 'tick', 'coins_count': 'event', 'payout_end': 'big', 'scatter': 'big', 'antic': 'big',
     'land': 'hit', 'heavy_land': 'hit', 'burst': 'hit', 'orb_absorb': 'hit',
     'mult_stamp': 'big', 'bonus_trigger': 'big', 'bonus_total': 'big', 'big_win': 'big', 'max_ignite': 'big',
     'stage_up': 'big', 'studio_sting': 'big',
@@ -52,9 +52,18 @@ def master(x, rms_db):
     c = np.concatenate([[0], np.cumsum(p)])
     rms = np.sqrt(((c[w:] - c[:-w]) / w).max()) + 1e-12
     ceil = 10 ** (-2 / 20)        # -2 dBFS: MP3 encoding can overshoot a -1 dB limit
-    # purely linear gain: a sharp sound that cannot reach its loudness target without clipping simply stays quieter.
-    # (An earlier version pushed peaks through a tanh limiter; that bent every loud tone and sounded harsh.)
-    x *= min(10 ** (rms_db / 20) / rms, ceil / (np.abs(x).max() + 1e-12))
+    x *= 10 ** (rms_db / 20) / rms
+    # look-ahead peak limiter: the gain dips smoothly around a peak instead of bending the wave (no tanh, no
+    # clipping), and never by more than 8 dB; a sound that would need more simply stays a little quieter.
+    need = np.minimum(1.0, ceil / (np.abs(x).max(axis=1) + 1e-12))
+    need = np.maximum(need, 10 ** (-8 / 20))
+    la = int(0.004 * SR)
+    pad = np.pad(need, la, mode='edge')
+    env = np.lib.stride_tricks.sliding_window_view(pad, 2 * la + 1).min(axis=1)
+    k = np.hanning(2 * la + 1); k /= k.sum()
+    env = np.convolve(np.pad(env, la, mode='edge'), k, mode='valid')
+    x *= env[:, None]
+    x *= min(1.0, ceil / (np.abs(x).max() + 1e-12))
     return x.astype(np.float32), start / SR
 
 
