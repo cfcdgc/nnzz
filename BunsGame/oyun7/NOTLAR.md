@@ -1,5 +1,24 @@
 # Roll Model (BG7) — çalışma notları
 
+## v1.2.1 (28 Kasım 2026): kit ui-core 0.2.5 (bar BET + tam ekran karartma)
+- Sahibin Mimic Overbite'ta bulduğu iki kit hatası burada da vardı (eski kitte yeni kontroller **50'de 33 FAIL**, `qa/kart/once-kit-0.2.4.log`,
+  kareler `qa/kart/once-*.png`): Fast Lane/One Big Roll/Mystery Ride açıkken BET $1.00; kart açıkken bar şeridi kararmıyordu, kitin `fx`
+  sikkeleri kartın önündeydi.
+- `node tools/kit-kur.js buns --ikinci yok` (ui-core 0.2.5, Buns 3.2.2; elle yazılmadı). Oyun kodu BET'i/karartmayı ezmiyor (bar değeri yazan,
+  kökün üstüne/`body`'ye efekt koyan kod yok; `#sahne` z'siz). Oyun kodu değişmedi; sürüm `1.2.1` (`game/oyun.js`, `tools/ayar.json`).
+  Motor/matematik dokunulmadı (taban std 7,162 yeniden hesaplandı, `engine.js` = `game/engine.js`).
+- `tools/checks.js` iki kalıcı grup (Vampire Teller'dakiyle aynı yöntem): `betmod` (Fast Lane ×2, One Big Roll ×100, Mystery Ride ×330:
+  açıkken BET = taban × maliyet + `is-mode`, spin modunda taban bahisle, bakiye BET kadar düşer, $0,10'da $0.20; kapatınca $1.00) ve `kart`
+  (bonus giriş / bonus toplam / büyük kazanç × 1280×720, 720×1280, 390×844: bar şeridi kartın anına düşüyor, bar altta, hiçbir tuval kartın
+  üstünde değil, ekran görüntüsü çiftinde bar şeridinin kararma oranı üst şeritle aynı: alt 0,45–0,53 / üst 0,47–0,51, açık hücre 0).
+- `dokun` kontrolü (eski) bir koşuda düştü: böcek dokunuşu sayıldı ama 120 ms sonra okunan durum `bosta_0`'dı (sahneHiz=6'da kısa klip bitmiş).
+  Kontrol artık durumu her karede örnekliyor (**karar: ajan**, test düzeltmesi; oyun kodu aynı); 4 tekrar yeşil.
+- Doğrulanan: `checks` tam **195 kontrol, 0 FAIL** (`qa/bak/checks-v121.log`), `ui-olcum buns` **820/820**, `ses-denetim` oyun 165 + arayüz 37 sarı,
+  **kırmızı 0**; `kanit.js` koşulmadı (sahne/anim değişmedi, kapı yeşil). `--kuru` yeşil (13 unused, aynı geliştirme dosyaları) →
+  `release/v1.2.1/` (ön yüz 508 dosya 10,4 MB, matematik 242 MB, mağaza 3,5 MB).
+- Kareler: `orkestra/kanit27/BG7-v121-mystery-bet.jpg` (kapalı $1.00 | açık $330.00), `BG7-v121-bonus-giris.jpg` (giriş kartı üç boyutta,
+  bar dahil bütün ekran kararmış). Doğrulanmayan: gerçek telefon/Safari; kartlar gerçek hızda gözle oynanmadı.
+
 ## v1.2.0 (28 Kasım 2026): sahibin sözleri (Mystery kartı yok, sayım kuruşları)
 
 Kaynak: `orkestra/ORTAK-28kasim-ek.md`. Motor, `math/`, `publish/`, sanat, ses, anim tanımları **değişmedi**. Para 0 $ / 0 kredi.

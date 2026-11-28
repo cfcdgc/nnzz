@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares)
-  const SLUG = 'vampire-teller', AD = 'Vampire Teller', SURUM = '0.2.0';
+  const SLUG = 'vampire-teller', AD = 'Vampire Teller', SURUM = '0.2.1';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? Number(R[id].rtp).toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;

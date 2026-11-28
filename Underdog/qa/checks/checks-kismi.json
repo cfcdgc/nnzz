@@ -2,45 +2,122 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-28T04:23:16.139Z",
-  "sure": 204,
+  "tarih": "2026-11-28T06:23:06.594Z",
+  "sure": 120,
   "tam": false,
   "gruplar": [
-   "mystery"
+   "kart",
+   "bet"
   ],
-  "sayi": 8,
-  "kalan": 0,
+  "sayi": 27,
+  "kalan": 15,
   "hiz": 6
  },
- "mystery: Mystery empty outcome: played in mode \"mystery\", no Mystery card, no mystery hook, no bonus": {
-  "pass": true,
-  "note": "[[\"mystery\"],false,false,false]"
+ "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.389,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
- "mystery: Mystery empty outcome: the board shows the book's BONUS count (2, natural 0-2) and two of them slowed the remaining reels": {
+ "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "[2,true,0]"
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
  },
- "mystery: Mystery → Dinner Bell: the shell's bonus card opens (no Mystery card before it)": {
+ "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.398,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "bonusintro"
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
  },
- "mystery: Mystery → Dinner Bell: 3 BONUS on the board, the card says Dinner Bell, the Mystery card never opened": {
+ "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":37023,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":17223,\"oran\":0.528,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "[3,3,\"Dinner Bell\",false]"
+  "note": "{\"onde\":0,\"n\":104074,\"ornek\":[]}"
  },
- "mystery: Mystery → Dinner Bell: the round ends with the book's total, no mystery hook": {
+ "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.446,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "[3790,false]"
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
  },
- "mystery: Mystery can give the hidden bonus: Off the Leash plays from the Mystery": {
+ "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.44,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": ""
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
  },
- "mystery: Mystery → Off the Leash: 5 BONUS on the opening spin, the round ends with the book's total, no Mystery card": {
+ "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.545,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "[5,120260,false]"
+  "note": "{\"onde\":0,\"n\":158517,\"ornek\":[]}"
  },
- "mystery: no page error": {
+ "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":1,\"acik\":0.9996,\"onde\":0.00013,\"ornek\":[[258,761,172,120],[252,805,64,21]]},\"ust\":{\"n\":6409,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0.00008,\"n\":38289,\"ornek\":[[320,762,147,80],[324,768,141,80],[252,770,145,104]]}"
+ },
+ "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.427,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+ },
+ "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": false,
+  "note": "{\"alt\":{\"n\":15600,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":55699,\"ornek\":[]}"
+ },
+ "kart: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bet: the feature menu has switches (ante, the one-spin buy, Mystery)": {
+  "pass": true,
+  "note": "[\"ante\",\"bite\",\"mystery\"]"
+ },
+ "bet: ante (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$1.00\",\"ante\",\"$1.00\",\"$1.00\",[\"ante:1000000\"],null,\"$1.00\"],\"expected\":[\"$1.00\",\"ante\",\"$3.00\",\"$3.00\",[\"ante:1000000\"],null,\"$1.00\"]}"
+ },
+ "bet: bite (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$1.00\",\"bite\",\"$1.00\",null,[],null,\"$1.00\"],\"expected\":[\"$1.00\",\"bite\",\"$100.00\",null,[],null,\"$1.00\"]}"
+ },
+ "bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$1.00\",\"mystery\",\"$1.00\",\"$1.00\",[\"mystery:1000000\"],null,\"$1.00\"],\"expected\":[\"$1.00\",\"mystery\",\"$300.00\",\"$300.00\",[\"mystery:1000000\"],null,\"$1.00\"]}"
+ },
+ "bet: ante (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$0.20\",\"ante\",\"$0.20\",\"$0.20\",[\"ante:200000\"],null,\"$0.20\"],\"expected\":[\"$0.20\",\"ante\",\"$0.60\",\"$0.60\",[\"ante:200000\"],null,\"$0.20\"]}"
+ },
+ "bet: bite (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$0.20\",\"bite\",\"$0.20\",null,[],null,\"$0.20\"],\"expected\":[\"$0.20\",\"bite\",\"$20.00\",null,[],null,\"$0.20\"]}"
+ },
+ "bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": false,
+  "note": "{\"got\":[\"$0.20\",\"mystery\",\"$0.20\",\"$0.20\",[\"mystery:200000\"],null,\"$0.20\"],\"expected\":[\"$0.20\",\"mystery\",\"$60.00\",\"$60.00\",[\"mystery:200000\"],null,\"$0.20\"]}"
+ },
+ "bet: no page error": {
   "pass": true,
   "note": "0 errors"
  }

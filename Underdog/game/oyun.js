@@ -10,7 +10,7 @@
   'use strict';
   const E = root.UnderdogEngine, PK = root.UNDERDOG_PACK || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'underdog', AD = 'Underdog', SURUM = '0.3.0';
+  const SLUG = 'underdog', AD = 'Underdog', SURUM = '0.3.1';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;

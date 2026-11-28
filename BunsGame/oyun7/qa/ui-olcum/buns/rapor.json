@@ -1,6 +1,6 @@
 {
  "gorunum": "buns",
- "tarih": "2026-11-28T04:38:17.257Z",
+ "tarih": "2026-11-28T07:13:50.108Z",
  "boyutlar": [
   "305x560",
   "320x568",
@@ -11618,8 +11618,8 @@
      "scope": "root",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 12.7,
-     "minFontAt": "bar-buy-state",
+     "minFont": 11.8,
+     "minFontAt": "bar-bet-value",
      "minHit": 44.3,
      "minHitAt": "bar-bet-minus",
      "bar": {
@@ -11701,8 +11701,8 @@
      "scope": "root",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 12.7,
-     "minFontAt": "bar-buy-state",
+     "minFont": 11.8,
+     "minFontAt": "bar-bet-value",
      "minHit": 44.3,
      "minHitAt": "bar-bet-minus",
      "bar": {
@@ -12639,8 +12639,8 @@
      "scope": "root",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 12.7,
-     "minFontAt": "bar-buy-state",
+     "minFont": 11.8,
+     "minFontAt": "bar-bet-value",
      "minHit": 44.3,
      "minHitAt": "bar-bet-minus",
      "bar": {
@@ -13044,8 +13044,8 @@
      "scope": "root",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 19.1,
-     "minFontAt": "bar-buy-state",
+     "minFont": 17.9,
+     "minFontAt": "bar-bet-value",
      "minHit": 66.4,
      "minHitAt": "bar-menu",
      "bar": {
@@ -13127,8 +13127,8 @@
      "scope": "root",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 19.1,
-     "minFontAt": "bar-buy-state",
+     "minFont": 17.9,
+     "minFontAt": "bar-bet-value",
      "minHit": 66.4,
      "minHitAt": "bar-menu",
      "bar": {
@@ -14065,8 +14065,8 @@
      "scope": "root",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 19.1,
-     "minFontAt": "bar-buy-state",
+     "minFont": 17.9,
+     "minFontAt": "bar-bet-value",
      "minHit": 66.4,
      "minHitAt": "bar-menu",
      "bar": {

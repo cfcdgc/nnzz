@@ -360,3 +360,20 @@ Brif: `orkestra/ORTAK-28kasim-ek.md` (bağlayıcı). Commit, Studio, sahibe soru
 
 ### Harcama
 Görsel **0 $**, ses **0 kredi**.
+
+## v0.3.1 (28 Kasım 2026): kit ui-core 0.2.5 (sahibin Mimic Overbite'ta bulduğu iki hata, burada da vardı)
+- Hatalar: (1) aç/kapa mod (Dog Whistle 3×, One Big Bite 100×, Mystery Bone 300×) açıkken bar BET taban bahsi yazıyordu; (2) bonus giriş/toplam ve
+  büyük kazanç kartında bar şeridi karartılmıyordu. Kök kitte: `node tools/kit-kur.js aw --ikinci yok` → ui-core **0.2.5** + AW 3.2.2.
+- Oyun tarafı: BET'i ya da karartmayı ezen kod yok; sahne tek tuvalde kökün altında (`#sahne` z'siz). Bar arkasındaki bazalt kaide sahne zemini, değişmedi.
+- `checks.js` yeni gruplar (`tools/checks.js bet kart`, Mimic Overbite v0.2.1 ile aynı kod): `bet` her aç/kapa modda iki taban bahiste (1,00 / 0,20)
+  BET = taban × maliyet, spinden sonra aynı, istek taban bahisle, kapatınca taban; `kart` bonus giriş / bonus toplam / büyük kazanç × 1280×720,
+  720×1280, 390×844: dondurulmuş sahnede kartlı/kartsız piksel oranı, bar şeridi üst bantla aynı karartılmış, kart dışında daha parlak piksel yok,
+  kitin `fx` tuvali açık anın içinde ve kartın altında, kökün üstünde oyun öğesi yok.
+- Önce/sonra: kit 0.2.4 ile 27 kontrolde **15 FAIL** (şerit oranı 1,00 / üst 0,39–0,55; BET $1.00) (`qa/v031-once-kart.log`); 0.2.5 ile şerit 0,41–0,56,
+  üst 0,39–0,54, açık piksel 0–%0,02, BET $3.00 / $100.00 / $300.00 (0,20'de $0.60 / $20.00 / $60.00).
+- Sürüm **0.3.1** (`tools/ayar.json`, `oyun.js` `SURUM`, `package.json`). Motor/matematik dokunulmadı (`engine.js` == `game/engine.js`; paket
+  matematiği v0.3.0 ile 13 dosya SHA-256 aynı).
+- Testler: `checks.js` tam **169 kontrol, 0 FAIL** (`qa/v031/checks.log`), `ui-olcum aw` **820/820**, `kanit.js` **6/6** (boşta 3,9 sn durağan blok bar
+  dışı %8,4), ses oyun + UI sarı, **kırmızı 0**. `package-release.py --kuru` yeşil, sonra `release/v0.3.1/` (ön yüz 503 dosya 8,4 MB; matematik 13 dosya; mağaza 6).
+- Kareler: `orkestra/kanit27/AW17-v031-mystery-bet.jpg`, `AW17-v031-bonus-giris.jpg`.
+- Doğrulanmayan: gerçek telefon/Studio; kitin `fx` parçacıklarının kartın arkasında kalması yalnız DOM sırasıyla.

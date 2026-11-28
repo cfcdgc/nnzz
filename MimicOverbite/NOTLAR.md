@@ -46,3 +46,22 @@ taban kirişi 21 px · çerçeve ekranda 0…596, bar 603'te başlar (7 px nefes
 - Boşta hareket payı 3★ medyanından yüksek (olcum: ekranın %43'ü hareketli; Uppercut medyanı %3,5): şefin "4 sn durağan ≤ %12"
   şartı için meşale titreşimi, sis, toz eklendi. İki ölçü birbirine ters düşüyor; seçilen şefin şartı.
 - Kapak %80 yassı (göz delikleri basık elips): kod çizimi; sanat yeniden üretilmedi (görsel harcama 0 $).
+
+## v0.2.1 (28 Kasım 2026): kit ui-core 0.2.5 (sahibin iki hatası)
+- Hatalar: (1) Mystery Chest açıkken bar BET $1.00 yazıyordu (gerçek spin $300.00); (2) bonus giriş/toplam kartı açılınca bar şeridi
+  karartılmıyordu (altta renk farkı), sikkeler kartın önünden geçiyor gibiydi. Kök ikisinde de kitte; `node tools/kit-kur.js aw --ikinci yok` → ui-core **0.2.5**.
+- Oyun tarafı: BET'i ya da karartmayı ezen kod yok; sahne tek tuvalde kökün altında (`#sahne` z'siz). Alt zemin bandı (`zeminKoyu`) sahne
+  zemini olarak kaldı, yorumu güncellendi (karar: ajan: v0.2.0 görünümü ve boşta ölçüsü bu banda bağlı; kart altında artık kit karartıyor).
+- `checks.js` yeni gruplar (`tools/checks.js bet kart`): `bet`: her aç/kapa mod (ante 3×, Gold Crown 100×, Mystery 300×) iki taban bahiste
+  (1,00 ve 0,20) BET açılınca taban × maliyet, spinden sonra aynı, oyun isteği taban bahisle, kapatınca taban. `kart`: bonus giriş, bonus toplam,
+  büyük kazanç kartı × 1280×720, 720×1280, 390×844; sahne karesi dondurulur, kartlı ve kartsız (an + `::after` karartması gizli) iki kare
+  karşılaştırılır: bar şeridinin karartma oranı üstündeki bantla aynı (fark ≤ 0,12), şeritte karartılmamış piksel ≤ %3, kart dışında kartlıyken
+  daha parlak piksel yok (sahne efektleri karartmanın altında); DOM: kitin `fx` tuvali açık anın içinde ve kartın altında, kökün üstünde oyun öğesi yok.
+- Önce/sonra: kit 0.2.4 ile aynı gruplar 27 kontrolde **15 FAIL** (şerit oranı 1,00 / üst bant 0,40; BET $1.00) (`qa/v021-once-kart.log`);
+  0.2.5 ile şerit 0,42–0,57 / üst 0,40–0,54, açık piksel 0–%0,03, BET $3.00 / $100.00 / $300.00 (0,20'de $0.60 / $20.00 / $60.00).
+- Testler: `checks.js` tam **155 kontrol, 0 FAIL** (`qa/v021/checks.log`), `ui-olcum aw` **820/820**, `kanit.js` **6/6** (boşta 3,9 sn durağan
+  blok bar dışı %7,3), ses denetimi oyun + UI sarı, **kırmızı 0**. Paket `--kuru` yeşil, sonra `release/v0.2.1/` (ön yüz 439 dosya 8,3 MB;
+  matematik 13 dosya v0.2.0 ile SHA-256 bayt bayt aynı; motor/matematik dokunulmadı).
+- Kareler: `orkestra/kanit27/AW21-v021-mystery-bet.jpg` (taban $1.00 / Mystery açık $300.00 / kapalı $1.00, bar 1:1),
+  `AW21-v021-bonus-giris.jpg` (bonus kartı üç boyutta; bar şeridi kartın karartmasının altında).
+- Doğrulanmayan: gerçek telefon/Studio; kitin `fx` parçacıklarının kartın arkasından geçişi yalnız DOM sırasıyla (piksel ölçümü fx'i gizler).

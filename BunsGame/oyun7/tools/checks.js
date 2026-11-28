@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Behaviour checks of the game on its mock RGS, on the REAL stage, in fast mode (hizli=1, giris=0, mute=1, sahneHiz=6).
      node tools/checks.js [group ...] [--port 8682] [--yavas]
-   Groups: kurulum ses acilis tur altsent sayim beklenti bonus skip slam turbo otomatik alim roll mystery ante replay social buyuk kademe kurallar dokun maks boyut dikey maskot hata temizlik
+   Groups: kurulum ses acilis tur altsent sayim beklenti bonus skip slam turbo otomatik alim roll mystery ante replay social buyuk betmod kart kademe kurallar dokun maks boyut dikey maskot hata temizlik
    Rounds are never searched by spinning: the engine finds an id with the wanted shape, the mock RGS is told to deal it.
    Output: qa/checks/checks.json (+ ozet.txt); exit code 1 when a check failed. tools/package-release.py refuses to build
    without a full green run that is newer than the game's files. One headless browser (kits/tools/cdp.js).            */
@@ -84,6 +84,83 @@ function sonTahta(b) {
   return t;
 }
 const satinAl = async (id) => { await tikla('bar-buy'); await tiklaSec('[data-ui="buy-item"][data-id="' + id + '"] [data-ui="buy-item-action"]'); await tikla('confirm-ok'); await sleep(200); };
+
+const PARA = atomik => '$' + para(atomik, true);
+// ---------- ui-core 0.2.5 (owner, 28 Nov 2026): the cards dim the WHOLE screen (the bar strip too) and nothing of the
+// stage or of the particles passes in front of a card. Measured on real screenshots: the same frame is shot with the card
+// open (A) and with the card's moment hidden for two frames (B); the dim factor A/B of the bar strip must match the dim
+// factor of the strip just above it (an undimmed strip would read ~1.0 against ~0.4).
+const zlib = require('zlib');
+function pngOku(file) {
+  const b = fs.readFileSync(file); let o = 8, w = 0, h = 0, ct = 0, idat = [];
+  while (o < b.length) { const n = b.readUInt32BE(o), tip = b.toString('ascii', o + 4, o + 8), d = b.subarray(o + 8, o + 8 + n);
+    if (tip === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); ct = d[9]; if (d[8] !== 8 || d[12]) throw new Error('png: only 8-bit, non-interlaced'); }
+    else if (tip === 'IDAT') idat.push(d); else if (tip === 'IEND') break; o += 12 + n; }
+  const bpp = ct === 6 ? 4 : ct === 2 ? 3 : 0; if (!bpp) throw new Error('png: colour type ' + ct);
+  const raw = zlib.inflateSync(Buffer.concat(idat)), st = w * bpp, px = Buffer.alloc(w * h * bpp);
+  for (let y = 0; y < h; y++) { const f = raw[y * (st + 1)], s = y * (st + 1) + 1, r = y * st;
+    for (let x = 0; x < st; x++) { const a = x >= bpp ? px[r + x - bpp] : 0, u = y ? px[r - st + x] : 0, c = x >= bpp && y ? px[r - st + x - bpp] : 0, v = raw[s + x];
+      let p; if (f === 0) p = v; else if (f === 1) p = v + a; else if (f === 2) p = v + u; else if (f === 3) p = v + ((a + u) >> 1); else { const q = a + u - c, pa = Math.abs(q - a), pb = Math.abs(q - u), pc = Math.abs(q - c); p = v + (pa <= pb && pa <= pc ? a : pb <= pc ? u : c); }
+      px[r + x] = p & 255; } }
+  return { w, h, L: (x, y) => { const i = (y * w + x) * bpp; return 0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2]; } };
+}
+// in the page: paint order of two elements (> 0: a paints over b), from the stacking contexts on the way to their common ancestor
+const BOYA = `window.__boya = (a, b) => {
+  const yol = e => { const L = []; for (let x = e; x && x.nodeType === 1; x = x.parentElement) L.unshift(x); return L; };
+  const baglam = e => { const c = getComputedStyle(e); return (c.position !== 'static' && c.zIndex !== 'auto') || c.position === 'fixed' || c.position === 'sticky' || +c.opacity < 1 || c.transform !== 'none' || c.filter !== 'none' || c.isolation === 'isolate' || c.mixBlendMode !== 'normal'; };
+  const z = (L, i) => { for (let k = i; k < L.length; k++) if (baglam(L[k])) { const v = parseInt(getComputedStyle(L[k]).zIndex, 10); return isNaN(v) ? 0 : v; } return getComputedStyle(L[i]).position !== 'static' ? 0 : -0.5; };
+  const A = yol(a), B = yol(b); let i = 0; while (i < A.length && i < B.length && A[i] === B[i]) i++;
+  if (i === A.length) return -1; if (i === B.length) return 1;
+  const za = z(A, i), zb = z(B, i); if (za !== zb) return za - zb;
+  return A[i].compareDocumentPosition(B[i]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1; };`;
+// one open card, measured at the current size: { katman, alan, oran, dosya }
+async function kartOlc(ad, kare) {
+  await p.eval(BOYA);
+  const k = await J(`(() => { const m = document.querySelector('[data-ui="${ad}"]'), bar = document.querySelector('[data-ui="bar"]'), W = innerWidth, H = innerHeight;
+    if (!m || m.hidden) return { yok: true };
+    const zb = parseFloat(getComputedStyle(document.querySelector('[data-ui="root"]')).getPropertyValue('--ui-zone-b')) || 0;
+    const icerik = [...m.children].filter(c => !c.hasAttribute('data-ui-deco') && c.dataset.ui !== 'fx');
+    const kutu = icerik.map(c => c.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0).map(r => [r.left, r.top, r.right, r.bottom].map(Math.round));
+    const tuvaller = [...document.querySelectorAll('canvas')].map(c => ({ ad: c.dataset.ui || c.className || 'canvas', icte: m.contains(c),
+      ustte: m.contains(c) ? icerik.filter(x => !x.contains(c)).some(x => __boya(c, x) > 0) : __boya(c, m) > 0 }));
+    // hit test over the bar strip: every point must land on the card's moment (its dim), none on the bar
+    const br = bar.getBoundingClientRect(), y0 = Math.max(0, Math.min(H - 8, Math.round(Math.min(br.top, H - zb)))), delik = [];
+    for (let y = y0 + 1; y < H; y += Math.max(3, Math.round((H - y0) / 6))) for (let x = 1; x < W; x += Math.max(4, Math.round(W / 40))) { const e = document.elementFromPoint(x, y); if (!e || !m.contains(e)) delik.push([x, y, e ? (e.dataset.ui || e.tagName) : null]); }
+    return { W, H, zb, y0, barUstte: __boya(bar, m) > 0, kutu, tuvaller, delik: delik.slice(0, 6), delikSayi: delik.length }; })()`);
+  if (k.yok) return { yok: true };
+  const fa = path.join(process.env.TMP, 'kart-a.png'), fb = path.join(process.env.TMP, 'kart-b.png');
+  // the frame as the player sees it (kept as evidence), then A and B with the card's particles hidden in both (they fly over the
+  // dim on purpose: the card's own celebration) so that the two shots differ by the dim only
+  if (kare) await p.shot(kare);
+  const iki = `new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => r(true))))`;
+  // the stage is held on one frame for the pair (its coin rain behind the dim would otherwise move between the shots)
+  await p.eval(`(Sahne.app.__render = Sahne.app.render, Sahne.app.render = () => {}, document.querySelector('[data-ui="fx"]').style.visibility = 'hidden', ${iki})`);
+  await p.shot(fa);
+  await p.eval(`(document.querySelector('[data-ui="${ad}"]').style.visibility = 'hidden', ${iki})`);
+  await p.shot(fb);
+  await p.eval(`(document.querySelector('[data-ui="${ad}"]').style.visibility = '', document.querySelector('[data-ui="fx"]').style.visibility = '', Sahne.app.render = Sahne.app.__render, true)`);
+  const A_ = pngOku(fa), B_ = pngOku(fb), sx = A_.w / k.W, sy = A_.h / k.H;
+  const icinde = (x, y) => k.kutu.some(r => x >= r[0] - 6 && x <= r[2] + 6 && y >= r[1] - 6 && y <= r[3] + 6);
+  // cells of 16 x 8 css px: dim factor A/B per cell (cells too dark in B to read, or under the card's own content, skipped)
+  const bant = k.H - k.y0, alt0 = k.H - bant, ust0 = Math.max(0, alt0 - Math.min(bant, 90));
+  const hucre = (y0, y1) => { const out = []; for (let y = y0; y + 4 <= y1; y += 8) for (let x = 0; x + 8 <= k.W; x += 16) {
+    if (icinde(x + 8, y + 4)) continue; let a = 0, b = 0, n = 0;
+    for (let yy = y; yy < Math.min(y1, y + 8); yy += 2) for (let xx = x; xx < Math.min(k.W, x + 16); xx += 2) { const X = Math.min(A_.w - 1, Math.round(xx * sx)), Y = Math.min(A_.h - 1, Math.round(yy * sy)); a += A_.L(X, Y); b += B_.L(X, Y); n++; }
+    if (b / n >= 14) out.push(a / b); } return out.sort((u, v) => u - v); };
+  const med = L => L.length ? L[L.length >> 1] : null, alt = hucre(alt0, k.H), ust = hucre(ust0, alt0);
+  const mAlt = med(alt), mUst = med(ust), esik = (mUst == null ? 0.85 : mUst) + 0.22;
+  const acik = alt.filter(r => r > Math.max(esik, 0.9)).length;
+  return { katman: k, bant, oran: { alt: mAlt && +mAlt.toFixed(3), ust: mUst && +mUst.toFixed(3), hucre: alt.length, acik } };
+}
+// the verdicts for one card at one size
+function kartYargi(ad, boy, r) {
+  if (r.yok) { ok(ad + ' ' + boy + ': the card is open', false, 'not open'); return; }
+  const k = r.katman, o = r.oran;
+  ok(ad + ' ' + boy + ': the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)', !k.barUstte && k.delikSayi === 0, { bar: k.barUstte, delik: k.delik, zb: k.zb });
+  ok(ad + ' ' + boy + ': no canvas (stage, particles) paints over the card or outside its dim', k.tuvaller.every(c => !c.ustte), k.tuvaller);
+  ok(ad + ' ' + boy + ': screenshot: the bar strip is dimmed like the strip above it (no undimmed band)', o.alt != null && o.ust != null && o.alt <= 0.85 && Math.abs(o.alt - o.ust) <= 0.15 && o.acik <= Math.max(1, Math.round(o.hucre * 0.03)), Object.assign({ bant: r.bant }, o));
+}
+const KART_BOY = [[1280, 720], [720, 1280], [390, 844]];
 
 const GRUPLAR = {
   // ---- no browser: files, copies, rules ----
@@ -429,12 +506,69 @@ const GRUPLAR = {
     yeni(); await ac(); await sleep(400);
     const nokta = async () => J(`(() => { const b = SahneOyun.maskotKutu(), c = Sahne.app.renderer.canvas.getBoundingClientRect(); return { x: c.left + b.x + b.w * 0.5, y: c.top + b.y + b.h * 0.55 }; })()`);
     const bas = async (x, y) => p.eval(`(() => { const e = document.elementFromPoint(${x}, ${y}); e.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: ${x}, clientY: ${y}, pointerType: 'touch' })); return e.tagName + '.' + (e.className || ''); })()`);
-    const n = await nokta(), hedef = await bas(n.x, n.y); await sleep(120);
-    const s = (await sahne()).oyun;
-    ok('a tap on the beetle plays its tap reaction (dokun), whatever DOM element lies over the canvas', s.sayac.dokun === 1 && /^dokun/.test(s.maskot), { hedef, dokun: s.sayac.dokun, maskot: s.maskot });
+    // the mascot's state is sampled every frame from before the tap: at sahneHiz=6 the short tap clip can be over before one read
+    await p.eval(`window.__mk = []; (function iz() { const m = Sahne.test.durum().oyun.maskot; if (window.__mk[window.__mk.length - 1] !== m) window.__mk.push(m); if (window.__mk.length < 40) requestAnimationFrame(iz); })()`);
+    const n = await nokta(), hedef = await bas(n.x, n.y); await sleep(300);
+    const s = (await sahne()).oyun, mk = await J('window.__mk');
+    ok('a tap on the beetle plays its tap reaction (dokun), whatever DOM element lies over the canvas', s.sayac.dokun === 1 && mk.some(m => /^dokun/.test(m)), { hedef, dokun: s.sayac.dokun, maskot: mk });
     await bas(20, 20); await sleep(120);
     t('a tap away from the beetle does nothing', (await sahne()).oyun.sayac.dokun, 1);
     hataYok();
+  },
+
+  // ui-core 0.2.5 (owner, 28 Nov 2026): while an on/off mode is on, BET in the bar is what one spin really costs
+  // (base bet x the mode's cost, what the balance drops by); switched off it is the base bet again
+  async betmod() {
+    const ADLAR = { ante: E.MODES.ante.label, roll: E.MODES.roll.label, mystery: E.MODES.mystery.label }, kayipA = ID.anteKayip, snackId = ID.roll;
+    yeni({ force: { base: ID.kayip, ante: kayipA, roll: snackId }, balance: 10000 * S }); await ac();
+    const bet = () => metin('bar-bet-value'), ac_ = async m => { await p.eval(`${K}.ozellik('${m}')`); await sleep(200); await tikla('confirm-ok'); await sleep(150); await p.eval(`${K}.ui.closeAll()`); await sleep(100); };
+    t('base: BET is the base bet', await bet(), '$1.00');
+    for (const m of ['ante', 'roll', 'mystery']) {
+      const c = E.MODES[m].cost;
+      await ac_(m);
+      t(ADLAR[m] + ' on: BET = $1.00 x ' + c, [(await durum()).feature, await bet(), await p.eval(`document.querySelector('[data-ui="bar-bet"]').classList.contains('is-mode')`)], [m, PARA(c * S), true]);
+      if (m !== 'mystery') {
+        const b0 = (await durum()).balance; await spin(); const d = await durum(), r = mock.log.filter(l => l.path === '/wallet/play').pop();
+        t(ADLAR[m] + ': the spin is played in its mode at the base bet (the RGS charges x' + c + ') and BET stays on the mode', [r && r.mode, r && r.amount, await bet()], [m, S, PARA(c * S)]);
+        ok(ADLAR[m] + ': the balance dropped by what BET showed (and rose by the win)', d.balance === b0 - c * S + kitap(m, m === 'ante' ? kayipA : snackId).payoutMultiplier * S / 100, { b0, b1: d.balance, cost: c * S });
+      }
+      if (m === 'ante') {
+        const i = (await durum()).levels.indexOf(0.1 * S); await p.eval(`${K}.bahis(${i})`); await sleep(150);
+        t(ADLAR.ante + ' on at a $0.10 bet: BET = $0.10 x ' + c, await bet(), PARA(0.1 * c * S));
+        await p.eval(`${K}.bahis(${(await durum()).levels.indexOf(S)})`); await sleep(150);
+      }
+      await tikla('bar-buy'); await sleep(200); await p.eval(`${K}.ui.closeAll()`);
+      t(ADLAR[m] + ' off (one tap): BET is the base bet again', [(await durum()).feature, await bet(), await p.eval(`document.querySelector('[data-ui="bar-bet"]').classList.contains('is-mode')`)], [null, '$1.00', false]);
+    }
+    hataYok();
+  },
+
+  // ui-core 0.2.5 (owner, 28 Nov 2026): the bonus intro card, the bonus total card and the big win card dim the whole screen
+  // (the bar strip too) and nothing of the stage (coin rain, rays, bats) or of the particles passes in front of them;
+  // at 1280x720, 720x1280 and 390x844. Frames of 1280x720 go to qa/kart/.
+  async kart() {
+    fs.mkdirSync(path.join(QA, 'kart'), { recursive: true });
+    for (const [w, h] of KART_BOY) {
+      const boy = w + 'x' + h;
+      await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000);
+      // a bonus round: intro card, then the total card
+      yeni({ force: { base: ID.bonus } }); await ac(); await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(300);
+      await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+      ok(boy + ': bonus intro card open', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 30000)); await sleep(500);
+      kartYargi('bonus intro', boy, await kartOlc('bonusintro', w === 1280 ? path.join(QA, 'kart', 'bonusintro-' + boy + '.png') : null));
+      await p.eval(`${K}.eylem('continue', { of: 'bonusintro' })`);
+      ok(boy + ': bonus total card open', await kadar(`${K}.durum().bekleyen === 'bonustotal' && ${K}.ui.isOpen('bonustotal')`, 60000)); await sleep(700);
+      kartYargi('bonus total', boy, await kartOlc('bonustotal', w === 1280 ? path.join(QA, 'kart', 'bonustotal-' + boy + '.png') : null));
+      await p.eval('window.__tut = false'); await bosta();
+      // a big win (real speed: the stage's celebration runs behind the card)
+      yeni({ force: { base: ID.buyuk } }); await ac({ hizli: 0 }); await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(300);
+      await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+      ok(boy + ': big win card open with the stage celebrating behind it', await kadar(`${K}.ui.isOpen('bigwin') && SahneOyun && Sahne.test.durum().oyun.kutlama === true`, 30000)); await sleep(900);
+      kartYargi('big win', boy, await kartOlc('bigwin', w === 1280 ? path.join(QA, 'kart', 'bigwin-' + boy + '.png') : null));
+      await p.eval('window.__tut = false'); await bosta();
+      hataYok();
+    }
+    await p.size(1280, 720, false);
   },
 
   async maks() {

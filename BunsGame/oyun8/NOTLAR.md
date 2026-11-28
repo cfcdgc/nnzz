@@ -3,6 +3,25 @@
 Matematik: `math/MATEMATIK.md` (dokunulmadı). Sanat: `art/out/LISTE.md`, `art/out/OLCUM.md`. Ses: `ses/SES-NOTLARI.md`, `ses/OLAYLAR.md`.
 Animasyon tanımları: `tools/anim_uret.py` (aşağıda §2). §0 v0.2.0 (28 Kasım 2026), §1–4 birleştirme turu (27 Kasım 2026).
 
+## 00. v0.2.1 (28 Kasım 2026): kit ui-core 0.2.5 (bar BET + tam ekran karartma)
+- Sahibin Mimic Overbite'ta bulduğu iki kit hatası burada da vardı (eski kitte yeni kontroller **50'de 33 FAIL**, `qa/kart/once-kit-0.2.4.log`,
+  kareler `qa/kart/once-*.png`): Night Rate/Snack/Mystery açıkken BET $1.00 yazıyordu; kart açıkken bar şeridi kararmıyordu (oran 1,00 / üst 0,43)
+  ve kitin `fx` sikkeleri kartın önünden geçiyordu.
+- `node tools/kit-kur.js buns --ikinci yok` (ui-core 0.2.5, Buns 3.2.2; elle yazılmadı). Oyunun kendi kodu BET'i ya da karartmayı ezmiyor
+  (oyun.js/sahne-oyun.js/index.html'de bar değeri yazan, kökün üstüne/`body`'ye efekt koyan kod yok; `#sahne` z'siz, kökün altında). Oyun
+  kodu değişmedi; yalnız sürüm `0.2.1` (`game/oyun.js`, `tools/ayar.json`). Arka planın açık camgöbeği karo zemini kart açıkken ekranın
+  geri kalanıyla aynı oranda kararıyor, ayrı bant gibi durmuyor (karede bakıldı): **karar: ajan**, dokunulmadı. Motor/matematik dokunulmadı.
+- `tools/checks.js` iki kalıcı grup: `betmod` (Night Rate ×2, Midnight Snack ×100, Mystery ×250: açıkken BET = taban × maliyet ve `is-mode`,
+  spin modunda ve taban bahisle gidiyor, bakiye BET kadar düşüyor, $0,10'da $0.20; kapatınca $1.00) ve `kart` (bonus giriş, bonus toplam,
+  büyük kazanç × 1280×720, 720×1280, 390×844: bar şeridinin her noktası kartın anına düşüyor, bar altta; hiçbir tuval kartın/karartmanın
+  üstünde değil; ekran görüntüsü çifti (kart açık / an gizli, sahne tek karede tutulur, kitin parçacıkları ikisinde de gizli) ile bar
+  şeridinin kararma oranı üst şeritle aynı: alt 0,45–0,48 / üst 0,42–0,46, açık hücre 0). Sonra `qa/kart/sonra-kit-0.2.5*.log`.
+- Doğrulanan: `checks` tam **175 kontrol, 0 FAIL** (`qa/bak/checks-v021.log`; std 6,774), `ui-olcum buns` **820/820**, `ses-denetim` oyun 122 +
+  arayüz 37 sarı, **kırmızı 0**; `kanit.js` koşulmadı (sahne ve anim tanımları v0.2.0 kanıtından sonra değişmedi, kapı yeşil).
+  `package-release.py --kuru` yeşil (aynı 12 unused) → `release/v0.2.1/` (ön yüz 438 dosya 7,4 MB, matematik 575 MB, mağaza 3,5 MB).
+- Kareler: `orkestra/kanit27/BG22-v021-mystery-bet.jpg` (Mystery kapalı $1.00 | açık $250.00), `BG22-v021-bonus-giris.jpg` (giriş kartı üç
+  boyutta, bar dahil bütün ekran kararmış). Doğrulanmayan: gerçek telefon/Safari; kart ve sesler gerçek hızda kulakla/gözle oynanmadı.
+
 ## 0. v0.2.0 (28 Kasım 2026, sahibin 28 Kasım sözleri; `orkestra/ORTAK-28kasim-ek.md`)
 
 ### Ne yapıldı

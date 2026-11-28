@@ -85,8 +85,15 @@
 
 /* ---------- layers (bottom to top) ---------- */
 .ui [data-ui="jur"] { position: absolute; left: var(--ui-safe); top: var(--ui-safe); z-index: 20; display: flex; gap: .8em; font-size: var(--ui-fs-min); pointer-events: none; }
-.ui .ui-moment { position: absolute; left: 0; right: 0; top: 0; bottom: var(--ui-zone-b); z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center;
+.ui .ui-moment { position: absolute; left: 0; right: 0; top: 0; bottom: var(--ui-zone-b); z-index: 45; display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: var(--ui-safe); pointer-events: auto; text-align: center; }
+/* 0.2.5: a moment (big win, bonus intro/total, Mystery) dims the WHOLE screen evenly: its box stays above the bar (the card
+   is centred there and never meets the bar) and the same dim continues over the bar strip below it; the bar sits under it,
+   dimmed and untouchable. Inside: dim < skin decoration (clipped to the box) < particle canvas < card */
+.ui .ui-moment::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: var(--ui-zone-b); background: inherit; z-index: -1; pointer-events: auto; }
+.ui .ui-moment > [data-ui-deco] { overflow: hidden; }
+.ui .ui-moment > [data-ui="fx"] { z-index: 1; height: calc(100% + var(--ui-zone-b)); }
+.ui .ui-moment > :not([data-ui-deco]):not([data-ui="fx"]) { z-index: 2; }
 .ui [data-ui="fx"] { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 35; pointer-events: none; }
 .ui [data-ui="bar"] { z-index: 40; }
 .ui [data-ui="toast"] { position: absolute; left: var(--ui-safe); right: var(--ui-safe); bottom: calc(var(--ui-zone-b) + var(--ui-gap)); z-index: 50; display: flex; justify-content: center; pointer-events: none; }

@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
-  A.surum = '0.2.4';
+  A.surum = '0.2.5';
   const MINFS = 9;                 // smallest text on screen, CSS px (Engine review + owner)
   const doc = root.document;
 
@@ -436,7 +436,11 @@
       cls('is-muted', st.muted); cls('is-feature', st.feature); cls('is-locked', st.locked); cls('is-replay', st.replay); cls('is-social', T.social); cls('has-win', st.win > 0);
       cls('no-buy', f.buy === false); cls('no-turbo', f.turbo === false); cls('no-auto', f.auto === false);
       num(q('bar-balance-value'), fmt(st.balance), 'bar'); num(q('bar-win-value'), st.win > 0 ? tutar(st.win, st.winExact) : '', 'bar');
-      num(q('bar-total-value'), tutar(st.total || 0, st.totalExact), 'bar'); num(q('bar-bet-value'), fmt(st.bet), 'bar');
+      num(q('bar-total-value'), tutar(st.total || 0, st.totalExact), 'bar');
+      /* 0.2.5: while a sticky mode is on (ante, Mystery, a one-spin buy kept on) BET shows what one spin really costs
+         (base bet x mode cost = st.feature.cost, the same amount the balance drops by); off: the base bet again */
+      const betShown = st.feature && st.feature.cost > 0 ? st.feature.cost : st.bet;
+      const bv = q('bar-bet-value'), bt = fmt(betShown); bv._kisa = kisa(bt); num(bv, bt, 'bar'); q('bar-bet').classList.toggle('is-mode', betShown !== st.bet);
       num(q('bar-fs-value'), st.bonus ? String(st.bonus.left) : '', 'bar');
       const busy = st.spinning || st.auto > 0, spin = q('bar-spin');
       setIcon(spin, busy ? 'stop' : 'spin'); spin.dataset.act = busy ? 'stop' : 'spin'; spin.setAttribute('aria-label', T(busy ? 'aria.stop' : 'aria.spin')); spin.disabled = !!st.locked && !busy;
@@ -466,9 +470,30 @@
     A.duzenSec = pickLayout;
     /* fitText: a text wider than its box first gets the class "is-tight" (a skin may narrow its letters there: AW uses the
        variable font's narrow width, so 1,000,000,000.375 GC keeps a readable size), then the font steps down (never under 9 px) */
+    /* kisa(text): the same amount, exact, in K / M units ("3,000,000.00 GC" -> "3M GC", "$300,000.00" -> "$300K", "1,234,500.00 GC" ->
+       "1.2345M GC"); every digit kept, nothing rounded. Only when shorter. Used by BET (0.2.5) when the per-spin amount of a mode
+       does not fit at the smallest size even in a narrow box (GC 10,000 x 300 at 305x560 / 400x225); the full amount stays in aria-label. */
+    function kisa(t) {
+      const m = /\d[\d,]*(\.\d+)?/.exec(t); if (!m) return t;
+      const parts = m[0].replace(/,/g, '').split('.'), int = parts[0], frac = parts[1] || '';
+      for (const [n, k] of [[6, 'M'], [3, 'K']]) if (int.length > n) {
+        const a = int.slice(0, -n), b = (int.slice(-n) + frac).replace(/0+$/, '');
+        const r = t.slice(0, m.index) + a.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (b ? '.' + b : '') + k + t.slice(m.index + m[0].length);
+        return r.length < t.length ? r : t;
+      }
+      return t;
+    }
     function fitText(e) {
+      if (e._kisaOn) { e._kisaOn = false; const full = e._t; e._t = undefined; num(e, full, 'bar'); }      // back to the full amount, then measure again
       e.style.fontSize = ''; e.classList.remove('is-tight');
       if (!e.offsetParent && e.offsetWidth === 0) return;
+      shrink(e);
+      if (e._kisa && e._kisa !== e._t && e.scrollWidth > e.clientWidth + 1) {
+        const full = e._t; num(e, e._kisa, 'bar'); e._t = full; e.setAttribute('aria-label', full); e._kisaOn = true;
+        e.style.fontSize = ''; e.classList.remove('is-tight'); shrink(e);
+      }
+    }
+    function shrink(e) {
       if (e.getAttribute('data-ui-fit') === 'box') {
         let fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
         while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && fs > MINFS && n++ < 40) { fs = Math.max(MINFS, fs - .5); e.style.fontSize = fs + 'px'; }
@@ -478,7 +503,7 @@
       if (cw > 0 && sw > cw && !e.classList.contains('is-painted')) { e.classList.add('is-tight'); sw = e.scrollWidth; }
       if (cw > 0 && sw > cw) { const fs = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(MINFS, Math.floor(fs * cw / sw * 20) / 20) + 'px'; }
       // a painted number that still does not fit at the smallest size goes back to live text (never cut, never under 9 px)
-      if (e.classList.contains('is-painted') && e.scrollWidth > e.clientWidth + 1) { e.textContent = e._t; e.removeAttribute('aria-label'); e.classList.remove('is-painted'); fitText(e); }
+      if (e.classList.contains('is-painted') && e.scrollWidth > e.clientWidth + 1) { e.textContent = e._kisaOn ? e._kisa : e._t; if (!e._kisaOn) e.removeAttribute('aria-label'); e.classList.remove('is-painted'); e.style.fontSize = ''; shrink(e); }
     }
     const fitTexts = scope => { if (scope) scope.querySelectorAll('[data-ui-fit]').forEach(fitText); };
     // a panel that does not fit steps down its density (data-fit 0 -> 2: art and secondary lines go, gaps tighten); text never goes below 9 px
@@ -511,13 +536,21 @@
     ui.open = function (name, data) {
       const s = S[name]; if (!s) throw new Error('Arayuz: unknown screen "' + name + '"');
       ui.open_[name] = data || {}; s.render(ui.open_[name]); s.el.hidden = false; s.el.classList.add('is-open');
-      rootEl.classList.add('has-' + name); fitScreen(name);
+      rootEl.classList.add('has-' + name); if (s.moment) fxYer(); fitScreen(name);
       if (s.modal) { const p = s.el.querySelector('.ui-panel'); if (p && !o.hareketsiz) try { p.focus({ preventScroll: true }); } catch (e) {} }
       return ui;
     };
     // opt.fit === false: redraw without fitting again (the shell's fast steps: the Mystery light, a running count)
     ui.update = function (name, patch, opt) { if (!ui.open_[name]) return ui; Object.assign(ui.open_[name], patch); S[name].render(ui.open_[name]); if (!(opt && opt.fit === false)) fitScreen(name); return ui; };
-    ui.close = function (name) { const s = S[name]; if (!s || !ui.open_[name]) return ui; delete ui.open_[name]; s.el.hidden = true; s.el.classList.remove('is-open'); rootEl.classList.remove('has-' + name); return ui; };
+    ui.close = function (name) { const s = S[name]; if (!s || !ui.open_[name]) return ui; delete ui.open_[name]; s.el.hidden = true; s.el.classList.remove('is-open'); rootEl.classList.remove('has-' + name); fxYer(); return ui; };
+    /* 0.2.5: the particle canvas lives inside the open moment, over its dim and under its card (the burst is the card's own
+       celebration: never in front of the card, never under the dim); with no moment open it goes back to its root slot */
+    function fxYer() {
+      const fx = q('fx'); if (!fx) return;
+      const n = Object.keys(ui.open_).reverse().find(k => S[k].moment), box = n ? S[n].el : rootEl;
+      if (n) { if (fx.parentNode === box) return; const d = box.firstElementChild && box.firstElementChild.hasAttribute('data-ui-deco') ? box.firstElementChild.nextSibling : box.firstChild; box.insertBefore(fx, d); }
+      else if (fx.parentNode !== rootEl) rootEl.insertBefore(fx, q('bar'));
+    }
     ui.closeAll = function () { Object.keys(ui.open_).forEach(ui.close); return ui; };
     ui.isOpen = name => (name ? !!ui.open_[name] : Object.keys(ui.open_).some(n => S[n].modal));
     let toastT = 0;
@@ -560,7 +593,7 @@
       const open = Object.assign({}, ui.open_);
       build(); renderBar(); applyColors();
       for (const n of Object.keys(open)) { S[n].render(open[n]); S[n].el.hidden = false; S[n].el.classList.add('is-open'); }
-      relayout(); return ui;
+      fxYer(); relayout(); return ui;
     };
     function applyColors() {
       if (o.accent) rootEl.style.setProperty('--ui-accent', o.accent);

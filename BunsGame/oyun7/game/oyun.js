@@ -10,7 +10,7 @@
   'use strict';
   const E = root.RollModelEngine, PK = root.OYUN_PAKET || root.BUNS_PACK || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'roll-model', AD = 'Roll Model', SURUM = '1.2.0';
+  const SLUG = 'roll-model', AD = 'Roll Model', SURUM = '1.2.1';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, T = E.T;

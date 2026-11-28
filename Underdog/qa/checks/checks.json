@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-28T04:31:12.070Z",
-  "sure": 191,
+  "tarih": "2026-11-28T07:20:31.780Z",
+  "sure": 323,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -14,6 +14,8 @@
    "slam",
    "turbo",
    "otomatik",
+   "bet",
+   "kart",
    "alim",
    "ante",
    "replay",
@@ -31,7 +33,7 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 142,
+  "sayi": 169,
   "kalan": 0,
   "hiz": 6
  },
@@ -197,7 +199,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":216,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":170,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -217,7 +219,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1669,\"kisa\":356,\"slam\":1}"
+  "note": "{\"tam\":1679,\"kisa\":354,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -229,7 +231,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1684,\"hizli\":389,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1710,\"hizli\":449,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -240,6 +242,114 @@
   "note": "[3,3,0]"
  },
  "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bet: the feature menu has switches (ante, the one-spin buy, Mystery)": {
+  "pass": true,
+  "note": "[\"ante\",\"bite\",\"mystery\"]"
+ },
+ "bet: ante (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"ante\",\"$3.00\",\"$3.00\",[\"ante:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: bite (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"bite\",\"$100.00\",\"$100.00\",[\"bite:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"mystery\",\"$300.00\",\"$300.00\",[\"mystery:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: ante (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"ante\",\"$0.60\",\"$0.60\",[\"ante:200000\"],null,\"$0.20\"]"
+ },
+ "bet: bite (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"bite\",\"$20.00\",\"$20.00\",[\"bite:200000\"],null,\"$0.20\"]"
+ },
+ "bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"mystery\",\"$60.00\",\"$60.00\",[\"mystery:200000\"],null,\"$0.20\"]"
+ },
+ "bet: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.435,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.389,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+ },
+ "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.43,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.398,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+ },
+ "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":37023,\"oran\":0.559,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":17255,\"oran\":0.529,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":104635,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.433,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.446,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.421,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.44,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.56,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.544,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":158517,\"ornek\":[]}"
+ },
+ "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.415,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.448,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+ },
+ "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.412,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.427,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+ },
+ "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.545,\"acik\":0.0002,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":55847,\"ornek\":[]}"
+ },
+ "kart: no page error": {
   "pass": true,
   "note": "0 errors"
  },
@@ -317,7 +427,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"bones\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"kapma\":1,\"ucus\":2,\"damga\":2,\"numara\":0,\"olu\":0,\"kademe\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":5,\"land_high\":4,\"land_bone\":2,\"bone_grab_snarl\":1,\"dog_gulp\":1,\"tag_up_3\":1,\"wild_stamp\":1,\"win_big\":1,\"bark_snarl\":2,\"tag_fly\":1,\"bark_chomp\":2,\"win_low_1\":1,\"mult_stamp\":1,\"win_purse\":1,\"count_end\""
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"bones\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"kapma\":1,\"ucus\":2,\"damga\":2,\"numara\":0,\"olu\":0,\"kademe\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":5,\"land_high\":4,\"land_bone\":2,\"bone_grab_snarl\":1,\"dog_gulp\":1,\"wild_stamp\":1,\"tag_up_3\":1,\"win_big\":1,\"bark_snarl\":1,\"bark_chomp\":1,\"win_low_1\":1,\"tag_fly\":1,\"mult_stamp\":1,\"win_purse\":1,\"count_end\""
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -331,13 +441,13 @@
   "pass": true,
   "note": "$3.625"
  },
- "buyuk: counting on the big-win card: 26 values in between, every one with 2 decimals; the last is the full $3.625": {
+ "buyuk: counting on the big-win card: 30 values in between, every one with 2 decimals; the last is the full $3.625": {
   "pass": true,
-  "note": "{\"ara\":[\"$0.36\",\"$0.65\",\"$0.91\",\"$1.15\",\"$1.38\",\"$1.60\",\"$1.81\",\"$1.94\"],\"kotu\":[],\"son\":\"$3.625\"}"
+  "note": "{\"ara\":[\"$0.33\",\"$0.45\",\"$0.69\",\"$0.91\",\"$1.15\",\"$1.38\",\"$1.57\",\"$1.72\"],\"kotu\":[],\"son\":\"$3.625\"}"
  },
  "buyuk: counting on the bar WIN: 4 values in between, every one with 2 decimals; it ends on $3.625": {
   "pass": true,
-  "note": "{\"ara\":[\"$1.35\",\"$2.45\",\"$3.25\",\"$3.57\"],\"kotu\":[],\"hepsi\":[\"$2.45\",\"$3.25\",\"$3.57\",\"$3.625\"]}"
+  "note": "{\"ara\":[\"$1.48\",\"$2.57\",\"$3.20\",\"$3.53\"],\"kotu\":[],\"hepsi\":[\"$2.57\",\"$3.20\",\"$3.53\",\"$3.625\"]}"
  },
  "buyuk: after it: bar WIN and BALANCE in full ($1,003.525)": {
   "pass": true,
@@ -449,7 +559,7 @@
  },
  "kemik: the multiplier was stamped (×5) and the amount reached the bar (count_end)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"bones\":1,\"win\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"kapma\":2,\"ucus\":3,\"damga\":3,\"numara\":0,\"olu\":0,\"kademe\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":5,\"land_high\":4,\"land_bone\":4,\"bone_grab_snarl\":2,\"dog_gulp\":2,\"wild_stamp\":2,\"tag_up_1\":2,\"win_mid\":1,\"bark_snarl\":1,\"tag_fly\":1,\"bark_chomp\":1,\"win_lyre\":1,\"mult_stamp\":1,\"count_end\":1},\"fx\":{\"isir"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"bones\":1,\"win\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"kapma\":2,\"ucus\":3,\"damga\":3,\"numara\":0,\"olu\":0,\"kademe\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":5,\"land_high\":4,\"land_bone\":4,\"bone_grab_snarl\":2,\"wild_stamp\":2,\"dog_gulp\":2,\"tag_up_1\":2,\"win_mid\":1,\"bark_snarl\":1,\"bark_chomp\":1,\"win_lyre\":1,\"tag_fly\":1,\"mult_stamp\":1,\"count_end\":1},\"fx\":{\"isir"
  },
  "kemik: the gauge reads \"base ×multiplier\" of the book (0.60 ×5)": {
   "pass": true,
@@ -541,7 +651,7 @@
  },
  "dikey: 720x1280: the far end of the chain (pillar ring) is on screen": {
   "pass": true,
-  "note": "{\"x\":624,\"y\":726,\"w\":720,\"h\":1280}"
+  "note": "{\"x\":628,\"y\":713,\"w\":720,\"h\":1280}"
  },
  "dikey: 390x844: portrait layout; gate block and logo inside the free area; logo above the dog": {
   "pass": true,
@@ -553,7 +663,7 @@
  },
  "dikey: 390x844: the far end of the chain (pillar ring) is on screen": {
   "pass": true,
-  "note": "{\"x\":322,\"y\":445,\"w\":390,\"h\":844}"
+  "note": "{\"x\":321,\"y\":442,\"w\":390,\"h\":844}"
  },
  "dikey: spins play in portrait": {
   "pass": true,
@@ -565,7 +675,7 @@
  },
  "maskot: the tail is visible and wags (rotation changes over 1.5 s)": {
   "pass": true,
-  "note": "[\"-0.442\",\"-0.361\",\"-0.286\",\"-0.289\",\"-0.339\",\"-0.414\"]"
+  "note": "[\"-0.420\",\"-0.338\",\"-0.281\",\"-0.295\",\"-0.352\",\"-0.437\"]"
  },
  "maskot: the dog reacted to the spin (grab, bark): head clips fired": {
   "pass": true,
@@ -593,11 +703,11 @@
  },
  "temizlik: after six rounds (a bonus, bone spins): no effect handle left beyond the idle scene's own, particles bounded (ambient embers only), awake actors bounded": {
   "pass": true,
-  "note": "{\"parcacik\":34,\"etkin\":14,\"etkin0\":14,\"uyanik\":16}"
+  "note": "{\"parcacik\":37,\"etkin\":14,\"etkin0\":14,\"uyanik\":16}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":524,\"ort\":27.59,\"fps\":36.2,\"p95\":38.5,\"enKotu\":127.5}"
+  "note": "{\"kare\":568,\"ort\":24.76,\"fps\":40.4,\"p95\":35.6,\"enKotu\":106.4}"
  },
  "temizlik: no page error": {
   "pass": true,

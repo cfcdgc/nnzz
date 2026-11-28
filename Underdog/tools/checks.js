@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Behaviour checks of the game on its mock RGS, on the REAL stage, in fast mode (hizli=1, giris=0, mute=1, sahneHiz=6).
      node tools/checks.js [group ...] [--port 8682] [--yavas]
-   Groups: kurulum ses acilis tur kemik bonus gizli mystery bite skip slam turbo otomatik alim ante replay social buyuk maks boyut dikey maskot hata temizlik
+   Groups: kurulum ses acilis tur kemik bonus gizli mystery bite skip slam turbo otomatik alim ante replay social buyuk maks boyut dikey maskot hata temizlik bet kart
    (Underdog: ways family, BONE B<n> tokens, tags; ids found with the engine's strata, never by spinning)
    Rounds are never searched by spinning: the engine finds an id with the wanted shape, the mock RGS is told to deal it.
    Output: qa/checks/checks.json (+ ozet.txt); exit code 1 when a check failed. tools/package-release.py refuses to build
@@ -94,6 +94,36 @@ function gorunenTahta(b, n) {
   return n === undefined ? out[out.length - 1] : out[n];
 }
 const kitap = (mode, id) => E.playRound(mode, id);
+
+// ---- card dim measurement (group kart): what hides the card's dim, and the in-page pixel comparison ----
+const KART_GIZLE = '.ui .ui-moment, .ui .ui-moment *, .ui [data-ui="fx"], .ui [data-ui-scrim], .ui [data-ui="scrim"], .ui [data-ui="dim"] { visibility: hidden !important; }';
+const KART_OLC = `window.__kartOlc = async (a64, b64, kart) => {
+  const yukle = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = () => j(new Error('image')); i.src = 'data:image/png;base64,' + s; });
+  const A = await yukle(a64), B = await yukle(b64), W = A.width, H = A.height, k = W / innerWidth;
+  const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d', { willReadFrequently: true });
+  g.drawImage(A, 0, 0); const da = g.getImageData(0, 0, W, H).data; g.clearRect(0, 0, W, H); g.drawImage(B, 0, 0); const db = g.getImageData(0, 0, W, H).data;
+  const root = document.querySelector('[data-ui="root"]'), zb = parseFloat(getComputedStyle(root).getPropertyValue('--ui-zone-b')) || 0, barTop = innerHeight - zb;
+  // the card's own content (panel, art, title, amount, hint) with a margin: not measured
+  const m = document.querySelector('[data-ui="' + kart + '"]'), PAD = 18;
+  const haric = [...m.querySelectorAll('*')].map(e => e.getBoundingClientRect()).filter(r => r.width > 0 && r.height > 0 && r.width * r.height < innerWidth * innerHeight * 0.6)
+    .map(r => [(r.left - PAD) * k, (r.top - PAD) * k, (r.right + PAD) * k, (r.bottom + PAD) * k]);
+  const disari = (x, y) => { for (const r of haric) if (x >= r[0] && x < r[2] && y >= r[1] && y < r[3]) return false; return true; };
+  const L = (d, i) => 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2];
+  const bolge = (y0, y1) => { let sa = 0, sb = 0, n = 0, nb = 0, acik = 0, onde = 0; const ornek = [];
+    for (let y = Math.max(0, Math.round(y0 * k)); y < Math.min(H, Math.round(y1 * k)); y += 2) for (let x = 0; x < W; x += 2) {
+      if (!disari(x, y)) continue; const i = (y * W + x) * 4, la = L(da, i), lb = L(db, i); n++;
+      if (lb >= 14) { sa += la; sb += lb; }
+      if (lb >= 40) { nb++; if (la >= 0.85 * lb) acik++; }
+      if (la > lb + 40) { onde++; if (ornek.length < 4) ornek.push([Math.round(x / k), Math.round(y / k), Math.round(la), Math.round(lb)]); }
+    }
+    return { n, oran: sb ? +(sa / sb).toFixed(3) : 0, acik: nb ? +(acik / nb).toFixed(4) : 0, onde: n ? +(onde / n).toFixed(5) : 0, ornek }; };
+  // layers (kit API §4): fx inside the open moment and before every visible content child of it; nothing outside the root above z 10
+  const fx = document.querySelector('[data-ui="fx"]'), kids = [...m.children].filter(e => e !== fx && !e.hasAttribute('data-ui-deco') && e.getBoundingClientRect().width > 0);
+  const z = e => { const v = getComputedStyle(e).zIndex; return v === 'auto' ? 0 : +v; };
+  const ustte = [...document.querySelectorAll('body *')].filter(e => !root.contains(e) && !e.contains(root) && getComputedStyle(e).position !== 'static' && z(e) >= 10 && e.getBoundingClientRect().width > 0).map(e => e.tagName + (e.className ? '.' + String(e.className).split(' ')[0] : '')).slice(0, 5);
+  const katman = { fxIcinde: m.contains(fx), fxOnce: kids.every(e => (fx.compareDocumentPosition(e) & Node.DOCUMENT_POSITION_FOLLOWING) && z(e) >= z(fx)), ustte, kartlar: kids.map(e => e.dataset.ui) };
+  return { katman, zoneB: Math.round(zb), alt: bolge(barTop + 2, innerHeight), ust: bolge(barTop - 90, barTop - 8), tum: bolge(0, innerHeight) };
+}; 1`;
 
 const GRUPLAR = {
   // ---- no browser: files, copies, rules ----
@@ -232,6 +262,78 @@ const GRUPLAR = {
     yeni({ force: { base: ID.kazanc } }); await ac();
     await p.eval(`${K}.otomatik(3)`); await bosta();
     t('autoplay: three spins, three play requests, then idle', [istek('/wallet/play').length, (await oyun()).rounds.length, (await durum()).auto], [3, 3, 0]);
+    hataYok();
+  },
+
+  // ---- kit ui-core 0.2.5 (the owner, 28 Nov): while a switch is on, the bar's BET is the real cost of a spin (base x cost);
+  // switched off it is the base bet again. Every switch of the feature menu, at two base bets; a spin in between keeps it.
+  async bet() {
+    yeni({ balance: 100000 * S }); await ac();
+    await tikla('bar-buy');
+    const anahtar = (await J(`[...document.querySelectorAll('[data-ui="buy-item"]')].filter(e => e.dataset.kind === 'toggle').map(e => e.dataset.id)`));
+    await p.eval(`${K}.ui.closeAll()`);
+    ok('the feature menu has switches (ante, the one-spin buy, Mystery)', anahtar.length >= 3, anahtar);
+    for (const taban of [1, 0.2]) for (const m of anahtar) {
+      const c = E.MODES[m].cost, id = kimlikBul(m, b => sade(b) && b.payoutMultiplier < 2000, 20000) || kimlikBul(m, b => b.payoutMultiplier < 2000, 20000);
+      yeni({ balance: 100000 * S, defaultBetLevel: taban * S, force: id ? { [m]: id } : {} }); await ac();
+      const once = await metin('bar-bet-value');
+      await tikla('bar-buy'); await tiklaSec(`[data-ui="buy-item"][data-id="${m}"] [data-ui="buy-item-action"]`); await tikla('confirm-ok'); await sleep(150); await p.eval(`${K}.ui.closeAll()`); await sleep(100);
+      const acik_ = await metin('bar-bet-value'), d = await durum();
+      let sonra = null, istekler = [];
+      if (id) { await spin(); sonra = await metin('bar-bet-value'); istekler = istek('/wallet/play').map(l => l.mode + ':' + l.amount); }
+      await tikla('bar-buy'); await sleep(150); await p.eval(`${K}.ui.closeAll()`); await sleep(100);
+      const kapali = await metin('bar-bet-value'), d2 = await durum();
+      t(`${m} (${c}x) at base ${para(taban * S)}: BET before / on / after a spin / switched off; the play is sent at the base bet`,
+        [once, d.feature, acik_, sonra, istekler, d2.feature, kapali],
+        ['$' + para(taban * S), m, '$' + para(c * taban * S), id ? '$' + para(c * taban * S) : null, id ? [m + ':' + taban * S] : [], null, '$' + para(taban * S)]);
+    }
+    hataYok();
+  },
+
+  // ---- kit ui-core 0.2.5 (the owner, 28 Nov): a card (bonus entry, bonus total, big win) dims the WHOLE window, the bar strip
+  // included; nothing of the stage (coin rain, bones, rays, particles) stays bright in front of it. Measured on pixels: the stage
+  // frame is frozen and the kit's own particle canvas (fx) is hidden, one picture with the card, one with the card's moment (and
+  // its dim, .ui-moment::after) hidden; the ratio of the two is the dimming. The bar strip must be dimmed like the band right above
+  // it and no pixel outside the card's own content may be brighter with the card than without it. The kit's layer order (API §4
+  // "Katmanlar": dim < deco < kit particles < card) is checked on the DOM: fx inside the open moment and before the card, and
+  // the game puts nothing above the shell's root. 1280x720, 720x1280, 390x844.
+  async kart() {
+    const kartBekle = (kart, ms) => p.eval(`new Promise(r => { const t0 = Date.now(), k = ${K}; const f = () => { const d = k.durum(); if (k.ui.isOpen('${kart}') && (d.bekleyen === '${kart}' || '${kart}' === 'bigwin')) return r(true); if (d.bekleyen && d.bekleyen !== '${kart}') k.eylem('continue', { of: d.bekleyen }); if (Date.now() - t0 > ${ms}) return r(false); setTimeout(f, 40); }; f(); })`);
+    const dir = path.join(QA, 'checks', 'kart'); fs.mkdirSync(dir, { recursive: true });
+    const olc = async (ad, kart) => {
+      await sleep(1300);   // the card's entrance is over
+      await p.eval('window.__ciz = Sahne.app.render; Sahne.app.render = () => {}; 1');   // freeze the stage frame
+      await p.eval(`(() => { const s = document.createElement('style'); s.id = '__fxYok'; s.textContent = '.ui [data-ui="fx"] { visibility: hidden !important; }'; document.head.appendChild(s); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
+      const fa = path.join(dir, ad + '-a.png'), fb = path.join(dir, ad + '-b.png');
+      await p.shot(fa);
+      await p.eval(`(() => { const s = document.createElement('style'); s.id = '__kartYok'; s.textContent = ${JSON.stringify(KART_GIZLE)}; document.head.appendChild(s); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
+      await p.shot(fb);
+      await p.eval(`document.getElementById('__kartYok').remove(); document.getElementById('__fxYok').remove(); Sahne.app.render = window.__ciz; 1`);
+      await p.eval(KART_OLC);
+      return JSON.parse(await p.eval(`window.__kartOlc(${JSON.stringify(fs.readFileSync(fa).toString('base64'))}, ${JSON.stringify(fs.readFileSync(fb).toString('base64'))}, '${kart}').then(r => JSON.stringify(r))`));
+    };
+    const dene = async (w, h, kart, r) => {
+      if (!r) return ok(`${w}x${h} ${kart}: the card opened`, false);
+      ok(`${w}x${h} ${kart}: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)`, r.alt.n > 200 && r.alt.oran <= r.ust.oran + 0.12 && r.alt.acik <= 0.03, { alt: r.alt, ust: r.ust, zoneB: r.zoneB });
+      ok(`${w}x${h} ${kart}: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)`, r.tum.onde <= 0.002, { onde: r.tum.onde, n: r.tum.n, ornek: r.tum.ornek });
+    };
+    for (const [w, h] of [[1280, 720], [720, 1280], [390, 844]]) {
+      await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000);
+      yeni({ force: { base: ID.bonus } }); await ac();
+      await p.eval('window.__tut = true'); p.eval(`${K}.spin()`).catch(() => {});
+      for (const kart of ['bonusintro', 'bonustotal']) {
+        const r = await kartBekle(kart, 240000) ? await olc(`${w}x${h}-${kart}`, kart) : null;
+        await dene(w, h, kart, r);
+        await p.eval(`${K}.eylem('continue', { of: '${kart}' })`);
+      }
+      await p.eval('window.__tut = false'); await bosta(240000);
+      yeni({ force: { base: ID.buyuk } }); await ac({ hizli: 0 });
+      await p.eval('window.__tut = true'); p.eval(`${K}.spin()`).catch(() => {});
+      const r = await kartBekle('bigwin', 40000) ? await olc(`${w}x${h}-bigwin`, 'bigwin') : null;
+      await dene(w, h, 'bigwin', r);
+      await p.eval('window.__tut = false'); await bosta();
+    }
+    await p.size(1280, 720, false);
     hataYok();
   },
 

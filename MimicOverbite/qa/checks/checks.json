@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-28T05:01:41.366Z",
-  "sure": 222,
+  "tarih": "2026-11-28T06:47:06.753Z",
+  "sure": 339,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -21,6 +21,8 @@
    "slam",
    "turbo",
    "otomatik",
+   "bet",
+   "kart",
    "alim",
    "ante",
    "replay",
@@ -31,7 +33,7 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 128,
+  "sayi": 155,
   "kalan": 0,
   "hiz": 6
  },
@@ -229,11 +231,11 @@
  },
  "sayim: big-win card count to $3.445: 2 decimals mid-count, the exact amount at the end": {
   "pass": true,
-  "note": "{\"n\":35,\"kosan\":34,\"bas\":[\"$0.00\",\"$0.27\",\"$0.55\"],\"ara\":[\"$2.78\",\"$2.87\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":36,\"kosan\":35,\"bas\":[\"$0.00\",\"$0.30\",\"$0.49\"],\"ara\":[\"$2.78\",\"$2.87\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: bar WIN count to $3.445: 2 decimals mid-count, every cluster total and the end exact": {
   "pass": true,
-  "note": "{\"n\":43,\"kosan\":36,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.40\",\"$0.41\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":53,\"kosan\":46,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.41\",\"$0.61\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -361,7 +363,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":138,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":118,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -381,7 +383,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":2060,\"kisa\":327,\"slam\":1}"
+  "note": "{\"tam\":2048,\"kisa\":314,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -393,7 +395,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":2134,\"hizli\":450,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":2067,\"hizli\":460,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -404,6 +406,114 @@
   "note": "[3,3,0]"
  },
  "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bet: the feature menu has switches (ante, the one-spin buy, Mystery)": {
+  "pass": true,
+  "note": "[\"ante\",\"crown\",\"mystery\"]"
+ },
+ "bet: ante (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"ante\",\"$3.00\",\"$3.00\",[\"ante:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: crown (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"crown\",\"$100.00\",\"$100.00\",[\"crown:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"mystery\",\"$300.00\",\"$300.00\",[\"mystery:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: ante (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"ante\",\"$0.60\",\"$0.60\",[\"ante:200000\"],null,\"$0.20\"]"
+ },
+ "bet: crown (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"crown\",\"$20.00\",\"$20.00\",[\"crown:200000\"],null,\"$0.20\"]"
+ },
+ "bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"mystery\",\"$60.00\",\"$60.00\",[\"mystery:200000\"],null,\"$0.20\"]"
+ },
+ "bet: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.396,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+ },
+ "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.439,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.413,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+ },
+ "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":37120,\"oran\":0.546,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.529,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":131218,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.425,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38520,\"oran\":0.568,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":177541,\"ornek\":[]}"
+ },
+ "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.431,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+ },
+ "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.429,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+ },
+ "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.556,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":55847,\"ornek\":[]}"
+ },
+ "kart: no page error": {
   "pass": true,
   "note": "0 errors"
  },
@@ -537,11 +647,11 @@
  },
  "temizlik: after six rounds: only the ambient dust is alive (no round particle left), awake actors bounded (42 symbols + the chest)": {
   "pass": true,
-  "note": "{\"parcacik\":20,\"etkin\":11,\"uyanik\":43}"
+  "note": "{\"parcacik\":17,\"etkin\":11,\"uyanik\":43}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":24,\"fps\":41.7,\"p95\":40.8,\"enKotu\":63.3}"
+  "note": "{\"kare\":600,\"ort\":19.66,\"fps\":50.9,\"p95\":30.1,\"enKotu\":51.6}"
  },
  "temizlik: no page error": {
   "pass": true,

@@ -121,7 +121,8 @@
   }
 
   // ---- the floor band: a vertical ramp (transparent at the top, calm dark stone from the chest's foot down), tinted
-  const ZEMIN = { renk: 0x17111d, alfa: 0.68 };      // under a card the bar strip is not dimmed by the kit: this keeps the floor as dark as the dimmed wall (~50 of 255)
+  // v0.2.1: since ui-core 0.2.5 the kit dims the bar strip under a card too; the band stays as the scene's calm stone floor (part of the v0.2.0 look)
+  const ZEMIN = { renk: 0x17111d, alfa: 0.68 };
   function zeminDoku() {
     const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
     for (let i = 0; i <= 16; i++) { const u = i / 16, e = u * u * (3 - 2 * u); gr.addColorStop(u, 'rgba(255,255,255,' + (e * ZEMIN.alfa).toFixed(3) + ')'); }
