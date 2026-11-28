@@ -1,0 +1,94 @@
+event                p takes sec/take  credits
+tumble_fall          1 4/4   0.5 s          20
+cluster_win          1 1/4   0.8 s           8
+pop                  1 3/4   0.5 s          15
+bite_chomp           1 3/5   0.6 s          18
+count_tick           1 3/3   0.5 s          15
+tooth_up             1 1/3   0.7 s           7
+sum_flow             1 1/3   0.8 s           8
+sum_stamp            1 2/3   0.6 s          12
+drop_in              1 3/5   0.5 s          15
+crown_drop           2 3/3   0.8 s          25
+count_end            2 2/3   0.8 s          16
+sym_wild             2 3/3   0.8 s          25
+sym_lock             2 3/3   0.9 s          27
+sym_low              2 2/3   0.6 s          12
+chest_gulp           2 1/3   0.8 s           8
+fs_spin              2 3/3   0.5 s          15
+lock_land_2          2 2/3   0.8 s          16
+tooth_gold           2 2/3   1 s            20
+sym_potion           2 2/3   0.8 s          16
+sym_goblet           2 1/3   0.8 s           8
+tongue_lick          2 1/3   1 s            10
+lock_land_1          2 1/3   0.7 s           7
+sym_skull            2 1/3   0.8 s           8
+chain_creak          3 2/3   1.2 s          24
+bonus_intro          3 1/3   2.5 s          25
+mystery_card         3 2/3   1.5 s          30
+total_card           3 1/2   2 s            20
+bonus_trigger        3 2/3   2 s            40
+tier_up              3 1/2   1.4 s          14
+jaw_open             3 1/3   2 s            20
+30 events, 58 generations, 50.2 s of audio; estimate 502 credits at 10 credits/s
+ledger: 1721 spent so far of the cap 4200 [tools\ses-harcama.jsonl]
+account: starter, 7522 of 40000 credits left
+this run may spend at most 2479 credits (cap 4200, ledger 1721, reserve 500)
+made tumble_fall.mp3            0.5s   5 cr 9 KB
+made cluster_win.mp3            0.8s   8 cr 14 KB
+made pop.mp3                    0.5s   5 cr 9 KB
+made bite_chomp.mp3             0.6s   6 cr 10 KB
+made count_tick.mp3             0.5s   5 cr 9 KB
+made tumble_fall_2.mp3          0.5s   5 cr 9 KB
+made pop_2.mp3                  0.5s   5 cr 9 KB
+made bite_chomp_2.mp3           0.6s   6 cr 10 KB
+made tooth_up_2.mp3             0.7s   7 cr 12 KB
+made sum_flow_2.mp3             0.8s   8 cr 14 KB
+made sum_stamp_2.mp3            0.6s   6 cr 10 KB
+made count_tick_2.mp3           0.5s   5 cr 9 KB
+made drop_in_3.mp3              0.5s   5 cr 9 KB
+made tumble_fall_3.mp3          0.5s   5 cr 9 KB
+made bite_chomp_3.mp3           0.6s   6 cr 10 KB
+made sum_stamp_3.mp3            0.6s   6 cr 10 KB
+made count_tick_3.mp3           0.5s   5 cr 9 KB
+made drop_in_4.mp3              0.5s   5 cr 9 KB
+made tumble_fall_4.mp3          0.5s   5 cr 9 KB
+made pop_4.mp3                  0.5s   5 cr 9 KB
+made drop_in_5.mp3              0.5s   5 cr 9 KB
+made crown_drop.mp3             0.8s   8 cr 14 KB
+made count_end.mp3              0.8s   8 cr 14 KB
+made sym_wild.mp3               0.8s   8 cr 14 KB
+made sym_lock.mp3               0.9s   9 cr 15 KB
+made sym_low.mp3                0.6s   6 cr 10 KB
+made chest_gulp.mp3             0.8s   8 cr 14 KB
+made fs_spin.mp3                0.5s   5 cr 9 KB
+made lock_land_2_2.mp3          0.8s   8 cr 14 KB
+made tooth_gold_2.mp3           1s     10 cr 17 KB
+made crown_drop_2.mp3           0.8s   8 cr 14 KB
+made count_end_2.mp3            0.8s   8 cr 14 KB
+made sym_potion_2.mp3           0.8s   8 cr 14 KB
+made sym_goblet_2.mp3           0.8s   8 cr 14 KB
+made sym_wild_2.mp3             0.8s   8 cr 14 KB
+made sym_lock_2.mp3             0.9s   9 cr 15 KB
+made tongue_lick_2.mp3          1s     10 cr 17 KB
+made fs_spin_2.mp3              0.5s   5 cr 9 KB
+made lock_land_1_3.mp3          0.7s   7 cr 12 KB
+made lock_land_2_3.mp3          0.8s   8 cr 14 KB
+made tooth_gold_3.mp3           1s     10 cr 17 KB
+made crown_drop_3.mp3           0.8s   8 cr 14 KB
+made sym_potion_3.mp3           0.8s   8 cr 14 KB
+made sym_skull_3.mp3            0.8s   8 cr 14 KB
+made sym_wild_3.mp3             0.8s   8 cr 14 KB
+made sym_lock_3.mp3             0.9s   9 cr 15 KB
+made sym_low_3.mp3              0.6s   6 cr 10 KB
+made fs_spin_3.mp3              0.5s   5 cr 9 KB
+made chain_creak.mp3            1.2s   12 cr 20 KB
+made bonus_intro.mp3            2.5s   25 cr 40 KB
+made mystery_card.mp3           1.5s   15 cr 24 KB
+made total_card.mp3             2s     20 cr 32 KB
+made bonus_trigger_2.mp3        2s     20 cr 32 KB
+made tier_up_2.mp3              1.4s   14 cr 22 KB
+made chain_creak_3.mp3          1.2s   12 cr 20 KB
+made bonus_trigger_3.mp3        2s     20 cr 32 KB
+made jaw_open_3.mp3             2s     20 cr 32 KB
+made mystery_card_3.mp3         1.5s   15 cr 24 KB
+made 58 ; this run 502 credits; ledger total 2223 of 4200; the account shows 1631 gone (other sessions share it) and 5891 left

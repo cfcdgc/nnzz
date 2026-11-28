@@ -1,0 +1,13 @@
+{
+  "ad": "Mimic Overbite",
+  "slug": "mimic-overbite",
+  "surum": "0.2.0",
+  "marka": "aw",
+  "port": 8700,
+  "pakete": [
+    "assets/sym",
+    "assets/bonus",
+    "assets/logo"
+  ],
+  "magaza": "store"
+}

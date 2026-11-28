@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-11-28T04:23:16.139Z",
+  "sure": 204,
+  "tam": false,
+  "gruplar": [
+   "mystery"
+  ],
+  "sayi": 8,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "mystery: Mystery empty outcome: played in mode \"mystery\", no Mystery card, no mystery hook, no bonus": {
+  "pass": true,
+  "note": "[[\"mystery\"],false,false,false]"
+ },
+ "mystery: Mystery empty outcome: the board shows the book's BONUS count (2, natural 0-2) and two of them slowed the remaining reels": {
+  "pass": true,
+  "note": "[2,true,0]"
+ },
+ "mystery: Mystery → Dinner Bell: the shell's bonus card opens (no Mystery card before it)": {
+  "pass": true,
+  "note": "bonusintro"
+ },
+ "mystery: Mystery → Dinner Bell: 3 BONUS on the board, the card says Dinner Bell, the Mystery card never opened": {
+  "pass": true,
+  "note": "[3,3,\"Dinner Bell\",false]"
+ },
+ "mystery: Mystery → Dinner Bell: the round ends with the book's total, no mystery hook": {
+  "pass": true,
+  "note": "[3790,false]"
+ },
+ "mystery: Mystery can give the hidden bonus: Off the Leash plays from the Mystery": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: Mystery → Off the Leash: 5 BONUS on the opening spin, the round ends with the book's total, no Mystery card": {
+  "pass": true,
+  "note": "[5,120260,false]"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

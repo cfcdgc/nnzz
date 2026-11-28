@@ -1,0 +1,25 @@
+[sira] BG22-ses-master4: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop                 0.27  1  -16.9 -16.0  -2.92    4.7   3.9  50.1  39 ms before the hit cut; limited 5.6 dB
+reel_stop_2.mp3          REJECTED: too faint after the low cut (needs +21 dB)
+reel_stop_2               0.26  1  -17.6 -16.0  -2.13   -0.3  30.2  37.0  limited 2.1 dB
+reel_stop_3               0.30  1  -16.9 -16.0  -2.21   13.4  41.8  31.6  limited 3.0 dB
+reel_stop_4               0.23  1  -19.0 -16.0  -2.46    6.5  14.7  17.2  limited 6.0 dB; 1.7 dB under the goal (peak bound)
+land_coin                 0.20  1  -18.5 -16.0  -2.59    3.4  23.1   7.2  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+land_coin_2               0.20  1  -20.0 -16.0  -2.24    3.2  19.2   8.4  limited 6.0 dB; 2.7 dB under the goal (peak bound)
+land_coin_3               0.23  1  -18.5 -16.0  -2.61   21.0   0.4   0.1  120 ms before the hit cut; limited 6.0 dB; 2.2 dB under the goal (peak bound)
+land_coin_4               0.31  1  -17.0 -16.0  -2.46   13.6   0.1   0.4  limited 4.9 dB
+holy_pop                  0.27  1  -22.5 -19.0  -2.13    4.4   0.9   0.3  limited 6.0 dB; 2.7 dB under the goal (peak bound)
+holy_pop_2.mp3           REJECTED: off brand: a pure tone (92% of the energy at one frequency; limit 90%)
+holy_pop_2                0.45  1  -20.1 -19.0  -2.26   -1.1   2.6   1.1  limited 1.7 dB
+mirror_shine.mp3         REJECTED: too peaky: 6.3 dB under the level even after 6 dB of limiting (a spike with no body)
+mirror_shine              0.21  1  -17.6 -15.0  -2.80    3.2   0.1   0.1  end click dropped; limited 6.0 dB; 1.7 dB under the goal (peak bound)
+mirror_shine_2            0.38  1  -15.4 -15.0  -5.17   -5.6   0.0   0.1  124 ms before the hit cut
+bat_swarm                 1.53  1  -14.4 -13.0  -2.16    2.0  65.5   4.7  limited 3.0 dB; 1.4 dB under the goal (peak bound)
+bat_swarm_2               1.11  1  -16.0 -13.0  -2.05    0.9  62.8   9.5  limited 3.0 dB; 3.0 dB under the goal (peak bound)
+fluoro_buzz               1.48  1  -24.0 -24.0 -12.74  -13.1   0.1  49.3  
+fluoro_buzz_2             1.48  1  -24.0 -24.0 -16.09  -14.2  49.1  49.5  ringing at the cut, faded
+fluoro_buzz_3             1.44  1  -25.2 -24.0 -13.56   -1.3   0.4   0.4  
+240 files: mp3 1114 KB, webm 912 KB; rejected so far 77
+manifest: 44 events (44 with files or alias), 240 files, 3 music tracks
+takes short: reel_stop 4/5, holy_pop 2/3, mirror_shine 2/3

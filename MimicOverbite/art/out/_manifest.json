@@ -1,0 +1,417 @@
+{
+ "sym/10.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/J.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/Q.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/K.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/A.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/goblet.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/potion.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/gem.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/skull.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/pouch.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/wild.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/bonus.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/bonus_blank.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "sym/wild_blank.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "symbol, 256 px canvas = one cell, long side 87%"
+ },
+ "fx/coin.webp": {
+  "w": 128,
+  "h": 131,
+  "note": "gold coin with bite (fountains, tongue, belch)"
+ },
+ "sym/potion_body.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "potion without cork"
+ },
+ "sym/potion_cork.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "cork, pops off"
+ },
+ "sym/skull_head.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "skull without lower jaw (dark mouth behind it)"
+ },
+ "sym/skull_jaw.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "lower jaw, hinge at left bolt"
+ },
+ "sym/wild_base.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "WILD without upper denture (dark mouth behind it)"
+ },
+ "sym/wild_top.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "upper denture, lifts / chatters"
+ },
+ "sym/bonus_body.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "padlock body + ribbon"
+ },
+ "sym/bonus_shackle.webp": {
+  "w": 256,
+  "h": 256,
+  "note": "shackle, legs run on under the body (lift up to 0.18 cell)"
+ },
+ "chest/body.webp": {
+  "w": 928,
+  "h": 842,
+  "note": "chest body frame, opening = teeth band + 7x6 grid"
+ },
+ "chest/body_open8.webp": {
+  "w": 928,
+  "h": 1052,
+  "note": "Open Wide body, opening = teeth band + 7x8 grid"
+ },
+ "chest/lid.webp": {
+  "w": 956,
+  "h": 197,
+  "note": "lid (upper jaw), hinge at the top edge centre"
+ },
+ "chest/eye.webp": {
+  "w": 124,
+  "h": 106,
+  "note": "eyeball (no pupil), behind lid hole"
+ },
+ "chest/pupil.webp": {
+  "w": 31,
+  "h": 54,
+  "note": "slit pupil, slides inside the eyeball"
+ },
+ "chest/eyelid.webp": {
+  "w": 124,
+  "h": 104,
+  "note": "eyelid disc, scale sy 0->1 from the top for a blink"
+ },
+ "chest/tooth1.webp": {
+  "w": 97,
+  "h": 103,
+  "note": "upper molar column 1, ivory (x1)"
+ },
+ "chest/tooth1_gold.webp": {
+  "w": 97,
+  "h": 103,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth2.webp": {
+  "w": 97,
+  "h": 104,
+  "note": "upper molar column 2, ivory (x1)"
+ },
+ "chest/tooth2_gold.webp": {
+  "w": 97,
+  "h": 104,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth3.webp": {
+  "w": 97,
+  "h": 109,
+  "note": "upper molar column 3, ivory (x1)"
+ },
+ "chest/tooth3_gold.webp": {
+  "w": 97,
+  "h": 109,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth4.webp": {
+  "w": 97,
+  "h": 107,
+  "note": "upper molar column 4, ivory (x1)"
+ },
+ "chest/tooth4_gold.webp": {
+  "w": 97,
+  "h": 107,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth5.webp": {
+  "w": 97,
+  "h": 110,
+  "note": "upper molar column 5, ivory (x1)"
+ },
+ "chest/tooth5_gold.webp": {
+  "w": 97,
+  "h": 110,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth6.webp": {
+  "w": 97,
+  "h": 109,
+  "note": "upper molar column 6, ivory (x1)"
+ },
+ "chest/tooth6_gold.webp": {
+  "w": 97,
+  "h": 109,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth7.webp": {
+  "w": 97,
+  "h": 107,
+  "note": "upper molar column 7, ivory (x1)"
+ },
+ "chest/tooth7_gold.webp": {
+  "w": 97,
+  "h": 107,
+  "note": "same molar plated gold (mask-wipe from ivory)"
+ },
+ "chest/tooth_cracked.webp": {
+  "w": 97,
+  "h": 106,
+  "note": "cracked molar (optional state)"
+ },
+ "chest/crown.webp": {
+  "w": 84,
+  "h": 57,
+  "note": "gold king crown for the x100 molar"
+ },
+ "chest/teeth_low.webp": {
+  "w": 318,
+  "h": 52,
+  "note": "lower teeth strip (left of lock); mirror it for the right side"
+ },
+ "chest/tongue_A.webp": {
+  "w": 89,
+  "h": 133,
+  "note": "tongue segment A (A root, C tip with coins)"
+ },
+ "chest/tongue_B.webp": {
+  "w": 67,
+  "h": 131,
+  "note": "tongue segment B (A root, C tip with coins)"
+ },
+ "chest/tongue_C.webp": {
+  "w": 72,
+  "h": 125,
+  "note": "tongue segment C (A root, C tip with coins)"
+ },
+ "chest/lock.webp": {
+  "w": 112,
+  "h": 100,
+  "note": "lock plate on the base centre"
+ },
+ "chest/lock_glow.webp": {
+  "w": 112,
+  "h": 100,
+  "note": "lock plate, keyhole glowing (bonus tension)"
+ },
+ "chest/hinge.webp": {
+  "w": 79,
+  "h": 97,
+  "note": "brass hinge (left; mirror for right)"
+ },
+ "chest/corner.webp": {
+  "w": 63,
+  "h": 59,
+  "note": "copper corner guard (spare)"
+ },
+ "chest/floor.webp": {
+  "w": 752,
+  "h": 733,
+  "note": "board floor / mouth inside (behind teeth and grid)"
+ },
+ "chest/floor_open8.webp": {
+  "w": 752,
+  "h": 943,
+  "note": "board floor for Open Wide"
+ },
+ "bg/chain1.webp": {
+  "w": 61,
+  "h": 344,
+  "note": "hanging chain (mid parallax, sways from the top)"
+ },
+ "bg/chain2.webp": {
+  "w": 60,
+  "h": 345,
+  "note": "hanging chain (mid parallax, sways from the top)"
+ },
+ "bg/coins1.webp": {
+  "w": 383,
+  "h": 156,
+  "note": "coin heap (near parallax, floor corner)"
+ },
+ "bg/coins2.webp": {
+  "w": 348,
+  "h": 151,
+  "note": "coin heap (near parallax, floor corner)"
+ },
+ "bg/plate_land.webp": {
+  "w": 1920,
+  "h": 1080,
+  "note": "landscape background plate 1920x1080 (= 1280x720 x1.5), far layer"
+ },
+ "bg/plate_port.webp": {
+  "w": 1080,
+  "h": 1920,
+  "note": "portrait background plate 1080x1920 (= 720x1280 x1.5), far layer"
+ },
+ "store/cover_bg.webp": {
+  "w": 1920,
+  "h": 1080,
+  "note": "store 16:9 bright background"
+ },
+ "store/tile_bg.webp": {
+  "w": 900,
+  "h": 1200,
+  "note": "store 3:4 bright background"
+ },
+ "logo/logo.webp": {
+  "w": 1200,
+  "h": 838,
+  "note": "painted logo MIMIC / OVERBITE, game ~20% of screen width"
+ },
+ "logo/logo_512.webp": {
+  "w": 512,
+  "h": 358,
+  "note": "small logo (portrait / loader)"
+ },
+ "bonus/feeding.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Feeding Time (normal bonus), round emblem 384"
+ },
+ "bonus/fillings.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Gold Fillings (super bonus), round emblem 384"
+ },
+ "bonus/crown.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Gold Crown (one-spin buy), round emblem 384"
+ },
+ "bonus/openwide.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Open Wide (hidden top bonus), round emblem 384"
+ },
+ "bonus/mystery.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Mystery Chest (mode card), round emblem 384"
+ },
+ "bonus/bait.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "Extra Bait (ante), round emblem 384"
+ },
+ "bonus/ladder.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "tooth ladder (rules / intro panel), round emblem 384"
+ },
+ "bonus/blank.webp": {
+  "w": 384,
+  "h": 384,
+  "note": "No bonus (Mystery blank card), round emblem 384"
+ },
+ "fx/beam.webp": {
+  "w": 360,
+  "h": 1100,
+  "note": "moonlight shaft (add/screen, slow alpha breathing)"
+ },
+ "fx/dust.webp": {
+  "w": 48,
+  "h": 48,
+  "note": "dust mote in the beam"
+ },
+ "fx/glint.webp": {
+  "w": 128,
+  "h": 128,
+  "note": "gold glint (coin heaps, gold teeth)"
+ },
+ "fx/drop_wine.webp": {
+  "w": 64,
+  "h": 64,
+  "note": "wine drop (goblet win)"
+ },
+ "fx/bubble.webp": {
+  "w": 64,
+  "h": 64,
+  "note": "potion bubble / foam"
+ },
+ "fx/glow_gold.webp": {
+  "w": 96,
+  "h": 96,
+  "note": "soft gold glow (tooth plating, bonus belch)"
+ },
+ "fx/glow_teal.webp": {
+  "w": 96,
+  "h": 96,
+  "note": "soft turquoise glow (keyhole, lock)"
+ },
+ "store/char_chest.webp": {
+  "w": 881,
+  "h": 906,
+  "note": "store character layer: mimic leaping, treasure bursting out (transparent)"
+ },
+ "store/cover_preview.jpg": {
+  "w": 1920,
+  "h": 1080,
+  "note": "preview: 16:9 background + character (editor adds the title)"
+ },
+ "store/tile_preview.jpg": {
+  "w": 900,
+  "h": 1200,
+  "note": "preview: 3:4 background + character"
+ }
+}

@@ -1,0 +1,20 @@
+The attached image is the previous draft of the main screen of the slot game "MIMIC OVERBITE". Keep its art style, its colours, its logo, its mimic chest with the two yellow eyes, the seven molars (two gold ones marked "x2" and "x5" above the third and fourth columns), the pink tongue, the background, and the exact contents and order of all 42 symbols. Repaint it as one new finished 16:9 image with ONE main correction. No betting bar, no buttons, no HUD, no interface panels.
+
+THE CORRECTION - A NARROWER, TALLER CHEST WITH SQUARE CELLS. In the draft the chest is far too wide and the cells are flat rectangles. Make the whole chest about 25% narrower while keeping its full height:
+- The chest's outer frame now spans only x 27% to 73% of the image width (about 590 pixels of a 1280-pixel-wide image) and still runs from the very top of the image down to y 88%. It is clearly taller than it is wide.
+- The 7-column by 6-row symbol grid inside the mouth uses SQUARE cells, about 79 by 79 pixels each (in a 1280 by 720 image), so the grid is only slightly wider than it is tall. Each molar stays exactly as wide as one column and exactly centred above it.
+- Every symbol is enlarged to fill about 90% of its square cell, so neighbouring symbols almost touch.
+- Because the chest is narrower, much wider bands of the soft, bright, misty teal-blue vault are visible on the left and on the right (each about a quarter of the image width). Fill them only with the same blurred arches, moonlight shaft, faint chains and a few low hazy mounds of coins on the floor; no new objects, no other chests.
+- The logo "MIMIC OVERBITE" moves fully into the upper-left background band (x 2% to 24%, y 3% to 22%), touching the corner of the lid at most slightly.
+
+STYLE REMINDER: chunky, full-volume stylized cartoon painting, fat rounded toy-like forms, saturated colour, soft but crisp shading, thin dark contour, big simple shapes. Not photorealistic. The board interior stays a flat, very dark plum-maroon (dark but not pure black) with only faint column seams; the background stays clearly brighter, hazier and simpler than the board.
+
+Grid, row by row from the top, left to right (unchanged):
+Row 1: A, POTION, 10, SKULL, K, GEM, J
+Row 2: GEM, Q, WILD, J, POTION, 10, A
+Row 3: K, SKULL, GOBLET, GOBLET, Q, GEM, 10
+Row 4: J, 10, GOBLET, GOBLET, A, POTION, Q
+Row 5: POTION, BONUS, GOBLET, K, 10, J, SKULL
+Row 6: Q, A, GEM, 10, BONUS, K, POTION
+
+TEXT RULES: the only words or numbers in the image are the logo "MIMIC OVERBITE", "WILD", "BONUS", the tooth labels "x2" and "x5", and the symbol glyphs 10, J, Q, K, A. No other letters, numbers, labels, watermarks or UI.

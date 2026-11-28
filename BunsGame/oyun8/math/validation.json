@@ -1,0 +1,244 @@
+{
+  "checkedAt": "2026-11-26T22:10:47.380Z",
+  "fullVerification": true,
+  "engineSha256": "ffbd10071961cf9c29edfc8deb4cd10ae2c47be8adcfa752de53e7e86e3455c7",
+  "rtpBand": [
+    96.68,
+    96.7
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 760000,
+      "engineSamples": 3226,
+      "rtp": 96.69,
+      "hitPct": 43.079828,
+      "maxWin": 5000,
+      "maxWinOneIn": 6681209,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.958116,
+          "want": 99.958117
+        },
+        {
+          "ad": "shift",
+          "pct": 0.033293,
+          "want": 0.033294
+        },
+        {
+          "ad": "compound",
+          "pct": 0.008304,
+          "want": 0.008304
+        },
+        {
+          "ad": "blood",
+          "pct": 0.000285,
+          "want": 0.000285
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "meanWinX": 98.0772,
+          "oneIn": 3003.56
+        },
+        "compound": {
+          "meanWinX": 245.3914,
+          "oneIn": 12042.08
+        },
+        "blood": {
+          "meanWinX": 1457.477,
+          "oneIn": 350551.11
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 5,
+        "shift": 10000001,
+        "maxWin": 10042041,
+        "compound": 20000001,
+        "blood": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 760000,
+      "engineSamples": 3203,
+      "rtp": 96.690001,
+      "hitPct": 43.524085,
+      "maxWin": 5000,
+      "maxWinOneIn": 496010,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.174134,
+          "want": 99.174135
+        },
+        {
+          "ad": "shift",
+          "pct": 0.704865,
+          "want": 0.704866
+        },
+        {
+          "ad": "compound",
+          "pct": 0.117477,
+          "want": 0.117478
+        },
+        {
+          "ad": "blood",
+          "pct": 0.003522,
+          "want": 0.003522
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "meanWinX": 98.0656,
+          "oneIn": 141.87
+        },
+        "compound": {
+          "meanWinX": 247.2753,
+          "oneIn": 851.22
+        },
+        "blood": {
+          "meanWinX": 1460.8647,
+          "oneIn": 28391.82
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "shift": 10000001,
+        "maxWin": 10036595,
+        "compound": 20000001,
+        "blood": 30000001
+      },
+      "errors": []
+    },
+    "snack": {
+      "passed": true,
+      "books": 300000,
+      "engineSamples": 615,
+      "rtp": 96.690007,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 19999,
+      "layers": [
+        {
+          "ad": "snack",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 41489
+      },
+      "errors": []
+    },
+    "shift": {
+      "passed": true,
+      "books": 300000,
+      "engineSamples": 609,
+      "rtp": 96.690006,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 33333,
+      "layers": [
+        {
+          "ad": "shift",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "meanWinX": 95.9897,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "shift": 1,
+        "maxWin": 64186
+      },
+      "errors": []
+    },
+    "compound": {
+      "passed": true,
+      "books": 150000,
+      "engineSamples": 328,
+      "rtp": 96.689998,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 5357,
+      "layers": [
+        {
+          "ad": "compound",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "compound": {
+          "meanWinX": 241.0871,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "compound": 1,
+        "maxWin": 48
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 200000,
+      "engineSamples": 2084,
+      "rtp": 96.689981,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 333,
+      "layers": [
+        {
+          "ad": "shift",
+          "pct": 60,
+          "want": 60
+        },
+        {
+          "ad": "compound",
+          "pct": 33,
+          "want": 33
+        },
+        {
+          "ad": "blood",
+          "pct": 6.999999,
+          "want": 7
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "meanWinX": 97.7128,
+          "oneIn": 1.66
+        },
+        "compound": {
+          "meanWinX": 245.9631,
+          "oneIn": 3.03
+        },
+        "blood": {
+          "meanWinX": 1446.5713,
+          "oneIn": 14.28
+        }
+      },
+      "examples": {
+        "shift": 1,
+        "maxWin": 10349,
+        "compound": 10000001,
+        "blood": 20000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

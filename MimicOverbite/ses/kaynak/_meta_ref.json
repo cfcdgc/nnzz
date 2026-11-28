@@ -1,0 +1,63 @@
+{
+ "suffix": {
+  "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+  "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+  "win": "Clear and close, dry, no background music, no voice, no background noise.",
+  "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+  "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+  "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+  "loop": "Steady and even from start to end, no music, no spoken words."
+ },
+ "character": {
+  "reel": {
+   "centroid": [
+    100,
+    3600
+   ],
+   "maxHigh": 0.25,
+   "maxSub": 0.75,
+   "maxTone": 0.9
+  },
+  "land": {
+   "centroid": [
+    100,
+    3600
+   ],
+   "maxHigh": 0.25,
+   "maxSub": 0.75,
+   "maxTone": 0.9
+  },
+  "win": {
+   "centroid": [
+    200,
+    4800
+   ],
+   "maxHigh": 0.3,
+   "maxSub": 0.75
+  },
+  "multiplier": {
+   "centroid": [
+    120,
+    5000
+   ],
+   "maxHigh": 0.35,
+   "maxSub": 0.75
+  },
+  "big": {
+   "centroid": [
+    120,
+    4200
+   ],
+   "maxHigh": 0.25,
+   "maxSub": 0.75
+  },
+  "voice": {
+   "centroid": [
+    300,
+    4800
+   ],
+   "maxHigh": 0.25,
+   "maxSub": 0.6
+  }
+ }
+}

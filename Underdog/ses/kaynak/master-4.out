@@ -1,0 +1,54 @@
+[sira] aw17-ses-master: waiting for a free slot (0 s)
+[sira] aw17-ses-master: waiting for a free slot (30 s)
+[sira] aw17-ses-master: waiting for a free slot (60 s)
+[sira] aw17-ses-master: waiting for a free slot (90 s)
+[sira] aw17-ses-master: waiting for a free slot (120 s)
+[sira] aw17-ses-master: waiting for a free slot (150 s)
+[sira] aw17-ses-master: waiting for a free slot (180 s)
+[sira] aw17-ses-master: waiting for a free slot (210 s)
+[sira] aw17-ses-master: waiting for a free slot (240 s)
+[sira] aw17-ses-master: waiting for a free slot (270 s)
+[sira] aw17-ses-master: waiting for a free slot (300 s)
+[sira] aw17-ses-master: waiting for a free slot (330 s)
+[sira] aw17-ses-master: waiting for a free slot (360 s)
+[sira] aw17-ses-master: waiting for a free slot (390 s)
+[sira] aw17-ses-master: waiting for a free slot (420 s)
+[sira] aw17-ses-master: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop                 0.21  1  -17.1 -16.0  -2.00    5.5   6.6  26.9  30 ms before the hit cut; limited 4.0 dB
+reel_stop_2               0.33  1  -16.5 -16.0  -3.82   -4.5  35.0  20.7  
+reel_stop_3.mp3          REJECTED: off brand: 81% of the energy under 150 Hz (limit 70%)
+reel_stop_3               0.27  1  -18.6 -16.0  -2.31   16.8  70.8  13.2  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+reel_stop_4               0.20  1  -16.6 -16.0  -2.57    6.5  19.4  53.8  limited 5.2 dB
+land_high.mp3            REJECTED: too peaky: 4.8 dB under the level even after 6 dB of limiting (a spike with no body)
+land_high                 0.20  1  -18.5 -15.0  -2.51    4.0  47.4  20.6  limited 6.0 dB; 3.0 dB under the goal (peak bound)
+land_high_2               0.20  1  -17.9 -15.0  -2.58    6.0   0.3   0.5  30 ms before the hit cut; limited 6.0 dB; 2.0 dB under the goal (peak bound)
+land_bone.mp3            REJECTED: off brand: 89% of the energy under 150 Hz (limit 70%)
+land_bone_2.mp3          REJECTED: too peaky: 6.7 dB under the level even after 6 dB of limiting (a spike with no body)
+land_bone_3.mp3          REJECTED: too peaky: 4.4 dB under the level even after 6 dB of limiting (a spike with no body)
+land_bone                 0.36  1  -17.4 -15.0  -2.53   13.4  30.7  60.6  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+win_low_1                 0.25  2  -13.7 -13.0  -2.20   -3.9   9.2   5.6  body (thump) mixed in: 150-300 Hz 0.1% -> 5.6%; limited 1.6 dB
+win_low_1_2.mp3          REJECTED: too faint (peak -52 dBFS)
+win_low_1_2               0.23  1  -14.9 -13.0  -2.22    1.7   8.4   5.7  body (thump) mixed in: 150-300 Hz 1.1% -> 5.6%; limited 4.0 dB; 1.4 dB under the goal (peak bound)
+win_purse                 0.53  2  -13.9 -13.0  -2.13   -2.0  29.7  21.5  limited 1.4 dB
+win_purse_2               0.35  2  -15.1 -13.0  -2.30    1.0  25.2  37.9  limited 4.0 dB; 1.5 dB under the goal (peak bound)
+win_purse_3               0.46  1  -13.4 -13.0  -2.56   -3.4  15.5  31.8  
+win_helmet                0.50  2  -13.2 -13.0  -2.18   -4.6   7.9   5.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.3% -> 6.3%; limited 0.9 dB
+win_helmet_2.mp3         REJECTED: too faint after the low cut (needs +22 dB)
+win_helmet_2              0.48  2  -16.5 -13.0  -2.23   -0.5   9.2   8.5  body (thump) mixed in: 150-300 Hz 0.0% -> 6.8%; limited 4.0 dB; 3.4 dB under the goal (peak bound)
+count_tick                0.42  2  -14.0 -13.0  -2.16   20.1   1.8   9.2  end click dropped; body (sub-harmonic 165 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.3%; limited 4.0 dB; 1.0 dB under the goal (peak bound)
+count_tick_2              0.47  2  -13.7 -13.0  -2.34    1.2   0.9   9.6  body (sub-harmonic 299 Hz + thump) mixed in: 150-300 Hz 0.3% -> 7.3%; limited 3.9 dB
+count_tick_3              0.38  2  -13.5 -13.0  -2.26   12.0   1.0  10.5  body (sub-harmonic 197 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.5%; limited 1.4 dB
+anticipation_end.mp3     REJECTED: too faint (peak -48 dBFS)
+anticipation_end_2.mp3   REJECTED: too faint after the low cut (needs +27 dB)
+anticipation_end          0.28  1  -15.8 -15.0  -2.69    6.6   9.5   3.9  limited 3.6 dB
+paw_swat                  0.22  1  -17.5 -15.0  -2.36    3.9  36.0   2.3  22 ms before the hit cut; limited 6.0 dB; 1.3 dB under the goal (peak bound)
+paw_swat_2.mp3           REJECTED: too faint after the low cut (needs +29 dB)
+paw_swat_3.mp3           REJECTED: off brand: 81% of the energy under 150 Hz (limit 70%)
+cave_drip                 0.31  1  -16.4 -15.0  -2.33   13.0   0.0   0.0  25 ms before the hit cut; end click dropped; limited 6.0 dB; 1.1 dB under the goal (peak bound)
+cave_drip_2.mp3          REJECTED: too faint after the low cut (needs +29 dB)
+cave_drip_2               0.27  1  -15.5 -15.0  -2.33   18.0   0.0   0.0  end click dropped; limited 1.8 dB
+cave_drip_3               0.29  1  -15.6 -15.0  -2.24   12.3   0.1   0.0  33 ms before the hit cut; limited 5.2 dB
+294 files: mp3 1277 KB, webm 1088 KB; rejected so far 54
+manifest: 68 events (68 with files or alias), 294 files, 0 music tracks
+takes short: reel_stop 4/5, land_high 2/3, land_bone 1/4, transform 0/1, win_low_1 2/3, win_helmet 2/3, win 0/1, woof_snarl 0/1, woof_chomp 0/1, woof_snooze 0/1, anticipation_end 1/3, paw_swat 1/3, mystery_dinner 0/1, mystery_frenzy 0/1, mystery_leash 0/1, cave_drip 3/4

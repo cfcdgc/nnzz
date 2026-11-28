@@ -1,0 +1,13 @@
+# on-olcum.js ciktisi (kaba on olcum; yayin matematigi DEGIL). 100.000 spin, agirliksiz, kulce yok.
+== 6x5 (ROWS=5 QUICK=1)
+base 9 sym min 5 clump 0.25 | hit 49.1% | avg tumbles/win 1.36 | avg stuck/win 9.2 | P(stuck>=10) 19.6% >=20 2.71% >=40 0.046% >=60 0.0010% | 3+SC 0.61% | 8-spin stuck p10/p50/p90/p99 16 35 59 83
+base 9 sym min 5 clump 0.3 | hit 56.3% | avg tumbles/win 1.45 | avg stuck/win 10.3 | P(stuck>=10) 26.1% >=20 5.03% >=40 0.150% >=60 0.0050% | 3+SC 0.54% | 8-spin stuck p10/p50/p90/p99 22 45 72 99
+base 9 sym min 5 clump 0.35 | hit 63.3% | avg tumbles/win 1.57 | avg stuck/win 11.5 | P(stuck>=10) 33.9% >=20 8.38% >=40 0.472% >=60 0.0310% | 3+SC 0.46% | 8-spin stuck p10/p50/p90/p99 31 56 89 122
+bonus 7 sym (10,J removed) min 5 clump 0.3 | hit 74.0% | avg tumbles/win 1.84 | avg stuck/win 14.6 | P(stuck>=10) 47.8% >=20 17.88% >=40 2.094% >=60 0.2240% | 3+SC 0.51% | 8-spin stuck p10/p50/p90/p99 50 84 127 167
+bonus 6 sym (10,J,Q removed) min 5 clump 0.3 | hit 82.1% | avg tumbles/win 2.26 | avg stuck/win 19.2 | P(stuck>=10) 61.9% >=20 31.47% >=40 6.965% >=60 1.3770% | 3+SC 0.87% | 8-spin stuck p10/p50/p90/p99 76 123 181 239
+== 6x6 (ROWS=6 QUICK=1)
+base 9 sym min 5 clump 0.25 | hit 59.2% | avg tumbles/win 1.44 | avg stuck/win 10.6 | P(stuck>=10) 28.8% >=20 5.70% >=40 0.176% >=60 0.0050% | 3+SC 0.98% | 8-spin stuck p10/p50/p90/p99 26 48 77 105
+base 9 sym min 5 clump 0.3 | hit 67.0% | avg tumbles/win 1.58 | avg stuck/win 12.2 | P(stuck>=10) 37.9% >=20 10.31% >=40 0.616% >=60 0.0320% | 3+SC 0.86% | 8-spin stuck p10/p50/p90/p99 36 63 97 128
+base 9 sym min 5 clump 0.35 | hit 74.1% | avg tumbles/win 1.74 | avg stuck/win 14.0 | P(stuck>=10) 47.3% >=20 16.32% >=40 1.558% >=60 0.1150% | 3+SC 0.70% | 8-spin stuck p10/p50/p90/p99 48 81 120 161
+bonus 7 sym (10,J removed) min 5 clump 0.3 | hit 82.7% | avg tumbles/win 2.10 | avg stuck/win 18.4 | P(stuck>=10) 62.1% >=20 30.36% >=40 5.675% >=60 0.9450% | 3+SC 0.79% | 8-spin stuck p10/p50/p90/p99 75 119 173 223
+bonus 6 sym (10,J,Q removed) min 5 clump 0.3 | hit 89.5% | avg tumbles/win 2.67 | avg stuck/win 25.3 | P(stuck>=10) 75.2% >=20 48.07% >=40 15.958% >=60 4.7610% | 3+SC 1.31% | 8-spin stuck p10/p50/p90/p99 117 177 250 325

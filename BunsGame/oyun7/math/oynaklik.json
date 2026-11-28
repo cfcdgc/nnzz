@@ -1,0 +1,82 @@
+{
+  "measuredAt": "2026-11-26T22:01:48.975Z",
+  "source": "publish",
+  "unit": "x base bet (payout / 100)",
+  "studioVolatility": "std of the base table",
+  "targetBaseStd": 7.5,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "rows": 379685,
+      "meanX": 0.9669,
+      "rtpPct": 96.69,
+      "stdX": 7.162,
+      "stdPerCost": 7.162,
+      "hitRate": 0.7367,
+      "p99X": 8,
+      "p999X": 36.9,
+      "maxX": 5000
+    },
+    "ante": {
+      "cost": 2,
+      "rows": 379653,
+      "meanX": 1.9338,
+      "rtpPct": 96.69,
+      "stdX": 16.386,
+      "stdPerCost": 8.193,
+      "hitRate": 0.7335,
+      "p99X": 28.15,
+      "p999X": 205.4,
+      "maxX": 5000
+    },
+    "roll": {
+      "cost": 100,
+      "rows": 282427,
+      "meanX": 96.69,
+      "rtpPct": 96.69,
+      "stdX": 233.635,
+      "stdPerCost": 2.336,
+      "hitRate": 1,
+      "p99X": 1175,
+      "p999X": 2600,
+      "maxX": 5000
+    },
+    "night": {
+      "cost": 100,
+      "rows": 95540,
+      "meanX": 96.69,
+      "rtpPct": 96.69,
+      "stdX": 111.574,
+      "stdPerCost": 1.116,
+      "hitRate": 0.9997,
+      "p99X": 544.4,
+      "p999X": 1204.6,
+      "maxX": 5000
+    },
+    "suite": {
+      "cost": 300,
+      "rows": 68026,
+      "meanX": 290.07,
+      "rtpPct": 96.69,
+      "stdX": 412.76,
+      "stdPerCost": 1.376,
+      "hitRate": 0.998,
+      "p99X": 2064,
+      "p999X": 3888.8,
+      "maxX": 5000
+    },
+    "mystery": {
+      "cost": 330,
+      "rows": 120577,
+      "meanX": 319.0767,
+      "rtpPct": 96.6899,
+      "stdX": 686.152,
+      "stdPerCost": 2.079,
+      "hitRate": 0.9993,
+      "p99X": 3899.75,
+      "p999X": 5000,
+      "maxX": 5000
+    }
+  },
+  "baseStdWithinTarget": true
+}

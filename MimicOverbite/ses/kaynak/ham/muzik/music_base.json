@@ -1,0 +1,10 @@
+{
+ "track": "base",
+ "source": "music",
+ "model": "music_v1",
+ "bpm": 96,
+ "beats": 4,
+ "maxLoop": 34,
+ "s": 36,
+ "made": "2026-11-26T23:05:42.561Z"
+}

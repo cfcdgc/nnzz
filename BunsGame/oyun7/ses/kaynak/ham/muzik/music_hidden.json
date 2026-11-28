@@ -1,0 +1,10 @@
+{
+ "track": "hidden",
+ "source": "derived",
+ "from": "music_bonus.mp3",
+ "bpm": 121.2,
+ "beats": 12,
+ "maxLoop": 24.6,
+ "made": "2026-11-26T09:00:00.000Z",
+ "note": "Golden Mile: the raw bonus track re-pitched +2 semitones (x1.122462: 12 % faster, 108 -> 121.2 BPM) with a little more top and bottom (ffmpeg asetrate + highshelf + bass). No generation, 0 credits (BG7 finish)."
+}

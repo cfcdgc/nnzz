@@ -1,0 +1,5031 @@
+{
+ "meta": {
+  "symbol_fill_median_12": 0.92,
+  "game": "Underdog (AW17)",
+  "design": [
+   1280,
+   720
+  ],
+  "cell": 112,
+  "grid": [
+   5,
+   4
+  ],
+  "reel_area": [
+   360,
+   168,
+   920,
+   616
+  ],
+  "frame_outer": [
+   318,
+   102,
+   963,
+   631
+  ],
+  "tag": {
+   "x": [
+    528.0,
+    640.0,
+    752.0
+   ],
+   "y": 149,
+   "d": 37
+  },
+  "bar_top": 626,
+  "units": "symbols: px of the 256 cell; dog: landscape design px; pivots: px inside the exported picture",
+  "atlases": {
+   "symbols": {
+    "image": "symbols.webp",
+    "json": "symbols.json",
+    "size": [
+     1024,
+     1024
+    ],
+    "frames": 15
+   },
+   "symparts": {
+    "image": "symparts.webp",
+    "json": "symparts.json",
+    "size": [
+     2048,
+     401
+    ],
+    "frames": 24
+   },
+   "dog": {
+    "image": "dog.webp",
+    "json": "dog.json",
+    "size": [
+     2048,
+     686
+    ],
+    "frames": 47
+   },
+   "fx": {
+    "image": "fx.webp",
+    "json": "fx.json",
+    "size": [
+     2048,
+     216
+    ],
+    "frames": 10
+   }
+  }
+ },
+ "symbols": {
+  "L1": {
+   "label": "10",
+   "file": "sym/L1.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8444,
+   "box_in_cell": [
+    7.7,
+    34.7,
+    248.3,
+    221.3
+   ],
+   "fill_long_side": 0.94,
+   "fill_w": 0.94,
+   "fill_h": 0.729,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     80,
+     60,
+     369,
+     285
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/L1.webp",
+     "atlas": "symbols",
+     "key": "L1",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      221.3
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8645
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 221.3
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 93.3
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "L2": {
+   "label": "J",
+   "file": "sym/L2.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8444,
+   "box_in_cell": [
+    29.2,
+    34.7,
+    226.8,
+    221.3
+   ],
+   "fill_long_side": 0.772,
+   "fill_w": 0.772,
+   "fill_h": 0.729,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     451,
+     63,
+     689,
+     288
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/L2.webp",
+     "atlas": "symbols",
+     "key": "L2",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      221.3
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8645
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 221.3
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 93.3
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "L3": {
+   "label": "Q",
+   "file": "sym/L3.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8444,
+   "box_in_cell": [
+    22.0,
+    30.5,
+    234.0,
+    225.5
+   ],
+   "fill_long_side": 0.828,
+   "fill_w": 0.828,
+   "fill_h": 0.762,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     821,
+     56,
+     1076,
+     291
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/L3.webp",
+     "atlas": "symbols",
+     "key": "L3",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      225.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8809
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 225.5
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 97.5
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "L4": {
+   "label": "K",
+   "file": "sym/L4.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8444,
+   "box_in_cell": [
+    19.9,
+    36.0,
+    236.1,
+    220.0
+   ],
+   "fill_long_side": 0.844,
+   "fill_w": 0.844,
+   "fill_h": 0.719,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     1191,
+     65,
+     1451,
+     287
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/L4.webp",
+     "atlas": "symbols",
+     "key": "L4",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      220.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8594
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 220.0
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 92.0
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "L5": {
+   "label": "A",
+   "file": "sym/L5.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8444,
+   "box_in_cell": [
+    10.6,
+    34.7,
+    245.4,
+    221.3
+   ],
+   "fill_long_side": 0.917,
+   "fill_w": 0.917,
+   "fill_h": 0.729,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     70,
+     363,
+     352,
+     588
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/L5.webp",
+     "atlas": "symbols",
+     "key": "L5",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      221.3
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8645
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 221.3
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 93.3
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "H4": {
+   "label": "soul lantern",
+   "file": "sym/H4.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8472,
+   "box_in_cell": [
+    14.1,
+    10.2,
+    241.9,
+    245.8
+   ],
+   "fill_long_side": 0.92,
+   "fill_w": 0.89,
+   "fill_h": 0.92,
+   "source": null,
+   "parts": [
+    {
+     "name": "halo",
+     "file": "sym/parts/H4_halo.webp",
+     "atlas": "symparts",
+     "key": "H4_halo",
+     "size": [
+      255,
+      263
+     ],
+     "pivot": [
+      127.5,
+      131.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": -1,
+     "static": true,
+     "rest": {
+      "x": 128.0,
+      "y": 128.2
+     },
+     "rest_centre_origin": {
+      "x": -0.0,
+      "y": 0.2
+     },
+     "note": "soft cobalt light around the iron so the dark cage never melts into the dark board"
+    },
+    {
+     "name": "glass",
+     "file": "sym/parts/H4_glass.webp",
+     "atlas": "symparts",
+     "key": "H4_glass",
+     "size": [
+      231,
+      239
+     ],
+     "pivot": [
+      115.5,
+      239.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": "body",
+     "z": 0,
+     "static": true,
+     "rest": {
+      "x": 127.9,
+      "y": 247.5
+     },
+     "rest_centre_origin": {
+      "x": -0.1,
+      "y": 119.5
+     },
+     "note": ""
+    },
+    {
+     "name": "flame",
+     "file": "sym/parts/H4_flame.webp",
+     "atlas": "symparts",
+     "key": "H4_flame",
+     "size": [
+      137,
+      184
+     ],
+     "pivot": [
+      68.5,
+      178.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.97
+     ],
+     "parent": "body",
+     "z": 1,
+     "static": false,
+     "rest": {
+      "x": 128.3,
+      "y": 212.4
+     },
+     "rest_centre_origin": {
+      "x": 0.3,
+      "y": 84.4
+     },
+     "note": "pivot at the flame base; flicker = scale y / x"
+    },
+    {
+     "name": "body",
+     "file": "sym/parts/H4_body.webp",
+     "atlas": "symparts",
+     "key": "H4_body",
+     "size": [
+      231,
+      239
+     ],
+     "pivot": [
+      115.5,
+      239.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 2,
+     "static": false,
+     "rest": {
+      "x": 127.9,
+      "y": 247.5
+     },
+     "rest_centre_origin": {
+      "x": -0.1,
+      "y": 119.5
+     },
+     "note": ""
+    }
+   ]
+  },
+  "H3": {
+   "label": "lyre",
+   "file": "sym/H3.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.9773,
+   "box_in_cell": [
+    10.2,
+    13.7,
+    245.8,
+    242.3
+   ],
+   "fill_long_side": 0.92,
+   "fill_w": 0.92,
+   "fill_h": 0.893,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     808,
+     388,
+     1053,
+     626
+    ]
+   },
+   "parts": [
+    {
+     "name": "bar",
+     "file": "sym/parts/H3_bar.webp",
+     "atlas": "symparts",
+     "key": "H3_bar",
+     "size": [
+      119,
+      13
+     ],
+     "pivot": [
+      59.5,
+      6.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 0.5,
+     "static": true,
+     "rest": {
+      "x": 127.4,
+      "y": 68.0
+     },
+     "rest_centre_origin": {
+      "x": -0.6,
+      "y": -60.0
+     },
+     "note": ""
+    },
+    {
+     "name": "string1",
+     "file": "sym/parts/H3_string.webp",
+     "atlas": "symparts",
+     "key": "H3_string",
+     "size": [
+      9,
+      116
+     ],
+     "pivot": [
+      4.5,
+      0.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 0.6,
+     "static": false,
+     "rest": {
+      "x": 91.0,
+      "y": 66.4
+     },
+     "rest_centre_origin": {
+      "x": -37.0,
+      "y": -61.6
+     },
+     "note": "pluck = a short x shake that dies out; ends stay under the bar and the base"
+    },
+    {
+     "name": "string2",
+     "file": "sym/parts/H3_string.webp",
+     "atlas": "symparts",
+     "key": "H3_string",
+     "size": [
+      9,
+      116
+     ],
+     "pivot": [
+      4.5,
+      0.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 0.61,
+     "static": false,
+     "rest": {
+      "x": 109.5,
+      "y": 66.4
+     },
+     "rest_centre_origin": {
+      "x": -18.5,
+      "y": -61.6
+     },
+     "note": "pluck = a short x shake that dies out; ends stay under the bar and the base"
+    },
+    {
+     "name": "string3",
+     "file": "sym/parts/H3_string.webp",
+     "atlas": "symparts",
+     "key": "H3_string",
+     "size": [
+      9,
+      116
+     ],
+     "pivot": [
+      4.5,
+      0.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 0.62,
+     "static": false,
+     "rest": {
+      "x": 128.1,
+      "y": 66.4
+     },
+     "rest_centre_origin": {
+      "x": 0.1,
+      "y": -61.6
+     },
+     "note": "pluck = a short x shake that dies out; ends stay under the bar and the base"
+    },
+    {
+     "name": "string4",
+     "file": "sym/parts/H3_string.webp",
+     "atlas": "symparts",
+     "key": "H3_string",
+     "size": [
+      9,
+      116
+     ],
+     "pivot": [
+      4.5,
+      0.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 0.63,
+     "static": false,
+     "rest": {
+      "x": 146.7,
+      "y": 66.4
+     },
+     "rest_centre_origin": {
+      "x": 18.7,
+      "y": -61.6
+     },
+     "note": "pluck = a short x shake that dies out; ends stay under the bar and the base"
+    },
+    {
+     "name": "string5",
+     "file": "sym/parts/H3_string.webp",
+     "atlas": "symparts",
+     "key": "H3_string",
+     "size": [
+      9,
+      116
+     ],
+     "pivot": [
+      4.5,
+      0.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 0.64,
+     "static": false,
+     "rest": {
+      "x": 165.2,
+      "y": 66.4
+     },
+     "rest_centre_origin": {
+      "x": 37.2,
+      "y": -61.6
+     },
+     "note": "pluck = a short x shake that dies out; ends stay under the bar and the base"
+    },
+    {
+     "name": "body",
+     "file": "sym/parts/H3_body.webp",
+     "atlas": "symparts",
+     "key": "H3_body",
+     "size": [
+      239,
+      233
+     ],
+     "pivot": [
+      119.5,
+      233.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "static": false,
+     "rest": {
+      "x": 127.8,
+      "y": 244.7
+     },
+     "rest_centre_origin": {
+      "x": -0.2,
+      "y": 116.7
+     },
+     "note": ""
+    }
+   ]
+  },
+  "H2": {
+   "label": "coin purse",
+   "file": "sym/H2.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8161,
+   "box_in_cell": [
+    6.4,
+    22.3,
+    249.6,
+    233.7
+   ],
+   "fill_long_side": 0.95,
+   "fill_w": 0.95,
+   "fill_h": 0.826,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     69,
+     391,
+     371,
+     623
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/parts/H2_body.webp",
+     "atlas": "symparts",
+     "key": "H2_body",
+     "size": [
+      246,
+      189
+     ],
+     "pivot": [
+      123.0,
+      189.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 127.8,
+      "y": 235.0
+     },
+     "rest_centre_origin": {
+      "x": -0.2,
+      "y": 107.0
+     },
+     "note": ""
+    },
+    {
+     "name": "coinBackL",
+     "file": "sym/parts/H2_coinBackL.webp",
+     "atlas": "symparts",
+     "key": "H2_coinBackL",
+     "size": [
+      51,
+      47
+     ],
+     "pivot": [
+      25.5,
+      23.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1,
+     "static": true,
+     "rest": {
+      "x": 98.8,
+      "y": 59.7
+     },
+     "rest_centre_origin": {
+      "x": -29.2,
+      "y": -68.3
+     },
+     "note": ""
+    },
+    {
+     "name": "coinBackR",
+     "file": "sym/parts/H2_coinBackR.webp",
+     "atlas": "symparts",
+     "key": "H2_coinBackR",
+     "size": [
+      54,
+      47
+     ],
+     "pivot": [
+      27.0,
+      23.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.1,
+     "static": true,
+     "rest": {
+      "x": 162.3,
+      "y": 58.1
+     },
+     "rest_centre_origin": {
+      "x": 34.3,
+      "y": -69.9
+     },
+     "note": ""
+    },
+    {
+     "name": "coinBackM",
+     "file": "sym/parts/H2_coinBackM.webp",
+     "atlas": "symparts",
+     "key": "H2_coinBackM",
+     "size": [
+      53,
+      52
+     ],
+     "pivot": [
+      26.5,
+      26.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.2,
+     "static": true,
+     "rest": {
+      "x": 130.8,
+      "y": 47.5
+     },
+     "rest_centre_origin": {
+      "x": 2.8,
+      "y": -80.5
+     },
+     "note": ""
+    },
+    {
+     "name": "coin1",
+     "file": "sym/parts/H2_coin1.webp",
+     "atlas": "symparts",
+     "key": "H2_coin1",
+     "size": [
+      53,
+      52
+     ],
+     "pivot": [
+      26.5,
+      26.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 2,
+     "static": false,
+     "rest": {
+      "x": 106.3,
+      "y": 78.5
+     },
+     "rest_centre_origin": {
+      "x": -21.7,
+      "y": -49.5
+     },
+     "note": "hops straight up, 6 px"
+    },
+    {
+     "name": "coin2",
+     "file": "sym/parts/H2_coin2.webp",
+     "atlas": "symparts",
+     "key": "H2_coin2",
+     "size": [
+      54,
+      47
+     ],
+     "pivot": [
+      27.0,
+      23.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 2.1,
+     "static": false,
+     "rest": {
+      "x": 157.4,
+      "y": 77.6
+     },
+     "rest_centre_origin": {
+      "x": 29.4,
+      "y": -50.4
+     },
+     "note": ""
+    },
+    {
+     "name": "coin3",
+     "file": "sym/parts/H2_coin3.webp",
+     "atlas": "symparts",
+     "key": "H2_coin3",
+     "size": [
+      51,
+      47
+     ],
+     "pivot": [
+      25.5,
+      23.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 2.2,
+     "static": false,
+     "rest": {
+      "x": 131.5,
+      "y": 66.2
+     },
+     "rest_centre_origin": {
+      "x": 3.5,
+      "y": -61.8
+     },
+     "note": ""
+    }
+   ]
+  },
+  "H1": {
+   "label": "helmet",
+   "file": "sym/H1.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8503,
+   "box_in_cell": [
+    12.8,
+    7.7,
+    243.2,
+    248.3
+   ],
+   "fill_long_side": 0.94,
+   "fill_w": 0.9,
+   "fill_h": 0.94,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     105,
+     80,
+     354,
+     293
+    ]
+   },
+   "parts": [
+    {
+     "name": "crest",
+     "file": "sym/parts/H1_crest.webp",
+     "atlas": "symparts",
+     "key": "H1_crest",
+     "size": [
+      215,
+      184
+     ],
+     "pivot": [
+      90.3,
+      147.2
+     ],
+     "pivot_norm": [
+      0.42,
+      0.8
+     ],
+     "parent": "body",
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 120.1,
+      "y": 153.2
+     },
+     "rest_centre_origin": {
+      "x": -7.9,
+      "y": 25.2
+     },
+     "note": "root runs under the steel dome; scale y from the pivot, never rotate past 6 degrees"
+    },
+    {
+     "name": "body",
+     "file": "sym/parts/H1_body.webp",
+     "atlas": "symparts",
+     "key": "H1_body",
+     "size": [
+      212,
+      181
+     ],
+     "pivot": [
+      106.0,
+      181.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "static": false,
+     "rest": {
+      "x": 117.1,
+      "y": 249.9
+     },
+     "rest_centre_origin": {
+      "x": -10.9,
+      "y": 121.9
+     },
+     "note": ""
+    }
+   ]
+  },
+  "W": {
+   "label": "WILD",
+   "file": "sym/W.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8504,
+   "box_in_cell": [
+    5.1,
+    9.8,
+    250.9,
+    246.2
+   ],
+   "fill_long_side": 0.96,
+   "fill_w": 0.96,
+   "fill_h": 0.923,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     413,
+     657,
+     706,
+     939
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/W.webp",
+     "atlas": "symbols",
+     "key": "W",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      246.2
+     ],
+     "pivot_norm": [
+      0.5,
+      0.9617
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 246.2
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 118.2
+     },
+     "note": "whole symbol"
+    },
+    {
+     "name": "pad1",
+     "file": "sym/parts/W_pad1.webp",
+     "atlas": "symparts",
+     "key": "W_pad1",
+     "size": [
+      35,
+      43
+     ],
+     "pivot": [
+      17.5,
+      21.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.0,
+     "static": false,
+     "overlay": true,
+     "rest": {
+      "x": 75.5,
+      "y": 91.5
+     },
+     "rest_centre_origin": {
+      "x": -52.5,
+      "y": -36.5
+     },
+     "note": "glow overlay of a lava pad (blend add): scale up 1 -> 1.25 in turn; never shrink below 1"
+    },
+    {
+     "name": "pad2",
+     "file": "sym/parts/W_pad2.webp",
+     "atlas": "symparts",
+     "key": "W_pad2",
+     "size": [
+      37,
+      46
+     ],
+     "pivot": [
+      18.5,
+      23.0
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.1,
+     "static": false,
+     "overlay": true,
+     "rest": {
+      "x": 106.5,
+      "y": 65.0
+     },
+     "rest_centre_origin": {
+      "x": -21.5,
+      "y": -63.0
+     },
+     "note": "glow overlay of a lava pad (blend add): scale up 1 -> 1.25 in turn; never shrink below 1"
+    },
+    {
+     "name": "pad3",
+     "file": "sym/parts/W_pad3.webp",
+     "atlas": "symparts",
+     "key": "W_pad3",
+     "size": [
+      92,
+      51
+     ],
+     "pivot": [
+      46.0,
+      25.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.2,
+     "static": false,
+     "overlay": true,
+     "rest": {
+      "x": 128.0,
+      "y": 113.5
+     },
+     "rest_centre_origin": {
+      "x": 0.0,
+      "y": -14.5
+     },
+     "note": "glow overlay of a lava pad (blend add): scale up 1 -> 1.25 in turn; never shrink below 1"
+    },
+    {
+     "name": "pad4",
+     "file": "sym/parts/W_pad4.webp",
+     "atlas": "symparts",
+     "key": "W_pad4",
+     "size": [
+      38,
+      47
+     ],
+     "pivot": [
+      19.0,
+      23.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.3,
+     "static": false,
+     "overlay": true,
+     "rest": {
+      "x": 149.0,
+      "y": 63.5
+     },
+     "rest_centre_origin": {
+      "x": 21.0,
+      "y": -64.5
+     },
+     "note": "glow overlay of a lava pad (blend add): scale up 1 -> 1.25 in turn; never shrink below 1"
+    },
+    {
+     "name": "pad5",
+     "file": "sym/parts/W_pad5.webp",
+     "atlas": "symparts",
+     "key": "W_pad5",
+     "size": [
+      35,
+      43
+     ],
+     "pivot": [
+      17.5,
+      21.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.5
+     ],
+     "parent": "body",
+     "z": 1.4,
+     "static": false,
+     "overlay": true,
+     "rest": {
+      "x": 178.5,
+      "y": 92.5
+     },
+     "rest_centre_origin": {
+      "x": 50.5,
+      "y": -35.5
+     },
+     "note": "glow overlay of a lava pad (blend add): scale up 1 -> 1.25 in turn; never shrink below 1"
+    }
+   ]
+  },
+  "S": {
+   "label": "BONUS bowl",
+   "file": "sym/S.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.7127,
+   "box_in_cell": [
+    2.6,
+    39.6,
+    253.4,
+    216.4
+   ],
+   "fill_long_side": 0.98,
+   "fill_w": 0.98,
+   "fill_h": 0.69,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     1112,
+     414,
+     1468,
+     599
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/parts/S_body.webp",
+     "atlas": "symparts",
+     "key": "S_body",
+     "size": [
+      254,
+      132
+     ],
+     "pivot": [
+      127.0,
+      132.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.1,
+      "y": 217.9
+     },
+     "rest_centre_origin": {
+      "x": 0.1,
+      "y": 89.9
+     },
+     "note": ""
+    },
+    {
+     "name": "steak",
+     "file": "sym/parts/S_steak.webp",
+     "atlas": "symparts",
+     "key": "S_steak",
+     "size": [
+      157,
+      115
+     ],
+     "pivot": [
+      78.5,
+      103.5
+     ],
+     "pivot_norm": [
+      0.5,
+      0.9
+     ],
+     "parent": "body",
+     "z": 1,
+     "static": false,
+     "rest": {
+      "x": 128.1,
+      "y": 142.4
+     },
+     "rest_centre_origin": {
+      "x": 0.1,
+      "y": 14.4
+     },
+     "note": "bottom third hidden behind the bowl front; hops straight up"
+    },
+    {
+     "name": "front",
+     "file": "sym/parts/S_front.webp",
+     "atlas": "symparts",
+     "key": "S_front",
+     "size": [
+      254,
+      132
+     ],
+     "pivot": [
+      127.0,
+      132.0
+     ],
+     "pivot_norm": [
+      0.5,
+      1.0
+     ],
+     "parent": "body",
+     "z": 2,
+     "static": true,
+     "rest": {
+      "x": 128.1,
+      "y": 217.9
+     },
+     "rest_centre_origin": {
+      "x": 0.1,
+      "y": 89.9
+     },
+     "note": ""
+    }
+   ]
+  },
+  "B1": {
+   "label": "bone x2-x5",
+   "file": "sym/B1.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.7314,
+   "box_in_cell": [
+    17.9,
+    31.1,
+    238.1,
+    224.9
+   ],
+   "fill_long_side": 0.86,
+   "fill_w": 0.86,
+   "fill_h": 0.757,
+   "source": {
+    "sheet": "art/gen/raw/s1.png",
+    "box": [
+     1167,
+     659,
+     1472,
+     928
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/B1.webp",
+     "atlas": "symbols",
+     "key": "B1",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      224.9
+     ],
+     "pivot_norm": [
+      0.5,
+      0.8785
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 224.9
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 96.9
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "B2": {
+   "label": "bone x10-x25",
+   "file": "sym/B2.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8318,
+   "box_in_cell": [
+    12.8,
+    22.4,
+    243.2,
+    233.6
+   ],
+   "fill_long_side": 0.9,
+   "fill_w": 0.9,
+   "fill_h": 0.825,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     425,
+     688,
+     706,
+     946
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/B2.webp",
+     "atlas": "symbols",
+     "key": "B2",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      233.6
+     ],
+     "pivot_norm": [
+      0.5,
+      0.9125
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 233.6
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 105.6
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "B3": {
+   "label": "bone x50-x100",
+   "file": "sym/B3.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.8626,
+   "box_in_cell": [
+    9.0,
+    18.9,
+    247.0,
+    237.1
+   ],
+   "fill_long_side": 0.93,
+   "fill_w": 0.93,
+   "fill_h": 0.853,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     790,
+     689,
+     1070,
+     946
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/B3.webp",
+     "atlas": "symbols",
+     "key": "B3",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      237.1
+     ],
+     "pivot_norm": [
+      0.5,
+      0.9262
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 237.1
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 109.1
+     },
+     "note": "whole symbol"
+    }
+   ]
+  },
+  "B4": {
+   "label": "bone x250-x500",
+   "file": "sym/B4.webp",
+   "atlas": "symbols",
+   "cell": 256,
+   "scale_from_sheet": 0.7498,
+   "box_in_cell": [
+    4.3,
+    1.3,
+    251.7,
+    254.7
+   ],
+   "fill_long_side": 0.99,
+   "fill_w": 0.967,
+   "fill_h": 0.99,
+   "source": {
+    "sheet": "art/gen/raw/s2.png",
+    "box": [
+     1147,
+     613,
+     1481,
+     955
+    ]
+   },
+   "parts": [
+    {
+     "name": "body",
+     "file": "sym/B4.webp",
+     "atlas": "symbols",
+     "key": "B4",
+     "size": [
+      256,
+      256
+     ],
+     "pivot": [
+      128.0,
+      254.7
+     ],
+     "pivot_norm": [
+      0.5,
+      0.9949
+     ],
+     "parent": null,
+     "z": 0,
+     "static": false,
+     "rest": {
+      "x": 128.0,
+      "y": 254.7
+     },
+     "rest_centre_origin": {
+      "x": 0,
+      "y": 126.7
+     },
+     "note": "whole symbol"
+    }
+   ]
+  }
+ },
+ "dog": {
+  "space": "landscape design px, 1280x720, origin top-left of the screen; local = pivot offset from the parent pivot (parents are not rotated at rest)",
+  "export_scale": 0.6,
+  "frame_z": 0,
+  "heads": {
+   "snarl": {
+    "cx": 519,
+    "reel": 2
+   },
+   "chomp": {
+    "cx": 640,
+    "reel": 3
+   },
+   "snooze": {
+    "cx": 762,
+    "reel": 4
+   }
+  },
+  "parts": [
+   {
+    "name": "tail",
+    "file": "dog/tail.webp",
+    "atlas": "dog",
+    "key": "tail",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      1174,
+      480,
+      1462,
+      790
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     173,
+     186
+    ],
+    "design_size": [
+     95.04,
+     102.3
+    ],
+    "pivot": [
+     17.3,
+     156.2
+    ],
+    "pivot_norm": [
+     0.1,
+     0.84
+    ],
+    "parent": "body",
+    "z": -30,
+    "layer": "behind_frame",
+    "rest": {
+     "x": 954,
+     "y": 474,
+     "rot": -26,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 314,
+     "y": 316
+    },
+    "note": "root hidden behind the right jamb",
+    "arc": [
+     -25,
+     25
+    ],
+    "spring": true
+   },
+   {
+    "name": "body",
+    "file": "dog/body.webp",
+    "atlas": "dog",
+    "key": "body",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      44,
+      54,
+      1493,
+      429
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     869,
+     225
+    ],
+    "design_size": [
+     637.56,
+     150.0
+    ],
+    "pivot": [
+     434.5,
+     225.0
+    ],
+    "pivot_norm": [
+     0.5,
+     1.0
+    ],
+    "parent": null,
+    "z": -20,
+    "layer": "behind_frame",
+    "rest": {
+     "x": 640,
+     "y": 158,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 640,
+     "y": 158
+    },
+    "note": "one piece; bottom edge hidden behind the lintel"
+   },
+   {
+    "name": "snarl_neck",
+    "file": "dog/neck.webp",
+    "atlas": "dog",
+    "key": "neck",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      66,
+      495,
+      250,
+      789
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     110,
+     176
+    ],
+    "design_size": [
+     55.2,
+     99.96
+    ],
+    "pivot": [
+     55.0,
+     176.0
+    ],
+    "pivot_norm": [
+     0.5,
+     1.0
+    ],
+    "parent": "body",
+    "z": -10,
+    "layer": "behind_frame",
+    "rest": {
+     "x": 519,
+     "y": 156,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -121,
+     "y": -2
+    },
+    "note": "telescope neck: stretches (sy) when the head lunges into its reel; top hidden behind the head, bottom behind the lintel"
+   },
+   {
+    "name": "chomp_neck",
+    "file": "dog/neck.webp",
+    "atlas": "dog",
+    "key": "neck",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      66,
+      495,
+      250,
+      789
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     110,
+     176
+    ],
+    "design_size": [
+     55.2,
+     99.96
+    ],
+    "pivot": [
+     55.0,
+     176.0
+    ],
+    "pivot_norm": [
+     0.5,
+     1.0
+    ],
+    "parent": "body",
+    "z": -9,
+    "layer": "behind_frame",
+    "rest": {
+     "x": 640,
+     "y": 156,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0,
+     "y": -2
+    },
+    "note": "telescope neck: stretches (sy) when the head lunges into its reel; top hidden behind the head, bottom behind the lintel"
+   },
+   {
+    "name": "snooze_neck",
+    "file": "dog/neck.webp",
+    "atlas": "dog",
+    "key": "neck",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      66,
+      495,
+      250,
+      789
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     110,
+     176
+    ],
+    "design_size": [
+     55.2,
+     99.96
+    ],
+    "pivot": [
+     55.0,
+     176.0
+    ],
+    "pivot_norm": [
+     0.5,
+     1.0
+    ],
+    "parent": "body",
+    "z": -8,
+    "layer": "behind_frame",
+    "rest": {
+     "x": 762,
+     "y": 156,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 122,
+     "y": -2
+    },
+    "note": "telescope neck: stretches (sy) when the head lunges into its reel; top hidden behind the head, bottom behind the lintel"
+   },
+   {
+    "name": "snarl_earL",
+    "file": "dog/snarl_earL.webp",
+    "atlas": "dog",
+    "key": "snarl_earL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      109,
+      30,
+      229,
+      334
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     72,
+     182
+    ],
+    "design_size": [
+     21.35,
+     54.09
+    ],
+    "pivot": [
+     36.0,
+     101.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.56
+    ],
+    "parent": "snarl_head",
+    "z": 10,
+    "layer": "front",
+    "rest": {
+     "x": 474.8,
+     "y": 31.39,
+     "rot": -24,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -44.2,
+     "y": -74.5
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "snarl_earR",
+    "file": "dog/snarl_earR.webp",
+    "atlas": "dog",
+    "key": "snarl_earR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      283,
+      32,
+      401,
+      333
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     71,
+     181
+    ],
+    "design_size": [
+     21.0,
+     53.56
+    ],
+    "pivot": [
+     35.5,
+     101.4
+    ],
+    "pivot_norm": [
+     0.5,
+     0.56
+    ],
+    "parent": "snarl_head",
+    "z": 11,
+    "layer": "front",
+    "rest": {
+     "x": 564.35,
+     "y": 31.39,
+     "rot": 24,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 45.35,
+     "y": -74.5
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "snarl_collar",
+    "file": "dog/snarl_collar.webp",
+    "atlas": "dog",
+    "key": "snarl_collar",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      76,
+      359,
+      474,
+      511
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     239,
+     91
+    ],
+    "design_size": [
+     130.22,
+     49.73
+    ],
+    "pivot": [
+     119.5,
+     22.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.25
+    ],
+    "parent": "snarl_head",
+    "z": 12,
+    "layer": "front",
+    "rest": {
+     "x": 519.57,
+     "y": 114.62,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.57,
+     "y": 8.73
+    },
+    "note": "only the spiked ends show beside the cheeks; covers the head/neck joint"
+   },
+   {
+    "name": "snarl_jaw",
+    "file": "dog/snarl_jaw.webp",
+    "atlas": "dog",
+    "key": "snarl_jaw",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      62,
+      686,
+      465,
+      881
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     242,
+     117
+    ],
+    "design_size": [
+     92.53,
+     44.77
+    ],
+    "pivot": [
+     121.0,
+     23.4
+    ],
+    "pivot_norm": [
+     0.5,
+     0.2
+    ],
+    "parent": "snarl_head",
+    "z": 13,
+    "layer": "front",
+    "rest": {
+     "x": 519.57,
+     "y": 104.28,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.57,
+     "y": -1.61
+    },
+    "note": "hinge under the jowls; the painted mouth inside is uncovered as the jaw drops (y) and tips (rot)",
+    "arc": [
+     0,
+     35
+    ]
+   },
+   {
+    "name": "snarl_tongue",
+    "file": "dog/snarl_tongue.webp",
+    "atlas": "dog",
+    "key": "snarl_tongue",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      137,
+      809,
+      299,
+      937
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     97,
+     77
+    ],
+    "design_size": [
+     23.25,
+     18.37
+    ],
+    "pivot": [
+     48.5,
+     7.7
+    ],
+    "pivot_norm": [
+     0.5,
+     0.1
+    ],
+    "parent": "snarl_jaw",
+    "z": 14,
+    "layer": "front",
+    "rest": {
+     "x": 519.57,
+     "y": 107.15,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.0,
+     "y": 2.87
+    },
+    "note": "root bar hidden behind the upper lip",
+    "arc": [
+     -25,
+     25
+    ],
+    "spring": true
+   },
+   {
+    "name": "snarl_head",
+    "file": "dog/snarl_head.webp",
+    "atlas": "dog",
+    "key": "snarl_head",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      50,
+      124,
+      498,
+      546
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     269,
+     253
+    ],
+    "design_size": [
+     128.58,
+     121.11
+    ],
+    "pivot": [
+     134.5,
+     202.4
+    ],
+    "pivot_norm": [
+     0.5,
+     0.8
+    ],
+    "parent": "snarl_neck",
+    "z": 16,
+    "layer": "front",
+    "rest": {
+     "x": 519.0,
+     "y": 105.89,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.0,
+     "y": -50.11
+    },
+    "note": "",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "snarl_irisL",
+    "file": "dog/snarl_iris.webp",
+    "atlas": "dog",
+    "key": "snarl_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      117,
+      547,
+      218,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     61,
+     61
+    ],
+    "design_size": [
+     7.97,
+     7.97
+    ],
+    "pivot": [
+     30.5,
+     30.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snarl_head",
+    "z": 17,
+    "layer": "front",
+    "rest": {
+     "x": 496.4,
+     "y": 65.58,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -22.6,
+     "y": -40.31
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 2.7
+   },
+   {
+    "name": "snarl_irisR",
+    "file": "dog/snarl_iris.webp",
+    "atlas": "dog",
+    "key": "snarl_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      117,
+      547,
+      218,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     61,
+     61
+    ],
+    "design_size": [
+     7.65,
+     7.65
+    ],
+    "pivot": [
+     30.5,
+     30.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snarl_head",
+    "z": 17,
+    "layer": "front",
+    "rest": {
+     "x": 543.98,
+     "y": 65.54,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 24.98,
+     "y": -40.35
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 2.6
+   },
+   {
+    "name": "snarl_lidL",
+    "file": "dog/snarl_lid.webp",
+    "atlas": "dog",
+    "key": "snarl_lid",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      606,
+      548,
+      761,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     93,
+     60
+    ],
+    "design_size": [
+     18.35,
+     11.84
+    ],
+    "pivot": [
+     46.5,
+     3.6
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "snarl_head",
+    "z": 18,
+    "layer": "front",
+    "rest": {
+     "x": 496.4,
+     "y": 58.45,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.03
+    },
+    "local": {
+     "x": -22.6,
+     "y": -47.44
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "snarl_lidR",
+    "file": "dog/snarl_lid_flip.webp",
+    "atlas": "dog",
+    "key": "snarl_lid_flip",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      606,
+      548,
+      761,
+      648
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     93,
+     60
+    ],
+    "design_size": [
+     17.61,
+     11.36
+    ],
+    "pivot": [
+     46.5,
+     3.6
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "snarl_head",
+    "z": 18,
+    "layer": "front",
+    "rest": {
+     "x": 543.98,
+     "y": 58.41,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.03
+    },
+    "local": {
+     "x": 24.98,
+     "y": -47.48
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "snarl_browL",
+    "file": "dog/snarl_browL.webp",
+    "atlas": "dog",
+    "key": "snarl_browL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      99,
+      683,
+      283,
+      773
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     110,
+     54
+    ],
+    "design_size": [
+     27.46,
+     13.43
+    ],
+    "pivot": [
+     55.0,
+     27.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snarl_head",
+    "z": 19,
+    "layer": "front",
+    "rest": {
+     "x": 496.4,
+     "y": 56.29,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -22.6,
+     "y": -49.6
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "snarl_browR",
+    "file": "dog/snarl_browR.webp",
+    "atlas": "dog",
+    "key": "snarl_browR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      336,
+      681,
+      529,
+      773
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     116,
+     55
+    ],
+    "design_size": [
+     28.8,
+     13.73
+    ],
+    "pivot": [
+     58.0,
+     27.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snarl_head",
+    "z": 19,
+    "layer": "front",
+    "rest": {
+     "x": 543.98,
+     "y": 56.26,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 24.98,
+     "y": -49.63
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "snooze_earL",
+    "file": "dog/snooze_earL.webp",
+    "atlas": "dog",
+    "key": "snooze_earL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      980,
+      31,
+      1174,
+      336
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     116,
+     183
+    ],
+    "design_size": [
+     30.67,
+     48.22
+    ],
+    "pivot": [
+     58.0,
+     109.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.6
+    ],
+    "parent": "snooze_head",
+    "z": 50,
+    "layer": "front",
+    "rest": {
+     "x": 720.43,
+     "y": 31.48,
+     "rot": -18,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -41.57,
+     "y": -80.78
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "snooze_earR",
+    "file": "dog/snooze_earR.webp",
+    "atlas": "dog",
+    "key": "snooze_earR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      1241,
+      42,
+      1418,
+      337
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     106,
+     177
+    ],
+    "design_size": [
+     27.98,
+     46.64
+    ],
+    "pivot": [
+     53.0,
+     106.2
+    ],
+    "pivot_norm": [
+     0.5,
+     0.6
+    ],
+    "parent": "snooze_head",
+    "z": 51,
+    "layer": "front",
+    "rest": {
+     "x": 804.58,
+     "y": 31.48,
+     "rot": 18,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 42.58,
+     "y": -80.78
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "snooze_collar",
+    "file": "dog/snooze_collar.webp",
+    "atlas": "dog",
+    "key": "snooze_collar",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      1038,
+      368,
+      1452,
+      519
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     248,
+     91
+    ],
+    "design_size": [
+     118.24,
+     43.13
+    ],
+    "pivot": [
+     124.0,
+     22.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.25
+    ],
+    "parent": "snooze_head",
+    "z": 52,
+    "layer": "front",
+    "rest": {
+     "x": 762.51,
+     "y": 122.26,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.51,
+     "y": 10.0
+    },
+    "note": "only the spiked ends show beside the cheeks; covers the head/neck joint"
+   },
+   {
+    "name": "snooze_jaw",
+    "file": "dog/snooze_jaw.webp",
+    "atlas": "dog",
+    "key": "snooze_jaw",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      1091,
+      703,
+      1454,
+      912
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     218,
+     125
+    ],
+    "design_size": [
+     57.39,
+     33.04
+    ],
+    "pivot": [
+     109.0,
+     25.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.2
+    ],
+    "parent": "snooze_head",
+    "z": 53,
+    "layer": "front",
+    "rest": {
+     "x": 762.51,
+     "y": 99.31,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.51,
+     "y": -12.95
+    },
+    "note": "hinge under the jowls; the painted mouth inside is uncovered as the jaw drops (y) and tips (rot)",
+    "arc": [
+     0,
+     35
+    ]
+   },
+   {
+    "name": "snooze_tongue",
+    "file": "dog/snooze_tongue.webp",
+    "atlas": "dog",
+    "key": "snooze_tongue",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      706,
+      813,
+      865,
+      973
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     95,
+     96
+    ],
+    "design_size": [
+     20.27,
+     20.4
+    ],
+    "pivot": [
+     47.5,
+     9.6
+    ],
+    "pivot_norm": [
+     0.5,
+     0.1
+    ],
+    "parent": "snooze_jaw",
+    "z": 54,
+    "layer": "front",
+    "rest": {
+     "x": 762.51,
+     "y": 109.0,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.0,
+     "y": 9.69
+    },
+    "note": "root bar hidden behind the upper lip",
+    "arc": [
+     -25,
+     25
+    ],
+    "spring": true
+   },
+   {
+    "name": "snooze_head",
+    "file": "dog/snooze_head.webp",
+    "atlas": "dog",
+    "key": "snooze_head",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      1053,
+      105,
+      1483,
+      621
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     258,
+     310
+    ],
+    "design_size": [
+     109.65,
+     131.58
+    ],
+    "pivot": [
+     129.0,
+     248.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.8
+    ],
+    "parent": "snooze_neck",
+    "z": 56,
+    "layer": "front",
+    "rest": {
+     "x": 762.0,
+     "y": 112.26,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.0,
+     "y": -43.74
+    },
+    "note": "",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "snooze_irisL",
+    "file": "dog/snooze_iris.webp",
+    "atlas": "dog",
+    "key": "snooze_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      406,
+      548,
+      504,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     59,
+     60
+    ],
+    "design_size": [
+     8.33,
+     8.5
+    ],
+    "pivot": [
+     29.5,
+     30.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snooze_head",
+    "z": 57,
+    "layer": "front",
+    "rest": {
+     "x": 746.16,
+     "y": 51.51,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -15.84,
+     "y": -60.75
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 2.9
+   },
+   {
+    "name": "snooze_irisR",
+    "file": "dog/snooze_iris.webp",
+    "atlas": "dog",
+    "key": "snooze_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      406,
+      548,
+      504,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     59,
+     60
+    ],
+    "design_size": [
+     8.26,
+     8.43
+    ],
+    "pivot": [
+     29.5,
+     30.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snooze_head",
+    "z": 57,
+    "layer": "front",
+    "rest": {
+     "x": 776.15,
+     "y": 51.75,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 14.15,
+     "y": -60.51
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 2.9
+   },
+   {
+    "name": "snooze_lidL",
+    "file": "dog/snooze_lid.webp",
+    "atlas": "dog",
+    "key": "snooze_lid",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      1028,
+      550,
+      1214,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     112,
+     59
+    ],
+    "design_size": [
+     23.72,
+     12.5
+    ],
+    "pivot": [
+     56.0,
+     3.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "snooze_head",
+    "z": 58,
+    "layer": "front",
+    "rest": {
+     "x": 746.16,
+     "y": 42.61,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.5
+    },
+    "local": {
+     "x": -15.84,
+     "y": -69.65
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "snooze_lidR",
+    "file": "dog/snooze_lid_flip.webp",
+    "atlas": "dog",
+    "key": "snooze_lid_flip",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      1028,
+      550,
+      1214,
+      648
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     112,
+     59
+    ],
+    "design_size": [
+     23.52,
+     12.39
+    ],
+    "pivot": [
+     56.0,
+     3.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "snooze_head",
+    "z": 58,
+    "layer": "front",
+    "rest": {
+     "x": 776.15,
+     "y": 42.7,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.5
+    },
+    "local": {
+     "x": 14.15,
+     "y": -69.56
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "snooze_browL",
+    "file": "dog/snooze_browL.webp",
+    "atlas": "dog",
+    "key": "snooze_browL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      992,
+      685,
+      1178,
+      773
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     112,
+     53
+    ],
+    "design_size": [
+     23.71,
+     11.22
+    ],
+    "pivot": [
+     56.0,
+     26.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snooze_head",
+    "z": 59,
+    "layer": "front",
+    "rest": {
+     "x": 746.16,
+     "y": 38.91,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -15.84,
+     "y": -73.35
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "snooze_browR",
+    "file": "dog/snooze_browR.webp",
+    "atlas": "dog",
+    "key": "snooze_browR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      1228,
+      687,
+      1412,
+      775
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     110,
+     53
+    ],
+    "design_size": [
+     23.46,
+     11.22
+    ],
+    "pivot": [
+     55.0,
+     26.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "snooze_head",
+    "z": 59,
+    "layer": "front",
+    "rest": {
+     "x": 776.15,
+     "y": 39.13,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 14.15,
+     "y": -73.13
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "chomp_earL",
+    "file": "dog/chomp_earL.webp",
+    "atlas": "dog",
+    "key": "chomp_earL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      515,
+      30,
+      692,
+      333
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     106,
+     182
+    ],
+    "design_size": [
+     29.42,
+     50.36
+    ],
+    "pivot": [
+     53.0,
+     101.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.56
+    ],
+    "parent": "chomp_head",
+    "z": 60,
+    "layer": "front",
+    "rest": {
+     "x": 595.26,
+     "y": 30.27,
+     "rot": -30,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -44.74,
+     "y": -80.0
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "chomp_earR",
+    "file": "dog/chomp_earR.webp",
+    "atlas": "dog",
+    "key": "chomp_earR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      754,
+      30,
+      923,
+      333
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     101,
+     182
+    ],
+    "design_size": [
+     28.09,
+     50.36
+    ],
+    "pivot": [
+     50.5,
+     101.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.56
+    ],
+    "parent": "chomp_head",
+    "z": 61,
+    "layer": "front",
+    "rest": {
+     "x": 685.57,
+     "y": 30.27,
+     "rot": 30,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 45.57,
+     "y": -80.0
+    },
+    "note": "long root hidden behind the skull",
+    "arc": [
+     -30,
+     30
+    ],
+    "spring": true
+   },
+   {
+    "name": "chomp_collar",
+    "file": "dog/chomp_collar.webp",
+    "atlas": "dog",
+    "key": "chomp_collar",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      538,
+      356,
+      986,
+      529
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     269,
+     104
+    ],
+    "design_size": [
+     143.95,
+     55.59
+    ],
+    "pivot": [
+     134.5,
+     26.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.25
+    ],
+    "parent": "chomp_head",
+    "z": 62,
+    "layer": "front",
+    "rest": {
+     "x": 640.69,
+     "y": 117.8,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.69,
+     "y": 7.53
+    },
+    "note": "only the spiked ends show beside the cheeks; covers the head/neck joint"
+   },
+   {
+    "name": "chomp_jaw",
+    "file": "dog/chomp_jaw.webp",
+    "atlas": "dog",
+    "key": "chomp_jaw",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      527,
+      680,
+      1009,
+      918
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     289,
+     143
+    ],
+    "design_size": [
+     106.81,
+     52.74
+    ],
+    "pivot": [
+     144.5,
+     28.6
+    ],
+    "pivot_norm": [
+     0.5,
+     0.2
+    ],
+    "parent": "chomp_head",
+    "z": 63,
+    "layer": "front",
+    "rest": {
+     "x": 640.69,
+     "y": 110.04,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.69,
+     "y": -0.23
+    },
+    "note": "hinge under the jowls; the painted mouth inside is uncovered as the jaw drops (y) and tips (rot)",
+    "arc": [
+     0,
+     35
+    ]
+   },
+   {
+    "name": "chomp_tongue",
+    "file": "dog/chomp_tongue.webp",
+    "atlas": "dog",
+    "key": "chomp_tongue",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      405,
+      792,
+      629,
+      1006
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     134,
+     128
+    ],
+    "design_size": [
+     26.06,
+     24.9
+    ],
+    "pivot": [
+     67.0,
+     10.2
+    ],
+    "pivot_norm": [
+     0.5,
+     0.08
+    ],
+    "parent": "chomp_jaw",
+    "z": 64,
+    "layer": "front",
+    "rest": {
+     "x": 663.41,
+     "y": 130.54,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 22.72,
+     "y": 20.5
+    },
+    "note": "root bar hidden behind the upper lip",
+    "arc": [
+     -25,
+     25
+    ],
+    "spring": true
+   },
+   {
+    "name": "chomp_head",
+    "file": "dog/chomp_head.webp",
+    "atlas": "dog",
+    "key": "chomp_head",
+    "source": {
+     "sheet": "art/gen/raw/m1.png",
+     "box": [
+      517,
+      91,
+      1024,
+      557
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     304,
+     280
+    ],
+    "design_size": [
+     140.44,
+     129.08
+    ],
+    "pivot": [
+     152.0,
+     224.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.8
+    ],
+    "parent": "chomp_neck",
+    "z": 66,
+    "layer": "front",
+    "rest": {
+     "x": 640.0,
+     "y": 110.27,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 0.0,
+     "y": -45.73
+    },
+    "note": "",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "chomp_irisL",
+    "file": "dog/chomp_iris.webp",
+    "atlas": "dog",
+    "key": "chomp_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      266,
+      548,
+      366,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     60,
+     60
+    ],
+    "design_size": [
+     11.23,
+     11.23
+    ],
+    "pivot": [
+     30.0,
+     30.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "chomp_head",
+    "z": 67,
+    "layer": "front",
+    "rest": {
+     "x": 619.84,
+     "y": 50.58,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -20.16,
+     "y": -59.69
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 3.7
+   },
+   {
+    "name": "chomp_irisR",
+    "file": "dog/chomp_iris.webp",
+    "atlas": "dog",
+    "key": "chomp_iris",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      266,
+      548,
+      366,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     60,
+     60
+    ],
+    "design_size": [
+     11.23,
+     11.23
+    ],
+    "pivot": [
+     30.0,
+     30.0
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "chomp_head",
+    "z": 67,
+    "layer": "front",
+    "rest": {
+     "x": 658.75,
+     "y": 50.7,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 18.75,
+     "y": -59.57
+    },
+    "note": "moves at most range_px from rest so it stays on the painted eyeball",
+    "range_px": 3.7
+   },
+   {
+    "name": "chomp_lidL",
+    "file": "dog/chomp_lid.webp",
+    "atlas": "dog",
+    "key": "chomp_lid",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      813,
+      549,
+      966,
+      648
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     92,
+     59
+    ],
+    "design_size": [
+     25.36,
+     16.41
+    ],
+    "pivot": [
+     46.0,
+     3.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "chomp_head",
+    "z": 68,
+    "layer": "front",
+    "rest": {
+     "x": 619.84,
+     "y": 38.89,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.03
+    },
+    "local": {
+     "x": -20.16,
+     "y": -71.38
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "chomp_lidR",
+    "file": "dog/chomp_lid_flip.webp",
+    "atlas": "dog",
+    "key": "chomp_lid_flip",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      813,
+      549,
+      966,
+      648
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     92,
+     59
+    ],
+    "design_size": [
+     25.36,
+     16.41
+    ],
+    "pivot": [
+     46.0,
+     3.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.06
+    ],
+    "parent": "chomp_head",
+    "z": 68,
+    "layer": "front",
+    "rest": {
+     "x": 658.75,
+     "y": 38.86,
+     "rot": 0,
+     "sx": 1,
+     "sy": 0.03
+    },
+    "local": {
+     "x": 18.75,
+     "y": -71.41
+    },
+    "note": "upper eyelid: rest sy is the open eye, sy 1 is shut; grows down from the socket rim"
+   },
+   {
+    "name": "chomp_browL",
+    "file": "dog/chomp_browL.webp",
+    "atlas": "dog",
+    "key": "chomp_browL",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      612,
+      694,
+      737,
+      763
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     75,
+     41
+    ],
+    "design_size": [
+     21.47,
+     11.85
+    ],
+    "pivot": [
+     37.5,
+     20.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "chomp_head",
+    "z": 69,
+    "layer": "front",
+    "rest": {
+     "x": 619.84,
+     "y": 35.01,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -20.16,
+     "y": -75.26
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "chomp_browR",
+    "file": "dog/chomp_browR.webp",
+    "atlas": "dog",
+    "key": "chomp_browR",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      810,
+      691,
+      939,
+      762
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     77,
+     43
+    ],
+    "design_size": [
+     22.15,
+     12.19
+    ],
+    "pivot": [
+     38.5,
+     21.5
+    ],
+    "pivot_norm": [
+     0.5,
+     0.5
+    ],
+    "parent": "chomp_head",
+    "z": 69,
+    "layer": "front",
+    "rest": {
+     "x": 658.75,
+     "y": 35.12,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 18.75,
+     "y": -75.15
+    },
+    "note": "translate a few px and turn inside the arc only",
+    "arc": [
+     -12,
+     12
+    ]
+   },
+   {
+    "name": "pawL_toe1",
+    "file": "dog/toe1.webp",
+    "atlas": "dog",
+    "key": "toe1",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      676,
+      541,
+      781,
+      795
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawL",
+    "z": 78.0,
+    "layer": "front",
+    "rest": {
+     "x": 373,
+     "y": 98,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -31,
+     "y": 50
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawR_toe1",
+    "file": "dog/toe1_flip.webp",
+    "atlas": "dog",
+    "key": "toe1_flip",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      676,
+      541,
+      781,
+      795
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawR",
+    "z": 78.0,
+    "layer": "front",
+    "rest": {
+     "x": 907,
+     "y": 98,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 31,
+     "y": 50
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawL_toe2",
+    "file": "dog/toe2.webp",
+    "atlas": "dog",
+    "key": "toe2",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      788,
+      541,
+      893,
+      795
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawL",
+    "z": 78.1,
+    "layer": "front",
+    "rest": {
+     "x": 393,
+     "y": 96,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -11,
+     "y": 48
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawR_toe2",
+    "file": "dog/toe2_flip.webp",
+    "atlas": "dog",
+    "key": "toe2_flip",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      788,
+      541,
+      893,
+      795
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawR",
+    "z": 78.1,
+    "layer": "front",
+    "rest": {
+     "x": 887,
+     "y": 96,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 11,
+     "y": 48
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawL_toe3",
+    "file": "dog/toe3.webp",
+    "atlas": "dog",
+    "key": "toe3",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      899,
+      541,
+      1004,
+      795
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawL",
+    "z": 78.2,
+    "layer": "front",
+    "rest": {
+     "x": 414,
+     "y": 96,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 10,
+     "y": 48
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawR_toe3",
+    "file": "dog/toe3_flip.webp",
+    "atlas": "dog",
+    "key": "toe3_flip",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      899,
+      541,
+      1004,
+      795
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawR",
+    "z": 78.2,
+    "layer": "front",
+    "rest": {
+     "x": 866,
+     "y": 96,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -10,
+     "y": 48
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawL_toe4",
+    "file": "dog/toe4.webp",
+    "atlas": "dog",
+    "key": "toe4",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      1009,
+      541,
+      1114,
+      795
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawL",
+    "z": 78.3,
+    "layer": "front",
+    "rest": {
+     "x": 434,
+     "y": 98,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 30,
+     "y": 50
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawR_toe4",
+    "file": "dog/toe4_flip.webp",
+    "atlas": "dog",
+    "key": "toe4_flip",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      1009,
+      541,
+      1114,
+      795
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     63,
+     152
+    ],
+    "design_size": [
+     21.52,
+     52.07
+    ],
+    "pivot": [
+     31.5,
+     21.3
+    ],
+    "pivot_norm": [
+     0.5,
+     0.14
+    ],
+    "parent": "pawR",
+    "z": 78.3,
+    "layer": "front",
+    "rest": {
+     "x": 846,
+     "y": 98,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -30,
+     "y": 50
+    },
+    "note": "root hidden under the paw; drums on the lintel",
+    "arc": [
+     -14,
+     14
+    ]
+   },
+   {
+    "name": "pawL",
+    "file": "dog/paw.webp",
+    "atlas": "dog",
+    "key": "paw",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      285,
+      502,
+      621,
+      790
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     202,
+     173
+    ],
+    "design_size": [
+     90.72,
+     77.76
+    ],
+    "pivot": [
+     101.0,
+     20.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.12
+    ],
+    "parent": "body",
+    "z": 82,
+    "layer": "front",
+    "rest": {
+     "x": 404,
+     "y": 48,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": -236,
+     "y": -110
+    },
+    "note": "wrist hidden against the shoulder mass; rests on the lintel corner",
+    "arc": [
+     -8,
+     8
+    ]
+   },
+   {
+    "name": "pawR",
+    "file": "dog/paw_flip.webp",
+    "atlas": "dog",
+    "key": "paw_flip",
+    "source": {
+     "sheet": "art/gen/raw/m3.png",
+     "box": [
+      285,
+      502,
+      621,
+      790
+     ]
+    },
+    "mirrored_copy": true,
+    "size": [
+     202,
+     173
+    ],
+    "design_size": [
+     90.72,
+     77.76
+    ],
+    "pivot": [
+     101.0,
+     20.8
+    ],
+    "pivot_norm": [
+     0.5,
+     0.12
+    ],
+    "parent": "body",
+    "z": 82,
+    "layer": "front",
+    "rest": {
+     "x": 876,
+     "y": 48,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 236,
+     "y": -110
+    },
+    "note": "wrist hidden against the shoulder mass; rests on the lintel corner",
+    "arc": [
+     -8,
+     8
+    ]
+   },
+   {
+    "name": "snarl_tag",
+    "file": "dog/tag.webp",
+    "atlas": "dog",
+    "key": "tag",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      934,
+      794,
+      1097,
+      983
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     98,
+     113
+    ],
+    "design_size": [
+     40.75,
+     47.25
+    ],
+    "pivot": [
+     49.0,
+     7.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.07
+    ],
+    "parent": null,
+    "z": 90,
+    "layer": "front",
+    "rest": {
+     "x": 528.0,
+     "y": 126,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 528.0,
+     "y": 126
+    },
+    "note": "blank brass disc: the multiplier numeral is drawn by code with the kit glyphs; loop tucked under the chin",
+    "arc": [
+     -18,
+     18
+    ],
+    "spring": true
+   },
+   {
+    "name": "chomp_tag",
+    "file": "dog/tag.webp",
+    "atlas": "dog",
+    "key": "tag",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      934,
+      794,
+      1097,
+      983
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     98,
+     113
+    ],
+    "design_size": [
+     40.75,
+     47.25
+    ],
+    "pivot": [
+     49.0,
+     7.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.07
+    ],
+    "parent": null,
+    "z": 91,
+    "layer": "front",
+    "rest": {
+     "x": 640.0,
+     "y": 126,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 640.0,
+     "y": 126
+    },
+    "note": "blank brass disc: the multiplier numeral is drawn by code with the kit glyphs; loop tucked under the chin",
+    "arc": [
+     -18,
+     18
+    ],
+    "spring": true
+   },
+   {
+    "name": "snooze_tag",
+    "file": "dog/tag.webp",
+    "atlas": "dog",
+    "key": "tag",
+    "source": {
+     "sheet": "art/gen/raw/m2.png",
+     "box": [
+      934,
+      794,
+      1097,
+      983
+     ]
+    },
+    "mirrored_copy": false,
+    "size": [
+     98,
+     113
+    ],
+    "design_size": [
+     40.75,
+     47.25
+    ],
+    "pivot": [
+     49.0,
+     7.9
+    ],
+    "pivot_norm": [
+     0.5,
+     0.07
+    ],
+    "parent": null,
+    "z": 92,
+    "layer": "front",
+    "rest": {
+     "x": 752.0,
+     "y": 126,
+     "rot": 0,
+     "sx": 1,
+     "sy": 1
+    },
+    "local": {
+     "x": 752.0,
+     "y": 126
+    },
+    "note": "blank brass disc: the multiplier numeral is drawn by code with the kit glyphs; loop tucked under the chin",
+    "arc": [
+     -18,
+     18
+    ],
+    "spring": true
+   }
+  ]
+ },
+ "frame": {
+  "file": "frame/frame.webp",
+  "size": [
+   1290,
+   1057
+  ],
+  "export_scale": 2.0,
+  "inner_px": [
+   83,
+   131,
+   1203,
+   1027
+  ],
+  "design_pos": [
+   318.5,
+   102.5
+  ],
+  "design_size": [
+   645.0,
+   528.5
+  ],
+  "opening_design": [
+   360,
+   168,
+   920,
+   616
+  ],
+  "cell": 112,
+  "grid": [
+   5,
+   4
+  ],
+  "floor_colour": "#1b1524",
+  "lintel_design": [
+   318.5,
+   102.5,
+   963.5,
+   168
+  ],
+  "source": {
+   "sheet": "art/gen/raw/frame.png",
+   "box": [
+    34,
+    79,
+    1028,
+    949
+   ]
+  },
+  "note": "opening is transparent: draw the flat floor colour and the reels under it. Built by 9-slice with mirror-tiled edges (build_game.frame_image) so it can be rebuilt for any grid.",
+  "plaques": {
+   "plaque_bone": {
+    "file": "frame/plaque_bone.webp",
+    "size": [
+     315,
+     184
+    ],
+    "source": {
+     "sheet": "art/gen/raw/frame.png",
+     "box": [
+      1067,
+      152,
+      1487,
+      397
+     ]
+    },
+    "use": "spins-left counter (bonus)"
+   },
+   "plaque_bar": {
+    "file": "frame/plaque_bar.webp",
+    "size": [
+     346,
+     98
+    ],
+    "source": {
+     "sheet": "art/gen/raw/frame.png",
+     "box": [
+      1041,
+      482,
+      1502,
+      613
+     ]
+    },
+    "use": "win / multiplier strip under the board"
+   },
+   "plaque_bowl": {
+    "file": "frame/plaque_bowl.webp",
+    "size": [
+     357,
+     160
+    ],
+    "source": {
+     "sheet": "art/gen/raw/frame.png",
+     "box": [
+      1027,
+      703,
+      1503,
+      916
+     ]
+    },
+    "use": "bonus total sign"
+   }
+  }
+ },
+ "scene": {
+  "bg": {
+   "file": "bg/bg-main.webp",
+   "size": [
+    1536,
+    864
+   ],
+   "role": "far layer (cavern walls, ember curtain, cracked floor that continues under the bar)",
+   "grade": {
+    "hue_top": 206,
+    "hue_bot": 162,
+    "hue_mist": 40,
+    "sat": 1.5,
+    "sat_cap": 0.72,
+    "gamma": 1.8,
+    "val": 0.92,
+    "floor_dark": 0.84,
+    "ember": [
+     18,
+     0.95,
+     1.0
+    ],
+    "curtain": [
+     26,
+     0.62,
+     0.96
+    ],
+    "glow": 0.7
+   },
+   "source": "art/gen/raw/bg.png",
+   "note": "cover-fit to the visible window; the plate is soft on purpose (no blur filter needed)",
+   "grade_fn": "cave_grade.grade_cave"
+  },
+  "bonus_bg": {
+   "dinner": {
+    "file": "bg/bg-dinner.webp",
+    "grade": {
+     "hue_top": 44,
+     "hue_bot": 30,
+     "hue_keep": 0.1,
+     "sat": 1.25,
+     "sat_cap": 0.66,
+     "val": 0.95,
+     "gamma": 1.3,
+     "floor_dark": 0.82,
+     "ember": [
+      50,
+      0.7,
+      1.0
+     ],
+     "curtain": [
+      46,
+      0.5,
+      1.0
+     ],
+     "glow": 0.6,
+     "floor_of": "main",
+     "floor_ramp": [
+      0.5,
+      0.74
+     ]
+    },
+    "grade_fn": "cave_grade.grade_cave",
+    "note": "colour/light change made in code from the same plate (no new generation)"
+   },
+   "frenzy": {
+    "file": "bg/bg-frenzy.webp",
+    "grade": {
+     "hue_top": 338,
+     "hue_bot": 374,
+     "hue_keep": 0.12,
+     "sat": 1.7,
+     "sat_cap": 0.82,
+     "val": 0.64,
+     "floor_dark": 0.78,
+     "ember": [
+      40,
+      0.8,
+      1.0
+     ],
+     "curtain": [
+      34,
+      0.7,
+      1.0
+     ],
+     "glow": 0.75
+    },
+    "grade_fn": "cave_grade.grade_cave",
+    "note": "colour/light change made in code from the same plate (no new generation)"
+   },
+   "leash": {
+    "file": "bg/bg-leash.webp",
+    "grade": {
+     "hue_top": 232,
+     "hue_bot": 218,
+     "hue_keep": 0.12,
+     "sat": 1.75,
+     "sat_cap": 0.84,
+     "val": 0.6,
+     "floor_dark": 0.8,
+     "ember": [
+      192,
+      0.38,
+      1.0
+     ],
+     "curtain": [
+      200,
+      0.3,
+      1.0
+     ],
+     "glow": 0.8
+    },
+    "grade_fn": "cave_grade.grade_cave",
+    "note": "colour/light change made in code from the same plate (no new generation)"
+   }
+  },
+  "props": {
+   "pillar": {
+    "file": "props/pillar.webp",
+    "size": [
+     118,
+     222
+    ],
+    "use": "mid layer, right of the board: the chain from the collars ends on its ring",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      50,
+      55,
+      285,
+      499
+     ]
+    },
+    "recolour": {
+     "hue": 196,
+     "sat": 0.72,
+     "val": 1.0
+    }
+   },
+   "bonebowl": {
+    "file": "props/bonebowl.webp",
+    "size": [
+     127,
+     119
+    ],
+    "use": "mid layer, lower left, small and soft",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      309,
+      219,
+      611,
+      502
+     ]
+    }
+   },
+   "rocks": {
+    "file": "props/rocks.webp",
+    "size": [
+     160,
+     144
+    ],
+    "use": "mid layer, bottom corners",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      630,
+      204,
+      951,
+      493
+     ]
+    },
+    "recolour": {
+     "hue": 188,
+     "sat": 0.78,
+     "val": 1.0
+    }
+   },
+   "stalagmites": {
+    "file": "props/stalagmites.webp",
+    "size": [
+     127,
+     198
+    ],
+    "use": "mid layer, behind the board edges",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      980,
+      101,
+      1234,
+      497
+     ]
+    },
+    "recolour": {
+     "hue": 192,
+     "sat": 0.74,
+     "val": 1.0
+    }
+   },
+   "chainlink1": {
+    "file": "props/chainlink1.webp",
+    "size": [
+     49,
+     79
+    ],
+    "use": "chain drawn in code: front-facing link",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      1272,
+      270,
+      1394,
+      467
+     ]
+    }
+   },
+   "chainlink2": {
+    "file": "props/chainlink2.webp",
+    "size": [
+     20,
+     79
+    ],
+    "use": "chain drawn in code: side-on link",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      1434,
+      270,
+      1483,
+      467
+     ]
+    }
+   },
+   "bell": {
+    "file": "props/bell.webp",
+    "size": [
+     174,
+     230
+    ],
+    "use": "Dinner Bell intro picture / card",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      41,
+      555,
+      290,
+      883
+     ]
+    }
+   },
+   "chest": {
+    "file": "props/chest.webp",
+    "size": [
+     218,
+     206
+    ],
+    "use": "Mystery Bone: the closed chest",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      304,
+      613,
+      616,
+      908
+     ]
+    }
+   },
+   "brokenlink": {
+    "file": "props/brokenlink.webp",
+    "size": [
+     161,
+     197
+    ],
+    "use": "Off the Leash (hidden bonus) intro: the snapped link",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      656,
+      606,
+      886,
+      887
+     ]
+    }
+   },
+   "emptybowl": {
+    "file": "props/emptybowl.webp",
+    "size": [
+     208,
+     178
+    ],
+    "use": "Mystery result: empty",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      927,
+      666,
+      1224,
+      920
+     ]
+    }
+   },
+   "pawmedal": {
+    "file": "props/pawmedal.webp",
+    "size": [
+     175,
+     178
+    ],
+    "use": "Feeding Frenzy card / empty-tag paw mark",
+    "source": {
+     "sheet": "art/gen/raw/props.png",
+     "box": [
+      1248,
+      650,
+      1498,
+      905
+     ]
+    }
+   }
+  },
+  "logo": {
+   "logo": {
+    "file": "logo/logo.webp",
+    "size": [
+     554,
+     391
+    ],
+    "source": {
+     "sheet": "art/gen/raw/logo.png",
+     "box": [
+      15,
+      209,
+      806,
+      767
+     ]
+    },
+    "design": {
+     "x": 64,
+     "y": 12,
+     "w": 252
+    }
+   },
+   "title_dinner": {
+    "file": "logo/title_dinner.webp",
+    "size": [
+     472,
+     99
+    ],
+    "source": {
+     "sheet": "art/gen/raw/logo.png",
+     "box": [
+      824,
+      135,
+      1499,
+      277
+     ]
+    }
+   },
+   "title_frenzy": {
+    "file": "logo/title_frenzy.webp",
+    "size": [
+     473,
+     100
+    ],
+    "source": {
+     "sheet": "art/gen/raw/logo.png",
+     "box": [
+      822,
+      307,
+      1498,
+      450
+     ]
+    }
+   },
+   "title_leash": {
+    "file": "logo/title_leash.webp",
+    "size": [
+     472,
+     102
+    ],
+    "source": {
+     "sheet": "art/gen/raw/logo.png",
+     "box": [
+      822,
+      481,
+      1497,
+      626
+     ]
+    }
+   },
+   "title_bite": {
+    "file": "logo/title_bite.webp",
+    "size": [
+     472,
+     104
+    ],
+    "source": {
+     "sheet": "art/gen/raw/logo.png",
+     "box": [
+      822,
+      657,
+      1496,
+      805
+     ]
+    }
+   }
+  }
+ },
+ "fx": {
+  "bite": {
+   "file": "fx/bite.webp",
+   "atlas": "fx",
+   "size": [
+    162,
+    162
+   ],
+   "blend": "normal",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     30,
+     79,
+     300,
+     349
+    ]
+   }
+  },
+  "crumbs": {
+   "file": "fx/crumbs.webp",
+   "atlas": "fx",
+   "size": [
+    126,
+    127
+   ],
+   "blend": "normal",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     373,
+     109,
+     583,
+     320
+    ]
+   }
+  },
+  "ember": {
+   "file": "fx/ember.webp",
+   "atlas": "fx",
+   "size": [
+    77,
+    110
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     694,
+     134,
+     823,
+     318
+    ]
+   }
+  },
+  "rays": {
+   "file": "fx/rays.webp",
+   "atlas": "fx",
+   "size": [
+    158,
+    155
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     940,
+     92,
+     1203,
+     351
+    ]
+   }
+  },
+  "ring": {
+   "file": "fx/ring.webp",
+   "atlas": "fx",
+   "size": [
+    159,
+    166
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     1260,
+     81,
+     1525,
+     358
+    ]
+   }
+  },
+  "wisp": {
+   "file": "fx/wisp.webp",
+   "atlas": "fx",
+   "size": [
+    80,
+    173
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     93,
+     440,
+     227,
+     728
+    ]
+   }
+  },
+  "dust": {
+   "file": "fx/dust.webp",
+   "atlas": "fx",
+   "size": [
+    149,
+    134
+   ],
+   "blend": "normal",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     343,
+     495,
+     591,
+     719
+    ]
+   }
+  },
+  "drool": {
+   "file": "fx/drool.webp",
+   "atlas": "fx",
+   "size": [
+    88,
+    123
+   ],
+   "blend": "normal",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     702,
+     510,
+     848,
+     715
+    ]
+   }
+  },
+  "column": {
+   "file": "fx/column.webp",
+   "atlas": "fx",
+   "size": [
+    89,
+    212
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     994,
+     435,
+     1143,
+     789
+    ]
+   }
+  },
+  "flame": {
+   "file": "fx/flame.webp",
+   "atlas": "fx",
+   "size": [
+    107,
+    178
+   ],
+   "blend": "add",
+   "source": {
+    "sheet": "art/gen/raw/fx.png",
+    "box": [
+     1291,
+     454,
+     1469,
+     751
+    ]
+   }
+  }
+ }
+}

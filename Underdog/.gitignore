@@ -1,0 +1,5 @@
+publish/*.jsonl.zst
+release/
+qa/tmp*/
+qa/**/*.jpg
+qa/**/*.png

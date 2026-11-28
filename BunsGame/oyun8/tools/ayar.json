@@ -1,0 +1,9 @@
+{
+  "ad": "Vampire Teller",
+  "slug": "vampire-teller",
+  "surum": "0.2.0",
+  "marka": "buns",
+  "port": 8710,
+  "pakete": ["assets/art/kart", "assets/art/sym"],
+  "magaza": "store"
+}

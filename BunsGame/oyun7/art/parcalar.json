@@ -1,0 +1,2961 @@
+{
+ "meta": {
+  "game": "Roll Model (BG7)",
+  "units": "symbols: 256 px canvas, origin = canvas centre, +y down; mascot: design box, origin = box centre; pivot = fraction of the part sprite; x,y = pivot position relative to the parent pivot (root parts: relative to the origin); rot = clockwise degrees relative to the parent; file = atlas#key under game/assets; src = [sheet, x0, y0, x1, y1] in art/gen/raw"
+ },
+ "semboller": {
+  "L1": {
+   "label": "10",
+   "canvas": 256,
+   "file": "semboller#sym_L1",
+   "bbox": [
+    10,
+    31,
+    246,
+    225
+   ],
+   "fill": 0.922,
+   "parts": [
+    {
+     "name": "glyph",
+     "file": "sembol-parca#L1_glyph",
+     "src": [
+      "l1",
+      74,
+      79,
+      541,
+      464
+     ],
+     "size": [
+      236,
+      194
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "L2": {
+   "label": "J",
+   "canvas": 256,
+   "file": "semboller#sym_L2",
+   "bbox": [
+    28,
+    14,
+    228,
+    242
+   ],
+   "fill": 0.891,
+   "parts": [
+    {
+     "name": "glyph",
+     "file": "sembol-parca#L2_glyph",
+     "src": [
+      "l1",
+      613,
+      82,
+      954,
+      471
+     ],
+     "size": [
+      200,
+      228
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "L3": {
+   "label": "Q",
+   "canvas": 256,
+   "file": "semboller#sym_L3",
+   "bbox": [
+    24,
+    14,
+    233,
+    242
+   ],
+   "fill": 0.891,
+   "parts": [
+    {
+     "name": "glyph",
+     "file": "sembol-parca#L3_glyph",
+     "src": [
+      "l1",
+      1055,
+      66,
+      1436,
+      481
+     ],
+     "size": [
+      209,
+      228
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "L4": {
+   "label": "K",
+   "canvas": 256,
+   "file": "semboller#sym_L4",
+   "bbox": [
+    14,
+    14,
+    242,
+    241
+   ],
+   "fill": 0.891,
+   "parts": [
+    {
+     "name": "glyph",
+     "file": "sembol-parca#L4_glyph",
+     "src": [
+      "l1",
+      119,
+      537,
+      497,
+      914
+     ],
+     "size": [
+      228,
+      227
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "L5": {
+   "label": "A",
+   "canvas": 256,
+   "file": "semboller#sym_L5",
+   "bbox": [
+    14,
+    14,
+    242,
+    241
+   ],
+   "fill": 0.891,
+   "parts": [
+    {
+     "name": "glyph",
+     "file": "sembol-parca#L5_glyph",
+     "src": [
+      "l1",
+      592,
+      536,
+      972,
+      915
+     ],
+     "size": [
+      228,
+      227
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "H4": {
+   "label": "gas pump",
+   "canvas": 256,
+   "file": "semboller#sym_H4",
+   "bbox": [
+    40,
+    8,
+    215,
+    249
+   ],
+   "fill": 0.941,
+   "parts": [
+    {
+     "name": "body",
+     "file": "sembol-parca#H4_body",
+     "src": [
+      "h1",
+      449,
+      410,
+      668,
+      801
+     ],
+     "size": [
+      175,
+      241
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 120.5,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "splash",
+     "file": "sembol-parca#H4_splash",
+     "src": [
+      "h1",
+      732,
+      444,
+      1118,
+      782
+     ],
+     "size": [
+      150,
+      131
+     ],
+     "pivot": [
+      0.5,
+      0.85
+     ],
+     "parent": null,
+     "z": 4,
+     "x": 22.0,
+     "y": 22.0,
+     "rot": 0,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "H3": {
+   "label": "cowboy cactus",
+   "canvas": 256,
+   "file": "semboller#sym_H3",
+   "bbox": [
+    23,
+    0,
+    233,
+    242
+   ],
+   "fill": 0.945,
+   "parts": [
+    {
+     "name": "body",
+     "file": "sembol-parca#H3_body",
+     "src": [
+      "h1",
+      1155,
+      66,
+      1498,
+      392
+     ],
+     "size": [
+      210,
+      200
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 114.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "hat",
+     "file": "sembol-parca#H3_hat",
+     "src": [
+      "h1",
+      33,
+      528,
+      380,
+      752
+     ],
+     "size": [
+      124,
+      80
+     ],
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "parent": null,
+     "z": 3,
+     "x": 0.0,
+     "y": -66.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "H2": {
+   "label": "pink cadillac",
+   "canvas": 256,
+   "file": "semboller#sym_H2",
+   "bbox": [
+    2,
+    42,
+    253,
+    223
+   ],
+   "fill": 0.98,
+   "parts": [
+    {
+     "name": "body",
+     "file": "sembol-parca#H2_body",
+     "src": [
+      "h1",
+      710,
+      113,
+      1137,
+      378
+     ],
+     "size": [
+      251,
+      181
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 94.5,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "puff",
+     "file": "sembol-parca#H2_puff",
+     "src": [
+      "h1",
+      1173,
+      480,
+      1471,
+      767
+     ],
+     "size": [
+      96,
+      92
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 0,
+     "x": 78.0,
+     "y": 48.0,
+     "rot": 0,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "H1": {
+   "label": "ruby scarab",
+   "canvas": 256,
+   "file": "semboller#sym_H1",
+   "bbox": [
+    10,
+    9,
+    247,
+    247
+   ],
+   "fill": 0.93,
+   "parts": [
+    {
+     "name": "body",
+     "file": "sembol-parca#H1_body",
+     "src": [
+      "h1",
+      36,
+      51,
+      379,
+      396
+     ],
+     "size": [
+      237,
+      238
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "wingL",
+     "file": "sembol-parca#H1_wingL",
+     "src": [
+      "h1",
+      394,
+      89,
+      734,
+      364
+     ],
+     "size": [
+      150,
+      121
+     ],
+     "pivot": [
+      0.96,
+      0.5
+     ],
+     "parent": null,
+     "z": 0,
+     "x": -10.0,
+     "y": 0.0,
+     "rot": 20,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": true
+    },
+    {
+     "name": "wingR",
+     "file": "sembol-parca#H1_wingR",
+     "src": [
+      "h1",
+      394,
+      89,
+      734,
+      364
+     ],
+     "size": [
+      150,
+      121
+     ],
+     "pivot": [
+      0.04,
+      0.5
+     ],
+     "parent": null,
+     "z": 0,
+     "x": 10.0,
+     "y": 0.0,
+     "rot": -20,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "sparkle",
+     "file": "sembol-parca#H1_sparkle",
+     "src": [
+      "l1",
+      1051,
+      530,
+      1421,
+      919
+     ],
+     "size": [
+      70,
+      74
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 3,
+     "x": 50.0,
+     "y": -62.0,
+     "rot": 0,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "W": {
+   "label": "WILD",
+   "canvas": 256,
+   "file": "semboller#sym_W",
+   "bbox": [
+    13,
+    3,
+    243,
+    249
+   ],
+   "fill": 0.961,
+   "parts": [
+    {
+     "name": "chip",
+     "file": "sembol-parca#W_chip",
+     "src": [
+      "s2",
+      74,
+      23,
+      334,
+      284
+     ],
+     "size": [
+      230,
+      230
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": -10.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "shades",
+     "file": "sembol-parca#W_shades",
+     "src": [
+      "s2",
+      404,
+      93,
+      721,
+      224
+     ],
+     "size": [
+      126,
+      52
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 3,
+     "x": 0.0,
+     "y": -32.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "ribbon",
+     "file": "sembol-parca#W_ribbon",
+     "src": [
+      "s2",
+      759,
+      85,
+      1130,
+      221
+     ],
+     "size": [
+      226,
+      83
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 4,
+     "x": 0.0,
+     "y": 80.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "S": {
+   "label": "BONUS",
+   "canvas": 256,
+   "file": "semboller#sym_S",
+   "bbox": [
+    2,
+    26,
+    254,
+    229
+   ],
+   "fill": 0.984,
+   "parts": [
+    {
+     "name": "sign",
+     "file": "sembol-parca#S_sign",
+     "src": [
+      "s2",
+      1171,
+      23,
+      1479,
+      278
+     ],
+     "size": [
+      246,
+      203
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "ribbon",
+     "file": "sembol-parca#S_ribbon",
+     "src": [
+      "s2",
+      22,
+      352,
+      392,
+      491
+     ],
+     "size": [
+      252,
+      95
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 3,
+     "x": 0.0,
+     "y": 6.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": null,
+     "mirrored": false
+    },
+    {
+     "name": "bulb",
+     "file": "sembol-parca#S_bulb",
+     "src": [
+      "s2",
+      473,
+      590,
+      674,
+      795
+     ],
+     "size": [
+      64,
+      65
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.0,
+     "y": -98.0,
+     "rot": 0,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  },
+  "N": {
+   "label": "gold nugget",
+   "canvas": 256,
+   "file": "semboller#sym_N",
+   "bbox": [
+    10,
+    23,
+    246,
+    233
+   ],
+   "fill": 0.922,
+   "parts": [
+    {
+     "name": "body",
+     "file": "sembol-parca#N_body",
+     "src": [
+      "s1",
+      1212,
+      470,
+      1508,
+      734
+     ],
+     "size": [
+      236,
+      210
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 105.0,
+     "rot": 0,
+     "aux": false,
+     "hide": false,
+     "fix": "nopink",
+     "mirrored": false
+    },
+    {
+     "name": "glint",
+     "file": "sembol-parca#N_glint",
+     "src": [
+      "ballfx",
+      848,
+      581,
+      1048,
+      801
+     ],
+     "size": [
+      80,
+      88
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "parent": null,
+     "z": 3,
+     "x": -36.0,
+     "y": -50.0,
+     "rot": 0,
+     "aux": true,
+     "hide": true,
+     "fix": null,
+     "mirrored": false
+    }
+   ]
+  }
+ },
+ "maskot": {
+  "size": [
+   620,
+   520
+  ],
+  "ground_y": 240.0,
+  "base": [
+   0,
+   240.0
+  ],
+  "bbox_rest": [
+   87,
+   37,
+   598,
+   512
+  ],
+  "far_tint": "#9696ac",
+  "parts": [
+   {
+    "name": "shadow",
+    "file": "maskot#m_shadow",
+    "src": "code",
+    "size": [
+     300,
+     34
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": null,
+    "z": 0,
+    "x": -40.0,
+    "y": 238.0,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -40.0,
+     238.0,
+     0
+    ]
+   },
+   {
+    "name": "legFarU",
+    "file": "maskot#m_thigh",
+    "src": [
+     "m1",
+     145,
+     579,
+     303,
+     788
+    ],
+    "size": [
+     73,
+     96
+    ],
+    "scale": 0.924,
+    "pivot": [
+     0.74,
+     0.12
+    ],
+    "parent": null,
+    "z": 2,
+    "x": -28.0,
+    "y": 74.0,
+    "rot": -18,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -35,
+     35
+    ],
+    "world": [
+     -28.0,
+     74.0,
+     -18
+    ]
+   },
+   {
+    "name": "legFarL",
+    "file": "maskot#m_shin",
+    "src": [
+     "m1",
+     513,
+     573,
+     648,
+     790
+    ],
+    "size": [
+     62,
+     100
+    ],
+    "scale": 0.912,
+    "pivot": [
+     0.3,
+     0.13
+    ],
+    "parent": "legFarU",
+    "z": 1,
+    "x": -36,
+    "y": 56,
+    "rot": 18,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -40,
+     30
+    ],
+    "world": [
+     -44.9,
+     138.4,
+     0
+    ]
+   },
+   {
+    "name": "armFarU",
+    "file": "maskot#m_uarm",
+    "src": [
+     "m1",
+     465,
+     384,
+     654,
+     497
+    ],
+    "size": [
+     94,
+     56
+    ],
+    "scale": 0.887,
+    "pivot": [
+     0.16,
+     0.6
+    ],
+    "parent": null,
+    "z": 4,
+    "x": 62.0,
+    "y": -8.0,
+    "rot": 20,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -150,
+     40
+    ],
+    "world": [
+     62.0,
+     -8.0,
+     20
+    ]
+   },
+   {
+    "name": "armFarL",
+    "file": "maskot#m_farm",
+    "src": [
+     "m1",
+     830,
+     380,
+     1061,
+     506
+    ],
+    "size": [
+     116,
+     63
+    ],
+    "scale": 0.899,
+    "pivot": [
+     0.12,
+     0.36
+    ],
+    "parent": "armFarU",
+    "z": 3,
+    "x": 68,
+    "y": -12,
+    "rot": -52,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -60,
+     50
+    ],
+    "world": [
+     130.0,
+     4.0,
+     -32
+    ]
+   },
+   {
+    "name": "handFar",
+    "file": "maskot#m_hand_open",
+    "src": [
+     "m1",
+     1202,
+     359,
+     1404,
+     528
+    ],
+    "size": [
+     93,
+     78
+    ],
+    "scale": 0.886,
+    "pivot": [
+     0.12,
+     0.52
+    ],
+    "parent": "armFarL",
+    "z": 2,
+    "x": 92,
+    "y": 18,
+    "rot": -12,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     217.6,
+     -29.5,
+     -44
+    ]
+   },
+   {
+    "name": "midFar",
+    "file": "maskot#m_midleg",
+    "src": [
+     "m1",
+     1231,
+     626,
+     1350,
+     761
+    ],
+    "size": [
+     55,
+     62
+    ],
+    "scale": 0.917,
+    "pivot": [
+     0.2,
+     0.22
+    ],
+    "parent": null,
+    "z": 5,
+    "x": -44.0,
+    "y": 86.0,
+    "rot": 10,
+    "tint": "#9696ac",
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -44.0,
+     86.0,
+     10
+    ]
+   },
+   {
+    "name": "wingL",
+    "file": "maskot#m_wing_a",
+    "src": [
+     "m2",
+     661,
+     684,
+     931,
+     801
+    ],
+    "size": [
+     216,
+     94
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.04,
+     0.62
+    ],
+    "parent": null,
+    "z": 6,
+    "x": -140.0,
+    "y": -54.0,
+    "rot": 160,
+    "tint": null,
+    "hide": true,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -140.0,
+     -54.0,
+     160
+    ]
+   },
+   {
+    "name": "shellL",
+    "file": "maskot#m_shell_b",
+    "src": [
+     "m2",
+     395,
+     615,
+     590,
+     812
+    ],
+    "size": [
+     185,
+     187
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.22,
+     0.84
+    ],
+    "parent": null,
+    "z": 7,
+    "x": -120.0,
+    "y": -74.0,
+    "rot": -20,
+    "tint": null,
+    "hide": true,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -120.0,
+     -74.0,
+     -20
+    ]
+   },
+   {
+    "name": "torso",
+    "file": "maskot#m_torso",
+    "src": [
+     "m1",
+     85,
+     52,
+     412,
+     320
+    ],
+    "size": [
+     294,
+     241
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": null,
+    "z": 10,
+    "x": -76.0,
+    "y": 6.0,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -76.0,
+     6.0,
+     0
+    ]
+   },
+   {
+    "name": "shellR",
+    "file": "maskot#m_shell_a",
+    "src": [
+     "m2",
+     81,
+     617,
+     301,
+     810
+    ],
+    "size": [
+     209,
+     183
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.53,
+     0.84
+    ],
+    "parent": null,
+    "z": 11,
+    "x": -100.0,
+    "y": -66.0,
+    "rot": -55,
+    "tint": null,
+    "hide": true,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -100.0,
+     -66.0,
+     -55
+    ]
+   },
+   {
+    "name": "legNearU",
+    "file": "maskot#m_thigh",
+    "src": [
+     "m1",
+     145,
+     579,
+     303,
+     788
+    ],
+    "size": [
+     79,
+     104
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.74,
+     0.12
+    ],
+    "parent": null,
+    "z": 9,
+    "x": -120.0,
+    "y": 78.0,
+    "rot": -14,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -35,
+     35
+    ],
+    "world": [
+     -120.0,
+     78.0,
+     -14
+    ]
+   },
+   {
+    "name": "legNearL",
+    "file": "maskot#m_shin",
+    "src": [
+     "m1",
+     513,
+     573,
+     648,
+     790
+    ],
+    "size": [
+     68,
+     108
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.3,
+     0.13
+    ],
+    "parent": "legNearU",
+    "z": 8,
+    "x": -40,
+    "y": 62,
+    "rot": 14,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -40,
+     30
+    ],
+    "world": [
+     -143.8,
+     147.8,
+     0
+    ]
+   },
+   {
+    "name": "midNear",
+    "file": "maskot#m_midleg",
+    "src": [
+     "m1",
+     1231,
+     626,
+     1350,
+     761
+    ],
+    "size": [
+     60,
+     68
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.2,
+     0.22
+    ],
+    "parent": null,
+    "z": 12,
+    "x": -64.0,
+    "y": 94.0,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -64.0,
+     94.0,
+     0
+    ]
+   },
+   {
+    "name": "antL",
+    "file": "maskot#m_antenna",
+    "src": [
+     "m1",
+     906,
+     619,
+     983,
+     761
+    ],
+    "size": [
+     28,
+     51
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.3,
+     0.92
+    ],
+    "parent": "head",
+    "z": 13,
+    "x": -14,
+    "y": -150,
+    "rot": -20,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": true,
+    "arc": null,
+    "world": [
+     42.5,
+     -172.6,
+     -16
+    ]
+   },
+   {
+    "name": "antR",
+    "file": "maskot#m_antenna",
+    "src": [
+     "m1",
+     906,
+     619,
+     983,
+     761
+    ],
+    "size": [
+     28,
+     51
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.3,
+     0.92
+    ],
+    "parent": "head",
+    "z": 13,
+    "x": 20,
+    "y": -151,
+    "rot": 12,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": true,
+    "arc": null,
+    "world": [
+     76.5,
+     -171.2,
+     16
+    ]
+   },
+   {
+    "name": "chain",
+    "file": "maskot#m_chain",
+    "src": [
+     "m1",
+     1158,
+     76,
+     1427,
+     292
+    ],
+    "size": [
+     151,
+     121
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.06
+    ],
+    "parent": null,
+    "z": 14,
+    "x": 42.0,
+    "y": -48.0,
+    "rot": -6,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": true,
+    "arc": null,
+    "world": [
+     42.0,
+     -48.0,
+     -6
+    ]
+   },
+   {
+    "name": "head",
+    "file": "maskot#m_head",
+    "src": [
+     "m1",
+     484,
+     52,
+     742,
+     324
+    ],
+    "size": [
+     196,
+     207
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.86
+    ],
+    "parent": null,
+    "z": 16,
+    "x": 46.0,
+    "y": -22.0,
+    "rot": 4,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -12,
+     14
+    ],
+    "world": [
+     46.0,
+     -22.0,
+     4
+    ]
+   },
+   {
+    "name": "medal",
+    "file": "maskot#m_medal",
+    "src": [
+     "m1",
+     169,
+     374,
+     286,
+     519
+    ],
+    "size": [
+     54,
+     67
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.09
+    ],
+    "parent": "chain",
+    "z": 15,
+    "x": 0,
+    "y": 104,
+    "rot": 6,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": true,
+    "arc": null,
+    "world": [
+     52.9,
+     55.4,
+     0
+    ]
+   },
+   {
+    "name": "eyes",
+    "file": "maskot#m_eyes_normal",
+    "src": [
+     "m2",
+     112,
+     442,
+     280,
+     550
+    ],
+    "size": [
+     94,
+     60
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "head",
+    "z": 17,
+    "x": 8,
+    "y": -82,
+    "rot": 0,
+    "tint": null,
+    "hide": true,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     59.7,
+     -103.2,
+     4
+    ]
+   },
+   {
+    "name": "mouth",
+    "file": "maskot#m_mouth_grin",
+    "src": [
+     "m2",
+     89,
+     282,
+     282,
+     368
+    ],
+    "size": [
+     100,
+     45
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "head",
+    "z": 17,
+    "x": 12,
+    "y": -30,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     60.1,
+     -51.1,
+     4
+    ]
+   },
+   {
+    "name": "glasses",
+    "file": "maskot#m_glasses",
+    "src": [
+     "m1",
+     804,
+     142,
+     1102,
+     258
+    ],
+    "size": [
+     185,
+     72
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "head",
+    "z": 19,
+    "x": 8,
+    "y": -84,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     59.8,
+     -105.2,
+     4
+    ]
+   },
+   {
+    "name": "browL",
+    "file": "maskot#m_browsL",
+    "src": [
+     "m2",
+     1252,
+     470,
+     1456,
+     543
+    ],
+    "size": [
+     53,
+     37
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "head",
+    "z": 20,
+    "x": -32,
+    "y": -119,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     22.4,
+     -142.9,
+     4
+    ]
+   },
+   {
+    "name": "browR",
+    "file": "maskot#m_browsR",
+    "src": [
+     "m2",
+     1252,
+     470,
+     1456,
+     543
+    ],
+    "size": [
+     49,
+     40
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "head",
+    "z": 20,
+    "x": 46,
+    "y": -119,
+    "rot": 0,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     100.2,
+     -137.5,
+     4
+    ]
+   },
+   {
+    "name": "armNearU",
+    "file": "maskot#m_uarm",
+    "src": [
+     "m1",
+     465,
+     384,
+     654,
+     497
+    ],
+    "size": [
+     106,
+     63
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.16,
+     0.6
+    ],
+    "parent": null,
+    "z": 23,
+    "x": -28.0,
+    "y": 6.0,
+    "rot": 38,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -22,
+     60
+    ],
+    "world": [
+     -28.0,
+     6.0,
+     38
+    ]
+   },
+   {
+    "name": "armNearL",
+    "file": "maskot#m_farm",
+    "src": [
+     "m1",
+     830,
+     380,
+     1061,
+     506
+    ],
+    "size": [
+     129,
+     71
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.12,
+     0.36
+    ],
+    "parent": "armNearU",
+    "z": 22,
+    "x": 76,
+    "y": -14,
+    "rot": -70,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": [
+     -40,
+     45
+    ],
+    "world": [
+     40.5,
+     41.8,
+     -32
+    ]
+   },
+   {
+    "name": "handNear",
+    "file": "maskot#m_hand_open",
+    "src": [
+     "m1",
+     1202,
+     359,
+     1404,
+     528
+    ],
+    "size": [
+     105,
+     88
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.12,
+     0.52
+    ],
+    "parent": "armNearL",
+    "z": 21,
+    "x": 104,
+    "y": 20,
+    "rot": -8,
+    "tint": null,
+    "hide": false,
+    "aux": false,
+    "spring": false,
+    "arc": null,
+    "world": [
+     139.3,
+     3.6,
+     -40
+    ]
+   },
+   {
+    "name": "sweat",
+    "file": "maskot#m_sweat",
+    "src": [
+     "m2",
+     1324,
+     265,
+     1390,
+     370
+    ],
+    "size": [
+     33,
+     52
+    ],
+    "scale": 1.0,
+    "pivot": [
+     0.5,
+     0.1
+    ],
+    "parent": "head",
+    "z": 24,
+    "x": -70,
+    "y": -120,
+    "rot": -20,
+    "tint": null,
+    "hide": true,
+    "aux": true,
+    "spring": false,
+    "arc": null,
+    "world": [
+     -15.5,
+     -146.6,
+     -16
+    ]
+   }
+  ],
+  "swaps": {
+   "eyes": [
+    {
+     "tex": "maskot#m_eyes_normal",
+     "size": [
+      94,
+      60
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      112,
+      442,
+      280,
+      550
+     ]
+    },
+    {
+     "tex": "maskot#m_eyes_cool",
+     "size": [
+      101,
+      57
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      396,
+      449,
+      577,
+      550
+     ]
+    },
+    {
+     "tex": "maskot#m_eyes_wide",
+     "size": [
+      86,
+      63
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      699,
+      442,
+      853,
+      554
+     ]
+    },
+    {
+     "tex": "maskot#m_eyes_wink",
+     "size": [
+      91,
+      61
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      967,
+      449,
+      1129,
+      558
+     ]
+    }
+   ],
+   "mouth": [
+    {
+     "tex": "maskot#m_mouth_grin",
+     "size": [
+      100,
+      45
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      89,
+      282,
+      282,
+      368
+     ]
+    },
+    {
+     "tex": "maskot#m_mouth_laugh",
+     "size": [
+      93,
+      60
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      404,
+      259,
+      582,
+      374
+     ]
+    },
+    {
+     "tex": "maskot#m_mouth_o",
+     "size": [
+      36,
+      42
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      737,
+      284,
+      806,
+      365
+     ]
+    },
+    {
+     "tex": "maskot#m_mouth_grit",
+     "size": [
+      81,
+      42
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "src": [
+      "m2",
+      979,
+      281,
+      1135,
+      362
+     ]
+    }
+   ],
+   "handNear": [
+    {
+     "tex": "maskot#m_hand_open",
+     "size": [
+      105,
+      88
+     ],
+     "pivot": [
+      0.12,
+      0.52
+     ],
+     "src": [
+      "m1",
+      1202,
+      359,
+      1404,
+      528
+     ]
+    },
+    {
+     "tex": "maskot#m_hand_fist",
+     "size": [
+      78,
+      68
+     ],
+     "pivot": [
+      0.1,
+      0.5
+     ],
+     "src": [
+      "m2",
+      95,
+      66,
+      245,
+      196
+     ]
+    },
+    {
+     "tex": "maskot#m_hand_point",
+     "size": [
+      106,
+      63
+     ],
+     "pivot": [
+      0.1,
+      0.55
+     ],
+     "src": [
+      "m2",
+      386,
+      64,
+      590,
+      186
+     ]
+    },
+    {
+     "tex": "maskot#m_hand_push",
+     "size": [
+      54,
+      83
+     ],
+     "pivot": [
+      0.5,
+      0.93
+     ],
+     "src": [
+      "m2",
+      697,
+      39,
+      801,
+      199
+     ]
+    },
+    {
+     "tex": "maskot#m_hand_gun",
+     "size": [
+      96,
+      72
+     ],
+     "pivot": [
+      0.12,
+      0.62
+     ],
+     "src": [
+      "m2",
+      963,
+      53,
+      1147,
+      192
+     ]
+    },
+    {
+     "tex": "maskot#m_hand_shrug",
+     "size": [
+      101,
+      55
+     ],
+     "pivot": [
+      0.1,
+      0.55
+     ],
+     "src": [
+      "m2",
+      1257,
+      86,
+      1451,
+      192
+     ]
+    }
+   ],
+   "wingL": [
+    {
+     "tex": "maskot#m_wing_a",
+     "pivot": [
+      0.04,
+      0.62
+     ]
+    },
+    {
+     "tex": "maskot#m_wing_b",
+     "pivot": [
+      0.05,
+      0.95
+     ]
+    }
+   ]
+  },
+  "notes": [
+   "arc = safe rotation range in degrees around the rest rotation (kukla \"arc\"): the near arm never rises over the face",
+   "the arm that goes up in celebrations is armFar: it is drawn behind the head (z below head)",
+   "eyes are hidden at rest (the lenses cover them); show them as the glasses lift",
+   "far-side limbs reuse the near-side textures with far_tint"
+  ]
+ },
+ "kahraman": {
+  "file": "hero.webp",
+  "size": [
+   543,
+   817
+  ],
+  "src": [
+   "hero",
+   270,
+   18,
+   817,
+   839
+  ],
+  "use": "bonus intro card, total screen, big win tier 1, store"
+ },
+ "top": {
+  "parts": [
+   {
+    "name": "ball",
+    "file": "top#ball",
+    "size": [
+     280,
+     280
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "ball_gold",
+    "file": "top#ball_gold",
+    "size": [
+     280,
+     280
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "ball_shade",
+    "file": "top#ball_shade",
+    "size": [
+     280,
+     280
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "ball_hi",
+    "file": "top#ball_hi",
+    "size": [
+     280,
+     280
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "plate",
+    "file": "top#plate",
+    "size": [
+     160,
+     160
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "note": "ball body spins (rotation in code); ball_shade and ball_hi stay fixed above it; stuck symbols are semboller#sym_* sprites laid on the surface and rotated with the body; plate stays upright with the multiplier written from the glyph atlas",
+  "diameter_design": {
+   "x1": 60,
+   "x500": 140
+  },
+  "src": {
+   "ball": [
+    "ballfx",
+    86,
+    39,
+    317,
+    274
+   ],
+   "ball_gold": [
+    "ballfx",
+    457,
+    37,
+    695,
+    276
+   ],
+   "plate": [
+    "ballfx",
+    831,
+    36,
+    1067,
+    276
+   ],
+   "ball_shade": "code",
+   "ball_hi": "code"
+  }
+ },
+ "efekt": {
+  "parts": [
+   {
+    "name": "coin",
+    "file": "efekt#coin",
+    "size": [
+     96,
+     99
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "coin_tilt",
+    "file": "efekt#coin_tilt",
+    "size": [
+     84,
+     98
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "coin_star",
+    "file": "efekt#coin_star",
+    "size": [
+     96,
+     97
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "chip_red",
+    "file": "efekt#chip_red",
+    "size": [
+     96,
+     99
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "chip_teal",
+    "file": "efekt#chip_teal",
+    "size": [
+     100,
+     81
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "chip_black",
+    "file": "efekt#chip_black",
+    "size": [
+     96,
+     100
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "dust",
+    "file": "efekt#dust",
+    "size": [
+     150,
+     132
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "pow",
+    "file": "efekt#pow",
+    "size": [
+     200,
+     192
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "sparkle",
+    "file": "efekt#sparkle",
+    "size": [
+     110,
+     114
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "sparkle_gold",
+    "file": "efekt#sparkle_gold",
+    "size": [
+     110,
+     121
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "ring",
+    "file": "efekt#ring",
+    "size": [
+     200,
+     210
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "bulb_glow",
+    "file": "efekt#bulb_glow",
+    "size": [
+     80,
+     82
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "note",
+    "file": "efekt#note",
+    "size": [
+     150,
+     87
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "splash",
+    "file": "efekt#splash",
+    "size": [
+     150,
+     112
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "pebble",
+    "file": "efekt#pebble",
+    "size": [
+     60,
+     39
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "sweat",
+    "file": "efekt#sweat",
+    "size": [
+     40,
+     65
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   {
+    "name": "drop",
+    "file": "efekt#drop",
+    "size": [
+     26,
+     27
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   }
+  ],
+  "note": "soft rays, glow and vignette come from the generated textures of sahne/efekt.js (isin, yumusak, halka); these are the painted, game-specific ones"
+ },
+ "glif": {
+  "file": "glif",
+  "cap_height": 120,
+  "glyphs": {
+   "A": {
+    "w": 112,
+    "h": 116,
+    "dy": -2.5
+   },
+   "B": {
+    "w": 96,
+    "h": 117,
+    "dy": -1.7
+   },
+   "C": {
+    "w": 93,
+    "h": 117,
+    "dy": -1.7
+   },
+   "D": {
+    "w": 94,
+    "h": 116,
+    "dy": -1.7
+   },
+   "E": {
+    "w": 89,
+    "h": 117,
+    "dy": -1.7
+   },
+   "F": {
+    "w": 91,
+    "h": 117,
+    "dy": -1.7
+   },
+   "G": {
+    "w": 101,
+    "h": 117,
+    "dy": -1.7
+   },
+   "H": {
+    "w": 94,
+    "h": 117,
+    "dy": -1.7
+   },
+   "I": {
+    "w": 69,
+    "h": 116,
+    "dy": -1.7
+   },
+   "J": {
+    "w": 94,
+    "h": 116,
+    "dy": -1.7
+   },
+   "K": {
+    "w": 101,
+    "h": 116,
+    "dy": -1.7
+   },
+   "L": {
+    "w": 80,
+    "h": 117,
+    "dy": -1.7
+   },
+   "M": {
+    "w": 114,
+    "h": 115,
+    "dy": -1.7
+   },
+   "N": {
+    "w": 99,
+    "h": 113,
+    "dy": -1.7
+   },
+   "O": {
+    "w": 102,
+    "h": 117,
+    "dy": -1.7
+   },
+   "P": {
+    "w": 100,
+    "h": 117,
+    "dy": -1.7
+   },
+   "Q": {
+    "w": 110,
+    "h": 120,
+    "dy": 0.4
+   },
+   "R": {
+    "w": 99,
+    "h": 117,
+    "dy": -1.3
+   },
+   "S": {
+    "w": 94,
+    "h": 119,
+    "dy": -0.4
+   },
+   "T": {
+    "w": 99,
+    "h": 117,
+    "dy": -2.1
+   },
+   "U": {
+    "w": 101,
+    "h": 117,
+    "dy": -1.3
+   },
+   "V": {
+    "w": 108,
+    "h": 116,
+    "dy": -3.0
+   },
+   "W": {
+    "w": 133,
+    "h": 115,
+    "dy": -3.0
+   },
+   "X": {
+    "w": 103,
+    "h": 116,
+    "dy": -2.1
+   },
+   "Y": {
+    "w": 110,
+    "h": 117,
+    "dy": -1.7
+   },
+   "Z": {
+    "w": 100,
+    "h": 117,
+    "dy": -1.7
+   },
+   "0": {
+    "w": 96,
+    "h": 116,
+    "dy": -1.7
+   },
+   "1": {
+    "w": 65,
+    "h": 116,
+    "dy": -1.7
+   },
+   "2": {
+    "w": 91,
+    "h": 116,
+    "dy": -2.5
+   },
+   "3": {
+    "w": 89,
+    "h": 117,
+    "dy": -0.8
+   },
+   "4": {
+    "w": 98,
+    "h": 117,
+    "dy": -1.7
+   },
+   "5": {
+    "w": 90,
+    "h": 117,
+    "dy": -0.8
+   },
+   "6": {
+    "w": 94,
+    "h": 117,
+    "dy": -1.7
+   },
+   "7": {
+    "w": 93,
+    "h": 117,
+    "dy": -2.5
+   },
+   "8": {
+    "w": 93,
+    "h": 117,
+    "dy": -1.7
+   },
+   "9": {
+    "w": 94,
+    "h": 117,
+    "dy": -1.7
+   },
+   "mul": {
+    "w": 93,
+    "h": 100,
+    "dy": -10.1
+   },
+   "plus": {
+    "w": 100,
+    "h": 107,
+    "dy": -7.6
+   },
+   "dot": {
+    "w": 52,
+    "h": 58,
+    "dy": -8.5
+   },
+   "comma": {
+    "w": 48,
+    "h": 74,
+    "dy": 7.6
+   }
+  },
+  "map": {
+   "x": "mul",
+   "+": "plus",
+   ".": "dot",
+   ",": "comma"
+  },
+  "note": "dy = how far the glyph bottom sits below the baseline; key in the atlas is g_<name>; no minus sign painted"
+ },
+ "sahne": {
+  "parts": [
+   {
+    "name": "skyline",
+    "file": "sahne#skyline",
+    "size": [
+     1100,
+     222
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "cloud",
+    "file": "sahne#cloud",
+    "size": [
+     600,
+     114
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "ridge",
+    "file": "sahne#ridge",
+    "size": [
+     760,
+     87
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "saguaro",
+    "file": "sahne#saguaro",
+    "size": [
+     200,
+     283
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "barrel",
+    "file": "sahne#barrel",
+    "size": [
+     150,
+     157
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "shrub",
+    "file": "sahne#shrub",
+    "size": [
+     220,
+     154
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "tumbleweed",
+    "file": "sahne#tumbleweed",
+    "size": [
+     170,
+     150
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "post",
+    "file": "sahne#post",
+    "size": [
+     50,
+     174
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "rock",
+    "file": "sahne#rock",
+    "size": [
+     220,
+     96
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "marquee",
+    "file": "sahne#marquee",
+    "size": [
+     380,
+     360
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "roadsign",
+    "file": "sahne#roadsign",
+    "size": [
+     300,
+     303
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "milestone",
+    "file": "sahne#milestone",
+    "size": [
+     200,
+     226
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "carpet",
+    "file": "sahne#carpet",
+    "size": [
+     400,
+     185
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   },
+   {
+    "name": "roller",
+    "file": "sahne#roller",
+    "size": [
+     420,
+     265
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ]
+   }
+  ],
+  "layers": "far = bg/bg.jpg (sky, moon, mesas, dunes, road); mid = skyline, cloud, saguaro, barrel; near = ridge, shrub, rock, post, tumbleweed"
+ },
+ "cerceve": {
+  "file": "cerceve.webp",
+  "note": "v1.1.0 two-storey gantry, one piece with a transparent interior and an open upper storey; the scene draws the flat board panel under it. inner = grid rectangle in texture pixels (hole inset 4 px); design = placement in the 1280x720 composition",
+  "k": 1.5,
+  "size": [
+   978,
+   955
+  ],
+  "inner": [
+   84,
+   222,
+   894,
+   897
+  ],
+  "design": {
+   "x": 314.0,
+   "y": 0.0,
+   "w": 652.0,
+   "h": 636.7,
+   "grid": [
+    370,
+    148,
+    910,
+    598
+   ],
+   "cell": 90,
+   "road_y": 124.0,
+   "canopy": [
+    0.0,
+    31.3
+   ],
+   "posts": [
+    314.0,
+    370.0,
+    910.0,
+    966.0
+   ],
+   "board_colour": "#140b2a"
+  },
+  "bulb_period_raw": 34,
+  "periods_added": 7,
+  "raw_inner": [
+   104,
+   477,
+   921,
+   921
+  ],
+  "raw_deck": [
+   418,
+   477
+  ],
+  "raw_canopy": [
+   34,
+   93
+  ]
+ },
+ "arkaplan": {
+  "files": {
+   "bg": "bg/bg.jpg",
+   "bg_night": "bg/bg_night.jpg",
+   "bg_suite": "bg/bg_suite.jpg",
+   "bg_gold": "bg/bg_gold.jpg",
+   "bg_dark": "bg/bg_dark.jpg"
+  },
+  "size": [
+   1536,
+   864
+  ],
+  "horizon_y": 0.705,
+  "grade": "bg_regrade.py",
+  "note": "one painted plate, regraded in code (art/bg_regrade.py, gradient map on the sky hue + clay ground): bg = turquoise -> orange sunset over terracotta sand; bg_night = navy night; bg_suite = red velvet; bg_gold = gold; bg_dark = bg 40 % darker. No new plates."
+ },
+ "logo": {
+  "parts": [
+   {
+    "name": "logo",
+    "file": "logo#logo",
+    "size": [
+     640,
+     469
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "src": [
+     "logo",
+     14,
+     116,
+     847,
+     728
+    ]
+   },
+   {
+    "name": "title_on_a_roll",
+    "file": "logo#title_on_a_roll",
+    "size": [
+     560,
+     162
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "src": [
+     "logo",
+     881,
+     158,
+     1510,
+     343
+    ]
+   },
+   {
+    "name": "title_high_roller",
+    "file": "logo#title_high_roller",
+    "size": [
+     560,
+     164
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "src": [
+     "logo",
+     885,
+     476,
+     1519,
+     665
+    ]
+   }
+  ],
+  "note": "logo: the coin letter was repainted in code (crown coin pasted over a currency sign). Bonus titles are written from the glyph atlas."
+ }
+}

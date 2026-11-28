@@ -1,0 +1,13 @@
+{
+  "name": "underdog",
+  "version": "0.3.0",
+  "description": "Underdog by AsteraWorks: Stake Engine slot (5x4, 1,024 ways, three-headed dog, collar-tag multipliers)",
+  "private": true,
+  "engines": { "node": ">=22.15" },
+  "scripts": {
+    "math": "node math/run.js",
+    "verify": "node math/verify.js",
+    "scan": "node math/scan.js",
+    "examples": "node math/ornek.js"
+  }
+}

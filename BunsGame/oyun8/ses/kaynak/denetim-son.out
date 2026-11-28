@@ -1,0 +1,22 @@
+SES DENETIMI  ses: SARI   olay 44, dosya 250, kirmizi 0, sari 19, mp3 2066 KB, webm 1701 KB
+  [SARI   ] reel_stop: reel_stop_2 ve reel_stop_3 çok benzer (benzerlik 0.960)
+  [SARI   ] anticipation_end: anticipation_end ve anticipation_end_3 çok benzer (benzerlik 0.958)
+  [SARI   ] land_coin / land_coin_2.webm: seviye -20.0 dB, rol hedefi -16 (-4.0 dB)
+  [SARI   ] land_blank / land_blank_2.webm: seviye -24.4 dB, rol hedefi -19 (-5.4 dB)
+  [SARI   ] land_blank: çekimler arası seviye farkı 5.0 dB
+  [SARI   ] stake_thunk: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] stake_thunk: stake_thunk ve stake_thunk_3 çok benzer (benzerlik 0.953)
+  [SARI   ] holy_pop / holy_pop_2.webm: saf ton: enerjinin %92'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] holy_pop / holy_pop_2.mp3: saf ton: enerjinin %92'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] holy_pop: çekimlerin vuruş sayısı farklı: 1/1/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] holy_pop: çekimler arası seviye farkı 3.5 dB
+  [SARI   ] mirror_shine / mirror_shine_3.webm: saf ton: enerjinin %93'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] mirror_shine / mirror_shine_3.mp3: saf ton: enerjinin %93'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] frost_spread: çekimlerin vuruş sayısı farklı: 4/2/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] lamp_on: çekimler arası seviye farkı 3.9 dB
+  [SARI   ] drink_slurp: çekimlerin vuruş sayısı farklı: 2/2/3/3/4 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] coin_drain: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] tag_stamp: çekimler arası seviye farkı 3.2 dB
+  [SARI   ] win_mid: çekimler arası seviye farkı 3.5 dB
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

@@ -1,0 +1,28 @@
+A sprite sheet of loose slot-game symbol pieces for "Vampire Teller", a blood-bank slot where a greedy vampire bat teller drinks blood coins through a straw. Copy only the drawing hand of the reference image (its ink line, flat colours and hard shadows); draw every object new, bigger, chunkier and cleaner, at one common scale.
+
+LAYOUT: an invisible grid of 5 columns and 3 rows on a perfectly flat, uniform, pure magenta background (#FF00FF) that will be keyed out: no texture, no vignette, no shading on it, no magenta tint or reflection on the objects. Each cell holds exactly ONE piece, centred, front view, upright. The main objects are drawn big so they fill about 85% of their cell, with a clear empty magenta gap between neighbours; nothing touches, nothing overlaps, nothing crosses a cell edge. No cell borders, no labels, no numbers, no ground shadows, no glow, no floating sparkles.
+
+STYLE: hand-inked comic-book cel art. Thick black ink outline around every piece with lively varying line weight, flat saturated colour fills, exactly one hard-edged shadow tone and one hard-edged white highlight shape per form, a few halftone-dot patches inside shadows. No gradients, no airbrush, no soft glow, no 3D render look, no photorealism.
+
+ROW 1, left to right:
+1. BLOOD COIN: a fat, thick coin seen straight from the front, glossy crimson red (#E0182D) with a chunky gold rim. The middle of the coin is one big smooth, flat, slightly raised plain red plateau taking about 60% of the coin's width, completely empty, with no emblem, no mark and no number on it (a value will be printed there later). Two tiny bat wings are embossed on the top of the gold rim. One fat glossy red drip hangs from the bottom edge.
+2. DRAINED COIN: exactly the same coin, same size, same outline and same rim shape, but sucked dry: the plateau is a dark, empty, dried maroon-black hollow, the rim is dull tarnished grey-gold, no drip, one small dry crack.
+3. FROST RING: a ring of ice exactly as wide as the coin, made of pale ice-blue (#BFEFFF) frozen crystals with sharp little frost spikes on its outer edge and white hard highlights; its whole middle is an open hole that shows the magenta background.
+4. GOBLET: a short, stout goblet in bright lemon-gold (#FFD83A, a cool greenish-lemon yellow, not orange) with a thick stem and round foot, a ring of small red gems around the bowl; seen slightly from above so the inside of the empty bowl shows as a dark elliptical opening.
+5. GOBLET BLOOD: only the blood that fills that goblet: a thick red (#C8102E) elliptical liquid surface exactly as wide as the goblet's opening, with a glossy highlight and a small spill that runs over one side.
+
+ROW 2, left to right:
+6. MOON: a big round full moon disc in tangerine orange (#FF8A1E) with a few darker orange craters, nothing on it.
+7. BONUS RIBBON: a wide black banner ribbon with folded swallow-tail ends and a thin gold edge, about as wide as the moon, with the word BONUS across it in bold, chunky white letters.
+8. BAT SILHOUETTE: a small pure black flying bat silhouette, wings spread wide.
+9. GARLIC: a plump cream-white garlic bulb (#F4EEDC) with clear clove ridges, a short pale green sprout on top and little root hairs below.
+10. STAKE: a sharpened wooden stake made of pale birch wood, very light ash-grey with cool grey grain and a few dark birch marks (#D9D4C7), lying diagonally from upper right to lower left with the sharp point at the lower left, a flat end with a mallet dent at the upper right.
+
+ROW 3, left to right:
+11. HOLY WATER: a squat bright cobalt-blue glass flask (#2F6BFF) with a short neck and NO cork, open at the top, a white drop shape painted on its round belly, a sloshing light-blue liquid line and one hard highlight.
+12. CORK: only the cork stopper of that flask, light tan, with a little string loop.
+13. MIRROR: an oval hand mirror with a thick ornate silver frame and handle; its glass is bright turquoise (#3FE3D2) and reflects nothing at all, only one crisp diagonal white glint stripe.
+14. GLINT: a single crisp white four-pointed sparkle star with a thin black outline.
+15. BLOOD DROP: one single fat glossy blood-red drop with a hard white highlight.
+
+The only letters on the whole sheet are the word on the ribbon. No watermark, no signature.

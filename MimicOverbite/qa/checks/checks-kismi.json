@@ -1,0 +1,43 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-11-28T04:39:39.423Z",
+  "sure": 378,
+  "tam": false,
+  "gruplar": [
+   "mystery"
+  ],
+  "sayi": 7,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "mystery: blank Mystery: the Mystery card never opens, hooks.mystery is never called, no bonus follows": {
+  "pass": true,
+  "note": "[0,false,false]"
+ },
+ "mystery: blank Mystery: padlocks counted on the board = the book's (a natural 2, not forced)": {
+  "pass": true,
+  "note": "[[2],2,2]"
+ },
+ "mystery: blank Mystery: with 2 padlocks on screen the columns still turning slow down (anticipation)": {
+  "pass": true,
+  "note": "3"
+ },
+ "mystery: balance after a blank Mystery = RGS": {
+  "pass": true,
+  "note": "701480000"
+ },
+ "mystery: Mystery -> Gold Fillings: no Mystery card; 4 padlocks land; the bonus card names Gold Fillings": {
+  "pass": true,
+  "note": "[0,false,4,4,\"gold\"]"
+ },
+ "mystery: balance after Mystery -> Gold Fillings = RGS": {
+  "pass": true,
+  "note": "9917950000"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

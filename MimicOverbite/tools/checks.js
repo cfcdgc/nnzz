@@ -1,0 +1,490 @@
+#!/usr/bin/env node
+/* Behaviour checks of the game on its mock RGS, on the REAL stage, in fast mode (hizli=1, giris=0, mute=1, sahneHiz=6).
+     node tools/checks.js [group ...] [--port 8682] [--yavas]
+   Groups: kurulum acilis yer kurallar tur sayim dis bonus gizli mystery tac skip slam turbo otomatik alim ante replay social buyuk maks boyut hata temizlik
+   (MIMIC-PATCHED: Mimic Overbite's rules, tools/checks-yama.py)
+   Rounds are never searched by spinning: the engine finds an id with the wanted shape, the mock RGS is told to deal it.
+   Output: qa/checks/checks.json (+ ozet.txt); exit code 1 when a check failed. tools/package-release.py refuses to build
+   without a full green run that is newer than the game's files. One headless browser (kits/tools/cdp.js).            */
+'use strict';
+const fs = require('fs'), path = require('path'), crypto = require('crypto'), { spawnSync } = require('child_process');
+const { ROOT, GAME, QA, KITS, AYAR, args, tmpOn, tmpOff, cdp, mockBaslat, kimlikBul, sleep, yaz } = require('./ortak.js');
+const A = args(), PORT = +(A.port || AYAR.port + 2), HIZ = A.yavas ? 1 : 6, S = 1000000;
+const E = require(path.join(ROOT, 'engine.js'));
+const sonuc = {}; let G = '', kalan = 0;
+const ok = (ad, pass, not) => { const k = G + ': ' + ad; sonuc[k] = { pass: !!pass, note: not === undefined ? '' : (typeof not === 'string' ? not : JSON.stringify(not)).slice(0, 400) }; if (!pass) kalan++; console.log((pass ? 'ok   ' : 'FAIL ') + k + (pass ? '' : '  ' + sonuc[k].note)); };
+const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+const t = (ad, got, exp) => ok(ad, eq(got, exp), eq(got, exp) ? got : { got, expected: exp });
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+let mock, p, sid = 0;
+
+// ---------- page helpers ----------
+const K = 'Kabuk.son';
+async function ac(q, o) {
+  const params = Object.assign((o && o.ham) ? {} : { sessionID: 's' + (++sid) + '-' + process.pid, rgs_url: '127.0.0.1:' + PORT, lang: 'en' }, { hizli: 1, giris: 0, mute: 1, sahneHiz: HIZ }, q);
+  for (const k of Object.keys(params)) if (params[k] === null || params[k] === undefined) delete params[k];
+  p.errors.length = 0;
+  await p.goto('http://127.0.0.1:' + PORT + '/index.html?' + Object.entries(params).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&'));
+  if (!await p.until((o && o.bekle) || 'window.__hazir || window.__hata', 30000)) throw new Error('page not ready: ' + JSON.stringify(await p.eval('({ h: window.__hazir, e: window.__hata })')) + ' ' + p.errors.join(' | '));
+  const h = await p.eval('window.__hata || null'); if (h) throw new Error('page error: ' + h);
+  // cards wait for the player: this keeps pressing "continue" unless a check holds it (window.__tut)
+  await p.eval(`window.__tut = false; setInterval(() => { if (window.__tut) return; const k = ${K}, d = k && k.durum(); if (d && d.bekleyen) k.eylem('continue', { of: d.bekleyen }); }, 50)`);
+}
+const J = async expr => JSON.parse(await p.eval(`JSON.stringify(${expr})`));
+const durum = () => J(`${K}.durum()`);
+const oyun = () => J('window.__oyun');
+const sahne = () => J('Sahne.test.durum()');
+const bosta = ms => p.eval(`${K}.test.bosta(${ms || 60000}).then(() => true, e => String(e))`);
+const olaylar = async ad => (await J(`${K}.test.olaylar`)).filter(o => !ad || o[0] === ad);
+const OKU = `(e => (e.classList.contains('is-painted') ? e.getAttribute('aria-label') : (e.textContent.trim() || [...e.querySelectorAll('img[alt]')].map(i => i.alt).join(' '))))`;
+const metin = n => p.eval(`(() => { const e = document.querySelector('[data-ui="${n}"]'); return e ? ${OKU}(e).replace(/\\s+/g, ' ').trim() : null; })()`);
+const metinler = n => p.eval(`[...document.querySelectorAll('[data-ui="${n}"]')].map(e => ${OKU}(e).replace(/\\s+/g, ' ').trim())`);
+const tikla = n => p.eval(`(() => { const e = document.querySelector('[data-ui="${n}"]'); if (!e) return 'yok'; if (e.disabled) return 'kapali'; e.click(); return 'ok'; })()`);
+const tiklaSec = sel => p.eval(`(() => { const e = document.querySelector(${JSON.stringify(sel)}); if (!e) return 'yok'; if (e.disabled) return 'kapali'; e.click(); return 'ok'; })()`);
+const acik = n => p.eval(`${K}.ui.isOpen('${n}')`);
+const kadar = (expr, ms) => p.until(expr, ms || 10000);
+const istek = yol => mock.log.filter(l => l.path === yol);
+const yeni = cfg => { mock.sifirla(true); if (cfg) mock.ayar(cfg); };
+// a count, watched value by value (ui-core 0.2.4 kabuk-test helpers)
+const izle = names => p.eval(`(() => { const OKU = ${OKU}; window.__iz = {}; for (const n of ${JSON.stringify(names)}) { const e = document.querySelector('[data-ui="' + n + '"]'); if (!e) continue; const a = window.__iz[n] = []; const f = () => { const v = OKU(e).replace(/\\s+/g, ' ').trim(); if (v && a[a.length - 1] !== v) a.push(v); }; new MutationObserver(f).observe(e, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['aria-label'] }); } return true; })()`);
+const izler = async () => JSON.parse(await p.eval('JSON.stringify(window.__iz || {})'));
+const DESEN = { USD: /^\$[\d,]+\.\d{2}$/ }, sayiOf = v => +String(v).replace(/[^0-9.]/g, ''), izgara = v => Math.floor(sayiOf(v) * 100 + 1e-6);
+function sayimTesti(ad, seri, son, cur, izinli) {
+  seri = seri || []; const ok2 = new Set(izinli || []), ara = seri.slice(0, -1), sonuncu = seri[seri.length - 1];
+  const kotu = ara.filter(v => !DESEN[cur].test(v) && !ok2.has(v)), geri = seri.filter((v, i) => i && izgara(v) < izgara(seri[i - 1])), ust = ara.filter(v => sayiOf(v) > sayiOf(son));
+  const kosan = ara.filter(v => !ok2.has(v)).length;
+  ok(ad, ara.length >= 2 && kosan >= 2 && !kotu.length && !geri.length && !ust.length && sonuncu === son,
+    { n: seri.length, kosan, bas: seri.slice(0, 3), ara: seri.slice(Math.floor(seri.length / 2), Math.floor(seri.length / 2) + 2), son: seri.slice(-2), kotu: kotu.slice(0, 3), geri: geri.slice(0, 2), ust: ust.slice(0, 2) });
+}
+const hataYok = () => { const e = p.errors.splice(0); ok('no page error', e.length === 0, e.length ? e.join(' | ') : '0 errors'); };
+const spin = async () => { await p.eval(`${K}.spin()`); return bosta(); };
+const para = (atomik, win) => (atomik / S).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: win ? 4 : 2 });
+// ids with a wanted shape (deterministic engine; never a random spin loop)
+const sade = b => !b.events.some(e => e.type === 'fsTrigger');
+const ID = {   // Mimic Overbite events (math/OLAYLAR.md)
+  kayip: kimlikBul('base', b => b.payoutMultiplier === 0),
+  kazanc: kimlikBul('base', b => sade(b) && b.payoutMultiplier >= 100 && b.payoutMultiplier < 1000 && b.events.filter(e => e.type === 'bite').length >= 2),
+  kurus: kimlikBul('base', b => sade(b) && b.payoutMultiplier % 10 === 5 && b.payoutMultiplier < 1000),          // bet 0.10 pays a sub-cent amount
+  sayim: kimlikBul('base', b => sade(b) && b.payoutMultiplier % 10 === 5 && b.payoutMultiplier >= 2500 && b.payoutMultiplier < 6000, 200000),   // a sub-cent big win (20x+) at bet 0.10
+  buyuk: kimlikBul('base', b => sade(b) && b.payoutMultiplier >= 2000, 200000),                                  // 20x without a bonus
+  bonus: kimlikBul('base', b => b.events.some(e => e.type === 'fsTrigger' && e.kind === 'feed') && b.payoutMultiplier < 2000 && !b.events.some(e => e.type === 'retrigger')),
+  bonusBuyuk: kimlikBul('base', b => !sade(b) && b.payoutMultiplier >= 5000 && b.payoutMultiplier < E.WINCAP),
+  uzun: kimlikBul('base', b => b.events.some(e => e.type === 'retrigger' && e.add > 0)),
+  maks: kimlikBul('gold', b => b.payoutMultiplier === E.WINCAP, 60000),
+  altin: kimlikBul('base', b => sade(b) && b.events.some(e => e.type === 'bite' && e.teeth.some(v => v >= 10)) && b.payoutMultiplier < 3000),       // a tooth turns gold
+  acik: kimlikBul('mystery', b => b.events[0].kind === 'open' && b.events.some(e => e.type === 'jawOpen' && e.reason === 'retrigger')),           // Open Wide, the jaw opens to 8
+  bos: kimlikBul('mystery', b => b.events[0].kind === 'none' && b.events[1].locks.length === 2 && b.events[1].locks[1][0] <= 4),   // blank Mystery: 2 natural padlocks, columns still turning after the 2nd
+  myAltin: kimlikBul('mystery', b => b.events[0].kind === 'gold' && b.payoutMultiplier < 60000 && !b.events.some(e => e.type === 'retrigger')),   // Mystery -> Gold Fillings
+  tac: kimlikBul('crown', b => b.payoutMultiplier < 5000 && b.events[0].teeth.some(v => v >= 100)),
+};
+// the board a book shows at its end: the last opening drop with every later tumble applied (Motor.tumbleBoard)
+const sonTahta = b => { let t = null; for (const e of b.events) { if (e.type === 'reveal') t = e.board; else if (e.type === 'tumble' && t) t = E.tumbleBoard(t, e.removed, e.drop); } return t; };
+const sonDis = b => { let d = null; for (const e of b.events) if (e.teeth && e.type !== 'crown') d = e.teeth; return d; };
+const kitap = (mode, id) => E.playRound(mode, id);
+
+const GRUPLAR = {
+  // ---- no browser: files, copies, rules ----
+  async kurulum() {
+    t('engine.js and game/engine.js are the same file', sha(path.join(ROOT, 'engine.js')), sha(path.join(GAME, 'engine.js')));
+    const surum = JSON.parse(fs.readFileSync(path.join(GAME, 'ui', 'SURUM.json'), 'utf8')), src = fs.readFileSync(path.join(GAME, 'oyun.js'), 'utf8');
+    t('one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA', [surum.marka, (src.match(/const MARKA = '([a-z]+)'/) || [])[1]], [AYAR.marka, AYAR.marka]);
+    const skin = { aw: 'asteraworks-ui', buns: 'bunsgame-ui' }[surum.marka];
+    const eski = Object.entries(surum.dosyalar).filter(([rel, h]) => { const kaynak = rel.startsWith('gorunum/') ? path.join(KITS, skin, 'v3', rel.slice(8)) : rel.startsWith('ses/') ? path.join(KITS, skin, 'ses', rel.slice(4)) : path.join(KITS, 'ui-core', rel); return !fs.existsSync(kaynak) || sha(kaynak) !== h || !fs.existsSync(path.join(GAME, 'ui', rel)) || sha(path.join(GAME, 'ui', rel)) !== h; }).map(x => x[0]);
+    ok('game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)', eski.length === 0, eski.slice(0, 6));
+    const ikiz = fs.readdirSync(GAME).filter(d => /^ui(-[a-z0-9]+)?$/.test(d) && fs.existsSync(path.join(GAME, d, 'gorunum', 'ses'))).map(d => d + '/gorunum/ses');
+    const gs = (() => { const g = {}; new Function('Arayuz', 'document', 'URL', fs.readFileSync(path.join(GAME, 'ui', 'gorunum', 'skin.js'), 'utf8'))({ gorunum: d => Object.assign(g, d) }, { currentScript: { src: 'file:///g/ui/gorunum/skin.js' }, createElement: () => ({}) }, URL); return g; })();
+    const sesYok = Object.values(gs.sesler || {}).flat().filter(f => !fs.existsSync(path.join(GAME, 'ui', 'gorunum', f)));
+    ok('UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there', ikiz.length === 0 && sesYok.length === 0, { ikiz, sesYok: sesYok.slice(0, 4) });
+    const kitler = JSON.parse(fs.readFileSync(path.join(GAME, 'KITLER.json'), 'utf8')), eski2 = Object.entries(kitler.dosyalar).filter(([rel, h]) => sha(path.join(KITS, rel)) !== h || sha(path.join(GAME, rel)) !== h).map(x => x[0]);
+    ok('game/sahne, game/ses, game/rgs are byte copies of the current kits', eski2.length === 0, eski2);
+    const a = JSON.stringify(E.playRound('base', ID.bonus)), b = JSON.stringify(E.playRound('base', ID.bonus));
+    ok('the engine is deterministic and every book ends with finalWin = payoutMultiplier', a === b && Object.keys(E.MODES).every(m => [1, 2, 3, 50].every(i => { const k = E.playRound(m, i), s = k.events[k.events.length - 1]; return s.type === 'finalWin' && s.win === k.payoutMultiplier; })));
+    ok('test ids found by the engine', Object.values(ID).every(Boolean), ID);
+    const pk = mock.paket;
+    ok('demo pack: every mode has ids and every id belongs to a layer', !!pk && Object.keys(E.MODES).every(m => pk.modes[m] && pk.modes[m].length > 100 && pk.modes[m].every(id => { try { E.katmanOf(m, id); return true; } catch (e) { return false; } })));
+    const vf = path.join(ROOT, 'math', 'validation.json'), v = fs.existsSync(vf) ? JSON.parse(fs.readFileSync(vf, 'utf8')) : null;
+    ok('math verification passed for this engine (node math/verify.js)', !!v && v.passed === true && v.fullVerification === true && v.engineSha256 === sha(path.join(ROOT, 'engine.js')), v ? { passed: v.passed, full: v.fullVerification } : 'no math/validation.json');
+    const defs = fs.readdirSync(path.join(GAME, 'assets', 'semboller')).filter(f => f.endsWith('.json')).map(f => path.join(GAME, 'assets', 'semboller', f));
+    const kd = spawnSync(process.execPath, [path.join(KITS, 'sahne', 'kanit', 'klip-denetim.js')].concat(defs, [path.join(GAME, 'assets', 'maskot.json')]), { encoding: 'utf8' });
+    ok('clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)', kd.status === 0, (kd.stdout || '').split('\n').filter(l => /VIOLATIONS|^\s+- .*(win|land):/.test(l)).slice(0, 4).join(' | ') || 'PASS');
+    t('every engine symbol has a definition', E.SYMBOLS.filter(s => !defs.some(f => path.basename(f) === s + '.json')), []);
+    const man = ['ui/ses/manifest.json', 'assets/ses/manifest.json'].map(f => JSON.parse(fs.readFileSync(path.join(GAME, f), 'utf8')));
+    const W = {}; new Function('window', fs.readFileSync(path.join(GAME, 'sahne-oyun.js'), 'utf8'))(Object.assign(W, { Sahne: {}, location: { search: '' } }));
+    const adlar = [...new Set(Object.values(W.SahneOyun.OLAY_SES).flat())];
+    const var_ = a => a.startsWith('music:') ? man.some(m => m.music && m.music[a.slice(6)]) : man.some(m => m.events && m.events[a] && ((m.events[a].files && m.events[a].files.length) || m.events[a].alias));
+    t('every sound the handlers play is in a pack with files (' + adlar.length + ' names)', adlar.filter(a => !var_(a)), []);
+  },
+
+  async acilis() {
+    yeni(); await ac();
+    const d = await durum(), s = await sahne(), o = await oyun();
+    t('ready on the mock RGS: playable, the brand of game/ui is loaded', [d.faz, await p.eval('Arayuz.gorunum.son'), await p.eval('window.__UI')], ['oyun', AYAR.marka, 'ui/']);
+    t('balance and bet come from the RGS', [d.balance, d.bet, await metin('bar-balance-value'), await metin('bar-bet-value')], [1000 * S, S, '$1,000.00', '$1.00']);
+    ok('one WebGL canvas under the shell; no missing texture', await p.eval('document.querySelectorAll("canvas.sahne-tuval").length === 1 && !!Sahne.app.renderer') && s.eksikDoku.length === 0, s.eksikDoku);
+    const k = s.oyun.kutu, f = o.bolge.free;
+    ok('the composition (board + mascot) lies inside the free area the shell reports', k.x >= f.x - 1 && k.y >= f.y - 1 && k.x + k.w <= f.x + f.w + 1 && k.y + k.h <= f.y + f.h + 1, { kutu: k, free: f });
+    ok('the board is large: it takes at least 30 % of the window', (k.w * k.h) / (1280 * 720) >= 0.3, ((k.w * k.h) / (1280 * 720) * 100).toFixed(1) + ' %');
+    t('a full board of symbol actors (7 x 6)', await p.eval('SahneOyun.tahta.tahta().flat().filter(Boolean).length'), 42);
+    await sleep(400);
+    const yasam = await p.eval('(() => { let n = 0; for (let c = 0; c < 7; c++) for (let r = 0; r < 6; r++) { const a = SahneOyun.tahta.aktor(c, r); if (a && a.klip === "idle") n++; } return [n, Sahne.Kukla.uyanikSayisi(), SahneOyun.maskot.durum]; })()');
+    ok('idle life: every symbol loops its idle clip, the chest is in its idle state', yasam[0] === 42 && yasam[1] >= 42 && yasam[2] === 'idle', yasam);
+    const ses = await p.eval('(() => { const d = Ses._debug ? Ses._debug() : null, ev = d && (d.events || d.ev) || {}; return [typeof Kabuk.ses.motor, !!ev.ui_click, !!ev.drop_in, Object.keys(ev).length]; })()');
+    ok('sound: one engine for shell and stage; the brand pack and the game pack are both loaded', ses[0] === 'function' && ses[1] && ses[2], ses);
+    t('shell told the stage its speed and layout', [o.hiz.length > 0, !!o.bolge, o.basla], [true, true, true]);
+    t('no warnings from the shell (brand mix, restricted words)', await J(`${K}.test.uyarilar`), []);
+    hataYok();
+  },
+
+  async yer() {
+    yeni(); await ac();
+    const k = (await sahne()).oyun.kutu, bar = await J(`(() => { const r = document.querySelector('[data-ui="bar"]').getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; })()`);
+    ok('16:9: board + frame take at least 74 % of the height (' + (k.h / 720 * 100).toFixed(1) + ' %)', k.h / 720 >= 0.74, k);
+    ok('16:9: the cell is at least 76 px (' + k.hucre.toFixed(1) + ')', k.hucre >= 76 - 0.01, k.hucre);
+    ok('16:9: the chest ends above the bar with room to breathe (' + (bar.y - (k.y + k.h)).toFixed(1) + ' px)', bar.y - (k.y + k.h) >= 5, { alt: k.y + k.h, bar: bar.y });
+    ok('16:9: the board is centred', Math.abs(k.x + k.w / 2 - 640) < 2, k.x + k.w / 2);
+    ok('16:9: the logo sits top left, about 20 % of the width', k.logo.x < 40 && k.logo.y < 40 && Math.abs(k.logo.w / 1280 - 0.2) <= 0.02, k.logo);
+    const dokunan = await J(`(() => { const bar = document.querySelector('[data-ui="bar"]').getBoundingClientRect(), out = [];
+      const yokla = (ad, o) => { if (!o || !o.visible || !o.worldVisible || o.label === 'zeminKoyu' || o.label === 'zeminKoyuAlt') return; const b = o.getBounds(), k = Sahne.yerlesim, x = k.x + b.x * k.k, y = k.y + b.y * k.k, w = b.width * k.k, h = b.height * k.k;
+        if (x < bar.right && x + w > bar.left && y < bar.bottom && y + h > bar.top) out.push(ad); };
+      Sahne.katman.arka.children.forEach((c, i) => (c.children || []).forEach((o, j) => yokla('arka' + i + '.' + j, o))); yokla('sandik', SahneOyun.sandik); return out; })()`);
+    t('nothing of the scene touches the bar (chest, gold piles, chains)', dokunan.filter(a => a !== 'arka0.0' && a !== 'arka0.1'), []);
+    const tongue = await J(`(() => { const m = SahneOyun.maskot, p = m.parca('tongueA'); return [p ? (p.visible && p.alpha > 0.01) : null, m.durum]; })()`);
+    ok('the tongue rests inside the mouth (hidden) while the chest idles', tongue[0] === false && tongue[1] === 'idle', tongue);
+    await p.size(720, 1280, false); await kadar('innerWidth === 720', 4000); await sleep(400);
+    const kp = (await sahne()).oyun.kutu, fp = (await oyun()).bolge.free;
+    ok('9:16: the chest (hinges included) stays on the screen and above the bar', kp.x >= 0 && kp.x + kp.w <= 720 && kp.y + kp.h <= fp.y + fp.h + 1, { kutu: kp, free: fp });
+    ok('9:16: the logo is above the chest and does not cover the eyes', kp.logo.y + kp.logo.h <= kp.y + 8, { logo: kp.logo, kutu: kp });
+    await p.size(1280, 720, false); await sleep(300);
+    hataYok();
+  },
+
+  // the rules page with every section scrolled to: each picture loads. The release ships only files loaded during the full
+  // run (qa/checks/sunulan.json); pay-table pictures built in code ('assets/sym/' + id) would otherwise be left out as
+  // unused and show as broken images in the published game (BG6, BG7, AW18, 26 Nov)
+  async kurallar() {
+    yeni(); await ac();
+    await p.eval(`${K}.eylem('rules')`);
+    ok('rules: the page opens from the shell', await kadar(`${K}.ui.isOpen('rules')`, 5000));
+    const tabs = await J(`[...document.querySelectorAll('[data-ui="rules-tab"]')].map(b => b.dataset.sec)`);
+    for (const sec of tabs) { await p.eval(`${K}.eylem('rulesTab', { sec: ${JSON.stringify(sec)} })`); await sleep(120); }
+    await p.eval(`document.querySelectorAll('[data-ui="rules"] img').forEach(i => { i.loading = 'eager'; })`);
+    await kadar(`[...document.querySelectorAll('[data-ui="rules"] img')].every(i => i.complete)`, 10000);
+    const im = await J(`[...document.querySelectorAll('[data-ui="rules"] img')].map(i => [(i.getAttribute('src') || '').slice(0, 80), i.complete && i.naturalWidth > 0])`);
+    const bg = await J(`[...document.querySelectorAll('[data-ui="rules"] *')].map(e => getComputedStyle(e).backgroundImage).filter(b => b && b !== 'none' && b.includes('url(')).length`);
+    ok('rules: ' + tabs.length + ' sections; every picture loads (' + im.length + ' img, ' + bg + ' background pictures)', tabs.length >= 2 && im.every(x => x[1]), im.filter(x => !x[1]).map(x => x[0]).slice(0, 6));
+    const tablo = await metinler('rules-pay-amt');
+    ok('rules: the pay table shows amounts for the bet (' + tablo.length + ' cells)', tablo.length > 0 && tablo.every(v => /\d/.test(v)), tablo.slice(0, 6));
+    await p.eval(`${K}.ui.closeAll()`);
+    hataYok();
+  },
+
+  async tur() {
+    yeni({ force: { base: ID.kayip } }); await ac();
+    await spin();
+    let d = await durum(), o = await oyun();
+    t('losing spin: one play request, no end-round, balance = start - bet', [istek('/wallet/play').length, istek('/wallet/end-round').length, d.balance], [1, 0, 999 * S]);
+    t('losing spin: hooks in order', o.kanca, ['spinStart', 'spinEnd', 'final']);
+    const b = kitap('base', ID.kazanc); mock.ayar({ force: { base: ID.kazanc } });
+    await p.eval('window.__oyun.kanca.length = 0'); await spin();
+    d = await durum(); o = await oyun();
+    t('winning spin: hooks in order (one win per paying drop), the round total reaches the shell', [o.kanca, o.son.win.total, o.son.final.win], [['spinStart'].concat(b.events.filter(e => e.type === 'clusterWin').map(() => 'win'), ['spinEnd', 'final']), b.payoutMultiplier, b.payoutMultiplier]);
+    t('winning spin: end-round sent once, balance = RGS, the bar shows the paid amount', [istek('/wallet/end-round').length, d.balance, await metin('bar-win-value')], [1, 998 * S + b.payoutMultiplier * S / 100, '$' + para(b.payoutMultiplier * S / 100, true)]);
+    t('the board shows the book\'s last board (tumbles applied)', await p.eval('SahneOyun.tahta.tahta()'), sonTahta(b));
+    t('the teeth show the book\'s last teeth', await J('Sahne.test.durum().oyun.disler'), sonDis(b));
+    const so = (await sahne()).oyun.sayac;
+    ok('every bite was played on the stage (the lid slammed, teeth climbed, energy flowed to the teeth)', so.isirik >= b.events.filter(e => e.type === 'bite').length && so.dis > 0 && so.akis > 0, so);
+    hataYok();
+    // sub-cent payout in full: bet 0.10, a multiplier ending in 5 hundredths
+    const kb = kitap('base', ID.kurus);
+    yeni({ force: { base: ID.kurus }, defaultBetLevel: 0.1 * S }); await ac(); await spin();
+    const beklenen = '$' + (kb.payoutMultiplier / 1000).toFixed(3);
+    t('sub-cent win shown with every decimal the RGS pays (' + beklenen + ')', await metin('bar-win-value'), beklenen);
+    // the balance too (26 Nov chief's rule, Glowfin lesson): 1000 - 0.10 + a sub-cent win shows every decimal, never cut to 2
+    const bakiye = (await durum()).balance, bBek = require(path.join(GAME, 'rgs', 'money.js')).format(bakiye, 'USD');
+    t('sub-cent balance shown in full (' + bBek + ')', [await metin('bar-balance-value'), /\.\d{3,}$/.test(bBek)], [bBek, true]);
+    hataYok();
+  },
+
+  // ui-core 0.2.4 (the owner, 28 Nov: "sayım kuruşları"): a count runs in the currency's own decimals (2 for USD, cut, never
+  // above the end, never back) and ends on the exact amount. A sub-cent big win at bet 0.10: the big-win card and the bar's WIN.
+  async sayim() {
+    const kb = kitap('base', ID.sayim), MONEY = require(path.join(GAME, 'rgs', 'money.js')), bet = 0.1 * S;
+    const son = MONEY.format(MONEY.payout(bet, kb.payoutMultiplier), 'USD', { win: true });
+    // the bar's WIN counts to every cluster's running total: each of those ends exact (allowed in between)
+    const izinli = kb.events.filter(e => e.type === 'clusterWin').map(e => MONEY.format(MONEY.payout(bet, e.spinWin), 'USD', { win: true }));
+    yeni({ force: { base: ID.sayim }, defaultBetLevel: bet }); await ac({ hizli: null });
+    await izle(['bigwin-amount', 'bar-win-value']);
+    await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+    ok('sub-cent big win: the big-win card opens', await kadar(`${K}.durum().bekleyen === 'bigwin' && !document.querySelector('[data-ui="bigwin"]').classList.contains('is-counting')`, 60000), await durum().then(d => d.bekleyen));
+    await p.eval('window.__tut = false'); await bosta();
+    const iz = await izler();
+    sayimTesti('big-win card count to ' + son + ': 2 decimals mid-count, the exact amount at the end', iz['bigwin-amount'], son, 'USD');
+    sayimTesti('bar WIN count to ' + son + ': 2 decimals mid-count, every cluster total and the end exact', iz['bar-win-value'], son, 'USD', izinli);
+    hataYok();
+  },
+
+  async bonus() {
+    const b = kitap('base', ID.bonus), fs_ = b.events.filter(e => e.type === 'fsSpin').length, son = b.events.find(e => e.type === 'fsEnd');
+    yeni({ force: { base: ID.bonus } }); await ac();
+    await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+    ok('bonus trigger: the shell\'s bonus card opens and waits for the player', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 20000), await durum().then(d => d.bekleyen));
+    const tr = b.events.find(e => e.type === 'fsTrigger');
+    t('bonus card: name and spins from the game', [await metin('bonusintro-name'), await metin('bonusintro-spins-value')], ['Feeding Time', String(tr.spins)]);
+    const once = await sahne();
+    await p.eval('window.__tut = false');
+    ok('bonus runs in the bonus look (stage flag set after the transition)', await kadar('SahneOyun.durum.bonus === "feed"', 15000));
+    ok('bar is in bonus mode during the free spins', await kadar(`document.querySelector('[data-ui="root"]').classList.contains('is-bonus')`, 5000));
+    await bosta();
+    const o = await oyun(), d = await durum(), s = await sahne();
+    t('hooks: bonusStart, one fsSpin per free spin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
+    t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
+    t('two transitions (in and out); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, d.bonus], [2, null, null]);
+    t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
+    hataYok();
+    // a retrigger reaches the shell
+    const u = kitap('base', ID.uzun); mock.ayar({ force: { base: ID.uzun } }); await p.eval('window.__oyun.kanca.length = 0'); await spin();
+    const o2 = await oyun();
+    t('retrigger: the shell is told the added spins', [o2.kanca.includes('retrigger'), o2.son.retrigger.added], [true, u.events.find(e => e.type === 'retrigger' && e.add > 0).add]);
+    hataYok();
+  },
+
+  async dis() {
+    const b = kitap('base', ID.altin);
+    yeni({ force: { base: ID.altin } }); await ac(); await spin();
+    const d = await J('Sahne.test.durum().oyun.disler'), g = await J('SahneOyun.disler.map(x => [x.altinK, x.tac.visible, x.sayi.metin])');
+    t('a tooth at x10 or more is gold, under x10 ivory; the number is the tooth\'s value', g.map((x, c) => [x[0] === 1, x[2]]), sonDis(b).map(v => [v >= 10, 'x' + v]));
+    t('the teeth after the round = the engine\'s', d, sonDis(b));
+    mock.ayar({ force: { base: ID.kayip } }); await spin();
+    t('the next base spin brings every tooth back to ivory x1', await J('SahneOyun.disler.map(x => [x.altinK, x.tac.visible, x.sayi.metin])'), Array(7).fill([0, false, 'x1']));
+    hataYok();
+  },
+
+  async gizli() {
+    const b = kitap('mystery', ID.acik), jaws = b.events.filter(e => e.type === 'jawOpen');
+    yeni({ force: { mystery: ID.acik }, balance: 100000 * S }); await ac();
+    await p.eval(`${K}.ozellik('mystery')`); await kadar(`${K}.ui.isOpen('confirm')`, 4000); await tikla('confirm-ok'); await sleep(150);
+    await p.eval(`${K}.ui.closeAll()`);
+    p.eval(`${K}.spin()`);
+    ok('Open Wide: the jaw opens to 8 rows during the bonus', await kadar('Sahne.test.durum().oyun.satir === 8', 120000), await J('Sahne.test.durum().oyun.satir'));
+    const k = (await sahne()).oyun.kutu, f = (await oyun()).bolge.free;
+    ok('Open Wide: with 8 rows the chest still fits the free area above the bar', k.y >= f.y - 1 && k.y + k.h <= f.y + f.h + 1 && k.satir === 8, { kutu: k, free: f });
+    ok('Open Wide plays its own music (hidden)', (await sahne()).oyun.muzik === 'hidden');
+    await bosta(240000);
+    const o = await oyun(), s2 = (await sahne()).oyun;
+    t('Open Wide from Mystery: no Mystery card; 5 padlocks land, the bonus card names Open Wide; total card, final; the jaw closes to 6 rows', [o.kanca.includes('mystery'), o.son.bonusStart && o.son.bonusStart.kind, b.events[1].locks.length, o.son.bonusEnd.win, o.son.final.win, s2.satir, s2.sayac.cene >= jaws.length + 1],
+      [false, 'open', 5, b.events.find(e => e.type === 'fsEnd').win, b.payoutMultiplier, 6, true]);
+    t('balance after Open Wide = RGS', (await durum()).balance, 100000 * S - 300 * S + b.payoutMultiplier * S / 100);
+    hataYok();
+  },
+
+  // v0.2.0 (the owner, 28 Nov): no card row in Mystery. The buy spin shows the result: padlocks land, 2 on screen slow the
+  // columns still turning, 3/4/5+ start a bonus and the kit's bonus card names it. A blank result shows its natural 0-2 padlocks.
+  async mystery() {
+    const izle = `window.__myKart = 0; clearInterval(window.__myIz); window.__myIz = setInterval(() => { if (${K}.ui.isOpen('mystery') || document.querySelector('[data-ui="mystery-card"]')) window.__myKart++; }, 20)`;
+    const b = kitap('mystery', ID.bos), r0 = b.events.find(e => e.type === 'reveal');
+    yeni({ force: { mystery: ID.bos } }); await ac();
+    await p.eval(`${K}.ozellik('mystery')`); await kadar(`${K}.ui.isOpen('confirm')`, 4000); await tikla('confirm-ok'); await sleep(150); await p.eval(`${K}.ui.closeAll()`);
+    await p.eval(izle);
+    await spin();
+    const o = await oyun(), s = (await sahne()).oyun, ses = await J('SahneOyun.sesGunluk');
+    t('blank Mystery: the Mystery card never opens, hooks.mystery is never called, no bonus follows', [await J('window.__myKart'), o.kanca.includes('mystery'), o.kanca.includes('bonusStart')], [0, false, false]);
+    t('blank Mystery: padlocks counted on the board = the book\'s (a natural 2, not forced)', [s.sayac.kilit, r0.locks.length, r0.board.flat().filter(x => x === 'S').length], [[2], 2, 2]);
+    ok('blank Mystery: with 2 padlocks on screen the columns still turning slow down (anticipation)', (ses.anticipation || 0) > 0, ses.anticipation || 0);
+    t('balance after a blank Mystery = RGS', (await durum()).balance, 1000 * S - 300 * S + b.payoutMultiplier * S / 100);
+    // Mystery -> Gold Fillings: 4 padlocks land, the kit's bonus card says which bonus
+    const g = kitap('mystery', ID.myAltin), g0 = g.events.find(e => e.type === 'reveal');
+    yeni({ force: { mystery: ID.myAltin }, balance: 10000 * S }); await ac();
+    await p.eval(`${K}.ozellik('mystery')`); await kadar(`${K}.ui.isOpen('confirm')`, 4000); await tikla('confirm-ok'); await sleep(150); await p.eval(`${K}.ui.closeAll()`);
+    await p.eval(izle);
+    await spin();
+    const o2 = await oyun(), s2 = (await sahne()).oyun;
+    t('Mystery -> Gold Fillings: no Mystery card; 4 padlocks land; the bonus card names Gold Fillings', [await J('window.__myKart'), o2.kanca.includes('mystery'), s2.sayac.kilit[0], g0.locks.length, o2.son.bonusStart && o2.son.bonusStart.kind], [0, false, 4, 4, 'gold']);
+    t('balance after Mystery -> Gold Fillings = RGS', (await durum()).balance, 10000 * S - 300 * S + g.payoutMultiplier * S / 100);
+    hataYok();
+  },
+
+  async tac() {
+    const b = kitap('crown', ID.tac);
+    yeni({ force: { crown: ID.tac }, balance: 100000 * S }); await ac();
+    await p.eval(`${K}.ozellik('crown')`); await kadar(`${K}.ui.isOpen('confirm')`, 4000); await tikla('confirm-ok'); await sleep(150); await p.eval(`${K}.ui.closeAll()`);
+    await spin();
+    const o = await oyun(), so = (await sahne()).oyun;
+    t('Gold Crown: one play in mode "crown"; it pays; the crowns of x100+ teeth stand', [istek('/wallet/play').map(l => l.mode), o.son.final.win > 0, await J('SahneOyun.disler.map(x => x.tac.visible)')], [['crown'], true, sonDis(b).map(v => v >= 100)]);
+    t('balance after Gold Crown = RGS', (await durum()).balance, 100000 * S - 100 * S + b.payoutMultiplier * S / 100);
+    await p.eval(`${K}.ozellik('crown', false)`);
+    hataYok();
+  },
+
+  async skip() {
+    const b = kitap('base', ID.bonusBuyuk), son = b.events.find(e => e.type === 'fsEnd'), sonT = sonTahta(b);
+    yeni({ force: { base: ID.bonusBuyuk } }); await ac({ sahneHiz: 1 });
+    p.eval(`${K}.spin()`);
+    await kadar(`${K}.test.R && ${K}.test.R.fsSpins >= 2`, 40000);
+    await p.eval('window.__tut = true');
+    const t0 = Date.now(), r = await p.eval(`${K}.gec()`); await kadar(`${K}.durum().bekleyen === 'bonustotal'`, 6000); const ms = Date.now() - t0;
+    const o = await oyun();
+    ok('skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)', r === true && o.skip === 1 && ms < 3000 && o.kanca.filter(k => k === 'fsSpin').length < b.events.filter(e => e.type === 'fsSpin').length, { r, ms, fsSpin: o.kanca.filter(k => k === 'fsSpin').length });
+    t('skip: the total card shows the FULL bonus win', [o.son.bonusEnd.skipped, o.son.bonusEnd.win, await metin('bonustotal-amount')], [true, son.win, '$' + para(son.win * S / 100, true)]);
+    t('skip: the board shows the bonus\'s last board (tumbles applied) and its last teeth', [await p.eval('SahneOyun.tahta.tahta()'), await J('Sahne.test.durum().oyun.disler')], [sonT, son.teeth]);
+    await p.eval('window.__tut = false'); await bosta();
+    t('skip: the payout is not reduced', (await durum()).balance, 999 * S + b.payoutMultiplier * S / 100);
+    hataYok();
+  },
+
+  async slam() {
+    yeni({ force: { base: ID.kayip } }); await ac({ sahneHiz: 1 });
+    let t0 = Date.now(); await spin(); const tam = Date.now() - t0;
+    t0 = Date.now(); p.eval(`${K}.spin()`); await sleep(250); const r = await p.eval(`${K}.dur()`); await bosta(); const kisa = Date.now() - t0;
+    const o = await oyun();
+    ok('slam stop: the spin ends at once (the stage is told once)', o.slam === 1 && kisa < tam - 300, { tam, kisa, slam: o.slam, r });
+    t('after a slam the clock is back to normal', await J('[Sahne.saat.slamming, Sahne.saat.skipping]'), [false, false]);
+    hataYok();
+  },
+
+  async turbo() {
+    yeni({ force: { base: ID.kayip } }); await ac({ sahneHiz: 1 });
+    let t0 = Date.now(); await spin(); const normal = Date.now() - t0;
+    await tikla('bar-turbo'); await tikla('bar-turbo');
+    t0 = Date.now(); await spin(); const hizli = Date.now() - t0;
+    const o = await oyun();
+    ok('turbo: the stage is told the speed and the spin is shorter', o.hiz.some(h => h[1] === 2) && hizli < normal - 200, { normal, hizli, hiz: o.hiz.slice(-2) });
+    await p.eval(`localStorage.clear()`);
+    hataYok();
+  },
+
+  async otomatik() {
+    yeni({ force: { base: ID.kazanc } }); await ac();
+    await p.eval(`${K}.otomatik(3)`); await bosta();
+    t('autoplay: three spins, three play requests, then idle', [istek('/wallet/play').length, (await oyun()).rounds.length, (await durum()).auto], [3, 3, 0]);
+    hataYok();
+  },
+
+  async alim() {
+    const b = kitap('feed', E.katmanlar('feed')[0].taban + 7);
+    yeni({ force: { feed: b.id } }); await ac();
+    await tikla('bar-buy');
+    t('feature menu: the game\'s cards with prices = bet x cost', [await acik('buy'), await J(`[...document.querySelectorAll('[data-ui="buy-item"]')].map(e => e.dataset.id + ':' + e.dataset.kind)`), await metinler('buy-item-price')], [true, ['ante:toggle', 'crown:toggle', 'feed:buy', 'gold:buy', 'mystery:toggle'], ['$3.00', '$100.00', '$100.00', '$300.00', '$300.00']]);
+    await tiklaSec('[data-ui="buy-item"][data-id="feed"] [data-ui="buy-item-action"]');
+    t('confirmation before anything is bought', [await acik('confirm'), await metin('confirm-price'), istek('/wallet/play').length], [true, '$100.00', 0]);
+    await tikla('confirm-ok'); await sleep(200); await bosta();
+    const o = await oyun(), d = await durum();
+    t('bought bonus: one play in mode "feed" at the base bet, played on the stage', [istek('/wallet/play').map(l => l.mode + ':' + l.amount), o.rounds.map(r => r.mode), o.kanca.includes('bonusStart')], [['feed:' + S], ['feed'], true]);
+    t('bought bonus: balance = 1000 - 100 + payout', d.balance, 900 * S + b.payoutMultiplier * S / 100);
+    hataYok();
+  },
+
+  async ante() {
+    yeni({ force: { ante: E.katmanlar('ante')[0].taban + 3, base: ID.kayip } }); await ac();
+    await tikla('bar-buy'); await tiklaSec('[data-ui="buy-item"][data-id="ante"] [data-ui="buy-item-action"]'); await tikla('confirm-ok'); await sleep(150);
+    t('Ante switched on: it stays on and nothing is played yet', [(await durum()).feature, istek('/wallet/play').length], ['ante', 0]);
+    await p.eval(`${K}.ui.closeAll()`); await spin(); await spin();
+    t('every spin is played in mode "ante" without asking again', istek('/wallet/play').map(l => l.mode), ['ante', 'ante']);
+    await tikla('bar-buy'); await sleep(100); await spin();
+    t('one tap switches it off; the next spin is a base spin', [(await durum()).feature, istek('/wallet/play').map(l => l.mode).pop()], [null, 'base']);
+    hataYok();
+  },
+
+  async replay() {
+    const b = kitap('base', ID.kazanc);
+    yeni(); await ac({ replay: 'true', game: AYAR.slug, version: '1', mode: 'base', event: ID.kazanc, amount: 2 * S, currency: 'USD', sessionID: null });
+    t('replay: the card is up before anything plays; six rows', [await acik('replay'), (await oyun()).rounds.length, await J(`[...document.querySelectorAll('[data-ui="replay-row"]')].map(e => e.dataset.row)`)], [true, 0, ['mode', 'bet', 'cost', 'real', 'pm', 'win']]);
+    await tikla('replay-start'); await kadar(`${K}.durum().rounds === 1 && ${K}.ui.isOpen('replay')`, 30000);
+    const o = await oyun();
+    t('replay: the recorded round is played on the stage, no wallet call', [o.rounds.map(r => r.pm), istek('/wallet/play').length, istek('/wallet/authenticate').length, await p.eval('SahneOyun.tahta.tahta()')], [[b.payoutMultiplier], 0, 0, sonTahta(b)]);
+    hataYok();
+  },
+
+  async social() {
+    yeni({ force: { base: ID.kazanc } }); await ac({ social: 'true' });
+    await spin(); await tikla('bar-buy');
+    const ad = await metinler('buy-item-name');
+    t('social mode: the game\'s social names are used and the shell finds no restricted word in the game\'s texts', [ad[0], await J(`${K}.test.uyarilar`)], ['Extra Bait', []]);
+    hataYok();
+  },
+
+  async buyuk() {
+    const b = kitap('base', ID.buyuk);
+    // hizli=0 here: in fast mode the shell's own card waits take no time, so the card would open and close in one frame
+    yeni({ force: { base: ID.buyuk } }); await ac({ hizli: 0 });
+    await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+    ok('big win: the shell\'s card opens for a ' + b.payoutMultiplier / 100 + 'x round', await kadar(`${K}.ui.isOpen('bigwin')`, 20000));
+    const s = await sahne();
+    ok('big win: the stage celebrates behind the card (rays + coin fountain running)', s.oyun.kutlama === true && s.oyun.sayac.kutlama === 1, s.oyun.sayac);
+    await p.eval('window.__tut = false'); await bosta(); await sleep(300);
+    const s2 = await sahne(), d = await durum();
+    t('big win: the celebration ends with the card; the amount is the RGS\'s', [s2.oyun.kutlama, d.balance, await metin('bar-win-value')], [false, 999 * S + b.payoutMultiplier * S / 100, '$' + para(b.payoutMultiplier * S / 100, true)]);
+    hataYok();
+  },
+
+  async maks() {
+    yeni({ force: { gold: ID.maks }, balance: 100000 * S }); await ac();
+    await tikla('bar-buy'); await tiklaSec('[data-ui="buy-item"][data-id="gold"] [data-ui="buy-item-action"]'); await tikla('confirm-ok'); await sleep(200); await bosta();
+    const o = await oyun(), d = await durum();
+    t('max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap', [o.kanca.includes('wincap'), o.son.bonusEnd.capped, o.son.final.win, d.balance], [true, true, E.WINCAP, 100000 * S - 300 * S + E.WINCAP * S / 100]);
+    hataYok();
+  },
+
+  async boyut() {
+    yeni({ force: { base: ID.kazanc } }); await ac();
+    for (const [w, h] of [[390, 844], [400, 225], [1920, 1080], [1280, 720]]) {
+      // a size that did not take fails here (it used to be measured at the previous size and pass: BG6, 26 Nov)
+      const tuttu = (await p.size(w, h, false)) !== false && await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(350);
+      ok(w + 'x' + h + ': the window size took effect', tuttu && await p.eval(`innerWidth === ${w} && innerHeight === ${h}`), await J('[innerWidth, innerHeight]'));
+      const o = await oyun(), k = (await sahne()).oyun.kutu, f = o.bolge.free, y = await J('Sahne.yerlesim');
+      ok(w + 'x' + h + ': the composition follows the free area; nothing scrolls', k.x >= f.x - 1 && k.y >= f.y - 1 && k.x + k.w <= f.x + f.w + 1 && k.y + k.h <= f.y + f.h + 1 && await p.eval('document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight'), { layout: y.layout, hucre: Math.round(k.hucre), kutu: [k.x, k.y, k.w, k.h].map(Math.round), free: [f.x, f.y, f.w, f.h].map(Math.round) });
+    }
+    await spin();
+    ok('a spin still plays after the resizes', (await oyun()).rounds.length === 1);
+    hataYok();
+  },
+
+  async hata() {
+    const b = kitap('base', ID.kazanc);
+    yeni({ force: { base: ID.kazanc } }); await ac({ patla: 1 });
+    await spin();
+    const d = await durum();
+    t('the stage breaks mid-round: the round is still closed at the RGS and paid', [d.fatal || null, istek('/wallet/end-round').length, d.balance], [null, 1, 999 * S + b.payoutMultiplier * S / 100]);
+    p.errors.length = 0;
+    yeni({ failPlay: 'ERR_IPB', force: { base: ID.kazanc } }); await ac(); await spin();
+    t('a refused play is not sent again and nothing is played', [istek('/wallet/play').length, (await oyun()).rounds.length], [1, 0]);
+    p.errors.length = 0;
+  },
+
+  async temizlik() {
+    yeni({ force: { base: ID.bonus } }); await ac();
+    await spin(); mock.ayar({ force: { base: ID.kazanc } }); for (let i = 0; i < 5; i++) await spin();
+    await sleep(500);
+    const s = await sahne(), e = await J('Sahne.Efekt.durum()'), u = await p.eval('Sahne.Kukla.uyanikSayisi()');
+    // the vault's dust motes in the moonbeam are an ambient emitter (always about 10 alive): the bound is that, not 0; awake = 42 symbols + the chest
+    ok('after six rounds: only the ambient dust is alive (no round particle left), awake actors bounded (42 symbols + the chest)', e.parcacik <= 20 && u <= 44, { parcacik: e.parcacik, etkin: e.etkin, uyanik: u });
+    ok('stage timing: frames arrive (median frame under 50 ms in the headless browser)', s.istatistik.kare > 5 && s.istatistik.ort < 50, s.istatistik);
+    hataYok();
+  },
+};
+
+(async () => {
+  const sec = A._.length ? A._ : Object.keys(GRUPLAR), bas = Date.now();
+  for (const g of sec) if (!GRUPLAR[g]) { console.error('unknown group ' + g + ' (' + Object.keys(GRUPLAR).join(' ') + ')'); process.exit(2); }
+  tmpOn();
+  let code = 0;
+  try {
+    mock = await mockBaslat({ port: PORT });
+    p = await cdp().open({ width: 1280, height: 720 });
+    for (const g of sec) {
+      G = g;
+      try { if (g !== 'kurulum') { await p.size(1280, 720, false); } await GRUPLAR[g](); }
+      catch (e) { ok('group ran to the end', false, String(e && e.message || e).split('\n')[0] + ' | ' + p.errors.slice(0, 3).join(' | ')); }
+    }
+  } catch (e) { console.error('checks stopped: ' + (e && e.stack || e)); code = 2; }
+  finally { if (p) await p.close().catch(() => {}); if (mock) await mock.kapat(); tmpOff(); }
+  const n = Object.keys(sonuc).length, tam = !A._.length;
+  const meta = { stage: 'real', marka: AYAR.marka, tarih: new Date().toISOString(), sure: Math.round((Date.now() - bas) / 1000), tam, gruplar: sec, sayi: n, kalan, hiz: HIZ };
+  // a partial run never replaces the record of a full run (the release gate reads the full one)
+  const hedef = path.join(QA, 'checks', tam ? 'checks.json' : 'checks-kismi.json');
+  yaz(hedef, Object.assign({ _meta: meta }, sonuc));
+  // the files the game loaded during a full run: tools/package-release.py ships only these (and what they name), never an unused asset
+  if (tam && mock && mock.sunulan) yaz(path.join(QA, 'checks', 'sunulan.json'), [...mock.sunulan].sort());
+  yaz(path.join(QA, 'checks', tam ? 'ozet.txt' : 'ozet-kismi.txt'), `checks  ${meta.tarih}  brand ${meta.marka}  ${tam ? 'full run' : 'groups: ' + sec.join(' ')}\n${n} checks, ${kalan} failed, ${meta.sure} s\n\n` + Object.entries(sonuc).filter(([, v]) => !v.pass).map(([k, v]) => 'FAIL ' + k + '  ' + v.note).join('\n') + '\n');
+  console.log(`\n${n} checks, ${kalan} failed (${meta.sure} s)  ${hedef}`);
+  process.exit(code || (kalan ? 1 : 0));
+})();

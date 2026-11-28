@@ -1,0 +1,8 @@
+[sira] BG7-ses-master5: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+spin_start                0.62  1  -16.8 -16.0  -3.20   -2.5   0.7   0.3  61 ms before the hit cut
+spin_start_2              0.42  1  -16.0 -16.0  -7.06   -6.0   0.0   0.1  
+spin_start_3              0.29  1  -16.3 -16.0  -2.06   -1.6   0.0   0.0  262 ms before the hit cut; limited 1.0 dB
+326 files: mp3 1740 KB, webm 1401 KB; rejected so far 109
+manifest: 62 events (62 with files or alias), 326 files, 2 music tracks
+takes short: spin_start 3/4, col_stop 4/5, tumble_fall 3/4, land_high 3/4, cluster_mark 3/4, win_low_1 3/4, stick 4/5, count_tick 3/4, ball_hit 3/4, bonus_wipe 1/2

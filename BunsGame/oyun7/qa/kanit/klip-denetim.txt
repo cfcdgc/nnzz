@@ -1,0 +1,175 @@
+== SYMBOLS (H1, H2, H3, H4, L1, L2, L3, L4, L5, N, S, W)
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+H1.land                 0.4   0       0       0       0       0.224   0      11.429 yes yes yes 0     
+H1.idle                 3.6   0       0       0       0       0       0      0      -   -   -   0     
+H1.win                  1.3   0       0       0       0       0.588   0      9.034  yes yes yes 0     
+H1.pop                  0.3   0       0       0       0       0.384   0      5.739  yes yes -   27.087
+H1.dim                  0.2   0       0       0       0       0.022   0      0.983  -   yes yes 3.299 
+H2.land                 0.5   0       0       0       0       0.285   0      9.118  yes yes yes 0     
+H2.idle                 3.4   0       0       0       0       0.122   0      2.175  yes yes yes 0     
+H2.win                  1.3   0       0       0       0       0.794   0      11.934 yes yes yes 0     
+H2.pop                  0.3   0       0       0       0       0.357   0      5.122  -   yes -   24.932
+H2.dim                  0.2   0       0       0       0       0.021   0      0.892  -   yes yes 3.098 
+H3.land                 0.5   0       0       0       0       0.292   100    6.963  -   yes yes 0     body,hat
+H3.idle                 3.2   0       0       0       6.999   0.092   100    2.005  -   yes yes 0     body,hat
+H3.win                  1.24  0       0       0       13.986  1.093   100    8.302  yes yes yes 0     body,hat
+H3.pop                  0.3   0       0       0       0       0.806   0      5.75   yes yes -   23.437
+H3.dim                  0.2   0       0       0       0       0.044   0      0.953  -   yes -   3.259 
+H4.land                 0.46  0       0       0       0       0.323   0      17.205 yes yes yes 0     
+H4.idle                 3.8   0       0       0       0       0.08    0      1.793  -   yes yes 0     
+H4.win                  1.24  0       0       0       0       0.555   0      8.769  yes yes yes 0     
+H4.pop                  0.3   0       0       0       0       0.358   0      5.632  yes yes -   24.219
+H4.dim                  0.2   0       0       0       0       0.019   0      0.946  -   yes -   3.068 
+L1.land                 0.4   0       0       0       0       0.366   0      9.337  yes yes -   0     
+L1.idle                 3.2   0       0       0       0       0.016   100    0.099  -   -   -   0     
+L1.win                  1.1   0       0       0       0       1.071   55     11.87  yes yes yes 0     glyph
+L1.pop                  0.3   0       0       0       0       0.36    0      5.289  yes yes -   24.795
+L1.dim                  0.2   0       0       0       0       0.021   0      0.912  -   yes -   3.114 
+L2.land                 0.44  0       0       0       0       0.277   100    7.274  yes yes yes 0.022 glyph
+L2.idle                 3.6   0       0       0       0       0.034   100    0.316  -   yes yes 0     glyph
+L2.win                  1.2   0       0       0       0       0.448   0      7.262  yes yes yes 0     
+L2.pop                  0.3   0       0       0       0       0.361   0      5.548  yes yes -   24.629
+L2.dim                  0.2   0       0       0       0       0.02    0      0.94   -   yes yes 3.101 
+L3.land                 0.42  0       0       0       0       0.172   30     8.446  yes yes yes 0.003 glyph
+L3.idle                 3     0       0       0       0       0.019   100    0.173  -   -   -   0     
+L3.win                  1     0       0       0       0       0.537   15     7.198  yes yes yes 0     glyph
+L3.pop                  0.3   0       0       0       0       0.365   0      5.568  yes yes -   25.081
+L3.dim                  0.2   0       0       0       0       0.02    0      0.946  -   yes -   3.137 
+L4.land                 0.42  0       0       3.353   3.353   0.156   70     4.335  yes yes -   0.007 glyph
+L4.idle                 4     0       0       1.4     1.4     0.045   100    0.205  -   yes yes 0     glyph
+L4.win                  1.14  0       0       5.639   5.639   0.271   86     4.187  yes yes yes 0     glyph
+L4.pop                  0.3   0       0       0       0       0.373   0      5.604  yes yes -   26.018
+L4.dim                  0.2   0       0       0       0       0.021   0      0.959  -   yes yes 3.212 
+L5.land                 0.34  0       0       0       0       0.248   0      12.576 yes yes yes 0     
+L5.idle                 2.8   0       0       0       0       0.037   0      0.415  -   yes yes 0     
+L5.win                  1.26  0       0       0       0       0.774   0      10.77  yes yes yes 0     
+L5.pop                  0.3   0       0       0       0       0.373   0      5.604  yes yes -   26.018
+L5.dim                  0.2   0       0       0       0       0.021   0      0.959  -   yes yes 3.212 
+N.land                  0.46  0       0       0       0       0.118   100    4.421  -   yes yes 0     body
+N.idle                  3.6   0       0       0       0       0       0      0      -   -   -   0     
+N.anticipate            0.6   0       0       0       0       0.065   100    0.492  -   yes -   0     body
+N.win                   1.3   0       0       0       0       0.859   25     15.926 yes yes yes 0     body
+N.pop                   0.3   0       0       0       0       0.368   0      5.451  yes yes -   25.578
+N.dim                   0.2   0       0       0       0       0.021   0      0.938  -   yes yes 3.177 
+S.land                  0.52  0       0       0       2.964   0.826   19     14.743 yes yes yes 0.006 sign,ribbon
+S.idle                  4.8   0       0       0       0       0.043   100    0.033  -   -   -   0     sign
+S.anticipate            0.56  0       0       0       1.6     0.087   100    0.314  -   yes -   0     sign,ribbon
+S.win                   1.4   0       0       0       4.475   0.821   77     4.716  yes yes yes 0     sign,ribbon
+S.pop                   0.3   0       0       0       0       0.696   0      5.408  -   yes -   23.897
+S.dim                   0.2   0       0       0       0       0.041   0      0.935  -   yes yes 3.022 
+W.land                  0.46  0       0       0       5       0.39    71     4.587  yes yes yes 0     chip,shades,ribbon
+W.idle                  4.4   0       0       0       2.999   0.046   100    0.693  -   yes yes 0     shades
+W.anticipate            0.6   0       0       0       2       0.132   100    0.448  -   yes -   0     chip,shades,ribbon
+W.win                   1.3   0       0       0       13.481  1.493   42     9.223  yes yes yes 0     chip,shades,ribbon
+W.pop                   0.3   0       0       0       0       0.961   0      5.844  yes yes -   21.231
+W.dim                   0.2   0       0       0       0       0.055   0      0.998  -   yes yes 2.744 
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+similarity of "win" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        L1        L2        L3        L4        L5        N         S         W         
+H1          1.00      0.81      0.01      0.76      0.24      0.53      0.09      0.33      0.50      0.50      0.23      0.46      
+H2          0.81      1.00      0.01      0.72      0.22      0.55      0.18      0.41      0.55      0.25      0.17      0.62      
+H3          0.01      0.01      1.00      0.01      0.11      0.00      0.10      0.45      0.01      0.01      0.53      0.10      
+H4          0.76      0.71      0.00      1.00      0.25      0.68      0.16      0.41      0.51      0.62      0.09      0.47      
+L1          0.24      0.22      0.11      0.25      1.00      0.22      0.03      0.00      0.28      0.23      0.00      0.00      
+L2          0.53      0.54      0.00      0.66      0.22      1.00      0.17      0.47      0.56      0.01      0.01      0.38      
+L3          0.09      0.18      0.10      0.16      0.03      0.17      1.00      0.06      0.22      0.06      0.05      0.04      
+L4          0.33      0.41      0.45      0.41      0.00      0.47      0.05      1.00      0.29      0.24      0.52      0.48      
+L5          0.50      0.55      0.01      0.53      0.28      0.56      0.22      0.29      1.00      0.52      0.16      0.40      
+N           0.50      0.25      0.01      0.62      0.23      0.01      0.06      0.24      0.52      1.00      0.15      0.14      
+S           0.23      0.17      0.53      0.09      0.00      0.01      0.05      0.53      0.16      0.15      1.00      0.37      
+W           0.46      0.62      0.10      0.48      0.00      0.38      0.04      0.48      0.40      0.15      0.37      1.00      
+
+similarity of "land" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        L1        L2        L3        L4        L5        N         S         W         
+H1          1.00      0.31      0.01      0.31      0.01      0.01      0.37      0.32      0.88      0.01      0.39      0.00      
+H2          0.29      1.00      0.02      0.93      0.53      0.01      0.68      0.48      0.43      0.02      0.67      0.10      
+H3          0.01      0.02      1.00      0.02      0.01      0.00      0.00      0.48      0.02      0.00      0.04      0.02      
+H4          0.27      0.93      0.02      1.00      0.48      0.02      0.71      0.48      0.42      0.03      0.64      0.03      
+L1          0.01      0.55      0.01      0.51      1.00      0.01      0.57      0.42      0.45      0.01      0.72      0.18      
+L2          0.01      0.01      0.00      0.02      0.01      1.00      0.00      0.08      0.01      0.65      0.11      0.74      
+L3          0.36      0.68      0.00      0.71      0.55      0.00      1.00      0.50      0.58      0.00      0.68      0.02      
+L4          0.30      0.49      0.40      0.50      0.42      0.08      0.51      1.00      0.48      0.07      0.67      0.03      
+L5          0.86      0.42      0.02      0.43      0.45      0.01      0.58      0.50      1.00      0.02      0.75      0.01      
+N           0.01      0.02      0.00      0.03      0.01      0.65      0.00      0.07      0.02      1.00      0.07      0.70      
+S           0.37      0.68      0.01      0.64      0.72      0.12      0.69      0.68      0.73      0.07      1.00      0.04      
+W           0.00      0.09      0.01      0.03      0.18      0.74      0.00      0.04      0.01      0.68      0.04      1.00      
+
+PASS: no violations
+
+warnings (2):
+  - land: H1 and L5 move alike (0.878 > 0.85)
+  - land: H2 and H4 move alike (0.929 > 0.85)
+
+== PUPPETS (maskot)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+maskot.bosta_0          8     2.42    0       13      42.625  0.731   100    1.393  -   yes yes 0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.bosta_1          8     1.347   0       7.144   23.125  0.731   100    1.393  -   yes yes 0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.bosta_2          8     0.17    0       0.9     13      0.731   100    1.393  -   -   -   0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.f_gozluk         0.7   0       0       0       0       0.037   100    0.288  -   -   -   0     
+maskot.f_anten          0.5   0       0       0       19.947  0.07    100    1.441  -   -   -   0     antL,antR
+maskot.f_madalya        0.9   0       0       0       15.986  0.079   100    0.808  yes -   -   0     medal
+maskot.spin_0           0.8   2.59    0       13      40.096  1.756   75     2.781  -   yes yes 10.611torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.spin_1           0.8   1.535   0       6.5     21.021  1.801   73     2.712  -   yes yes 5.335 torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.spin_2           0.8   0.965   0       4.475   20.139  1.837   71     2.675  yes yes yes 0.163 torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.yakala_0         0.5   2.56    0       12.399  44.568  0.496   123    1.773  -   yes yes 10.599torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,antL,antR
+maskot.yakala_1         0.5   1.502   0       6.536   24.596  0.534   113    1.829  -   yes yes 5.322 torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,antL,antR
+maskot.yakala_2         0.5   0.514   0       2.469   8.828   0.582   104    1.868  -   -   -   0.08  torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.buyu_0           0.72  2.301   0       15.486  38.333  2.067   100    4.941  -   yes -   10.623torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.buyu_1           0.72  2.023   0       8.986   26.295  2.119   100    5.203  -   yes -   5.348 torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.buyu_2           0.72  3.473   0       7       26.522  2.167   100    5.414  -   yes yes 0.102 torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.gec_1            0.8   2.278   0       8.986   38      2.182   100    4.941  -   yes yes 5.32  torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.gec_2            0.8   2.475   0       3.768   25.264  2.222   100    5.203  -   yes yes 0.119 torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.it_0             1.1   4.634   0       20.384  61.05   3.422   102    5.972  -   yes yes 10.591torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.it_1             1.1   3.695   0       11.887  41.097  3.517   102    6.197  -   yes yes 5.314 torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.it_2             1.1   2.897   0       8.586   28.617  3.626   100    6.391  -   yes yes 0.19  torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.kayip_0          1.2   2.278   0       13      41.46   1.171   100    1.44   -   yes -   10.647torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.kayip_1          1.2   1.189   0       6.5     27.985  1.256   100    1.446  -   yes yes 5.392 torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.kayip_2          1.2   0.871   0       3.609   30.244  1.256   100    1.452  -   yes yes 0.353 torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.kayip_b_0        1.1   2.743   0       17.977  58.38   1.664   85     9.45   -   yes yes 10.567torso,legNearU,legNearL,chain,head,medal,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.kayip_b_1        1.1   1.705   0       14.944  58.38   1.71    83     9.45   -   yes yes 5.296 torso,legNearU,legNearL,chain,head,medal,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.kayip_b_2        1.1   0.593   0       3.023   58.38   1.758   81     9.45   -   yes yes 0.381 torso,legNearU,legNearL,chain,head,medal,mouth,glasses,browL,browR,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.bekle_0          0.6   3.28    0       19.518  77.876  0.304   123    0.996  -   yes -   0     legNearL,browL,browR,handNear,armFarL,handFar,antL,antR
+maskot.bekle_1          0.6   2.31    0       13.073  58.634  0.3     126    0.996  -   yes -   0     legNearL,head,browL,browR,handNear,armFarL,handFar,antL,antR
+maskot.bekle_2          0.6   1.224   0       6.638   40.161  0.299   127    0.996  -   yes -   0     legNearL,head,browL,browR,handNear,armFarL,handFar,antL,antR
+maskot.kazanc_0         0.95  2.478   0       13.639  55.874  2.017   73     5.845  -   yes yes 10.63 head,mouth,glasses,browL,browR,armNearU,armNearL,handNear,antL,antR
+maskot.kazanc_1         0.95  1.411   0       6.828   36.342  2.097   69     6.011  -   yes yes 5.351 head,mouth,glasses,browL,browR,armNearU,armNearL,handNear,antL,antR
+maskot.kazanc_2         0.95  0.306   0       0.8     37.885  2.178   66     6.179  yes yes yes 0.128 head,mouth,glasses,browL,browR,armNearU,armNearL,handNear,antL,antR
+maskot.buyuk_0          1.9   2.368   0       13.663  77.384  8.606   59     7.705  -   yes yes 10.612torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.buyuk_1          1.9   1.29    0       8.983   90.454  8.958   57     7.657  -   yes yes 5.326 torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.buyuk_2          1.9   1.813   0       8.533   104.267 9.236   56     7.733  yes yes yes 0.082 torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.bonus_0          2.1   2.328   0       14.016  64.494  10.866  60     13.851 -   yes yes 10.636legFarL,torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.bonus_1          2.1   1.896   0       9.304   65.653  11.258  59     14.926 -   yes yes 5.362 legFarL,torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.bonus_2          2.1   1.619   0       9.718   79.804  11.573  58     16.151 yes yes yes 0.205 legFarL,torso,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.gece_0           1.11  1.789   0       9.803   40.501  1.67    83     1.715  -   yes -   0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarL,handFar,antL,antR
+maskot.gece_1           1.11  0.652   0       3.436   28.258  1.71    81     1.716  -   yes -   0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarL,handFar,antL,antR
+maskot.gece_2           1.11  0.858   0       4       27.797  1.748   80     1.715  -   yes -   0     legNearL,head,mouth,glasses,browL,browR,armNearL,handNear,armFarL,handFar,antL,antR
+maskot.suite_0          3.2   1.481   0       7.264   32.792  0.59    100    0.955  -   yes yes 0     head,glasses,browL,browR,armNearL,handNear,handFar,antL,antR
+maskot.suite_1          3.2   0.291   0       2.664   31.447  0.615   100    0.954  -   yes yes 0     head,mouth,glasses,browL,browR,armNearL,handNear,handFar,antL,antR
+maskot.suite_2          3.2   1.197   0       6       49.688  0.613   100    0.951  -   yes yes 0     head,mouth,glasses,browL,browR,armNearL,handNear,handFar,antL,antR
+maskot.altin_0          0.9   2.669   0       15.309  48.641  2.32    42     2.477  -   yes yes 0     torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.altin_1          0.9   1.623   0       8.63    30.507  2.422   41     2.583  -   yes yes 0     torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.altin_2          0.9   0.551   0       2       25.063  2.527   39     2.674  -   yes yes 0     torso,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,antL,antR
+maskot.yenile_0         1.4   3.594   0       20.196  71.829  6.396   82     12.273 -   yes yes 10.579torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.yenile_1         1.4   3.384   0       19.527  67.787  6.787   84     12.643 yes yes yes 10.573torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.yenile_2         1.4   3.273   0       19.031  66.538  7.309   86     12.869 yes yes yes 10.569torso,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.dokun_0          0.9   2.278   0       13.251  38.645  0.803   51     2.533  -   yes yes 10.629head,glasses,browL,browR,antL,antR
+maskot.dokun_1          0.9   1.189   0       6.629   19.022  0.867   50     2.672  -   yes yes 5.35  head,glasses,browL,browR,antL,antR
+maskot.dokun_2          0.9   0       0       0.314   15.036  0.918   47     2.709  -   yes yes 0.125 head,glasses,browL,browR,antL,antR
+maskot.iterek_0         0.72  3.694   0       18.2    119.208 1.64    100    1.597  -   yes -   0     legFarU,legFarL,torso,legNearU,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.iterek_1         0.72  3.694   0       18.2    119.208 1.64    100    1.609  -   yes -   0     legFarU,legFarL,torso,legNearU,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+maskot.iterek_2         0.72  3.694   0       18.2    119.208 1.632   100    1.612  -   yes -   0     legFarU,legFarL,torso,legNearU,legNearL,midNear,chain,head,medal,mouth,glasses,browL,browR,armNearU,armNearL,handNear,armFarU,armFarL,handFar,midFar,antL,antR
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+
+warnings (8):
+  - maskot.buyuk_1: bounding box leans 8.427 % to one side (a part reaches out)
+  - maskot.buyuk_2: bounding box leans 14.103 % to one side (a part reaches out)
+  - maskot.bonus_1: bounding box leans 8.193 % to one side (a part reaches out)
+  - maskot.bonus_2: bounding box leans 14.217 % to one side (a part reaches out)
+  - maskot.yenile_2: bounding box leans 11.082 % to one side (a part reaches out)
+  - maskot.iterek_0: bounding box leans 12.453 % to one side (a part reaches out)
+  - maskot.iterek_1: bounding box leans 12.953 % to one side (a part reaches out)
+  - maskot.iterek_2: bounding box leans 13.68 % to one side (a part reaches out)
+states of maskot: bosta_0 (base) p0, bosta_1 (held) p1, bosta_2 (held) p1, spin_0 p1, spin_1 p1, spin_2 p1, yakala_0 p1, yakala_1 p1, yakala_2 p1, buyu_0 p1, buyu_1 p1, buyu_2 p1, gec_1 p1, gec_2 p1, it_0 p1, it_1 p1, it_2 p1, kayip_0 p1, kayip_1 p1, kayip_2 p1, kayip_b_0 p1, kayip_b_1 p1, kayip_b_2 p1, bekle_0 (held) p1, bekle_1 (held) p1, bekle_2 (held) p1, kazanc_0 p1, kazanc_1 p1, kazanc_2 p1, buyuk_0 p2, buyuk_1 p2, buyuk_2 p2, bonus_0 p3, bonus_1 p3, bonus_2 p3, gece_0 (held) p1, gece_1 (held) p1, gece_2 (held) p1, suite_0 (held) p1, suite_1 (held) p1, suite_2 (held) p1, altin_0 (held) p1, altin_1 (held) p1, altin_2 (held) p1, yenile_0 p1, yenile_1 p1, yenile_2 p1, dokun_0 p1, dokun_1 p1, dokun_2 p1, iterek_0 (held) p1, iterek_1 (held) p1, iterek_2 (held) p1

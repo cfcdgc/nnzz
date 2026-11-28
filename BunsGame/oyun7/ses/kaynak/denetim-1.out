@@ -1,0 +1,31 @@
+[sira] BG7-ses-denetim: waiting for a free slot (0 s)
+[sira] BG7-ses-denetim: running
+SES DENETIMI  ses: KIRMIZI   olay 62, dosya 334, kirmizi 1, sari 25, mp3 2679 KB, webm 2252 KB
+  [KIRMIZI] pebble_kick: çekimler arası seviye farkı 6.3 dB
+  [SARI   ] spin_start / spin_start_4.webm: sonda 526 ms sessizlik
+  [SARI   ] spin_start / spin_start_4.mp3: sonda 532 ms sessizlik
+  [SARI   ] spin_start: çekimlerin vuruş sayısı farklı: 3/2/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] col_stop: çekimler arası seviye farkı 3.8 dB
+  [SARI   ] tumble_fall: çekimlerin vuruş sayısı farklı: 4/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] land_high / land_high_3.webm: seviye -24.0 dB, rol hedefi -19 (-5.0 dB)
+  [SARI   ] land_high / land_high_3.mp3: seviye -23.1 dB, rol hedefi -19 (-4.1 dB)
+  [SARI   ] land_high: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] land_wild: çekimlerin vuruş sayısı farklı: 3/5/6 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] win_bankroll / win_bankroll_2.webm: gövde zayıf: 150-300 Hz payı %2.8 (hedef >= %4)
+  [SARI   ] win_bankroll / win_bankroll_2.mp3: gövde zayıf: 150-300 Hz payı %3.4 (hedef >= %4)
+  [SARI   ] nugget_stick: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] ball_roll_s: çekimler arası seviye farkı 3.8 dB
+  [SARI   ] ball_roll_m: çekimlerin vuruş sayısı farklı: 3/4/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] ball_new: çekim süreleri çok farklı: 0.26 - 0.86 sn (aynı olay gibi durmayabilir)
+  [SARI   ] neon_ping / neon_ping.webm: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping.mp3: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_2.webm: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_2.mp3: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_3.webm: saf ton: enerjinin %97'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_3.mp3: saf ton: enerjinin %97'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_4.webm: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] neon_ping / neon_ping_4.mp3: saf ton: enerjinin %100'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] pebble_kick / pebble_kick_3.webm: seviye -25.3 dB, rol hedefi -19 (-6.3 dB)
+  [SARI   ] pebble_kick / pebble_kick_3.mp3: seviye -25.3 dB, rol hedefi -19 (-6.3 dB)
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

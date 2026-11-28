@@ -1,0 +1,539 @@
+{
+  "game": "underdog",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-11-25T22:15:29.465Z",
+  "targetRtp": 0.9622,
+  "wincap": 10000,
+  "scale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.5281,
+      "hitOneIn": 1.89,
+      "maxWin": 10000,
+      "maxWinOneIn": 4847316,
+      "tilt": -0.00811,
+      "naturalRtp": 97.895,
+      "rounds": 600025,
+      "seconds": 271.7,
+      "strata": [
+        {
+          "key": "none",
+          "p": 0.9962416210937501,
+          "oneIn": 1,
+          "sims": 500000,
+          "searched": 500000,
+          "maxWins": 0,
+          "maxWinsKept": 0,
+          "maxWinProbInStratum": 0
+        },
+        {
+          "key": "dinner",
+          "p": 0.00360966796875,
+          "oneIn": 277.03,
+          "sims": 60000,
+          "searched": 616501,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.000032441147702923436
+        },
+        {
+          "key": "frenzy",
+          "p": 0.00014633789062499998,
+          "oneIn": 6833.5,
+          "sims": 25000,
+          "searched": 40059,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.0004992635862103397
+        },
+        {
+          "key": "leash",
+          "p": 0.0000023730468749999994,
+          "oneIn": 421399.18,
+          "sims": 15000,
+          "searched": 15000,
+          "maxWins": 102,
+          "maxWinsKept": 102,
+          "maxWinProbInStratum": 0.0068
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "oneIn": 277.03,
+          "meanWinX": 92.8729,
+          "meanSpins": 8.1285,
+          "meanEndTagSum": 31.03
+        },
+        "frenzy": {
+          "oneIn": 6833.5,
+          "meanWinX": 288.4285,
+          "meanSpins": 8.1204,
+          "meanEndTagSum": 58.54
+        },
+        "leash": {
+          "oneIn": 421399.16,
+          "meanWinX": 1961.9936,
+          "meanSpins": 10.1497,
+          "meanEndTagSum": 22.11
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 857.7,
+        "multShareOfWin": 0.98,
+        "shareWithMultAtLeast50": 0.5423
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 10.55,
+        "boneSpinsThatPaid": 0.7397,
+        "bone250SeenOneIn": 5276,
+        "winAtMult250OneIn": 4110
+      },
+      "winAtLeastOneIn": {
+        "x20": 195.1,
+        "x50": 433.7,
+        "x100": 857.7,
+        "x500": 6094.8,
+        "x1000": 15311.7
+      },
+      "risk": {
+        "stdDevBet": 21.35,
+        "stdDevPerCost": 21.35,
+        "pAtLeast5000x": 0.000002317,
+        "pAtLeast10000x": 2.063e-7,
+        "pAtLeast100xCost": 0.001166,
+        "etlOver40xCost": 0.4887,
+        "cvar1pctBet": 61.8,
+        "cvar1pctPerCost": 61.78
+      }
+    },
+    "ante": {
+      "cost": 3,
+      "label": "Dog Whistle",
+      "rtp": 96.22,
+      "hitRate": 0.5254,
+      "hitOneIn": 1.9,
+      "maxWin": 10000,
+      "maxWinOneIn": 427976,
+      "tilt": 0.0007,
+      "naturalRtp": 96.097,
+      "rounds": 600023,
+      "seconds": 124.6,
+      "strata": [
+        {
+          "key": "none",
+          "p": 0.979697814994944,
+          "oneIn": 1.02,
+          "sims": 500000,
+          "searched": 500000,
+          "maxWins": 0,
+          "maxWinsKept": 0,
+          "maxWinProbInStratum": 0
+        },
+        {
+          "key": "dinner",
+          "p": 0.018777778421760004,
+          "oneIn": 53.25,
+          "sims": 60000,
+          "searched": 427766,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.00004675453402093668
+        },
+        {
+          "key": "frenzy",
+          "p": 0.0014778807091200003,
+          "oneIn": 676.64,
+          "sims": 25000,
+          "searched": 27761,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.000720435142826267
+        },
+        {
+          "key": "leash",
+          "p": 0.00004652587417600002,
+          "oneIn": 21493.42,
+          "sims": 15000,
+          "searched": 15000,
+          "maxWins": 127,
+          "maxWinsKept": 127,
+          "maxWinProbInStratum": 0.008466666666666667
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "oneIn": 53.25,
+          "meanWinX": 96.7378,
+          "meanSpins": 8.1217,
+          "meanEndTagSum": 31.69
+        },
+        "frenzy": {
+          "oneIn": 676.64,
+          "meanWinX": 287.7121,
+          "meanSpins": 8.1201,
+          "meanEndTagSum": 58.49
+        },
+        "leash": {
+          "oneIn": 21493.42,
+          "meanWinX": 1970.8582,
+          "meanSpins": 10.1387,
+          "meanEndTagSum": 22.15
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 197.9,
+        "multShareOfWin": 0.9789,
+        "shareWithMultAtLeast50": 0.4547
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 10.31,
+        "boneSpinsThatPaid": 0.7332,
+        "bone250SeenOneIn": 4966,
+        "winAtMult250OneIn": 1430
+      },
+      "winAtLeastOneIn": {
+        "x20": 60.7,
+        "x50": 108.2,
+        "x100": 197.9,
+        "x500": 1243.3,
+        "x1000": 2762.8
+      },
+      "risk": {
+        "stdDevBet": 53.079,
+        "stdDevPerCost": 17.693,
+        "pAtLeast5000x": 0.00001647,
+        "pAtLeast10000x": 0.000002337,
+        "pAtLeast100xCost": 0.001498,
+        "etlOver40xCost": 0.6088,
+        "cvar1pctBet": 225.2,
+        "cvar1pctPerCost": 75.05
+      }
+    },
+    "bite": {
+      "cost": 100,
+      "label": "One Big Bite",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 10000,
+      "tilt": -0.00532,
+      "naturalRtp": 96.684,
+      "rounds": 200000,
+      "seconds": 39.2,
+      "strata": [
+        {
+          "key": "bite",
+          "p": 1,
+          "oneIn": 1,
+          "sims": 200000,
+          "searched": 200000,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.0001
+        }
+      ],
+      "bonuses": {
+        "bite": {
+          "oneIn": 1,
+          "meanWinX": 96.22,
+          "meanSpins": 1,
+          "meanEndTagSum": 14.05
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4.6,
+        "multShareOfWin": 0.9589,
+        "shareWithMultAtLeast50": 0.1001
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 1,
+        "boneSpinsThatPaid": 1,
+        "bone250SeenOneIn": 176,
+        "winAtMult250OneIn": 176
+      },
+      "winAtLeastOneIn": {
+        "x20": 1.2,
+        "x50": 2.3,
+        "x100": 4.6,
+        "x500": 45.1,
+        "x1000": 121.8
+      },
+      "risk": {
+        "stdDevBet": 273.281,
+        "stdDevPerCost": 2.733,
+        "pAtLeast5000x": 0.0005756,
+        "pAtLeast10000x": 0.0001,
+        "pAtLeast100xCost": 0.0001,
+        "etlOver40xCost": 0.0586,
+        "cvar1pctBet": 2054.5,
+        "cvar1pctPerCost": 20.54
+      }
+    },
+    "dinner": {
+      "cost": 100,
+      "label": "Dinner Bell",
+      "rtp": 96.22,
+      "hitRate": 0.9999,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 18987,
+      "tilt": 0.00418,
+      "naturalRtp": 95.763,
+      "rounds": 100014,
+      "seconds": 127.9,
+      "strata": [
+        {
+          "key": "dinner",
+          "p": 1,
+          "oneIn": 1,
+          "sims": 100000,
+          "searched": 379731,
+          "maxWins": 20,
+          "maxWinsKept": 20,
+          "maxWinProbInStratum": 0.00005266886295825203
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "oneIn": 1,
+          "meanWinX": 95.8695,
+          "meanSpins": 8.1194,
+          "meanEndTagSum": 31.93
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 5,
+        "multShareOfWin": 0.9775,
+        "shareWithMultAtLeast50": 0.4296
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 10.54,
+        "boneSpinsThatPaid": 0.6511,
+        "bone250SeenOneIn": 5541,
+        "winAtMult250OneIn": 40
+      },
+      "winAtLeastOneIn": {
+        "x20": 1.5,
+        "x50": 2.6,
+        "x100": 5,
+        "x500": 34.5,
+        "x1000": 79.2
+      },
+      "risk": {
+        "stdDevBet": 282.564,
+        "stdDevPerCost": 2.826,
+        "pAtLeast5000x": 0.0004689,
+        "pAtLeast10000x": 0.00005267,
+        "pAtLeast100xCost": 0.00005267,
+        "etlOver40xCost": 0.0493,
+        "cvar1pctBet": 2284.6,
+        "cvar1pctPerCost": 22.85
+      }
+    },
+    "frenzy": {
+      "cost": 300,
+      "label": "Feeding Frenzy",
+      "rtp": 96.22,
+      "hitRate": 0.9999,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 1852,
+      "tilt": 0.0032,
+      "naturalRtp": 95.98,
+      "rounds": 100000,
+      "seconds": 137.6,
+      "strata": [
+        {
+          "key": "frenzy",
+          "p": 1,
+          "oneIn": 1,
+          "sims": 100000,
+          "searched": 100000,
+          "maxWins": 54,
+          "maxWinsKept": 54,
+          "maxWinProbInStratum": 0.00054
+        }
+      ],
+      "bonuses": {
+        "frenzy": {
+          "oneIn": 1,
+          "meanWinX": 288.3946,
+          "meanSpins": 8.1236,
+          "meanEndTagSum": 58.32
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 1.6,
+        "multShareOfWin": 0.9782,
+        "shareWithMultAtLeast50": 0.3955
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 10.36,
+        "boneSpinsThatPaid": 0.6139,
+        "bone250SeenOneIn": 5261,
+        "winAtMult250OneIn": 25
+      },
+      "winAtLeastOneIn": {
+        "x20": 1,
+        "x50": 1.2,
+        "x100": 1.6,
+        "x500": 8.2,
+        "x1000": 20.9
+      },
+      "risk": {
+        "stdDevBet": 605.728,
+        "stdDevPerCost": 2.019,
+        "pAtLeast5000x": 0.003374,
+        "pAtLeast10000x": 0.00054,
+        "pAtLeast100xCost": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 4890.8,
+        "cvar1pctPerCost": 16.3
+      }
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Bone",
+      "rtp": 96.22,
+      "hitRate": 0.8866,
+      "hitOneIn": 1.13,
+      "maxWin": 10000,
+      "maxWinOneIn": 1026,
+      "tilt": 0.00524,
+      "naturalRtp": 95.908,
+      "rounds": 120011,
+      "seconds": 140.3,
+      "strata": [
+        {
+          "key": "none",
+          "p": 0.25,
+          "oneIn": 4,
+          "sims": 20000,
+          "searched": 20000,
+          "maxWins": 0,
+          "maxWinsKept": 0,
+          "maxWinProbInStratum": 0
+        },
+        {
+          "key": "dinner",
+          "p": 0.33,
+          "oneIn": 3.03,
+          "sims": 30000,
+          "searched": 330000,
+          "maxWins": 11,
+          "maxWinsKept": 11,
+          "maxWinProbInStratum": 0.000033333333333333335
+        },
+        {
+          "key": "frenzy",
+          "p": 0.34,
+          "oneIn": 2.94,
+          "sims": 30000,
+          "searched": 30000,
+          "maxWins": 16,
+          "maxWinsKept": 16,
+          "maxWinProbInStratum": 0.0005333333333333334
+        },
+        {
+          "key": "leash",
+          "p": 0.08,
+          "oneIn": 12.5,
+          "sims": 40000,
+          "searched": 40000,
+          "maxWins": 391,
+          "maxWinsKept": 391,
+          "maxWinProbInStratum": 0.009775
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "oneIn": 3.03,
+          "meanWinX": 96.0947,
+          "meanSpins": 8.1315,
+          "meanEndTagSum": 31.62
+        },
+        "frenzy": {
+          "oneIn": 2.94,
+          "meanWinX": 283.8627,
+          "meanSpins": 8.1216,
+          "meanEndTagSum": 57.82
+        },
+        "leash": {
+          "oneIn": 12.5,
+          "meanWinX": 2000.9011,
+          "meanSpins": 10.1462,
+          "meanEndTagSum": 22.16
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 2.9,
+        "multShareOfWin": 0.9874,
+        "shareWithMultAtLeast50": 0.5362
+      },
+      "bones": {
+        "openingSpinWithBoneOneIn": 10.31,
+        "boneSpinsThatPaid": 0.6475,
+        "bone250SeenOneIn": 4683,
+        "winAtMult250OneIn": 13
+      },
+      "winAtLeastOneIn": {
+        "x20": 1.6,
+        "x50": 2.1,
+        "x100": 2.9,
+        "x500": 8.3,
+        "x1000": 13.8
+      },
+      "risk": {
+        "stdDevBet": 822.041,
+        "stdDevPerCost": 2.74,
+        "pAtLeast5000x": 0.00685,
+        "pAtLeast10000x": 0.0009743,
+        "pAtLeast100xCost": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 6268.5,
+        "cvar1pctPerCost": 20.9
+      },
+      "outcomes": [
+        {
+          "kind": "none",
+          "pct": 25,
+          "meanWinX": 0.58
+        },
+        {
+          "kind": "dinner",
+          "pct": 33,
+          "meanWinX": 96.44
+        },
+        {
+          "kind": "frenzy",
+          "pct": 34,
+          "meanWinX": 284.12
+        },
+        {
+          "kind": "leash",
+          "pct": 8,
+          "meanWinX": 2001.1
+        }
+      ]
+    }
+  },
+  "checks": {
+    "rtpBand_96_15_96_30": true,
+    "rtpSpreadAtMost0_15": true,
+    "baseHitAtLeast1in20": true,
+    "baseStdDevAtLeast0_6": true,
+    "maxWinObtainable": true,
+    "maxWinAtLeast1in10M": true,
+    "tiltSmall": true,
+    "biteAlwaysPays": true,
+    "p5000xUnder1pct": true,
+    "p10000xUnder0_2pct": true,
+    "etlOver40xUnder0_8": true,
+    "cvarPerCostUnder700": true,
+    "maxCostUnder1000": true
+  }
+}

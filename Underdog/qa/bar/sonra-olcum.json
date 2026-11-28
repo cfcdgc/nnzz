@@ -1,0 +1,63 @@
+{
+ "sonra": {
+  "1280x720": {
+   "ekran": "1280x720",
+   "zemin_parlaklik": 55.7,
+   "zemin_parlaklik_p90": 134.7,
+   "zemin_doygunluk": 29.7,
+   "zemin_karisiklik_std": 47.1,
+   "zemin_parlak_pay": 6.3,
+   "zemin_koyu_pay": 64.3,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 1.58,
+   "parlaklik_farki": 37.0,
+   "cerceve_alt_y": 595,
+   "bar_ust_y": 603,
+   "bosluk_px": 8,
+   "cerceve_yukseklik_pay": 74.0,
+   "bara_yakin_nesneler_px": {
+    "kaide": 0.0
+   }
+  },
+  "720x1280": {
+   "ekran": "720x1280",
+   "zemin_parlaklik": 24.6,
+   "zemin_parlaklik_p90": 42.1,
+   "zemin_doygunluk": 30.2,
+   "zemin_karisiklik_std": 18.4,
+   "zemin_parlak_pay": 0.4,
+   "zemin_koyu_pay": 94.0,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 1.06,
+   "parlaklik_farki": 6.0,
+   "cerceve_alt_y": 1050,
+   "bar_ust_y": 1065,
+   "bosluk_px": 15,
+   "cerceve_yukseklik_pay": 43.5,
+   "bara_yakin_nesneler_px": {
+    "sutun": 38.0,
+    "kaide": 0.0
+   }
+  },
+  "390x844": {
+   "ekran": "390x844",
+   "zemin_parlaklik": 62.4,
+   "zemin_parlaklik_p90": 158.7,
+   "zemin_doygunluk": 24.6,
+   "zemin_karisiklik_std": 49.8,
+   "zemin_parlak_pay": 12.1,
+   "zemin_koyu_pay": 65.4,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 1.75,
+   "parlaklik_farki": 43.7,
+   "cerceve_alt_y": 675,
+   "bar_ust_y": 683,
+   "bosluk_px": 8,
+   "cerceve_yukseklik_pay": 35.8,
+   "bara_yakin_nesneler_px": {
+    "sutun": 21.0,
+    "kaide": 0.0
+   }
+  }
+ }
+}

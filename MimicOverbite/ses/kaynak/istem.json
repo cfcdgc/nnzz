@@ -1,0 +1,785 @@
+{
+ "meta": {
+  "note": "Mimic Overbite (AW21) game sound pack. A moonlit dungeon vault; the board is the mouth of a purple wooden treasure-chest monster (mimic) whose ivory teeth turn gold. UI sounds come from the AW kit (ui_*). Tools: kits/ses/araclar.",
+  "pack": "mimic-overbite",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no music, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     300,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "events": {
+  "drop_in": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "t": [
+    "A handful of polished gemstones dropped into a wooden drawer, loud and close: a firm woody knock with a short rattle.",
+    "A small wooden box dropped flat onto a wooden chest lid, loud and close: one firm woody clack.",
+    "A wooden box packed with gemstones dropped on a wooden floor, loud and close: a firm woody thump and a rattle lasting half a second.",
+    "A heavy leather bag of pebbles thrown onto an oak table, loud and close: a full thud with the pebbles rattling for half a second.",
+    "A small wooden crate set down hard on wooden planks, loud and close: a solid knock and its contents rattling briefly."
+   ],
+   "cap": 3,
+   "gap": 0.03
+  },
+  "drop_out": {
+   "role": "reel",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "Wooden blocks sliding off a tilted wooden tray all at once, loud and close: a quick woody rumble and rattle.",
+    "A pile of wooden chips swept off a table into a box, loud and close: a fast woody rattle.",
+    "Many small wooden pieces tipped out of a crate, loud and close: a fast rolling woody clatter."
+   ],
+   "cap": 1
+  },
+  "tumble_fall": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "Wooden blocks tumbling down a short wooden chute into a box, loud and close: a rolling woody rumble for half a second.",
+    "A handful of wooden checkers poured into a wooden box, loud and close: a full woody clatter for half a second.",
+    "Clay marbles rolling and dropping into a wooden tray, loud and close: a rolling clatter with a firm knock at the end.",
+    "Small wooden toys falling into a toy chest, loud and close: a full woody tumble for half a second."
+   ],
+   "cap": 2,
+   "gap": 0.04
+  },
+  "lock_land_1": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy iron padlock dropped onto a wooden chest, loud and close: a firm thud and a short rattle of its shackle.",
+    "A big old padlock slapped down on an oak table, loud and close: a solid knock and the shackle rattling.",
+    "A heavy iron padlock dropped onto a pile of wooden planks, loud and close: a firm thud with the shackle rattling for half a second."
+   ],
+   "cap": 1,
+   "body": 0.5,
+   "send": 0.3
+  },
+  "lock_land_2": {
+   "role": "land",
+   "p": 2,
+   "n": 0,
+   "t": [],
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.34,
+   "alias": {
+    "of": "lock_land_1",
+    "semis": 3
+   },
+   "s": 0.7
+  },
+  "lock_land_3": {
+   "role": "land",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy padlock slammed onto a treasure chest, loud and close: a big knock, a key clicking and a bright magical shimmer swelling up.",
+    "A big iron lock dropped on an oak chest: one hard knock, the shackle springing with a click and a bright rising sparkle.",
+    "A chained padlock crashing onto a wooden chest, loud and close: a heavy knock, rattling chain and a swelling magical chime."
+   ],
+   "cap": 1,
+   "body": 0.8,
+   "send": 0.4
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A tense steady rattle of a chained wooden chest shaking on its own with a held eerie string tremolo underneath, constant and even."
+   ],
+   "loop": true,
+   "cap": 1,
+   "db": -17
+  },
+  "cluster_win": {
+   "role": "win",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A warm harp glissando over a firm wooden knock, close and clear, with a short swell of bowed strings.",
+    "A short rising sparkle of glass bells and a wooden mallet tap, close and clear.",
+    "A crisp harp glissando of four notes with a wooden knock under it, close and clear.",
+    "A bright sparkling glass chime rising quickly with a firm woody thud, close and clear."
+   ],
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.3
+  },
+  "pop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A thick wet slap of bread dough thrown onto a wooden table, loud and close.",
+    "A thick custard bubble bursting in a pot, loud and close, with a short gloopy splash.",
+    "A crunchy apple bitten loudly, close-up: one juicy crunch.",
+    "A juicy squelch of a wet sponge full of jam squeezed hard, loud and close."
+   ],
+   "cap": 3,
+   "gap": 0.03
+  },
+  "bite_lift": {
+   "role": "reel",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy wooden chest lid creaking open quickly, loud and close: a short tense hinge creak.",
+    "An old trunk lid lifted fast on stiff hinges, loud and close: a sharp wooden creak.",
+    "A heavy oak lid hinge groaning briefly as it lifts, loud and close: a short creak and a small breath of air."
+   ],
+   "cap": 1
+  },
+  "bite_chomp": {
+   "role": "land",
+   "s": 0.6,
+   "n": 5,
+   "p": 1,
+   "t": [
+    "A heavy wooden chest lid slammed shut on its frame, loud and close: a full woody slam with a rattle of the latch for half a second.",
+    "A big dog biting a thick bone, loud and close: a crunching bite and a firm woody knock.",
+    "A heavy oak trunk lid dropped shut, loud and close: one big woody clap with the planks rattling briefly.",
+    "A wooden chest closing hard, loud and close: a firm woody slam and a rattle of the latch.",
+    "Animal jaws snapping shut on a bone, loud and close: a hard crunch and a woody knock."
+   ],
+   "cap": 1,
+   "body": 0.5,
+   "send": 0.25
+  },
+  "tooth_up": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A ceramic tile tapped with a small hammer then a bright crystal ping rising, close and clear.",
+    "A short plucked harp note with a wooden knock under it, close and clear, ringing for half a second.",
+    "A small bright music-box note with a short crackle of hardening varnish, close and clear."
+   ],
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0.35,
+   "series": {
+    "step": 1,
+    "max": 9,
+    "reset": 1.2
+   }
+  },
+  "tooth_gold": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A bright golden shimmer swelling up with a crisp harp sweep and a sparkling crackle, close and clear.",
+    "A rising swell of bowed cellos and a warm harp sweep, close and clear, one second.",
+    "Molten gold sizzling in a clay mould with a warm brass horn note swelling, close and clear."
+   ],
+   "cap": 2,
+   "body": 0.4
+  },
+  "crown_drop": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy brass crown set down on a wooden table, loud and close: a full knock and a warm ringing hum.",
+    "A golden goblet placed hard on an oak table, loud and close: a solid knock with a short warm ring.",
+    "A heavy crown dropped on a velvet cushion on a wooden chest, loud and close: a firm thump and a short warm harp chord."
+   ],
+   "cap": 2,
+   "body": 0.5
+  },
+  "sum_flow": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A quick magical whoosh rising upward with sparkling chimes, close and clear.",
+    "A quick rising swell of bowed strings with a harp run, close and clear, under one second.",
+    "A fast rising magical swirl of glass chimes and air, close and clear."
+   ],
+   "cap": 2,
+   "body": 0.2
+  },
+  "sum_stamp": {
+   "role": "multiplier",
+   "s": 0.6,
+   "p": 1,
+   "n": 0,
+   "t": [],
+   "alias": {
+    "of": "count_end",
+    "semis": 2
+   },
+   "cap": 1,
+   "body": 0.6
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A single wooden domino set down on a wooden table, close-up: one firm click.",
+    "A wooden game piece placed down on a wooden board, close-up: one firm woody click.",
+    "A small wooden bead dropped into a wooden bowl, close-up: one firm woody click with a short rattle."
+   ],
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "peaky": true
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "Gemstones and small gold rings pouring steadily into a wooden chest: a continuous even bright rattle."
+   ],
+   "loop": true,
+   "cap": 1,
+   "db": -17
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A wooden treasure chest lid slammed shut full of jewels, loud and close: a full woody slam and a rattle for half a second.",
+    "A heavy lid shut hard on a wooden chest, loud and close: a firm woody thud with jewels settling inside for half a second.",
+    "A handful of jewels dumped into a wooden chest ending with one firm knock, loud and close."
+   ],
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36
+  },
+  "win_small": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A short cheerful pluck of a harp and a bright glass chime, close and clear.",
+    "Two bright marimba notes and a sparkle, close and clear.",
+    "A short bright harpsichord flourish of three notes, close and clear."
+   ],
+   "cap": 1,
+   "body": 0.3
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A bright rising harp and celesta flourish with a sparkling shimmer, close and clear.",
+    "A short triumphant pizzicato string run ending on a bright chime, close and clear.",
+    "A bright music-box melody of five rising notes with a sparkle, close and clear."
+   ],
+   "cap": 1,
+   "body": 0.5
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A bright brass and harp fanfare of four notes with a crash of shimmering chimes, close and clear.",
+    "A short triumphant orchestral sting with plucked strings and a bright cymbal swell, close and clear.",
+    "A rising celesta and string fanfare ending on a ringing major chord, close and clear."
+   ],
+   "cap": 1,
+   "body": 0.8
+  },
+  "sym_potion": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A cork popping out of a glass potion bottle with fizzing bubbles, loud and close.",
+    "A cork popped from a big clay jug with liquid gurgling out, loud and close.",
+    "A thick glass bottle uncorked with a firm pop and a short glug of liquid, loud and close."
+   ],
+   "cap": 1
+  },
+  "sym_skull": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A ceramic skull jaw chattering fast, five quick hollow clacks, loud and close.",
+    "Wooden teeth clattering rapidly like a chattering toy skull, loud and close.",
+    "A wooden skull puppet jaw clacking open and shut six times, loud and close: hollow woody clacks."
+   ],
+   "cap": 1
+  },
+  "sym_gem": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A large crystal gem struck with a glass rod, a pure bright ring with a sparkle, close and clear.",
+    "A bright crystal bowl tone with a shimmering sparkle, close and clear.",
+    "A crystal glass rim rung once with a glittering shine, close and clear."
+   ],
+   "cap": 1,
+   "body": 0.3
+  },
+  "sym_goblet": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "Red wine poured fast into a goblet then a bright tap on its rim, loud and close.",
+    "Thick wine poured quickly into a wooden cup and the cup set down with a knock, loud and close.",
+    "A goblet filled with a quick gurgle and set down with a firm knock, loud and close."
+   ],
+   "cap": 1
+  },
+  "sym_wild": {
+   "role": "win",
+   "s": 0.8,
+   "p": 2,
+   "n": 0,
+   "t": [],
+   "alias": {
+    "of": "sym_skull",
+    "semis": 4
+   },
+   "cap": 1
+  },
+  "sym_lock": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big old door lock unlocking: a heavy key turning with two wooden clunks and the bolt sliding, loud and close.",
+    "A heavy padlock on a wooden chest springing open: a key turning, a firm clunk and the chain rattling on the wood, loud and close.",
+    "A wooden chest latch unbolted: a heavy clunk, a creak of the lid and a short rattle, loud and close."
+   ],
+   "cap": 1,
+   "body": 0.3
+  },
+  "sym_low": {
+   "role": "land",
+   "s": 0.6,
+   "p": 2,
+   "n": 0,
+   "t": [],
+   "alias": {
+    "of": "pop",
+    "semis": 3
+   },
+   "cap": 2
+  },
+  "tongue_lick": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big wet slurping lick of a long tongue, loud and close, no words.",
+    "A dog slurping water loudly from a bowl, close-up, wet and juicy, no words.",
+    "A long tongue sliding over a wooden surface with a wet smack at the end, loud and close."
+   ],
+   "group": "voice"
+  },
+  "chest_growl": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A small mischievous creature growling playfully, a short throaty rumble, close-up, no words.",
+    "A greedy little monster grunting with pleasure, short, close-up, no words.",
+    "A short hungry gurgling growl of a cartoon creature, close-up, no words."
+   ],
+   "group": "voice"
+  },
+  "chest_burp": {
+   "role": "voice",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A big cartoon creature burp, loud and close, comic, no words.",
+    "A short comic burp followed by a satisfied grunt, loud and close, no words.",
+    "A long gurgling cartoon burp, loud and close, no words."
+   ],
+   "group": "voice"
+  },
+  "chest_gulp": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big cartoon gulp of a creature swallowing, loud and close-up, wet, no words.",
+    "A loud cartoon swallow with a wet gulp, close-up, no words.",
+    "A big gulp and a smack of lips, close-up, no words."
+   ],
+   "group": "voice"
+  },
+  "chest_chuckle": {
+   "role": "voice",
+   "s": 1.4,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A wicked little creature chuckling greedily, raspy, close-up, no words.",
+    "A sly cartoon monster giggle, short and raspy, close-up, no words.",
+    "A greedy throaty laugh of a small monster, close-up, no words."
+   ],
+   "group": "voice"
+  },
+  "chain_creak": {
+   "role": "land",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A heavy wooden door creaking slowly in a stone cellar with a short echo.",
+    "Water dripping twice into a puddle in a stone cellar with a short echo.",
+    "A wooden beam creaking under weight in a stone vault with a short echo."
+   ],
+   "cap": 1,
+   "db": -24
+  },
+  "ambience": {
+   "role": "ambience",
+   "s": 12.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A large stone vault at night: a steady, even, clearly audible hollow wind through a stone hall and a constant trickle of water in the distance, no sudden sounds, the same level from start to end."
+   ],
+   "loop": true
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A chest of treasure bursting open: a big wooden lid flung open, padlocks springing and a swelling choir of magical chimes.",
+    "Heavy padlocks clunking open on a wooden chest one after another, then a big swelling orchestral string chord.",
+    "Chains dropping onto a wooden floor, a heavy lock clunking open and a rising orchestral swell with drums."
+   ],
+   "duck": [
+    2.5,
+    0.5
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A huge wooden chest lid flung open with a long creak, a playful creature roar without words and a big orchestral chord.",
+    "A treasure chest monster opening its mouth wide with a creak, roaring playfully, gems spilling and chimes ringing.",
+    "A massive wooden lid swinging open with a whoosh and a cascade of jewels and bright chimes."
+   ],
+   "duck": [
+    3.0,
+    0.5
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A heavy treasure chest lid slowly closing with a long creak and one firm knock, then a satisfied creature sigh.",
+    "A wooden chest closing with a creak and a click of its lock, then gems settling inside."
+   ],
+   "duck": [
+    2.5,
+    0.6
+   ]
+  },
+  "jaw_open": {
+   "role": "big",
+   "s": 2.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A big wooden jaw stretching open wider with a long creak of straining planks and a snap, then a playful roar without words.",
+    "Wooden planks groaning and cracking as a chest stretches open, a hinge snapping, a creature yawning without words.",
+    "Thick wooden planks bending and creaking as a huge chest stretches open, then a hungry growl without words."
+   ],
+   "duck": [
+    2.5,
+    0.5
+   ]
+  },
+  "fs_spin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy wooden lever pulled down, loud and close: a firm woody clunk with a short creak.",
+    "A wooden drawer shut hard, loud and close: a firm woody clunk.",
+    "A heavy wooden cog turning one notch, loud and close: a firm woody clunk."
+   ],
+   "cap": 1
+  },
+  "retrigger": {
+   "role": "win",
+   "s": 1.5,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "Padlocks springing open and a bright rising harp run ending on a chime, close and clear.",
+    "A bright triumphant chime chord with a key turning in a lock, close and clear.",
+    "Three bright bell notes rising with a magical shimmer, close and clear."
+   ],
+   "body": 0.6
+  },
+  "mystery_card": {
+   "role": "big",
+   "s": 1.5,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A big drum hit and a swelling orchestral reveal chord with harp, short and triumphant.",
+    "A big magical reveal: a harp sweep and a shining choir chord swelling, short.",
+    "A heavy chest lid flung open with a bright orchestral reveal chord swelling."
+   ],
+   "duck": [
+    2.0,
+    0.55
+   ]
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A big wooden lid slammed open with a bright brass chord and a sparkle.",
+    "A bronze gong hit with a playful creature growl over it, no words."
+   ],
+   "duck": [
+    2.0,
+    0.55
+   ]
+  },
+  "total_card": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A triumphant orchestral chord with brass and timpani and a shower of jewels into a wooden chest.",
+    "A triumphant brass chord with a shower of jewels pouring into a chest."
+   ],
+   "duck": [
+    2.5,
+    0.55
+   ]
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 1.4,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A sharp rising orchestral hit with a bright cymbal swell, short.",
+    "A rising brass and string orchestral stab with a timpani hit, short."
+   ],
+   "duck": [
+    1.6,
+    0.6
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A playful triumphant orchestral sting with harp, brass and chimes, a greedy creature chuckle at the end, no words.",
+    "A short heroic brass fanfare with bright strings and sparkling chimes."
+   ],
+   "duck": [
+    3.0,
+    0.5
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A bigger triumphant orchestral fanfare with timpani rolls, brass and a choir shout without words.",
+    "A swelling heroic fanfare with a choir chord and cymbal crash."
+   ],
+   "duck": [
+    3.0,
+    0.5
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "An epic orchestral victory fanfare with timpani, full choir without words and a huge cymbal crash.",
+    "A grand triumphant orchestral climax with brass, choir chord and pouring jewels."
+   ],
+   "duck": [
+    3.5,
+    0.45
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A colossal triumphant orchestral finale with choir, brass, timpani and a cascade of jewels, ending on a ringing chord.",
+    "An enormous victory fanfare with full orchestra and choir without words, ending with a giant cymbal crash."
+   ],
+   "duck": [
+    4.0,
+    0.4
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental dark-comic fantasy theme at 96 BPM in a minor key, 4/4: plucked pizzicato strings and a sly bassoon melody, a harpsichord, soft celesta sparkles, a light frame drum on the beat. Mischievous treasure-vault mood, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 36000,
+   "bpm": 96,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Instrumental fast dark-comic fantasy chase at 128 BPM in a minor key, 4/4: driving staccato strings, stomping drums on every beat, a cheeky clarinet melody, harpsichord runs and bright chimes. Greedy, exciting and playful, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 128,
+   "beats": 4,
+   "maxLoop": 28
+  },
+  "hidden": {
+   "t": "Instrumental epic dark-comic fantasy theme at 120 BPM in a minor key, 4/4: a wordless male choir chanting, big taiko drums, brass stabs, harpsichord runs and shimmering gold chimes. Grand and greedy, steady level from the first bar to the last, no intro, no outro, no fade, no vocals with words.",
+   "ms": 30000,
+   "bpm": 120,
+   "beats": 4,
+   "maxLoop": 28
+  }
+ }
+}

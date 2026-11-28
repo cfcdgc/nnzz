@@ -1,0 +1,100 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "buns",
+  "tarih": "2026-11-28T04:32:04.340Z",
+  "sure": 269,
+  "tam": false,
+  "gruplar": [
+   "sayim",
+   "mystery"
+  ],
+  "sayi": 21,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "sayim: sub-cent BIG win ($3.375 at 0.10): the card opens": {
+  "pass": true,
+  "note": ""
+ },
+ "sayim: the sign counts (34 running values) with at most 2 decimals and ends on 3.375": {
+  "pass": true,
+  "note": "{\"ara\":[\"0.67\",\"0.87\",\"1.07\",\"1.25\",\"1.42\",\"1.59\",\"1.74\",\"1.88\"],\"son\":[\"3.375\"]}"
+ },
+ "sayim: the bar win field: every running value at most 2 decimals, the final $3.375": {
+  "pass": true,
+  "note": "{\"ara\":[\"$0.87\",\"$1.48\",\"$1.97\",\"$2.50\",\"$2.82\",\"$3.06\",\"$3.26\",\"$3.34\"],\"son\":[\"$3.375\"]}"
+ },
+ "sayim: the big-win card counts (44 running values) with at most 2 decimals and ends on $3.375": {
+  "pass": true,
+  "note": "{\"ara\":[\"$0.00\",\"$0.18\",\"$0.30\",\"$0.45\",\"$0.60\",\"$0.76\",\"$0.91\",\"$1.01\"],\"son\":[\"$3.375\"]}"
+ },
+ "sayim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "mystery: night: the bonus starts (3 BONUS)": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: night: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
+  "pass": true,
+  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
+ },
+ "mystery: night: BONUS on the board = the count shown on screen = the outcome = the bonus card": {
+  "pass": true,
+  "note": "[3,3,3,\"night\",\"night\",\"night\"]"
+ },
+ "mystery: night: BONUS in columns 1 and 2, the other columns drop one by one (tension drop ran)": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "mystery: night: the round pays the book, back to base": {
+  "pass": true,
+  "note": "[7615,\"base\",true]"
+ },
+ "mystery: suite: the bonus starts (4 BONUS)": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: suite: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
+  "pass": true,
+  "note": "{\"kanca\":0,\"bek\":[\"bonustotal\"]}"
+ },
+ "mystery: suite: BONUS on the board = the count shown on screen = the outcome = the bonus card": {
+  "pass": true,
+  "note": "[4,4,4,\"suite\",\"suite\",\"suite\"]"
+ },
+ "mystery: suite: BONUS in columns 1 and 2, the other columns drop one by one (tension drop ran)": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "mystery: suite: the round pays the book, back to base": {
+  "pass": true,
+  "note": "[7030,\"base\",true]"
+ },
+ "mystery: mile: the bonus starts (5 BONUS)": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: mile: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
+  "pass": true,
+  "note": "{\"kanca\":0,\"bek\":[]}"
+ },
+ "mystery: mile: BONUS on the board = the count shown on screen = the outcome = the bonus card": {
+  "pass": true,
+  "note": "[5,5,5,\"mile\",\"mile\",\"mile\"]"
+ },
+ "mystery: mile: BONUS in columns 1 and 2, the other columns drop one by one (tension drop ran)": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "mystery: mile: the round pays the book, back to base, the hidden ride had its gold palette": {
+  "pass": true,
+  "note": "[1220,\"base\",true]"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

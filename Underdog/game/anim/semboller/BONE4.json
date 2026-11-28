@@ -1,0 +1,81 @@
+{
+  "name": "BONE4",
+  "size": [256,256],
+  "base": [0,126.7],
+  "varsayilan": false,
+  "parts": [
+    {"name":"glow","tex":"soft_dot","size":[300,300],"aux":true,"hide":true,"x":0,"y":0,"z":-1,"blend":"add","tint":"#ff7a1a"},
+    {"name":"dustL","tex":"dust","size":[84,70],"aux":true,"hide":true,"x":-70,"y":120.7,"z":0},
+    {"name":"dustR","tex":"dust","size":[84,70],"aux":true,"hide":true,"x":72,"y":120.7,"z":0},
+    {"name":"bone","tex":"B4","size":[256,256],"pivot":[0.5,0.9949],"x":0,"y":126.7,"z":1,"arc":[-4,4]},
+    {"name":"num","parent":"bone","x":0,"y":-126.7,"size":[120,70],"z":3,"aux":true,"ph":{"shape":"rect","color":"#000000","alpha":0.004}},
+    {"name":"shine","type":"shimmer","parent":"bone","over":"bone","x":0,"y":-126.7,"rot":40,"size":[46,330],"z":2,"tint":"#fff0b0"},
+    {"name":"crunch","tex":"bite","size":[180,180],"aux":true,"hide":true,"x":0,"y":0,"z":5},
+    {"name":"crumbs","tex":"crumbs","size":[150,150],"aux":true,"hide":true,"x":0,"y":10,"z":4},
+    {"name":"glint","tex":"spark4","size":[80,80],"aux":true,"hide":true,"parent":"bone","x":70,"y":-196.7,"z":4,"blend":"add","tint":"#fff0b0"}
+  ],
+  "clips": {
+    "land": {
+      "dur": 0.66,
+      "tracks": {
+        "$root": {"sy":[[0,0.8],[0.1,1.05,"out"],[0.22,0.95,"sine"],[0.36,1.02,"sine"],[0.5,1,"sine"]],"sx":[[0,1.12],[0.1,0.98,"out"],[0.22,1.03,"sine"],[0.36,0.99,"sine"],[0.5,1,"sine"]]},
+        "glow": {"alpha":[[0,1],[0.2,0.6],[0.66,0.35,"out"]],"sx":[[0,1.3],[0.66,1,"out"]],"sy":[[0,1.3],[0.66,1,"out"]]}
+      },
+      "build": [
+        ["shake",{"at":0.04,"dur":0.5,"amp":5,"freq":26}],
+        ["puff",{"part":"dustL","at":0,"dur":0.5,"rise":8,"drift":-34,"from":0.7,"to":1.8,"peak":0.8}],
+        ["puff",{"part":"dustR","at":0,"dur":0.5,"rise":8,"drift":34,"from":0.7,"to":1.8,"peak":0.8}]
+      ],
+      "events": [
+        [0,"sfx","bone_giant"],
+        [0,"fx","sarsinti",{"guc":6}],
+        [0,"fx","koz",{"part":"bone","adet":14}]
+      ]
+    },
+    "idle": {
+      "dur": 1.6,
+      "loop": true,
+      "tracks": {
+        "num": {"sx":[[0,1],[0.35,1.1,"out"],[0.8,1],[1.6,1]],"sy":[[0,1],[0.35,1.1,"out"],[0.8,1],[1.6,1]]},
+        "glow": {"alpha":[[0,0.35],[0.8,0.6],[1.6,0.35]]}
+      },
+      "build": [
+        ["shimmerSweep",{"part":"shine","at":0.5,"dur":0.6,"peak":0.6}]
+      ]
+    },
+    "anticipate": {
+      "dur": 0.5,
+      "loop": true,
+      "build": [
+        ["shake",{"at":0,"dur":0.5,"amp":2.4,"freq":24,"decay":false}]
+      ],
+      "tracks": {
+        "glow": {"alpha":[[0,0.6],[0.25,0.95],[0.5,0.6]],"sx":[[0,1.05],[0.25,1.15],[0.5,1.05]],"sy":[[0,1.05],[0.25,1.15],[0.5,1.05]]}
+      }
+    },
+    "win": {
+      "dur": 1.3,
+      "tracks": {
+        "bone": {"sy":[[0,1],[0.12,0.94,"sine"],[0.24,1.09,"out"],[0.36,0.98,"sine"],[0.48,1.12,"out"],[0.6,1,"sine"],[0.7,0.88,"sine"],[0.82,1.22,"quadIn"],[0.94,1.3],[1.06,1],[1.16,0.96,"sine"],[1.28,1,"sine"]],"sx":[[0,1],[0.12,1.04,"sine"],[0.24,1.07,"out"],[0.36,1,"sine"],[0.48,1.09,"out"],[0.6,1,"sine"],[0.7,1.08,"sine"],[0.82,0.86,"quadIn"],[0.94,0.76],[1.06,1],[1.16,1.03,"sine"],[1.28,1,"sine"]],"y":[[0.6,0],[0.7,0],[0.82,-46,"quadIn"],[0.94,-118,"lin"],[1.06,0,"sine"],[1.16,8,"sine"],[1.28,0,"sine"]],"alpha":[[0.78,1],[0.86,0,"lin"]]},
+        "glow": {"alpha":[[0,0.35],[0.24,1,"out"],[0.36,0.6],[0.48,1,"out"],[0.74,0.8],[0.98,0]],"sx":[[0,1],[0.24,1.25,"out"],[0.36,1.05],[0.48,1.3,"out"],[0.98,0.8]],"sy":[[0,1],[0.24,1.25,"out"],[0.36,1.05],[0.48,1.3,"out"],[0.98,0.8]]},
+        "crunch": {"alpha":[[0.8,0],[0.84,1],[1.02,1],[1.2,0]],"sx":[[0.8,0.3],[0.9,1.05,"out"],[1.2,0.95]],"sy":[[0.8,0.3],[0.9,1.05,"out"],[1.2,0.95]],"rot":[[0.8,-10],[1.2,8,"out"]]},
+        "crumbs": {"alpha":[[0.8,0],[0.85,1],[1.1,0.9],[1.28,0]],"y":[[0.8,-10],[0.96,-22,"quadOut"],[1.28,40,"quadIn"]],"sx":[[0.8,0.5],[1.28,1.25,"out"]],"sy":[[0.8,0.5],[1.28,1.25,"out"]]}
+      },
+      "build": [
+        ["shake",{"part":"bone","at":0.24,"dur":0.4,"amp":4,"freq":24}]
+      ],
+      "events": [
+        [0.8,"fx","isirik",{"part":"crunch","tier":4}],
+        [0.8,"fx","kirik",{"part":"crumbs","adet":14}],
+        [0.24,"fx","koz",{"part":"bone","adet":10}],
+        [0.8,"fx","sarsinti",{"guc":4}]
+      ]
+    },
+    "dim": {
+      "dur": 0.2,
+      "build": [
+        ["dim",{"dur":0.18,"tint":"#5b6072","scale":0.96}]
+      ]
+    }
+  }
+}

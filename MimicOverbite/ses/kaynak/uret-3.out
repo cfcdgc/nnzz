@@ -1,0 +1,27 @@
+event                p takes sec/take  credits
+pop                  1 3/4   0.5 s          15
+count_tick           1 1/3   0.5 s           5
+sum_stamp            1 2/3   0.6 s          12
+sym_wild             2 3/3   0.8 s          25
+ambience             2 1/1   12 s loop      120
+fs_spin              2 1/3   0.5 s           5
+lock_land_1          2 1/3   0.7 s           7
+sym_low              2 1/3   0.6 s           6
+8 events, 13 generations, 19.4 s of audio; estimate 194 credits at 10 credits/s
+ledger: 3663 spent so far of the cap 4200 [tools\ses-harcama.jsonl]
+account: starter, 4374 of 40000 credits left
+this run may spend at most 537 credits (cap 4200, ledger 3663, reserve 500)
+made pop.mp3                    0.5s   5 cr 9 KB
+made count_tick.mp3             0.5s   5 cr 9 KB
+made pop_2.mp3                  0.5s   5 cr 9 KB
+made sum_stamp_2.mp3            0.6s   6 cr 10 KB
+made sum_stamp_3.mp3            0.6s   6 cr 10 KB
+made pop_4.mp3                  0.5s   5 cr 9 KB
+made sym_wild.mp3               0.8s   8 cr 14 KB
+made ambience.mp3               12s    120 cr 189 KB
+made fs_spin.mp3                0.5s   5 cr 9 KB
+made sym_wild_2.mp3             0.8s   8 cr 14 KB
+made lock_land_1_3.mp3          0.7s   7 cr 12 KB
+made sym_wild_3.mp3             0.8s   8 cr 14 KB
+made sym_low_3.mp3              0.6s   6 cr 10 KB
+made 13 ; this run 194 credits; ledger total 3857 of 4200; the account shows 0 gone (other sessions share it) and 4374 left

@@ -1,0 +1,869 @@
+{
+ "meta": {
+  "note": "Vampire Teller (BG22, BunsGame) game sound pack. World: a blood bank cold room at midnight (fluorescent hum, steam, dripping water, steel vault door, ice); a chubby vampire bat teller drinks blood-coins through a straw and his belly inflates like a balloon. Money and dark humour, cartoon. UI sounds are NOT here (brand set ui_* comes from kits/bunsgame-ui/ses). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = prompt per take, s = seconds, n = takes. Event names are the contract for the scene and the animation clips: ses/OLAYLAR.md.",
+  "pack": "vampire-teller",
+  "brand": "buns",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "groups": {
+   "belly": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  },
+  "suffix": {
+   "reel": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "land": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Real foley recording, close microphone, clear and full, short, dry, no reverb, no music, no voice, no background noise.",
+   "multiplier": "Real foley recording, close microphone, clear and full, starts instantly on the hit, dry, no reverb, no voice, no background noise.",
+   "big": "Punchy comedy film sound design, clear and full, starts instantly, no voice, no speech, no singing, no crowd.",
+   "voice": "One single small cartoon creature voice, close microphone, clear, dry, no words, no speech, no music, no background noise.",
+   "ambience": "Seamless loop, steady and even room tone, no music, no voice, no sudden events.",
+   "loop": "Seamless loop, steady and even, constant intensity, no melody, no voice, no sudden events."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     150,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   },
+   "land": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     7000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.5
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6
+   },
+   "voice": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.6
+   },
+   "big": {
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   }
+  }
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "gap": 0.08,
+   "t": [
+    "A heavy steel bank vault wheel spun hard once: one firm clunk and a short whirring spin, close-up.",
+    "A cold steel cash drawer pulled open fast on metal runners: one firm clack and a quick rolling slide, close-up.",
+    "A thick rubber lever on a cold-storage machine pulled down: one firm rubbery clunk and a short whoosh, close-up.",
+    "A heavy steel latch flipped open on a cold-storage locker: one firm clack and a quick puff of air, close-up."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "t": [
+    "A long steel storage drawer slid shut: one firm clack at the end, close-up.",
+    "A steel vault drawer slammed shut: one loud heavy clunk-clack, close-up.",
+    "A steel drawer bumped shut: one loud crisp clack with a short rattle, close-up.",
+    "A steel filing cabinet drawer slammed shut: one firm clunk with a short rattle, close-up.",
+    "A steel locker door slammed shut: one loud bright clang-clack, close-up.",
+    "A cold steel tray set down hard on a steel table: one firm clack, close-up."
+   ]
+  },
+  "respin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.08,
+   "t": [
+    "A steel combination dial spun fast and stopped: a short whirr ending in one click, close-up.",
+    "A rubber band snapped and a short fast whirr of a spinning drum, close-up.",
+    "A freezer door opened and shut fast: a quick whoosh of cold air and a rubber thunk, close-up.",
+    "A wooden spinning top spun fast on a wooden table: a short rattling whirr, close-up."
+   ],
+   "db": -19
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4,
+   "n": 2,
+   "p": 2,
+   "loop": true,
+   "cap": 1,
+   "db": -25,
+   "duck": [
+    3,
+    0.7
+   ],
+   "t": [
+    "Tense cartoon suspense: a fast trembling violin tremolo on one high note over a steady ticking clock and a buzzing fluorescent light, steady.",
+    "Tense suspense: fast ticking of a steel wall clock with a quivering cello tremolo and slow water drips, steady."
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A heavy steel vault bolt slammed home: one firm clang-thunk, close-up.",
+    "A big block of ice dropped onto a steel table: one firm icy thud, close-up.",
+    "A cold steel drawer slammed shut with a sharp clack and a short rattle, close-up."
+   ]
+  },
+  "land_coin": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "t": [
+    "A fat wet rubber ball slapped down onto a steel tray: one loud wet smack and a drip, close-up.",
+    "A thick wet gummy disc slapped onto a steel plate: one loud wet slap, close-up.",
+    "A thick wet gummy candy disc dropped on a steel plate: one plump wet thud and a tiny splash, close-up.",
+    "A heavy wax seal disc dropped into a shallow puddle on a steel tray: one firm wet plop, close-up.",
+    "A fat drop of thick syrup landing on a steel tray: one firm wet plop, close-up."
+   ],
+   "db": -16
+  },
+  "land_goblet": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "character": {
+    "centroid": [
+     200,
+     7500
+    ],
+    "maxHigh": 0.55,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "t": [
+    "A brass cup put down hard on a steel tray: one loud clank with a short bright ring, close-up.",
+    "A brass candlestick set down hard on a stone shelf: one loud clear knock and ring, close-up.",
+    "A thick brass cup knocked down on a wooden table: one firm knock and a short warm ring, close-up."
+   ]
+  },
+  "land_moon": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.08,
+   "turbo": false,
+   "character": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6,
+    "maxTone": 0.97
+   },
+   "t": [
+    "A small brass bell struck hard once with a wooden stick: one loud clear dong, close-up.",
+    "A small iron temple bell struck once with a wooden stick: one clear round ring, close-up.",
+    "A brass gong tapped once with a hard mallet: one loud clear gong hit, close-up."
+   ]
+  },
+  "land_blank": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "db": -19,
+   "t": [
+    "A small canvas bean bag dropped onto a wooden table: one firm plump thud, close-up.",
+    "A rubber dog toy dropped hard on a wooden floor: one loud plump bounce-thud, close-up.",
+    "A small leather pouch of sand dropped on a wooden board: one firm thud, close-up."
+   ]
+  },
+  "garlic_react": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "turbo": false,
+   "character": {
+    "centroid": [
+     200,
+     8000
+    ],
+    "maxHigh": 0.6,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "t": [
+    "A cartoon spring boing followed by a quick bright sparkle chime, close-up.",
+    "A comic jaw harp twang boing with a short glittering wind chime sparkle, close-up.",
+    "A metal spring doorstop flicked: one loud wobbly boing and a short bright jingle, close-up."
+   ]
+  },
+  "stake_thunk": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "turbo": false,
+   "t": [
+    "A wooden stake hammered into a wooden board with one strike of a mallet: one firm woody thunk, close-up.",
+    "A thick wooden peg driven into wood with a wooden mallet: one hard woody knock, close-up.",
+    "A wooden mallet striking the top of a wooden stake: one loud crisp woody crack, close-up."
+   ],
+   "db": -19
+  },
+  "holy_pop": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "turbo": false,
+   "t": [
+    "A cork popped out of a small glass bottle followed by a quick splash of water sloshing inside, close-up.",
+    "A cork popped out of a jug of water with a gulp and a splash, close-up.",
+    "A plastic water bottle squeezed and its cap popping off with a splash, close-up."
+   ],
+   "db": -19,
+   "character": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6,
+    "maxTone": 0.93
+   }
+  },
+  "mirror_shine": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "turbo": false,
+   "character": {
+    "centroid": [
+     200,
+     10000
+    ],
+    "maxHigh": 0.7,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "t": [
+    "A small mirror set down on a wooden table: a firm tap and a short glassy ring, close-up.",
+    "A glass jar lid tapped with a fingernail with a little glass bead jingle, close-up.",
+    "Two small glass crystals tapped together: a clear bright tinkle, close-up."
+   ],
+   "db": -19
+  },
+  "lock_ice": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 2,
+   "cap": 3,
+   "gap": 0.05,
+   "character": {
+    "centroid": [
+     200,
+     8000
+    ],
+    "maxHigh": 0.6,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "t": [
+    "A large ice cube cracking sharply when dropped into water: one crisp loud crack, close-up.",
+    "A thick sheet of ice snapped in half by hand: one firm crisp crack, close-up.",
+    "A plastic ice tray twisted until the ice cracks loose: one crunchy crack, close-up.",
+    "A block of ice struck once with an ice pick: one sharp icy crack and chip, close-up."
+   ],
+   "db": -21
+  },
+  "frost_spread": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "character": {
+    "centroid": [
+     200,
+     8500
+    ],
+    "maxHigh": 0.65,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "t": [
+    "Frost spreading fast across a cold window: a quick crackling and creaking of forming ice, close-up.",
+    "Ice crystals forming fast on glass: a short rising crisp crackle, close-up.",
+    "A frozen pond surface creaking and crackling as the ice spreads, short, close-up."
+   ],
+   "db": -17
+  },
+  "lamp_off": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.08,
+   "t": [
+    "A small glass lamp switched off: one firm click and a short electric fizzle dying out, close-up.",
+    "A candle flame pinched out with wet fingers: a short sizzle, close-up.",
+    "An old desk lamp switched off: one firm plastic click and a short dying hum, close-up."
+   ],
+   "character": {
+    "centroid": [
+     150,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "db": -21
+  },
+  "lamp_on": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.08,
+   "t": [
+    "A small glass lamp switched on: one firm click and a short warm electric hum rising, close-up.",
+    "A gas lamp catching flame: a quick round whoomp, close-up.",
+    "An old desk lamp switched on: one firm plastic click and a warm humming buzz, close-up."
+   ],
+   "db": -21,
+   "character": {
+    "centroid": [
+     150,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   }
+  },
+  "drink_slurp": {
+   "role": "land",
+   "s": 0.7,
+   "n": 5,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08,
+   "t": [
+    "A cartoon slurp of thick red juice sucked loudly through a plastic straw, close-up.",
+    "Loud sucking through a straw at the bottom of a cup: a short gurgling slurp, close-up.",
+    "A fast greedy slurp of a thick milkshake through a straw, close-up.",
+    "Sipping juice through a bendy straw: one wet sucking slurp, close-up.",
+    "A quick strong slurp through a thin straw with bubbling liquid, close-up."
+   ]
+  },
+  "coin_drain": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -18,
+   "t": [
+    "A short wet glug of thick liquid sucked down a drain, close-up.",
+    "A quick gulp of liquid going down a straw with a bubble pop, close-up.",
+    "A small bottle emptied with one fast gurgling glug, close-up."
+   ]
+  },
+  "belly_inflate": {
+   "role": "voice",
+   "group": "belly",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "cool": 0.15,
+   "raw": true,
+   "t": [
+    "A rubber balloon inflated quickly with a hand pump: a stretchy rubber squeak and a rising airy puff. Real foley recording, close microphone, clear, dry, no voice, no music, no background noise.",
+    "A cartoon balloon puffing up fast with a rising rubbery stretch squeak. Real foley recording, close microphone, clear, dry, no voice, no music, no background noise.",
+    "A rubber hot-water bottle squeezed and stretched: a squeaky rubber creak. Real foley recording, close microphone, clear, dry, no voice, no music, no background noise.",
+    "A big rubber beach ball inflating with a rising wheezy squeak. Real foley recording, close microphone, clear, dry, no voice, no music, no background noise."
+   ]
+  },
+  "burp": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "t": [
+    "A small chubby cartoon creature lets out one short round burp.",
+    "A tiny cartoon bat gives one quick satisfied hiccup-burp.",
+    "A small cartoon animal burps once, short and bubbly."
+   ]
+  },
+  "goblet_pour": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "t": [
+    "Thick red juice poured quickly from a bottle into a brass goblet: a short gluggy pour, close-up.",
+    "Liquid glugging out of a jug into a cup: two quick glugs, close-up.",
+    "A small carafe tipped and poured into a glass: a short gurgling splash, close-up."
+   ]
+  },
+  "tag_stamp": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.45,
+   "t": [
+    "A rubber stamp slapped onto paper on a hollow wooden desk: one loud papery clack-thump, close-up.",
+    "A bank teller's date stamp punched down hard on a paper slip: one full chunky clack-thump, close-up.",
+    "A big wooden stamp pressed down on a thick ledger: one full firm knock, close-up."
+   ],
+   "db": -19
+  },
+  "full_board": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.45
+   ],
+   "body": 1.0,
+   "t": [
+    "A big brass fanfare hit with a large gong crash and a timpani roll: full, rich, triumphant cartoon moment.",
+    "A huge gong struck hard with a punchy brass section stab and a cymbal swell: full, rich, grand."
+   ]
+  },
+  "bat_disgust": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "t": [
+    "A tiny cartoon bat squeaks in disgust: a short high grossed-out squeal.",
+    "A small cartoon creature makes a disgusted 'blegh' squeak and shudders.",
+    "A tiny cartoon creature goes 'eugh!' in a short squeaky disgusted grunt."
+   ],
+   "character": {
+    "centroid": [
+     100,
+     6500
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.6
+   }
+  },
+  "wings_flap": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.1,
+   "turbo": false,
+   "t": [
+    "Leathery bat wings flapping twice quickly: two firm leathery whooshes, close-up.",
+    "A leather jacket flapped hard twice in the air: two quick leathery flaps, close-up.",
+    "A thick umbrella snapped open and shut quickly: a leathery flap and whoosh, close-up."
+   ],
+   "db": -17
+  },
+  "lick": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "turbo": false,
+   "db": -19,
+   "t": [
+    "A cartoon lip smack and a quick wet tongue lick, close-up.",
+    "A short wet slurpy lick of the lips, close-up.",
+    "A tongue licking a lollipop once: a quick wet slurp and smack, close-up."
+   ]
+  },
+  "bat_swarm": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.4,
+   "duck": [
+    2,
+    0.6
+   ],
+   "t": [
+    "A big flock of birds taking off at once: a loud rush of flapping wings passing by.",
+    "Many leather wings flapping fast as a swarm of bats sweeps past: a loud fluttering rush."
+   ],
+   "character": {
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "db": -13
+  },
+  "moon_hit": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.12,
+   "body": 0.5,
+   "character": {
+    "centroid": [
+     150,
+     7500
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A brass bell struck once with a punchy orchestral hit and a short shimmer: full, close-up.",
+    "A big church bell struck once with a pizzicato string stab: full and punchy, close-up.",
+    "A large hand bell rung once loudly with a cymbal hit: full, bright, close-up."
+   ]
+  },
+  "bonus_enter": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.45
+   ],
+   "t": [
+    "A huge steel bank vault door unlocking with heavy clunks and swinging open with a big burst of hissing steam: full, punchy.",
+    "Heavy vault bolts retracting one after another, then a loud steam blast and a great steel door creaking open: full, punchy."
+   ]
+  },
+  "bonus_exit": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2,
+    0.6
+   ],
+   "body": 0.4,
+   "t": [
+    "A huge steel vault door swinging shut with a heavy slam and the hiss of steam dying away.",
+    "A heavy steel door closing with a firm slam, bolts locking, and a fading steam hiss."
+   ]
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.3,
+   "duck": [
+    1,
+    0.7
+   ],
+   "t": [
+    "A quick swoosh and a bright brass sting as a card flips into view: full, punchy.",
+    "A paper card whipped onto a table with a whoosh and a short pizzicato and bell sting: full."
+   ],
+   "db": -14
+  },
+  "mystery_card": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A short drum roll ending in a cymbal crash and a bright brass sting: a mystery revealed, full, punchy.",
+    "A quick rising harp glissando ending in a punchy orchestral hit and a bell: full."
+   ]
+  },
+  "total_card": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "body": 0.5,
+   "t": [
+    "A cash register ka-ching with a heavy steel drawer slam and a short brass sting: full, punchy.",
+    "A bank teller's bell rung twice and a heavy stamp thump with a short brass chord: full."
+   ],
+   "db": -13
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08,
+   "t": [
+    "A few heavy wet tokens dropped into a steel cash drawer: a short full clatter and splash, close-up.",
+    "A small leather pouch of wooden chips dropped on a steel counter: a short warm full clatter, close-up.",
+    "A handful of heavy tokens poured onto a wooden counter: a short warm full clatter, close-up.",
+    "A small cloth bag of tokens thumped onto a wooden counter: a short warm jingle-thump, close-up."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.1,
+   "body": 0.45,
+   "t": [
+    "An old cash register rings once and the steel drawer slides open with a rattle: ka-ching, warm and full, close-up.",
+    "A bank teller counting a stack of banknotes fast with a flick, then a warm bell ding, close-up.",
+    "A heavy steel cash drawer sliding open with a rumble and one warm bell ding, close-up."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.4,
+   "t": [
+    "A steel cash drawer slammed shut with a firm thunk and one bright bell ding, close-up.",
+    "A cash register drawer slammed shut with a loud thunk and a bright bell ding, close-up.",
+    "A heavy cash box lid snapped shut with a firm thunk and a short warm ring, close-up."
+   ],
+   "db": -14
+  },
+  "bigwin_1": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    3,
+    0.45
+   ],
+   "t": [
+    "A cash register ka-ching, a cascade of tokens into a steel tray and a spooky cartoon brass band with pipe organ playing a short cheeky fanfare: full, rich, happy.",
+    "A loud bank bell, a gush of coins pouring and a punchy brass and organ hit: full, rich, happy."
+   ],
+   "character": {
+    "maxHigh": 0.6,
+    "maxSub": 0.6
+   }
+  },
+  "bigwin_2": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    4,
+    0.4
+   ],
+   "body": 1.0,
+   "t": [
+    "A spooky cartoon big band with pipe organ and brass playing a rising swinging fanfare over a gushing shower of coins and ringing bells: bigger, rich, exciting."
+   ]
+  },
+  "bigwin_3": {
+   "role": "big",
+   "s": 5.0,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5,
+    0.35
+   ],
+   "body": 1.2,
+   "t": [
+    "A huge pipe organ chord, a full brass section fanfare, timpani rolls and a waterfall of coins pouring into a steel vault: huge, rich, exciting."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 5.5,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5.5,
+    0.3
+   ],
+   "body": 1.4,
+   "t": [
+    "The biggest jackpot: a giant steel bank vault door bursting open, a roaring waterfall of gold coins, alarm bells ringing, a grand pipe organ and a full brass band with timpani playing a triumphant fanfare ending on a long final chord: gigantic, rich, epic."
+   ]
+  },
+  "amb_cold": {
+   "role": "ambience",
+   "s": 14,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "db": -30,
+   "t": [
+    "Inside a cold blood bank storage room at midnight: a steady refrigerator compressor hum, a fluorescent light buzzing, slow distant water drips and a faint air vent hiss."
+   ]
+  },
+  "fluoro_buzz": {
+   "role": "reel",
+   "s": 1.5,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "cool": 3,
+   "turbo": false,
+   "db": -24,
+   "character": {
+    "centroid": [
+     150,
+     11000
+    ],
+    "maxHigh": 0.65,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "t": [
+    "A fluorescent tube light flickering: a short stuttering electric buzz and ticks, close-up.",
+    "An old electric transformer humming and crackling briefly as a ceiling light flickers, close-up.",
+    "An old neon tube flickering with a quick electric zap and buzz, close-up."
+   ]
+  },
+  "steam_hiss": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "turbo": false,
+   "db": -20,
+   "character": {
+    "centroid": [
+     300,
+     9500
+    ],
+    "maxHigh": 0.75,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "t": [
+    "A short puff of steam released from a pipe valve: a quick pssh hiss, close-up.",
+    "A steam iron puffing once: a short warm whoosh of steam, close-up.",
+    "A pressure cooker letting out a short burst of steam, close-up."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Spooky cartoon lounge-swing instrumental for a chubby vampire bat bank teller working the midnight shift in a cold blood bank: pizzicato strings, harpsichord, walking upright bass, brushed drums, a sly muted trumpet, a little theremin melody and finger snaps. Sneaky, humorous, relaxed groove. 100 BPM, 4/4, C minor. Steady energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 38000,
+   "bpm": 100,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Up-tempo spooky cartoon swing instrumental, cheeky and exciting, a vampire bat counting blood money after hours: driving upright bass, hand claps, a baritone saxophone riff, punchy brass stabs, a bouncy pipe organ, swinging drums with ride cymbal, glockenspiel accents. Bold and playful. 128 BPM, 4/4, C minor. Full energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 32000,
+   "bpm": 128,
+   "beats": 4,
+   "maxLoop": 29
+  },
+  "hidden": {
+   "t": "Dark, intense gothic cartoon instrumental under a blood-red moon: a grand pipe organ riff, pounding toms and timpani, fast tremolo strings, staccato brass, harpsichord runs and a driving upright bass. Ominous but playful and exciting, villainous cartoon fun. 136 BPM, 4/4, D minor. Full energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 30000,
+   "bpm": 136,
+   "beats": 4,
+   "maxLoop": 27
+  }
+ }
+}

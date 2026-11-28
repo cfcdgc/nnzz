@@ -1,0 +1,26 @@
+[sira] BG22-ses-denetim: running
+SES DENETIMI  ses: SARI   olay 44, dosya 252, kirmizi 0, sari 22, mp3 2068 KB, webm 1684 KB
+  [SARI   ] reel_stop: reel_stop_2 ve reel_stop_3 çok benzer (benzerlik 0.960)
+  [SARI   ] respin / respin_2.webm: seviye -23.2 dB, rol hedefi -19 (-4.2 dB)
+  [SARI   ] respin: çekim süreleri çok farklı: 0.09 - 0.41 sn (aynı olay gibi durmayabilir)
+  [SARI   ] respin: çekimler arası seviye farkı 4.2 dB
+  [SARI   ] anticipation_end: anticipation_end ve anticipation_end_3 çok benzer (benzerlik 0.958)
+  [SARI   ] land_coin / land_coin_2.webm: seviye -20.0 dB, rol hedefi -16 (-4.0 dB)
+  [SARI   ] land_blank / land_blank_2.webm: seviye -24.4 dB, rol hedefi -19 (-5.4 dB)
+  [SARI   ] land_blank: çekimler arası seviye farkı 5.0 dB
+  [SARI   ] stake_thunk: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] stake_thunk: stake_thunk ve stake_thunk_3 çok benzer (benzerlik 0.953)
+  [SARI   ] holy_pop / holy_pop_2.webm: saf ton: enerjinin %92'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] holy_pop / holy_pop_2.mp3: saf ton: enerjinin %92'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] holy_pop: çekimlerin vuruş sayısı farklı: 1/1/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] holy_pop: çekimler arası seviye farkı 3.5 dB
+  [SARI   ] mirror_shine / mirror_shine_3.webm: saf ton: enerjinin %93'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] mirror_shine / mirror_shine_3.mp3: saf ton: enerjinin %93'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] frost_spread: çekimlerin vuruş sayısı farklı: 4/2/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] lamp_on: çekimler arası seviye farkı 3.9 dB
+  [SARI   ] drink_slurp: çekimlerin vuruş sayısı farklı: 2/2/3/3/4 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] coin_drain: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] tag_stamp: çekimler arası seviye farkı 3.2 dB
+  [SARI   ] win_mid: çekimler arası seviye farkı 3.5 dB
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

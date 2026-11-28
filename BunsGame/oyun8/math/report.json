@@ -1,0 +1,478 @@
+{
+  "game": "vampire_teller",
+  "studio": "BunsGame",
+  "builtAt": "2026-11-26T22:03:24.974Z",
+  "targetRtp": 96.69,
+  "rtpBand": [
+    96.68,
+    96.7
+  ],
+  "wincap": 5000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.69,
+      "hitRate": 0.4308,
+      "hitOneIn": 2.32,
+      "maxWin": 5000,
+      "maxWinOneIn": 6681210,
+      "tilt": -0.0005,
+      "naturalRtp": 96.76,
+      "books": 760000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 600000,
+          "probability": 0.9995811678,
+          "oneIn": 1,
+          "naturalMeanX": 0.9105,
+          "maxWinRounds": 0,
+          "tableShare": 0.9995811678
+        },
+        {
+          "ad": "shift",
+          "firstId": 10000001,
+          "sims": 60000,
+          "probability": 0.0003329374197,
+          "oneIn": 3003.57,
+          "naturalMeanX": 98.8638,
+          "maxWinRounds": 1,
+          "tableShare": 0.0003329374202
+        },
+        {
+          "ad": "compound",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.00008304212779,
+          "oneIn": 12042.08,
+          "naturalMeanX": 246.1064,
+          "maxWinRounds": 17,
+          "tableShare": 0.00008304212757
+        },
+        {
+          "ad": "blood",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.000002852650871,
+          "oneIn": 350551.13,
+          "naturalMeanX": 1458.3574,
+          "maxWinRounds": 1691,
+          "tableShare": 0.000002852651034
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "oneIn": 3003.57,
+          "meanWinX": 98.0773,
+          "meanSpins": 10
+        },
+        "compound": {
+          "oneIn": 12042.08,
+          "meanWinX": 245.3914,
+          "meanSpins": 9.9988
+        },
+        "blood": {
+          "oneIn": 350551.11,
+          "meanWinX": 1457.4771,
+          "meanSpins": 9.9478
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4950,
+        "bellyShareOfWin": 0.8031
+      },
+      "belly": {
+        "atLeast10OneIn": 5452.42,
+        "atLeast50OneIn": 26889.47,
+        "atLeast100OneIn": 615745.73
+      },
+      "zeroPayShare": 0.56920172,
+      "percentiles": {
+        "p50": 0,
+        "p90": 2,
+        "p99": 12,
+        "p999": 47.7
+      },
+      "risk": {
+        "stdDevBet": 6.774,
+        "stdDevPerCost": 6.774,
+        "pAtLeast5000x": 1.497e-7,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.1185,
+        "cvar1pctBet": 30.2,
+        "cvar1pctPerCost": 30.23
+      },
+      "seconds": 57.8
+    },
+    "ante": {
+      "cost": 2,
+      "label": "Night Rate",
+      "rtp": 96.69,
+      "hitRate": 0.4352,
+      "hitOneIn": 2.3,
+      "maxWin": 5000,
+      "maxWinOneIn": 496011,
+      "tilt": 0.0007,
+      "naturalRtp": 96.61,
+      "books": 760000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 600000,
+          "probability": 0.9917413469,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.9016,
+          "maxWinRounds": 0,
+          "tableShare": 0.9917413469
+        },
+        {
+          "ad": "shift",
+          "firstId": 10000001,
+          "sims": 60000,
+          "probability": 0.007048655778,
+          "oneIn": 141.87,
+          "naturalMeanX": 98.6571,
+          "maxWinRounds": 1,
+          "tableShare": 0.007048655774
+        },
+        {
+          "ad": "compound",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.001174775963,
+          "oneIn": 851.23,
+          "naturalMeanX": 247.7897,
+          "maxWinRounds": 22,
+          "tableShare": 0.001174775966
+        },
+        {
+          "ad": "blood",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.00003522140224,
+          "oneIn": 28391.83,
+          "naturalMeanX": 1460.9876,
+          "maxWinRounds": 1667,
+          "tableShare": 0.00003522140812
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "oneIn": 141.87,
+          "meanWinX": 98.0656,
+          "meanSpins": 9.9999
+        },
+        "compound": {
+          "oneIn": 851.23,
+          "meanWinX": 247.2754,
+          "meanSpins": 9.9991
+        },
+        "blood": {
+          "oneIn": 28391.82,
+          "meanWinX": 1460.8648,
+          "meanSpins": 9.9489
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 357,
+        "bellyShareOfWin": 0.838
+      },
+      "belly": {
+        "atLeast10OneIn": 272.91,
+        "atLeast50OneIn": 1357.4,
+        "atLeast100OneIn": 31231.04
+      },
+      "zeroPayShare": 0.56475915,
+      "percentiles": {
+        "p50": 0,
+        "p90": 2,
+        "p99": 24,
+        "p999": 251.2
+      },
+      "risk": {
+        "stdDevBet": 24.465,
+        "stdDevPerCost": 12.232,
+        "pAtLeast5000x": 0.000002016,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.4469,
+        "cvar1pctBet": 115.5,
+        "cvar1pctPerCost": 57.73
+      },
+      "seconds": 60.9
+    },
+    "snack": {
+      "cost": 100,
+      "label": "Midnight Snack",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 20000,
+      "tilt": -0.0142,
+      "naturalRtp": 97.51,
+      "books": 300000,
+      "layers": [
+        {
+          "ad": "snack",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 97.5141,
+          "maxWinRounds": 15,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "bellyShareOfWin": 0.905
+      },
+      "belly": {
+        "atLeast10OneIn": 10.18,
+        "atLeast50OneIn": 52.63,
+        "atLeast100OneIn": 4686.3
+      },
+      "zeroPayShare": 0,
+      "percentiles": {
+        "p50": 55.6,
+        "p90": 173.6,
+        "p99": 832.3,
+        "p999": 1944
+      },
+      "risk": {
+        "stdDevBet": 166.002,
+        "stdDevPerCost": 1.66,
+        "pAtLeast5000x": 0.00005,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0041,
+        "cvar1pctBet": 1308.9,
+        "cvar1pctPerCost": 13.09
+      },
+      "seconds": 34.4
+    },
+    "shift": {
+      "cost": 100,
+      "label": "Night Shift",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 33333,
+      "tilt": -0.0284,
+      "naturalRtp": 98.92,
+      "books": 300000,
+      "layers": [
+        {
+          "ad": "shift",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 98.9208,
+          "maxWinRounds": 9,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "oneIn": 1,
+          "meanWinX": 95.9898,
+          "meanSpins": 9.9999
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "bellyShareOfWin": 0.9484
+      },
+      "belly": {
+        "atLeast10OneIn": 2.21,
+        "atLeast50OneIn": 11.97,
+        "atLeast100OneIn": 230.49
+      },
+      "zeroPayShare": 0,
+      "percentiles": {
+        "p50": 39.3,
+        "p90": 224.5,
+        "p99": 874.5,
+        "p999": 1937
+      },
+      "risk": {
+        "stdDevBet": 180.653,
+        "stdDevPerCost": 1.807,
+        "pAtLeast5000x": 0.00003,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0032,
+        "cvar1pctBet": 1332.8,
+        "cvar1pctPerCost": 13.33
+      },
+      "seconds": 72.9
+    },
+    "compound": {
+      "cost": 250,
+      "label": "Compound Interest",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 5357,
+      "tilt": -0.052,
+      "naturalRtp": 98.4,
+      "books": 150000,
+      "layers": [
+        {
+          "ad": "compound",
+          "firstId": 1,
+          "sims": 150000,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 245.9985,
+          "maxWinRounds": 28,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "compound": {
+          "oneIn": 1,
+          "meanWinX": 241.0871,
+          "meanSpins": 9.9994
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 1,
+        "bellyShareOfWin": 0.6053
+      },
+      "belly": {
+        "atLeast10OneIn": 2.93,
+        "atLeast50OneIn": 10.48,
+        "atLeast100OneIn": 2049.05
+      },
+      "zeroPayShare": 0,
+      "percentiles": {
+        "p50": 165.4,
+        "p90": 468.7,
+        "p99": 1277.5,
+        "p999": 2902.9
+      },
+      "risk": {
+        "stdDevBet": 261.572,
+        "stdDevPerCost": 1.046,
+        "pAtLeast5000x": 0.0001867,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 1927.6,
+        "cvar1pctPerCost": 7.71
+      },
+      "seconds": 50.8
+    },
+    "mystery": {
+      "cost": 250,
+      "label": "Mystery Donor",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 333,
+      "tilt": 0.0006,
+      "naturalRtp": 96.67,
+      "books": 200000,
+      "layers": [
+        {
+          "ad": "shift",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.6,
+          "oneIn": 1.67,
+          "naturalMeanX": 98.3785,
+          "maxWinRounds": 2,
+          "tableShare": 0.6000000061
+        },
+        {
+          "ad": "compound",
+          "firstId": 10000001,
+          "sims": 60000,
+          "probability": 0.33,
+          "oneIn": 3.03,
+          "naturalMeanX": 246.5479,
+          "maxWinRounds": 11,
+          "tableShare": 0.3300000016
+        },
+        {
+          "ad": "blood",
+          "firstId": 20000001,
+          "sims": 40000,
+          "probability": 0.07,
+          "oneIn": 14.29,
+          "naturalMeanX": 1446.8414,
+          "maxWinRounds": 1674,
+          "tableShare": 0.06999999232
+        }
+      ],
+      "bonuses": {
+        "shift": {
+          "oneIn": 1.67,
+          "meanWinX": 97.7129,
+          "meanSpins": 10
+        },
+        "compound": {
+          "oneIn": 3.03,
+          "meanWinX": 245.9631,
+          "meanSpins": 9.9992
+        },
+        "blood": {
+          "oneIn": 14.29,
+          "meanWinX": 1446.5713,
+          "meanSpins": 9.9467
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 2,
+        "bellyShareOfWin": 0.8341
+      },
+      "belly": {
+        "atLeast10OneIn": 2.2,
+        "atLeast50OneIn": 10.42,
+        "atLeast100OneIn": 269.49
+      },
+      "zeroPayShare": 0,
+      "percentiles": {
+        "p50": 96.3,
+        "p90": 543.3,
+        "p99": 2752.1,
+        "p999": 5000
+      },
+      "risk": {
+        "stdDevBet": 509.72,
+        "stdDevPerCost": 2.039,
+        "pAtLeast5000x": 0.003002,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 4017.4,
+        "cvar1pctPerCost": 16.07
+      },
+      "seconds": 77.6
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdDevLow": true,
+    "everyBuyPays": true,
+    "bellyFiftyInBonuses": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

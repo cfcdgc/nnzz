@@ -1,0 +1,25 @@
+{
+  "oyun": "vampire_teller",
+  "studyo": "BunsGame",
+  "hedefRtp": 96.69,
+  "bant": [96.68, 96.70],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 150000,
+    "katman": { "dogal": 600000, "shift": 60000, "compound": 60000, "blood": 40000 },
+    "mod": {
+      "snack": { "snack": 300000 },
+      "shift": { "shift": 300000 },
+      "compound": { "compound": 150000 },
+      "mystery": { "shift": 100000, "compound": 60000, "blood": 40000 }
+    }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "ante": 6000 },
+  "tiltSiniri": 0.1,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 3,
+  "tabanStdEnCok": 7.5,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

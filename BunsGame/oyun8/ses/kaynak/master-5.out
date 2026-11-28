@@ -1,0 +1,15 @@
+[sira] BG22-ses-master5: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop                 0.27  1  -16.9 -16.0  -2.92    4.7   3.9  50.1  39 ms before the hit cut; limited 5.6 dB
+reel_stop_2               0.25  1  -17.0 -16.0  -2.67   -3.4  53.8  12.8  end click dropped
+reel_stop_3               0.26  1  -17.6 -16.0  -2.13   -0.3  30.2  37.0  limited 2.1 dB
+reel_stop_4               0.30  1  -16.9 -16.0  -2.21   13.4  41.8  31.6  limited 3.0 dB
+reel_stop_5               0.23  1  -19.0 -16.0  -2.46    6.5  14.7  17.2  limited 6.0 dB; 1.7 dB under the goal (peak bound)
+holy_pop                  0.27  1  -22.5 -19.0  -2.13    4.4   0.9   0.3  limited 6.0 dB; 2.7 dB under the goal (peak bound)
+holy_pop_2                0.35  1  -19.1 -19.0  -4.47    4.1   0.2  95.5  
+holy_pop_3                0.45  1  -20.1 -19.0  -2.26   -1.1   2.6   1.1  limited 1.7 dB
+mirror_shine              0.20  1  -21.2 -19.0  -2.09    7.9  16.2  48.3  limited 6.0 dB; 2.3 dB under the goal (peak bound)
+mirror_shine_2            0.21  1  -19.8 -19.0  -3.23   -3.5   0.1   0.1  end click dropped
+mirror_shine_3            0.38  1  -19.4 -19.0  -9.53   -9.6   0.0   0.1  124 ms before the hit cut
+246 files: mp3 1121 KB, webm 920 KB; rejected so far 77
+manifest: 44 events (44 with files or alias), 246 files, 3 music tracks

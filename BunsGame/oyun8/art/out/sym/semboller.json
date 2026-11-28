@@ -1,0 +1,304 @@
+{
+ "coin": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/coin_body.webp",
+    "x": 27,
+    "y": 15,
+    "w": 202,
+    "h": 225,
+    "z": 0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "drained",
+    "file": "sym/coin_drained.webp",
+    "x": 27,
+    "y": 15,
+    "w": 202,
+    "h": 209,
+    "z": 1,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": true
+   },
+   {
+    "part": "frost",
+    "file": "sym/coin_frost.webp",
+    "x": 15,
+    "y": 1,
+    "w": 226,
+    "h": 231,
+    "z": 2,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": true,
+    "hide": true
+   },
+   {
+    "part": "drop",
+    "file": "sym/coin_drop.webp",
+    "x": 113,
+    "y": 227,
+    "w": 30,
+    "h": 52,
+    "z": 3,
+    "pivot": [
+     0.5,
+     0.0
+    ],
+    "aux": true,
+    "hide": true
+   }
+  ],
+  "flat": "sym/coin.webp",
+  "scale_from_sheet": 0.7611,
+  "fill_long_side": 0.879,
+  "fill_w": 0.789,
+  "fill_h": 0.879,
+  "coverage": 0.512,
+  "value_area": {
+   "cx": 128.0,
+   "cy": 115.7,
+   "w": 138,
+   "h": 132,
+   "note": "red face inside the gold rim, symbol canvas px; print the value centred here"
+  }
+ },
+ "goblet": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/goblet_body.webp",
+    "x": 18,
+    "y": 15,
+    "w": 220,
+    "h": 225,
+    "z": 0,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "blood",
+    "file": "sym/goblet_blood.webp",
+    "x": 58,
+    "y": 24,
+    "w": 141,
+    "h": 84,
+    "z": 1,
+    "pivot": [
+     0.5,
+     0.3
+    ],
+    "aux": false,
+    "hide": false
+   }
+  ],
+  "flat": "sym/goblet.webp",
+  "scale_from_sheet": 0.8282,
+  "fill_long_side": 0.879,
+  "fill_w": 0.859,
+  "fill_h": 0.879,
+  "coverage": 0.507
+ },
+ "bonus": {
+  "parts": [
+   {
+    "part": "moon",
+    "file": "sym/bonus_moon.webp",
+    "x": 33,
+    "y": 32,
+    "w": 191,
+    "h": 193,
+    "z": 0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "bat",
+    "file": "sym/bonus_bat.webp",
+    "x": 132,
+    "y": 59,
+    "w": 65,
+    "h": 33,
+    "z": 1,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "ribbon",
+    "file": "sym/bonus_ribbon.webp",
+    "x": 15,
+    "y": 94,
+    "w": 225,
+    "h": 106,
+    "z": 2,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": false
+   }
+  ],
+  "flat": "sym/bonus.webp",
+  "scale_from_sheet": 0.7197,
+  "fill_long_side": 0.879,
+  "fill_w": 0.879,
+  "fill_h": 0.754,
+  "coverage": 0.473
+ },
+ "garlic": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/garlic_body.webp",
+    "x": 28,
+    "y": 15,
+    "w": 200,
+    "h": 225,
+    "z": 0,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "aux": false,
+    "hide": false
+   }
+  ],
+  "flat": "sym/garlic.webp",
+  "scale_from_sheet": 0.8313,
+  "fill_long_side": 0.879,
+  "fill_w": 0.781,
+  "fill_h": 0.879,
+  "coverage": 0.414
+ },
+ "stake": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/stake_body.webp",
+    "x": 23,
+    "y": 15,
+    "w": 211,
+    "h": 225,
+    "z": 0,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": false,
+    "hide": false
+   }
+  ],
+  "flat": "sym/stake.webp",
+  "scale_from_sheet": 0.8104,
+  "fill_long_side": 0.879,
+  "fill_w": 0.824,
+  "fill_h": 0.879,
+  "coverage": 0.236
+ },
+ "holy": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/holy_body.webp",
+    "x": 40,
+    "y": 47,
+    "w": 176,
+    "h": 194,
+    "z": 0,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "cork",
+    "file": "sym/holy_cork.webp",
+    "x": 109,
+    "y": 15,
+    "w": 50,
+    "h": 58,
+    "z": 1,
+    "pivot": [
+     0.45,
+     1.0
+    ],
+    "aux": false,
+    "hide": false
+   }
+  ],
+  "flat": "sym/holy.webp",
+  "scale_from_sheet": 0.656,
+  "fill_long_side": 0.883,
+  "fill_w": 0.688,
+  "fill_h": 0.883,
+  "coverage": 0.376
+ },
+ "mirror": {
+  "parts": [
+   {
+    "part": "body",
+    "file": "sym/mirror_body.webp",
+    "x": 50,
+    "y": 15,
+    "w": 155,
+    "h": 225,
+    "z": 0,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "aux": false,
+    "hide": false
+   },
+   {
+    "part": "glint",
+    "file": "sym/mirror_glint.webp",
+    "x": 103,
+    "y": 42,
+    "w": 65,
+    "h": 86,
+    "z": 1,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "aux": true,
+    "hide": true
+   }
+  ],
+  "flat": "sym/mirror.webp",
+  "scale_from_sheet": 0.653,
+  "fill_long_side": 0.879,
+  "fill_w": 0.605,
+  "fill_h": 0.879,
+  "coverage": 0.305
+ }
+}

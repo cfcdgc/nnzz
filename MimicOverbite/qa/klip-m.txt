@@ -1,0 +1,19 @@
+
+== PUPPETS (mimic)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+mimic.idle              4.2   0       0       0       0       0.021   100    0.003  -   -   -   0     
+mimic.peek              1.3   0       0       0       9.244   0       0      0      -   -   -   0     
+mimic.spin              0.7   0       0       0       0       0.116   100    0.314  -   -   -   0     
+mimic.bite              0.82  0       0       0       0       0.596   100    1.936  yes yes yes 0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.bite_L            0.82  0.314   0       2.4     5.448   0.634   100    2.518  yes yes yes 0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.bite_R            0.82  0.314   0       2.4     5.448   0.632   100    2.518  yes yes yes 0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.lick              1.9   0       0       0       33.298  0.167   100    0.251  -   -   -   0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.react_small       0.9   0       0       0       0       0.252   100    0.439  yes -   -   0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.react_big         2.2   0       0       0       24.171  0.865   100    1.641  yes yes yes 0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.anticipate        0.6   0       0       0       0       0.137   100    0.181  -   -   -   0     
+mimic.bonus             2.4   0.167   0       1.5     24.833  0.688   100    0.871  yes yes yes 0     lid,eyeL,pupilL,eyeR,pupilR,hingeL,hingeR
+mimic.sad               1.4   0       0       0       0       0.054   100    0.09   -   -   -   0     
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+states of mimic: idle (base) p0, spin p1, bite p1, bite_L p1, bite_R p1, lick p1, react_small p1, react_big p2, anticipate (held) p1, bonus p3, sad p1

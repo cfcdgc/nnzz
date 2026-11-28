@@ -1,0 +1,20 @@
+VISUAL-EFFECT TEXTURE SHEET for the slot game "Underdog" (a cartoon three-headed hound guarding an underworld gate, snapping up bones). Ten separate glowing effect sprites on a pure, flat, solid BLACK background (#000000), to be used with additive blending in a game engine.
+
+LAYOUT: an even grid of 5 columns and 2 rows, ten equal cells, one effect centred in each cell, filling about 75% of the cell, with clear black space around every one. Nothing touches a neighbour or the sheet edge.
+
+Row 1, left to right:
+1. BITE BURST: a jagged, crunchy white-and-cream comic impact star with a toothy bite-shaped notch and a hot yellow core.
+2. BONE CRUMBS: five small ivory bone chips and splinters of different shapes, scattered apart from each other.
+3. EMBER: one single soft glowing orange ember spark with a bright yellow-white core and a short tail.
+4. GOLDEN RAYS: a round fan of soft golden light rays radiating from a bright centre, fading smoothly to black at the tips.
+5. SHOCK RING: one thin, perfectly round ring of hot orange-white light with a soft outer glow, empty black in the middle.
+Row 2, left to right:
+6. SOUL WISP: a small teardrop-shaped turquoise-green ghost light with a pale core and a wavy tail.
+7. DUST PUFF: a soft, round, billowy cartoon puff of pale lilac-grey dust.
+8. DROOL DROP: one fat glossy pale-blue droplet with a bright highlight.
+9. LIGHT COLUMN: a tall, narrow vertical beam of warm gold light, brightest in the middle, with soft feathered edges fading to black on both sides and at both ends.
+10. BLUE FLAME: one plump cobalt-blue flame tongue with a white-blue core, a pointed top and a rounded base.
+
+Every sprite fades smoothly into the pure black; no hard rectangular edges, no frames, no grid lines, no labels, no text. The black background is completely uniform and empty.
+
+STYLE: stylized, painterly, juicy cartoon game effects, saturated colour, soft bloom.

@@ -1,0 +1,62 @@
+{
+ "texture_size": [
+  1201,
+  1045
+ ],
+ "design_px_per_texture_px": 0.62232,
+ "design_size": [
+  747.4,
+  650.3
+ ],
+ "inner_opening_texture_px": [
+  107,
+  196,
+  1039,
+  942
+ ],
+ "inner_opening_design_px": [
+  66.6,
+  122.0,
+  646.6,
+  586.2
+ ],
+ "lamp_sockets_texture_px": [
+  [
+   656.3,
+   96.1,
+   69
+  ],
+  [
+   760.0,
+   98.1,
+   58
+  ],
+  [
+   863.5,
+   95.8,
+   69
+  ]
+ ],
+ "lamp_sockets_design_px": [
+  [
+   408.4,
+   59.8,
+   42.9
+  ],
+  [
+   473.0,
+   61.0,
+   36.1
+  ],
+  [
+   537.4,
+   59.6,
+   42.9
+  ]
+ ],
+ "lamp_texture_size": [
+  66,
+  99
+ ],
+ "note": "place so that inner opening = board area (580x464 design); hinges stick out on the right; lamps centred on the sockets"
+}

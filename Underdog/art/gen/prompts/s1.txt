@@ -1,0 +1,24 @@
+A game-art SPRITE SHEET for the slot game "Underdog": twelve separate reel symbols, painted in exactly the style, materials and colours of the symbols in the reference image (the reference shows them small on a dark board; here each one is painted large, clean and alone).
+
+SHEET LAYOUT: a strict, even grid of 4 columns and 3 rows, twelve equal cells. One symbol per cell, centred in its cell. Every symbol is a single compact, plump object that fills about 82% of its cell's height, all twelve at the same visual size and weight. Wide, clear empty margins between neighbours: no symbol touches or overlaps another cell, nothing is cropped by the sheet edge.
+
+BACKGROUND: the whole sheet behind the symbols is one perfectly flat, uniform, pure chroma-key green (#00FF00). No gradient, no vignette, no texture, no floor, no cast shadows, no glow or haze spilling onto the green, no grid lines, no cell borders, no labels.
+
+THE TWELVE SYMBOLS, row by row, left to right:
+Row 1 (card ranks): the number 10 in warm copper-orange | the rank J in yellow-lime | the rank Q in hot pink | the rank K in pale lilac.
+Row 2: the rank A in bright turquoise | an ancient hero's helmet | a coin purse | a lyre.
+Row 3: a soul lantern | a WILD badge | a BONUS dog bowl | a bone.
+
+DESIGNS:
+- The five card ranks are fat, chunky, inflated block characters, almost as wide as tall, with a glossy enamel face in their own colour, a soft bevel, and a thick dark forged-iron rim studded with a few small rivets. Very thick strokes: they must read instantly at thumbnail size.
+- Helmet: polished bright steel, seen three-quarter from the front, with a tall crimson horsehair crest on top and comic bite marks chewed out of one cheek guard. The crest sits on a clear raised steel ridge.
+- Coin purse: a plump round royal-purple velvet pouch tied with a golden cord, a heap of shiny gold coins bulging out of its open top.
+- Lyre: an emerald-jade lyre with two curled horn-shaped arms, a gold crossbar and bright golden strings, on a small jade base. Thick, chunky arms.
+- Soul lantern: a stout black-iron cage lantern with a carrying ring on top and a big, bright cobalt-blue flame filling the glass inside; the iron has a blue rim light so it never looks like a black blob.
+- WILD badge: a heavy black-iron shield with a bright steel edge, a big glowing lava-orange paw print in the middle, and the word WILD across the lower part in bold molten orange-gold letters.
+- BONUS bowl: a shiny golden dog bowl, wide and low, heaped with a thick juicy red steak, with a red ribbon banner across the front of the bowl carrying the word BONUS in gold.
+- Bone: one fat ivory-white cartoon bone with big knobbly ends, lying on a diagonal, clean and bright with soft cream shading.
+
+STYLE: chunky, plump, volumetric stylized digital painting as in a top-tier modern slot game: exaggerated toy-like proportions, saturated colour, soft but clearly defined forms, rich glossy materials, one light from the upper left, crisp clean silhouettes with a thin dark edge. No photorealism, no flat vector look, no plastic 3D render look. None of the symbols is green like the background.
+
+TEXT: the only writing on the sheet is the rank characters, the word WILD and the word BONUS. Nothing else.

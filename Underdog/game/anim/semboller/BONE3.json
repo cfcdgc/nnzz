@@ -1,0 +1,77 @@
+{
+  "name": "BONE3",
+  "size": [256,256],
+  "base": [0,109.1],
+  "varsayilan": false,
+  "parts": [
+    {"name":"glow","tex":"soft_dot","size":[300,300],"aux":true,"hide":true,"x":0,"y":0,"z":-1,"blend":"add","tint":"#ffc93c"},
+    {"name":"dustL","tex":"dust","size":[84,70],"aux":true,"hide":true,"x":-70,"y":103.1,"z":0},
+    {"name":"dustR","tex":"dust","size":[84,70],"aux":true,"hide":true,"x":72,"y":103.1,"z":0},
+    {"name":"bone","tex":"B3","size":[256,256],"pivot":[0.5,0.9262],"x":0,"y":109.1,"z":1,"arc":[-4,4]},
+    {"name":"num","parent":"bone","x":0,"y":-109.1,"size":[120,70],"z":3,"aux":true,"ph":{"shape":"rect","color":"#000000","alpha":0.004}},
+    {"name":"shine","type":"shimmer","parent":"bone","over":"bone","x":0,"y":-109.1,"rot":40,"size":[46,330],"z":2,"tint":"#fff6c8"},
+    {"name":"crunch","tex":"bite","size":[180,180],"aux":true,"hide":true,"x":0,"y":0,"z":5},
+    {"name":"crumbs","tex":"crumbs","size":[150,150],"aux":true,"hide":true,"x":0,"y":10,"z":4},
+    {"name":"glint","tex":"spark4","size":[80,80],"aux":true,"hide":true,"parent":"bone","x":70,"y":-179.1,"z":4,"blend":"add","tint":"#fff6c8"}
+  ],
+  "clips": {
+    "land": {
+      "dur": 0.56,
+      "tracks": {
+        "$root": {"sy":[[0,1.02],[0.05,0.9,"out"],[0.14,0.99,"sine"],[0.2,0.9,"out"],[0.34,1.01,"sine"],[0.56,1,"sine"]],"sx":[[0,0.99],[0.05,1.07,"out"],[0.14,1,"sine"],[0.2,1.07,"out"],[0.34,0.995,"sine"],[0.56,1,"sine"]]},
+        "bone": {"rot":[[0,3.6],[0.05,3.2],[0.18,-3.4,"quadIn"],[0.3,1.1,"out"],[0.42,-0.4,"sine"],[0.56,0,"sine"]]},
+        "glow": {"alpha":[[0,0.3],[0.2,1,"out"],[0.56,0.35,"out"]]}
+      },
+      "build": [
+        ["puff",{"part":"dustL","at":0.02,"dur":0.4,"rise":4,"drift":-30,"from":0.6,"to":1.5,"peak":0.7}],
+        ["puff",{"part":"dustR","at":0.18,"dur":0.38,"rise":4,"drift":30,"from":0.6,"to":1.5,"peak":0.7}],
+        ["shimmerSweep",{"part":"shine","at":0.22,"dur":0.32,"peak":0.9}]
+      ],
+      "events": [
+        [0.02,"sfx","land_bone",{"agir":true}],
+        [0.2,"sfx","land_bone",{"ikinci":true}]
+      ]
+    },
+    "idle": {
+      "dur": 1.6,
+      "loop": true,
+      "tracks": {
+        "num": {"sx":[[0,1],[0.35,1.1,"out"],[0.8,1],[1.6,1]],"sy":[[0,1],[0.35,1.1,"out"],[0.8,1],[1.6,1]]},
+        "glow": {"alpha":[[0,0.35],[0.8,0.6],[1.6,0.35]]}
+      },
+      "build": [
+        ["shimmerSweep",{"part":"shine","at":0.5,"dur":0.6,"peak":0.6}]
+      ]
+    },
+    "anticipate": {
+      "dur": 0.6,
+      "loop": true,
+      "tracks": {
+        "$root": {"sy":[[0,1.03],[0.15,1.06],[0.3,1.03],[0.45,1.065],[0.6,1.03]],"sx":[[0,1.03],[0.15,1.01],[0.3,1.03],[0.45,1.005],[0.6,1.03]]},
+        "glow": {"alpha":[[0,0.5],[0.3,0.8],[0.6,0.5]]}
+      }
+    },
+    "win": {
+      "dur": 1.14,
+      "tracks": {
+        "bone": {"sy":[[0,1],[0.14,0.93,"sine"],[0.36,1.12,"out"],[0.56,1.09,"sine"],[0.63,1.2,"sine"],[0.74,0.4,"quadIn"],[0.9,1.04,"sine"],[1.02,0.99,"sine"],[1.12,1,"sine"]],"sx":[[0,1],[0.14,1.05,"sine"],[0.36,1.1,"out"],[0.56,1.08,"sine"],[0.63,1.18,"sine"],[0.74,0.4,"quadIn"],[0.9,1.04,"sine"],[1.02,0.99,"sine"],[1.12,1,"sine"]],"y":[[0,0],[0.14,2,"sine"],[0.6,-34,"inOut"],[0.74,-58,"quadIn"],[0.9,0,"sine"]],"rot":[[0.14,0],[0.3,-2,"sine"],[0.46,2,"sine"],[0.6,0,"sine"]],"alpha":[[0.64,1],[0.72,0,"lin"]]},
+        "glow": {"alpha":[[0,0.35],[0.32,0.95,"out"],[0.6,0.8],[0.84,0]]},
+        "crunch": {"alpha":[[0.66,0],[0.7,1],[0.88,1],[1.06,0]],"sx":[[0.66,0.3],[0.76,1.05,"out"],[1.06,0.95]],"sy":[[0.66,0.3],[0.76,1.05,"out"],[1.06,0.95]],"rot":[[0.66,-10],[1.06,8,"out"]]},
+        "crumbs": {"alpha":[[0.66,0],[0.71,1],[0.96,0.9],[1.14,0]],"y":[[0.66,-10],[0.82,-22,"quadOut"],[1.14,40,"quadIn"]],"sx":[[0.66,0.5],[1.14,1.25,"out"]],"sy":[[0.66,0.5],[1.14,1.25,"out"]]}
+      },
+      "build": [
+        ["shimmerSweep",{"part":"shine","at":0.2,"dur":0.34,"peak":0.95}]
+      ],
+      "events": [
+        [0.66,"fx","isirik",{"part":"crunch","tier":3}],
+        [0.66,"fx","kirik",{"part":"crumbs","adet":12}]
+      ]
+    },
+    "dim": {
+      "dur": 0.2,
+      "build": [
+        ["dim",{"dur":0.18,"tint":"#5b6072","scale":0.96}]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1076 @@
+{
+ "meta": {
+  "note": "Underdog (AW17) game sound pack. World: a dark-epic but comic underworld gate guarded by a three-headed dog (Snarl gruff, Chomp bright, Snooze sleepy), bones, brass collar tags, chains, a dripping cave. UI events are NOT here (the AsteraWorks ui_* set comes from the kit). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = one prompt per take, s = seconds, n = takes.",
+  "note2": "Wording rules from kits/ses/README.md section 7: no deep / dull / muffled / low / boom / dark (comes back as sub rumble), no soft / gentle / quiet (comes back faint), objects are described and asked for clear and close-up. Depth comes from the engine (body layer + the long AW room).",
+  "pack": "underdog",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Clear, close-up, short game sound effect, no speech, no background noise.",
+   "multiplier": "Clear, close-up, short game sound effect, no speech, no background noise.",
+   "voice": "Cartoon dog vocal, close microphone, clear, dry, no reverb, no music, no human speech, no background noise.",
+   "big": "Clear, full, punchy game sound effect, no speech, no words.",
+   "loop": "Seamless steady loop, constant level, no melody, no speech."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     150,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   },
+   "voice": {
+    "centroid": [
+     150,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7
+   },
+   "big": {
+    "centroid": [
+     120,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 3,
+    "fade": 0.06
+   },
+   "head_snarl": {
+    "cap": 1,
+    "fade": 0.05
+   },
+   "head_chomp": {
+    "cap": 1,
+    "fade": 0.05
+   },
+   "head_snooze": {
+    "cap": 1,
+    "fade": 0.05
+   }
+  },
+  "note3": "26 Nov (continuation): prompts of takes rejected by the first master round were rewritten (loud, close-up objects with a rattle or tail for body; no coin / chain-jingle wording for mid-range sounds). Round 3: takes rejected twice got new wording modelled on the takes that passed (plain object + action, no \"loud\" / \"close-up\").",
+  "note4": "Round 5 (26 Nov, karar: ajan): land_bone / land_high got \"lim\" 9 dB and win_low_1 \"lim\" 6 dB (a bone knock is a bare transient by nature), and their least-peaky rejected raws were copied back from ham/ret as extra takes; short events got more candidate takes (n raised) instead of a fifth rewording.",
+  "note5": "Audit round 1 (26 Nov): win_lyre_2 raw was clipped (peak -0.3 dBFS, flat tops) and both anticipation loops were peak-bound 8-11 dB under the reel target (bare drum thumps); moved to ham/ret by hand (suffix __m1) and asked again with denser wording. Second try came back 96-99 % under 150 Hz (heartbeat = sub), moved to ret (__m2); third wording drops drums and asks for high strings + clock / bone taps. win_lyre_2 second take came back as one plain decaying 200 Hz tone (contact sheet), moved to ret (__m3) and asked again."
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A heavy iron chain pulled tight once with a short stone scrape, one clear clank.",
+    "A thick rope pulled hard through a wooden pulley, one quick creak and a firm wooden clack, close-up.",
+    "A stone slab dragged a hand's width across a stone floor, one short gritty scrape and a knock.",
+    "A heavy wooden lever thrown forward, one loud chunky wooden clunk with a short ratchet rattle."
+   ]
+  },
+  "reel_spin": {
+   "role": "reel",
+   "s": 2.5,
+   "n": 2,
+   "p": 1,
+   "loop": true,
+   "vol": 0.7,
+   "t": [
+    "A large stone millstone turning steadily, continuous gritty grinding of stone on stone.",
+    "A heavy stone wheel rolling steadily along a stone track, continuous even gritty rumble."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "cap": 5,
+   "gap": 0.02,
+   "t": [
+    "A heavy iron latch slammed shut on a wooden gate, one short solid clunk.",
+    "A wooden trapdoor dropped shut, one short heavy clunk.",
+    "A heavy wooden shutter banged shut, one short solid clunk.",
+    "A heavy oak door bolt slammed home, one short solid clunk.",
+    "A heavy wooden chest lid dropped shut, one loud chunky clunk."
+   ]
+  },
+  "land_high": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 2,
+   "t": [
+    "A steel helmet set down on a wooden chest, one solid clunk and a short rattle.",
+    "A heavy leather pouch dropped on a wooden table, one clear plump thud.",
+    "A brass lantern set down hard on an oak table, one loud firm clunk with a small rattle.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)"
+   ],
+   "lim": 9
+  },
+  "land_bone": {
+   "role": "land",
+   "s": 0.5,
+   "n": 10,
+   "p": 2,
+   "t": [
+    "A big beef bone dropped on a wooden kitchen table, a hollow knock and a rolling rattle.",
+    "A dry bone rolled off a wooden shelf onto the floor, a knock and a rattling roll.",
+    "Two dry bones dropped together into a wooden bowl, a hollow clatter and a rattle.",
+    "A big hollow bone tossed onto a wooden floor, a loud knock and a rolling rattle, close-up.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A big bone tossed onto a wooden plank floor, a hollow knock and a rolling rattle.",
+    "A bone dropped onto a wooden drum, one hollow knock and a short rattle.",
+    "A big dog bone thrown into a wooden crate, a woody clatter that rolls and settles."
+   ],
+   "lim": 9
+  },
+  "land_bonus_1": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "db": -14,
+   "body": 0.2,
+   "t": [
+    "A metal dog food bowl dropped on a stone floor, one short ringing rattle.",
+    "A brass dog bowl set down hard on flagstones, one bright clang with a quick wobble.",
+    "A tin feeding bowl knocked once with a wooden spoon, one clear ringing ding."
+   ]
+  },
+  "land_bonus_2": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "db": -13.5,
+   "body": 0.3,
+   "t": [
+    "A metal dog bowl dropped on stone followed at once by one small brass hand bell ding, bright and clear.",
+    "A brass bowl struck with a spoon twice, rising in pitch, with one small bell ring.",
+    "A tin bowl clang and a bright dinner bell ding together, short and lively."
+   ]
+  },
+  "land_bonus_3": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "db": -13,
+   "body": 0.45,
+   "t": [
+    "A heavy cast-iron dinner bell struck once over a wooden table, a full bright clang with a short bowl rattle.",
+    "Three quick rising clangs on a brass bowl ending in a loud dinner bell ring, triumphant.",
+    "A loud brass dinner bell hit with a metal bowl spinning to rest, big and bright."
+   ]
+  },
+  "wild_stamp": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "character": {
+    "centroid": [
+     100,
+     7000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A hot iron stamp pressed into a wooden shield, one heavy thud and a quick sizzle.",
+    "A hot iron stamp slammed on a leather shield, a solid thud with a quick hiss of steam.",
+    "A glowing iron seal punched into thick hide, one heavy stamp hit and a brief crackling sizzle."
+   ]
+  },
+  "transform": {
+   "role": "land",
+   "alias": {
+    "of": "wild_stamp"
+   },
+   "p": 2
+  },
+  "bone_grab_snarl": {
+   "role": "voice",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "group": "head_snarl",
+   "cool": 0.15,
+   "t": [
+    "A big angry dog snapping its jaws shut once on a bone, one sharp crunchy bite with a short growl.",
+    "A large guard dog lunging and biting down hard on a bone, a single fast snap and a gruff grunt.",
+    "A bulldog chomping a bone in one quick hard bite, teeth clack and a short snarl."
+   ]
+  },
+  "bone_grab_chomp": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "group": "head_chomp",
+   "cool": 0.15,
+   "t": [
+    "A happy big dog licking then crunching a bone twice, slurp, crunch crunch, and a pleased little whine.",
+    "An excited dog slobbering over a bone and biting it two times quickly, a wet lick and two crisp crunches.",
+    "A greedy cheerful dog gobbling a bone, a sloppy slurp, two fast munches and a happy grunt."
+   ]
+  },
+  "bone_grab_snooze": {
+   "role": "voice",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "group": "head_snooze",
+   "cool": 0.15,
+   "t": [
+    "A sleepy big dog yawning widely and then lazily biting a bone once, a long yawn then one slow crunch.",
+    "A drowsy old hound giving a groaning yawn that ends in a single lazy chomp on a bone.",
+    "A tired dog mumbling a sleepy sigh and slowly crunching a bone one time."
+   ]
+  },
+  "dog_gulp": {
+   "role": "voice",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cool": 0.1,
+   "t": [
+    "A big cartoon dog swallowing a mouthful in one loud gulp.",
+    "A large cartoon dog gulping down a big mouthful, a loud wet throaty glug and a smack of the lips.",
+    "A comical loud single gulp of a hungry dog swallowing."
+   ]
+  },
+  "tag_up_1": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.2,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A small brass dog tag flicked with a fingernail, one short bright ting.",
+    "A small brass hand bell rung once, a clear bright ding with a short shimmer, close-up.",
+    "A small brass tag swinging against a buckle once, one short ting."
+   ]
+  },
+  "tag_up_2": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.35,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A brass hand bell struck firmly once, a loud clear warm ding with a ringing tail, close-up.",
+    "A medium brass bell tapped with a wooden stick, one clear round ding.",
+    "A brass ship bell struck once, a round clear ding with a short ring."
+   ]
+  },
+  "tag_up_3": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.55,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A bright bronze temple bell struck once with a shimmer of small chimes, clear and ringing.",
+    "A polished brass bell hit hard once, a bright ringing ding with a sparkling chime tail.",
+    "Two brass bells struck together a fifth apart, one bright ringing chord."
+   ]
+  },
+  "tag_up_4": {
+   "role": "multiplier",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "tonal": true,
+   "body": 0.9,
+   "duck": [
+    1.2,
+    0.6
+   ],
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A large bronze bell struck hard with a burst of flame, bright, powerful and ringing.",
+    "A big brass gong hit once with a roaring fire flare, a strong shimmering ring.",
+    "A great bell clang with a fiery whoosh and glittering high chimes, triumphant."
+   ]
+  },
+  "bone_giant": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A roaring burst of fire followed by one huge bright gong strike that rings out, powerful and clear.",
+    "A fire-breathing whoosh that ends in a massive temple gong hit with a long shimmering ring."
+   ]
+  },
+  "tag_fly": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 4,
+   "p": 2,
+   "body": 0.1,
+   "cap": 3,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A small brass disc landing in a brass tray, one short bright tick.",
+    "A brass tag dropped into a wooden bowl, one short tick and a small rattle.",
+    "A dog tag clicking onto an iron hook, one short tick with a tiny ring.",
+    "A brass tag sliding down a string and clacking onto a wooden peg, a short jingle and a knock."
+   ]
+  },
+  "mult_stamp": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "body": 0.7,
+   "t": [
+    "A heavy brass seal stamped onto a thick oak table, one solid weighty thump with a short ring.",
+    "A heavy brass seal slammed onto a leather book, one solid weighty thump with a short ring.",
+    "A brass mallet striking a brass plate lying on wood once, a strong full clang and thud."
+   ]
+  },
+  "tag_lost": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "p": 3,
+   "vol": 0.8,
+   "t": [
+    "A grumpy dog giving one short annoyed grumble, 'hmph'.",
+    "A disappointed dog letting out one short falling whine.",
+    "A dog sighing through its nose with a tiny sad whimper."
+   ]
+  },
+  "win_low_1": {
+   "role": "win",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "body": 0.2,
+   "t": [
+    "Two small iron plates tapped together once, a short warm clank.",
+    "A copper cup set down on a brass tray, one short warm clank.",
+    "A copper cup set down on an iron tray, one short warm clank.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)"
+   ],
+   "lim": 6
+  },
+  "win_low_2": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "body": 0.3,
+   "t": [
+    "A wooden spoon striking a copper pot twice quickly, a full ringing bong.",
+    "A copper pan struck once with a wooden spoon, a clear ringing bong.",
+    "A cast-iron bell on a farm gate struck once, a short bright ring with a wooden knock."
+   ]
+  },
+  "win_low_3": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.45,
+   "t": [
+    "Two heavy iron plates crashed together with a burst of sparks, a big bright ringing clang.",
+    "A blacksmith hammer striking an anvil once, a strong ringing clang.",
+    "A large copper pot lid struck hard with a wooden mallet, a loud bold ringing clang, close-up."
+   ]
+  },
+  "win_lantern": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.35,
+   "t": [
+    "A torch flaring up with a loud full whoosh and a crackle of fire, close-up.",
+    "A blue fire igniting with a short roar and a ghostly breath, short and magical.",
+    "A torch flame bursting brighter with a hollow whoosh and one glass chime."
+   ]
+  },
+  "win_lyre": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.35,
+   "character": {
+    "centroid": [
+     150,
+     8000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   },
+   "t": [
+    "Five strings of a small lyre plucked in a quick rising run, bright and clear.",
+    "A small harp plucked one string after another going up, five bright clear notes.",
+    "An ancient lyre strummed upward once, five clear ringing notes."
+   ]
+  },
+  "win_purse": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.4,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.55,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A heavy leather sack of treasure dropped onto an oak table, a loud thick thud with a chunky rattle.",
+    "A leather sack of treasure thrown onto a wooden chest, a thick thud with a chunky rattle.",
+    "A leather sack of treasure dropped onto a wooden chest, a thick thud and a long chunky rattle."
+   ]
+  },
+  "win_helmet": {
+   "role": "win",
+   "s": 0.8,
+   "n": 5,
+   "p": 2,
+   "body": 0.5,
+   "t": [
+    "A sword blow glancing off a steel helmet, one strong ringing clang.",
+    "A blacksmith hammer striking a steel helmet on an anvil, one bright ringing clang.",
+    "Big teeth biting down on a steel helmet, a crunch of bending steel with a bright ring.",
+    "A heavy mace striking a steel helmet, one strong clang with a long ring.",
+    "A steel helmet dropped onto a stone floor, a ringing clang that wobbles and settles."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "tonal": true,
+   "body": 0.25,
+   "t": [
+    "A comic bassoon playing two quick rising notes with a small brass bell ding.",
+    "A short playful pizzicato string pluck and a quick horn stab, two rising notes.",
+    "A tiny triumphant brass sting, one quick rising pair of notes with a wood block hit.",
+    "A quick bouncy bassoon and xylophone flourish, two cheerful rising notes."
+   ]
+  },
+  "win": {
+   "role": "win",
+   "alias": {
+    "of": "win_small"
+   },
+   "p": 1
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.45,
+   "t": [
+    "A cheerful three-note rising fanfare on bassoon and brass with a coin jingle.",
+    "A playful rising pizzicato run ending in a bright horn stab and a bell.",
+    "A bouncy three-note brass and timpani flourish, triumphant and short."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.5,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.7,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A bold four-note rising brass fanfare with a timpani roll and a bell, triumphant.",
+    "A heroic short horn fanfare with a cymbal swell and a choir hit.",
+    "A grand rising brass and choir flourish ending on a big drum hit."
+   ]
+  },
+  "bark_snarl": {
+   "role": "voice",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "group": "head_snarl",
+   "cool": 0.15,
+   "t": [
+    "One gruff rough bark of a big angry mastiff, close-up.",
+    "A single harsh bark of a large bulldog, short and fierce.",
+    "One snarling bark of a big guard dog, rough and short."
+   ]
+  },
+  "bark_chomp": {
+   "role": "voice",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "group": "head_chomp",
+   "cool": 0.15,
+   "t": [
+    "One bright happy bark of an excited dog, close-up.",
+    "A single cheerful yappy bark of a playful dog.",
+    "One joyful high 'arf' of an eager dog."
+   ]
+  },
+  "bark_snooze": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "group": "head_snooze",
+   "cool": 0.15,
+   "t": [
+    "One slow sleepy 'woof' of a tired old hound, lazy and breathy.",
+    "A drowsy half-hearted bark that trails off into a yawn.",
+    "A lazy mumbled 'boof' of a sleepy big dog."
+   ]
+  },
+  "woof_snarl": {
+   "role": "voice",
+   "alias": {
+    "of": "bark_snarl",
+    "vol": 0.7
+   },
+   "p": 3
+  },
+  "woof_chomp": {
+   "role": "voice",
+   "alias": {
+    "of": "bark_chomp",
+    "vol": 0.7
+   },
+   "p": 3
+  },
+  "woof_snooze": {
+   "role": "voice",
+   "alias": {
+    "of": "bark_snooze",
+    "vol": 0.7
+   },
+   "p": 3
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "body": 0,
+   "cap": 4,
+   "gap": 0.03,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   },
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "One wooden xylophone bar struck once, a short warm tick.",
+    "One small temple block struck once, a short hollow wooden tock.",
+    "One marimba bar struck once, a short warm wooden tick."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.5,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A bone dropped into a brass dog bowl with a full ringing final clang and a short rattle.",
+    "A heavy brass weight dropped into a wooden bowl of bones, a final rattling clunk and a ring.",
+    "A bone dropped into a brass dog bowl with a ringing final clang."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "A triumphant short brass fanfare with one happy big dog bark at the end, bold.",
+    "A bold horn and timpani fanfare with a joyful dog bark, energetic and short."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.55
+   ],
+   "t": [
+    "A big rising brass and choir fanfare with three dogs barking one after another, exciting.",
+    "A powerful orchestral hit and rising horns with three dogs barking in turn."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.5
+   ],
+   "t": [
+    "An epic orchestral fanfare with pounding drums and choir and a big dog howl rising over it."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.5,
+    0.45
+   ],
+   "t": [
+    "Three wolves howling in harmony over a massive orchestral and choir climax with a roaring lava eruption, the biggest triumphant finish."
+   ]
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 2.5,
+   "n": 2,
+   "p": 2,
+   "loop": true,
+   "duck": [
+    1,
+    0.6
+   ],
+   "t": [
+    "Tense fast violin tremolo with a ticking clock and quick eager dog sniffing in rhythm, suspense.",
+    "Nervous high string tremolo with rattling bones tapping in rhythm and quick dog sniffs, suspense building."
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.6,
+   "n": 8,
+   "p": 2,
+   "t": [
+    "A heavy wooden door slammed shut with a quick dog snort.",
+    "A wooden chest lid dropped shut with a quick breathy dog huff.",
+    "A short drum thump with a quick breathy dog snort.",
+    "A short drum thump with a quick breathy dog grunt.",
+    "A big wooden mallet hitting a barrel with a quick dog snort.",
+    "A short leather drum thump and a quick dog sniff.",
+    "A heavy book slammed on a table with a quick dog huff.",
+    "A short wooden knock and a quick breathy dog snort."
+   ]
+  },
+  "dog_sniff": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big dog sniffing the air eagerly, three quick loud sniffs.",
+    "A hungry hound snuffling fast, a burst of wet sniffs.",
+    "A dog sniffing excitedly with one short lip smack."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.5
+   ],
+   "t": [
+    "Three dogs howling together in a rising chord, big and exciting, with heavy iron chains rattling.",
+    "A pack of three hounds howling a harmonized 'awoo' over rattling chains and a drum hit."
+   ]
+  },
+  "gate_open": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A giant stone gate grinding open with a groaning creak and a rush of roaring fire from inside.",
+    "Two huge wooden and iron doors creaking open with a long grinding scrape and a rising whoosh of fire."
+   ]
+  },
+  "bonus_dinner": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A big brass dinner bell ringing three times, warm and bright, with a happy dog bark at the end."
+   ]
+  },
+  "bonus_frenzy": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "Many big dog paws drumming fast on a wooden floor, a wild clattering roll that ends in two excited barks."
+   ]
+  },
+  "bonus_leash": {
+   "role": "big",
+   "s": 3.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.45
+   ],
+   "t": [
+    "A heavy chain pulled tight and creaking, then snapping with a crack, followed by a big roaring dog howl and an orchestral brass hit."
+   ]
+  },
+  "bonus_bite": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2,
+    0.5
+   ],
+   "t": [
+    "One enormous monster bite, giant jaws crunching down with a huge crisp crunch and a satisfied growl."
+   ]
+  },
+  "bonus_total": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.5
+   ],
+   "t": [
+    "A full contented dog burp, a long happy sigh and a snore, followed by a short warm brass fanfare.",
+    "A short triumphant brass fanfare ending with a dog's satisfied burp and sleepy sigh, comic."
+   ]
+  },
+  "bonus_out": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A big wet dog shaking itself off, ears flapping and collar tags jingling.",
+    "A big dog shaking its whole body hard, flapping ears and floppy jowls, a wet flubbering sound, close-up."
+   ]
+  },
+  "add_spins": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.4,
+   "t": [
+    "A bright dinner bell rung twice quickly with an excited dog yip.",
+    "Two quick rising brass bell dings and a happy short bark."
+   ]
+  },
+  "paw_swat": {
+   "role": "land",
+   "s": 0.5,
+   "n": 8,
+   "p": 3,
+   "t": [
+    "A big padded paw slapping a bone across a stone floor, one heavy padded smack.",
+    "A big padded paw slapping a bone across a wooden floor, one heavy padded smack.",
+    "A big padded paw slapping a leather ball across a stone floor, one heavy padded smack.",
+    "A heavy padded paw swatting a bone off a table, one padded smack and a clatter.",
+    "A big dog paw slapping a wooden bowl across the floor, one padded smack and a scrape.",
+    "A big padded paw smacking a bone into a wall, one padded hit and a knock.",
+    "A heavy furry paw swatting a stick across a stone floor, a padded slap and a skid.",
+    "A big padded paw slamming down on a bone, one heavy padded smack and a crack."
+   ]
+  },
+  "mystery_open": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2,
+    0.6
+   ],
+   "t": [
+    "A wooden chest lid creaking open, then a rising magical whoosh that swells and ends in a bright full chord.",
+    "A large wooden box rattled by growling dogs, then a whoosh and a sparkling rising swell."
+   ]
+  },
+  "mystery_none": {
+   "role": "win",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.3,
+   "t": [
+    "An empty metal dog bowl knocked over and spinning hollowly to a stop.",
+    "A hollow empty tin bowl tapped once, an empty bong, with one small sad dog whine."
+   ]
+  },
+  "mystery_dinner": {
+   "role": "big",
+   "alias": {
+    "of": "bonus_dinner"
+   },
+   "p": 3
+  },
+  "mystery_frenzy": {
+   "role": "big",
+   "alias": {
+    "of": "bonus_frenzy"
+   },
+   "p": 3
+  },
+  "mystery_leash": {
+   "role": "big",
+   "alias": {
+    "of": "bonus_leash"
+   },
+   "p": 3
+  },
+  "dog_snore": {
+   "role": "voice",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "group": "head_snooze",
+   "vol": 0.7,
+   "t": [
+    "A big dog snoring, one long comic snore in and a whistling breath out.",
+    "A sleeping hound snoring loudly once with a fluttering lip."
+   ]
+  },
+  "idle_headbutt": {
+   "role": "land",
+   "s": 0.5,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "t": [
+    "A big dog head bumping into a wooden barrel, one loud hollow thunk and a wobbling rattle.",
+    "A wooden bucket knocked over by a head butt, a loud hollow clonk and a short rolling rattle."
+   ]
+  },
+  "chain_rattle": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "vol": 0.8,
+   "character": {
+    "centroid": [
+     100,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A heavy iron chain dropped in a pile onto wooden planks, a chunky clanking thud, close-up.",
+    "A thick chain dragged across a wooden floor once, a heavy chunky rattle with a knock.",
+    "A dog chain pulled tight and released, a quick heavy jingle."
+   ]
+  },
+  "cave_drip": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 3,
+   "tonal": true,
+   "send": 0.5,
+   "vol": 0.55,
+   "character": {
+    "centroid": [
+     100,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A single water drop falling into a still cave pool, one clear plink.",
+    "A water drop falling into a metal cup of water, one clear bright plink.",
+    "A water drop falling from a stalactite onto a wet rock, one bright plip.",
+    "A water drop falling from a stalactite into a rock pool, one bright plip."
+   ]
+  },
+  "amb_cave": {
+   "role": "ambience",
+   "s": 8,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "t": [
+    "Inside a huge underground cave: slow dripping water, a distant rumble of flowing lava, faint wind, steady and calm."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Dark comic underworld march for a slot game, 92 BPM, 4/4, D minor. Low pizzicato strings play a walking bass, bone and wood percussion (xylophone, woodblocks, rattles) keep the beat, a humorous bassoon carries the melody, a distant wordless male choir hums in the background. Sneaky, playful and mysterious, steady level with no big dynamic changes, no intro, no ending, loopable, instrumental.",
+   "ms": 38000,
+   "bpm": 92,
+   "beats": 4,
+   "maxLoop": 36
+  },
+  "bonus": {
+   "t": "Fast energetic dark-comic chase music for a slot bonus round, 118 BPM, 4/4, D minor. Driving drums and timpani, punchy low brass stabs, a quick bassoon and pizzicato string motif, bone xylophone runs, wordless choir shouts. Exciting, heroic and mischievous, steady high energy with no breaks, no intro, no ending, loopable, instrumental.",
+   "ms": 38000,
+   "bpm": 118,
+   "beats": 4,
+   "maxLoop": 29
+  },
+  "hidden": {
+   "alias": "bonus"
+  }
+ }
+}

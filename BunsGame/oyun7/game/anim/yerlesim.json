@@ -1,0 +1,117 @@
+{
+ "not": "Stage 1280x720 (land). x, y = centre of the definition box (kukla view origin); olcek = stage px per design unit; boyut = k.boyut(w, h). v1.1.0 layout (two-storey gantry). Portrait: the same composition scaled (sahne-oyun.js diz).",
+ "maskot": {
+  "tanim": "maskot.json",
+  "x": 418.5,
+  "y": 77.9,
+  "olcek": 0.2237,
+  "boyut": [
+   138.7,
+   116.3
+  ],
+  "ayak_y": 132.0,
+  "kutu": [
+   349.2,
+   19.7,
+   487.8,
+   136.0
+  ]
+ },
+ "top": {
+  "tanim": "maskot_top.json",
+  "sol_x": 473.5,
+  "taban_y": 131.0,
+  "cap_px": [
+   56.0,
+   60.9,
+   65.8,
+   70.7,
+   75.6,
+   80.5,
+   85.5,
+   90.4,
+   95.3,
+   100.2,
+   105.1,
+   110.0
+  ],
+  "carpan": [
+   1,
+   2,
+   3,
+   5,
+   8,
+   12,
+   20,
+   35,
+   60,
+   100,
+   250,
+   500
+  ],
+  "maskot_sinifi": [
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2
+  ],
+  "formul": "d = cap_px[size-1]; view centre = (sol_x + d/2, taban_y - d/2); olcek = d / 280; k.boyut(300 * d / 280, 300 * d / 280)",
+  "cikartma": {
+   "boy": 0.32,
+   "yaricap": 0.72,
+   "aci": 25,
+   "en_cok": 14,
+   "not_": "sticker = semboller atlas sym_<id>, child of k.parca(\"body\"), random point within 0.72 R of the centre, size 0.32 x d, rot +-25 deg; over 14 the oldest fades out"
+  }
+ },
+ "tabela": {
+  "tanim": "maskot_tabela.json",
+  "x": 847.0,
+  "y": 76.1,
+  "olcek": 0.2895,
+  "boyut": [
+   115.8,
+   110.0
+  ],
+  "panel": [
+   804.5,
+   42.8,
+   890.2,
+   90.8
+  ]
+ },
+ "cerceve": {
+  "grid": [
+   370,
+   148,
+   910,
+   598
+  ],
+  "cell": 90,
+  "road_y": 124.0,
+  "fit": [
+   314,
+   0,
+   652,
+   600
+  ],
+  "not_": "frame design box from art/parcalar.json cerceve.design"
+ },
+ "ucus": {
+  "sure": 0.5,
+  "ara": 0.04,
+  "olcek_son": 0.55,
+  "tepe_px": 90,
+  "iz_sikke": 4,
+  "kolay": "quadIn on t, the arc is a quadratic Bezier",
+  "not_": "start = cell centre; end = the ball contact point (maskot_top part yapisL / yapisU / yapisR via k.nokta()); control = (mid x, min(start y, end y) - tepe_px); contact side: start x < ball centre - 0.3 d -> L, > +0.3 d -> R, else U"
+ }
+}

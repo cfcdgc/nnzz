@@ -1,0 +1,277 @@
+{
+  "checkedAt": "2026-11-28T04:09:53.135Z",
+  "fullVerification": true,
+  "engineSha256": "e96df5abcd19e4634de161f3bed7d93331ea2c024035bafbe6bd9c6141a8c575",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 288547,
+      "engineSamples": 795,
+      "rtp": 96.22,
+      "hitPct": 59.89451,
+      "stdDevX": 18.865,
+      "maxWin": 10000,
+      "maxWinOneIn": 4462717,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 99.63559,
+          "want": 99.63559
+        },
+        {
+          "ad": "feed",
+          "pct": 0.353408,
+          "want": 0.353409
+        },
+        {
+          "ad": "gold",
+          "pct": 0.01,
+          "want": 0.010001
+        },
+        {
+          "ad": "open",
+          "pct": 0.001,
+          "want": 0.001
+        }
+      ],
+      "bonuses": {
+        "feed": {
+          "meanWinX": 94.7636,
+          "oneIn": 282.95
+        },
+        "gold": {
+          "meanWinX": 292.4676,
+          "oneIn": 9999.26
+        },
+        "open": {
+          "meanWinX": 1982.5159,
+          "oneIn": 99992.63
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 4,
+        "feed": 10000001,
+        "maxWin": 10003994,
+        "gold": 20000001,
+        "open": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 288477,
+      "engineSamples": 824,
+      "rtp": 96.219999,
+      "hitPct": 60.171228,
+      "stdDevX": 46.557,
+      "maxWin": 10000,
+      "maxWinOneIn": 614401,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 97.885096,
+          "want": 97.885097
+        },
+        {
+          "ad": "feed",
+          "pct": 2.051079,
+          "want": 2.051079
+        },
+        {
+          "ad": "gold",
+          "pct": 0.058022,
+          "want": 0.058023
+        },
+        {
+          "ad": "open",
+          "pct": 0.005801,
+          "want": 0.005802
+        }
+      ],
+      "bonuses": {
+        "feed": {
+          "meanWinX": 98.8831,
+          "oneIn": 48.75
+        },
+        "gold": {
+          "meanWinX": 303.0168,
+          "oneIn": 1723.46
+        },
+        "open": {
+          "meanWinX": 1959.4853,
+          "oneIn": 17236.55
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "feed": 10000001,
+        "maxWin": 10001269,
+        "gold": 20000001,
+        "open": 30000001
+      },
+      "errors": []
+    },
+    "crown": {
+      "passed": true,
+      "books": 65953,
+      "engineSamples": 240,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "stdDevX": 193.346,
+      "maxWin": 10000,
+      "maxWinOneIn": 25692,
+      "layers": [
+        {
+          "ad": "crown",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 15079
+      },
+      "errors": []
+    },
+    "feed": {
+      "passed": true,
+      "books": 32443,
+      "engineSamples": 183,
+      "rtp": 96.22,
+      "hitPct": 99.99681,
+      "stdDevX": 253.917,
+      "maxWin": 10000,
+      "maxWinOneIn": 24417,
+      "layers": [
+        {
+          "ad": "feed",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "feed": {
+          "meanWinX": 95.8506,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "feed": 1,
+        "maxWin": 1292,
+        "loss": 1552
+      },
+      "errors": []
+    },
+    "gold": {
+      "passed": true,
+      "books": 42004,
+      "engineSamples": 327,
+      "rtp": 96.22,
+      "hitPct": 99.709512,
+      "stdDevX": 486.406,
+      "maxWin": 10000,
+      "maxWinOneIn": 4394,
+      "layers": [
+        {
+          "ad": "gold",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "gold": {
+          "meanWinX": 288.3468,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "gold": 1,
+        "loss": 208,
+        "maxWin": 1334
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 61035,
+      "noneLocks": {
+        "books": 20000,
+        "counts": [
+          15000,
+          4400,
+          600
+        ],
+        "sharePct": [
+          75,
+          22,
+          3
+        ],
+        "naturalPct": [
+          74.63,
+          22.39,
+          2.99
+        ]
+      },
+      "engineSamples": 284,
+      "rtp": 96.22,
+      "hitPct": 89.895808,
+      "stdDevX": 746.435,
+      "maxWin": 10000,
+      "maxWinOneIn": 1559,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 24.999999,
+          "want": 25
+        },
+        {
+          "ad": "feed",
+          "pct": 33,
+          "want": 33
+        },
+        {
+          "ad": "gold",
+          "pct": 34,
+          "want": 34
+        },
+        {
+          "ad": "open",
+          "pct": 8,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "feed": {
+          "meanWinX": 94.5115,
+          "oneIn": 3.03
+        },
+        "gold": {
+          "meanWinX": 292.0162,
+          "oneIn": 2.94
+        },
+        "open": {
+          "meanWinX": 1972.322,
+          "oneIn": 12.49
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "feed": 10000001,
+        "maxWin": 10006658,
+        "gold": 20000001,
+        "open": 30000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

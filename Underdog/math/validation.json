@@ -1,0 +1,274 @@
+{
+  "checkedAt": "2026-11-28T04:12:35.561Z",
+  "fullVerification": true,
+  "engineSha256": "3df5cf92b86a5ed8055e2b47fa5462c5c731ecbe6be4217573c6642cf33de24c",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 600025,
+      "engineSamples": 1342,
+      "rtp": 96.22,
+      "hitPct": 52.80595,
+      "maxWin": 10000,
+      "maxWinOneIn": 4847316,
+      "pAtLeast5000xPct": 0.000231,
+      "pAtLeast10000xPct": 0.00002,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 99.6241621094413,
+          "natural": 99.62416210937502
+        },
+        {
+          "key": "dinner",
+          "pct": 0.3609667967902,
+          "natural": 0.360966796875
+        },
+        {
+          "key": "frenzy",
+          "pct": 0.0146337890732,
+          "natural": 0.014633789062499998
+        },
+        {
+          "key": "leash",
+          "pct": 0.0002373046951,
+          "natural": 0.00023730468749999994
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "meanWinX": 92.8728,
+          "oneIn": 277.03
+        },
+        "frenzy": {
+          "meanWinX": 288.4285,
+          "oneIn": 6833.5
+        },
+        "leash": {
+          "meanWinX": 1961.9936,
+          "oneIn": 421399.16
+        }
+      },
+      "openingSpinWithBonePct": 9.475933,
+      "examples": {
+        "loss": 2,
+        "dinner": 10000001,
+        "maxWin": 10026671,
+        "frenzy": 20000001,
+        "leash": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 600023,
+      "engineSamples": 1366,
+      "rtp": 96.219999,
+      "hitPct": 52.541272,
+      "maxWin": 10000,
+      "maxWinOneIn": 427975,
+      "pAtLeast5000xPct": 0.001647,
+      "pAtLeast10000xPct": 0.000233,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 97.9697815040002,
+          "natural": 97.9697814994944
+        },
+        {
+          "key": "dinner",
+          "pct": 1.8777778380401,
+          "natural": 1.8777778421760003
+        },
+        {
+          "key": "frenzy",
+          "pct": 0.147788070431,
+          "natural": 0.14778807091200002
+        },
+        {
+          "key": "leash",
+          "pct": 0.0046525875284,
+          "natural": 0.004652587417600002
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "meanWinX": 96.7377,
+          "oneIn": 53.25
+        },
+        "frenzy": {
+          "meanWinX": 287.7121,
+          "oneIn": 676.64
+        },
+        "leash": {
+          "meanWinX": 1970.8581,
+          "oneIn": 21493.41
+        }
+      },
+      "openingSpinWithBonePct": 9.702265,
+      "examples": {
+        "loss": 3,
+        "dinner": 10000001,
+        "maxWin": 10056980,
+        "frenzy": 20000001,
+        "leash": 30000001
+      },
+      "errors": []
+    },
+    "bite": {
+      "passed": true,
+      "books": 200000,
+      "engineSamples": 420,
+      "rtp": 96.220004,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 10000,
+      "pAtLeast5000xPct": 0.057555,
+      "pAtLeast10000xPct": 0.009999,
+      "strata": [
+        {
+          "key": "bite",
+          "pct": 100,
+          "natural": 100
+        }
+      ],
+      "bonuses": {
+        "bite": {
+          "meanWinX": 96.22,
+          "oneIn": 1
+        }
+      },
+      "openingSpinWithBonePct": null,
+      "examples": {
+        "bite": 1,
+        "maxWin": 2890
+      },
+      "errors": []
+    },
+    "dinner": {
+      "passed": true,
+      "books": 100014,
+      "engineSamples": 220,
+      "rtp": 96.219998,
+      "hitPct": 99.985028,
+      "maxWin": 10000,
+      "maxWinOneIn": 18986,
+      "pAtLeast5000xPct": 0.046891,
+      "pAtLeast10000xPct": 0.005266,
+      "strata": [
+        {
+          "key": "dinner",
+          "pct": 100,
+          "natural": 100
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "meanWinX": 95.8695,
+          "oneIn": 1
+        }
+      },
+      "openingSpinWithBonePct": 9.485417,
+      "examples": {
+        "dinner": 1,
+        "loss": 6194,
+        "maxWin": 20938
+      },
+      "errors": []
+    },
+    "frenzy": {
+      "passed": true,
+      "books": 100000,
+      "engineSamples": 253,
+      "rtp": 96.219998,
+      "hitPct": 99.994009,
+      "maxWin": 10000,
+      "maxWinOneIn": 1851,
+      "pAtLeast5000xPct": 0.337376,
+      "pAtLeast10000xPct": 0.053999,
+      "strata": [
+        {
+          "key": "frenzy",
+          "pct": 100,
+          "natural": 100
+        }
+      ],
+      "bonuses": {
+        "frenzy": {
+          "meanWinX": 288.3946,
+          "oneIn": 1
+        }
+      },
+      "openingSpinWithBonePct": 9.656985,
+      "examples": {
+        "frenzy": 1,
+        "maxWin": 2507,
+        "loss": 10238
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 120011,
+      "engineSamples": 657,
+      "rtp": 96.220001,
+      "hitPct": 88.222629,
+      "maxWin": 10000,
+      "maxWinOneIn": 1026,
+      "pAtLeast5000xPct": 0.685026,
+      "pAtLeast10000xPct": 0.097433,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 24.9999990807499,
+          "natural": 25
+        },
+        {
+          "key": "dinner",
+          "pct": 33.00000035183,
+          "natural": 33
+        },
+        {
+          "key": "frenzy",
+          "pct": 34.00000037934,
+          "natural": 34
+        },
+        {
+          "key": "leash",
+          "pct": 8.00000018808,
+          "natural": 8
+        }
+      ],
+      "bonuses": {
+        "dinner": {
+          "meanWinX": 96.0929,
+          "oneIn": 3.03
+        },
+        "frenzy": {
+          "meanWinX": 283.8574,
+          "oneIn": 2.94
+        },
+        "leash": {
+          "meanWinX": 2000.8765,
+          "oneIn": 12.49
+        }
+      },
+      "openingSpinWithBonePct": 9.610132,
+      "examples": {
+        "loss": 1,
+        "dinner": 10000001,
+        "maxWin": 10033526,
+        "frenzy": 20000001,
+        "leash": 30000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "rtpSpread": 0.000006,
+  "passed": true
+}

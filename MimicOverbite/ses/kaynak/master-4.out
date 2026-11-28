@@ -1,0 +1,17 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+pop                       0.24  1  -18.6 -15.0  -2.04   21.7   1.8  14.0  limited 6.0 dB; 2.4 dB under the goal (peak bound)
+pop_2                     0.31  1  -16.4 -15.0  -2.27    4.5   0.0   0.0  end click dropped; limited 6.0 dB; 1.2 dB under the goal (peak bound)
+pop_3                     0.40  1  -16.4 -15.0  -2.48   -3.1   1.1   3.7  
+pop_4.mp3                REJECTED: off brand: centroid 3859 Hz outside 100-3600 Hz
+sum_stamp                 0.23  1  -15.4 -13.0  -2.28    0.3  55.1  13.7  limited 4.0 dB; 2.4 dB under the goal (peak bound)
+sum_stamp_2.mp3          REJECTED: too peaky: 4.3 dB under the level even after 4 dB of limiting (a spike with no body)
+sum_stamp_3.mp3          REJECTED: too faint (peak -35 dBFS)
+sym_wild.mp3             REJECTED: too faint after the low cut (needs +30 dB)
+sym_wild_2.mp3           REJECTED: too peaky: 10.2 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_wild                  0.74  2  -15.0 -13.0  -2.65   -1.3   9.1   8.3  body (thump) mixed in: 150-300 Hz 0.1% -> 6.1%; limited 4.0 dB; 0.9 dB under the goal (peak bound)
+sym_low                   0.32  1  -17.2 -15.0  -2.71   18.7  54.8  44.4  52 ms before the hit cut; limited 6.0 dB; 2.1 dB under the goal (peak bound)
+sym_low_2                 0.28  1  -16.0 -15.0  -2.02    0.0   4.7   5.9  140 ms before the hit cut; limited 3.5 dB
+sym_low_3.mp3            REJECTED: too peaky: 4.4 dB under the level even after 6 dB of limiting (a spike with no body)
+240 files: mp3 1238 KB, webm 1078 KB; rejected so far 99
+manifest: 50 events (50 with files or alias), 240 files, 3 music tracks
+takes short: drop_in 4/5, tumble_fall 3/4, cluster_win 3/4, pop 3/4, bite_chomp 4/5, tooth_gold 2/3, crown_drop 1/3, sum_stamp 1/3, sym_potion 2/3, sym_wild 1/3, sym_lock 2/3, sym_low 2/3, tongue_lick 2/3, chest_gulp 2/3, bonus_trigger 1/3, mystery_card 2/3

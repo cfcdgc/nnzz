@@ -1,0 +1,64 @@
+{
+ "logo": {
+  "file": "logo/logo.webp",
+  "texture_size": [
+   768,
+   473
+  ],
+  "design_size_land": [
+   256,
+   157.7
+  ]
+ },
+ "bonus_night_shift": {
+  "file": "bonus/night_shift.webp",
+  "texture_size": [
+   351,
+   762
+  ]
+ },
+ "bonus_compound_interest": {
+  "file": "bonus/compound_interest.webp",
+  "texture_size": [
+   351,
+   762
+  ]
+ },
+ "bonus_blood_moon": {
+  "file": "bonus/blood_moon.webp",
+  "texture_size": [
+   344,
+   762
+  ]
+ },
+ "bonus_midnight_snack": {
+  "file": "bonus/midnight_snack.webp",
+  "texture_size": [
+   353,
+   762
+  ]
+ },
+ "store_cover_16x9": {
+  "bg": "magaza/cover_16x9_bg.webp",
+  "character": "magaza/cover_16x9_character.webp",
+  "size": [
+   1920,
+   1080
+  ]
+ },
+ "store_tile_3x4": {
+  "bg": "magaza/tile_3x4_bg.webp",
+  "character": "magaza/tile_3x4_character.webp",
+  "size": [
+   1200,
+   1600
+  ]
+ },
+ "store_character_tight": {
+  "file": "magaza/character.webp",
+  "texture_size": [
+   1352,
+   840
+  ]
+ }
+}

@@ -1,0 +1,20 @@
+[sira] aw17-ses-denetim: waiting for a free slot (0 s)
+[sira] aw17-ses-denetim: running
+SES DENETIMI  ses: KIRMIZI   olay 68, dosya 328, kirmizi 5, sari 10, mp3 2049 KB, webm 1682 KB
+  [KIRMIZI] win_lyre / win_lyre_2.mp3: kırpılmış: düz tepe 3, tavanda yığılma x0.5 (örneklerin %1'i tepede)
+  [KIRMIZI] anticipation / anticipation.webm: seviye -24.4 dB, rol hedefi -16 (-8.4 dB)
+  [KIRMIZI] anticipation / anticipation.mp3: seviye -25.2 dB, rol hedefi -16 (-9.2 dB)
+  [KIRMIZI] anticipation / anticipation_2.webm: seviye -27.0 dB, rol hedefi -16 (-11.0 dB)
+  [KIRMIZI] anticipation / anticipation_2.mp3: seviye -27.2 dB, rol hedefi -16 (-11.2 dB)
+  [SARI   ] spin_start: çekimlerin vuruş sayısı farklı: 2/3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] reel_spin / reel_spin_2.webm: seviye -20.3 dB, rol hedefi -16 (-4.3 dB)
+  [SARI   ] reel_spin / reel_spin_2.mp3: seviye -20.5 dB, rol hedefi -16 (-4.5 dB)
+  [SARI   ] reel_stop: reel_stop ve reel_stop_4 çok benzer (benzerlik 0.958)
+  [SARI   ] land_bone: çekimler arası seviye farkı 3.2 dB
+  [SARI   ] bone_grab_snarl: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] win_helmet: çekimler arası seviye farkı 3.4 dB
+  [SARI   ] win_small: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] win_big / win_big_3.mp3: gövde zayıf: 150-300 Hz payı %4.0 (hedef >= %4)
+  [SARI   ] bonus_bite / bonus_bite.webm: gövde zayıf: 150-300 Hz payı %3.8 (hedef >= %4)
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

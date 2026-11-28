@@ -1,0 +1,7 @@
+[sira] BG7-ses-muzik: waiting for a free slot (0 s)
+[sira] BG7-ses-muzik: waiting for a free slot (30 s)
+[sira] BG7-ses-muzik: running
+music_base           loop  40.20 s  loud  -18.0  tp  -3.99  16 bars of 4/4 at 95.5 BPM (40.2 s), start 0.02 s, similarity 0.794 (best 0.807)
+music_bonus          loop  26.67 s  loud  -19.8  tp  -2.20  4 bars of 12/4 at 108.0 BPM (26.7 s), start 0.02 s, similarity 0.862 (best 0.862); 1.2 dB under the goal (peak bound)
+manifest: 62 events (62 with files or alias), 330 files, 2 music tracks
+takes short: col_stop 4/5, tumble_fall 3/4, cluster_mark 3/4, win_low_1 3/4, stick 4/5, count_tick 3/4, ball_hit 3/4, bonus_wipe 1/2

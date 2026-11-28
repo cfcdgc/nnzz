@@ -1,0 +1,114 @@
+{
+ "bar_hits_land": 0,
+ "bar_hits_port": 0,
+ "sym": [
+  {
+   "name": "10",
+   "long": 86.7,
+   "cover": 54.9,
+   "hue": 175,
+   "sat_share": 55
+  },
+  {
+   "name": "J",
+   "long": 86.3,
+   "cover": 46.3,
+   "hue": 75,
+   "sat_share": 52
+  },
+  {
+   "name": "Q",
+   "long": 86.7,
+   "cover": 60.0,
+   "hue": 335,
+   "sat_share": 57
+  },
+  {
+   "name": "K",
+   "long": 86.3,
+   "cover": 67.2,
+   "hue": 15,
+   "sat_share": 58
+  },
+  {
+   "name": "A",
+   "long": 86.7,
+   "cover": 50.7,
+   "hue": 35,
+   "sat_share": 59
+  },
+  {
+   "name": "goblet",
+   "long": 87.1,
+   "cover": 49.5,
+   "hue": 35,
+   "sat_share": 60
+  },
+  {
+   "name": "potion",
+   "long": 86.3,
+   "cover": 45.3,
+   "hue": 115,
+   "sat_share": 61
+  },
+  {
+   "name": "gem",
+   "long": 86.3,
+   "cover": 56.8,
+   "hue": 225,
+   "sat_share": 88
+  },
+  {
+   "name": "skull",
+   "long": 86.3,
+   "cover": 49.6,
+   "hue": 35,
+   "sat_share": 29
+  },
+  {
+   "name": "pouch",
+   "long": 86.3,
+   "cover": 54.5,
+   "hue": 25,
+   "sat_share": 56
+  },
+  {
+   "name": "wild",
+   "long": 87.1,
+   "cover": 52.1,
+   "hue": 35,
+   "sat_share": 58
+  },
+  {
+   "name": "bonus",
+   "long": 87.1,
+   "cover": 43.2,
+   "hue": 35,
+   "sat_share": 44
+  }
+ ],
+ "frame_land": [
+  321.3,
+  2,
+  958.7,
+  662.7
+ ],
+ "grid_land": [
+  395.0,
+  181.6,
+  490,
+  420
+ ],
+ "frame_port": [
+  4.9,
+  150,
+  715.1,
+  886.2
+ ],
+ "grid_port": [
+  87.0,
+  350.2,
+  546,
+  468
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "track": "bonus",
+ "source": "music",
+ "model": "music_v1",
+ "bpm": 118,
+ "beats": 4,
+ "maxLoop": 29,
+ "s": 38,
+ "made": "2026-11-25T23:55:12.564Z",
+ "note": "maxLoop 36 -> 29: the track has a 2-bar pattern (even bar counts close better: 14 bars 0.900, 15 bars 0.881) and swells in its last 6 s"
+}

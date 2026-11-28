@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1,
+      "events": "books_base.jsonl.zst",
+      "weights": "lookUpTable_base_0.csv"
+    },
+    {
+      "name": "ante",
+      "cost": 3,
+      "events": "books_ante.jsonl.zst",
+      "weights": "lookUpTable_ante_0.csv"
+    },
+    {
+      "name": "bite",
+      "cost": 100,
+      "events": "books_bite.jsonl.zst",
+      "weights": "lookUpTable_bite_0.csv"
+    },
+    {
+      "name": "dinner",
+      "cost": 100,
+      "events": "books_dinner.jsonl.zst",
+      "weights": "lookUpTable_dinner_0.csv"
+    },
+    {
+      "name": "frenzy",
+      "cost": 300,
+      "events": "books_frenzy.jsonl.zst",
+      "weights": "lookUpTable_frenzy_0.csv"
+    },
+    {
+      "name": "mystery",
+      "cost": 300,
+      "events": "books_mystery.jsonl.zst",
+      "weights": "lookUpTable_mystery_0.csv"
+    }
+  ]
+}

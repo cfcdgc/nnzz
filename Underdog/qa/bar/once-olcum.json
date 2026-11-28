@@ -1,0 +1,102 @@
+{
+ "once": {
+  "1280x720": {
+   "ekran": "1280x720",
+   "zemin_parlaklik": 97.6,
+   "zemin_parlaklik_p90": 137.8,
+   "zemin_doygunluk": 43.2,
+   "zemin_karisiklik_std": 30.7,
+   "zemin_parlak_pay": 8.5,
+   "zemin_koyu_pay": 3.2,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 3.04,
+   "parlaklik_farki": 79.0,
+   "cerceve_alt_y": 612,
+   "bar_ust_y": 603,
+   "bosluk_px": -9,
+   "cerceve_yukseklik_pay": 67.4,
+   "bara_yakin_nesneler_px": {
+    "sutun": 45.3,
+    "kap": 0.0
+   }
+  },
+  "720x1280": {
+   "ekran": "720x1280",
+   "zemin_parlaklik": 136.0,
+   "zemin_parlaklik_p90": 196.5,
+   "zemin_doygunluk": 40.3,
+   "zemin_karisiklik_std": 42.6,
+   "zemin_parlak_pay": 46.3,
+   "zemin_koyu_pay": 0.0,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 5.26,
+   "parlaklik_farki": 117.4,
+   "cerceve_alt_y": 959,
+   "bar_ust_y": 1065,
+   "bosluk_px": 106,
+   "cerceve_yukseklik_pay": 38.8,
+   "bara_yakin_nesneler_px": {
+    "sutun": 50.0
+   }
+  },
+  "390x844": {
+   "ekran": "390x844",
+   "zemin_parlaklik": 168.8,
+   "zemin_parlaklik_p90": 211.8,
+   "zemin_doygunluk": 33.3,
+   "zemin_karisiklik_std": 51.3,
+   "zemin_parlak_pay": 74.8,
+   "zemin_koyu_pay": 0.1,
+   "levha_parlaklik": 18.6,
+   "kontrast_orani": 7.91,
+   "parlaklik_farki": 150.2,
+   "cerceve_alt_y": 573,
+   "bar_ust_y": 683,
+   "bosluk_px": 110,
+   "cerceve_yukseklik_pay": 31.8,
+   "bara_yakin_nesneler_px": {
+    "sutun": 14.0
+   }
+  }
+ },
+ "bonelegs-1280": {
+  "ekran": "1280x720",
+  "zemin_parlaklik": 91.0,
+  "zemin_parlaklik_p90": 150.1,
+  "zemin_doygunluk": 56.5,
+  "zemin_karisiklik_std": 41.7,
+  "zemin_parlak_pay": 13.6,
+  "zemin_koyu_pay": 17.2,
+  "levha_parlaklik": 18.6,
+  "kontrast_orani": 2.74,
+  "parlaklik_farki": 72.4,
+  "cerceve_alt_y": 598,
+  "bar_ust_y": 603,
+  "bosluk_px": 5,
+  "cerceve_yukseklik_pay": 75.1
+ },
+ "bonelegs-720x1280": {
+  "ekran": "720x1280",
+  "zemin_parlaklik": 161.5,
+  "zemin_parlaklik_p90": 207.9,
+  "zemin_doygunluk": 49.1,
+  "zemin_karisiklik_std": 40.0,
+  "zemin_parlak_pay": 64.9,
+  "zemin_koyu_pay": 0.0,
+  "levha_parlaklik": 18.6,
+  "kontrast_orani": 7.25,
+  "parlaklik_farki": 142.8
+ },
+ "bonelegs-390": {
+  "ekran": "390x844",
+  "zemin_parlaklik": 207.3,
+  "zemin_parlaklik_p90": 216.0,
+  "zemin_doygunluk": 41.5,
+  "zemin_karisiklik_std": 14.2,
+  "zemin_parlak_pay": 98.4,
+  "zemin_koyu_pay": 0.0,
+  "levha_parlaklik": 18.8,
+  "kontrast_orani": 11.98,
+  "parlaklik_farki": 188.5
+ }
+}

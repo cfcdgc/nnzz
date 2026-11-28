@@ -1,0 +1,125 @@
+ok   kurulum: engine.js and game/engine.js are the same file
+ok   kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA
+ok   kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)
+ok   kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there
+ok   kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits
+ok   kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier
+ok   kurulum: test ids found by the engine
+ok   kurulum: demo pack: every mode has ids and every id belongs to a layer
+ok   kurulum: math verification passed for this engine (node math/verify.js)
+ok   kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)
+ok   kurulum: every engine symbol has a definition
+ok   kurulum: every sound the handlers play is in a pack with files (49 names)
+ok   acilis: ready on the mock RGS: playable, the brand of game/ui is loaded
+ok   acilis: balance and bet come from the RGS
+ok   acilis: one WebGL canvas under the shell; no missing texture
+ok   acilis: the composition (board + mascot) lies inside the free area the shell reports
+ok   acilis: the board is large: it takes at least 30 % of the window
+ok   acilis: a full board of symbol actors (7 x 6)
+ok   acilis: idle life: every symbol loops its idle clip, the chest is in its idle state
+ok   acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded
+ok   acilis: shell told the stage its speed and layout
+ok   acilis: no warnings from the shell (brand mix, restricted words)
+ok   acilis: no page error
+ok   yer: 16:9: board + frame take at least 74 % of the height (82.8 %)
+ok   yer: 16:9: the cell is at least 76 px (76.0)
+ok   yer: 16:9: the chest ends above the bar with room to breathe (7.4 px)
+ok   yer: 16:9: the board is centred
+ok   yer: 16:9: the logo sits top left, about 20 % of the width
+ok   yer: nothing of the scene touches the bar (chest, gold piles, chains)
+ok   yer: the tongue rests inside the mouth (hidden) while the chest idles
+ok   yer: 9:16: the chest (hinges included) stays on the screen and above the bar
+ok   yer: 9:16: the logo is above the chest and does not cover the eyes
+ok   yer: no page error
+ok   kurallar: rules: the page opens from the shell
+ok   kurallar: rules: 6 sections; every picture loads (19 img, 0 background pictures)
+ok   kurallar: rules: the pay table shows amounts for the bet (72 cells)
+ok   kurallar: no page error
+ok   tur: losing spin: one play request, no end-round, balance = start - bet
+ok   tur: losing spin: hooks in order
+ok   tur: winning spin: hooks in order (one win per paying drop), the round total reaches the shell
+ok   tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount
+ok   tur: the board shows the book's last board (tumbles applied)
+ok   tur: the teeth show the book's last teeth
+ok   tur: every bite was played on the stage (the lid slammed, teeth climbed, energy flowed to the teeth)
+ok   tur: no page error
+ok   tur: sub-cent win shown with every decimal the RGS pays ($0.065)
+ok   tur: sub-cent balance shown in full ($999.965)
+ok   tur: no page error
+ok   bonus: bonus trigger: the shell's bonus card opens and waits for the player
+ok   bonus: bonus card: name and spins from the game
+ok   bonus: bonus runs in the bonus look (stage flag set after the transition)
+ok   bonus: bar is in bonus mode during the free spins
+ok   bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final
+ok   bonus: bonus total card got the bonus win; the round total is the book's
+ok   bonus: two transitions (in and out); the stage is back in the base look
+ok   bonus: balance after the bonus = RGS
+ok   bonus: no page error
+ok   bonus: retrigger: the shell is told the added spins
+ok   bonus: no page error
+ok   dis: a tooth at x10 or more is gold, under x10 ivory; the number is the tooth's value
+ok   dis: the teeth after the round = the engine's
+ok   dis: the next base spin brings every tooth back to ivory x1
+ok   dis: no page error
+ok   gizli: Open Wide: the jaw opens to 8 rows during the bonus
+ok   gizli: Open Wide: with 8 rows the chest still fits the free area above the bar
+ok   gizli: Open Wide plays its own music (hidden)
+ok   gizli: Open Wide: hooks (mystery card picked "open", bonus card, total card, final); the jaw closes to 6 rows
+ok   gizli: balance after Open Wide = RGS
+ok   gizli: no page error
+ok   mystery: Mystery: the kit's card opens
+ok   mystery: Mystery: four outcomes on the card, the blank one picked; no bonus follows
+ok   mystery: balance after a blank Mystery = RGS
+ok   mystery: no page error
+ok   tac: Gold Crown: one play in mode "crown"; it pays; the crowns of x100+ teeth stand
+ok   tac: balance after Gold Crown = RGS
+ok   tac: no page error
+ok   skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)
+ok   skip: skip: the total card shows the FULL bonus win
+ok   skip: skip: the board shows the bonus's last board (tumbles applied) and its last teeth
+ok   skip: skip: the payout is not reduced
+ok   skip: no page error
+ok   slam: slam stop: the spin ends at once (the stage is told once)
+ok   slam: after a slam the clock is back to normal
+ok   slam: no page error
+ok   turbo: turbo: the stage is told the speed and the spin is shorter
+ok   turbo: no page error
+ok   otomatik: autoplay: three spins, three play requests, then idle
+ok   otomatik: no page error
+ok   alim: feature menu: the game's cards with prices = bet x cost
+ok   alim: confirmation before anything is bought
+ok   alim: bought bonus: one play in mode "feed" at the base bet, played on the stage
+ok   alim: bought bonus: balance = 1000 - 100 + payout
+ok   alim: no page error
+ok   ante: Ante switched on: it stays on and nothing is played yet
+ok   ante: every spin is played in mode "ante" without asking again
+ok   ante: one tap switches it off; the next spin is a base spin
+ok   ante: no page error
+ok   replay: replay: the card is up before anything plays; six rows
+ok   replay: replay: the recorded round is played on the stage, no wallet call
+ok   replay: no page error
+ok   social: social mode: the game's social names are used and the shell finds no restricted word in the game's texts
+ok   social: no page error
+ok   buyuk: big win: the shell's card opens for a 40.08x round
+ok   buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)
+ok   buyuk: big win: the celebration ends with the card; the amount is the RGS's
+ok   buyuk: no page error
+ok   maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap
+ok   maks: no page error
+ok   boyut: 390x844: the window size took effect
+ok   boyut: 390x844: the composition follows the free area; nothing scrolls
+ok   boyut: 400x225: the window size took effect
+ok   boyut: 400x225: the composition follows the free area; nothing scrolls
+ok   boyut: 1920x1080: the window size took effect
+ok   boyut: 1920x1080: the composition follows the free area; nothing scrolls
+ok   boyut: 1280x720: the window size took effect
+ok   boyut: 1280x720: the composition follows the free area; nothing scrolls
+ok   boyut: a spin still plays after the resizes
+ok   boyut: no page error
+ok   hata: the stage breaks mid-round: the round is still closed at the RGS and paid
+ok   hata: a refused play is not sent again and nothing is played
+ok   temizlik: after six rounds: only the ambient dust is alive (no round particle left), awake actors bounded (42 symbols + the chest)
+ok   temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)
+ok   temizlik: no page error
+
+121 checks, 0 failed (187 s)  C:\Users\cifci\Desktop\fizzlab\asteraworks\MimicOverbite\qa\checks\checks.json

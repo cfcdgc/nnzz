@@ -1,0 +1,344 @@
+{
+  "checkedAt": "2026-11-26T22:18:48.426Z",
+  "fullVerification": true,
+  "engineSha256": "33cb57df13562d2dad3b6c58e8eb568a1084a271b4ee12def782d1dc8d6b764c",
+  "targetRtp": 96.69,
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 379685,
+      "engineSamples": 20891,
+      "tailSearchSamples": 6400,
+      "honesty": {
+        "nuggetOnOpeningBoard": 0.08386,
+        "byRule": 0.08484,
+        "onLosingSpins": 0.0966,
+        "onWinningSpins": 0.07929,
+        "winChanceWithNugget": 0.6961,
+        "winChanceWithoutNugget": 0.7399,
+        "bonusSymbols": [
+          {
+            "n": 0,
+            "table": 0.72674,
+            "books": 0.72737
+          },
+          {
+            "n": 1,
+            "table": 0.23983,
+            "books": 0.2396
+          },
+          {
+            "n": 2,
+            "table": 0.03343,
+            "books": 0.03304
+          }
+        ]
+      },
+      "rtp": 96.689999,
+      "hitPct": 73.667387027,
+      "pAtLeast5000x": 1.57e-7,
+      "maxWin": 5000,
+      "maxWinRounds": 3403,
+      "maxWinOneIn": 6362337,
+      "bonuses": {
+        "night": {
+          "meanX": 96.4059,
+          "oneIn": 900
+        },
+        "suite": {
+          "meanX": 294.2269,
+          "oneIn": 29999.69
+        },
+        "mile": {
+          "meanX": 918.3144,
+          "oneIn": 150031.15
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 99.884889053,
+          "expectedPct": 99.8848890533531
+        },
+        {
+          "key": "night",
+          "pct": 0.11111105,
+          "expectedPct": 0.11111105045749632
+        },
+        {
+          "key": "suite",
+          "pct": 0.003333367,
+          "expectedPct": 0.0033333678091060862
+        },
+        {
+          "key": "mile",
+          "pct": 0.000666528,
+          "expectedPct": 0.0006665283802964304
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "night": 10000000,
+        "suite": 20000000,
+        "maxWin": 20004141,
+        "mile": 30000000
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 379653,
+      "engineSamples": 20901,
+      "tailSearchSamples": 6400,
+      "honesty": {
+        "nuggetOnOpeningBoard": 0.08358,
+        "byRule": 0.08484,
+        "onLosingSpins": 0.09622,
+        "onWinningSpins": 0.07891,
+        "winChanceWithNugget": 0.6894,
+        "winChanceWithoutNugget": 0.7339,
+        "bonusSymbols": [
+          {
+            "n": 0,
+            "table": 0.65359,
+            "books": 0.6529
+          },
+          {
+            "n": 1,
+            "table": 0.27451,
+            "books": 0.27533
+          },
+          {
+            "n": 2,
+            "table": 0.0719,
+            "books": 0.07177
+          }
+        ]
+      },
+      "rtp": 96.69,
+      "hitPct": 73.347012896,
+      "pAtLeast5000x": 1.19e-7,
+      "maxWin": 5000,
+      "maxWinRounds": 3275,
+      "maxWinOneIn": 8395849,
+      "bonuses": {
+        "night": {
+          "meanX": 96.2961,
+          "oneIn": 87.49
+        },
+        "suite": {
+          "meanX": 294.9228,
+          "oneIn": 25000.13
+        },
+        "mile": {
+          "meanX": 920.6232,
+          "oneIn": 200072.15
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 98.852640914,
+          "expectedPct": 98.8526409147853
+        },
+        {
+          "key": "night",
+          "pct": 1.142859286,
+          "expectedPct": 1.1428592871564462
+        },
+        {
+          "key": "suite",
+          "pct": 0.003999978,
+          "expectedPct": 0.00399997843074141
+        },
+        {
+          "key": "mile",
+          "pct": 0.000499819,
+          "expectedPct": 0.0004998196275273065
+        }
+      ],
+      "examples": {
+        "loss": 7,
+        "night": 10000000,
+        "suite": 20000000,
+        "maxWin": 20009350,
+        "mile": 30000000
+      },
+      "errors": []
+    },
+    "roll": {
+      "passed": true,
+      "books": 282427,
+      "engineSamples": 82941,
+      "tailSearchSamples": 4000,
+      "roll": {
+        "minPayX": 2,
+        "startSizes": [
+          {
+            "mult": 20,
+            "table": 0.31,
+            "books": 0.311
+          },
+          {
+            "mult": 35,
+            "table": 0.31,
+            "books": 0.3104
+          },
+          {
+            "mult": 60,
+            "table": 0.22,
+            "books": 0.2187
+          },
+          {
+            "mult": 100,
+            "table": 0.1,
+            "books": 0.0998
+          },
+          {
+            "mult": 250,
+            "table": 0.04,
+            "books": 0.04
+          },
+          {
+            "mult": 500,
+            "table": 0.02,
+            "books": 0.02
+          }
+        ]
+      },
+      "rtp": 96.68998,
+      "hitPct": 100,
+      "pAtLeast5000x": 0.000088218,
+      "maxWin": 5000,
+      "maxWinRounds": 534,
+      "maxWinOneIn": 11335,
+      "bonuses": {},
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "maxWin": 10807
+      },
+      "errors": []
+    },
+    "night": {
+      "passed": true,
+      "books": 95540,
+      "engineSamples": 15740,
+      "tailSearchSamples": 800,
+      "rtp": 96.69,
+      "hitPct": 99.971040782,
+      "pAtLeast5000x": 0.000001318,
+      "maxWin": 5000,
+      "maxWinRounds": 11,
+      "maxWinOneIn": 758350,
+      "bonuses": {
+        "night": {
+          "meanX": 96.2834,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "night": 1,
+        "loss": 1306,
+        "maxWin": 427389
+      },
+      "errors": []
+    },
+    "suite": {
+      "passed": true,
+      "books": 68026,
+      "engineSamples": 8192,
+      "tailSearchSamples": 800,
+      "rtp": 96.689999,
+      "hitPct": 99.800259507,
+      "pAtLeast5000x": 0.0003368,
+      "maxWin": 5000,
+      "maxWinRounds": 522,
+      "maxWinOneIn": 2969,
+      "bonuses": {
+        "suite": {
+          "meanX": 289.7672,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "suite": 1,
+        "loss": 610,
+        "maxWin": 1611
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 120577,
+      "engineSamples": 31397,
+      "tailSearchSamples": 2400,
+      "rtp": 96.689919,
+      "hitPct": 99.930739567,
+      "pAtLeast5000x": 0.004626439,
+      "maxWin": 5000,
+      "maxWinRounds": 5759,
+      "maxWinOneIn": 216,
+      "bonuses": {
+        "night": {
+          "meanX": 95.6843,
+          "oneIn": 1.99
+        },
+        "suite": {
+          "meanX": 289.3403,
+          "oneIn": 3.33
+        },
+        "mile": {
+          "meanX": 920.3713,
+          "oneIn": 5
+        }
+      },
+      "strata": [
+        {
+          "key": "night",
+          "pct": 50.000003399,
+          "expectedPct": 50
+        },
+        {
+          "key": "suite",
+          "pct": 30.000001454,
+          "expectedPct": 30
+        },
+        {
+          "key": "mile",
+          "pct": 19.999995145,
+          "expectedPct": 20
+        }
+      ],
+      "examples": {
+        "night": 1,
+        "loss": 1539,
+        "maxWin": 310137,
+        "suite": 10000000,
+        "mile": 20000000
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

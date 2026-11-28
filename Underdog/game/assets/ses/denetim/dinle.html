@@ -1,0 +1,307 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ses - sesleri dinle</title><style>
+body{font:15px/1.4 system-ui,sans-serif;background:#16121c;color:#eee;margin:0;padding:16px;max-width:960px}h1{font-size:20px;margin:0 0 4px}
+section{border-top:1px solid #3a3046;padding:8px 0}h2{font-size:15px;margin:0 0 4px;color:#f3cf7e}small{color:#9a90a8}
+button{font:inherit;background:#2a2234;color:#eee;border:1px solid #5a4a6a;border-radius:6px;padding:5px 10px;margin:3px 6px 3px 0;cursor:pointer}
+button.on{background:#f3cf7e;color:#16121c}.k{color:#ff8a8a}.s{color:#f0c850}span.i{color:#9a90a8;font-size:12px;margin-right:10px}</style></head><body>
+<h1>ses: her ses, her çekim</h1>
+<p><small>Bir düğmeye basın; aynı düğme durdurur. Kırmızı / sarı satırlar ölçümün bulduğu sorunlar. Aynı olayın çekimleri birbirine benzemeli ama aynı olmamalı. <b>Henüz kimse dinlemedi.</b></small></p>
+<section><h2>spin_start <small>reel</small></h2>
+<button data-f="spin_start.mp3">&#9654; spin_start.mp3</button><span class="i">0.33 sn, -17 dB</span>
+<button data-f="spin_start_2.mp3">&#9654; spin_start_2.mp3</button><span class="i">0.44 sn, -17 dB</span>
+<button data-f="spin_start_3.mp3">&#9654; spin_start_3.mp3</button><span class="i">0.42 sn, -16 dB</span>
+<button data-f="spin_start_4.mp3">&#9654; spin_start_4.mp3</button><span class="i">0.32 sn, -16 dB</span>
+<div class="s">çekimlerin vuruş sayısı farklı: 2/3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)</div>
+</section>
+<section><h2>reel_spin <small>reel</small></h2>
+<button data-f="reel_spin.mp3">&#9654; reel_spin.mp3</button><span class="i">3.11 sn, -19 dB</span>
+<button data-f="reel_spin_2.mp3">&#9654; reel_spin_2.mp3</button><span class="i">3.11 sn, -20 dB</span>
+<span class="s">seviye -20.5 dB, rol hedefi -16 (-4.5 dB)</span> 
+</section>
+<section><h2>reel_stop <small>reel</small></h2>
+<button data-f="reel_stop.mp3">&#9654; reel_stop.mp3</button><span class="i">0.21 sn, -17 dB</span>
+<button data-f="reel_stop_2.mp3">&#9654; reel_stop_2.mp3</button><span class="i">0.33 sn, -16 dB</span>
+<button data-f="reel_stop_3.mp3">&#9654; reel_stop_3.mp3</button><span class="i">0.27 sn, -19 dB</span>
+<button data-f="reel_stop_4.mp3">&#9654; reel_stop_4.mp3</button><span class="i">0.20 sn, -17 dB</span>
+<div class="s">reel_stop ve reel_stop_4 çok benzer (benzerlik 0.958)</div>
+</section>
+<section><h2>land_high <small>land</small></h2>
+<button data-f="land_high.mp3">&#9654; land_high.mp3</button><span class="i">0.35 sn, -16 dB</span>
+<button data-f="land_high_2.mp3">&#9654; land_high_2.mp3</button><span class="i">0.20 sn, -18 dB</span>
+<button data-f="land_high_3.mp3">&#9654; land_high_3.mp3</button><span class="i">0.20 sn, -16 dB</span>
+</section>
+<section><h2>land_bone <small>land</small></h2>
+<button data-f="land_bone.mp3">&#9654; land_bone.mp3</button><span class="i">0.31 sn, -17 dB</span>
+<button data-f="land_bone_2.mp3">&#9654; land_bone_2.mp3</button><span class="i">0.36 sn, -17 dB</span>
+<button data-f="land_bone_3.mp3">&#9654; land_bone_3.mp3</button><span class="i">0.23 sn, -18 dB</span>
+<button data-f="land_bone_4.mp3">&#9654; land_bone_4.mp3</button><span class="i">0.33 sn, -18 dB</span>
+<button data-f="land_bone_5.mp3">&#9654; land_bone_5.mp3</button><span class="i">0.35 sn, -18 dB</span>
+<button data-f="land_bone_6.mp3">&#9654; land_bone_6.mp3</button><span class="i">0.34 sn, -16 dB</span>
+<div class="s">çekimler arası seviye farkı 3.2 dB</div>
+</section>
+<section><h2>land_bonus_1 <small>win</small></h2>
+<button data-f="land_bonus_1.mp3">&#9654; land_bonus_1.mp3</button><span class="i">0.39 sn, -16 dB</span>
+<button data-f="land_bonus_1_2.mp3">&#9654; land_bonus_1_2.mp3</button><span class="i">0.45 sn, -15 dB</span>
+<button data-f="land_bonus_1_3.mp3">&#9654; land_bonus_1_3.mp3</button><span class="i">0.47 sn, -15 dB</span>
+</section>
+<section><h2>land_bonus_2 <small>win</small></h2>
+<button data-f="land_bonus_2.mp3">&#9654; land_bonus_2.mp3</button><span class="i">0.39 sn, -14 dB</span>
+<button data-f="land_bonus_2_2.mp3">&#9654; land_bonus_2_2.mp3</button><span class="i">0.54 sn, -14 dB</span>
+<button data-f="land_bonus_2_3.mp3">&#9654; land_bonus_2_3.mp3</button><span class="i">0.42 sn, -14 dB</span>
+</section>
+<section><h2>land_bonus_3 <small>win</small></h2>
+<button data-f="land_bonus_3.mp3">&#9654; land_bonus_3.mp3</button><span class="i">0.46 sn, -14 dB</span>
+<button data-f="land_bonus_3_2.mp3">&#9654; land_bonus_3_2.mp3</button><span class="i">0.45 sn, -13 dB</span>
+<button data-f="land_bonus_3_3.mp3">&#9654; land_bonus_3_3.mp3</button><span class="i">0.68 sn, -14 dB</span>
+</section>
+<section><h2>wild_stamp <small>land</small></h2>
+<button data-f="wild_stamp.mp3">&#9654; wild_stamp.mp3</button><span class="i">0.21 sn, -18 dB</span>
+<button data-f="wild_stamp_2.mp3">&#9654; wild_stamp_2.mp3</button><span class="i">0.20 sn, -17 dB</span>
+<button data-f="wild_stamp_3.mp3">&#9654; wild_stamp_3.mp3</button><span class="i">0.34 sn, -17 dB</span>
+</section>
+<section><h2>bone_grab_snarl <small>voice</small></h2>
+<button data-f="bone_grab_snarl.mp3">&#9654; bone_grab_snarl.mp3</button><span class="i">0.36 sn, -16 dB</span>
+<button data-f="bone_grab_snarl_2.mp3">&#9654; bone_grab_snarl_2.mp3</button><span class="i">0.20 sn, -16 dB</span>
+<button data-f="bone_grab_snarl_3.mp3">&#9654; bone_grab_snarl_3.mp3</button><span class="i">0.45 sn, -14 dB</span>
+<div class="s">çekimler arası seviye farkı 3.6 dB</div>
+</section>
+<section><h2>bone_grab_chomp <small>voice</small></h2>
+<button data-f="bone_grab_chomp.mp3">&#9654; bone_grab_chomp.mp3</button><span class="i">0.91 sn, -17 dB</span>
+<button data-f="bone_grab_chomp_2.mp3">&#9654; bone_grab_chomp_2.mp3</button><span class="i">0.85 sn, -16 dB</span>
+<button data-f="bone_grab_chomp_3.mp3">&#9654; bone_grab_chomp_3.mp3</button><span class="i">0.90 sn, -15 dB</span>
+</section>
+<section><h2>bone_grab_snooze <small>voice</small></h2>
+<button data-f="bone_grab_snooze.mp3">&#9654; bone_grab_snooze.mp3</button><span class="i">0.93 sn, -14 dB</span>
+<button data-f="bone_grab_snooze_2.mp3">&#9654; bone_grab_snooze_2.mp3</button><span class="i">0.94 sn, -15 dB</span>
+<button data-f="bone_grab_snooze_3.mp3">&#9654; bone_grab_snooze_3.mp3</button><span class="i">1.10 sn, -14 dB</span>
+</section>
+<section><h2>dog_gulp <small>voice</small></h2>
+<button data-f="dog_gulp.mp3">&#9654; dog_gulp.mp3</button><span class="i">0.40 sn, -15 dB</span>
+<button data-f="dog_gulp_2.mp3">&#9654; dog_gulp_2.mp3</button><span class="i">0.45 sn, -14 dB</span>
+<button data-f="dog_gulp_3.mp3">&#9654; dog_gulp_3.mp3</button><span class="i">0.32 sn, -14 dB</span>
+</section>
+<section><h2>tag_up_1 <small>multiplier</small></h2>
+<button data-f="tag_up_1.mp3">&#9654; tag_up_1.mp3</button><span class="i">0.32 sn, -13 dB</span>
+<button data-f="tag_up_1_2.mp3">&#9654; tag_up_1_2.mp3</button><span class="i">0.43 sn, -13 dB</span>
+<button data-f="tag_up_1_3.mp3">&#9654; tag_up_1_3.mp3</button><span class="i">0.23 sn, -15 dB</span>
+</section>
+<section><h2>tag_up_2 <small>multiplier</small></h2>
+<button data-f="tag_up_2.mp3">&#9654; tag_up_2.mp3</button><span class="i">0.55 sn, -13 dB</span>
+<button data-f="tag_up_2_2.mp3">&#9654; tag_up_2_2.mp3</button><span class="i">0.54 sn, -14 dB</span>
+<button data-f="tag_up_2_3.mp3">&#9654; tag_up_2_3.mp3</button><span class="i">0.60 sn, -13 dB</span>
+</section>
+<section><h2>tag_up_3 <small>multiplier</small></h2>
+<button data-f="tag_up_3.mp3">&#9654; tag_up_3.mp3</button><span class="i">0.64 sn, -13 dB</span>
+<button data-f="tag_up_3_2.mp3">&#9654; tag_up_3_2.mp3</button><span class="i">0.64 sn, -13 dB</span>
+<button data-f="tag_up_3_3.mp3">&#9654; tag_up_3_3.mp3</button><span class="i">0.56 sn, -15 dB</span>
+</section>
+<section><h2>tag_up_4 <small>multiplier</small></h2>
+<button data-f="tag_up_4.mp3">&#9654; tag_up_4.mp3</button><span class="i">1.20 sn, -13 dB</span>
+<button data-f="tag_up_4_2.mp3">&#9654; tag_up_4_2.mp3</button><span class="i">0.80 sn, -13 dB</span>
+<button data-f="tag_up_4_3.mp3">&#9654; tag_up_4_3.mp3</button><span class="i">0.87 sn, -14 dB</span>
+</section>
+<section><h2>bone_giant <small>big</small></h2>
+<button data-f="bone_giant.mp3">&#9654; bone_giant.mp3</button><span class="i">0.84 sn, -11 dB</span>
+<button data-f="bone_giant_2.mp3">&#9654; bone_giant_2.mp3</button><span class="i">1.19 sn, -11 dB</span>
+</section>
+<section><h2>tag_fly <small>multiplier</small></h2>
+<button data-f="tag_fly.mp3">&#9654; tag_fly.mp3</button><span class="i">0.24 sn, -14 dB</span>
+<button data-f="tag_fly_2.mp3">&#9654; tag_fly_2.mp3</button><span class="i">0.32 sn, -16 dB</span>
+<button data-f="tag_fly_3.mp3">&#9654; tag_fly_3.mp3</button><span class="i">0.39 sn, -14 dB</span>
+<button data-f="tag_fly_4.mp3">&#9654; tag_fly_4.mp3</button><span class="i">0.23 sn, -15 dB</span>
+</section>
+<section><h2>mult_stamp <small>multiplier</small></h2>
+<button data-f="mult_stamp.mp3">&#9654; mult_stamp.mp3</button><span class="i">0.26 sn, -17 dB</span>
+<button data-f="mult_stamp_2.mp3">&#9654; mult_stamp_2.mp3</button><span class="i">0.35 sn, -17 dB</span>
+<button data-f="mult_stamp_3.mp3">&#9654; mult_stamp_3.mp3</button><span class="i">0.56 sn, -14 dB</span>
+</section>
+<section><h2>tag_lost <small>voice</small></h2>
+<button data-f="tag_lost.mp3">&#9654; tag_lost.mp3</button><span class="i">0.39 sn, -14 dB</span>
+<button data-f="tag_lost_2.mp3">&#9654; tag_lost_2.mp3</button><span class="i">0.47 sn, -14 dB</span>
+<button data-f="tag_lost_3.mp3">&#9654; tag_lost_3.mp3</button><span class="i">0.59 sn, -14 dB</span>
+</section>
+<section><h2>win_low_1 <small>win</small></h2>
+<button data-f="win_low_1.mp3">&#9654; win_low_1.mp3</button><span class="i">0.25 sn, -14 dB</span>
+<button data-f="win_low_1_2.mp3">&#9654; win_low_1_2.mp3</button><span class="i">0.26 sn, -15 dB</span>
+<button data-f="win_low_1_3.mp3">&#9654; win_low_1_3.mp3</button><span class="i">0.23 sn, -14 dB</span>
+<button data-f="win_low_1_4.mp3">&#9654; win_low_1_4.mp3</button><span class="i">0.36 sn, -16 dB</span>
+</section>
+<section><h2>win_low_2 <small>win</small></h2>
+<button data-f="win_low_2.mp3">&#9654; win_low_2.mp3</button><span class="i">0.60 sn, -13 dB</span>
+<button data-f="win_low_2_2.mp3">&#9654; win_low_2_2.mp3</button><span class="i">0.60 sn, -14 dB</span>
+<button data-f="win_low_2_3.mp3">&#9654; win_low_2_3.mp3</button><span class="i">0.54 sn, -17 dB</span>
+</section>
+<section><h2>win_low_3 <small>win</small></h2>
+<button data-f="win_low_3.mp3">&#9654; win_low_3.mp3</button><span class="i">0.51 sn, -13 dB</span>
+<button data-f="win_low_3_2.mp3">&#9654; win_low_3_2.mp3</button><span class="i">0.56 sn, -14 dB</span>
+<button data-f="win_low_3_3.mp3">&#9654; win_low_3_3.mp3</button><span class="i">0.60 sn, -14 dB</span>
+</section>
+<section><h2>win_lantern <small>win</small></h2>
+<button data-f="win_lantern.mp3">&#9654; win_lantern.mp3</button><span class="i">0.47 sn, -14 dB</span>
+<button data-f="win_lantern_2.mp3">&#9654; win_lantern_2.mp3</button><span class="i">0.69 sn, -14 dB</span>
+<button data-f="win_lantern_3.mp3">&#9654; win_lantern_3.mp3</button><span class="i">0.53 sn, -13 dB</span>
+</section>
+<section><h2>win_lyre <small>win</small></h2>
+<button data-f="win_lyre.mp3">&#9654; win_lyre.mp3</button><span class="i">0.86 sn, -13 dB</span>
+<button data-f="win_lyre_2.mp3">&#9654; win_lyre_2.mp3</button><span class="i">0.50 sn, -16 dB</span>
+<button data-f="win_lyre_3.mp3">&#9654; win_lyre_3.mp3</button><span class="i">0.81 sn, -13 dB</span>
+</section>
+<section><h2>win_purse <small>win</small></h2>
+<button data-f="win_purse.mp3">&#9654; win_purse.mp3</button><span class="i">0.53 sn, -14 dB</span>
+<button data-f="win_purse_2.mp3">&#9654; win_purse_2.mp3</button><span class="i">0.35 sn, -15 dB</span>
+<button data-f="win_purse_3.mp3">&#9654; win_purse_3.mp3</button><span class="i">0.46 sn, -14 dB</span>
+</section>
+<section><h2>win_helmet <small>win</small></h2>
+<button data-f="win_helmet.mp3">&#9654; win_helmet.mp3</button><span class="i">0.50 sn, -14 dB</span>
+<button data-f="win_helmet_2.mp3">&#9654; win_helmet_2.mp3</button><span class="i">0.57 sn, -14 dB</span>
+<button data-f="win_helmet_3.mp3">&#9654; win_helmet_3.mp3</button><span class="i">0.48 sn, -17 dB</span>
+<button data-f="win_helmet_4.mp3">&#9654; win_helmet_4.mp3</button><span class="i">0.28 sn, -15 dB</span>
+<div class="s">çekimler arası seviye farkı 3.4 dB</div>
+</section>
+<section><h2>win_small <small>win</small></h2>
+<button data-f="win_small.mp3">&#9654; win_small.mp3</button><span class="i">0.41 sn, -13 dB</span>
+<button data-f="win_small_2.mp3">&#9654; win_small_2.mp3</button><span class="i">0.43 sn, -17 dB</span>
+<button data-f="win_small_3.mp3">&#9654; win_small_3.mp3</button><span class="i">0.44 sn, -13 dB</span>
+<button data-f="win_small_4.mp3">&#9654; win_small_4.mp3</button><span class="i">0.54 sn, -13 dB</span>
+<div class="s">çekimler arası seviye farkı 3.3 dB</div>
+</section>
+<section><h2>win_mid <small>win</small></h2>
+<button data-f="win_mid.mp3">&#9654; win_mid.mp3</button><span class="i">0.66 sn, -13 dB</span>
+<button data-f="win_mid_2.mp3">&#9654; win_mid_2.mp3</button><span class="i">0.41 sn, -14 dB</span>
+<button data-f="win_mid_3.mp3">&#9654; win_mid_3.mp3</button><span class="i">0.61 sn, -14 dB</span>
+</section>
+<section><h2>win_big <small>win</small></h2>
+<button data-f="win_big.mp3">&#9654; win_big.mp3</button><span class="i">1.16 sn, -13 dB</span>
+<button data-f="win_big_2.mp3">&#9654; win_big_2.mp3</button><span class="i">0.92 sn, -13 dB</span>
+<button data-f="win_big_3.mp3">&#9654; win_big_3.mp3</button><span class="i">1.33 sn, -13 dB</span>
+<span class="s">gövde zayıf: 150-300 Hz payı %4.0 (hedef &gt;= %4)</span> 
+</section>
+<section><h2>bark_snarl <small>voice</small></h2>
+<button data-f="bark_snarl.mp3">&#9654; bark_snarl.mp3</button><span class="i">0.38 sn, -14 dB</span>
+<button data-f="bark_snarl_2.mp3">&#9654; bark_snarl_2.mp3</button><span class="i">0.20 sn, -14 dB</span>
+<button data-f="bark_snarl_3.mp3">&#9654; bark_snarl_3.mp3</button><span class="i">0.44 sn, -14 dB</span>
+</section>
+<section><h2>bark_chomp <small>voice</small></h2>
+<button data-f="bark_chomp.mp3">&#9654; bark_chomp.mp3</button><span class="i">0.29 sn, -14 dB</span>
+<button data-f="bark_chomp_2.mp3">&#9654; bark_chomp_2.mp3</button><span class="i">0.40 sn, -15 dB</span>
+<button data-f="bark_chomp_3.mp3">&#9654; bark_chomp_3.mp3</button><span class="i">0.48 sn, -15 dB</span>
+</section>
+<section><h2>bark_snooze <small>voice</small></h2>
+<button data-f="bark_snooze.mp3">&#9654; bark_snooze.mp3</button><span class="i">0.53 sn, -14 dB</span>
+<button data-f="bark_snooze_2.mp3">&#9654; bark_snooze_2.mp3</button><span class="i">0.28 sn, -14 dB</span>
+<button data-f="bark_snooze_3.mp3">&#9654; bark_snooze_3.mp3</button><span class="i">0.47 sn, -14 dB</span>
+</section>
+<section><h2>count_tick <small>win</small></h2>
+<button data-f="count_tick.mp3">&#9654; count_tick.mp3</button><span class="i">0.42 sn, -14 dB</span>
+<button data-f="count_tick_2.mp3">&#9654; count_tick_2.mp3</button><span class="i">0.47 sn, -14 dB</span>
+<button data-f="count_tick_3.mp3">&#9654; count_tick_3.mp3</button><span class="i">0.38 sn, -14 dB</span>
+</section>
+<section><h2>count_end <small>win</small></h2>
+<button data-f="count_end.mp3">&#9654; count_end.mp3</button><span class="i">0.80 sn, -13 dB</span>
+<button data-f="count_end_2.mp3">&#9654; count_end_2.mp3</button><span class="i">0.66 sn, -14 dB</span>
+<button data-f="count_end_3.mp3">&#9654; count_end_3.mp3</button><span class="i">0.48 sn, -15 dB</span>
+</section>
+<section><h2>bigwin_big <small>big</small></h2>
+<button data-f="bigwin_big.mp3">&#9654; bigwin_big.mp3</button><span class="i">1.04 sn, -12 dB</span>
+<button data-f="bigwin_big_2.mp3">&#9654; bigwin_big_2.mp3</button><span class="i">0.98 sn, -11 dB</span>
+</section>
+<section><h2>bigwin_mega <small>big</small></h2>
+<button data-f="bigwin_mega.mp3">&#9654; bigwin_mega.mp3</button><span class="i">1.54 sn, -11 dB</span>
+<button data-f="bigwin_mega_2.mp3">&#9654; bigwin_mega_2.mp3</button><span class="i">2.17 sn, -12 dB</span>
+</section>
+<section><h2>bigwin_epic <small>big</small></h2>
+<button data-f="bigwin_epic.mp3">&#9654; bigwin_epic.mp3</button><span class="i">2.48 sn, -11 dB</span>
+</section>
+<section><h2>bigwin_max <small>big</small></h2>
+<button data-f="bigwin_max.mp3">&#9654; bigwin_max.mp3</button><span class="i">3.48 sn, -12 dB</span>
+</section>
+<section><h2>anticipation <small>reel</small></h2>
+<button data-f="anticipation.mp3">&#9654; anticipation.mp3</button><span class="i">3.11 sn, -21 dB</span>
+<span class="s">seviye -21.2 dB, rol hedefi -16 (-5.2 dB)</span> 
+<button data-f="anticipation_2.mp3">&#9654; anticipation_2.mp3</button><span class="i">3.11 sn, -24 dB</span>
+<span class="s">seviye -23.7 dB, rol hedefi -16 (-7.7 dB)</span> 
+</section>
+<section><h2>anticipation_end <small>land</small></h2>
+<button data-f="anticipation_end.mp3">&#9654; anticipation_end.mp3</button><span class="i">0.55 sn, -16 dB</span>
+<button data-f="anticipation_end_2.mp3">&#9654; anticipation_end_2.mp3</button><span class="i">0.28 sn, -15 dB</span>
+<button data-f="anticipation_end_3.mp3">&#9654; anticipation_end_3.mp3</button><span class="i">0.28 sn, -15 dB</span>
+<button data-f="anticipation_end_4.mp3">&#9654; anticipation_end_4.mp3</button><span class="i">0.23 sn, -16 dB</span>
+</section>
+<section><h2>dog_sniff <small>voice</small></h2>
+<button data-f="dog_sniff.mp3">&#9654; dog_sniff.mp3</button><span class="i">0.57 sn, -15 dB</span>
+<button data-f="dog_sniff_2.mp3">&#9654; dog_sniff_2.mp3</button><span class="i">0.42 sn, -14 dB</span>
+<button data-f="dog_sniff_3.mp3">&#9654; dog_sniff_3.mp3</button><span class="i">0.60 sn, -17 dB</span>
+</section>
+<section><h2>bonus_trigger <small>big</small></h2>
+<button data-f="bonus_trigger.mp3">&#9654; bonus_trigger.mp3</button><span class="i">2.06 sn, -12 dB</span>
+<button data-f="bonus_trigger_2.mp3">&#9654; bonus_trigger_2.mp3</button><span class="i">1.76 sn, -12 dB</span>
+</section>
+<section><h2>gate_open <small>big</small></h2>
+<button data-f="gate_open.mp3">&#9654; gate_open.mp3</button><span class="i">1.95 sn, -12 dB</span>
+<button data-f="gate_open_2.mp3">&#9654; gate_open_2.mp3</button><span class="i">1.97 sn, -12 dB</span>
+</section>
+<section><h2>bonus_dinner <small>big</small></h2>
+<button data-f="bonus_dinner.mp3">&#9654; bonus_dinner.mp3</button><span class="i">1.75 sn, -12 dB</span>
+</section>
+<section><h2>bonus_frenzy <small>big</small></h2>
+<button data-f="bonus_frenzy.mp3">&#9654; bonus_frenzy.mp3</button><span class="i">1.63 sn, -13 dB</span>
+</section>
+<section><h2>bonus_leash <small>big</small></h2>
+<button data-f="bonus_leash.mp3">&#9654; bonus_leash.mp3</button><span class="i">1.87 sn, -11 dB</span>
+</section>
+<section><h2>bonus_bite <small>big</small></h2>
+<button data-f="bonus_bite.mp3">&#9654; bonus_bite.mp3</button><span class="i">0.72 sn, -11 dB</span>
+</section>
+<section><h2>bonus_total <small>big</small></h2>
+<button data-f="bonus_total.mp3">&#9654; bonus_total.mp3</button><span class="i">1.69 sn, -11 dB</span>
+<button data-f="bonus_total_2.mp3">&#9654; bonus_total_2.mp3</button><span class="i">1.61 sn, -12 dB</span>
+</section>
+<section><h2>bonus_out <small>voice</small></h2>
+<button data-f="bonus_out.mp3">&#9654; bonus_out.mp3</button><span class="i">0.76 sn, -14 dB</span>
+<button data-f="bonus_out_2.mp3">&#9654; bonus_out_2.mp3</button><span class="i">0.71 sn, -14 dB</span>
+</section>
+<section><h2>add_spins <small>win</small></h2>
+<button data-f="add_spins.mp3">&#9654; add_spins.mp3</button><span class="i">0.60 sn, -14 dB</span>
+<button data-f="add_spins_2.mp3">&#9654; add_spins_2.mp3</button><span class="i">0.80 sn, -14 dB</span>
+</section>
+<section><h2>paw_swat <small>land</small></h2>
+<button data-f="paw_swat.mp3">&#9654; paw_swat.mp3</button><span class="i">0.22 sn, -17 dB</span>
+<button data-f="paw_swat_2.mp3">&#9654; paw_swat_2.mp3</button><span class="i">0.43 sn, -16 dB</span>
+<button data-f="paw_swat_3.mp3">&#9654; paw_swat_3.mp3</button><span class="i">0.28 sn, -15 dB</span>
+</section>
+<section><h2>mystery_open <small>big</small></h2>
+<button data-f="mystery_open.mp3">&#9654; mystery_open.mp3</button><span class="i">1.01 sn, -11 dB</span>
+<button data-f="mystery_open_2.mp3">&#9654; mystery_open_2.mp3</button><span class="i">1.24 sn, -11 dB</span>
+</section>
+<section><h2>mystery_none <small>win</small></h2>
+<button data-f="mystery_none.mp3">&#9654; mystery_none.mp3</button><span class="i">0.32 sn, -15 dB</span>
+<button data-f="mystery_none_2.mp3">&#9654; mystery_none_2.mp3</button><span class="i">0.56 sn, -15 dB</span>
+</section>
+<section><h2>dog_snore <small>voice</small></h2>
+<button data-f="dog_snore.mp3">&#9654; dog_snore.mp3</button><span class="i">1.30 sn, -18 dB</span>
+<button data-f="dog_snore_2.mp3">&#9654; dog_snore_2.mp3</button><span class="i">1.30 sn, -15 dB</span>
+</section>
+<section><h2>idle_headbutt <small>land</small></h2>
+<button data-f="idle_headbutt.mp3">&#9654; idle_headbutt.mp3</button><span class="i">0.37 sn, -16 dB</span>
+<button data-f="idle_headbutt_2.mp3">&#9654; idle_headbutt_2.mp3</button><span class="i">0.37 sn, -16 dB</span>
+</section>
+<section><h2>chain_rattle <small>land</small></h2>
+<button data-f="chain_rattle.mp3">&#9654; chain_rattle.mp3</button><span class="i">0.37 sn, -15 dB</span>
+<button data-f="chain_rattle_2.mp3">&#9654; chain_rattle_2.mp3</button><span class="i">0.51 sn, -16 dB</span>
+<button data-f="chain_rattle_3.mp3">&#9654; chain_rattle_3.mp3</button><span class="i">0.37 sn, -15 dB</span>
+</section>
+<section><h2>cave_drip <small>land</small></h2>
+<button data-f="cave_drip.mp3">&#9654; cave_drip.mp3</button><span class="i">0.31 sn, -17 dB</span>
+<button data-f="cave_drip_2.mp3">&#9654; cave_drip_2.mp3</button><span class="i">0.27 sn, -16 dB</span>
+<button data-f="cave_drip_3.mp3">&#9654; cave_drip_3.mp3</button><span class="i">0.29 sn, -16 dB</span>
+</section>
+<section><h2>amb_cave <small>ambience</small></h2>
+<button data-f="amb_cave.mp3">&#9654; amb_cave.mp3</button><span class="i">8.50 sn, -24 dB</span>
+</section>
+<section><h2>music:base <small>music</small></h2>
+<button data-f="music_base.mp3">&#9654; music_base.mp3</button><span class="i">23.98 sn, -18 dB</span>
+</section>
+<section><h2>music:bonus <small>music</small></h2>
+<button data-f="music_bonus.mp3">&#9654; music_bonus.mp3</button><span class="i">28.97 sn, -18 dB</span>
+</section>
+<script>let cur=null,btn=null;document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-f]");if(!b)return;if(cur){cur.pause();btn.classList.remove("on");if(btn===b){cur=null;btn=null;return;}}cur=new Audio("../"+b.dataset.f);btn=b;b.classList.add("on");cur.onended=()=>{b.classList.remove("on");cur=null;btn=null;};cur.play();});</script></body></html>

@@ -1,0 +1,11 @@
+{
+ "track": "bonus",
+ "source": "music",
+ "model": "music_v1",
+ "bpm": 108,
+ "beats": 12,
+ "maxLoop": 27.5,
+ "s": 31,
+ "made": "2026-11-25T23:56:11.786Z",
+ "note": "beats 12 = three 4/4 bars per loop unit: forces the master to cut a 12-bar loop (26.7 s, seam similarity 0.862) instead of the 8-bar one it prefers (17.8 s, 0.904). The music is in 4/4."
+}

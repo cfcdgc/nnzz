@@ -1,0 +1,46 @@
+[sira] BG22-ses-master3: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop                 0.27  1  -16.9 -16.0  -2.92    4.7   3.9  50.1  39 ms before the hit cut; limited 5.6 dB
+reel_stop_2.mp3          REJECTED: off brand: centroid 8470 Hz outside 150-6000 Hz
+reel_stop_2               0.26  1  -17.6 -16.0  -2.13   -0.3  30.2  37.0  limited 2.1 dB
+reel_stop_3               0.30  1  -16.9 -16.0  -2.21   13.4  41.8  31.6  limited 3.0 dB
+reel_stop_4               0.23  1  -19.0 -16.0  -2.46    6.5  14.7  17.2  limited 6.0 dB; 1.7 dB under the goal (peak bound)
+land_coin                 0.20  1  -18.5 -15.0  -2.59    3.4  23.1   7.2  limited 6.0 dB; 3.2 dB under the goal (peak bound)
+land_coin_2.mp3          REJECTED: too peaky: 3.7 dB under the level even after 6 dB of limiting (a spike with no body)
+land_coin_2               0.23  1  -18.5 -15.0  -2.61   21.0   0.4   0.1  120 ms before the hit cut; limited 6.0 dB; 3.2 dB under the goal (peak bound)
+land_coin_3               0.31  1  -16.6 -15.0  -2.43   14.7   0.1   0.4  limited 6.0 dB; 0.6 dB under the goal (peak bound)
+land_goblet               0.25  1  -16.2 -15.0  -2.58   -2.5   0.0   0.3  
+land_goblet_2             0.20  1  -16.2 -15.0  -2.31    7.1   0.1   0.5  limited 2.7 dB
+land_goblet_3             0.27  1  -16.7 -15.0  -2.28    6.2   6.2  12.6  28 ms before the hit cut; limited 6.0 dB; 1.7 dB under the goal (peak bound)
+land_moon                 0.68  1  -15.0 -15.0  -3.08    0.9   0.0   0.0  
+land_moon_2               0.55  1  -15.5 -15.0  -6.17    3.3   0.0   0.0  
+land_moon_3               0.54  1  -15.2 -15.0  -2.16   11.6  12.2   0.8  limited 0.8 dB
+stake_thunk               0.21  1  -19.0 -19.0  -3.03   -2.9   6.3  21.5  
+stake_thunk_2             0.26  1  -22.3 -19.0  -2.20    5.7  29.6  42.5  44 ms before the hit cut; limited 6.0 dB; 3.2 dB under the goal (peak bound)
+stake_thunk_3             0.20  1  -19.7 -19.0  -2.70   -0.6   1.4   7.3  limited 1.7 dB
+holy_pop                  0.27  1  -22.5 -19.0  -2.13    4.4   0.9   0.3  limited 6.0 dB; 2.7 dB under the goal (peak bound)
+holy_pop_2.mp3           REJECTED: off brand: a pure tone (100% of the energy at one frequency; limit 90%)
+holy_pop_2                0.45  1  -20.1 -19.0  -2.26   -1.1   2.6   1.1  limited 1.7 dB
+mirror_shine.mp3         REJECTED: off brand: 85% of the energy above 8 kHz (limit 70%)
+mirror_shine              0.21  1  -17.6 -15.0  -2.80    3.2   0.1   0.1  end click dropped; limited 6.0 dB; 1.7 dB under the goal (peak bound)
+mirror_shine_2            0.38  1  -15.4 -15.0  -5.17   -5.6   0.0   0.1  124 ms before the hit cut
+lamp_off                  0.20  1  -23.1 -21.0  -3.31    6.4  10.0   1.6  limited 6.0 dB; 1.0 dB under the goal (peak bound)
+lamp_off_2                0.28  1  -21.3 -21.0 -10.02    3.3   8.1  31.3  
+lamp_off_3                0.20  1  -22.4 -21.0  -2.72   -0.6  42.2   0.1  143 ms before the hit cut; limited 2.0 dB
+lamp_on                   0.20  1  -23.5 -21.0  -3.49    3.6   6.8   0.5  259 ms before the hit cut; limited 6.0 dB; 1.3 dB under the goal (peak bound)
+lamp_on_2                 0.30  1  -20.8 -21.0  -2.16    5.7  54.9  20.9  
+lamp_on_3                 0.20  1  -24.7 -21.0  -3.06    4.7  22.7   0.3  limited 6.0 dB; 2.8 dB under the goal (peak bound)
+tag_stamp                 0.20  2  -19.5 -19.0  -2.07    2.6  58.0   5.5  264 ms before the hit cut; limited 2.7 dB
+tag_stamp_2               0.20  1  -22.3 -19.0  -2.05    1.3  33.4  10.1  limited 4.0 dB; 3.2 dB under the goal (peak bound)
+tag_stamp_3               0.20  2  -19.0 -19.0  -3.20   -3.2  11.6  23.4  
+bat_swarm                 1.53  1  -14.4 -11.0  -2.16    2.0  65.5   4.7  limited 3.0 dB; 3.4 dB under the goal (peak bound)
+bat_swarm_2.mp3          REJECTED: too peaky: 5.0 dB under the level even after 3 dB of limiting (a spike with no body)
+moon_hit                  0.62  2  -13.4 -13.0  -2.05    6.9   6.1   5.1  body (thump) mixed in: 150-300 Hz 0.0% -> 5.1%; limited 0.8 dB
+moon_hit_2                0.62  2  -13.3 -13.0  -2.25    8.0   0.0  78.3  
+moon_hit_3                0.68  2  -13.0 -13.0  -3.15   -0.7   6.1   5.6  body (thump) mixed in: 150-300 Hz 0.0% -> 5.5%
+fluoro_buzz               1.48  1  -24.0 -24.0 -12.74  -13.1   0.1  49.3  
+fluoro_buzz_2.mp3        REJECTED: off brand: 92% of the energy above 8 kHz (limit 65%)
+fluoro_buzz_2             1.44  1  -25.2 -24.0 -13.56   -1.3   0.4   0.4  
+234 files: mp3 1090 KB, webm 891 KB; rejected so far 74
+manifest: 44 events (44 with files or alias), 234 files, 3 music tracks
+takes short: reel_stop 4/5, land_coin 3/4, holy_pop 2/3, mirror_shine 2/3, bat_swarm 1/2, fluoro_buzz 2/3

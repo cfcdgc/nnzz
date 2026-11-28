@@ -1,0 +1,181 @@
+[sira] aw17-ses-master: waiting for a free slot (0 s)
+[sira] aw17-ses-master: waiting for a free slot (30 s)
+[sira] aw17-ses-master: waiting for a free slot (60 s)
+[sira] aw17-ses-master: waiting for a free slot (90 s)
+[sira] aw17-ses-master: waiting for a free slot (120 s)
+[sira] aw17-ses-master: waiting for a free slot (150 s)
+[sira] aw17-ses-master: waiting for a free slot (180 s)
+[sira] aw17-ses-master: waiting for a free slot (210 s)
+[sira] aw17-ses-master: waiting for a free slot (240 s)
+[sira] aw17-ses-master: waiting for a free slot (270 s)
+[sira] aw17-ses-master: waiting for a free slot (300 s)
+[sira] aw17-ses-master: waiting for a free slot (330 s)
+[sira] aw17-ses-master: waiting for a free slot (360 s)
+[sira] aw17-ses-master: waiting for a free slot (390 s)
+[sira] aw17-ses-master: waiting for a free slot (420 s)
+[sira] aw17-ses-master: waiting for a free slot (450 s)
+[sira] aw17-ses-master: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+spin_start                0.33  1  -17.0 -16.0  -2.25    1.2   0.5  23.3  84 ms before the hit cut; limited 3.6 dB
+spin_start_2              0.44  1  -16.9 -16.0  -2.50   -0.2   0.1   0.3  limited 1.3 dB
+spin_start_3              0.42  1  -16.3 -16.0  -2.54    0.2  68.2  16.0  limited 0.5 dB
+spin_start_4              0.32  1  -16.6 -16.0  -2.63   -2.8   9.0  46.2  
+reel_spin                 3.11  1  -18.9 -16.0  -2.35   -2.3   8.8   8.1  2.3 dB under the goal (peak bound)
+reel_spin_2               3.11  1  -20.3 -16.0  -2.24    4.6  60.1  33.4  4.0 dB under the goal (peak bound)
+reel_stop.mp3            REJECTED: too faint after the low cut (needs +22 dB)
+reel_stop_2.mp3          REJECTED: sub only: 93% of the energy under 150 Hz (a phone speaker plays nothing)
+reel_stop_3.mp3          REJECTED: too faint (peak -34 dBFS)
+reel_stop                 0.27  1  -18.6 -16.0  -2.31   16.8  70.8  13.2  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+reel_stop_2               0.20  1  -16.6 -16.0  -2.57    6.5  19.4  53.8  limited 5.2 dB
+land_high.mp3            REJECTED: too peaky: 4.1 dB under the level even after 6 dB of limiting (a spike with no body)
+land_high                 0.20  1  -18.5 -15.0  -2.51    4.0  47.4  20.6  limited 6.0 dB; 3.0 dB under the goal (peak bound)
+land_high_2               0.20  1  -17.9 -15.0  -2.58    6.0   0.3   0.5  30 ms before the hit cut; limited 6.0 dB; 2.0 dB under the goal (peak bound)
+land_bone.mp3            REJECTED: too peaky: 6.1 dB under the level even after 6 dB of limiting (a spike with no body)
+land_bone_2.mp3          REJECTED: too peaky: 3.9 dB under the level even after 6 dB of limiting (a spike with no body)
+land_bone_3.mp3          REJECTED: too faint after the low cut (needs +22 dB)
+land_bone                 0.36  1  -17.4 -15.0  -2.53   13.4  30.7  60.6  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+land_bonus_1              0.39  1  -15.9 -14.0  -2.17   -0.2  11.4  10.0  body (thump) mixed in: 150-300 Hz 0.9% -> 9.3%; limited 4.0 dB; 1.8 dB under the goal (peak bound)
+land_bonus_1_2            0.45  2  -14.9 -14.0  -2.22   -2.8  10.7   7.9  end click dropped; body (thump) mixed in: 150-300 Hz 0.2% -> 7.5%; limited 2.5 dB
+land_bonus_1_3            0.47  2  -14.0 -14.0  -3.44    2.8   6.9   5.5  body (thump) mixed in: 150-300 Hz 0.0% -> 5.7%
+land_bonus_2              0.39  2  -13.7 -13.5  -2.35   -3.1   8.9   6.4  body (thump) mixed in: 150-300 Hz 0.1% -> 7.0%
+land_bonus_2_2            0.54  2  -14.1 -13.5  -2.39    8.2   7.1   5.6  body (thump) mixed in: 150-300 Hz 0.0% -> 5.5%; limited 1.1 dB
+land_bonus_2_3            0.42  2  -14.2 -13.5  -2.17   12.3  10.3   7.8  body (thump) mixed in: 150-300 Hz 0.0% -> 8.1%; limited 3.0 dB
+land_bonus_3              0.46  2  -13.2 -13.0  -2.16   -1.7   9.3   7.0  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.2%; limited 2.7 dB
+land_bonus_3_2            0.45  2  -13.4 -13.0  -2.22   -5.8   9.8   7.4  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 8.1%; limited 0.5 dB
+land_bonus_3_3            0.68  1  -13.1 -13.0  -2.10   -2.5   4.5   7.1  body (thump) mixed in: 150-300 Hz 3.1% -> 7.3%; limited 0.7 dB
+wild_stamp.mp3           REJECTED: too faint after the low cut (needs +33 dB)
+wild_stamp                0.20  1  -17.5 -15.0  -2.40    1.9  55.6  24.4  limited 6.0 dB; 2.1 dB under the goal (peak bound)
+wild_stamp_2              0.34  1  -16.6 -15.0  -2.50   16.1   2.9  60.9  limited 6.0 dB; 1.4 dB under the goal (peak bound)
+bone_grab_snarl           0.36  1  -17.7 -14.0  -2.71   -1.0   0.9   0.5  limited 3.0 dB; 2.1 dB under the goal (peak bound)
+bone_grab_snarl_2         0.20  1  -17.5 -14.0  -2.21   -0.1  18.2   7.6  end click dropped; limited 3.0 dB; 1.9 dB under the goal (peak bound)
+bone_grab_snarl_3         0.45  1  -14.0 -14.0  -5.24   -5.6   0.1   1.4  end click dropped
+bone_grab_chomp           0.91  1  -16.6 -14.0  -2.10    1.0   0.1   0.3  limited 3.0 dB; 2.6 dB under the goal (peak bound)
+bone_grab_chomp_2         0.85  1  -16.7 -14.0  -2.42   -0.3   0.3   2.5  limited 3.0 dB; 1.8 dB under the goal (peak bound)
+bone_grab_chomp_3         0.90  1  -15.2 -14.0  -2.70   -2.8   1.6   3.0  limited 0.8 dB
+bone_grab_snooze          0.93  1  -14.6 -14.0  -3.57    8.1   1.6   0.5  
+bone_grab_snooze_2        0.94  1  -14.2 -14.0  -2.52    3.1  10.5  29.8  limited 1.2 dB
+bone_grab_snooze_3        1.10  1  -14.0 -14.0  -7.33   -7.1   7.0  62.6  
+dog_gulp                  0.40  1  -14.4 -14.0  -2.38   -2.1   8.0  18.2  
+dog_gulp_2                0.45  1  -13.9 -14.0  -3.19   -3.0   3.7  39.0  
+dog_gulp_3                0.32  1  -14.0 -14.0  -2.78   -3.1   0.1   1.8  
+tag_up_1                  0.32  2  -13.6 -13.0  -2.48   -0.5   0.6  10.4  body (sub-harmonic 160 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.0%
+tag_up_1_2                0.43  2  -13.0 -13.0  -2.10   -3.0   0.5   8.8  end click dropped; body (sub-harmonic 251 Hz + thump) mixed in: 150-300 Hz 0.0% -> 8.9%
+tag_up_1_3                0.23  1  -14.3 -13.0  -2.04   -0.4   1.4   9.3  body (sub-harmonic 274 Hz + thump) mixed in: 150-300 Hz 0.2% -> 9.6%; limited 4.0 dB; 1.2 dB under the goal (peak bound)
+tag_up_2                  0.55  2  -13.0 -13.0  -2.88   -2.8   0.6  11.2  end click dropped; body (sub-harmonic 215 Hz + thump) mixed in: 150-300 Hz 0.0% -> 11.5%
+tag_up_2_2                0.54  2  -13.8 -13.0  -2.75    3.1   2.8   9.7  end click dropped; body (sub-harmonic 154 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.4%; limited 4.0 dB; 0.7 dB under the goal (peak bound)
+tag_up_2_3                0.60  2  -13.0 -13.0  -2.72    2.8   1.7   8.5  body (sub-harmonic 260 Hz + thump) mixed in: 150-300 Hz 0.0% -> 8.8%; limited 2.7 dB
+tag_up_3                  0.64  2  -13.0 -13.0  -3.76    2.2   0.5   7.1  end click dropped; body (sub-harmonic 300 Hz + thump) mixed in: 150-300 Hz 0.1% -> 7.1%
+tag_up_3_2                0.64  2  -13.2 -13.0  -2.36    6.2   1.4   9.1  body (sub-harmonic 270 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.3%; limited 3.2 dB
+tag_up_3_3                0.56  2  -14.4 -13.0  -2.04    4.2   1.5   8.0  body (sub-harmonic 262 Hz + thump) mixed in: 150-300 Hz 0.1% -> 7.9%; limited 4.0 dB; 1.4 dB under the goal (peak bound)
+tag_up_4                  1.20  1  -13.0 -13.0  -5.27   -7.5  60.6   9.6  body (sub-harmonic 269 Hz + thump) mixed in: 150-300 Hz 0.2% -> 9.6%
+tag_up_4_2                0.80  2  -13.0 -13.0  -4.61   -6.1   0.1  20.8  
+tag_up_4_3                0.87  2  -13.9 -13.0  -2.09    4.5   1.3   8.4  end click dropped; body (sub-harmonic 201 Hz + thump) mixed in: 150-300 Hz 0.1% -> 9.0%; limited 4.0 dB; 0.9 dB under the goal (peak bound)
+bone_giant                0.84  2  -11.1 -11.0  -2.92   -4.6  68.0  26.3  
+bone_giant_2              1.19  2  -11.0 -11.0  -2.68   -3.8  51.2  33.0  
+tag_fly                   0.24  2  -14.3 -13.0  -2.25   -5.2  10.3   6.1  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.2%; limited 4.0 dB; 1.0 dB under the goal (peak bound)
+tag_fly_2.mp3            REJECTED: off brand: centroid 9494 Hz outside 150-9000 Hz
+tag_fly_2                 0.39  2  -13.3 -13.0  -2.13    0.6  13.0   9.0  31 ms before the hit cut; body (thump) mixed in: 150-300 Hz 0.1% -> 8.1%; limited 2.4 dB
+tag_fly_3                 0.23  2  -14.8 -13.0  -2.31   -3.7   9.7   6.0  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 6.6%; limited 4.0 dB; 1.2 dB under the goal (peak bound)
+mult_stamp                0.26  1  -15.8 -13.0  -2.21    1.7  26.4  36.7  limited 4.0 dB; 2.8 dB under the goal (peak bound)
+mult_stamp_2.mp3         REJECTED: too faint after the low cut (needs +26 dB)
+mult_stamp_2              0.56  2  -13.7 -13.0  -2.24   18.5   0.1  90.7  
+tag_lost                  0.39  1  -14.1 -14.0  -5.89   -6.8   0.0   0.2  
+tag_lost_2                0.47  1  -14.1 -14.0  -7.50   -7.4   0.0   0.0  
+tag_lost_3                0.59  1  -14.0 -14.0  -7.50   -6.0   0.0   0.0  
+win_low_1                 0.25  2  -13.7 -13.0  -2.20   -3.9   9.2   5.6  body (thump) mixed in: 150-300 Hz 0.1% -> 5.6%; limited 1.6 dB
+win_low_1_2.mp3          REJECTED: too peaky: 3.6 dB under the level even after 4 dB of limiting (a spike with no body)
+win_low_1_2               0.23  1  -14.9 -13.0  -2.22    1.7   8.4   5.7  body (thump) mixed in: 150-300 Hz 1.1% -> 5.6%; limited 4.0 dB; 1.4 dB under the goal (peak bound)
+win_low_2                 0.60  1  -13.2 -13.0  -2.32   13.2   7.6   6.6  body (thump) mixed in: 150-300 Hz 0.0% -> 6.5%
+win_low_2_2               0.60  1  -13.5 -13.0  -2.22   17.2   7.5   6.2  body (thump) mixed in: 150-300 Hz 0.0% -> 6.2%; limited 3.5 dB
+win_low_2_3               0.54  2  -15.5 -13.0  -2.35    9.1   7.7   6.7  body (thump) mixed in: 150-300 Hz 0.0% -> 6.5%; limited 4.0 dB; 2.5 dB under the goal (peak bound)
+win_low_3                 0.51  2  -13.0 -13.0  -2.64   -6.7  10.0   7.5  end click dropped; body (thump) mixed in: 150-300 Hz 0.3% -> 8.2%
+win_low_3_2               0.56  2  -13.9 -13.0  -2.24   11.7   8.0   6.8  body (thump) mixed in: 150-300 Hz 0.0% -> 6.8%; limited 1.3 dB
+win_low_3_3               0.60  1  -13.3 -13.0  -2.25   15.8   0.0   4.6  end click dropped; limited 2.2 dB
+win_lantern               0.47  2  -13.6 -13.0  -2.31   -3.3   8.9  74.5  limited 2.5 dB
+win_lantern_2             0.69  2  -13.8 -13.0  -2.41   -3.9   8.6  32.3  limited 0.7 dB
+win_lantern_3             0.53  2  -13.0 -13.0  -3.69   -5.0  38.3  23.1  
+win_lyre                  0.86  1  -13.1 -13.0  -2.45   -4.8   2.6   9.8  body (sub-harmonic 275 Hz + thump) mixed in: 150-300 Hz 1.7% -> 9.6%
+win_lyre_2                0.96  2  -13.0 -13.0  -5.89   -5.6   0.0  51.0  
+win_lyre_3                0.81  2  -13.3 -13.0  -2.17   -3.7   0.8   9.5  end click dropped; body (sub-harmonic 185 Hz + thump) mixed in: 150-300 Hz 0.1% -> 9.9%
+win_purse                 0.53  2  -13.9 -13.0  -2.13   -2.0  29.7  21.5  limited 1.4 dB
+win_purse_2.mp3          REJECTED: too peaky: 4.5 dB under the level even after 4 dB of limiting (a spike with no body)
+win_purse_3.mp3          REJECTED: too peaky: 3.8 dB under the level even after 4 dB of limiting (a spike with no body)
+win_helmet                0.50  2  -13.2 -13.0  -2.18   -4.6   7.9   5.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.3% -> 6.3%; limited 0.9 dB
+win_helmet_2.mp3         REJECTED: too faint (peak -44 dBFS)
+win_helmet_2              0.48  2  -16.5 -13.0  -2.23   -0.5   9.2   8.5  body (thump) mixed in: 150-300 Hz 0.0% -> 6.8%; limited 4.0 dB; 3.4 dB under the goal (peak bound)
+win_small                 0.41  1  -13.0 -13.0  -6.93   -9.2   0.2  10.1  body (sub-harmonic 274 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.1%
+win_small_2               0.43  2  -16.3 -13.0  -2.11    3.0   0.0   4.5  limited 4.0 dB; 3.2 dB under the goal (peak bound)
+win_small_3               0.44  1  -13.1 -13.0  -2.17   -4.1   1.2   9.4  end click dropped; body (sub-harmonic 193 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.4%; limited 0.7 dB
+win_small_4               0.54  2  -13.0 -13.0  -3.15   -5.1   0.4  12.9  body (sub-harmonic 262 Hz + thump) mixed in: 150-300 Hz 2.1% -> 12.6%
+win_mid                   0.66  2  -13.0 -13.0  -5.48   -5.5   0.8   7.3  
+win_mid_2                 0.41  2  -13.4 -13.0  -2.35   -4.9   0.7  12.7  end click dropped; body (sub-harmonic 267 Hz + thump) mixed in: 150-300 Hz 1.6% -> 12.7%; limited 0.6 dB
+win_mid_3                 0.61  2  -13.2 -13.0  -2.08   -1.1  15.3   5.5  limited 1.0 dB
+win_big                   1.16  2  -13.0 -13.0  -3.09   -4.9   0.2  10.9  body (sub-harmonic 196 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.9%
+win_big_2                 0.92  2  -13.0 -13.0  -4.39   -6.2   0.3   9.7  body (sub-harmonic 295 Hz + thump) mixed in: 150-300 Hz 0.1% -> 11.3%
+win_big_3                 1.33  2  -13.0 -13.0  -4.97   -6.9   3.2   4.2  
+bark_snarl                0.38  1  -14.2 -14.0  -3.66   -3.0   0.0   0.0  
+bark_snarl_2              0.20  1  -14.2 -14.0  -2.13   -2.4   0.0   1.5  
+bark_snarl_3              0.44  1  -14.1 -14.0  -3.33   -3.3   0.0   0.1  
+bark_chomp                0.29  1  -14.1 -14.0  -4.63   -4.9   0.0   0.1  
+bark_chomp_2              0.40  1  -14.3 -14.0  -2.13   -2.1   0.0   0.1  end click dropped
+bark_chomp_3              0.48  1  -14.7 -14.0  -2.29    1.2   0.0   0.0  limited 2.7 dB
+bark_snooze               0.53  1  -14.0 -14.0  -5.01   -2.8   1.0  19.3  
+bark_snooze_2             0.28  1  -14.0 -14.0  -5.15   -4.3   0.0   0.0  
+bark_snooze_3             0.47  1  -14.0 -14.0  -6.37   -5.7   0.2  95.8  
+count_tick.mp3           REJECTED: too faint after the low cut (needs +24 dB)
+count_tick_2.mp3         REJECTED: too faint (peak -34 dBFS)
+count_tick                0.38  2  -13.5 -13.0  -2.26   12.0   1.0  10.5  body (sub-harmonic 197 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.5%; limited 1.4 dB
+count_end.mp3            REJECTED: too faint after the low cut (needs +21 dB)
+count_end_2.mp3          REJECTED: off brand: centroid 147 Hz outside 150-9000 Hz
+count_end                 0.48  2  -15.1 -13.0  -2.23    0.5   8.1   6.2  body (thump) mixed in: 150-300 Hz 0.0% -> 6.2%; limited 4.0 dB; 2.1 dB under the goal (peak bound)
+bigwin_big                1.04  2  -11.6 -11.0  -2.00   -6.6   7.1   6.5  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 6.7%; limited 1.6 dB
+bigwin_big_2              0.98  2  -10.9 -11.0  -2.09   -2.4  14.6  12.2  
+bigwin_mega               1.54  2  -11.4 -11.0  -2.16   -3.1   5.4   7.1  
+bigwin_mega_2             2.17  2  -11.5 -11.0  -2.05   -6.4  41.3   5.7  body (thump) mixed in: 150-300 Hz 1.0% -> 5.8%; limited 1.5 dB
+bigwin_epic               2.48  2  -11.6 -11.0  -2.08   -3.3  22.4   6.9  
+bigwin_max                3.48  2  -11.5 -11.0  -2.04   -3.8  25.0   4.5  
+anticipation              2.86  1  -24.4 -16.0  -2.17    2.6  91.9   7.7  seam step 6.6 level +4.9 spec 0.5 -> crossfaded; 8.1 dB under the goal (peak bound)
+anticipation_2            3.11  1  -27.1 -16.0  -2.15    5.1  11.9   2.2  10.9 dB under the goal (peak bound)
+anticipation_end.mp3     REJECTED: too faint after the low cut (needs +22 dB)
+anticipation_end_2.mp3   REJECTED: too faint after the low cut (needs +24 dB)
+anticipation_end          0.28  1  -15.8 -15.0  -2.69    6.6   9.5   3.9  limited 3.6 dB
+dog_sniff                 0.57  1  -15.7 -14.0  -3.67    1.4   0.2   9.3  
+dog_sniff_2               0.42  1  -15.8 -14.0  -4.39   -3.0   0.0   7.5  
+dog_sniff_3               0.60  1  -16.5 -14.0  -2.25   12.6   0.6   1.1  limited 3.0 dB; 2.3 dB under the goal (peak bound)
+bonus_trigger             2.06  1  -11.7 -11.0  -2.34   -6.3   6.1   5.2  body (thump) mixed in: 150-300 Hz 0.0% -> 5.7%; limited 1.9 dB
+bonus_trigger_2           1.76  1  -11.0 -11.0  -2.10   -9.0   6.5   5.9  body (thump) mixed in: 150-300 Hz 0.0% -> 6.0%; limited 0.7 dB
+gate_open                 1.95  2  -12.1 -11.0  -2.07   -0.9  63.4  20.0  limited 2.1 dB
+gate_open_2               1.97  2  -11.3 -11.0  -2.28   -4.2  61.6  22.4  
+bonus_dinner              1.75  2  -11.3 -11.0  -2.06   -1.0   8.0   7.9  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.9%; limited 1.1 dB
+bonus_frenzy.mp3         REJECTED: off brand: 90% of the energy under 150 Hz (limit 70%)
+bonus_leash.mp3          REJECTED: too peaky: 4.6 dB under the level even after 3 dB of limiting (a spike with no body)
+bonus_bite                0.72  2  -11.0 -11.0  -2.79   -4.0  21.4   3.8  
+bonus_total               1.69  2  -11.0 -11.0  -2.33   -2.9   0.6   5.0  
+bonus_total_2             1.61  2  -11.8 -11.0  -2.04   -4.9   6.2   5.3  body (thump) mixed in: 150-300 Hz 0.0% -> 6.2%; limited 3.0 dB; 0.8 dB under the goal (peak bound)
+bonus_out                 0.76  1  -14.1 -14.0  -3.98   -5.6   0.1   0.1  
+bonus_out_2               0.71  1  -14.3 -14.0  -4.74   -5.4   0.1   0.2  
+add_spins                 0.60  2  -13.4 -13.0  -2.03   -3.5   7.7   6.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 6.7%; limited 0.7 dB
+add_spins_2               0.80  2  -13.2 -13.0  -2.10   -7.5   8.9   7.9  body (thump) mixed in: 150-300 Hz 0.0% -> 8.0%; limited 0.5 dB
+paw_swat                  0.22  1  -17.5 -15.0  -2.36    3.9  36.0   2.3  22 ms before the hit cut; limited 6.0 dB; 1.3 dB under the goal (peak bound)
+paw_swat_2.mp3           REJECTED: too faint (peak -51 dBFS)
+paw_swat_3.mp3           REJECTED: too faint after the low cut (needs +48 dB)
+mystery_open              1.01  2  -11.1 -11.0  -3.41   -5.4   2.8  18.4  
+mystery_open_2            1.24  2  -10.9 -11.0  -2.00   -3.2  16.5  11.1  
+mystery_none              0.32  2  -14.3 -13.0  -2.24   -2.1   8.6   5.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 6.5%; limited 4.0 dB; 0.9 dB under the goal (peak bound)
+mystery_none_2            0.56  1  -15.1 -13.0  -2.39    5.6   7.4   6.0  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 6.0%; limited 4.0 dB; 2.0 dB under the goal (peak bound)
+dog_snore                 1.30  1  -17.1 -14.0  -2.10    5.4  37.0  18.6  limited 3.0 dB; 3.2 dB under the goal (peak bound)
+dog_snore_2               1.30  1  -14.7 -14.0  -2.14    0.3  16.4   5.5  limited 2.4 dB
+idle_headbutt             0.37  1  -15.5 -15.0  -2.41   16.2  31.4  24.9  limited 4.9 dB
+idle_headbutt_2           0.37  1  -15.5 -15.0  -2.07   16.8   3.2  37.9  limited 5.8 dB
+chain_rattle              0.37  1  -16.3 -15.0  -4.92   -4.9   0.3   5.6  21 ms before the hit cut
+chain_rattle_2            0.51  1  -15.8 -15.0  -2.16    3.0   2.8  13.6  
+chain_rattle_3            0.37  1  -15.3 -15.0  -5.54   -7.4   0.0   0.0  end click dropped
+cave_drip                 0.31  1  -16.4 -15.0  -2.33   13.0   0.0   0.0  25 ms before the hit cut; end click dropped; limited 6.0 dB; 1.1 dB under the goal (peak bound)
+cave_drip_2.mp3          REJECTED: too faint after the low cut (needs +28 dB)
+cave_drip_3.mp3          REJECTED: too faint after the low cut (needs +21 dB)
+cave_drip_2               0.29  1  -15.6 -15.0  -2.24   12.3   0.1   0.0  33 ms before the hit cut; limited 5.2 dB
+amb_cave                  8.50  1  -24.0 -24.0 -10.15    4.9  97.9   2.1  
+266 files: mp3 1174 KB, webm 1000 KB; rejected so far 28
+manifest: 68 events (66 with files or alias), 266 files, 0 music tracks
+no file yet: bonus_frenzy, bonus_leash
+takes short: reel_stop 2/5, land_high 2/3, land_bone 1/4, wild_stamp 2/3, transform 0/1, tag_fly 3/4, mult_stamp 2/3, win_low_1 2/3, win_purse 1/3, win_helmet 2/3, win 0/1, woof_snarl 0/1, woof_chomp 0/1, woof_snooze 0/1, count_tick 1/3, count_end 1/3, anticipation_end 1/3, paw_swat 1/3, mystery_dinner 0/1, mystery_frenzy 0/1, mystery_leash 0/1, cave_drip 2/4

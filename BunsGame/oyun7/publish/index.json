@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1,
+      "events": "books_base.jsonl.zst",
+      "weights": "lookUpTable_base_0.csv"
+    },
+    {
+      "name": "ante",
+      "cost": 2,
+      "events": "books_ante.jsonl.zst",
+      "weights": "lookUpTable_ante_0.csv"
+    },
+    {
+      "name": "roll",
+      "cost": 100,
+      "events": "books_roll.jsonl.zst",
+      "weights": "lookUpTable_roll_0.csv"
+    },
+    {
+      "name": "night",
+      "cost": 100,
+      "events": "books_night.jsonl.zst",
+      "weights": "lookUpTable_night_0.csv"
+    },
+    {
+      "name": "suite",
+      "cost": 300,
+      "events": "books_suite.jsonl.zst",
+      "weights": "lookUpTable_suite_0.csv"
+    },
+    {
+      "name": "mystery",
+      "cost": 330,
+      "events": "books_mystery.jsonl.zst",
+      "weights": "lookUpTable_mystery_0.csv"
+    }
+  ]
+}

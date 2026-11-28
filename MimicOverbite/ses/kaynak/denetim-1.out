@@ -1,0 +1,30 @@
+SES DENETIMI  ses: KIRMIZI   olay 50, dosya 236, kirmizi 10, sari 17, mp3 2243 KB, webm 1856 KB
+  [KIRMIZI] lock_land_1: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] lock_land_2: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] pop: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] sum_stamp: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] count_tick: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] sym_wild: olayın dosyası yok
+  [KIRMIZI] sym_low: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] ambience / ambience.webm: seviye -33.3 dB, rol hedefi -24 (-9.3 dB)
+  [KIRMIZI] ambience / ambience.mp3: seviye -33.8 dB, rol hedefi -24 (-9.8 dB)
+  [KIRMIZI] fs_spin: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] drop_out: çekimlerin vuruş sayısı farklı: 1/1/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] lock_land_1 / lock_land_1_2.webm: seviye -19.5 dB, rol hedefi -15 (-4.5 dB)
+  [SARI   ] anticipation / anticipation.webm: seviye -23.9 dB, rol hedefi -17 (-6.9 dB)
+  [SARI   ] anticipation / anticipation.mp3: seviye -24.3 dB, rol hedefi -17 (-7.3 dB)
+  [SARI   ] bite_lift: çekimlerin vuruş sayısı farklı: 3/1/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] tooth_gold: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] crown_drop: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] count_tick: çekim süreleri çok farklı: 0.12 - 0.46 sn (aynı olay gibi durmayabilir)
+  [SARI   ] count_loop / count_loop.webm: seviye -22.3 dB, rol hedefi -17 (-5.3 dB)
+  [SARI   ] count_loop / count_loop.mp3: seviye -21.9 dB, rol hedefi -17 (-4.9 dB)
+  [SARI   ] sym_potion: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_lock: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_lock: çekim süreleri çok farklı: 0.29 - 0.87 sn (aynı olay gibi durmayabilir)
+  [SARI   ] chest_burp: çekim süreleri çok farklı: 0.23 - 1.01 sn (aynı olay gibi durmayabilir)
+  [SARI   ] chain_creak: çekimlerin vuruş sayısı farklı: 1/3/2 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] jaw_open: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] fs_spin: çekimler arası seviye farkı 3.6 dB
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
