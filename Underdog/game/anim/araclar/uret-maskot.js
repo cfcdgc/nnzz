@@ -136,6 +136,10 @@ function toeDrum(T, s, t, gap, p) {
     add(T, tp, 'y', [[tt, 0], [tt + 0.06, -4 * p, 'out'], [tt + 0.11, 0.6, 'quadIn'], [tt + 0.16, 0, 'sine']]);
     add(T, tp, 'sy', [[tt, 1], [tt + 0.06, 0.88, 'out'], [tt + 0.11, 1.03, 'quadIn'], [tt + 0.16, 1, 'sine']]); }
 }
+/* v0.4.0 body weight: keys = [[t, dy, rot?]...] on the body (it carries the necks and heads; the paws stay planted on the lintel,
+   so the dog's weight shows without any foot sliding). dy > 0 = down toward the board. */
+function bodyMove(T, keys) { add(T, 'body', 'y', keys.map(q => [q[0], q[1]].concat(q[3] ? [q[3]] : [])));
+  if (keys.some(q => q[2])) add(T, 'body', 'rot', keys.map(q => [q[0], q[2] || 0].concat(q[3] ? [q[3]] : []))); }
 /* tail wag: n swings of +-a degrees from t over dur */
 function wag(T, t, dur, n, a) { const k = [[t, 0]]; for (let i = 1; i <= n; i++) k.push([t + dur * (i - 0.5) / n, (i % 2 ? a : -a) * (i === n ? 0.6 : 1), 'sine']); k.push([t + dur, 0, 'sine']); add(T, 'tail', 'rot', k); }
 function lastKey(T) { let m = 0; for (const p of Object.values(T)) for (const ch of Object.values(p)) for (const L of (ch.layers || [ch])) m = Math.max(m, L[L.length - 1][0]); return m; }
@@ -174,6 +178,11 @@ C.idle = clip(9.6, (T, ev) => {
   eyes(T, 'snooze', [[0, 0, 0], [8.05, 0, 0], [8.15, 0.3, -0.4, 'out'], [8.9, 0.3, -0.4], [9.3, 0, 0, 'inOut'], [9.6, 0, 0]]);
   ev.push([8.05, 'fx', 'irkilme', { bas: 'snooze' }]);                 // no sound in the idle loop (it would repeat every 9.6 s)
   wag(T, 0, 9.6, 6, 10);
+  // v0.4.0: the weight shifts slowly from side to side (body lean), Snarl's scanning turns the head further, Snooze nods deeper
+  bodyMove(T, [[0, 0, 0], [2.4, 1.5, -1.1, 'inOut'], [4.8, 0, 0, 'inOut'], [7.2, 1.5, 1.1, 'inOut'], [9.6, 0, 0, 'inOut']]);
+  add(T, 'snarl_head', 'rot', [[0, 0], [0.6, -1.6, 'inOut'], [2.3, 1.8, 'inOut'], [4.0, 0, 'inOut'], [9.6, 0]]);
+  add(T, 'snooze_head', 'y', [[0, 0], [5.6, 3, 'inOut'], [7.95, 3.5], [8.06, -2, 'out'], [8.6, 0, 'sine'], [9.6, 0]]);
+  add(T, 'chomp_head', 'rot', [[0, 0], [1.2, 2, 'inOut'], [3.0, -1.5, 'inOut'], [4.6, 0, 'inOut'], [9.6, 0]]);
 }, { loop: true, layers: { breath: 1, blink: 1, look: 1 } });
 
 // small idle overlays (fidgets): one at a time, every 2.5-5 s, chosen at random
@@ -195,11 +204,13 @@ C.spin = clip(0.7, T => {
     ears(T, h, [[l, 0], [l + 0.14, 10, 'out'], [l + 0.3, 7, 'sine'], [0.7, 8, 'sine']]);
     if (h === 'snooze') lids(T, h, [[0, lid0(h)], [l + 0.1, 0.2, 'out'], [0.7, 0.25]]); }
   wag(T, 0, 0.7, 2, 8);
+  bodyMove(T, [[0, 0], [0.1, -4, 0, 'out'], [0.3, 6, 0, 'quadIn'], [0.45, 2.5, 0, 'sine'], [0.7, 3.5, 0, 'sine']]);
 }, { layers: { look: 0, blink: 1, breath: 1 }, fade: 0.1 });
 // reels running (held): the pupils follow the strip (8 Hz jitter), ears up, the snout a little lower
 C.reels = clip(0.5, T => {
   for (const h of HN) { const R = HEADS[h].range, ph = HEADS[h].i * 0.04;
     add(T, h + '_head', 'y', [[0, 3], [0.5, 3]]); ears(T, h, [[0, 8], [0.5, 8]]);
+    if (h === 'snarl') bodyMove(T, [[0, 3.5], [0.25, 3], [0.5, 3.5]]);
     const j = []; for (let i = 0; i <= 4; i++) j.push([Math.min(0.5, i * 0.125 + (i && i < 4 ? ph : 0)), (i % 2 ? 0.55 : 0.85)]);
     LR(s => add(T, h + '_iris' + s, 'y', j.map(q => [q[0], q[1] * R]))); }
   lids(T, 'snooze', [[0, 0.25], [0.5, 0.25]]);
@@ -310,6 +321,7 @@ C.anticipate = clip(1.2, (T, ev) => {
 // 3 of a kind (heads 0-1 passed): Snarl and Chomp bark; Snooze turns his head toward them, a beat late
 C.bark2 = clip(0.95, (T, ev) => {
   bark(T, 'snarl', 0.02, 0.9, ev); bark(T, 'chomp', 0.14, 1.1, ev);
+  bodyMove(T, [[0, 0], [0.08, -3, -0.6, 'out'], [0.2, 4, -0.4, 'quadIn'], [0.34, -1.5, 0.3, 'sine'], [0.5, 1, 0, 'sine'], [0.68, 0, 0, 'sine']]);
   add(T, 'snooze_head', 'rot', [[0.2, 0], [0.4, -6, 'out'], [0.7, -6], [0.95, 0, 'sine']]);
   eyes(T, 'snooze', [[0.2, 0, 0], [0.34, -0.9, 0, 'out'], [0.72, -0.9, 0], [0.95, 0, 0, 'sine']]);
   lids(T, 'snooze', [[0.2, lid0('snooze')], [0.3, 0.2, 'out'], [0.75, 0.25], [0.95, lid0('snooze'), 'sine']]);
@@ -318,12 +330,15 @@ C.bark2 = clip(0.95, (T, ev) => {
 // 4-5 of a kind (all three passed): bark in a row, Snooze a sleepy "vuf" last
 C.bark3 = clip(1.05, (T, ev) => {
   bark(T, 'snarl', 0.02, 0.9, ev); bark(T, 'chomp', 0.14, 1.1, ev); bark(T, 'snooze', 0.42, 0.7, ev);
+  bodyMove(T, [[0, 0], [0.08, -3.5, -0.7, 'out'], [0.2, 5, -0.4, 'quadIn'], [0.34, -1, 0.3, 'sine'], [0.48, 3, 0.6, 'quadIn'], [0.62, -1, 0, 'sine'], [0.8, 0, 0, 'sine']]);
   lids(T, 'snooze', [[0.3, lid0('snooze')], [0.42, 0.15, 'out'], [0.8, 0.2], [1.05, lid0('snooze'), 'sine']]);
   wag(T, 0.1, 0.9, 4, 16);
 }, { layers: { look: 0, blink: 1, breath: 1 } });
 // BIG / MEGA: Chomp flings his tongue side to side, the three bark twice, the tail thumps
 C.react_big = clip(1.6, (T, ev) => {
   bark(T, 'snarl', 0.04, 1, ev); bark(T, 'chomp', 0.16, 1.2, ev); bark(T, 'snooze', 0.36, 0.8, ev);
+  bodyMove(T, [[0, 0], [0.1, 5, 0, 'out'], [0.26, -8, 0, 'quadOut'], [0.42, 4, 0, 'quadIn'], [0.56, -2, 0, 'sine'], [0.72, -4, -1.5, 'sine'], [0.86, -4, 1.5, 'sine'], [1.0, -4, -1.2, 'sine'], [1.14, -3, 1, 'sine'], [1.34, 0, 0, 'sine']]);
+  toeDrum(T, 'L', 0.3, 0.06); toeDrum(T, 'R', 0.42, 0.06);
   jaw(T, 'chomp', [[0.6, 0], [0.7, 0.8, 'out'], [1.2, 0.8], [1.34, 0, 'sine']]);
   add(T, 'chomp_head', 'rot', [[0.6, 0], [0.72, -8, 'sine'], [0.86, 8, 'sine'], [1.0, -7, 'sine'], [1.14, 6, 'sine'], [1.3, 0, 'sine']]);
   add(T, 'chomp_head', 'x', [[0.6, 0], [0.72, -3, 'sine'], [0.86, 3, 'sine'], [1.0, -3, 'sine'], [1.14, 2, 'sine'], [1.3, 0, 'sine']]);
@@ -365,8 +380,26 @@ C.bonus_trigger = clip(2.1, (T, ev) => {
     ears(T, h, [[0, 0], [0.3 + l, -12, 'out'], [1.7, -10], [2.0, 0, 'sine']]); }
   pawSlam(T, 'L', 0.06, 1.1, ev); pawSlam(T, 'R', 0.2, 1.1, ev); pawSlam(T, 'L', 1.5, 0.9, ev); pawSlam(T, 'R', 1.6, 0.9, ev);
   wag(T, 0, 2.1, 10, 24);
+  bodyMove(T, [[0, 0], [0.16, 6, 0, 'out'], [0.46, -9, 0, 'sine'], [1.68, -8, 0], [1.86, 3, 0, 'quadIn'], [2.0, -1, 0, 'sine'], [2.1, 0, 0, 'sine']]);
   ev.push([0.33, 'fx', 'sarsinti', { guc: 6 }], [0.4, 'sfx', 'bonus_trigger'], [0.4, 'sfx', 'chain_rattle'], [0.45, 'fx', 'zincir', { guc: 1 }]);
 }, { layers: { look: 0, blink: 0, breath: 0 }, fade: 0.08 });
+
+// =========================================================================================== proud: the tags multiplied the win
+/* v0.4.0: when the gauge stamps the multiplier, the three straighten up with pride: a small dip (anticipation), the body rises,
+   chins up, ears perk, eyes to the gauge on the left (under the logo), Chomp's tongue out, the tail wags fast; then they settle. */
+C.proud = clip(1.1, (T, ev) => {
+  bodyMove(T, [[0, 0], [0.1, 3, 0, 'out'], [0.3, -7, -1, 'quadOut'], [0.8, -6, -1], [1.0, 1, 0, 'sine'], [1.1, 0, 0, 'sine']]);
+  for (const h of HN) { const l = HEADS[h].late;
+    add(T, h + '_head', 'rot', [[l, 0], [0.32 + l, -4 + HEADS[h].side * 2, 'out'], [0.8, -4 + HEADS[h].side * 2], [1.05, 0, 'sine']]);
+    add(T, h + '_head', 'y', [[l, 0], [0.1 + l, 2, 'out'], [0.32 + l, -4, 'quadOut'], [0.8, -3.5], [1.05, 0, 'sine']]);
+    eyes(T, h, [[l, 0, 0], [0.2 + l, -0.9, -0.1, 'out'], [0.8, -0.9, -0.1], [1.05, 0, 0, 'sine']]);
+    ears(T, h, [[l, 0], [0.25 + l, 12, 'out'], [0.8, 10], [1.05, 0, 'sine']]);
+    brows(T, h, [[l, 0, 0], [0.25 + l, -2.5, -3, 'out'], [0.8, -2.5, -3], [1.05, 0, 0, 'sine']]); }
+  lids(T, 'snooze', [[0.2, lid0('snooze')], [0.4, 0.15, 'out'], [0.85, 0.2], [1.05, lid0('snooze'), 'sine']]);
+  jaw(T, 'chomp', [[0.2, 0], [0.36, 0.55, 'out'], [0.85, 0.5], [1.02, 0, 'sine']]);
+  add(T, 'chomp_tongue', 'sy', [[0.2, 1], [0.36, 1.4, 'out'], [0.85, 1.35], [1.02, 1, 'sine']]);
+  wag(T, 0.05, 1.0, 6, 20);
+}, { layers: { look: 0, blink: 1, breath: 1 } });
 
 // =========================================================================================== meh: a dead spin (no bone, no win)
 /* v0.2.0: the dog notices a spin that gave nothing, without drama (0.8 s): Snarl huffs through the nose (head dips, brows down),
@@ -483,7 +516,7 @@ const def = {
   name: 'maskot', size: BOX, base: [0, r2(158 - CY)], fade: 0.14,
   parts,
   layers: {
-    breath: { period: 3.2, parts: { body: { sy: 0.012 },
+    breath: { period: 3.2, parts: { body: { sy: 0.014, y: -2.2 },
       snarl_head: { y: -1.3, lag: 0 }, chomp_head: { y: -1.5, lag: 0.33 }, snooze_head: { y: -1.1, lag: 0.62 },
       snarl_earL: { rot: 1.2, lag: 0.1 }, snarl_earR: { rot: -1.2, lag: 0.1 }, chomp_earL: { rot: 1.4, lag: 0.43 }, chomp_earR: { rot: -1.4, lag: 0.43 },
       snooze_earL: { rot: 1, lag: 0.72 }, snooze_earR: { rot: -1, lag: 0.72 }, pawL: { y: -0.8, lag: 0.05 }, pawR: { y: -0.8, lag: 0.05 } } },
@@ -497,7 +530,7 @@ const def = {
     spin: { next: 'reels' }, reels: { loop: true },
     grab_snarl: { priority: 2 }, grab_chomp: { priority: 2 }, grab_snooze: { priority: 2 },
     anticipate: { loop: true, priority: 1 },
-    bark2: {}, bark3: {}, react_big: { priority: 2 }, react_epic: { priority: 2 },
+    bark2: {}, bark3: {}, proud: {}, react_big: { priority: 2 }, react_epic: { priority: 2 },
     bonus_trigger: { priority: 3 },
     miss: {}, meh: {},
     bonus: { loop: true, priority: 1 }, leash: { loop: true, priority: 1 }, full: { loop: true, priority: 2 },

@@ -7,7 +7,8 @@
   {"name": "dustR", "x": 72.0, "y": -12.0, "size": [84, 74], "z": 0, "tex": "dust", "aux": true, "hide": true},
   {"name": "glyph", "x": 0.0, "y": 0.0, "size": [200, 228], "pivot": [0.5, 0.5], "z": 2, "tex": "L2_glyph"},
   {"name": "shimmer", "type": "shimmer", "parent": "glyph", "over": "glyph", "x": 0, "y": -114.0, "rot": 22, "size": [58, 342], "z": 5},
-  {"name": "coin", "x": -44, "y": 44, "size": [56, 58], "z": 6, "tex": "coin", "aux": true, "hide": true}
+  {"name": "coin", "x": -44, "y": 44, "size": [56, 58], "z": 6, "tex": "coin", "aux": true, "hide": true},
+  {"name": "glow", "x": 0, "y": 0, "size": [220, 230], "z": 0, "tex": "ring", "aux": true, "hide": true, "blend": "add", "tint": "#ecff9a"}
  ],
  "clips": {
   "land": {
@@ -29,11 +30,14 @@
   "win": {
    "dur": 1.2,
    "tracks": {
-    "$root": {"sy": [[0.0, 1], [0.15, 0.9], [0.3, 1.2, "quadOut"], [0.42, 0.9, "quadIn"], [0.54, 1.09], [0.66, 0.96], [0.78, 1.02], [0.9, 1]], "sx": [[0.0, 1.0], [0.15, 1.05], [0.3, 0.9, "quadOut"], [0.42, 1.05, "quadIn"], [0.54, 0.955], [0.66, 1.02], [0.78, 0.99], [0.9, 1.0]]},
+    "$root": {"sy": [[0.0, 1], [0.15, 0.86], [0.3, 1.2, "quadOut"], [0.42, 0.9, "quadIn"], [0.54, 1.09], [0.66, 0.96], [0.78, 1.02], [0.9, 1]], "sx": [[0.0, 1.0], [0.15, 1.07], [0.3, 0.9, "quadOut"], [0.42, 1.05, "quadIn"], [0.54, 0.955], [0.66, 1.02], [0.78, 0.99], [0.9, 1.0]], "y": [[0.15, 0], [0.3, -22, "quadOut"], [0.44, 0, "quadIn"], [0.54, -6, "quadOut"], [0.62, 0, "quadIn"]]},
+    "glow": {"alpha": [[0.3, 0], [0.35, 0.8, "out"], [0.72, 0, "sine"]], "sx": [[0.3, 0.55], [0.72, 1.32, "out"]], "sy": [[0.3, 0.55], [0.72, 1.32, "out"]]},
     "coin": {"alpha": [[0.24, 0], [0.3, 1, "out"], [0.9, 1], [0.98, 0, "lin"]], "y": [[0.26, 0], [0.58, -128, "quadOut"], [0.92, 0, "quadIn"]], "x": [[0.26, 0], [0.58, 14], [0.92, 0]], "sx": [[0.26, 1], [0.36, 0.14], [0.46, 1], [0.56, 0.14], [0.66, 1], [0.76, 0.14], [0.86, 1]], "sy": [[0.26, 0.6], [0.34, 1, "out"], [0.9, 1], [0.98, 0.7]]}
    },
    "build": [
-    ["shimmerSweep", {"at": 0.3, "dur": 0.4, "peak": 0.8}]
+    ["shimmerSweep", {"at": 0.3, "dur": 0.4, "peak": 0.9}],
+    ["puff", {"part": "dustL", "at": 0.44, "dur": 0.3, "rise": 4, "drift": -18, "from": 0.4, "to": 1.0, "peak": 0.5}],
+    ["puff", {"part": "dustR", "at": 0.44, "dur": 0.3, "rise": 4, "drift": 18, "from": 0.4, "to": 1.0, "peak": 0.5}]
    ],
    "events": [
     [0.15, "fx", "ses", {"ad": "win_low", "not": "scene: Ses.cal(win_low_1/2/3 by cluster size) once per cluster at this frame"}],

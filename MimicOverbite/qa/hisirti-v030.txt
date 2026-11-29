@@ -1,0 +1,8 @@
+pack     loop                   role          sec    flat    >4k   lvlSD  verdict
+ses      anticipation           reel          3.5   0.004  0.005     6.6  ok
+ses      count_loop             win           3.5   0.043  0.993    11.0  ok
+ses      ambience               ambience     12.2   0.127  0.174     4.5  NOISE BED
+ses      music:base             music        23.0   0.000  0.000     2.6  ok
+ses      music:bonus            music        23.5   0.012  0.034     2.4  ok
+ses      music:hidden           music        25.0   0.008  0.030     3.1  ok
+noise-bed loops: 1 (must not be played: check Ses.durum().ambience / the idle sound log)

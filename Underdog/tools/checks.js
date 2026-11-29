@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Behaviour checks of the game on its mock RGS, on the REAL stage, in fast mode (hizli=1, giris=0, mute=1, sahneHiz=6).
      node tools/checks.js [group ...] [--port 8682] [--yavas]
-   Groups: kurulum ses acilis tur kemik bonus gizli mystery bite skip slam turbo otomatik alim ante replay social buyuk maks boyut dikey maskot hata temizlik bet kart
+   Groups: kurulum ses acilis tur kemik bonus gizli mystery bite skip slam turbo otomatik alim ante replay social buyuk maks boyut dikey maskot arka hata temizlik bet kart
    (Underdog: ways family, BONE B<n> tokens, tags; ids found with the engine's strata, never by spinning)
    Rounds are never searched by spinning: the engine finds an id with the wanted shape, the mock RGS is told to deal it.
    Output: qa/checks/checks.json (+ ozet.txt); exit code 1 when a check failed. tools/package-release.py refuses to build
@@ -614,6 +614,25 @@ const GRUPLAR = {
     await p.eval(`SahneOyun.maskot.tepki('poke_chomp')`); await sleep(500);
     t('poking a head plays its own reaction (its own "woof")', ((await sahne()).oyun.sayac.ses.woof_chomp || 0) > w0, true);
     ok('one stage canvas', ilk === 1, ilk);
+    hataYok();
+  },
+
+  // v0.4.0 (29 Nov): the background lives in big slow moves; the dog answers the multiplier
+  async arka() {
+    yeni({ force: { base: ID.kemik } }); await boyutla(1280, 720); await ac();
+    const r = []; for (let i = 0; i < 8; i++) { r.push(await J('Sahne.test.durum().oyun.arka')); await sleep(300); }
+    const aci = r.map(x => x.can.aci), h0 = r[0].huzme, h1 = r[r.length - 1].huzme, zx = r.map(x => x.zincirOrta.x), zy = r.map(x => x.zincirOrta.y);
+    ok('the Dinner Bell hangs in the cave (landscape) and swings (angle range over 2.4 s > 4 deg)', r.every(x => x.can.gorunur) && Math.max(...aci) - Math.min(...aci) > 4, aci.map(v => v.toFixed(1)));
+    ok('four light shafts sweep the walls (every angle moved)', h0.length === 4 && h0.every((v, i) => Math.abs(v - h1[i]) > 0.01), { h0, h1 });
+    ok('the chain to the pillar sways by itself (middle link moves > 3 px)', Math.max(Math.max(...zx) - Math.min(...zx), Math.max(...zy) - Math.min(...zy)) > 3, { zx, zy });
+    let olay = 0; for (let i = 0; i < 40 && !olay; i++) { olay = (await J('Sahne.test.durum().oyun.arka')).olay; if (!olay) await sleep(500); }
+    ok('a background event (souls / lava geyser / gust) came within 20 s of idle', olay >= 1, olay);
+    await spin();
+    const s = (await sahne()).oyun;
+    ok('the tags multiplied the win: the dog played its proud reaction', (s.sayac.gurur || 0) >= 1, s.sayac.gurur || 0);
+    await boyutla(720, 1280); await sleep(400);
+    ok('portrait: the bell is hidden (the logo takes the top)', !(await J('Sahne.test.durum().oyun.arka')).can.gorunur, true);
+    await boyutla(1280, 720);
     hataYok();
   },
 

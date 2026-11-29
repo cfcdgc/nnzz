@@ -1,0 +1,221 @@
+  /* ---- background (v0.3.0, the review: "the background is too static"): big, slow, readable motion instead of flicker.
+     - the vault plate drifts slowly (a breathing camera); the chains and the lantern are nearer, so they drift more (parallax)
+     - the moonbeam from the high window sweeps slowly across the room; now and then a cloud passes the moon (the beam dims,
+       a big soft cloud shadow slides over the vault)
+     - the right chain carries an iron lantern: a heavy pendulum (big, slow swing), its warm light pool swings over the wall
+     - the chains cast soft shadows on the wall that swing with them
+     - every 6-12 s a bat flies out from behind the chest (or across), flapping; on a big win or a bonus a few bats burst out
+     No torch flicker, no fog strips, only a few slow motes inside the moonbeam. */
+  const ARKA = { kayma: [14, 7], kaymaP: [31, 41], paralaks: 1.6, isikAci: [0.42, 0.11, 17], bulut: 23 };
+  function arkaKur() {
+    const P = PX(), K = S.katman.arka;
+    arka = { kap: new P.Container(), bg: new P.Sprite(S.doku.al('bg/plate_land')), kx: 0, ky: 0 };
+    arka.bg.anchor.set(0.5); K.addChild(arka.kap); arka.kap.addChild(arka.bg);
+    // the cloud shadow: a big soft dark blot that slides over the vault (multiply), slow
+    arka.bulut = new P.Sprite(S.Efekt.doku('yumusak')); arka.bulut.anchor.set(0.5); arka.bulut.blendMode = 'multiply'; arka.bulut.tint = 0x4a4466; arka.bulut.alpha = 0; arka.kap.addChild(arka.bulut);
+    arka.isik = spr('fx/beam', 300, { ax: 0.5, ay: 0 }); arka.isik.blendMode = 'add'; arka.isik.alpha = 0.3; arka.isik.rotation = 0.42; arka.kap.addChild(arka.isik);
+    arka.isik2 = spr('fx/beam', 300, { ax: 0.5, ay: 0 }); arka.isik2.blendMode = 'add'; arka.isik2.alpha = 0.12; arka.kap.addChild(arka.isik2);
+    // the floor band: the lower part of the vault (the bar's strip and the floor under the chest) is calm dark stone, so the
+    // bottom never reads as a pale band when a card dims the stage (v0.2.0, the owner: "altlar beyaz")
+    // It lives in arka.on, which hayatKur puts on top of the background layer, with the gold piles on it.
+    arka.on = new P.Container(); arka.on.label = 'arkaOn';
+    arka.zemin = new P.Sprite(zeminDoku()); arka.zemin.label = 'zeminKoyu'; arka.zemin.tint = ZEMIN.renk;
+    arka.zeminAlt = new P.Sprite(P.Texture.WHITE); arka.zeminAlt.label = 'zeminKoyuAlt'; arka.zeminAlt.tint = ZEMIN.renk; arka.zeminAlt.alpha = ZEMIN.alfa;
+    arka.on.addChild(arka.zemin, arka.zeminAlt);
+    // chains (+ their shadows, drawn first): the right one carries the lantern
+    arka.golge = ['bg/chain1', 'bg/chain2'].map((k, i) => zincirKur(k, i, true));
+    arka.zincir = ['bg/chain1', 'bg/chain2'].map((k, i) => zincirKur(k, i, false));
+    arka.kap.addChild(...arka.golge.map(z => z.view), ...arka.zincir.map(z => z.view));
+    arka.yarasa = new P.Container(); arka.yarasa.label = 'yarasalar'; arka.kap.addChild(arka.yarasa);
+    arka.altin = ['bg/coins1', 'bg/coins2'].map(k => { const a = spr(k, 0, { ax: 0.5, ay: 1 }); arka.on.addChild(a); return a; });
+    S.every((dt, t) => {
+      if (arka.k === undefined) return; const s = t / 1000, TAU = Math.PI * 2;
+      // the camera drifts slowly; the plate at depth 1, the chains / lantern nearer (paralaks)
+      arka.kx = ARKA.kayma[0] * Math.sin(TAU * s / ARKA.kaymaP[0]); arka.ky = ARKA.kayma[1] * Math.sin(TAU * s / ARKA.kaymaP[1] + 1);
+      arka.bg.position.set(arka.cx + arka.kx, arka.cy + arka.ky); arka.bg.scale.set(arka.k * (1.05 + 0.01 * Math.sin(TAU * s / 37)));
+      arka.zincir.forEach((z, i) => { const b = z.taban || [0, 0]; z.view.position.set(b[0] + arka.kx * ARKA.paralaks, b[1] + arka.ky * ARKA.paralaks); });
+      arka.golge.forEach((z, i) => { const b = arka.zincir[i].view.position; z.view.position.set(b.x + 26 * durum.k, b.y + 20 * durum.k); });
+      // the moonbeam sweeps; a cloud crosses the moon every ARKA.bulut s (smooth bump), the beam dims under it
+      const u = (s % ARKA.bulut) / ARKA.bulut, bump = u < 0.4 ? Math.pow(Math.sin(Math.PI * u / 0.4), 2) : 0;
+      arka.isik.rotation = ARKA.isikAci[0] + ARKA.isikAci[1] * Math.sin(TAU * s / ARKA.isikAci[2]);
+      arka.isik.alpha = (0.3 + 0.08 * Math.sin(TAU * s / 9)) * (1 - 0.6 * bump);
+      arka.isik2.rotation = arka.isik.rotation + 0.16 + 0.05 * Math.sin(TAU * s / 11 + 2); arka.isik2.alpha = 0.12 * (1 - 0.7 * bump);
+      if (arka.bulutYol) { const b = arka.bulutYol, v = u / 0.4; arka.bulut.visible = u < 0.4; arka.bulut.alpha = 0.34 * bump;
+        arka.bulut.position.set(b.x0 + (b.x1 - b.x0) * Math.min(1, v), b.y + 30 * Math.sin(Math.PI * Math.min(1, v))); }
+      // the lantern's candle: a slow warm breath of its light pool (no flicker)
+      if (arka.fener) arka.fener.isik.alpha = 0.34 + 0.06 * Math.sin(TAU * s / 2.7) + 0.03 * Math.sin(TAU * s / 4.3 + 1);
+    });
+    S.every(dt => { for (const z of arka.zincir) zincirAdim(z, dt); arka.golge.forEach((g, i) => golgeKopya(g, arka.zincir[i])); }, { ambient: true });   // ambient clock: turbo never hurries the chains
+  }
+
+  // ---- the floor band: a vertical ramp (transparent at the top, calm dark stone from the chest's foot down), tinted
+  // v0.2.1: since ui-core 0.2.5 the kit dims the bar strip under a card too; the band stays as the scene's calm stone floor (part of the v0.2.0 look)
+  const ZEMIN = { renk: 0x17111d, alfa: 0.68 };
+  function zeminDoku() {
+    const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    for (let i = 0; i <= 16; i++) { const u = i / 16, e = u * u * (3 - 2 * u); gr.addColorStop(u, 'rgba(255,255,255,' + (e * ZEMIN.alfa).toFixed(3) + ')'); }
+    g.fillStyle = gr; g.fillRect(0, 0, 4, 256); return PX().Texture.from(c);
+  }
+
+  /* ---- the hanging chains (v0.2.0, bigger and slower in v0.3.0): a jointed pendulum. The top link hangs from a fixed point
+     off the top of the screen; the chain is cut into links that are nested (each one hangs from the foot of the one above),
+     so nothing can come apart. The top swings slowly as a pendulum; every lower link follows the one above it through a
+     damped spring, a little late (follow-through). The right chain carries the iron lantern: one more nested link (heavier:
+     a longer period, it lags behind the chain). A bite or a big win kicks the pendulum (zincirSars). A shadow copy (the same
+     nested links, dark, offset) copies the angles every tick. */
+  const ZINCIR = { parca: 6, ust: 0.85, periyot: [4.6, 5.4], genlik: [7.5, 6.5], faz: [0, 2.1], yay: 70, sonum: 7, sarsSonum: 0.25, ort: 3, fener: 1 };
+  const FENER = { en: 1.15, yay: 34, sonum: 4.2, isik: 5.6 };                      // lantern width in chain widths; its spring; light size
+  function zincirKur(key, i, golge) {
+    const P = PX(), tex = S.doku.al(key), n = ZINCIR.parca, H = tex.frame.height, W = tex.frame.width, ort = ZINCIR.ort;
+    const view = new P.Container(); view.label = (golge ? 'golge' : 'zincir') + i;
+    const z = { view, parcalar: [], i, T: ZINCIR.periyot[i], A: ZINCIR.genlik[i] * Math.PI / 180, faz: ZINCIR.faz[i], t: 0, x: 0, v: 0, aci: [], hiz: [], yay: [], sonum: [] };
+    let ust = view;
+    for (let k = 0; k < n; k++) {
+      const y0 = Math.round(H * k / n), y1 = k === n - 1 ? H : Math.min(H, Math.round(H * (k + 1) / n) + ort);
+      const t = new P.Texture({ source: tex.source, frame: new P.Rectangle(tex.frame.x, tex.frame.y + y0, W, y1 - y0) });
+      const kap = new P.Container(), sp = new P.Sprite(t); sp.anchor.set(0.5, 0); kap.addChild(sp);
+      kap.position.set(0, k ? Math.round(H * k / n) - Math.round(H * (k - 1) / n) : 0);      // hangs from the foot of the link above
+      ust.addChild(kap); ust = kap; z.parcalar.push(kap); z.aci.push(0); z.hiz.push(0); z.yay.push(ZINCIR.yay); z.sonum.push(ZINCIR.sonum);
+    }
+    if (i === ZINCIR.fener) {
+      // the lantern hangs by its ring from the foot of the last link (the ring overlaps the link: they never come apart)
+      const kap = new P.Container(), f = spr('bg/lantern', 0, { ax: 0.5, ay: 0.003 }), w = W * FENER.en;
+      f.scale.set(w / f.texture.width); kap.position.set(0, H - Math.round(H * (n - 1) / n) - 6);
+      let isik = null;
+      if (!golge) { isik = spr('fx/glow_gold', w * FENER.isik); isik.tint = 0xffa640; isik.blendMode = 'add'; isik.alpha = 0.36; isik.position.set(0, f.height * 0.55); kap.addChild(isik); }
+      kap.addChild(f); ust.addChild(kap); z.parcalar.push(kap); z.aci.push(0); z.hiz.push(0); z.yay.push(FENER.yay); z.sonum.push(FENER.sonum);
+      if (!golge) arka.fener = { kap, sprite: f, isik };
+    }
+    if (golge) { view.alpha = 0.3; view.children.length; z.golge = true; }
+    z.boy = H; z.w = W; return z;
+  }
+  // the shadow: dark, the same angles a little exaggerated (the wall is behind and below the light)
+  function golgeKopya(g, z) {
+    for (let k = 0; k < g.parcalar.length; k++) g.parcalar[k].rotation = z.parcalar[k].rotation * 1.15;
+    g.view.scale.set(z.view.scale.x * 1.06, z.view.scale.y * 1.06);
+    if (!g.boyali) { g.boyali = true; const kara = o => { if (o.tint !== undefined && o.texture) o.tint = 0x0e0a18; (o.children || []).forEach(kara); }; kara(g.view); }
+  }
+  // one clock step (ms, game clock): the pendulum of the top, the kick oscillator, the links' follow-through
+  function zincirAdim(z, dt) {
+    const h = 1 / 240, w = 2 * Math.PI / z.T; let kalan = Math.min(0.1, dt / 1000);
+    while (kalan > 1e-6) {
+      const d = Math.min(h, kalan); kalan -= d; z.t += d;
+      // the kick: a damped oscillator at the pendulum's own frequency, added to the steady swing
+      z.v += (-w * w * z.x - 2 * ZINCIR.sarsSonum * w * z.v) * d; z.x += z.v * d;
+      const tepe = z.A * ZINCIR.ust * Math.sin(w * z.t + z.faz) + z.x;
+      // absolute angle of each link: the top one is the pendulum, every lower one is pulled toward the one above
+      let onceki = tepe;
+      for (let k = 0; k < z.aci.length; k++) {
+        if (k === 0) { z.aci[0] = tepe; onceki = tepe; continue; }
+        const a = -z.yay[k] * (z.aci[k] - onceki) - z.sonum[k] * z.hiz[k];
+        z.hiz[k] += a * d; z.aci[k] += z.hiz[k] * d; onceki = z.aci[k];
+      }
+    }
+    // a nested link turns by its angle relative to the link above it
+    for (let k = 0; k < z.parcalar.length; k++) z.parcalar[k].rotation = z.aci[k] - (k ? z.aci[k - 1] : 0);
+  }
+  // a bite / a big win shakes the vault: both chains get a push (guc: 1 = a bite)
+  function zincirSars(guc) {
+    if (!arka || !arka.zincir) return; SO.sayac.zincir++;
+    arka.zincir.forEach((z, i) => { z.v += (0.06 + 0.015 * i) * (guc || 1) * (Math.cos(2 * Math.PI / z.T * z.t + z.faz) >= 0 ? 1 : -1); });   // along the swing: it grows, never stalls
+    if ((guc || 1) >= 1.4 && !durum.mesgulZincirSes) { durum.mesgulZincirSes = true; sesCal('chain_creak', { vol: 0.5, delay: 0.25 }); setTimeout(() => { durum.mesgulZincirSes = false; }, 1500); }
+  }
+  SO.zincir = () => (arka && arka.zincir ? arka.zincir.map(z => ({ aci: z.aci.map(a => +(a * 180 / Math.PI).toFixed(3)), uc: +(z.aci[z.aci.length - 1] * 180 / Math.PI).toFixed(3), tepe: (() => { const b = z.view.getGlobalPosition(); return [+b.x.toFixed(2), +b.y.toFixed(2)]; })() })) : null);
+  function arkaCiz() {
+    const g = Y.gorunen, port = durum.port, bg = arka.bg;
+    bg.texture = S.doku.al(port ? 'bg/plate_port' : 'bg/plate_land');
+    arka.k = Math.max(g.w / bg.texture.width, g.h / bg.texture.height); arka.cx = g.x + g.w / 2; arka.cy = g.y + g.h / 2;
+    bg.position.set(arka.cx, arka.cy); bg.scale.set(arka.k * 1.05);
+    const f = SO.serbest, s = durum.k;
+    // the moonbeam falls from the top right window across the room (behind the chest); a fainter second shaft beside it
+    arka.isik.position.set(g.x + g.w * (port ? 0.86 : 0.83), g.y - 20); arka.isik.scale.set((port ? 1.5 : 1.3) * Math.max(0.6, s));
+    arka.isik2.position.set(g.x + g.w * (port ? 0.8 : 0.79), g.y - 20); arka.isik2.scale.set((port ? 1.9 : 1.7) * Math.max(0.6, s));
+    arka.bulut.scale.set(Math.max(g.w, g.h) * 0.9 / arka.bulut.texture.width, Math.max(g.w, g.h) * 0.55 / arka.bulut.texture.height);
+    arka.bulutYol = { x0: g.x + g.w * 1.1, x1: g.x - g.w * 0.1, y: g.y + g.h * 0.25 };
+    arka.zincir[0].taban = [port ? g.x + 40 : f.x + f.w * 0.085, g.y - 30]; arka.zincir[1].taban = [port ? g.x + g.w - 46 : f.x + f.w * 0.915, g.y - 30];
+    for (const z of arka.zincir.concat(arka.golge)) { z.view.scale.set((port ? 0.9 : 1) * 40 / z.w * 1.6 * Math.max(0.7, s)); if (!z.golge) z.view.position.set(z.taban[0], z.taban[1]); }
+    // the floor band: from a little above the chest's foot (transparent) to the bottom of the screen (dark stone)
+    const ayak = sandik ? sandik.y + (GT + durum.satir * C + BASE_H) * sandik.scale.y : g.y + g.h * 0.8, bk = SO.barKutu;
+    const z0 = Math.min(ayak - 70 * s, bk ? bk.y0 - 90 * s : ayak), z1 = bk ? Math.max(ayak + 4 * s, bk.y0 + 6 * s) : ayak + 40 * s;
+    arka.zemin.position.set(g.x - 4, z0); arka.zemin.width = g.w + 8; arka.zemin.height = Math.max(8, z1 - z0);
+    arka.zemin.dolu = { y0: z0, y1: z1 };
+    const altY = z0 + arka.zemin.height - 0.5; arka.zeminAlt.position.set(g.x - 4, altY); arka.zeminAlt.width = g.w + 8; arka.zeminAlt.height = Math.max(0, g.y + g.h + 8 - altY);
+    // gold piles: 16:9 only, in the corners beside the bar (they never reach it: x < bar left - 6, x > bar right + 6)
+    const bar = SO.barKutu;
+    arka.altin.forEach((a, i) => {
+      a.visible = !port && !!bar; if (!a.visible) return;
+      const w = Math.min(230 * s, (i ? g.x + g.w - bar.x1 : bar.x0 - g.x) - 10); a.scale.set(Math.max(0.05, w) / a.texture.width);
+      a.position.set(i ? g.x + g.w - w / 2 : g.x + w / 2, g.y + g.h + 4);
+    });
+  }
+
+  /* ---- bats (v0.3.0): a cut-out bat (body + two wings hinged at the shoulders, tucked under the body's edge) flies a slow
+     curve: out from behind the chest, across a side of the vault, off the screen (or back behind the chest). The wings flap
+     (rotation about the shoulder + foreshortening on the down stroke), the body bobs against the stroke and tilts with its
+     path. Ambient clock. yarasaUc(rota) -> Promise; yarasaSurusu(n) sends a few out at once (big win, bonus). */
+  const BAT = { govde: 'bg/bat_body', kanat: ['bg/bat_wingL', 'bg/bat_wingR'], pivot: [[0.944, 0.594], [0.049, 0.598]], omuz: [[0.008, 0.598], [0.984, 0.598]], tuck: 0.16, boy: 0.42 };
+  function yarasaYap() {
+    const P = PX(), kap = new P.Container(), govde = spr(BAT.govde), bw = govde.texture.width, bh = govde.texture.height;
+    const kanat = BAT.kanat.map((k, i) => { const w = spr(k); w.anchor.set(BAT.pivot[i][0], BAT.pivot[i][1]);
+      const om = BAT.omuz[i]; w.position.set((om[0] - 0.5) * bw + (i ? -1 : 1) * BAT.tuck * bw, (om[1] - 0.5) * bh); return w; });
+    kap.addChild(kanat[0], kanat[1], govde);
+    return { kap, govde, kanat };
+  }
+  function yarasaUc(yol, o) {
+    o = o || {}; if (!arka || !arka.yarasa || !Y) return Promise.resolve();
+    const b = yarasaYap(), sure = o.sure || 3.4, hz = o.hz || 4.2, faz = Math.random() * 6, olc = (o.olcek || 1) * BAT.boy * durum.k;
+    arka.yarasa.addChild(b.kap); SO.sayac.yarasa = (SO.sayac.yarasa || 0) + 1;
+    const [p0, p1, p2, p3] = yol, bez = (u, i) => { const v = 1 - u; return v * v * v * p0[i] + 3 * v * v * u * p1[i] + 3 * v * u * u * p2[i] + u * u * u * p3[i]; };
+    if (o.ses !== false && !durum.mesgul) sesCal('bat_flutter', { vol: 0.45, pan: (p0[0] - (Y.gorunen.x + Y.gorunen.w / 2)) / Y.gorunen.w });
+    return S.tween(sure, (e, u) => {
+      const x = bez(e, 0), y = bez(e, 1), x2 = bez(Math.min(1, e + 0.02), 0), y2 = bez(Math.min(1, e + 0.02), 1);
+      const tt = u * sure, kan = Math.sin(2 * Math.PI * hz * tt + faz), derin = o.derin ? o.derin(e) : 1;
+      b.kap.position.set(x, y + 5 * durum.k * Math.cos(2 * Math.PI * hz * tt + faz));        // the body bobs against the stroke
+      b.kap.rotation = Math.max(-0.3, Math.min(0.3, Math.atan2(y2 - y, Math.abs(x2 - x) + 1e-3) * 0.5));
+      b.kap.scale.set(olc * derin * (x2 < x ? 1 : -1) * -1, olc * derin);                      // faces its way
+      b.kanat[0].rotation = 0.62 * kan; b.kanat[1].rotation = -0.62 * kan;
+      const ezik = 1 - 0.32 * Math.max(0, -kan); b.kanat[0].scale.y = b.kanat[1].scale.y = ezik;
+      b.kap.alpha = Math.min(1, u * 8, (1 - u) * 8 + (o.cikis ? 0 : 1));
+    }, S.ease.inOut, { ambient: true }).then(() => { b.kap.parent && b.kap.parent.removeChild(b.kap); b.kap.destroy({ children: true }); });
+  }
+  // the routes, in the background layer's space (design px), for the current layout
+  function yarasaRota(tur) {
+    const g = Y.gorunen, port = durum.port, sx = sandik.x, sw = 320 * sandik.scale.x, sy = sandik.y + GT * sandik.scale.y;
+    const sol = sx - sw, sag = sx + sw;
+    if (port) {
+      const y0 = g.y + g.h * 0.05, y1 = g.y + g.h * 0.12;
+      return tur % 2 ? [[g.x + g.w + 70, y0], [g.x + g.w * 0.65, y1 + 90], [g.x + g.w * 0.35, y0 - 40], [g.x - 70, y1]] : [[g.x - 70, y1], [g.x + g.w * 0.3, y0 - 30], [g.x + g.w * 0.7, y1 + 80], [g.x + g.w + 70, y0]];
+    }
+    switch (tur % 4) {
+      case 0: return [[sag - 30, sy + 150], [sag + 170, sy + 330], [sag + 300, sy - 10], [g.x + g.w + 80, g.y + 30]];         // out from behind the chest, up past the lantern
+      case 1: return [[g.x - 80, g.y + 250], [g.x + 120, g.y + 420], [sol - 40, g.y + 90], [sol + 60, sy + 120]];               // in from the left, swoops, hides behind the chest
+      case 2: return [[g.x + g.w - 90, g.y - 70], [g.x + g.w - 250, g.y + 260], [g.x + g.w - 20, g.y + 380], [g.x + g.w + 80, g.y + 210]]; // dives from the top right around the lantern
+      default: return [[sol + 40, sy + 200], [sol - 160, sy + 360], [g.x + 60, g.y + 120], [g.x - 80, g.y - 40]];                // out from behind the chest to the top left
+    }
+  }
+  let yarasaTur = 0;
+  function yarasaGonder() { if (!sandik || !Y) return; const r = yarasaRota(yarasaTur++); return yarasaUc(r, { sure: 3.2 + Math.random() * 0.8, derin: e => 0.85 + 0.25 * Math.sin(Math.PI * e) }); }
+  function yarasaSurusu(n) {
+    if (!sandik || !Y || durum.port === undefined) return; const g = Y.gorunen, sx = sandik.x, sy = sandik.y + GT * sandik.scale.y, sw = 300 * sandik.scale.x;
+    for (let i = 0; i < n; i++) {
+      const sag = i % 2 === 0, x0 = sag ? sx + sw - 40 : sx - sw + 40, y0 = sy + 60 + 40 * i, xe = sag ? g.x + g.w + 80 : g.x - 80;
+      setTimeout(() => yarasaUc([[x0, y0], [x0 + (sag ? 120 : -120), y0 - 120], [xe + (sag ? -200 : 200), g.y + 40 + 60 * i], [xe, g.y - 30 + 50 * i]], { sure: 1.9 + 0.3 * i, hz: 6, olcek: 0.8 + 0.15 * (i % 2), ses: i === 0 }), i * 160);
+    }
+  }
+  SO.yarasa = { uc: yarasaGonder, suru: yarasaSurusu };
+  // ambient life: a few slow motes inside the moonbeam, now and then a glint on the gold piles, a bat, a tooth's glint
+  function hayatKur() {
+    const Ef = S.Efekt, K = S.katman.arka;
+    SO.hayat = {
+      toz: Ef.yayici('toz', { x: -999, y: -999, oran: 0.7, alan: [220, 380], renk: [0xdfe8ff, 0xbfd0ff], olcek: [0.07, 0.13], hiz: [3, 7], yon: 70, yayilim: 30, omur: [5, 8], katman: K }),
+      yasam: Ef.ortam.yasam({ aralik: [2.2, 4.0], ilk: 1.2, olaylar: [
+        { agirlik: 2, yap: () => { const a = arka.altin[Math.random() < 0.5 ? 0 : 1]; if (!a.visible) return; const b = a.getBounds(), p = K.toLocal({ x: b.x + b.width * (0.2 + 0.6 * Math.random()), y: b.y + b.height * (0.3 + 0.4 * Math.random()) });
+          Ef.patlat('isilti', p.x, p.y, { adet: 2, renk: [0xffffff, 0xffe08a], olcek: [0.25, 0.4], katman: K, ambient: true }); } },
+        { agirlik: 2, yap: () => { if (!durum.mesgul && !durum.bonus && disDeger.every(v => v === 1)) disParilti(Math.floor(Math.random() * COLS), 0.5); } },
+        { agirlik: 1, yap: () => logoParilti() }] }),
+      // a bat every 6-12 s (its own clock: never two at once from the life events)
+      yarasa: (() => { let dur = false; const sonraki = () => { if (dur) return; S.wait(6 + Math.random() * 6, { ambient: true }).then(() => { if (dur) return; const p = yarasaGonder(); (p || Promise.resolve()).then(sonraki); }); }; S.wait(2.5, { ambient: true }).then(sonraki); return { dur() { dur = true; } }; })(),
+    };
+    K.addChild(arka.on);      // the floor band and the gold piles over the plate
+  }
+

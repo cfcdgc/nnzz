@@ -73,11 +73,20 @@ def letter_parts(sid, extra=()):
             g, shimmer('glyph', h)] + list(extra), g
 
 
+def backlight(tint, size=(220, 230), name='glow'):
+    return aux(name, 'ring', list(size), 0, 0, z=0, blend='add', tint=tint)
+
+
+def burst(at, peak=0.8, grow=1.32, d=0.42):
+    """v1.3.0: the backlight ring leaves the symbol at the action peak (alpha up fast, grows, fades)."""
+    return dict(alpha=keys((at, 0), (at + 0.05, peak, 'out'), (at + d, 0, 'sine')), sx=keys((at, 0.55), (at + d, grow, 'out')), sy=keys((at, 0.55), (at + d, grow, 'out')))
+
+
 DEFS = {}
 
 # ------------------------------------------------------------------------------------------------ L1 "10": the coin flip
 # crouch -> hop, and in the air the glyph turns once like a tossed chip (sx 1 -> edge -> 1, in place) -> lands with a spark.
-P, g = letter_parts('L1', [aux('spark', 'sparkle', [70, 72], 62, -78, blend='add')])
+P, g = letter_parts('L1', [aux('spark', 'sparkle', [70, 72], 62, -78, blend='add'), backlight('#7ff5ea')])
 DEFS['L1'] = base('L1', P, {
     'land': dict(dur=0.4, tracks={'$root': merge(sq((0, 1.04), (0.06, 0.88, 'out'), (0.13, 1.05), (0.24, 1.03), (0.28, 0.9, 'out'), (0.35, 1.02), (0.4, 1)),
                                                 dict(y=keys((0.07, 0), (0.15, -18, 'quadOut'), (0.24, 0, 'quadIn'))))},
@@ -88,7 +97,7 @@ DEFS['L1'] = base('L1', P, {
         '$root': merge(sq((0, 1), (0.16, 0.85), (0.3, 1.13, 'quadOut'), (0.44, 1.02), (0.6, 1.07, 'quadIn'), (0.68, 0.86, 'out'), (0.8, 1.05), (0.92, 0.985), (1.02, 1)),
                        dict(y=keys((0.16, 0), (0.4, -36, 'quadOut'), (0.64, 0, 'quadIn')))),
         'glyph': dict(sx=keys((0.2, 1), (0.34, 0.1, 'inOut'), (0.5, 1, 'inOut'))),
-        'spark': dict(tint=keys((0, '#eaff8a'), (1.1, '#eaff8a')))},
+        'spark': dict(tint=keys((0, '#eaff8a'), (1.1, '#eaff8a'))), 'glow': burst(0.34)},
         build=[['glint', dict(part='spark', at=0.5, dur=0.34, scale=1.25, spin=80)],
                ['shimmerSweep', dict(at=0.66, dur=0.36, peak=0.85)],
                ['puff', dict(part='dustL', at=0.64, dur=0.3, rise=5, drift=-22, **{'from': 0.4, 'to': 1.1}, peak=0.6)],
@@ -98,19 +107,22 @@ DEFS['L1'] = base('L1', P, {
 
 # ------------------------------------------------------------------------------------------------ L2 "J": the spring
 # no jump at all: the J is pulled tall like a spring and snaps back twice; a coin is flicked up from the hook and caught again.
-P, g = letter_parts('L2', [aux('coin', 'coin', [56, 58], -44, 44, z=6)])
+P, g = letter_parts('L2', [aux('coin', 'coin', [56, 58], -44, 44, z=6), backlight('#ecff9a')])
 DEFS['L2'] = base('L2', P, {
     'land': dict(dur=0.44, tracks={'glyph': sq((0, 1.06), (0.06, 0.82, 'out'), (0.2, 1.13), (0.3, 0.95), (0.38, 1.015), (0.44, 1), k=0.5)}),
     'idle': dict(dur=3.6, loop=True, tracks={'glyph': sq((0, 1), (2.2, 1), (2.42, 1.035), (2.62, 0.985), (2.8, 1), (3.6, 1), k=0.5)},
                  build=[['shimmerSweep', dict(at=0.7, dur=0.6, peak=0.45)]]),
     'win': dict(dur=1.2, tracks={
-        '$root': sq((0, 1), (0.15, 0.9), (0.3, 1.2, 'quadOut'), (0.42, 0.9, 'quadIn'), (0.54, 1.09), (0.66, 0.96), (0.78, 1.02), (0.9, 1), k=0.5),
+        '$root': merge(sq((0, 1), (0.15, 0.86), (0.3, 1.2, 'quadOut'), (0.42, 0.9, 'quadIn'), (0.54, 1.09), (0.66, 0.96), (0.78, 1.02), (0.9, 1), k=0.5),
+                       dict(y=keys((0.15, 0), (0.3, -22, 'quadOut'), (0.44, 0, 'quadIn'), (0.54, -6, 'quadOut'), (0.62, 0, 'quadIn')))),
+        'glow': burst(0.3),
         'coin': dict(alpha=keys((0.24, 0), (0.3, 1, 'out'), (0.9, 1), (0.98, 0, 'lin')),
                      y=keys((0.26, 0), (0.58, -128, 'quadOut'), (0.92, 0, 'quadIn')),
                      x=keys((0.26, 0), (0.58, 14), (0.92, 0)),
                      sx=keys((0.26, 1), (0.36, 0.14), (0.46, 1), (0.56, 0.14), (0.66, 1), (0.76, 0.14), (0.86, 1)),
                      sy=keys((0.26, 0.6), (0.34, 1, 'out'), (0.9, 1), (0.98, 0.7)))},
-        build=[['shimmerSweep', dict(at=0.3, dur=0.4, peak=0.8)]],
+        build=[['shimmerSweep', dict(at=0.3, dur=0.4, peak=0.9)], ['puff', dict(part='dustL', at=0.44, dur=0.3, rise=4, drift=-18, **{'from': 0.4, 'to': 1.0}, peak=0.5)],
+               ['puff', dict(part='dustR', at=0.44, dur=0.3, rise=4, drift=18, **{'from': 0.4, 'to': 1.0}, peak=0.5)]],
         events=[[0.15, 'fx', 'ses', {'ad': 'win_low', 'not': 'scene: Ses.cal(win_low_1/2/3 by cluster size) once per cluster at this frame'}], [0.28, 'fx', 'para', {'part': 'glyph', 'x': -44, 'y': -70, 'adet': 0, 'not': 'the painted coin part plays; use this hook only for extra coins'}], [0.92, 'fx', 'kivilcim', {'part': 'glyph', 'x': -44, 'y': -68, 'adet': 3}]]),
 })
 
@@ -129,8 +141,9 @@ DEFS['L3'] = base('L3', P, {
                                              sy=keys((0, 1), (0.5, 1), (0.7, 1.03), (0.9, 1), (3.0, 1)))},
                  build=[['shimmerSweep', dict(at=0.4, dur=0.6, peak=0.5)]]),
     'win': dict(dur=1.0, tracks={
-        '$root': dict(sx=keys((0, 1), (0.14, 0.9), (0.26, 1.15, 'out'), (0.38, 1.0), (0.5, 1.1, 'out'), (0.6, 1)),
-                      sy=keys((0, 1), (0.14, 0.93), (0.26, 1.12, 'out'), (0.38, 0.99), (0.5, 1.08, 'out'), (0.6, 1))),
+        '$root': dict(sx=keys((0, 1), (0.14, 0.88), (0.26, 1.15, 'out'), (0.38, 1.0), (0.5, 1.1, 'out'), (0.6, 1)),
+                      sy=keys((0, 1), (0.14, 0.88), (0.26, 1.12, 'out'), (0.38, 0.99), (0.5, 1.08, 'out'), (0.6, 1)),
+                      y=keys((0.14, 0), (0.28, -18, 'quadOut'), (0.42, 0, 'quadIn'))),
         'glyph': dict(tint=keys((0, None), (0.2, None), (0.27, '#ffffff', 'out'), (0.36, None), (0.44, None), (0.51, '#f1dcff', 'out'), (0.6, None), (0.7, '#f1dcff'), (0.8, None)),
                       y=keys((0.14, 0), (0.26, -9, 'out'), (0.38, 0, 'quadIn'), (0.5, -6, 'out'), (0.6, 0, 'quadIn'))),
         'ring': ringk(0.24), 'ring2': ringk(0.48)},
@@ -141,16 +154,19 @@ DEFS['L3'] = base('L3', P, {
 # ------------------------------------------------------------------------------------------------ L4 "K": the kick
 # leans back from its base (anticipation), snaps forward (5 degrees, never more: the audit limit is 6), kicks dust out in front
 # and rocks to a stop. Only the glyph leans; the cell does not travel.
-P, g = letter_parts('L4', [aux('spark', 'sparkle_gold', [60, 66], 70, -84, blend='add')])
+P, g = letter_parts('L4', [aux('spark', 'sparkle_gold', [60, 66], 70, -84, blend='add'), backlight('#9cc8ff')])
 DEFS['L4'] = base('L4', P, {
     'land': dict(dur=0.42, tracks={'$root': sq((0, 1.02), (0.06, 0.95, 'out'), (0.15, 1.01), (0.24, 1)),
                                    'glyph': dict(rot=keys((0.03, 0), (0.12, 3.4, 'out'), (0.22, -2.2), (0.31, 1.1), (0.38, -0.4), (0.42, 0)))}),
     'idle': dict(dur=4.0, loop=True, tracks={'glyph': dict(rot=keys((0, 0), (2.5, 0), (2.8, -1.4), (3.15, 1.1), (3.45, -0.4), (3.7, 0), (4.0, 0)))},
                  build=[['shimmerSweep', dict(at=1.0, dur=0.6, peak=0.45)]]),
     'win': dict(dur=1.14, tracks={
-        'glyph': dict(rot=keys((0, 0), (0.22, -4.6, 'sine'), (0.36, 5.2, 'inOut'), (0.52, -2.8), (0.68, 1.7), (0.84, -0.7), (1.0, 0))),
-        '$root': sq((0, 1), (0.22, 0.95), (0.36, 1.05, 'out'), (0.5, 0.975), (0.64, 1.01), (0.8, 1))},
+        'glyph': dict(rot=keys((0, 0), (0.22, -4.2, 'sine'), (0.36, 4.7, 'inOut'), (0.52, -2.8), (0.68, 1.7), (0.84, -0.7), (1.0, 0))),
+        '$root': merge(sq((0, 1), (0.2, 0.86), (0.34, 1.1, 'quadOut'), (0.5, 1.0), (0.6, 0.88, 'out'), (0.72, 1.04), (0.84, 0.99), (0.96, 1)),
+                       dict(y=keys((0.2, 0), (0.4, -28, 'quadOut'), (0.6, 0, 'quadIn')))),
+        'glow': burst(0.36)},
         build=[['puff', dict(part='dustR', at=0.38, dur=0.4, rise=10, drift=46, **{'from': 0.4, 'to': 1.35}, peak=0.75)],
+               ['puff', dict(part='dustL', at=0.6, dur=0.32, rise=5, drift=-22, **{'from': 0.4, 'to': 1.1}, peak=0.6)],
                ['glint', dict(part='spark', at=0.36, dur=0.3, scale=1.2, spin=60)],
                ['shimmerSweep', dict(at=0.7, dur=0.34, peak=0.7)]],
         events=[[0.2, 'fx', 'ses', {'ad': 'win_low', 'not': 'scene: Ses.cal(win_low_1/2/3 by cluster size) once per cluster at this frame'}], [0.38, 'fx', 'toz', {'part': '$root', 'x': 76, 'y': -6, 'yon': -20}]]),
@@ -159,7 +175,7 @@ DEFS['L4'] = base('L4', P, {
 # ------------------------------------------------------------------------------------------------ L5 "A": the jumping jack
 # deep crouch, the highest jump of the set; at the top it spreads wide (the legs of the A open), then slams down: dust on both
 # sides, light runs over the enamel.
-P, g = letter_parts('L5', [aux('spark', 'sparkle', [64, 66], 0, -110, blend='add')])
+P, g = letter_parts('L5', [aux('spark', 'sparkle', [64, 66], 0, -110, blend='add'), backlight('#ffe98a')])
 DEFS['L5'] = base('L5', P, {
     'land': dict(dur=0.34, tracks={'$root': sq((0, 1.05), (0.07, 0.83, 'out'), (0.2, 1.05), (0.3, 1), k=0.9)},
                  build=[['puff', dict(part='dustL', at=0.02, dur=0.28, rise=4, drift=-20, **{'from': 0.4, 'to': 1.0}, peak=0.5)],
@@ -169,7 +185,8 @@ DEFS['L5'] = base('L5', P, {
     'win': dict(dur=1.26, tracks={
         '$root': dict(sy=keys((0, 1), (0.2, 0.82), (0.32, 1.15, 'quadOut'), (0.5, 0.96), (0.66, 1.08, 'quadIn'), (0.76, 0.84, 'out'), (0.9, 1.06), (1.02, 0.985), (1.14, 1)),
                       sx=keys((0, 1), (0.2, 1.12), (0.32, 0.92, 'quadOut'), (0.5, 1.15, 'out'), (0.66, 0.95, 'quadIn'), (0.76, 1.13, 'out'), (0.9, 0.96), (1.02, 1.01), (1.14, 1)),
-                      y=keys((0.2, 0), (0.5, -46, 'quadOut'), (0.72, 0, 'quadIn')))},
+                      y=keys((0.2, 0), (0.5, -46, 'quadOut'), (0.72, 0, 'quadIn'))),
+        'glow': burst(0.44)},
         build=[['shimmerSweep', dict(at=0.36, dur=0.36, peak=0.9)],
                ['glint', dict(part='spark', at=0.44, dur=0.3, scale=1.3, spin=50)],
                ['puff', dict(part='dustL', at=0.72, dur=0.36, rise=8, drift=-34, **{'from': 0.45, 'to': 1.3}, peak=0.75)],
@@ -179,7 +196,7 @@ DEFS['L5'] = base('L5', P, {
 
 # H4 H3 H2 H1: v1.1.0 objects, semboller_v11.py
 from semboller_v11 import build_highs
-build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ)
+build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ, backlight, burst)
 
 # ------------------------------------------------------------------------------------------------ W WILD: the shades come off
 # the chip hops, the sunglasses fly up off the face (the painted eyes show), the face shakes with laughter, the WILD ribbon
@@ -188,13 +205,13 @@ chip = part('W', 'chip', z=2)
 sh = part('W', 'shades', z=4, arc=[-14, 14])
 rb = part('W', 'ribbon', z=5, arc=[-6, 6])
 P = [chip, sh, rb, dict(name='shimmer', type='shimmer', parent='ribbon', over='ribbon', x=0, y=0, rot=20, size=[40, 150], z=6),
-     aux('tooth', 'sparkle', [50, 52], 20, 14, z=7, blend='add')]
+     aux('tooth', 'sparkle', [50, 52], 20, 14, z=7, blend='add'), backlight('#7ff0e0', (240, 250))]
 DEFS['W'] = base('W', P, {
     'land': dict(dur=0.46, tracks={'$root': dict(y=keys((0.08, 0), (0.19, -15, 'quadOut'), (0.3, 0, 'quadIn'))),
                                    'chip': sq((0, 1.03), (0.07, 0.88, 'out'), (0.18, 1.04), (0.3, 0.97), (0.4, 1)),
                                    'shades': dict(y=keys((0.03, 0), (0.12, 10, 'out'), (0.24, 8), (0.36, -3, 'out'), (0.46, 0)), rot=keys((0.03, 0), (0.12, 5, 'out'), (0.3, 4), (0.4, 0))),
                                    'ribbon': dict(sy=keys((0.05, 1), (0.14, 0.9), (0.26, 1.06), (0.38, 1)))},
-                 events=[[0, 'sfx', 'land_wild']]),
+                 events=[[0, 'sfx', 'land_wild'], [0.06, 'fx', 'halka', {'part': 'chip', 'x': 0, 'y': 0}], [0.08, 'fx', 'kivilcim', {'part': 'chip', 'x': 0, 'y': -70, 'adet': 6}]]),
     'idle': dict(dur=4.4, loop=True, tracks={'shades': dict(y=keys((0, 0), (2.2, 0), (2.36, -6, 'out'), (2.8, -5), (3.0, 0, 'quadIn'), (3.08, 1.5), (3.16, 0), (4.4, 0)), rot=keys((2.2, 0), (2.36, -3), (2.8, -2), (3.0, 0)))},
                  build=[['shimmerSweep', dict(at=0.6, dur=0.7, peak=0.5)], ['glint', dict(part='tooth', at=3.5, dur=0.36, scale=0.9, spin=50)]]),
     'anticipate': dict(dur=0.6, loop=True, tracks={
@@ -207,10 +224,11 @@ DEFS['W'] = base('W', P, {
         'shades': dict(y=keys((0, 0), (0.17, 5), (0.38, -50, BEZ), (0.56, -44), (0.86, -46), (1.0, 4, 'quadIn'), (1.08, -4, 'out'), (1.16, 0)),
                        rot=keys((0.17, 0), (0.38, -12, 'out'), (0.6, -7), (0.86, -9), (1.0, 2), (1.1, 0))),
         'ribbon': dict(sx=keys((0.2, 1), (0.4, 1.13, 'out'), (0.56, 0.97), (0.7, 1.04), (0.84, 1)), sy=keys((0.2, 1), (0.4, 0.9, 'out'), (0.56, 1.06), (0.7, 0.98), (0.84, 1)),
-                       rot=keys((0.3, 0), (0.44, -3.5), (0.6, 3), (0.76, -1.5), (0.9, 0)), y=keys((0.2, 0), (0.4, 7, 'out'), (0.62, 0)))},
+                       rot=keys((0.3, 0), (0.44, -3.5), (0.6, 3), (0.76, -1.5), (0.9, 0)), y=keys((0.2, 0), (0.4, 7, 'out'), (0.62, 0))),
+        'glow': burst(0.36, 0.9, 1.4, 0.5)},
         build=[['shake', dict(part='chip', at=0.6, dur=0.3, amp=3.5, freq=20, axis='y')], ['glint', dict(part='tooth', at=0.7, dur=0.34, scale=1.2, spin=70)],
                ['shimmerSweep', dict(at=0.4, dur=0.4, peak=0.8)]],
-        events=[[0.17, 'fx', 'ses', {'ad': 'win_wild', 'not': 'scene: once per cluster at this frame'}], [0.7, 'fx', 'kivilcim', {'part': 'chip', 'x': 20, 'y': 24, 'adet': 4}]]),
+        events=[[0.17, 'fx', 'ses', {'ad': 'win_wild', 'not': 'scene: once per cluster at this frame'}], [0.38, 'fx', 'para', {'part': 'chip', 'x': 0, 'y': -60, 'adet': 2}], [0.7, 'fx', 'kivilcim', {'part': 'chip', 'x': 20, 'y': 24, 'adet': 4}]]),
 })
 
 # ------------------------------------------------------------------------------------------------ S BONUS: the bulbs chase

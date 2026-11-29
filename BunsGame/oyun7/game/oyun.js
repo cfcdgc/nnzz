@@ -10,7 +10,7 @@
   'use strict';
   const E = root.RollModelEngine, PK = root.OYUN_PAKET || root.BUNS_PACK || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'roll-model', AD = 'Roll Model', SURUM = '1.2.1';
+  const SLUG = 'roll-model', AD = 'Roll Model', SURUM = '1.3.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, T = E.T;
@@ -62,7 +62,9 @@
         SO.para = (yuzdeBirlik, ara) => { const k = root.Kabuk.son, d = k.durum(); return k.ui.para(root.AW.money.payout(d.bet, yuzdeBirlik), ara ? { exact: false } : undefined).replace(/[^0-9.,]/g, ''); };
       },
       yerlestir(bolge) { kayit.bolge = bolge; SO.yerlestir(bolge); },
-      basla() { kayit.basla = true; if (root.Ses) { root.Ses.kilitAc(); root.Ses.muzik('base'); root.Ses.ortam('amb_desert'); } },
+      // v1.3.0 (29 Nov): no ambience loop. amb_desert is 99.7 % energy above 4 kHz (crickets): under the music it reads as a
+      // constant hiss (the Vampire Teller rejection). The music carries the scene; the pack keeps the file, nothing plays it.
+      basla() { kayit.basla = true; if (root.Ses) { root.Ses.kilitAc(); root.Ses.muzik('base'); } },
       async playRound(round, hooks, ctx) {
         kayit.rounds.push({ id: round.id, mode: round.mode, amount: round.amount, pm: round.payoutMultiplier, ctx: Object.assign({}, ctx) });
         const h = {}; for (const k of Object.keys(hooks)) h[k] = a => { kayit.kanca.push(k); kayit.son[k] = a || null; return hooks[k](a); };

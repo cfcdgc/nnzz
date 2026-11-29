@@ -68,7 +68,7 @@
     SO.dokular = await S.doku.yukle({ taban: '', atlaslar: [A + 'symbols', A + 'symparts', A + 'fx', A + 'dog'], dosyalar: [
       A + 'bg/bg-main', A + 'bg/bg-dinner', A + 'bg/bg-frenzy', A + 'bg/bg-leash', A + 'frame/frame', A + 'frame/plaque_bone',
       A + 'logo/logo', A + 'logo/title_dinner', A + 'logo/title_frenzy', A + 'logo/title_leash', A + 'logo/title_bite',
-      ...['pillar', 'bonebowl', 'rocks', 'stalagmites', 'dais', 'rocksL', 'rocksR', 'chainlink1', 'chainlink2', 'bell', 'chest', 'brokenlink', 'emptybowl', 'pawmedal'].map(p => A + 'props/' + p),
+      ...['pillar', 'bonebowl', 'rocks', 'stalagmites', 'dais', 'bell_hang', 'rocksL', 'rocksR', 'chainlink1', 'chainlink2', 'bell', 'chest', 'brokenlink', 'emptybowl', 'pawmedal'].map(p => A + 'props/' + p),
       ...['L1_one', 'L1_zero', 'neck_soft', 'soft_dot', 'spark4'].map(p => 'anim/doku/' + p), 'ui/gorunum/boya/rakam'] });
     ilerleme(0.45);
     const oku = async yol => { const r = await fetch(yol); if (!r.ok) throw new Error('not found: ' + yol); return r.json(); };
@@ -121,17 +121,16 @@
   // ---- the cavern: a cover-fitted plate with props, lava light, fog, chain, soul wisps, embers
   function arkaKur() {
     const P = PX(), E = S.Efekt, K = S.katman.arka;
-    arka = { plate: new P.Container(), ic: new P.Container(), props: new P.Container(), fx: new P.Container(), bg: {} };
-    K.addChild(arka.plate); arka.plate.addChild(arka.ic, arka.props, arka.fx);
+    arka = { plate: new P.Container(), ic: new P.Container(), huzme: new P.Container(), props: new P.Container(), fx: new P.Container(), bg: {} };
+    K.addChild(arka.plate); arka.plate.addChild(arka.ic, arka.huzme, arka.props, arka.fx);
     for (const k of ['bg-main', 'bg-dinner', 'bg-frenzy', 'bg-leash']) { const s = new P.Sprite(S.doku.al(k)); s.width = 1280; s.height = 720; s.alpha = k === 'bg-main' ? 1 : 0; s.visible = k === 'bg-main'; arka.ic.addChild(s); arka.bg[k] = s; }
     arka.aktifBg = 'bg-main';
     // lava light (behind the dog and in the floor cracks); breathing glows keep the far plate alive without blur
     arka.isik = [E.ortam.titrekIsik(640, 230, { yaricap: 420, tur: 'lav', renk: 0xff7a30, guc: 0.32, katman: arka.ic }),
       E.ortam.titrekIsik(250, 690, { yaricap: 230, tur: 'lav', renk: 0xff6020, guc: 0.55, katman: arka.ic }),
       E.ortam.titrekIsik(1010, 700, { yaricap: 240, tur: 'lav', renk: 0xff6020, guc: 0.5, katman: arka.ic }),
-      E.ortam.titrekIsik(640, 712, { yaricap: 300, tur: 'lav', renk: 0xff7030, guc: 0.45, katman: arka.ic }),
-      E.ortam.titrekIsik(90, 260, { yaricap: 200, renk: 0x6fe0d0, guc: 0.28, katman: arka.ic }),
-      E.ortam.titrekIsik(1190, 230, { yaricap: 200, renk: 0x6fe0d0, guc: 0.28, katman: arka.ic })];
+      E.ortam.titrekIsik(640, 712, { yaricap: 300, tur: 'lav', renk: 0xff7030, guc: 0.45, katman: arka.ic })];
+    // v0.4.0: the two quick-flickering teal lights (90,260 / 1190,230) are gone: the slow light shafts (huzmeKur) light those walls
     const prop = (ad, cx, alt, h, o) => { o = o || {}; const s = new P.Sprite(S.doku.al(ad)); s.anchor.set(0.5, 1); s.scale.set(h / s.texture.height * (o.ayna ? -1 : 1), h / s.texture.height); s.position.set(cx, alt); s.alpha = o.alfa || 0.82; s.tint = o.ton || 0xd8e4e0; arka.props.addChild(s); return s; };
     // v0.2.0: the pillar stands back from the spin button (it touched the bar's right end at 45 px), the bowl left the BUY
     // BONUS shield (it touched it: 0 px) and now sits on the left foreground rocks (qa/BAR-TANI.md)
@@ -145,11 +144,15 @@
     arka.onKap = new P.Sprite(S.doku.al('bonebowl')); arka.onKap.anchor.set(0.5, 1); arka.on.addChild(arka.onKap);
     arka.paralaks = E.ortam.paralaks([{ view: arka.ic, derinlik: 0.45 }, { view: arka.props, derinlik: 1 }], { genlik: [30, 10], periyot: 13 });
     arka.sis = [E.ortam.sis({ y: 20, yukseklik: 300, hiz: -13, alfa: 0.3, renk: 0xb8e6dc, katman: arka.fx }), E.ortam.sis({ y: 330, yukseklik: 300, hiz: 16, alfa: 0.3, renk: 0xa8e0d6, katman: arka.fx }), E.ortam.sis({ y: 560, yukseklik: 230, hiz: -11, alfa: 0.26, renk: 0xc0e8e0, kat: 1, katman: arka.fx })];
-    arka.koz = E.yayici('koz', { x: 640, y: 740, oran: 6, alan: [1300, 30], doku: 'ember', olcek: [0.12, 0.26], hiz: [30, 80], omur: [3, 5.5], katman: arka.fx });
+    arka.koz = E.yayici('koz', { x: 640, y: 740, oran: 2.5, alan: [1300, 30], doku: 'ember', olcek: [0.12, 0.26], hiz: [30, 80], omur: [3, 5.5], katman: arka.fx });
     arka.koz.baslat();
-    arka.kul = E.yayici('koz', { x: 640, y: 420, oran: 3, alan: [1300, 420], doku: 'ember', olcek: [0.06, 0.14], hiz: [12, 40], omur: [2.5, 4.5], renk: [0xffd8a0, 0xff7030], katman: arka.fx });
+    arka.kul = E.yayici('koz', { x: 640, y: 420, oran: 1, alan: [1300, 420], doku: 'ember', olcek: [0.06, 0.14], hiz: [12, 40], omur: [2.5, 4.5], renk: [0xffd8a0, 0xff7030], katman: arka.fx });
     arka.kul.baslat();
-    ruhlarKur(); zincirKur();
+    ruhlarKur(); zincirKur(); huzmeKur(); canKur();
+    /* v0.4.0 (29 Nov, Mimic Overbite's "background too static" with 43 % of the screen flickering): the cave lives in BIG, slow,
+       readable moves instead of small flicker: light shafts sweep the walls, the Dinner Bell swings on its ceiling chain, the chain
+       to the pillar sways, and every 6-12 s something happens that the dog looks at (a procession of souls, a lava geyser, a gust) */
+    arka.olay = E.ortam.yasam({ aralik: [6, 11], ilk: 4, olaylar: [{ agirlik: 3, yap: ruhAlayi }, { agirlik: 2, yap: lavFiskir }, { agirlik: 1.5, yap: ruzgar }] });
     // a drip now and then (sound only; ambience bed is Ses.ortam('amb_cave'))
     arka.damla = E.ortam.yasam({ aralik: [2.5, 7], ilk: 3, olaylar: [{ yap: () => { if (basladi) ses('cave_drip', { semis: Math.round(Math.random() * 6 - 3), pan: Math.random() * 1.2 - 0.6 }); } }] });
   }
@@ -178,8 +181,10 @@
   function zincirAdim(dt) {
     if (!zincir || !komp) return; const { A, B } = zincirUc(), Z = zincir, N = Z.n, s = olcek(), boy = Math.max(30, Math.hypot(B.x - A.x, B.y - A.y)) * 1.08 / N;
     if (Z.ilk) { for (let i = 0; i <= N; i++) { const t = i / N; Z.p[i].x = Z.p[i].ox = A.x + (B.x - A.x) * t; Z.p[i].y = Z.p[i].oy = A.y + (B.y - A.y) * t + 60 * s * 4 * t * (1 - t); } Z.ilk = false; }
-    const h = Math.min(0.033, dt / 1000), g = 900 * s;
-    for (let i = 1; i <= N; i++) { const q = Z.p[i]; if (i === N && Z.bagli) continue; const vx = (q.x - q.ox) * 0.985, vy = (q.y - q.oy) * 0.985; q.ox = q.x; q.oy = q.y; q.x += vx; q.y += vy + g * h * h; }
+    const h = Math.min(0.033, dt / 1000), g = 900 * s, ta = S.saat.ambient / 1000;
+    // v0.4.0: a slow sway (5.6 s) through the middle links, and the gust of ruzgar() lifting it sideways for ~2 s
+    zincirRuzgar = Math.max(0, zincirRuzgar - h / 2.2); const ruz = (120 * Math.sin(ta * 1.12) + 520 * zincirRuzgar * Math.sin(ta * 2.6)) * s;
+    for (let i = 1; i <= N; i++) { const q = Z.p[i]; if (i === N && Z.bagli) continue; const vx = (q.x - q.ox) * 0.985, vy = (q.y - q.oy) * 0.985, w = Math.sin(Math.PI * i / N); q.ox = q.x; q.oy = q.y; q.x += vx + ruz * w * h * h; q.y += vy + (g - 260 * zincirRuzgar * s * w) * h * h; }
     Z.p[0].x = A.x; Z.p[0].y = A.y; if (Z.bagli) { Z.p[N].x = B.x; Z.p[N].y = B.y; }
     for (let k = 0; k < 8; k++) for (let i = 0; i < N; i++) { const a = Z.p[i], b = Z.p[i + 1], dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, e = (d - boy) / d * 0.5;
       const ap = i === 0, bp = i + 1 === N && Z.bagli; if (!ap && !bp) { a.x += dx * e; a.y += dy * e; b.x -= dx * e; b.y -= dy * e; } else if (ap && !bp) { b.x -= dx * e * 2; b.y -= dy * e * 2; } else if (!ap && bp) { a.x += dx * e * 2; a.y += dy * e * 2; } }
@@ -187,6 +192,85 @@
       sp.position.set((a.x + b.x) / 2, (a.y + b.y) / 2); sp.rotation = Math.atan2(b.y - a.y, b.x - a.x) - Math.PI / 2; sp.scale.set(k, k); }
   }
   function zincirDurt(guc) { if (!zincir) return; for (let i = 2; i < zincir.n - 1; i++) { zincir.p[i].ox -= (Math.random() - 0.3) * 14 * guc * olcek(); zincir.p[i].oy -= (Math.random() * 18 + 6) * guc * olcek(); } }
+
+  // ---- v0.4.0 big background moves --------------------------------------------------------------------------------------
+  /* light shafts from cracks in the cave roof: long soft beams (texture made once in code: a soft trapezoid, bright near the
+     top, fading to nothing at the floor) that sweep slowly across the side walls (17-23 s) and breathe. Behind the props. */
+  function huzmeDoku() {
+    const P = PX(), W = 128, H = 512, cv = root.document.createElement('canvas'); cv.width = W; cv.height = H;
+    const g = cv.getContext('2d'), im = g.createImageData(W, H), d = im.data;
+    for (let y = 0; y < H; y++) { const v = y / H, half = (0.16 + 0.34 * v) * W, top = Math.min(1, v / 0.12), a = top * Math.pow(1 - v, 1.6);
+      for (let x = 0; x < W; x++) { const u = Math.abs(x - W / 2) / half, e = u >= 1 ? 0 : Math.pow(Math.cos(u * Math.PI / 2), 2), i = (y * W + x) * 4;
+        d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(255 * a * e); } }
+    g.putImageData(im, 0, 0); return P.Texture.from(cv);
+  }
+  const HUZME = [ // plate design px: top x, length, width, rest angle (deg, + = clockwise: the foot swings left), sweep, period, alpha
+    { x: 150, boy: 860, en: 300, a0: -14, sal: 10, T: 19, al: 0.5 }, { x: 330, boy: 740, en: 190, a0: 8, sal: 8, T: 23, al: 0.38 },
+    { x: 1060, boy: 860, en: 320, a0: 12, sal: 10, T: 21, al: 0.5 }, { x: 1240, boy: 720, en: 200, a0: -6, sal: 7, T: 17, al: 0.36 }];
+  function huzmeKur() {
+    const P = PX(); let tex = null; try { tex = huzmeDoku(); } catch (e) { tex = S.Efekt.doku('isin'); }
+    arka.huzmeler = HUZME.map((h, i) => { const s = new P.Sprite(tex); s.anchor.set(0.5, 0); s.blendMode = 'add'; s.tint = 0xc8fff2; s.position.set(h.x, -30);
+      s.scale.set(h.en / tex.width, h.boy / tex.height); arka.huzme.addChild(s); return Object.assign({ s, f: i * 1.9 }, h); });
+  }
+  function huzmeAdim(t) {
+    for (const h of arka.huzmeler || []) { const w = Math.sin(t / h.T * 6.283 + h.f);
+      h.s.rotation = (h.a0 + h.sal * w) * Math.PI / 180; h.s.alpha = h.al * (0.65 + 0.35 * Math.sin(t / (h.T * 0.61) * 6.283 + h.f * 2)); }
+  }
+  /* the Dinner Bell (the painted prop without its bracket, art/build_bell.py) hangs from the cave roof on five links and swings
+     like a pendulum: a slow idle swing, kicked wider by the dog's barks, big wins, the bonus howl and gusts; the bell lags its
+     chain a little (follow-through). Landscape only (karar: ajan: in portrait the logo takes the top of the screen). */
+  const CAN = { x: 1100, y: -40, link: 34, n: 4, olcek: 1.05, idle: 5.5, T: 3.6 };
+  function canKur() {
+    const P = PX(), v = new P.Container(), zin = new P.Container(); v.position.set(CAN.x, CAN.y); v.addChild(zin);
+    for (let i = 0; i < CAN.n; i++) { const l = new P.Sprite(S.doku.al(i % 2 ? 'chainlink2' : 'chainlink1')); l.anchor.set(0.5, 0.12); l.tint = 0xa8b4b8; l.scale.set(0.58);
+      l.position.set(0, i * CAN.link); l.rotation = i % 2 ? 0 : 0; zin.addChild(l); }
+    const zil = new P.Sprite(S.doku.al('bell_hang')); zil.anchor.set(81 / 152, 6 / 216); zil.scale.set(CAN.olcek); zil.position.set(0, CAN.n * CAN.link - 4); zil.tint = 0xe8e0d0; v.addChild(zil);
+    arka.props.addChild(v);
+    arka.can = { v, zil, a: CAN.idle, faz: 0, w: 2 * Math.PI / CAN.T };
+  }
+  function canSalla(derece) { const c = arka && arka.can; if (!c) return; c.a = Math.min(24, c.a + derece); }
+  function canAdim(dt) {
+    const c = arka.can; if (!c) return; const h = Math.min(0.05, dt / 1000);
+    c.a += (CAN.idle - c.a) * (1 - Math.exp(-h / 3.2)); c.faz += c.w * h;
+    const th = c.a * Math.sin(c.faz), om = c.a * Math.cos(c.faz);                         // angle and (scaled) angular speed, degrees
+    c.v.rotation = th * Math.PI / 180; c.zil.rotation = -0.16 * om * Math.PI / 180;     // the bell trails its chain
+  }
+  /* every 6-11 s (E.ortam.yasam): something crosses or happens in the cave; when the dog is idle its heads follow it */
+  function bakKoy(px, py) { if (!maskot || durum.mesgul || maskot.durum !== 'idle') return; const q = komp.toLocal(arka.fx.toGlobal({ x: px, y: py })); maskot.bak(q.x, q.y); }
+  function bakBirak() { if (maskot && !durum.mesgul && maskot.durum === 'idle') maskot.bak(null); }
+  // a procession of five souls swoops across the cave (behind the gate: seen on both sides), the leader biggest
+  function ruhAlayi() {
+    SO.sayac.arka = (SO.sayac.arka || 0) + 1; const P = PX(), sag = Math.random() < 0.5, sure = 6.2;
+    const A = sag ? { x: 1360, y: 470 } : { x: -80, y: 470 }, D = sag ? { x: -80, y: 330 } : { x: 1360, y: 330 }, B = { x: sag ? 1020 : 260, y: 90 }, C = { x: sag ? 260 : 1020, y: 120 };
+    const bez = k => { const u = 1 - k; return { x: u * u * u * A.x + 3 * u * u * k * B.x + 3 * u * k * k * C.x + k * k * k * D.x, y: u * u * u * A.y + 3 * u * u * k * B.y + 3 * u * k * k * C.y + k * k * k * D.y }; };
+    const ruh = [0, 1, 2, 3, 4].map(i => { const s = new P.Sprite(S.doku.al('wisp')); s.anchor.set(0.5, 0.75); s.blendMode = 'add'; s.tint = durum.bonus === 'leash' ? 0xd0f0ff : 0xb8fff0; s.alpha = 0; arka.fx.addChild(s); return { s, gec: i * 0.075, k0: 0.95 - i * 0.12 }; });
+    return S.tween(sure, (e, k) => {
+      ruh.forEach((r, i) => { const q = Math.max(0, Math.min(1, k - r.gec)), p = bez(q), p2 = bez(Math.min(1, q + 0.01)), dx = (p2.x - p.x) || 0.001, dy = p2.y - p.y;
+        r.s.position.set(p.x + Math.sin(k * 19 + i * 2) * 10, p.y + Math.sin(k * 13 + i) * 12); r.s.rotation = Math.atan2(dy, dx) + Math.PI / 2;
+        const z = r.k0 * (1 + 0.08 * Math.sin(k * 30 + i)); r.s.scale.set(z * 0.9, z * 1.15); r.s.alpha = (q <= 0 || q >= 1) ? 0 : Math.min(0.85, q * 8, (1 - q) * 8) * (1 - i * 0.1); });
+      if (Math.floor(k * 30) % 3 === 0) { const p = ruh[0].s.position; bakKoy(p.x, p.y); }
+    }, S.ease.lin, { ambient: true }).then(() => { for (const r of ruh) r.s.destroy(); bakBirak(); });
+  }
+  // a lava geyser on the far floor, left or right of the gate: the floor glows, a column of light and embers shoots up
+  function lavFiskir() {
+    SO.sayac.arka = (SO.sayac.arka || 0) + 1; const P = PX(), sol = Math.random() < 0.5, x = sol ? 120 + Math.random() * 110 : 1090 + Math.random() * 110, y = 650;
+    const c = new P.Sprite(S.doku.al('column')); c.anchor.set(0.5, 1); c.blendMode = 'add'; c.tint = 0xff8a3a; c.position.set(x, y); c.alpha = 0; arka.fx.addChild(c);
+    const g = new P.Sprite(S.Efekt.doku('yumusak')); g.anchor.set(0.5); g.blendMode = 'add'; g.tint = 0xff6a20; g.position.set(x, y - 10); g.alpha = 0; arka.fx.addChild(g);
+    bakKoy(x, y - 200);
+    let atti = false;
+    return S.tween(2.4, (e, k) => {
+      const up = Math.min(1, k / 0.28), dn = k < 0.45 ? 1 : 1 - (k - 0.45) / 0.55;
+      c.alpha = 0.85 * up * dn; c.scale.set(1.1 - 0.35 * k, (0.25 + 1.75 * S.ease.out(up)) * (0.9 + 0.1 * dn)); g.alpha = 0.75 * Math.sin(Math.PI * Math.min(1, k * 1.2)); g.scale.set(5 + 3 * k, 2.4 + k);
+      if (!atti && k > 0.12) { atti = true; const q = S.katman.arka.toLocal(arka.fx.toGlobal({ x, y: y - 20 }));
+        S.Efekt.patlat('koz', q.x, q.y, { adet: 26, alan: [50, 10], doku: 'ember', hiz: [220, 460], yon: -90, yercekimi: 260, olcek: [0.2, 0.42], omur: [1.2, 2.0], katman: S.katman.arka, ambient: true }); }
+    }, S.ease.lin, { ambient: true }).then(() => { c.destroy(); g.destroy(); bakBirak(); });
+  }
+  // a gust through the cave: the bell swings wide, the chain to the pillar lifts and swings, the fog runs faster for a moment
+  function ruzgar() {
+    SO.sayac.arka = (SO.sayac.arka || 0) + 1; canSalla(9); zincirRuzgar = 1;
+    return S.wait(2.2, { ambient: true });
+  }
+  let zincirRuzgar = 0;
 
   // ---- the gate: the dog puppet holds the frame and the board between its back parts and its front parts
   function kompKur(tanim) {
@@ -321,6 +405,7 @@
       // portrait: the pillar's foot stays 40 px above the bar (it used to stand in the bar zone)
       su.y = port ? Math.min(610, (f.y + f.h - 40 - arka.plate.y) / k) : 610; }
     if (zincir) { zincir.ilk = true; for (const l of zincir.linkler) l.visible = true; }
+    if (arka.can) arka.can.v.visible = !port;
     SO.serbest = f; SO.duzen = port ? 'port' : 'land';
     if (S.MANUAL) S.ciz();
   }
@@ -350,10 +435,11 @@
       b.n.view.position.set(p.x, p.y); b.g.position.set(p.x, p.y); if (q) b.n.view.rotation = Math.atan2(q.y - p.y, q.x - p.x); }
     kemikAdim(); zincirAdim(dt);
     const t = now / 1000;
+    huzmeAdim(t); canAdim(dt);
     arada.yansima.forEach((y, i) => { y.position.set(640 + Math.sin(t * (0.23 + 0.07 * i) + i * 2) * 230, 392 + Math.sin(t * (0.31 + 0.05 * i) + i) * 170); y.alpha = 0.16 + 0.06 * Math.sin(t * 1.3 + i * 3); });
     arada.dikis.forEach((d, i) => { d.alpha = 0.16 + 0.14 * (0.5 + 0.5 * Math.sin(t * (0.9 + 0.13 * i) + i * 1.7)); });
     if (logo.taban) { logo.scale.set(logo.taban * (1 + 0.012 * Math.sin(t * 2.1))); logo.rotation = 0.008 * Math.sin(t * 0.9);
-      if (logo.visible && now > (SO._parilti || 0)) { SO._parilti = now + 1300 + Math.random() * 1600; const L = logo.kutu; S.Efekt.patlat('isilti', L.x + L.w * (0.2 + 0.6 * Math.random()), L.y + L.h * (0.2 + 0.6 * Math.random()), { adet: 3, alan: [30, 30], katman: S.katman.sahne, ambient: true }); } }
+      if (logo.visible && now > (SO._parilti || 0)) { SO._parilti = now + 4000 + Math.random() * 3000; const L = logo.kutu; S.Efekt.patlat('isilti', L.x + L.w * (0.2 + 0.6 * Math.random()), L.y + L.h * (0.2 + 0.6 * Math.random()), { adet: 3, alan: [30, 30], katman: S.katman.sahne, ambient: true }); } }
     for (const w of ruhlar || []) { const h = Math.min(0.05, dt / 1000); w.vx -= w.dx * 6 * h; w.vy -= w.dy * 6 * h; w.vx *= 1 - 2.2 * h; w.vy *= 1 - 2.2 * h; w.dx += w.vx * h; w.dy += w.vy * h;
       w.s.position.set(w.x + Math.sin(t * w.f1 * 6.28 + w.p) * w.ax + w.dx, w.y + Math.sin(t * w.f2 * 6.28 + w.p * 1.3) * w.ay + w.dy);
       w.s.alpha = 0.45 + 0.3 * Math.sin(t * 2.1 + w.p) + 0.15 * Math.sin(t * 5.3 + w.p * 2); w.s.rotation = Math.sin(t * 0.8 + w.p) * 0.25; }
@@ -397,7 +483,7 @@
       case 'koklama': if (S.saat.ambient - sonKoklama > 1100) { sonKoklama = S.saat.ambient; ses('dog_sniff', { vol: 0.8 }); } break;
       case 'salya': { const p = nokta(d.part || 'chomp_mouth'); if (p) E.patlat('tema', p.x, p.y, { doku: 'drool', adet: 3, olcek: [0.18 * s, 0.3 * s], yercekimi: 700, hiz: [40, 160], cevir: [0, 0] }); break; }
       case 'sarsinti': E.sarsinti(d.guc || 5, 0.35); break;
-      case 'pati': { const p = nokta(d.taraf === 'R' ? 'dustR' : 'dustL'); if (p) E.patlat('toz', p.x, p.y, { adet: 8, doku: 'dust', olcek: [0.25 * s, 0.5 * s] }); zincirDurt(0.6); break; }
+      case 'pati': { const p = nokta(d.taraf === 'R' ? 'dustR' : 'dustL'); if (p) E.patlat('toz', p.x, p.y, { adet: 8, doku: 'dust', olcek: [0.25 * s, 0.5 * s] }); zincirDurt(0.6); canSalla(2.5); break; }
       case 'uluma': ruhlariDagit(1.4); break;
       case 'lav': lavPatlat(d.guc || 1); break;
       case 'zincir': zincirDurt(d.guc || 1); break;
@@ -514,7 +600,7 @@
     async win(e, sonraki, hooks) {
       st.toplam += e.spinWin;
       const x = e.spinWin / 100, enCok = Math.max(...e.wins.map(w => w.heads));
-      maskot.tepki(enCok >= 3 ? 'bark3' : 'bark2'); ruhlariDagit(0.6); lentoYak(enCok);
+      maskot.tepki(enCok >= 3 ? 'bark3' : 'bark2'); ruhlariDagit(0.6); lentoYak(enCok); canSalla(enCok >= 3 ? 5 : 3);
       ses(x >= 5 ? 'win_big' : x >= 1 ? 'win_mid' : 'win_small', { tier: x >= 5 ? 2 : x >= 1 ? 1 : 0 });
       const kz = yollariGoster(e.wins.map(w => ({ hucreler: w.cells, tur: 'yol', renk: IZ[w.sym] || 0xffffff, izYap: yolIzi })));
       await seritOyna(e, hooks);
@@ -523,7 +609,7 @@
     },
     // BONUS symbols that start the bonus: their own win clip, a light column each, the three-voice howl
     async trigger(e) {
-      maskot.tepki('bonus_trigger');
+      maskot.tepki('bonus_trigger'); canSalla(16);
       for (const [c, r] of e.cells) { const p = hucreEfekt(c, r); S.Efekt.hale(p.x, p.y, { yaricap: 70 * olcek(), renk: 0xffc84a, sure: 1.2 }); }
       await Promise.all([tahta.kazanc({ hucreler: e.cells, tur: 'kume', renk: 0xffc84a }), S.wait(1.5)]);
     },
@@ -655,6 +741,8 @@
         serit.carpan.kur('×' + part.mult); yerles(); const k0 = serit.k || 1; serit.carpan.view.scale.set(1.6 * k0);
         S.tween(0.22, k => serit.carpan.view.scale.set((1.6 - 0.6 * k) * k0), S.ease.out);
         ses('mult_stamp', { tier: part.mult < 10 ? 0 : part.mult < 50 ? 1 : part.mult < 250 ? 2 : 3 }); SO.sayac.damga++; SO.sayac.gosterge = (SO.sayac.gosterge || 0) + 1;
+        // v0.4.0: the multiplier lands: the dog straightens up with pride (queued after its bark), the bell swings
+        if (maskot && !durum.turbo) { maskot.tepki('proud'); SO.sayac.gurur = (SO.sayac.gurur || 0) + 1; } canSalla(4);
         const p = efektte(serit.v, serit.carpan.view.x, 0); E.sokHalkasi(p.x, p.y, { yaricap: 60 * s, renk: 0xffc040, sure: 0.35 });
         await S.wait(durum.turbo ? 0.15 : 0.45);
       }
@@ -705,6 +793,7 @@
       if (ac) maskot.tepki(B.maskot); else maskot.tepki('shake_off');
       if (zincir) zincir.bagli = !(ac && kind === 'leash');
       for (const w of ruhlar) w.s.tint = ac ? (kind === 'leash' ? 0xc8f0ff : kind === 'frenzy' ? 0xffb0d8 : 0xfff0b0) : 0xaef5e6;
+      for (const h of arka.huzmeler || []) h.s.tint = ac ? (kind === 'leash' ? 0xd8eeff : kind === 'frenzy' ? 0xffc8dc : 0xfff0c8) : 0xc8fff2;
     };
     const ortak = { renk: ac ? B.ton : 0x101820, sure: 0.45, acSure: 0.55, orta };
     if (ac && kind === 'leash') {
@@ -754,7 +843,7 @@
     kutlama = { isin: E.isinlar(a.x, a.y, { yaricap: 560 * s, renk: 0xffb050, alfa: 0.55, katman: S.katman.arka }),
       cesme: E.paraCesmesi(alt.x, alt.y, { kazanc: x, sure: 30, doku: 'B1', kenar: 'B2', olcek: [0.16, 0.26] }),
       koz: E.yayici('koz', { x: m.x, y: alt.y + 30, oran: 30, alan: [700 * s, 20], doku: 'ember', hiz: [160, 380], olcek: [0.2, 0.4] }) };
-    kutlama.koz.baslat(); lavPatlat(x >= SO.esikler.epic ? 1.6 : 1);
+    kutlama.koz.baslat(); lavPatlat(x >= SO.esikler.epic ? 1.6 : 1); canSalla(x >= SO.esikler.epic ? 16 : 10);
     E.sarsinti(x >= SO.esikler.epic ? 10 : 5, 0.4);
     try { await kart; } finally { kutlaBitir(); }
   }
@@ -762,7 +851,7 @@
      shakes, the wisps scatter, a ring of light leaves the gate and the dog answers louder (queued after its running reaction) */
   function kademeGecis(i) {
     SO.sayac.kademe++; const E = S.Efekt, s = olcek(), m = S.katman.efekt.toLocal(komp.toGlobal({ x: 640, y: 380 }));
-    lavPatlat(1.2 + 0.5 * i); E.sarsinti(6 + 3 * i, 0.32); ruhlariDagit(1 + 0.4 * i);
+    lavPatlat(1.2 + 0.5 * i); E.sarsinti(6 + 3 * i, 0.32); ruhlariDagit(1 + 0.4 * i); canSalla(6 + 3 * i);
     E.sokHalkasi(m.x, m.y, { yaricap: (420 + 120 * i) * s, renk: i ? 0xffe08a : 0xffb050, sure: 0.6 });
     if (kutlama && kutlama.isin && kutlama.isin.view) { const v = kutlama.isin.view, a0 = v.alpha; S.tween(0.5, k => { v.alpha = a0 * (1 + 0.8 * Math.sin(Math.PI * k)); }, S.ease.lin, { ambient: true }); }
     if (maskot) maskot.tepki(i ? 'react_epic' : 'react_big');
@@ -782,7 +871,11 @@
       kunye: tags.slice(), kunyeMetin: kunye ? kunye.b.map(b => b.n.metin) : null, serit: serit ? serit.metin : null,
       gosterge: serit ? (() => { const b = serit.v.getBounds(), a = komp.toGlobal({ x: REEL.x, y: REEL.y }), c = komp.toGlobal({ x: REEL.x + REEL.w, y: REEL.y + REEL.h });
         return { gorunur: serit.v.visible && serit.v.alpha > 0.05, kutu: { x: b.x, y: b.y, w: b.width, h: b.height }, tahta: { x: a.x, y: a.y, w: c.x - a.x, h: c.y - a.y } }; })() : null, kuyruk: kuyruk ? { rot: kuyruk.rotation, gorunur: kuyruk.visible && kuyruk.alpha > 0.5, x: kuyruk.x, y: kuyruk.y } : null,
-      zincir: zincir ? { bagli: zincir.bagli, n: zincir.linkler.length, uc: (() => { try { const q = S.katman.arka.toGlobal(zincirUc().B), r = S.app.screen; return { x: Math.round(q.x), y: Math.round(q.y), w: r.width, h: r.height }; } catch (e) { return null; } })() } : null, bg: arka ? arka.aktifBg : null, logo: logo ? logo.visible : null, hud: hud ? hud.v.visible : null };
+      zincir: zincir ? { bagli: zincir.bagli, n: zincir.linkler.length, uc: (() => { try { const q = S.katman.arka.toGlobal(zincirUc().B), r = S.app.screen; return { x: Math.round(q.x), y: Math.round(q.y), w: r.width, h: r.height }; } catch (e) { return null; } })() } : null, bg: arka ? arka.aktifBg : null, logo: logo ? logo.visible : null, hud: hud ? hud.v.visible : null,
+      // v0.4.0 background: the bell (visible, angle in degrees, swing amplitude), the light shafts (angles), the chain's middle link
+      arka: arka ? { can: arka.can ? { gorunur: arka.can.v.visible && arka.props.visible && arka.plate.visible, aci: arka.can.v.rotation * 180 / Math.PI, genlik: arka.can.a } : null,
+        huzme: (arka.huzmeler || []).map(h => +(h.s.rotation * 180 / Math.PI).toFixed(2)), olay: SO.sayac.arka || 0,
+        zincirOrta: zincir && zincir.p[6] ? { x: +zincir.p[6].x.toFixed(1), y: +zincir.p[6].y.toFixed(1) } : null } : null };
   }
 
   Object.assign(SO, { yukle, yerlestir, oynat, slam, skip, hiz, bosta, basla, kutu, OLAY, sesYolla, kabukSes, symDef });

@@ -1,5 +1,38 @@
 # Roll Model (BG7) — çalışma notları
 
+## v1.3.0 (29 Kasım 2026): hareket düzeltmesi (arka plan, sembol kazançları, böcek, ses)
+Kaynak `orkestra/ORTAK-29kasim.md`; kararlar `TASARIM.md` §0b, `SEF-NOTLARI.md`. Matematik, `engine.js`, `publish/`, kit kopyası
+(`game/ui`, `game/sahne`, `game/ses`, `game/rgs`) **değişmedi**. Para: görsel 0 $, ses 0 kredi.
+- Değişen dosyalar: `game/sahne-oyun.js` (projektörler `huzmeDoku/huzmeCiz`, `yarasalar`, büyük `yuvarlakCali` + `kumPufu`, paralaks
+  50 px, yavaşlayan pencere/yıldız/kum sisi/kelebek/pano parlaması, sikke kancası hücre boyunda, `IZ` renkleri), `game/oyun.js`
+  (sürüm 1.3.0, `amb_desert` çalınmıyor), üreticiler `tools/anim/semboller.py` + `semboller_v11.py` + `maskot.py` → `game/anim/*.json`
+  (yeniden üretildi; önce eski üreticinin çıktısının JSON'larla bayt bayt aynı olduğu doğrulandı: elle düzenleme yoktu),
+  `tools/ayar.json` (1.3.0). Yedekler `qa/bak/*-v121*`, `qa/bak/anim-v121/`.
+- Yeni araç: `node tools/kanit29.js <once|sonra> [--sadece bosta]` (gerçek oyun, elle saat: boşta 4 sn 8 kare, tur 8'in 10+J+kaktüs
+  kazancı 8 kare, böcek 1920×1080'de dinlenme + boşta 6 kare + 4 tepki) → `qa/kanit29/<etiket>/`; `python tools/kanit29.py` →
+  `orkestra/kanit29/BG7-{bosta,boşta,kazanc,maskot}.jpg` (önce = v1.2.1, sonra = v1.3.0, aynı sayfada).
+- `checks temizlik` ilk koşuda düştü (`parcacik 4`): yuvarlanan çalının kum pufu kitin parçacık havuzunu kullanıyordu; puf artık
+  arka plan katmanında kendi sprite'ı (`kumPufu`), test aynı.
+- Ölçümler (doğrulanan): `checks` tam **195 kontrol, 0 hata** (`qa/v130/checks2.log`, 499 sn); klip denetimi semboller + böcek **0 ihlal** (K tekmesi 6,1° çıktı → 4,7°'ye indirildi); `ui-olcum buns`
+  **820/0**; `kanit.js` **6/6** (denetim, şerit, maskot, geçiş, hareket, olcum); `ses-denetim` oyun 165 + arayüz 37, ikisi sarı,
+  **kırmızı 0**; `ses-adlar` 72 ad, eksik 0 (`amb_desert` "pakette ama istenmiyor"). Hareket (boşta 4 sn, 10 kare/sn, `qa/kanit/hareket.txt`;
+  önce `qa/v130/hareket-once.txt`): hiç kıpırdamayan blok %11,3 → **%9,5**, 1 sn'de değişen piksel ortanca %28,7 → **%33,1**,
+  en kötü 1 sn'de duran blok %14,8 → %15,6 (titreşimler bilerek yavaşladı; hareketin anlamı amaç, miktarı değil).
+  `amb_desert` ölçümü: enerjinin %99,7'si 4 kHz üstünde, düzlük 0,048 (müzik 0,4 / 3,1 %): sürekli hışırtı adayıydı.
+- Gözle bakılan (küçük kontrol sayfalarıyla): projektör huzmeleri 1280×720 boşta karelerinde panonun iki yanında görünüyor; böcek
+  1920×1080 oyun içinde tam boy (dinlenme, 6 boşta karesi, spin/kazanç/büyük/bonus): kopuk uzuv, ek yeri, yüzü örten nesne yok;
+  kazanç şeridinde 10/J/kaktüs/WILD arka ışıkları ve küçük sikkeler.
+- Paket: `python tools/package-release.py` (önce `--kuru` yeşil, unused 13 aynı geliştirme dosyası) → `release/v1.3.0/`: ön yüz
+  `release/v1.3.0/frontend/` (508 dosya 10,4 MB, zip `RollModel-v1.3.0-frontend.zip`), matematik 242,4 MB (v1.2.1 ile aynı:
+  `math/index.json` bayt bayt), mağaza 6 dosya 3,5 MB. Studio'ya yalnız ön yüz yüklenecek.
+- Şef sorusu (29 Kas): `BG7-maskot.jpg`'deki boş "BEETLE AT REST" karesi **oyun hatası değil, boş ekran görüntüsüydü**: `qa/kanit29/sonra/maskot_dinlen.jpg`
+  bütün pencere tek renk (std 0, 12,5 KB; diğer kareler ~380 KB), 1920×1080'e büyütmeden sonraki ilk çekim; kutu koordinatı doğruydu (x 549, y 52, 181×151).
+  Gerçek saatle `node tools/maskot-gor.js`: 1280×720 ve 1920×1080'de açılıştan 0,5/1/2/3 sn sonra ve bir kayıp + bir kazançlı spinden sonra böcek
+  12/12 karede görünür (`visible`, dünya alfası 1, kutu ekran içinde), kareler `BG7-maskot.jpg` alt iki satırında 1:1, bakıldı. `kanit29.js` artık tek renk
+  çekimi yeniden alıyor (dosya < 40 KB), `kanit29.py` tek renkli kareyle sayfa yapmıyor. Oyun kodu değişmedi: checks/kanit/paket geçerli.
+- Doğrulanmayan: gerçek GPU'da kare hızı, gerçek telefon/Safari, dikeyde (720×1280) projektörlerin görünümüne ayrıca bakılmadı
+  (`ui-olcum`/`checks dikey` geçti), sesler kulakla dinlenmedi, hakem paneli koşulmadı.
+
 ## v1.2.1 (28 Kasım 2026): kit ui-core 0.2.5 (bar BET + tam ekran karartma)
 - Sahibin Mimic Overbite'ta bulduğu iki kit hatası burada da vardı (eski kitte yeni kontroller **50'de 33 FAIL**, `qa/kart/once-kit-0.2.4.log`,
   kareler `qa/kart/once-*.png`): Fast Lane/One Big Roll/Mystery Ride açıkken BET $1.00; kart açıkken bar şeridi kararmıyordu, kitin `fx`

@@ -706,3 +706,47 @@ ekranda duran BONUS sayısına bakar), sayı belli olunca bonus kitin giriş kar
 - Paylar (25/33/34/8) alım menüsü kartında ve kurallarda yazılı kaldı; kural metni "spinin BONUS sayısı karar verir" diye yeniden yazıldı.
 
 **3. Kit:** ui-core 0.2.4 (sayım sırasında ara değerler 2 ondalık, son değer kuruş altı tam): §12 sonu ve `NOTLAR.md`.
+
+## 13. v0.4.0 (29 Kasım 2026): hareketin anlamı (Mimic Overbite reddinin dersi)
+
+Brif: `orkestra/ORTAK-29kasim.md`. Mimic Overbite "The background is too static. The symbol win animations could be improved.
+Character animations could be improved." aldı; boşta ekranın %43'ü titriyordu. Ders: **küçük titreşim hareket sayılmaz**. Underdog
+aynı yöntemle yapılmıştı; üç başlıkta yükseltildi. Matematik, RGS, kitaplar, mod seti, bar, Mystery akışı, kit kopyası değişmedi.
+
+**1. Arka plan: büyük, yavaş, okunur hareket** (`sahne-oyun.js` `huzmeKur`, `canKur`, `ruhAlayi`, `lavFiskir`, `ruzgar`, `zincirAdim`):
+- **Işık huzmeleri:** mağara tavanındaki çatlaklardan dört uzun yumuşak huzme (doku kodla, bir kez: üstte parlak, yere doğru sönen yamuk);
+  yan duvarlarda 17–23 sn'lik yavaş süpürme (±6–10°) ve nefes. Bonusta bonusun rengine döner.
+- **Yemek Zili (Dinner Bell):** boyalı zil (`props/bell.webp`, duvar ayağı `art/build_bell.py` ile kesildi → `props/bell_hang.webp`) sağ üstte
+  tavandan dört halkalık zincirle sarkar, sarkaç gibi sallanır (3,6 sn, boşta ±5,5°); köpeğin havlaması, pati vuruşu, çarpan damgası, büyük
+  kazanç kademeleri, bonus uluması ve rüzgâr onu daha geniş salınıma iter (en çok ±24°, 3,2 sn'de söner); zil zincirinin arkasından gelir
+  (takip hareketi). Yalnız yatayda (karar: ajan: dikeyde logo ekranın üstünü kaplıyor).
+- **Sütun zinciri** (Snooze'un tasmasından sütuna) artık kendiliğinden 5,6 sn'lik yavaş salınımla sallanır; rüzgârda ~2 sn yana kalkar.
+- **6–11 sn'de bir olay** (`E.ortam.yasam`): beş ruhtan oluşan **ruh alayı** mağarayı bir yandan öbürüne geçer (kapının arkasından:
+  iki yanda görünür), **lav fışkırması** kapının solunda ya da sağında yerden ışık sütunu + köz atar, **rüzgâr** zili ve zinciri savurur.
+  Köpek boştayken başlarıyla geçen şeye **bakar** (`bakKoy`).
+- Anlamsız titreşim azaldı: hızlı titreyen iki turkuaz ışık kalktı (yerini huzmeler aldı), köz 6 → 2,5/sn, kül 3 → 1/sn, logo parıltısı
+  1,3–2,9 sn → 4–7 sn. Paralaks, sis, lav ışığı, ruh ışıkları aynen.
+
+**2. Sembol kazanç animasyonları** (`game/anim/araclar/uret-semboller.js`, tanımlar yeniden üretildi; yama kaydı `qa/v040/yama_semboller*.py`):
+her ödeyen sembol eylem anında oyuncuya doğru **öne çıkar** (`$root` ölçek katmanı, sembol başına 1,0–1,17, oturmada hücresine geri
+çekilir) ve kendi işini daha büyük yapar:
+- `10`: iki karakter daha geniş açılıp çarpışır (22 kıvılcım), sonra **birlikte zıplar** ve ezilerek iner; iki ayrı ışık süpürmesi.
+- `J`: daha derin kurulur, daha yükseğe yaylanır, zirvede kanca ucu kırbaçlar (gövde eğimi ≤ 4°), tam harf ışık süpürmesi.
+- `Q`: daha ince sıkışır, delikten ışık patlarken **zıplar**, jöle salınımı büyük, pembe halka + ışık süpürmesi.
+- `K`: daha yükseğe kalkar, daha sert damgalanır (ezilme 0,76). `A`: daha uzun uzar (1,42), tam harf ışık süpürmesi + ışın sütunu.
+- Fener: alev daha derine çöker, daha yükseğe fışkırır (1,95), kafes zıplar ve çınlayarak sallanır (±3,5°). Lir: teller daha sert çekilir,
+  son vuruşta lir zıplar. Kese: daha sert sıkılır, sikkeler %20 daha yükseğe. Miğfer: daha ağır zıplar. WILD: pati yastıkları 1,7'ye
+  basar, kalkan 1,36 vurur. BONUS: biftek daha yükseğe.
+- Klip denetimi ihlal 0 (tek karede sıçrama ≤ %18, yana kaçış ≤ %5, gövde dönmesi ≤ 6°); kazanç benzerliği en çok 0,78 (BONE2–BONE3).
+
+**3. Köpek: ağırlık ve tepki** (`game/anim/araclar/uret-maskot.js`, yama kaydı `qa/v040/yama_maskot.py`): gövde (boyunları ve başları
+taşıyan parça, lentonun arkasında) artık tepkileri taşır; patiler lentoda sabit kalır (kayan ayak yok, ek yeri lentonun arkasında).
+- Boşta: nefeste bütün üst gövde 2,2 px kalkar, 9,6 sn'de ağırlık bir yandan öbürüne geçer (gövde ±1,1°), Snarl ve Chomp'un baş dönüşleri büyük.
+- Spin başı: önce küçük kalkış (öngerilim), sonra ağırlık makaralara doğru düşer ve aşmayla oturur.
+- Küçük kazanç (`bark2`/`bark3`): her havlamada gövde öne itilir, geri oturur. Büyük kazanç (`react_big`): gövde zıplar, dil savrulurken
+  sağa sola sallanır, parmaklar tıkırdar. Bonus tetikleme: çömelir, ulumaya doğru bütün gövde kalkar, sonra çöker.
+- **Yeni `proud` (çarpan artışı):** göstergede çarpan damgalanınca üç baş gururla dikilir: küçük çöküş → gövde kalkar, çeneler yukarı,
+  kulaklar dik, gözler göstergeye, Chomp'un dili dışarıda, kuyruk hızlı.
+
+**4. Ses:** sürekli geniş bantlı döngü yok. `tools/ses-dongu.py` her döngüyü ölçer (düzlük 200 Hz–8 kHz, 4 kHz üstü pay):
+`amb_cave` saf alçak uğultu (merkez 71 Hz, düzlük 0,002, 4 kHz üstü 0); hiçbir döngü kırmızı değil (`qa/ses/dongu.json`). Yeni ses yok.

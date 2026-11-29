@@ -20,3 +20,16 @@
 - Golden Mile kural metni: gizli en üst bonusun gücü öne çıksın: "The hidden top ride: 3 spins, the ball starts at ×2 and grows
   a size on every winning step — the only road where a single run can reach 5,000×." (doğru olduğunu motordan doğrula; değilse sayıyı düzelt).
 - `TASARIM.md`/`NOTLAR.md` v1.1 sayılarına güncellenir (sanat/anim ajanı).
+
+## 29 Kasım 2026 — v1.3.0 hareket düzeltmesi (BG7 ajanı; sahibe soru yok)
+- karar: ajan (arka plan): küçük titreşim yerine kumarhane projektörleri (4 huzme, 9–15 sn'lik yavaş tarama) + 5–9 sn'de bir
+  sahneden geçen büyük yuvarlanan çalı / üçlü yarasa / kayan yıldız + daha geniş paralaks. Gerekçe: temaya ait (çöl kenarında
+  kumarhane şehri), gözle hemen okunur, tahtayla yarışmaz (huzmeler panonun solundaki ve sağındaki gökyüzünde, bulutların arkasında).
+  Arka planı katmanlara kesmek gerekmedi; yeni görsel üretilmedi (0 $).
+- karar: ajan (ses): `amb_desert` ortam döngüsü kapatıldı (enerjinin %99,7'si 4 kHz üstünde: Vampire Teller'deki "sürekli tıslama"
+  riski). Dosya pakette duruyor (kit manifestine elle dokunulmadı), hiçbir kod çalmıyor; `ses-adlar` bunu "pakette ama istenmiyor"
+  diye listeler (uyarı değil).
+- karar: ajan (semboller): her sembolün mevcut hikâyesi korunup güçlendirildi (renkli arka ışık, J/Q/K zıplaması, WILD iniş halkası);
+  bütün sembolü döndürme/sarkaç yasağı ve 6° denetim sınırı korundu (K tekmesi 5,2° → 4,7°).
+- karar: ajan (böcek): kukla yapısı aynı (montaj aynı), yalnız klipler: boşta döngüsü büyüdü, yeni ek oyun `f_bak`, küçük kazançta zıplama.
+  Boyut 104 px aynı (büyütmek kutlamada antenleri ekrandan çıkarıyordu, v1.1 kararı).

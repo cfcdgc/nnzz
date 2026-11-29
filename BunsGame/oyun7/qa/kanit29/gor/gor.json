@@ -1,0 +1,230 @@
+[
+ {
+  "boyut": 1280,
+  "an": "500 ms",
+  "dosya": "1280_500ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 365,
+   "y": 39,
+   "w": 120,
+   "h": 96
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1280,
+  "an": "1000 ms",
+  "dosya": "1280_1000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 366,
+   "y": 35,
+   "w": 121,
+   "h": 100
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1280,
+  "an": "2000 ms",
+  "dosya": "1280_2000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 366,
+   "y": 35,
+   "w": 121,
+   "h": 101
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1280,
+  "an": "3000 ms",
+  "dosya": "1280_3000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 366,
+   "y": 35,
+   "w": 120,
+   "h": 100
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1280,
+  "an": "spin kayip",
+  "dosya": "1280_spin-kayip.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 365,
+   "y": 38,
+   "w": 120,
+   "h": 97
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1280,
+  "an": "spin kazanc",
+  "dosya": "1280_spin-kazanc.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 365,
+   "y": 38,
+   "w": 120,
+   "h": 97
+  },
+  "ekran": [
+   1280,
+   720
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "500 ms",
+  "dosya": "1920_500ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 548,
+   "y": 58,
+   "w": 181,
+   "h": 145
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "1000 ms",
+  "dosya": "1920_1000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 549,
+   "y": 52,
+   "w": 181,
+   "h": 151
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "2000 ms",
+  "dosya": "1920_2000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 549,
+   "y": 52,
+   "w": 181,
+   "h": 151
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "3000 ms",
+  "dosya": "1920_3000ms.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 549,
+   "y": 53,
+   "w": 180,
+   "h": 150
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "spin kayip",
+  "dosya": "1920_spin-kayip.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 548,
+   "y": 57,
+   "w": 180,
+   "h": 146
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ },
+ {
+  "boyut": 1920,
+  "an": "spin kazanc",
+  "dosya": "1920_spin-kazanc.jpg",
+  "durum": "bosta_0",
+  "gorunur": true,
+  "dunyaAlfa": 1,
+  "kutu": {
+   "x": 548,
+   "y": 57,
+   "w": 180,
+   "h": 146
+  },
+  "ekran": [
+   1920,
+   1080
+  ],
+  "mesgul": false
+ }
+]

@@ -138,3 +138,12 @@ sırayla kuyruğa girer (kukla kuyruğu 3; 4+ kemikte sahne bir sonrakini öncek
 - Döngülü durumların olayları her turda yeniden çalışır (`full` horlaması 3,2 sn'de bir, `anticipate` koklaması 1,2 sn'de bir).
 - Sahne öğeleri için ayrı kukla (zincir, ruh ışıkları, lav) bu turda yazılmadı: TASARIM §6d'deki kodla çizilecek ortam öğeleri sahne/efekt işidir.
 - Denenmedi: gerçek oyun içinde (sahne henüz yok), dikey düzen, düşük kare hızı, mobil GPU; sesler kulakla.
+
+## 6. v0.4.0 (29 Kasım 2026)
+
+- **Semboller:** her ödeyen sembolün `win` klibinde `$root` ölçeğine eklenen bir "öne çıkma" katmanı var (`STAGE_LIGHT[id].lift`, 1,0–1,17;
+  eylem anında tepe, oturmada 1'e döner). Harflerde tam harf ışık süpürmesi (`gleam`/`shine1` shimmer parçaları), genlikler büyüdü
+  (TASARIM §13). Yama kaydı `qa/v040/yama_semboller.py`, `yama_semboller2.py` (denetim sınırlarına göre ikinci geçiş).
+- **Maskot:** `bodyMove()` yardımcısı: gövde (boyun ve başların ebeveyni) tepkilerde çöker/kalkar/eğilir, patiler yerinde. Nefes katmanında
+  gövde `y -2.2`. Yeni durum `proud` (1,1 sn, öncelik 1): göstergede çarpan damgalanınca sahne çağırır (`seritOyna`).
+- Denetim: `qa/v040/klip-denetim.txt` (ihlal 0).

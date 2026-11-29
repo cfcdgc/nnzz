@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-28T06:47:06.753Z",
-  "sure": 339,
+  "tarih": "2026-11-29T21:36:21.389Z",
+  "sure": 414,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -75,13 +75,13 @@
  },
  "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
   "pass": true,
-  "note": "  - H1.land: reaches 15.276 % into the neighbour cell |   - H1.win: reaches 12.083 % into the neighbour cell |   - H3.land: reaches 13.444 % into the neighbour cell |   - H3.win: bounding box leans 9.506 % to one side (a part reaches out)"
+  "note": "  - H1.land: reaches 15.276 % into the neighbour cell |   - H1.win: reaches 14.286 % into the neighbour cell |   - H3.land: reaches 13.444 % into the neighbour cell |   - H3.win: bounding box leans 10.651 % to one side (a part reaches out)"
  },
  "kurulum: every engine symbol has a definition": {
   "pass": true,
   "note": "[]"
  },
- "kurulum: every sound the handlers play is in a pack with files (49 names)": {
+ "kurulum: every sound the handlers play is in a pack with files (48 names)": {
   "pass": true,
   "note": "[]"
  },
@@ -231,11 +231,11 @@
  },
  "sayim: big-win card count to $3.445: 2 decimals mid-count, the exact amount at the end": {
   "pass": true,
-  "note": "{\"n\":36,\"kosan\":35,\"bas\":[\"$0.00\",\"$0.30\",\"$0.49\"],\"ara\":[\"$2.78\",\"$2.87\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":28,\"kosan\":27,\"bas\":[\"$0.00\",\"$0.34\",\"$0.62\"],\"ara\":[\"$2.98\",\"$3.07\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: bar WIN count to $3.445: 2 decimals mid-count, every cluster total and the end exact": {
   "pass": true,
-  "note": "{\"n\":53,\"kosan\":46,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.41\",\"$0.61\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":38,\"kosan\":31,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.415\",\"$0.41\"],\"son\":[\"$3.41\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -363,7 +363,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":118,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":134,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -383,7 +383,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":2048,\"kisa\":314,\"slam\":1}"
+  "note": "{\"tam\":2011,\"kisa\":321,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -395,7 +395,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":2067,\"hizli\":460,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":2112,\"hizli\":380,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -443,7 +443,7 @@
  },
  "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.396,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.397,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
  "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -451,7 +451,7 @@
  },
  "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":0.439,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.413,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"alt\":{\"n\":25770,\"oran\":0.44,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.414,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
  "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -459,15 +459,15 @@
  },
  "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":37120,\"oran\":0.546,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.529,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"alt\":{\"n\":37120,\"oran\":0.547,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
  "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":131218,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":129404,\"ornek\":[]}"
  },
  "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.421,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -475,7 +475,7 @@
  },
  "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.425,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -483,15 +483,15 @@
  },
  "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38520,\"oran\":0.568,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38520,\"oran\":0.565,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.539,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":177541,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":176741,\"ornek\":[]}"
  },
  "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":0.431,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.431,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.418,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -499,7 +499,7 @@
  },
  "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.429,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.431,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -507,11 +507,11 @@
  },
  "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15600,\"oran\":0.556,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.556,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.535,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":55847,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":55699,\"ornek\":[]}"
  },
  "kart: no page error": {
   "pass": true,
@@ -579,7 +579,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"clusterWin\":1,\"bite\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"isirik\":1,\"dis\":6,\"akis\":2,\"cene\":0,\"yalama\":2,\"zincir\":2,\"kilit\":[1]}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"clusterWin\":1,\"bite\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"isirik\":1,\"dis\":6,\"akis\":2,\"cene\":0,\"yalama\":2,\"zincir\":2,\"kilit\":[1],\"yarasa\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -647,11 +647,11 @@
  },
  "temizlik: after six rounds: only the ambient dust is alive (no round particle left), awake actors bounded (42 symbols + the chest)": {
   "pass": true,
-  "note": "{\"parcacik\":17,\"etkin\":11,\"uyanik\":43}"
+  "note": "{\"parcacik\":4,\"etkin\":3,\"uyanik\":43}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":19.66,\"fps\":50.9,\"p95\":30.1,\"enKotu\":51.6}"
+  "note": "{\"kare\":600,\"ort\":25.02,\"fps\":40,\"p95\":42.2,\"enKotu\":70.5}"
  },
  "temizlik: no page error": {
   "pass": true,

@@ -2,7 +2,7 @@
  "format":2,
  "pack":"mimic-overbite",
  "brand":"aw",
- "built":"2026-11-26T23:13:41Z",
+ "built":"2026-11-29T20:45:40Z",
  "formats":["webm","mp3"],
  "sampleRate":48000,
  "groups":{"voice":{"cap":1,"fade":0.06}},

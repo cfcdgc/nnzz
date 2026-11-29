@@ -1,0 +1,1414 @@
+{
+ "name": "maskot",
+ "size": [620, 520],
+ "base": [0, 240.0],
+ "fade": 0.16,
+ "initial": "bosta_0",
+ "parts": [
+  {"name": "shadow", "x": -40.0, "y": 238.0, "size": [300, 34], "pivot": [0.5, 0.5], "z": 0, "tex": "m_shadow"},
+  {"name": "legFarU", "x": -28.0, "y": 74.0, "rot": -18, "size": [73, 96], "pivot": [0.74, 0.12], "z": 2, "tex": "m_thigh", "tint": "#9696ac", "arc": [-35, 45]},
+  {"name": "legFarL", "parent": "legFarU", "x": -36.0, "y": 56.0, "rot": 18, "size": [62, 100], "pivot": [0.3, 0.13], "z": 1, "tex": "m_shin", "tint": "#9696ac", "arc": [-45, 75]},
+  {"name": "armFarU", "parent": "torso", "x": 179.16, "y": -81.48, "rot": 20, "size": [94, 56], "pivot": [0.16, 0.6], "z": 4, "tex": "m_uarm", "tint": "#9696ac", "arc": [-150, 60]},
+  {"name": "armFarL", "parent": "armFarU", "x": 68.0, "y": -12.0, "rot": -52, "size": [116, 63], "pivot": [0.12, 0.36], "z": 3, "tex": "m_farm", "tint": "#9696ac", "arc": [-60, 80]},
+  {"name": "handFar", "parent": "armFarL", "x": 92.0, "y": 18.0, "rot": -12, "size": [93, 78], "pivot": [0.12, 0.52], "z": 2, "tex": "m_hand_open", "tint": "#9696ac"},
+  {"name": "handFarFist", "parent": "armFarL", "x": 92, "y": 18, "rot": -12, "size": [69, 60], "pivot": [0.1, 0.5], "z": 2, "tex": "m_hand_fist", "visible": false, "tint": "#9696ac"},
+  {"name": "handFarGun", "parent": "armFarL", "x": 92, "y": 18, "rot": -12, "size": [85, 64], "pivot": [0.12, 0.62], "z": 2, "tex": "m_hand_gun", "visible": false, "tint": "#9696ac"},
+  {"name": "handFarShrug", "parent": "armFarL", "x": 92, "y": 18, "rot": -12, "size": [89, 49], "pivot": [0.1, 0.55], "z": 2, "tex": "m_hand_shrug", "visible": false, "tint": "#9696ac"},
+  {"name": "midFar", "parent": "torso", "x": 73.16, "y": 12.52, "rot": 10, "size": [55, 62], "pivot": [0.2, 0.22], "z": 5, "tex": "m_midleg", "tint": "#9696ac"},
+  {"name": "wingL", "parent": "torso", "x": -22.84, "y": -127.48, "rot": 160, "size": [216, 94], "pivot": [0.04, 0.62], "z": 6, "tex": "m_wing_a", "hide": true, "aux": true},
+  {"name": "wingB", "parent": "torso", "x": -22.84, "y": -127.48, "rot": 160, "size": [158, 173], "pivot": [0.05, 0.95], "z": 6, "tex": "m_wing_b", "hide": true, "aux": true},
+  {"name": "shellL", "parent": "torso", "x": -2.84, "y": -147.48, "rot": -20, "size": [185, 187], "pivot": [0.22, 0.84], "z": 7, "tex": "m_shell_b", "hide": true, "aux": true},
+  {"name": "torso", "x": -117.16, "y": 73.48, "size": [294, 241], "pivot": [0.36, 0.78], "z": 10, "tex": "m_torso"},
+  {"name": "shellR", "parent": "torso", "x": 17.16, "y": -139.48, "rot": -55, "size": [209, 183], "pivot": [0.53, 0.84], "z": 11, "tex": "m_shell_a", "hide": true, "aux": true},
+  {"name": "legNearU", "x": -120.0, "y": 78.0, "rot": -14, "size": [79, 104], "pivot": [0.74, 0.12], "z": 9, "tex": "m_thigh", "arc": [-35, 45]},
+  {"name": "legNearL", "parent": "legNearU", "x": -40.0, "y": 62.0, "rot": 14, "size": [68, 108], "pivot": [0.3, 0.13], "z": 8, "tex": "m_shin", "arc": [-45, 75]},
+  {"name": "midNear", "parent": "torso", "x": 53.16, "y": 20.52, "size": [60, 68], "pivot": [0.2, 0.22], "z": 12, "tex": "m_midleg"},
+  {"name": "antL", "parent": "head", "x": -14.0, "y": -150.0, "rot": -20, "size": [28, 51], "pivot": [0.3, 0.92], "z": 13, "tex": "m_antenna", "arc": [-32, 32], "spring": {"stiffness": 95, "damping": 5, "gain": 1.25, "max": 30}, "dir": -90, "len": 51},
+  {"name": "antR", "parent": "head", "x": 20.0, "y": -151.0, "rot": 12, "size": [28, 51], "pivot": [0.3, 0.92], "z": 13, "tex": "m_antenna", "arc": [-32, 32], "spring": {"stiffness": 80, "damping": 4.6, "gain": 1.25, "max": 30}, "dir": -90, "len": 51},
+  {"name": "chain", "parent": "torso", "x": 159.16, "y": -121.48, "rot": -6, "size": [151, 121], "pivot": [0.5, 0.06], "z": 14, "tex": "m_chain", "arc": [-16, 16], "spring": {"stiffness": 60, "damping": 5, "gain": 0.8, "max": 14}, "dir": 90, "len": 151},
+  {"name": "head", "parent": "torso", "x": 163.16, "y": -95.48, "rot": 4, "size": [196, 207], "pivot": [0.5, 0.86], "z": 16, "tex": "m_head", "arc": [-12, 14]},
+  {"name": "medal", "parent": "chain", "x": 0.0, "y": 104.0, "rot": 6, "size": [54, 67], "pivot": [0.5, 0.09], "z": 15, "tex": "m_medal", "arc": [-26, 26], "spring": {"stiffness": 75, "damping": 3.6, "gain": 1.1, "max": 24}, "dir": 90, "len": 67},
+  {"name": "eyes", "parent": "head", "x": 8, "y": -82, "size": [94, 60], "pivot": [0.5, 0.5], "z": 17, "tex": "m_eyes_normal", "hide": true},
+  {"name": "eyesCool", "parent": "head", "x": 8, "y": -82, "size": [101, 57], "pivot": [0.5, 0.5], "z": 17, "tex": "m_eyes_cool", "hide": true},
+  {"name": "eyesWide", "parent": "head", "x": 8, "y": -82, "size": [86, 63], "pivot": [0.5, 0.5], "z": 17, "tex": "m_eyes_wide", "hide": true},
+  {"name": "eyesWink", "parent": "head", "x": 8, "y": -82, "size": [91, 61], "pivot": [0.5, 0.5], "z": 17, "tex": "m_eyes_wink", "hide": true},
+  {"name": "mouth", "parent": "head", "x": 12.0, "y": -30.0, "size": [100, 45], "pivot": [0.5, 0.5], "z": 17, "tex": "m_mouth_grin"},
+  {"name": "mouthLaugh", "parent": "head", "x": 12, "y": -30, "rot": 0, "size": [93, 60], "pivot": [0.5, 0.5], "z": 17, "tex": "m_mouth_laugh", "visible": false},
+  {"name": "mouthO", "parent": "head", "x": 12, "y": -30, "rot": 0, "size": [36, 42], "pivot": [0.5, 0.5], "z": 17, "tex": "m_mouth_o", "visible": false},
+  {"name": "mouthGrit", "parent": "head", "x": 12, "y": -30, "rot": 0, "size": [81, 42], "pivot": [0.5, 0.5], "z": 17, "tex": "m_mouth_grit", "visible": false},
+  {"name": "glasses", "parent": "head", "x": 8.0, "y": -84.0, "size": [185, 72], "pivot": [0.5, 0.5], "z": 19, "tex": "m_glasses"},
+  {"name": "gshine", "type": "shimmer", "parent": "glasses", "over": "glasses", "x": 0, "y": 0, "rot": 22, "size": [34, 130], "z": 19.5},
+  {"name": "pirilti", "parent": "head", "x": 38, "y": -30, "size": [30, 32], "z": 21, "tex": "sparkle", "aux": true, "hide": true, "blend": "add"},
+  {"name": "browL", "parent": "head", "x": -32.0, "y": -119.0, "size": [53, 37], "pivot": [0.5, 0.5], "z": 20, "tex": "m_browsL"},
+  {"name": "browR", "parent": "head", "x": 46.0, "y": -119.0, "size": [49, 40], "pivot": [0.5, 0.5], "z": 20, "tex": "m_browsR"},
+  {"name": "armNearU", "parent": "torso", "x": 89.16, "y": -67.48, "rot": 38, "size": [106, 63], "pivot": [0.16, 0.6], "z": 23, "tex": "m_uarm", "arc": [-22, 60]},
+  {"name": "armNearL", "parent": "armNearU", "x": 76.0, "y": -14.0, "rot": -70, "size": [129, 71], "pivot": [0.12, 0.36], "z": 22, "tex": "m_farm", "arc": [-40, 80]},
+  {"name": "handNear", "parent": "armNearL", "x": 104.0, "y": 20.0, "rot": -8, "size": [105, 88], "pivot": [0.12, 0.52], "z": 21, "tex": "m_hand_open"},
+  {"name": "handNearFist", "parent": "armNearL", "x": 104, "y": 20, "rot": -8, "size": [78, 68], "pivot": [0.1, 0.5], "z": 21, "tex": "m_hand_fist", "visible": false},
+  {"name": "handNearPoint", "parent": "armNearL", "x": 104, "y": 20, "rot": -8, "size": [106, 63], "pivot": [0.1, 0.55], "z": 21, "tex": "m_hand_point", "visible": false},
+  {"name": "handNearPush", "parent": "armNearL", "x": 104, "y": 20, "rot": -60, "size": [54, 83], "pivot": [0.5, 0.93], "z": 21, "tex": "m_hand_push", "visible": false},
+  {"name": "handNearGun", "parent": "armNearL", "x": 104, "y": 20, "rot": -8, "size": [96, 72], "pivot": [0.12, 0.62], "z": 21, "tex": "m_hand_gun", "visible": false},
+  {"name": "handNearShrug", "parent": "armNearL", "x": 104, "y": 20, "rot": -8, "size": [101, 55], "pivot": [0.1, 0.55], "z": 21, "tex": "m_hand_shrug", "visible": false},
+  {"name": "sweat", "parent": "head", "x": -70.0, "y": -120.0, "rot": -20, "size": [33, 52], "pivot": [0.5, 0.1], "z": 24, "tex": "m_sweat", "hide": true, "aux": true}
+ ],
+ "layers": {
+  "breath": {"period": 3.2, "parts": {"torso": {"sy": 0.014}, "head": {"y": -1.6, "lag": 0.12}, "armNearU": {"rot": 0.8, "lag": 0.1}, "armFarU": {"rot": 0.8, "lag": 0.14}}},
+  "blink": {"every": [2.4, 5], "dur": 0.16, "double": 0.2, "parts": {"eyes": {"sy": -0.9}, "eyesWide": {"sy": -0.9}, "eyesCool": {"sy": -0.9}}},
+  "look": {"origin": "head", "range": 520, "speed": 6, "wander": {"every": [3, 7], "amount": 0.9, "hold": [0.8, 2.0]}, "parts": {"head": {"rot": 3.5}, "glasses": {"x": 2.5, "y": 1.5}, "eyes": {"x": 4, "y": 3}, "eyesWide": {"x": 4, "y": 3}, "eyesCool": {"x": 4, "y": 3}, "browL": {"y": -2}, "browR": {"y": 2}, "antL": {"rot": 5}, "antR": {"rot": 5}}}
+ },
+ "states": {
+  "bosta_0": {"fidgets": [{"clip": "f_gozluk", "every": [5, 9]}, {"clip": "f_anten"}, {"clip": "f_madalya"}]},
+  "bosta_1": {"fidgets": [{"clip": "f_gozluk", "every": [5, 9]}, {"clip": "f_anten"}, {"clip": "f_madalya"}]},
+  "bosta_2": {"fidgets": [{"clip": "f_gozluk", "every": [5, 9]}, {"clip": "f_anten"}, {"clip": "f_madalya"}]},
+  "spin_0": {"next": "bosta_0"},
+  "spin_1": {"next": "bosta_1"},
+  "spin_2": {"next": "bosta_2"},
+  "yakala_0": {"next": "bosta_0"},
+  "yakala_1": {"next": "bosta_1"},
+  "yakala_2": {"next": "bosta_2"},
+  "buyu_0": {"next": "bosta_0"},
+  "buyu_1": {"next": "bosta_1"},
+  "buyu_2": {"next": "bosta_2"},
+  "gec_1": {"next": "bosta_1"},
+  "gec_2": {"next": "bosta_2"},
+  "it_0": {"next": "bosta_0"},
+  "it_1": {"next": "bosta_1"},
+  "it_2": {"next": "bosta_2"},
+  "kayip_0": {"next": "bosta_0"},
+  "kayip_1": {"next": "bosta_1"},
+  "kayip_2": {"next": "bosta_2"},
+  "kayip_b_0": {"next": "bosta_0"},
+  "kayip_b_1": {"next": "bosta_1"},
+  "kayip_b_2": {"next": "bosta_2"},
+  "bekle_0": {"priority": 1, "loop": true},
+  "bekle_1": {"priority": 1, "loop": true},
+  "bekle_2": {"priority": 1, "loop": true},
+  "kazanc_0": {"next": "bosta_0"},
+  "kazanc_1": {"next": "bosta_1"},
+  "kazanc_2": {"next": "bosta_2"},
+  "buyuk_0": {"priority": 2, "next": "bosta_0"},
+  "buyuk_1": {"priority": 2, "next": "bosta_1"},
+  "buyuk_2": {"priority": 2, "next": "bosta_2"},
+  "bonus_0": {"priority": 3, "next": "bosta_0"},
+  "bonus_1": {"priority": 3, "next": "bosta_1"},
+  "bonus_2": {"priority": 3, "next": "bosta_2"},
+  "gece_0": {"loop": true},
+  "gece_1": {"loop": true},
+  "gece_2": {"loop": true},
+  "suite_0": {"loop": true},
+  "suite_1": {"loop": true},
+  "suite_2": {"loop": true},
+  "altin_0": {"loop": true},
+  "altin_1": {"loop": true},
+  "altin_2": {"loop": true},
+  "yenile_0": {"next": "bosta_0", "priority": 1},
+  "yenile_1": {"next": "bosta_0", "priority": 1},
+  "yenile_2": {"next": "bosta_0", "priority": 1},
+  "dokun_0": {"next": "bosta_0"},
+  "dokun_1": {"next": "bosta_1"},
+  "dokun_2": {"next": "bosta_2"},
+  "iterek_0": {"loop": true, "next": "bosta_0"},
+  "iterek_1": {"loop": true, "next": "bosta_1"},
+  "iterek_2": {"loop": true, "next": "bosta_2"}
+ },
+ "clips": {
+  "bosta_0": {
+   "dur": 8.0,
+   "loop": true,
+   "tracks": {
+    "head": {"rot": {"layers": [[[0.0, 0], [1.2, 2.5], [2.6, -2], [4.0, 1.5], [5.6, -1.2], [8.0, 0]], [[0, -7]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [2.0, 0.9], [4.0, -0.6], [6.0, 0.7], [8.0, 0]], [[0, 13]]]}},
+    "handFar": {"rot": [[0.0, 0], [3.0, 0], [3.1, -11, "out"], [3.22, 0, "quadIn"], [3.34, -11, "out"], [3.46, 0, "quadIn"], [3.58, -8, "out"], [3.72, 0, "quadIn"], [8.0, 0]]},
+    "handNear": {"rot": [[0.0, 0], [1.0, 3], [2.0, 0], [6.2, 0], [6.5, -8, "out"], [6.9, 0], [8.0, 0]]},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [2.0, 2], [4.0, 0], [6.0, -2], [8.0, 0]], [[0, 12]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [2.4, -2], [4.8, 1], [8.0, 0]], [[0, 10]]]}},
+    "legNearL": {"rot": [[0.0, 0], [4.6, 0], [4.72, -13, "out"], [4.84, 0, "quadIn"], [5.0, -13, "out"], [5.12, 0, "quadIn"], [5.28, -9, "out"], [5.4, 0, "quadIn"], [8.0, 0]]},
+    "browL": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]},
+    "browR": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 5.7, "dur": 0.5, "peak": 0.75}]
+   ],
+   "events": [
+    [4.84, "fx", "ayak", {"part": "legNearL"}],
+    [5.12, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "bosta_1": {
+   "dur": 8.0,
+   "loop": true,
+   "tracks": {
+    "head": {"rot": {"layers": [[[0.0, 0], [1.2, 2.5], [2.6, -2], [4.0, 1.5], [5.6, -1.2], [8.0, 0]], [[0, -3.5]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [2.0, 0.9], [4.0, -0.6], [6.0, 0.7], [8.0, 0]], [[0, 6.5]]]}},
+    "handFar": {"rot": [[0.0, 0], [3.0, 0], [3.1, -11, "out"], [3.22, 0, "quadIn"], [3.34, -11, "out"], [3.46, 0, "quadIn"], [3.58, -8, "out"], [3.72, 0, "quadIn"], [8.0, 0]]},
+    "handNear": {"rot": [[0.0, 0], [1.0, 3], [2.0, 0], [6.2, 0], [6.5, -8, "out"], [6.9, 0], [8.0, 0]]},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [2.0, 2], [4.0, 0], [6.0, -2], [8.0, 0]], [[0, 5]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [2.4, -2], [4.8, 1], [8.0, 0]], [[0, 4]]]}},
+    "legNearL": {"rot": [[0.0, 0], [4.6, 0], [4.72, -13, "out"], [4.84, 0, "quadIn"], [5.0, -13, "out"], [5.12, 0, "quadIn"], [5.28, -9, "out"], [5.4, 0, "quadIn"], [8.0, 0]]},
+    "browL": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]},
+    "browR": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 5.7, "dur": 0.5, "peak": 0.75}]
+   ],
+   "events": [
+    [4.84, "fx", "ayak", {"part": "legNearL"}],
+    [5.12, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "bosta_2": {
+   "dur": 8.0,
+   "loop": true,
+   "tracks": {
+    "head": {"rot": [[0.0, 0], [1.2, 2.5], [2.6, -2], [4.0, 1.5], [5.6, -1.2], [8.0, 0]]},
+    "torso": {"rot": [[0.0, 0], [2.0, 0.9], [4.0, -0.6], [6.0, 0.7], [8.0, 0]]},
+    "handFar": {"rot": [[0.0, 0], [3.0, 0], [3.1, -11, "out"], [3.22, 0, "quadIn"], [3.34, -11, "out"], [3.46, 0, "quadIn"], [3.58, -8, "out"], [3.72, 0, "quadIn"], [8.0, 0]]},
+    "handNear": {"rot": [[0.0, 0], [1.0, 3], [2.0, 0], [6.2, 0], [6.5, -8, "out"], [6.9, 0], [8.0, 0]]},
+    "armNearL": {"rot": [[0.0, 0], [2.0, 2], [4.0, 0], [6.0, -2], [8.0, 0]]},
+    "armFarL": {"rot": [[0.0, 0], [2.4, -2], [4.8, 1], [8.0, 0]]},
+    "legNearL": {"rot": [[0.0, 0], [4.6, 0], [4.72, -13, "out"], [4.84, 0, "quadIn"], [5.0, -13, "out"], [5.12, 0, "quadIn"], [5.28, -9, "out"], [5.4, 0, "quadIn"], [8.0, 0]]},
+    "browL": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]},
+    "browR": {"y": [[0.0, 0], [6.9, 0], [7.05, -5, "out"], [7.4, -5], [7.55, 0], [8.0, 0]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 5.7, "dur": 0.5, "peak": 0.75}]
+   ],
+   "events": [
+    [4.84, "fx", "ayak", {"part": "legNearL"}],
+    [5.12, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "f_gozluk": {
+   "dur": 0.7,
+   "tracks": {
+    "glasses": {"y": [[0.0, 0], [0.15, -6, "out"], [0.45, -5], [0.6, 1, "quadIn"], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.15, -4], [0.5, -3], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.15, -4], [0.5, -3], [0.7, 0]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.12, "dur": 0.42, "peak": 0.85}]
+   ],
+   "events": [
+    [0.1, "sfx", "bug_chirp"]
+   ]
+  },
+  "f_anten": {
+   "dur": 0.5,
+   "tracks": {
+    "antL": {"rot": [[0.0, 0], [0.08, -20, "out"], [0.2, 8], [0.34, -3], [0.5, 0]]},
+    "antR": {"rot": [[0.06, 0], [0.16, 14, "out"], [0.3, -6], [0.5, 0]]}
+   }
+  },
+  "f_madalya": {
+   "dur": 0.9,
+   "events": [
+    [0.05, "sfx", "bug_chirp"]
+   ],
+   "build": [
+    ["partSwing", {"part": "medal", "at": 0, "dur": 0.9, "angle": 16, "swings": 4, "decay": 0.6}]
+   ]
+  },
+  "spin_0": {
+   "dur": 0.8,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.12, 2], [0.3, -5, "out"], [0.55, -4], [0.8, 0, "inOut"]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, -3], [0.32, 8, "out"], [0.58, 7], [0.8, 0, "inOut"]], [[0, -7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.08, 0], [0.2, -16, "out"], [0.3, 6, "quadIn"], [0.42, -3], [0.56, 0]], [[0, 12]]]}},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.975], [0.3, 1.02, "out"], [0.55, 1.005], [0.8, 1]]},
+    "handNear": {"visible": [[0, true], [0.1, false], [0.62, true]]},
+    "handNearPoint": {"visible": [[0, false], [0.1, true], [0.62, false]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.3, "fx", "parmak", {"part": "handNearPoint"}],
+    [0.3, "sfx", "bug_snap"]
+   ]
+  },
+  "spin_1": {
+   "dur": 0.8,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.12, 2], [0.3, -5, "out"], [0.55, -4], [0.8, 0, "inOut"]], [[0, 6.5]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, -3], [0.32, 8, "out"], [0.58, 7], [0.8, 0, "inOut"]], [[0, -3.5]]]}},
+    "armNearL": {"rot": {"layers": [[[0.08, 0], [0.2, -16, "out"], [0.3, 6, "quadIn"], [0.42, -3], [0.56, 0]], [[0, 5]]]}},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.975], [0.3, 1.02, "out"], [0.55, 1.005], [0.8, 1]]},
+    "handNear": {"visible": [[0, true], [0.1, false], [0.62, true]]},
+    "handNearPoint": {"visible": [[0, false], [0.1, true], [0.62, false]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.3, "fx", "parmak", {"part": "handNearPoint"}],
+    [0.3, "sfx", "bug_snap"]
+   ]
+  },
+  "spin_2": {
+   "dur": 0.8,
+   "tracks": {
+    "torso": {"rot": [[0.0, 0], [0.12, 2], [0.3, -5, "out"], [0.55, -4], [0.8, 0, "inOut"]]},
+    "head": {"rot": [[0.0, 0], [0.12, -3], [0.32, 8, "out"], [0.58, 7], [0.8, 0, "inOut"]]},
+    "armNearL": {"rot": [[0.08, 0], [0.2, -16, "out"], [0.3, 6, "quadIn"], [0.42, -3], [0.56, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.975], [0.3, 1.02, "out"], [0.55, 1.005], [0.8, 1]]},
+    "handNear": {"visible": [[0, true], [0.1, false], [0.62, true]]},
+    "handNearPoint": {"visible": [[0, false], [0.1, true], [0.62, false]]}
+   },
+   "events": [
+    [0.3, "fx", "parmak", {"part": "handNearPoint"}],
+    [0.3, "sfx", "bug_snap"]
+   ]
+  },
+  "yakala_0": {
+   "dur": 0.5,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.08, 0.965, "out"], [0.22, 1.015], [0.36, 1]], "sx": [[0.0, 1], [0.08, 1.02, "out"], [0.22, 0.99], [0.36, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.08, -3, "out"], [0.24, 1.2], [0.42, 0]], [[0, 13]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]], [[0, 12]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]], [[0, 10]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.1, 4, "out"], [0.3, -1], [0.46, 0]], [[0, -7]]]}},
+    "mouth": {"visible": [[0, true], [0.02, false], [0.38, true]]},
+    "mouthO": {"visible": [[0, false], [0.02, true], [0.38, false]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   }
+  },
+  "yakala_1": {
+   "dur": 0.5,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.08, 0.965, "out"], [0.22, 1.015], [0.36, 1]], "sx": [[0.0, 1], [0.08, 1.02, "out"], [0.22, 0.99], [0.36, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.08, -3, "out"], [0.24, 1.2], [0.42, 0]], [[0, 6.5]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]], [[0, 5]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]], [[0, 4]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.1, 4, "out"], [0.3, -1], [0.46, 0]], [[0, -3.5]]]}},
+    "mouth": {"visible": [[0, true], [0.02, false], [0.38, true]]},
+    "mouthO": {"visible": [[0, false], [0.02, true], [0.38, false]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   }
+  },
+  "yakala_2": {
+   "dur": 0.5,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.08, 0.965, "out"], [0.22, 1.015], [0.36, 1]], "sx": [[0.0, 1], [0.08, 1.02, "out"], [0.22, 0.99], [0.36, 1]]},
+    "torso": {"rot": [[0.0, 0], [0.08, -3, "out"], [0.24, 1.2], [0.42, 0]]},
+    "armNearL": {"rot": [[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]]},
+    "armFarL": {"rot": [[0.0, 0], [0.08, 8, "out"], [0.24, -2.5], [0.42, 0]]},
+    "head": {"rot": [[0.0, 0], [0.1, 4, "out"], [0.3, -1], [0.46, 0]]},
+    "mouth": {"visible": [[0, true], [0.02, false], [0.38, true]]},
+    "mouthO": {"visible": [[0, false], [0.02, true], [0.38, false]]}
+   }
+  },
+  "buyu_0": {
+   "dur": 0.72,
+   "tracks": {
+    "torso": {"x": [[0.0, 0], [0.12, -13, "out"], [0.5, -10], [0.7, 0, "inOut"]], "rot": {"layers": [[[0.0, 0], [0.12, -7, "out"], [0.34, -5], [0.56, 2.5], [0.7, 0]], [[0, 13]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 13]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 15]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, 5, "out"], [0.5, 3], [0.7, 0]], [[0, -7]]]}},
+    "legNearL": {"rot": [[0.04, 0], [0.16, 7, "out"], [0.56, 5], [0.7, 0]]},
+    "legFarL": {"rot": [[0.04, 0], [0.16, -6, "out"], [0.56, -4], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "sweat": {"alpha": [[0.1, 0], [0.18, 1, "out"], [0.5, 1], [0.62, 0]], "y": [[0.1, -4], [0.62, 16, "quadIn"]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [0.6, true]]},
+    "mouthGrit": {"visible": [[0, false], [0.04, true], [0.6, false]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armNearL": {"rot": [[0, 12]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.06, "sfx", "bug_effort"]
+   ]
+  },
+  "buyu_1": {
+   "dur": 0.72,
+   "tracks": {
+    "torso": {"x": [[0.0, 0], [0.12, -13, "out"], [0.5, -10], [0.7, 0, "inOut"]], "rot": {"layers": [[[0.0, 0], [0.12, -7, "out"], [0.34, -5], [0.56, 2.5], [0.7, 0]], [[0, 6.5]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 7]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 8]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, 5, "out"], [0.5, 3], [0.7, 0]], [[0, -3.5]]]}},
+    "legNearL": {"rot": [[0.04, 0], [0.16, 7, "out"], [0.56, 5], [0.7, 0]]},
+    "legFarL": {"rot": [[0.04, 0], [0.16, -6, "out"], [0.56, -4], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "sweat": {"alpha": [[0.1, 0], [0.18, 1, "out"], [0.5, 1], [0.62, 0]], "y": [[0.1, -4], [0.62, 16, "quadIn"]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [0.6, true]]},
+    "mouthGrit": {"visible": [[0, false], [0.04, true], [0.6, false]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armNearL": {"rot": [[0, 5]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.06, "sfx", "bug_effort"]
+   ]
+  },
+  "buyu_2": {
+   "dur": 0.72,
+   "tracks": {
+    "torso": {"x": [[0.0, 0], [0.12, -13, "out"], [0.5, -10], [0.7, 0, "inOut"]], "rot": [[0.0, 0], [0.12, -7, "out"], [0.34, -5], [0.56, 2.5], [0.7, 0]]},
+    "armNearU": {"rot": [[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]]},
+    "armFarU": {"rot": [[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]]},
+    "head": {"rot": [[0.0, 0], [0.12, 5, "out"], [0.5, 3], [0.7, 0]]},
+    "legNearL": {"rot": [[0.04, 0], [0.16, 7, "out"], [0.56, 5], [0.7, 0]]},
+    "legFarL": {"rot": [[0.04, 0], [0.16, -6, "out"], [0.56, -4], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "sweat": {"alpha": [[0.1, 0], [0.18, 1, "out"], [0.5, 1], [0.62, 0]], "y": [[0.1, -4], [0.62, 16, "quadIn"]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [0.6, true]]},
+    "mouthGrit": {"visible": [[0, false], [0.04, true], [0.6, false]]}
+   },
+   "events": [
+    [0.06, "sfx", "bug_effort"]
+   ]
+  },
+  "gec_1": {
+   "dur": 0.8,
+   "tracks": {
+    "torso": {"x": [[0.0, 0], [0.12, -13, "out"], [0.5, -10], [0.7, 0, "inOut"]], "rot": {"layers": [[[0.0, 0], [0.12, -7, "out"], [0.34, -5], [0.56, 2.5], [0.7, 0]], [[0, 13], [0.1, 13], [0.5, 6.5, "inOut"]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 13], [0.1, 13], [0.5, 7, "inOut"]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 15], [0.1, 15], [0.5, 8, "inOut"]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, 5, "out"], [0.5, 3], [0.7, 0]], [[0, -7], [0.1, -7], [0.5, -3.5, "inOut"]]]}},
+    "legNearL": {"rot": [[0.04, 0], [0.16, 7, "out"], [0.56, 5], [0.7, 0]]},
+    "legFarL": {"rot": [[0.04, 0], [0.16, -6, "out"], [0.56, -4], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "sweat": {"alpha": [[0.1, 0], [0.18, 1, "out"], [0.5, 1], [0.62, 0]], "y": [[0.1, -4], [0.62, 16, "quadIn"]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [0.6, true]]},
+    "mouthGrit": {"visible": [[0, false], [0.04, true], [0.6, false]]},
+    "armFarL": {"rot": [[0, 10], [0.1, 10], [0.5, 4, "inOut"]]},
+    "armNearL": {"rot": [[0, 12], [0.1, 12], [0.5, 5, "inOut"]]},
+    "chain": {"rot": [[0, -6], [0.1, -6], [0.5, -3, "inOut"]]}
+   },
+   "events": [
+    [0.06, "sfx", "bug_effort"]
+   ]
+  },
+  "gec_2": {
+   "dur": 0.8,
+   "tracks": {
+    "torso": {"x": [[0.0, 0], [0.12, -13, "out"], [0.5, -10], [0.7, 0, "inOut"]], "rot": {"layers": [[[0.0, 0], [0.12, -7, "out"], [0.34, -5], [0.56, 2.5], [0.7, 0]], [[0, 6.5], [0.1, 6.5], [0.5, 0, "inOut"]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 7], [0.1, 7], [0.5, 0, "inOut"]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.12, -8, "out"], [0.5, -6], [0.7, 0, "inOut"]], [[0, 8], [0.1, 8], [0.5, 0, "inOut"]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, 5, "out"], [0.5, 3], [0.7, 0]], [[0, -3.5], [0.1, -3.5], [0.5, 0, "inOut"]]]}},
+    "legNearL": {"rot": [[0.04, 0], [0.16, 7, "out"], [0.56, 5], [0.7, 0]]},
+    "legFarL": {"rot": [[0.04, 0], [0.16, -6, "out"], [0.56, -4], [0.7, 0]]},
+    "browL": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "browR": {"y": [[0.0, 0], [0.12, -5, "out"], [0.5, -4], [0.7, 0]]},
+    "sweat": {"alpha": [[0.1, 0], [0.18, 1, "out"], [0.5, 1], [0.62, 0]], "y": [[0.1, -4], [0.62, 16, "quadIn"]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [0.6, true]]},
+    "mouthGrit": {"visible": [[0, false], [0.04, true], [0.6, false]]},
+    "armFarL": {"rot": [[0, 4], [0.1, 4], [0.5, 0, "inOut"]]},
+    "armNearL": {"rot": [[0, 5], [0.1, 5], [0.5, 0, "inOut"]]},
+    "chain": {"rot": [[0, -3], [0.1, -3], [0.5, 0, "inOut"]]}
+   },
+   "events": [
+    [0.06, "sfx", "bug_effort"]
+   ]
+  },
+  "it_0": {
+   "dur": 1.1,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.2, -9, "sine"], [0.34, 9, "quadIn"], [0.42, 7, "out"], [0.74, 6], [1.05, 0, "inOut"]], [[0, 13]]]}, "x": [[0.0, 0], [0.2, -6], [0.34, 7, "quadIn"], [0.74, 5], [1.05, 0, "inOut"]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.2, 10], [0.34, -14, "quadIn"], [0.74, -11], [1.05, 0, "inOut"]], [[0, 13]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.2, -18], [0.34, 26, "quadIn"], [0.42, 22, "out"], [0.62, 22], [0.74, -10, "out"], [0.9, -6], [1.05, 0]], [[0, 12]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.2, 10], [0.34, -10, "quadIn"], [0.74, -8], [1.05, 0, "inOut"]], [[0, 15]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.2, -16], [0.34, 24, "quadIn"], [0.74, 20], [1.05, 0, "inOut"]], [[0, 10]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, 6], [0.36, -5, "out"], [0.74, -4], [1.05, 0]], [[0, -7]]]}},
+    "legNearL": {"rot": [[0.1, 0], [0.22, 9], [0.36, -8, "out"], [0.8, -5], [1.05, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.2, 0.95], [0.36, 1.03, "out"], [0.56, 1.0], [1.05, 1]]},
+    "handNear": {"visible": [[0, true], [0.14, false], [0.96, true]]},
+    "handNearPush": {"visible": [[0, false], [0.14, true], [0.62, false]]},
+    "handNearFist": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouthGrit": {"visible": [[0, false], [0.1, true], [0.44, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouth": {"visible": [[0, true], [0.1, false], [0.44, true], [0.62, false], [0.96, true]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.26, "sfx", "bug_effort"],
+    [0.34, "fx", "top_git", {"not": "contact: the scene starts the ball rolling (top: git, then don)"}],
+    [0.62, "fx", "yumruk"]
+   ]
+  },
+  "it_1": {
+   "dur": 1.1,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.2, -9, "sine"], [0.34, 9, "quadIn"], [0.42, 7, "out"], [0.74, 6], [1.05, 0, "inOut"]], [[0, 6.5]]]}, "x": [[0.0, 0], [0.2, -6], [0.34, 7, "quadIn"], [0.74, 5], [1.05, 0, "inOut"]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.2, 10], [0.34, -14, "quadIn"], [0.74, -11], [1.05, 0, "inOut"]], [[0, 7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.2, -18], [0.34, 26, "quadIn"], [0.42, 22, "out"], [0.62, 22], [0.74, -10, "out"], [0.9, -6], [1.05, 0]], [[0, 5]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.2, 10], [0.34, -10, "quadIn"], [0.74, -8], [1.05, 0, "inOut"]], [[0, 8]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.2, -16], [0.34, 24, "quadIn"], [0.74, 20], [1.05, 0, "inOut"]], [[0, 4]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, 6], [0.36, -5, "out"], [0.74, -4], [1.05, 0]], [[0, -3.5]]]}},
+    "legNearL": {"rot": [[0.1, 0], [0.22, 9], [0.36, -8, "out"], [0.8, -5], [1.05, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.2, 0.95], [0.36, 1.03, "out"], [0.56, 1.0], [1.05, 1]]},
+    "handNear": {"visible": [[0, true], [0.14, false], [0.96, true]]},
+    "handNearPush": {"visible": [[0, false], [0.14, true], [0.62, false]]},
+    "handNearFist": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouthGrit": {"visible": [[0, false], [0.1, true], [0.44, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouth": {"visible": [[0, true], [0.1, false], [0.44, true], [0.62, false], [0.96, true]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.26, "sfx", "bug_effort"],
+    [0.34, "fx", "top_git", {"not": "contact: the scene starts the ball rolling (top: git, then don)"}],
+    [0.62, "fx", "yumruk"]
+   ]
+  },
+  "it_2": {
+   "dur": 1.1,
+   "tracks": {
+    "torso": {"rot": [[0.0, 0], [0.2, -9, "sine"], [0.34, 9, "quadIn"], [0.42, 7, "out"], [0.74, 6], [1.05, 0, "inOut"]], "x": [[0.0, 0], [0.2, -6], [0.34, 7, "quadIn"], [0.74, 5], [1.05, 0, "inOut"]]},
+    "armNearU": {"rot": [[0.0, 0], [0.2, 10], [0.34, -14, "quadIn"], [0.74, -11], [1.05, 0, "inOut"]]},
+    "armNearL": {"rot": [[0.0, 0], [0.2, -18], [0.34, 26, "quadIn"], [0.42, 22, "out"], [0.62, 22], [0.74, -10, "out"], [0.9, -6], [1.05, 0]]},
+    "armFarU": {"rot": [[0.0, 0], [0.2, 10], [0.34, -10, "quadIn"], [0.74, -8], [1.05, 0, "inOut"]]},
+    "armFarL": {"rot": [[0.0, 0], [0.2, -16], [0.34, 24, "quadIn"], [0.74, 20], [1.05, 0, "inOut"]]},
+    "head": {"rot": [[0.0, 0], [0.2, 6], [0.36, -5, "out"], [0.74, -4], [1.05, 0]]},
+    "legNearL": {"rot": [[0.1, 0], [0.22, 9], [0.36, -8, "out"], [0.8, -5], [1.05, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.2, 0.95], [0.36, 1.03, "out"], [0.56, 1.0], [1.05, 1]]},
+    "handNear": {"visible": [[0, true], [0.14, false], [0.96, true]]},
+    "handNearPush": {"visible": [[0, false], [0.14, true], [0.62, false]]},
+    "handNearFist": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouthGrit": {"visible": [[0, false], [0.1, true], [0.44, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.62, true], [0.96, false]]},
+    "mouth": {"visible": [[0, true], [0.1, false], [0.44, true], [0.62, false], [0.96, true]]}
+   },
+   "events": [
+    [0.26, "sfx", "bug_effort"],
+    [0.34, "fx", "top_git", {"not": "contact: the scene starts the ball rolling (top: git, then don)"}],
+    [0.62, "fx", "yumruk"]
+   ]
+  },
+  "kayip_0": {
+   "dur": 1.2,
+   "tracks": {
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.28, 12, "out"], [0.9, 11], [1.2, 0, "inOut"]], [[0, 13]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.28, -14, "out"], [0.5, -10], [0.9, -12], [1.2, 0, "inOut"]], [[0, 12]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.28, 16, "out"], [0.9, 15], [1.2, 0, "inOut"]], [[0, 15]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.28, -18, "out"], [0.5, -14], [0.9, -16], [1.2, 0, "inOut"]], [[0, 10]]]}},
+    "torso": {"sy": [[0.0, 1], [0.28, 1.035, "out"], [0.5, 1.02], [0.9, 1.025], [1.06, 0.985], [1.2, 1]], "rot": {"layers": [[[0.0, 0], [0.28, -3.5, "out"], [0.9, -3], [1.2, 0]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.14, 3], [0.32, -7, "out"], [0.6, -5], [0.9, -6], [1.2, 0]], [[0, -7]]]}},
+    "browL": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "browR": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "handNear": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handNearShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "handFar": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handFarShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [0.92, true]]},
+    "mouthO": {"visible": [[0, false], [0.26, true], [0.92, false]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.3, "sfx", "bug_shrug"],
+    [0.3, "fx", "top_geri", {"not": "the ball slips back a little (top: geri)"}]
+   ]
+  },
+  "kayip_1": {
+   "dur": 1.2,
+   "tracks": {
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.28, 12, "out"], [0.9, 11], [1.2, 0, "inOut"]], [[0, 7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.28, -14, "out"], [0.5, -10], [0.9, -12], [1.2, 0, "inOut"]], [[0, 5]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.28, 16, "out"], [0.9, 15], [1.2, 0, "inOut"]], [[0, 8]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.28, -18, "out"], [0.5, -14], [0.9, -16], [1.2, 0, "inOut"]], [[0, 4]]]}},
+    "torso": {"sy": [[0.0, 1], [0.28, 1.035, "out"], [0.5, 1.02], [0.9, 1.025], [1.06, 0.985], [1.2, 1]], "rot": {"layers": [[[0.0, 0], [0.28, -3.5, "out"], [0.9, -3], [1.2, 0]], [[0, 6.5]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.14, 3], [0.32, -7, "out"], [0.6, -5], [0.9, -6], [1.2, 0]], [[0, -3.5]]]}},
+    "browL": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "browR": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "handNear": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handNearShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "handFar": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handFarShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [0.92, true]]},
+    "mouthO": {"visible": [[0, false], [0.26, true], [0.92, false]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.3, "sfx", "bug_shrug"],
+    [0.3, "fx", "top_geri", {"not": "the ball slips back a little (top: geri)"}]
+   ]
+  },
+  "kayip_2": {
+   "dur": 1.2,
+   "tracks": {
+    "armNearU": {"rot": [[0.0, 0], [0.28, 12, "out"], [0.9, 11], [1.2, 0, "inOut"]]},
+    "armNearL": {"rot": [[0.0, 0], [0.28, -14, "out"], [0.5, -10], [0.9, -12], [1.2, 0, "inOut"]]},
+    "armFarU": {"rot": [[0.0, 0], [0.28, 16, "out"], [0.9, 15], [1.2, 0, "inOut"]]},
+    "armFarL": {"rot": [[0.0, 0], [0.28, -18, "out"], [0.5, -14], [0.9, -16], [1.2, 0, "inOut"]]},
+    "torso": {"sy": [[0.0, 1], [0.28, 1.035, "out"], [0.5, 1.02], [0.9, 1.025], [1.06, 0.985], [1.2, 1]], "rot": [[0.0, 0], [0.28, -3.5, "out"], [0.9, -3], [1.2, 0]]},
+    "head": {"rot": [[0.0, 0], [0.14, 3], [0.32, -7, "out"], [0.6, -5], [0.9, -6], [1.2, 0]]},
+    "browL": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "browR": {"y": [[0.0, 0], [0.28, -7, "out"], [0.9, -6], [1.1, 0]]},
+    "handNear": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handNearShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "handFar": {"visible": [[0, true], [0.2, false], [0.98, true]]},
+    "handFarShrug": {"visible": [[0, false], [0.2, true], [0.98, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [0.92, true]]},
+    "mouthO": {"visible": [[0, false], [0.26, true], [0.92, false]]}
+   },
+   "events": [
+    [0.3, "sfx", "bug_shrug"],
+    [0.3, "fx", "top_geri", {"not": "the ball slips back a little (top: geri)"}]
+   ]
+  },
+  "kayip_b_0": {
+   "dur": 1.1,
+   "tracks": {
+    "legNearU": {"rot": [[0.0, 0], [0.26, 10], [0.4, -22, "out"], [0.62, 0]]},
+    "legNearL": {"rot": [[0.0, 0], [0.26, 26], [0.4, -36, "out"], [0.62, 4], [0.74, 0]]},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.3, 9, "out"], [0.8, 8], [1.1, 0, "inOut"]], [[0, -7]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.3, 3], [0.8, 2.5], [1.1, 0]], [[0, 13]]]}},
+    "$root": {"sy": [[0.0, 1], [0.26, 0.975], [0.42, 1.015, "out"], [0.7, 1]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearL": {"rot": [[0, 12]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.4, "fx", "cakil", {"part": "legNearL", "x": -30, "y": 90}],
+    [0.4, "sfx", "pebble_kick"]
+   ]
+  },
+  "kayip_b_1": {
+   "dur": 1.1,
+   "tracks": {
+    "legNearU": {"rot": [[0.0, 0], [0.26, 10], [0.4, -22, "out"], [0.62, 0]]},
+    "legNearL": {"rot": [[0.0, 0], [0.26, 26], [0.4, -36, "out"], [0.62, 4], [0.74, 0]]},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.3, 9, "out"], [0.8, 8], [1.1, 0, "inOut"]], [[0, -3.5]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.3, 3], [0.8, 2.5], [1.1, 0]], [[0, 6.5]]]}},
+    "$root": {"sy": [[0.0, 1], [0.26, 0.975], [0.42, 1.015, "out"], [0.7, 1]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearL": {"rot": [[0, 5]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.4, "fx", "cakil", {"part": "legNearL", "x": -30, "y": 90}],
+    [0.4, "sfx", "pebble_kick"]
+   ]
+  },
+  "kayip_b_2": {
+   "dur": 1.1,
+   "tracks": {
+    "legNearU": {"rot": [[0.0, 0], [0.26, 10], [0.4, -22, "out"], [0.62, 0]]},
+    "legNearL": {"rot": [[0.0, 0], [0.26, 26], [0.4, -36, "out"], [0.62, 4], [0.74, 0]]},
+    "head": {"rot": [[0.0, 0], [0.3, 9, "out"], [0.8, 8], [1.1, 0, "inOut"]]},
+    "torso": {"rot": [[0.0, 0], [0.3, 3], [0.8, 2.5], [1.1, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.26, 0.975], [0.42, 1.015, "out"], [0.7, 1]]}
+   },
+   "events": [
+    [0.4, "fx", "cakil", {"part": "legNearL", "x": -30, "y": 90}],
+    [0.4, "sfx", "pebble_kick"]
+   ]
+  },
+  "bekle_0": {
+   "dur": 0.6,
+   "loop": true,
+   "fade": 0.24,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 6], [0.15, 6.7], [0.3, 5.6], [0.45, 6.6], [0.6, 6]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, 8], [0.3, 9], [0.6, 8]], [[0, -7]]]}},
+    "glasses": {"y": [[0.0, 13], [0.6, 13]], "rot": [[0.0, 5], [0.6, 5]]},
+    "antL": {"rot": [[0.0, 15], [0.15, 13], [0.3, 16], [0.45, 13], [0.6, 15]]},
+    "antR": {"rot": [[0.0, -9], [0.15, -7], [0.3, -10], [0.45, -7], [0.6, -9]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 8], [0.6, 8]], [[0, 13]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 22], [0.3, 26], [0.6, 22]], [[0, 12]]]}},
+    "$root": {"sy": [[0.0, 0.985], [0.15, 0.99], [0.3, 0.98], [0.45, 0.99], [0.6, 0.985]]},
+    "legNearL": {"rot": [[0.0, 0], [0.1, -8, "out"], [0.2, 0, "quadIn"], [0.4, -8, "out"], [0.5, 0, "quadIn"], [0.6, 0]]},
+    "browL": {"y": [[0.0, -8], [0.6, -8]]},
+    "browR": {"y": [[0.0, -8], [0.6, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.6, 1]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthO": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "chain": {"rot": [[0, -6]]}
+   }
+  },
+  "bekle_1": {
+   "dur": 0.6,
+   "loop": true,
+   "fade": 0.24,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, 6], [0.15, 6.7], [0.3, 5.6], [0.45, 6.6], [0.6, 6]], [[0, 6.5]]]}},
+    "head": {"rot": {"layers": [[[0.0, 8], [0.3, 9], [0.6, 8]], [[0, -3.5]]]}},
+    "glasses": {"y": [[0.0, 13], [0.6, 13]], "rot": [[0.0, 5], [0.6, 5]]},
+    "antL": {"rot": [[0.0, 15], [0.15, 13], [0.3, 16], [0.45, 13], [0.6, 15]]},
+    "antR": {"rot": [[0.0, -9], [0.15, -7], [0.3, -10], [0.45, -7], [0.6, -9]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 8], [0.6, 8]], [[0, 7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 22], [0.3, 26], [0.6, 22]], [[0, 5]]]}},
+    "$root": {"sy": [[0.0, 0.985], [0.15, 0.99], [0.3, 0.98], [0.45, 0.99], [0.6, 0.985]]},
+    "legNearL": {"rot": [[0.0, 0], [0.1, -8, "out"], [0.2, 0, "quadIn"], [0.4, -8, "out"], [0.5, 0, "quadIn"], [0.6, 0]]},
+    "browL": {"y": [[0.0, -8], [0.6, -8]]},
+    "browR": {"y": [[0.0, -8], [0.6, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.6, 1]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthO": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "chain": {"rot": [[0, -3]]}
+   }
+  },
+  "bekle_2": {
+   "dur": 0.6,
+   "loop": true,
+   "fade": 0.24,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "torso": {"rot": [[0.0, 6], [0.15, 6.7], [0.3, 5.6], [0.45, 6.6], [0.6, 6]]},
+    "head": {"rot": [[0.0, 8], [0.3, 9], [0.6, 8]]},
+    "glasses": {"y": [[0.0, 13], [0.6, 13]], "rot": [[0.0, 5], [0.6, 5]]},
+    "antL": {"rot": [[0.0, 15], [0.15, 13], [0.3, 16], [0.45, 13], [0.6, 15]]},
+    "antR": {"rot": [[0.0, -9], [0.15, -7], [0.3, -10], [0.45, -7], [0.6, -9]]},
+    "armNearU": {"rot": [[0.0, 8], [0.6, 8]]},
+    "armNearL": {"rot": [[0.0, 22], [0.3, 26], [0.6, 22]]},
+    "$root": {"sy": [[0.0, 0.985], [0.15, 0.99], [0.3, 0.98], [0.45, 0.99], [0.6, 0.985]]},
+    "legNearL": {"rot": [[0.0, 0], [0.1, -8, "out"], [0.2, 0, "quadIn"], [0.4, -8, "out"], [0.5, 0, "quadIn"], [0.6, 0]]},
+    "browL": {"y": [[0.0, -8], [0.6, -8]]},
+    "browR": {"y": [[0.0, -8], [0.6, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.6, 1]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthO": {"visible": [[0, true]]}
+   }
+  },
+  "kazanc_0": {
+   "dur": 0.95,
+   "tracks": {
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, -4], [0.3, 8, "out"], [0.5, -2], [0.7, 0]], [[0, -7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.14, 12], [0.28, -28, "out"], [0.42, -6], [0.54, -24, "out"], [0.7, -4], [0.9, 0]], [[0, 12]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.14, 5], [0.28, -9, "out"], [0.7, -4], [0.9, 0]], [[0, 13]]]}},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.96], [0.26, 1.03, "out"], [0.4, 0.99], [0.56, 1]], "sx": [[0.0, 1], [0.12, 1.025], [0.26, 0.98, "out"], [0.4, 1.005], [0.56, 1]]},
+    "browL": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "browR": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "handNear": {"visible": [[0, true], [0.08, false], [0.82, true]]},
+    "handNearFist": {"visible": [[0, false], [0.08, true], [0.82, false]]},
+    "mouth": {"visible": [[0, true], [0.14, false], [0.8, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.14, true], [0.8, false]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "chain": {"rot": [[0, -6]]},
+    "torso": {"rot": [[0, 13]]}
+   },
+   "events": [
+    [0.28, "fx", "yumruk"]
+   ]
+  },
+  "kazanc_1": {
+   "dur": 0.95,
+   "tracks": {
+    "head": {"rot": {"layers": [[[0.0, 0], [0.12, -4], [0.3, 8, "out"], [0.5, -2], [0.7, 0]], [[0, -3.5]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.14, 12], [0.28, -28, "out"], [0.42, -6], [0.54, -24, "out"], [0.7, -4], [0.9, 0]], [[0, 5]]]}},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.14, 5], [0.28, -9, "out"], [0.7, -4], [0.9, 0]], [[0, 7]]]}},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.96], [0.26, 1.03, "out"], [0.4, 0.99], [0.56, 1]], "sx": [[0.0, 1], [0.12, 1.025], [0.26, 0.98, "out"], [0.4, 1.005], [0.56, 1]]},
+    "browL": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "browR": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "handNear": {"visible": [[0, true], [0.08, false], [0.82, true]]},
+    "handNearFist": {"visible": [[0, false], [0.08, true], [0.82, false]]},
+    "mouth": {"visible": [[0, true], [0.14, false], [0.8, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.14, true], [0.8, false]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "chain": {"rot": [[0, -3]]},
+    "torso": {"rot": [[0, 6.5]]}
+   },
+   "events": [
+    [0.28, "fx", "yumruk"]
+   ]
+  },
+  "kazanc_2": {
+   "dur": 0.95,
+   "tracks": {
+    "head": {"rot": [[0.0, 0], [0.12, -4], [0.3, 8, "out"], [0.5, -2], [0.7, 0]]},
+    "armNearL": {"rot": [[0.0, 0], [0.14, 12], [0.28, -28, "out"], [0.42, -6], [0.54, -24, "out"], [0.7, -4], [0.9, 0]]},
+    "armNearU": {"rot": [[0.0, 0], [0.14, 5], [0.28, -9, "out"], [0.7, -4], [0.9, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.12, 0.96], [0.26, 1.03, "out"], [0.4, 0.99], [0.56, 1]], "sx": [[0.0, 1], [0.12, 1.025], [0.26, 0.98, "out"], [0.4, 1.005], [0.56, 1]]},
+    "browL": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "browR": {"y": [[0.1, 0], [0.24, -6, "out"], [0.7, -5], [0.86, 0]]},
+    "handNear": {"visible": [[0, true], [0.08, false], [0.82, true]]},
+    "handNearFist": {"visible": [[0, false], [0.08, true], [0.82, false]]},
+    "mouth": {"visible": [[0, true], [0.14, false], [0.8, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.14, true], [0.8, false]]}
+   },
+   "events": [
+    [0.28, "fx", "yumruk"]
+   ]
+  },
+  "buyuk_0": {
+   "dur": 1.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "$root": {"y": [[0.22, 0], [0.42, -12, "quadOut"], [0.62, 0, "quadIn"]], "sy": [[0.0, 1], [0.22, 0.9], [0.33, 1.07, "quadOut"], [0.56, 1.03], [0.68, 0.92, "out"], [0.82, 1.03], [0.96, 1]], "sx": [[0.0, 1], [0.22, 1.06], [0.33, 0.96, "quadOut"], [0.56, 0.98], [0.68, 1.05, "out"], [0.82, 0.985], [0.96, 1]]},
+    "armFarU": {"rot": {"layers": [[[0.08, 0], [0.22, 12], [0.52, -98, "sine"], [1.4, -94], [1.78, 0, "inOut"]], [[0, 15]]]}},
+    "armFarL": {"rot": {"layers": [[[0.1, 0], [0.44, 24, "out"], [1.4, 20], [1.78, 0, "inOut"]], [[0, 10]]]}},
+    "handFar": {"rot": [[0.5, 0], [0.65, -18], [0.8, 14], [0.95, -18], [1.1, 14], [1.25, -10], [1.4, 0]]},
+    "armNearL": {"rot": {"layers": [[[0.2, 0], [0.42, -26, "out"], [0.6, -8], [0.78, -24, "out"], [0.96, -8], [1.14, -22, "out"], [1.4, -6], [1.72, 0]], [[0, 12]]]}},
+    "armNearU": {"rot": {"layers": [[[0.2, 0], [0.42, -10, "out"], [1.4, -8], [1.72, 0]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, 6], [0.42, -9, "out"], [1.4, -7], [1.72, 0, "inOut"]], [[0, -7]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.2, 4], [0.42, -6, "out"], [1.4, -5], [1.72, 0, "inOut"]], [[0, 13]]]}},
+    "glasses": {"y": [[0.2, 0], [0.4, -52, [0.32, 0, 0.25, 1.35]], [1.42, -49], [1.57, 4, "quadIn"], [1.65, -2, "out"], [1.72, 0]], "rot": [[0.2, 0], [0.4, -5, "out"], [1.42, -4], [1.57, 0]]},
+    "browL": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "browR": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.2, 0], [0.27, 1], [0.9, 1], [0.97, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.9, 0], [0.97, 1], [1.3, 1], [1.37, 0]]},
+    "eyes": {"alpha": [[0, 0], [1.3, 0], [1.37, 1], [1.59, 1], [1.66, 0]]},
+    "handNear": {"visible": [[0, true], [0.24, false], [1.5, true]]},
+    "handNearFist": {"visible": [[0, false], [0.24, true], [1.5, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [1.6, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.26, true], [1.6, false]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.62, "dur": 0.4, "peak": 0.9}]
+   ],
+   "events": [
+    [0.22, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.44, "fx", "kutlama", {"part": "handFar"}],
+    [0.65, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.95, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.62, "fx", "kivilcim", {"part": "glasses"}]
+   ]
+  },
+  "buyuk_1": {
+   "dur": 1.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "$root": {"y": [[0.22, 0], [0.42, -12, "quadOut"], [0.62, 0, "quadIn"]], "sy": [[0.0, 1], [0.22, 0.9], [0.33, 1.07, "quadOut"], [0.56, 1.03], [0.68, 0.92, "out"], [0.82, 1.03], [0.96, 1]], "sx": [[0.0, 1], [0.22, 1.06], [0.33, 0.96, "quadOut"], [0.56, 0.98], [0.68, 1.05, "out"], [0.82, 0.985], [0.96, 1]]},
+    "armFarU": {"rot": {"layers": [[[0.08, 0], [0.22, 12], [0.52, -98, "sine"], [1.4, -94], [1.78, 0, "inOut"]], [[0, 8]]]}},
+    "armFarL": {"rot": {"layers": [[[0.1, 0], [0.44, 24, "out"], [1.4, 20], [1.78, 0, "inOut"]], [[0, 4]]]}},
+    "handFar": {"rot": [[0.5, 0], [0.65, -18], [0.8, 14], [0.95, -18], [1.1, 14], [1.25, -10], [1.4, 0]]},
+    "armNearL": {"rot": {"layers": [[[0.2, 0], [0.42, -26, "out"], [0.6, -8], [0.78, -24, "out"], [0.96, -8], [1.14, -22, "out"], [1.4, -6], [1.72, 0]], [[0, 5]]]}},
+    "armNearU": {"rot": {"layers": [[[0.2, 0], [0.42, -10, "out"], [1.4, -8], [1.72, 0]], [[0, 7]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, 6], [0.42, -9, "out"], [1.4, -7], [1.72, 0, "inOut"]], [[0, -3.5]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.2, 4], [0.42, -6, "out"], [1.4, -5], [1.72, 0, "inOut"]], [[0, 6.5]]]}},
+    "glasses": {"y": [[0.2, 0], [0.4, -52, [0.32, 0, 0.25, 1.35]], [1.42, -49], [1.57, 4, "quadIn"], [1.65, -2, "out"], [1.72, 0]], "rot": [[0.2, 0], [0.4, -5, "out"], [1.42, -4], [1.57, 0]]},
+    "browL": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "browR": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.2, 0], [0.27, 1], [0.9, 1], [0.97, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.9, 0], [0.97, 1], [1.3, 1], [1.37, 0]]},
+    "eyes": {"alpha": [[0, 0], [1.3, 0], [1.37, 1], [1.59, 1], [1.66, 0]]},
+    "handNear": {"visible": [[0, true], [0.24, false], [1.5, true]]},
+    "handNearFist": {"visible": [[0, false], [0.24, true], [1.5, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [1.6, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.26, true], [1.6, false]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.62, "dur": 0.4, "peak": 0.9}]
+   ],
+   "events": [
+    [0.22, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.44, "fx", "kutlama", {"part": "handFar"}],
+    [0.65, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.95, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.62, "fx", "kivilcim", {"part": "glasses"}]
+   ]
+  },
+  "buyuk_2": {
+   "dur": 1.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "$root": {"y": [[0.22, 0], [0.42, -12, "quadOut"], [0.62, 0, "quadIn"]], "sy": [[0.0, 1], [0.22, 0.9], [0.33, 1.07, "quadOut"], [0.56, 1.03], [0.68, 0.92, "out"], [0.82, 1.03], [0.96, 1]], "sx": [[0.0, 1], [0.22, 1.06], [0.33, 0.96, "quadOut"], [0.56, 0.98], [0.68, 1.05, "out"], [0.82, 0.985], [0.96, 1]]},
+    "armFarU": {"rot": [[0.08, 0], [0.22, 12], [0.52, -98, "sine"], [1.4, -94], [1.78, 0, "inOut"]]},
+    "armFarL": {"rot": [[0.1, 0], [0.44, 24, "out"], [1.4, 20], [1.78, 0, "inOut"]]},
+    "handFar": {"rot": [[0.5, 0], [0.65, -18], [0.8, 14], [0.95, -18], [1.1, 14], [1.25, -10], [1.4, 0]]},
+    "armNearL": {"rot": [[0.2, 0], [0.42, -26, "out"], [0.6, -8], [0.78, -24, "out"], [0.96, -8], [1.14, -22, "out"], [1.4, -6], [1.72, 0]]},
+    "armNearU": {"rot": [[0.2, 0], [0.42, -10, "out"], [1.4, -8], [1.72, 0]]},
+    "head": {"rot": [[0.0, 0], [0.2, 6], [0.42, -9, "out"], [1.4, -7], [1.72, 0, "inOut"]]},
+    "torso": {"rot": [[0.0, 0], [0.2, 4], [0.42, -6, "out"], [1.4, -5], [1.72, 0, "inOut"]]},
+    "glasses": {"y": [[0.2, 0], [0.4, -52, [0.32, 0, 0.25, 1.35]], [1.42, -49], [1.57, 4, "quadIn"], [1.65, -2, "out"], [1.72, 0]], "rot": [[0.2, 0], [0.4, -5, "out"], [1.42, -4], [1.57, 0]]},
+    "browL": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "browR": {"y": [[0.2, 0], [0.4, -9, "out"], [1.42, -8], [1.62, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.2, 0], [0.27, 1], [0.9, 1], [0.97, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.9, 0], [0.97, 1], [1.3, 1], [1.37, 0]]},
+    "eyes": {"alpha": [[0, 0], [1.3, 0], [1.37, 1], [1.59, 1], [1.66, 0]]},
+    "handNear": {"visible": [[0, true], [0.24, false], [1.5, true]]},
+    "handNearFist": {"visible": [[0, false], [0.24, true], [1.5, false]]},
+    "mouth": {"visible": [[0, true], [0.26, false], [1.6, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.26, true], [1.6, false]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.62, "dur": 0.4, "peak": 0.9}]
+   ],
+   "events": [
+    [0.22, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.44, "fx", "kutlama", {"part": "handFar"}],
+    [0.65, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.95, "fx", "para", {"part": "handFar", "adet": 6}],
+    [0.62, "fx", "kivilcim", {"part": "glasses"}]
+   ]
+  },
+  "bonus_0": {
+   "dur": 2.1,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "$root": {"y": [[0.24, 0], [0.44, -6, "quadOut"], [0.62, -3], [0.8, -6], [0.98, -3], [1.2, 0, "quadIn"]], "sy": [[0.0, 1], [0.24, 0.87], [0.36, 1.08, "quadOut"], [0.6, 1.02], [1.14, 1.05, "quadIn"], [1.26, 0.88, "out"], [1.42, 1.04], [1.58, 0.99], [1.72, 1]], "sx": [[0.0, 1], [0.24, 1.08], [0.36, 0.95, "quadOut"], [0.6, 0.99], [1.14, 0.97, "quadIn"], [1.26, 1.08, "out"], [1.42, 0.975], [1.58, 1.005], [1.72, 1]]},
+    "shellL": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, 14], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, 3.5], [0.9, 0], [1.1, 0], [1.22, 14]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "shellR": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, -16], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, -4.0], [0.9, 0], [1.1, 0], [1.22, -16]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "wingL": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, true], [0.38, true], [0.46, false], [0.54, true], [0.62, false], [0.7, true], [0.78, false], [0.86, true], [0.94, false], [1.02, true], [1.1, false]], "rot": [[0.38, 8], [0.54, -8], [0.7, 8], [0.86, -8], [1.02, 8], [1.18, -8]]},
+    "wingB": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, false], [0.38, false], [0.46, true], [0.54, false], [0.62, true], [0.7, false], [0.78, true], [0.86, false], [0.94, true], [1.02, false], [1.1, true]]},
+    "armFarU": {"rot": {"layers": [[[0.1, 0], [0.24, 12], [0.44, -70, "out"], [1.1, -64], [1.3, -42, "inOut"], [1.84, -40], [2.1, 0, "inOut"]], [[0, 15]]]}},
+    "armFarL": {"rot": {"layers": [[[0.1, 0], [0.44, 18, "out"], [1.1, 14], [1.3, 10], [1.42, 0, "out"], [1.52, 10], [1.62, 0, "out"], [1.72, 10], [1.84, 10], [2.1, 0]], [[0, 10]]]}},
+    "armNearU": {"rot": {"layers": [[[0.1, 0], [0.44, -16, "out"], [1.84, -14], [2.1, 0, "inOut"]], [[0, 13]]]}},
+    "armNearL": {"rot": {"layers": [[[0.1, 0], [0.44, -18, "out"], [1.3, -14], [1.42, -26, "out"], [1.52, -14], [1.62, -26, "out"], [1.72, -14], [1.84, -14], [2.1, 0]], [[0, 12]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.24, 7], [0.44, -10, "out"], [1.14, -8], [1.28, 6, "out"], [1.46, -5], [1.84, -4], [2.1, 0]], [[0, -7]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.24, 5], [0.44, -7, "out"], [1.14, -6], [1.28, 3, "out"], [1.46, -4], [1.84, -3], [2.1, 0]], [[0, 13]]]}},
+    "legNearL": {"rot": [[0.24, 0], [0.44, 16, "out"], [1.14, 12], [1.24, 0]]},
+    "legFarL": {"rot": [[0.24, 0], [0.44, -12, "out"], [1.14, -9], [1.24, 0]]},
+    "glasses": {"y": [[0.28, 0], [0.48, -52, [0.32, 0, 0.25, 1.35]], [1.66, -49], [1.81, 4, "quadIn"], [1.89, -2, "out"], [1.96, 0]], "rot": [[0.28, 0], [0.48, -5, "out"], [1.66, -4], [1.81, 0]]},
+    "browL": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "browR": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.28, 0], [0.35, 1], [1.2, 1], [1.27, 0]]},
+    "eyesCool": {"alpha": [[0, 0], [1.2, 0], [1.27, 1], [1.83, 1], [1.9, 0]]},
+    "handNearGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handNear": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "handFarGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handFar": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "mouth": {"visible": [[0, true], [0.3, false], [1.9, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.3, true], [1.9, false]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.24, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.38, "fx", "kanat", {"part": "wingL"}],
+    [1.2, "fx", "toz", {"part": "$root", "x": -60, "y": 0, "adet": 10}],
+    [1.42, "fx", "tabanca", {"part": "handNearGun"}],
+    [1.62, "fx", "tabanca", {"part": "handFarGun"}]
+   ]
+  },
+  "bonus_1": {
+   "dur": 2.1,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "$root": {"y": [[0.24, 0], [0.44, -6, "quadOut"], [0.62, -3], [0.8, -6], [0.98, -3], [1.2, 0, "quadIn"]], "sy": [[0.0, 1], [0.24, 0.87], [0.36, 1.08, "quadOut"], [0.6, 1.02], [1.14, 1.05, "quadIn"], [1.26, 0.88, "out"], [1.42, 1.04], [1.58, 0.99], [1.72, 1]], "sx": [[0.0, 1], [0.24, 1.08], [0.36, 0.95, "quadOut"], [0.6, 0.99], [1.14, 0.97, "quadIn"], [1.26, 1.08, "out"], [1.42, 0.975], [1.58, 1.005], [1.72, 1]]},
+    "shellL": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, 14], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, 3.5], [0.9, 0], [1.1, 0], [1.22, 14]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "shellR": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, -16], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, -4.0], [0.9, 0], [1.1, 0], [1.22, -16]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "wingL": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, true], [0.38, true], [0.46, false], [0.54, true], [0.62, false], [0.7, true], [0.78, false], [0.86, true], [0.94, false], [1.02, true], [1.1, false]], "rot": [[0.38, 8], [0.54, -8], [0.7, 8], [0.86, -8], [1.02, 8], [1.18, -8]]},
+    "wingB": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, false], [0.38, false], [0.46, true], [0.54, false], [0.62, true], [0.7, false], [0.78, true], [0.86, false], [0.94, true], [1.02, false], [1.1, true]]},
+    "armFarU": {"rot": {"layers": [[[0.1, 0], [0.24, 12], [0.44, -70, "out"], [1.1, -64], [1.3, -42, "inOut"], [1.84, -40], [2.1, 0, "inOut"]], [[0, 8]]]}},
+    "armFarL": {"rot": {"layers": [[[0.1, 0], [0.44, 18, "out"], [1.1, 14], [1.3, 10], [1.42, 0, "out"], [1.52, 10], [1.62, 0, "out"], [1.72, 10], [1.84, 10], [2.1, 0]], [[0, 4]]]}},
+    "armNearU": {"rot": {"layers": [[[0.1, 0], [0.44, -16, "out"], [1.84, -14], [2.1, 0, "inOut"]], [[0, 7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.1, 0], [0.44, -18, "out"], [1.3, -14], [1.42, -26, "out"], [1.52, -14], [1.62, -26, "out"], [1.72, -14], [1.84, -14], [2.1, 0]], [[0, 5]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.24, 7], [0.44, -10, "out"], [1.14, -8], [1.28, 6, "out"], [1.46, -5], [1.84, -4], [2.1, 0]], [[0, -3.5]]]}},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.24, 5], [0.44, -7, "out"], [1.14, -6], [1.28, 3, "out"], [1.46, -4], [1.84, -3], [2.1, 0]], [[0, 6.5]]]}},
+    "legNearL": {"rot": [[0.24, 0], [0.44, 16, "out"], [1.14, 12], [1.24, 0]]},
+    "legFarL": {"rot": [[0.24, 0], [0.44, -12, "out"], [1.14, -9], [1.24, 0]]},
+    "glasses": {"y": [[0.28, 0], [0.48, -52, [0.32, 0, 0.25, 1.35]], [1.66, -49], [1.81, 4, "quadIn"], [1.89, -2, "out"], [1.96, 0]], "rot": [[0.28, 0], [0.48, -5, "out"], [1.66, -4], [1.81, 0]]},
+    "browL": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "browR": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.28, 0], [0.35, 1], [1.2, 1], [1.27, 0]]},
+    "eyesCool": {"alpha": [[0, 0], [1.2, 0], [1.27, 1], [1.83, 1], [1.9, 0]]},
+    "handNearGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handNear": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "handFarGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handFar": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "mouth": {"visible": [[0, true], [0.3, false], [1.9, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.3, true], [1.9, false]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.24, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.38, "fx", "kanat", {"part": "wingL"}],
+    [1.2, "fx", "toz", {"part": "$root", "x": -60, "y": 0, "adet": 10}],
+    [1.42, "fx", "tabanca", {"part": "handNearGun"}],
+    [1.62, "fx", "tabanca", {"part": "handFarGun"}]
+   ]
+  },
+  "bonus_2": {
+   "dur": 2.1,
+   "layers": {"blink": 0, "look": 0},
+   "tracks": {
+    "$root": {"y": [[0.24, 0], [0.44, -6, "quadOut"], [0.62, -3], [0.8, -6], [0.98, -3], [1.2, 0, "quadIn"]], "sy": [[0.0, 1], [0.24, 0.87], [0.36, 1.08, "quadOut"], [0.6, 1.02], [1.14, 1.05, "quadIn"], [1.26, 0.88, "out"], [1.42, 1.04], [1.58, 0.99], [1.72, 1]], "sx": [[0.0, 1], [0.24, 1.08], [0.36, 0.95, "quadOut"], [0.6, 0.99], [1.14, 0.97, "quadIn"], [1.26, 1.08, "out"], [1.42, 0.975], [1.58, 1.005], [1.72, 1]]},
+    "shellL": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, 14], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, 3.5], [0.9, 0], [1.1, 0], [1.22, 14]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "shellR": {"alpha": [[0.3, 0], [0.37, 1], [1.14, 1], [1.22, 0]], "rot": [[0.3, -16], [0.46, 0, [0.32, 0, 0.25, 1.35]], [0.7, -4.0], [0.9, 0], [1.1, 0], [1.22, -16]], "sx": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]], "sy": [[0.3, 0.72], [0.46, 1, "out"], [1.1, 1], [1.22, 0.74]]},
+    "wingL": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, true], [0.38, true], [0.46, false], [0.54, true], [0.62, false], [0.7, true], [0.78, false], [0.86, true], [0.94, false], [1.02, true], [1.1, false]], "rot": [[0.38, 8], [0.54, -8], [0.7, 8], [0.86, -8], [1.02, 8], [1.18, -8]]},
+    "wingB": {"alpha": [[0.3, 0], [0.38, 1], [1.12, 1], [1.2, 0]], "visible": [[0, false], [0.38, false], [0.46, true], [0.54, false], [0.62, true], [0.7, false], [0.78, true], [0.86, false], [0.94, true], [1.02, false], [1.1, true]]},
+    "armFarU": {"rot": [[0.1, 0], [0.24, 12], [0.44, -70, "out"], [1.1, -64], [1.3, -42, "inOut"], [1.84, -40], [2.1, 0, "inOut"]]},
+    "armFarL": {"rot": [[0.1, 0], [0.44, 18, "out"], [1.1, 14], [1.3, 10], [1.42, 0, "out"], [1.52, 10], [1.62, 0, "out"], [1.72, 10], [1.84, 10], [2.1, 0]]},
+    "armNearU": {"rot": [[0.1, 0], [0.44, -16, "out"], [1.84, -14], [2.1, 0, "inOut"]]},
+    "armNearL": {"rot": [[0.1, 0], [0.44, -18, "out"], [1.3, -14], [1.42, -26, "out"], [1.52, -14], [1.62, -26, "out"], [1.72, -14], [1.84, -14], [2.1, 0]]},
+    "head": {"rot": [[0.0, 0], [0.24, 7], [0.44, -10, "out"], [1.14, -8], [1.28, 6, "out"], [1.46, -5], [1.84, -4], [2.1, 0]]},
+    "torso": {"rot": [[0.0, 0], [0.24, 5], [0.44, -7, "out"], [1.14, -6], [1.28, 3, "out"], [1.46, -4], [1.84, -3], [2.1, 0]]},
+    "legNearL": {"rot": [[0.24, 0], [0.44, 16, "out"], [1.14, 12], [1.24, 0]]},
+    "legFarL": {"rot": [[0.24, 0], [0.44, -12, "out"], [1.14, -9], [1.24, 0]]},
+    "glasses": {"y": [[0.28, 0], [0.48, -52, [0.32, 0, 0.25, 1.35]], [1.66, -49], [1.81, 4, "quadIn"], [1.89, -2, "out"], [1.96, 0]], "rot": [[0.28, 0], [0.48, -5, "out"], [1.66, -4], [1.81, 0]]},
+    "browL": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "browR": {"y": [[0.28, 0], [0.48, -9, "out"], [1.66, -8], [1.86, 0]]},
+    "eyesWide": {"alpha": [[0, 0], [0.28, 0], [0.35, 1], [1.2, 1], [1.27, 0]]},
+    "eyesCool": {"alpha": [[0, 0], [1.2, 0], [1.27, 1], [1.83, 1], [1.9, 0]]},
+    "handNearGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handNear": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "handFarGun": {"visible": [[0, false], [1.26, true], [1.98, false]]},
+    "handFar": {"visible": [[0, true], [1.26, false], [1.98, true]]},
+    "mouth": {"visible": [[0, true], [0.3, false], [1.9, true]]},
+    "mouthLaugh": {"visible": [[0, false], [0.3, true], [1.9, false]]}
+   },
+   "events": [
+    [0.24, "sfx", "bug_effort"],
+    [0.44, "sfx", "bug_cheer"],
+    [0.38, "fx", "kanat", {"part": "wingL"}],
+    [1.2, "fx", "toz", {"part": "$root", "x": -60, "y": 0, "adet": 10}],
+    [1.42, "fx", "tabanca", {"part": "handNearGun"}],
+    [1.62, "fx", "tabanca", {"part": "handFarGun"}]
+   ]
+  },
+  "gece_0": {
+   "dur": 1.11,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, -4], [0.14, -3], [0.555, -4], [0.69, -3], [1.11, -4]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, -3], [0.14, 5, "out"], [0.555, -3, "inOut"], [0.69, 5, "out"], [1.11, -3, "inOut"]], [[0, -7]]]}},
+    "$root": {"sy": [[0.0, 1], [0.14, 0.982, "out"], [0.4, 1.006], [0.555, 1], [0.69, 0.982, "out"], [0.95, 1.006], [1.11, 1]]},
+    "legNearL": {"rot": [[0.0, 0], [0.36, -11, "out"], [0.555, 0, "quadIn"], [0.92, -11, "out"], [1.11, 0, "quadIn"]]},
+    "armNearL": {"rot": {"layers": [[[0.0, -8], [0.14, 5, "out"], [0.555, -8, "inOut"], [0.69, 5, "out"], [1.11, -8, "inOut"]], [[0, 12]]]}},
+    "handFar": {"rot": [[0.0, 0], [0.14, -9, "out"], [0.555, 0], [0.69, -9, "out"], [1.11, 0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.555, "fx", "ayak", {"part": "legNearL"}],
+    [1.11, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "gece_1": {
+   "dur": 1.11,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, -4], [0.14, -3], [0.555, -4], [0.69, -3], [1.11, -4]], [[0, 6.5]]]}},
+    "head": {"rot": {"layers": [[[0.0, -3], [0.14, 5, "out"], [0.555, -3, "inOut"], [0.69, 5, "out"], [1.11, -3, "inOut"]], [[0, -3.5]]]}},
+    "$root": {"sy": [[0.0, 1], [0.14, 0.982, "out"], [0.4, 1.006], [0.555, 1], [0.69, 0.982, "out"], [0.95, 1.006], [1.11, 1]]},
+    "legNearL": {"rot": [[0.0, 0], [0.36, -11, "out"], [0.555, 0, "quadIn"], [0.92, -11, "out"], [1.11, 0, "quadIn"]]},
+    "armNearL": {"rot": {"layers": [[[0.0, -8], [0.14, 5, "out"], [0.555, -8, "inOut"], [0.69, 5, "out"], [1.11, -8, "inOut"]], [[0, 5]]]}},
+    "handFar": {"rot": [[0.0, 0], [0.14, -9, "out"], [0.555, 0], [0.69, -9, "out"], [1.11, 0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "events": [
+    [0.555, "fx", "ayak", {"part": "legNearL"}],
+    [1.11, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "gece_2": {
+   "dur": 1.11,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": [[0.0, -4], [0.14, -3], [0.555, -4], [0.69, -3], [1.11, -4]]},
+    "head": {"rot": [[0.0, -3], [0.14, 5, "out"], [0.555, -3, "inOut"], [0.69, 5, "out"], [1.11, -3, "inOut"]]},
+    "$root": {"sy": [[0.0, 1], [0.14, 0.982, "out"], [0.4, 1.006], [0.555, 1], [0.69, 0.982, "out"], [0.95, 1.006], [1.11, 1]]},
+    "legNearL": {"rot": [[0.0, 0], [0.36, -11, "out"], [0.555, 0, "quadIn"], [0.92, -11, "out"], [1.11, 0, "quadIn"]]},
+    "armNearL": {"rot": [[0.0, -8], [0.14, 5, "out"], [0.555, -8, "inOut"], [0.69, 5, "out"], [1.11, -8, "inOut"]]},
+    "handFar": {"rot": [[0.0, 0], [0.14, -9, "out"], [0.555, 0], [0.69, -9, "out"], [1.11, 0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearPoint": {"visible": [[0, true]]}
+   },
+   "events": [
+    [0.555, "fx", "ayak", {"part": "legNearL"}],
+    [1.11, "fx", "ayak", {"part": "legNearL"}]
+   ]
+  },
+  "suite_0": {
+   "dur": 3.2,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, -6], [1.6, -5], [3.2, -6]], [[0, 13]]]}, "sy": [[0.0, 1.02], [1.6, 1.03], [3.2, 1.02]]},
+    "head": {"rot": {"layers": [[[0.0, -5], [0.9, -1], [1.8, -6], [2.5, -3], [3.2, -5]], [[0, -7]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, -10], [0.8, -22, "out"], [1.3, -8], [2.4, -12], [3.2, -10]], [[0, 12]]]}},
+    "handNearGun": {"rot": [[0.0, 0], [0.8, -22, "out"], [1.3, 6], [1.7, 0], [3.2, 0]], "visible": [[0, true]]},
+    "handFar": {"rot": [[0.0, 0], [2.0, 0], [2.12, -10, "out"], [2.26, 0], [2.4, -10, "out"], [2.54, 0], [3.2, 0]]},
+    "browL": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "browR": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "handNear": {"visible": [[0, false]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.9, "dur": 0.45, "peak": 0.9}],
+    ["shimmerSweep", {"part": "gshine", "at": 2.5, "dur": 0.45, "peak": 0.7}]
+   ]
+  },
+  "suite_1": {
+   "dur": 3.2,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": {"layers": [[[0.0, -6], [1.6, -5], [3.2, -6]], [[0, 6.5]]]}, "sy": [[0.0, 1.02], [1.6, 1.03], [3.2, 1.02]]},
+    "head": {"rot": {"layers": [[[0.0, -5], [0.9, -1], [1.8, -6], [2.5, -3], [3.2, -5]], [[0, -3.5]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, -10], [0.8, -22, "out"], [1.3, -8], [2.4, -12], [3.2, -10]], [[0, 5]]]}},
+    "handNearGun": {"rot": [[0.0, 0], [0.8, -22, "out"], [1.3, 6], [1.7, 0], [3.2, 0]], "visible": [[0, true]]},
+    "handFar": {"rot": [[0.0, 0], [2.0, 0], [2.12, -10, "out"], [2.26, 0], [2.4, -10, "out"], [2.54, 0], [3.2, 0]]},
+    "browL": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "browR": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "handNear": {"visible": [[0, false]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.9, "dur": 0.45, "peak": 0.9}],
+    ["shimmerSweep", {"part": "gshine", "at": 2.5, "dur": 0.45, "peak": 0.7}]
+   ]
+  },
+  "suite_2": {
+   "dur": 3.2,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "torso": {"rot": [[0.0, -6], [1.6, -5], [3.2, -6]], "sy": [[0.0, 1.02], [1.6, 1.03], [3.2, 1.02]]},
+    "head": {"rot": [[0.0, -5], [0.9, -1], [1.8, -6], [2.5, -3], [3.2, -5]]},
+    "armNearL": {"rot": [[0.0, -10], [0.8, -22, "out"], [1.3, -8], [2.4, -12], [3.2, -10]]},
+    "handNearGun": {"rot": [[0.0, 0], [0.8, -22, "out"], [1.3, 6], [1.7, 0], [3.2, 0]], "visible": [[0, true]]},
+    "handFar": {"rot": [[0.0, 0], [2.0, 0], [2.12, -10, "out"], [2.26, 0], [2.4, -10, "out"], [2.54, 0], [3.2, 0]]},
+    "browL": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "browR": {"y": [[0.0, 0], [0.7, 0], [0.86, -7, "out"], [1.3, -6], [1.5, 0], [3.2, 0]]},
+    "handNear": {"visible": [[0, false]]}
+   },
+   "build": [
+    ["shimmerSweep", {"part": "gshine", "at": 0.9, "dur": 0.45, "peak": 0.9}],
+    ["shimmerSweep", {"part": "gshine", "at": 2.5, "dur": 0.45, "peak": 0.7}]
+   ]
+  },
+  "altin_0": {
+   "dur": 0.9,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "glasses": {"y": [[0.0, -50], [0.9, -50]], "rot": [[0.0, -4], [0.9, -4]]},
+    "$root": {"y": [[0.0, 0], [0.2, -11, "quadOut"], [0.4, 0, "quadIn"], [0.9, 0]], "sy": [[0.0, 1], [0.1, 1.03], [0.4, 1.02], [0.48, 0.95, "out"], [0.62, 1.02], [0.78, 0.995], [0.9, 1]], "sx": [[0.0, 1], [0.1, 0.985], [0.4, 0.99], [0.48, 1.03, "out"], [0.62, 0.99], [0.9, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, -2], [0.45, 2], [0.9, -2]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, -4], [0.3, -1], [0.6, -5], [0.9, -4]], [[0, -7]]]}},
+    "handNear": {"rot": [[0.0, -9], [0.225, 9], [0.45, -9], [0.675, 9], [0.9, -9]]},
+    "handFar": {"rot": [[0.0, 9], [0.225, -9], [0.45, 9], [0.675, -9], [0.9, 9]]},
+    "browL": {"y": [[0.0, -8], [0.9, -8]]},
+    "browR": {"y": [[0.0, -8], [0.9, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.9, 1]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthLaugh": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearL": {"rot": [[0, 12]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]}
+   }
+  },
+  "altin_1": {
+   "dur": 0.9,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "glasses": {"y": [[0.0, -50], [0.9, -50]], "rot": [[0.0, -4], [0.9, -4]]},
+    "$root": {"y": [[0.0, 0], [0.2, -11, "quadOut"], [0.4, 0, "quadIn"], [0.9, 0]], "sy": [[0.0, 1], [0.1, 1.03], [0.4, 1.02], [0.48, 0.95, "out"], [0.62, 1.02], [0.78, 0.995], [0.9, 1]], "sx": [[0.0, 1], [0.1, 0.985], [0.4, 0.99], [0.48, 1.03, "out"], [0.62, 0.99], [0.9, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, -2], [0.45, 2], [0.9, -2]], [[0, 6.5]]]}},
+    "head": {"rot": {"layers": [[[0.0, -4], [0.3, -1], [0.6, -5], [0.9, -4]], [[0, -3.5]]]}},
+    "handNear": {"rot": [[0.0, -9], [0.225, 9], [0.45, -9], [0.675, 9], [0.9, -9]]},
+    "handFar": {"rot": [[0.0, 9], [0.225, -9], [0.45, 9], [0.675, -9], [0.9, 9]]},
+    "browL": {"y": [[0.0, -8], [0.9, -8]]},
+    "browR": {"y": [[0.0, -8], [0.9, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.9, 1]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthLaugh": {"visible": [[0, true]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearL": {"rot": [[0, 5]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]}
+   }
+  },
+  "altin_2": {
+   "dur": 0.9,
+   "loop": true,
+   "fade": 0.3,
+   "tracks": {
+    "glasses": {"y": [[0.0, -50], [0.9, -50]], "rot": [[0.0, -4], [0.9, -4]]},
+    "$root": {"y": [[0.0, 0], [0.2, -11, "quadOut"], [0.4, 0, "quadIn"], [0.9, 0]], "sy": [[0.0, 1], [0.1, 1.03], [0.4, 1.02], [0.48, 0.95, "out"], [0.62, 1.02], [0.78, 0.995], [0.9, 1]], "sx": [[0.0, 1], [0.1, 0.985], [0.4, 0.99], [0.48, 1.03, "out"], [0.62, 0.99], [0.9, 1]]},
+    "torso": {"rot": [[0.0, -2], [0.45, 2], [0.9, -2]]},
+    "head": {"rot": [[0.0, -4], [0.3, -1], [0.6, -5], [0.9, -4]]},
+    "handNear": {"rot": [[0.0, -9], [0.225, 9], [0.45, -9], [0.675, 9], [0.9, -9]]},
+    "handFar": {"rot": [[0.0, 9], [0.225, -9], [0.45, 9], [0.675, -9], [0.9, 9]]},
+    "browL": {"y": [[0.0, -8], [0.9, -8]]},
+    "browR": {"y": [[0.0, -8], [0.9, -8]]},
+    "eyesWide": {"alpha": [[0, 1], [0.9, 1]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthLaugh": {"visible": [[0, true]]}
+   }
+  },
+  "yenile_0": {
+   "dur": 1.4,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.1, 1.05, "out"], [0.26, 0.97], [0.4, 1.0], [0.74, 1.0], [0.9, 0.95], [1.1, 1.02], [1.3, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.1, -7, "out"], [0.3, -3], [0.7, -2], [0.95, 9, "inOut"], [1.15, 5], [1.4, 0, "inOut"]], [[0, 13]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.1, -6, "out"], [0.3, 0], [0.7, 0], [0.95, 6], [1.4, 0]], [[0, -7]]]}},
+    "glasses": {"y": [[0.0, 0], [0.1, -9, "out"], [0.24, 2, "quadIn"], [0.32, 0]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.1, -12, "out"], [0.3, -6], [0.7, -6], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 13]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.1, -26, "out"], [0.3, 4], [0.7, 4], [0.95, 12, "inOut"], [1.4, 0, "inOut"]], [[0, 15]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.1, -10], [0.3, -4], [0.36, -22, "quadIn"], [0.46, -4, "out"], [0.56, -22, "quadIn"], [0.66, -4, "out"], [0.95, 14, "inOut"], [1.4, 0, "inOut"]], [[0, 12]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.1, -14], [0.3, 8], [0.36, 24, "quadIn"], [0.46, 8, "out"], [0.56, 24, "quadIn"], [0.66, 8, "out"], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 10]]]}},
+    "browL": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "browR": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "mouthO": {"visible": [[0, false], [0.04, true], [0.32, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.32, true], [1.2, false]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [1.2, true]]},
+    "chain": {"rot": [[0, -6]]}
+   },
+   "events": [
+    [0.04, "fx", "top_patla", {"not": "top: patla"}],
+    [0.36, "fx", "alkis"],
+    [0.56, "fx", "alkis"],
+    [0.95, "fx", "yeni_top", {"not": "top: dogus, size 1"}],
+    [0.9, "sfx", "ball_new"],
+    [1.2, "sfx", "bug_whistle"]
+   ]
+  },
+  "yenile_1": {
+   "dur": 1.4,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.1, 1.05, "out"], [0.26, 0.97], [0.4, 1.0], [0.74, 1.0], [0.9, 0.95], [1.1, 1.02], [1.3, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.1, -7, "out"], [0.3, -3], [0.7, -2], [0.95, 9, "inOut"], [1.15, 5], [1.4, 0, "inOut"]], [[0, 6.5], [0.7, 6.5], [1.15, 13, "inOut"]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.1, -6, "out"], [0.3, 0], [0.7, 0], [0.95, 6], [1.4, 0]], [[0, -3.5], [0.7, -3.5], [1.15, -7, "inOut"]]]}},
+    "glasses": {"y": [[0.0, 0], [0.1, -9, "out"], [0.24, 2, "quadIn"], [0.32, 0]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.1, -12, "out"], [0.3, -6], [0.7, -6], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 7], [0.7, 7], [1.15, 13, "inOut"]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.1, -26, "out"], [0.3, 4], [0.7, 4], [0.95, 12, "inOut"], [1.4, 0, "inOut"]], [[0, 8], [0.7, 8], [1.15, 15, "inOut"]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.1, -10], [0.3, -4], [0.36, -22, "quadIn"], [0.46, -4, "out"], [0.56, -22, "quadIn"], [0.66, -4, "out"], [0.95, 14, "inOut"], [1.4, 0, "inOut"]], [[0, 5], [0.7, 5], [1.15, 12, "inOut"]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.1, -14], [0.3, 8], [0.36, 24, "quadIn"], [0.46, 8, "out"], [0.56, 24, "quadIn"], [0.66, 8, "out"], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 4], [0.7, 4], [1.15, 10, "inOut"]]]}},
+    "browL": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "browR": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "mouthO": {"visible": [[0, false], [0.04, true], [0.32, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.32, true], [1.2, false]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [1.2, true]]},
+    "chain": {"rot": [[0, -3], [0.7, -3], [1.15, -6, "inOut"]]}
+   },
+   "events": [
+    [0.04, "fx", "top_patla", {"not": "top: patla"}],
+    [0.36, "fx", "alkis"],
+    [0.56, "fx", "alkis"],
+    [0.95, "fx", "yeni_top", {"not": "top: dogus, size 1"}],
+    [0.9, "sfx", "ball_new"],
+    [1.2, "sfx", "bug_whistle"]
+   ]
+  },
+  "yenile_2": {
+   "dur": 1.4,
+   "tracks": {
+    "$root": {"sy": [[0.0, 1], [0.1, 1.05, "out"], [0.26, 0.97], [0.4, 1.0], [0.74, 1.0], [0.9, 0.95], [1.1, 1.02], [1.3, 1]]},
+    "torso": {"rot": {"layers": [[[0.0, 0], [0.1, -7, "out"], [0.3, -3], [0.7, -2], [0.95, 9, "inOut"], [1.15, 5], [1.4, 0, "inOut"]], [[0, 0], [0.7, 0], [1.15, 13, "inOut"]]]}},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.1, -6, "out"], [0.3, 0], [0.7, 0], [0.95, 6], [1.4, 0]], [[0, 0], [0.7, 0], [1.15, -7, "inOut"]]]}},
+    "glasses": {"y": [[0.0, 0], [0.1, -9, "out"], [0.24, 2, "quadIn"], [0.32, 0]]},
+    "armNearU": {"rot": {"layers": [[[0.0, 0], [0.1, -12, "out"], [0.3, -6], [0.7, -6], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 0], [0.7, 0], [1.15, 13, "inOut"]]]}},
+    "armFarU": {"rot": {"layers": [[[0.0, 0], [0.1, -26, "out"], [0.3, 4], [0.7, 4], [0.95, 12, "inOut"], [1.4, 0, "inOut"]], [[0, 0], [0.7, 0], [1.15, 15, "inOut"]]]}},
+    "armNearL": {"rot": {"layers": [[[0.0, 0], [0.1, -10], [0.3, -4], [0.36, -22, "quadIn"], [0.46, -4, "out"], [0.56, -22, "quadIn"], [0.66, -4, "out"], [0.95, 14, "inOut"], [1.4, 0, "inOut"]], [[0, 0], [0.7, 0], [1.15, 12, "inOut"]]]}},
+    "armFarL": {"rot": {"layers": [[[0.0, 0], [0.1, -14], [0.3, 8], [0.36, 24, "quadIn"], [0.46, 8, "out"], [0.56, 24, "quadIn"], [0.66, 8, "out"], [0.95, 10, "inOut"], [1.4, 0, "inOut"]], [[0, 0], [0.7, 0], [1.15, 10, "inOut"]]]}},
+    "browL": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "browR": {"y": [[0.0, 0], [0.1, -8, "out"], [0.6, -5], [0.9, 0]]},
+    "mouthO": {"visible": [[0, false], [0.04, true], [0.32, false]]},
+    "mouthLaugh": {"visible": [[0, false], [0.32, true], [1.2, false]]},
+    "mouth": {"visible": [[0, true], [0.04, false], [1.2, true]]},
+    "chain": {"rot": [[0, 0], [0.7, 0], [1.15, -6, "inOut"]]}
+   },
+   "events": [
+    [0.04, "fx", "top_patla", {"not": "top: patla"}],
+    [0.36, "fx", "alkis"],
+    [0.56, "fx", "alkis"],
+    [0.95, "fx", "yeni_top", {"not": "top: dogus, size 1"}],
+    [0.9, "sfx", "ball_new"],
+    [1.2, "sfx", "bug_whistle"]
+   ]
+  },
+  "dokun_0": {
+   "dur": 0.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "glasses": {"y": [[0.06, 0], [0.26, -46, [0.32, 0, 0.25, 1.35]], [0.52, -43], [0.67, 4, "quadIn"], [0.75, -2, "out"], [0.82, 0]], "rot": [[0.06, 0], [0.26, -5, "out"], [0.52, -4], [0.67, 0]]},
+    "browL": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "browR": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.06, 0], [0.13, 1], [0.67, 1], [0.74, 0]]},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, -6, "out"], [0.6, -5], [0.9, 0]], [[0, -7]]]}},
+    "$root": {"sy": [[0.0, 1], [0.08, 0.975], [0.22, 1.02, "out"], [0.4, 1]]},
+    "armFarL": {"rot": [[0, 10]]},
+    "armFarU": {"rot": [[0, 15]]},
+    "armNearL": {"rot": [[0, 12]]},
+    "armNearU": {"rot": [[0, 13]]},
+    "chain": {"rot": [[0, -6]]},
+    "torso": {"rot": [[0, 13]]}
+   },
+   "build": [
+    ["glint", {"part": "pirilti", "at": 0.34, "dur": 0.36, "scale": 1.25, "spin": 70}]
+   ],
+   "events": [
+    [0.3, "sfx", "bug_tap"],
+    [0.36, "fx", "kivilcim", {"part": "pirilti"}]
+   ]
+  },
+  "dokun_1": {
+   "dur": 0.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "glasses": {"y": [[0.06, 0], [0.26, -46, [0.32, 0, 0.25, 1.35]], [0.52, -43], [0.67, 4, "quadIn"], [0.75, -2, "out"], [0.82, 0]], "rot": [[0.06, 0], [0.26, -5, "out"], [0.52, -4], [0.67, 0]]},
+    "browL": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "browR": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.06, 0], [0.13, 1], [0.67, 1], [0.74, 0]]},
+    "head": {"rot": {"layers": [[[0.0, 0], [0.2, -6, "out"], [0.6, -5], [0.9, 0]], [[0, -3.5]]]}},
+    "$root": {"sy": [[0.0, 1], [0.08, 0.975], [0.22, 1.02, "out"], [0.4, 1]]},
+    "armFarL": {"rot": [[0, 4]]},
+    "armFarU": {"rot": [[0, 8]]},
+    "armNearL": {"rot": [[0, 5]]},
+    "armNearU": {"rot": [[0, 7]]},
+    "chain": {"rot": [[0, -3]]},
+    "torso": {"rot": [[0, 6.5]]}
+   },
+   "build": [
+    ["glint", {"part": "pirilti", "at": 0.34, "dur": 0.36, "scale": 1.25, "spin": 70}]
+   ],
+   "events": [
+    [0.3, "sfx", "bug_tap"],
+    [0.36, "fx", "kivilcim", {"part": "pirilti"}]
+   ]
+  },
+  "dokun_2": {
+   "dur": 0.9,
+   "layers": {"blink": 0},
+   "tracks": {
+    "glasses": {"y": [[0.06, 0], [0.26, -46, [0.32, 0, 0.25, 1.35]], [0.52, -43], [0.67, 4, "quadIn"], [0.75, -2, "out"], [0.82, 0]], "rot": [[0.06, 0], [0.26, -5, "out"], [0.52, -4], [0.67, 0]]},
+    "browL": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "browR": {"y": [[0.06, 0], [0.26, -9, "out"], [0.52, -8], [0.72, 0]]},
+    "eyesWink": {"alpha": [[0, 0], [0.06, 0], [0.13, 1], [0.67, 1], [0.74, 0]]},
+    "head": {"rot": [[0.0, 0], [0.2, -6, "out"], [0.6, -5], [0.9, 0]]},
+    "$root": {"sy": [[0.0, 1], [0.08, 0.975], [0.22, 1.02, "out"], [0.4, 1]]}
+   },
+   "build": [
+    ["glint", {"part": "pirilti", "at": 0.34, "dur": 0.36, "scale": 1.25, "spin": 70}]
+   ],
+   "events": [
+    [0.3, "sfx", "bug_tap"],
+    [0.36, "fx", "kivilcim", {"part": "pirilti"}]
+   ]
+  },
+  "iterek_0": {
+   "dur": 0.72,
+   "loop": true,
+   "fade": 0.3,
+   "layers": {"look": 0},
+   "tracks": {
+    "torso": {"rot": [[0.0, 18.2], [0.18, 17.0], [0.36, 15.8], [0.54, 17.0], [0.72, 18.2]], "y": [[0.0, 8], [0.18, 4], [0.36, 8], [0.54, 4], [0.72, 8]]},
+    "head": {"rot": [[0.0, -9.0], [0.18, -10.5], [0.36, -9.0], [0.54, -7.5], [0.72, -9.0]]},
+    "armNearU": {"rot": [[0.0, 42.0], [0.18, 33.0], [0.36, 24.0], [0.54, 33.0], [0.72, 42.0]]},
+    "armNearL": {"rot": [[0.0, 58.47213595499958], [0.18, 47.29771798166021], [0.36, 45.52786404500042], [0.54, 56.70228201833979], [0.72, 58.47213595499958]]},
+    "armFarU": {"rot": [[0.0, 37.0], [0.18, 46.0], [0.36, 55.0], [0.54, 46.0], [0.72, 37.0]]},
+    "armFarL": {"rot": [[0.0, 35.52786404500042], [0.18, 46.70228201833979], [0.36, 48.47213595499958], [0.54, 37.29771798166021], [0.72, 35.52786404500042]]},
+    "legNearU": {"rot": [[0.0, 13.0], [0.18, 22.0], [0.36, 31.0], [0.54, 22.000000000000004], [0.72, 13.0]]},
+    "legNearL": {"rot": [[0.0, 9.055728090000843], [0.18, 12.595435963320428], [0.36, 34.94427190999916], [0.54, 31.404564036679584], [0.72, 9.055728090000844]]},
+    "legFarU": {"rot": [[0.0, 35.0], [0.18, 26.0], [0.36, 17.0], [0.54, 26.0], [0.72, 35.0]]},
+    "legFarL": {"rot": [[0.0, 34.94427190999916], [0.18, 31.404564036679584], [0.36, 9.055728090000844], [0.54, 12.595435963320424], [0.72, 34.94427190999915]]},
+    "chain": {"rot": [[0.0, -8.0], [0.18, -10.0], [0.36, -12.0], [0.54, -10.0], [0.72, -8.0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearFist": {"visible": [[0, true]]},
+    "handFar": {"visible": [[0, false]]},
+    "handFarFist": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthGrit": {"visible": [[0, true]]}
+   },
+   "events": [
+    [0.0, "fx", "adim", {"part": "handNearFist"}],
+    [0.36, "fx", "adim", {"part": "handFarFist"}],
+    [0.18, "sfx", "bug_effort"]
+   ]
+  },
+  "iterek_1": {
+   "dur": 0.72,
+   "loop": true,
+   "fade": 0.3,
+   "layers": {"look": 0},
+   "tracks": {
+    "torso": {"rot": [[0.0, 18.2], [0.18, 17.0], [0.36, 15.8], [0.54, 17.0], [0.72, 18.2]], "y": [[0.0, 8], [0.18, 4], [0.36, 8], [0.54, 4], [0.72, 8]]},
+    "head": {"rot": [[0.0, -9.0], [0.18, -10.5], [0.36, -9.0], [0.54, -7.5], [0.72, -9.0]]},
+    "armNearU": {"rot": [[0.0, 42.0], [0.18, 33.0], [0.36, 24.0], [0.54, 33.0], [0.72, 42.0]]},
+    "armNearL": {"rot": [[0.0, 58.47213595499958], [0.18, 47.29771798166021], [0.36, 45.52786404500042], [0.54, 56.70228201833979], [0.72, 58.47213595499958]]},
+    "armFarU": {"rot": [[0.0, 37.0], [0.18, 46.0], [0.36, 55.0], [0.54, 46.0], [0.72, 37.0]]},
+    "armFarL": {"rot": [[0.0, 35.52786404500042], [0.18, 46.70228201833979], [0.36, 48.47213595499958], [0.54, 37.29771798166021], [0.72, 35.52786404500042]]},
+    "legNearU": {"rot": [[0.0, 19.0], [0.18, 28.0], [0.36, 37.0], [0.54, 28.000000000000004], [0.72, 19.0]]},
+    "legNearL": {"rot": [[0.0, 21.05572809000084], [0.18, 24.595435963320426], [0.36, 46.94427190999916], [0.54, 43.40456403667959], [0.72, 21.055728090000844]]},
+    "legFarU": {"rot": [[0.0, 41.0], [0.18, 32.0], [0.36, 23.0], [0.54, 32.0], [0.72, 41.0]]},
+    "legFarL": {"rot": [[0.0, 46.94427190999916], [0.18, 43.40456403667959], [0.36, 21.055728090000844], [0.54, 24.595435963320426], [0.72, 46.94427190999915]]},
+    "chain": {"rot": [[0.0, -8.0], [0.18, -10.0], [0.36, -12.0], [0.54, -10.0], [0.72, -8.0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearFist": {"visible": [[0, true]]},
+    "handFar": {"visible": [[0, false]]},
+    "handFarFist": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthGrit": {"visible": [[0, true]]}
+   },
+   "events": [
+    [0.0, "fx", "adim", {"part": "handNearFist"}],
+    [0.36, "fx", "adim", {"part": "handFarFist"}],
+    [0.18, "sfx", "bug_effort"]
+   ]
+  },
+  "iterek_2": {
+   "dur": 0.72,
+   "loop": true,
+   "fade": 0.3,
+   "layers": {"look": 0},
+   "tracks": {
+    "torso": {"rot": [[0.0, 18.2], [0.18, 17.0], [0.36, 15.8], [0.54, 17.0], [0.72, 18.2]], "y": [[0.0, 8], [0.18, 4], [0.36, 8], [0.54, 4], [0.72, 8]]},
+    "head": {"rot": [[0.0, -9.0], [0.18, -10.5], [0.36, -9.0], [0.54, -7.5], [0.72, -9.0]]},
+    "armNearU": {"rot": [[0.0, 42.0], [0.18, 33.0], [0.36, 24.0], [0.54, 33.0], [0.72, 42.0]]},
+    "armNearL": {"rot": [[0.0, 58.47213595499958], [0.18, 47.29771798166021], [0.36, 45.52786404500042], [0.54, 56.70228201833979], [0.72, 58.47213595499958]]},
+    "armFarU": {"rot": [[0.0, 37.0], [0.18, 46.0], [0.36, 55.0], [0.54, 46.0], [0.72, 37.0]]},
+    "armFarL": {"rot": [[0.0, 35.52786404500042], [0.18, 46.70228201833979], [0.36, 48.47213595499958], [0.54, 37.29771798166021], [0.72, 35.52786404500042]]},
+    "legNearU": {"rot": [[0.0, 24.0], [0.18, 33.0], [0.36, 42.0], [0.54, 33.0], [0.72, 24.0]]},
+    "legNearL": {"rot": [[0.0, 33.05572809000084], [0.18, 36.595435963320426], [0.36, 58.94427190999916], [0.54, 55.40456403667959], [0.72, 33.05572809000084]]},
+    "legFarU": {"rot": [[0.0, 46.0], [0.18, 37.0], [0.36, 28.0], [0.54, 37.0], [0.72, 46.0]]},
+    "legFarL": {"rot": [[0.0, 58.94427190999916], [0.18, 55.40456403667959], [0.36, 33.05572809000084], [0.54, 36.595435963320426], [0.72, 58.94427190999915]]},
+    "chain": {"rot": [[0.0, -8.0], [0.18, -10.0], [0.36, -12.0], [0.54, -10.0], [0.72, -8.0]]},
+    "handNear": {"visible": [[0, false]]},
+    "handNearFist": {"visible": [[0, true]]},
+    "handFar": {"visible": [[0, false]]},
+    "handFarFist": {"visible": [[0, true]]},
+    "mouth": {"visible": [[0, false]]},
+    "mouthGrit": {"visible": [[0, true]]}
+   },
+   "events": [
+    [0.0, "fx", "adim", {"part": "handNearFist"}],
+    [0.36, "fx", "adim", {"part": "handFarFist"}],
+    [0.18, "sfx", "bug_effort"]
+   ]
+  }
+ }
+}

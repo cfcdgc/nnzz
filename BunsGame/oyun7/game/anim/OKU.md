@@ -20,6 +20,10 @@ Kanıtlar: `orkestra/kanit/BG7-klipler.jpg` (sembol kazanç + iniş şeritleri),
 `python tools/anim/maskot_bak.py <out.jpg> bosta_0,spin_1 [n] [ölçek]`, `python tools/anim/on_bakis.py win`. Dokuları önizleme araçları için
 anahtar başına dosyaya bölmek: `python tools/anim/doku_ayir.py` → `qa/anim-doku/` (pakete girmez).
 
+**v1.3.0 (29 Kasım 2026):** her sembolün kazancına kendi renginde arka ışık halkası (`glow`, `backlight`/`burst`), J/Q/K zıplar, K havada tekme (≤ 4,7°),
+WILD inişinde `fx:halka` + `fx:kivilcim`, kazancında iki küçük sikke; böcekte büyük boşta döngüsü, ek oyun `f_bak`, `kazanc_k` zıplaması, daha derin nefes.
+Ayrıntı `TASARIM.md` §0b. Denetim 0 ihlal.
+
 ## 1. Semboller
 
 Her tanım `size [256, 256]`, `fill 1`; hücreye `a.boyut(87, 87)`. Klipler (sn):

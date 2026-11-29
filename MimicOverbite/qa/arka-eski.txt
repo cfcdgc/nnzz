@@ -1,0 +1,123 @@
+  // ---- background: the vault plate (cover, slow drift), the moonbeam breathing, two chains swaying, gold piles in the corners
+  function arkaKur() {
+    const P = PX(), K = S.katman.arka, Ef = S.Efekt;
+    arka = { kap: new P.Container(), bg: new P.Sprite(S.doku.al('bg/plate_land')) };
+    arka.bg.anchor.set(0.5); K.addChild(arka.kap); arka.kap.addChild(arka.bg);
+    arka.isik = spr('fx/beam', 300, { ax: 0.5, ay: 0 }); arka.isik.blendMode = 'add'; arka.isik.alpha = 0.3; arka.isik.rotation = 0.42; arka.kap.addChild(arka.isik);
+    // the floor band: the lower part of the vault (the bar's strip and the floor under the chest) is calm dark stone, so the
+    // bottom never reads as a pale band when a card dims the stage (v0.2.0, the owner: "altlar beyaz")
+    // It lives in arka.on, which hayatKur puts on top of the background layer (over the fog strips), with the gold piles on it.
+    arka.on = new P.Container(); arka.on.label = 'arkaOn';
+    arka.zemin = new P.Sprite(zeminDoku()); arka.zemin.label = 'zeminKoyu'; arka.zemin.tint = ZEMIN.renk;
+    arka.zeminAlt = new P.Sprite(P.Texture.WHITE); arka.zeminAlt.label = 'zeminKoyuAlt'; arka.zeminAlt.tint = ZEMIN.renk; arka.zeminAlt.alpha = ZEMIN.alfa;
+    arka.on.addChild(arka.zemin, arka.zeminAlt);
+    arka.zincir = ['bg/chain1', 'bg/chain2'].map((k, i) => zincirKur(k, i));
+    arka.kap.addChild(...arka.zincir.map(z => z.view));
+    arka.altin = ['bg/coins1', 'bg/coins2'].map(k => { const a = spr(k, 0, { ax: 0.5, ay: 1 }); arka.on.addChild(a); return a; });
+    S.every((dt, t) => {
+      if (arka.k === undefined) return; const s = t / 1000;
+      arka.bg.position.set(arka.cx + 16 * Math.sin(s / 2.1) + 5 * Math.sin(s / 0.93), arka.cy + 8 * Math.sin(s / 2.7 + 1)); arka.bg.scale.set(arka.k * (1.05 + 0.012 * Math.sin(s / 1.7)));   // the vault drifts slowly (a breathing camera), never stands still
+      arka.isik.alpha = 0.22 + 0.1 * (0.5 + 0.5 * Math.sin(s / 4.3)) + 0.04 * Math.sin(s / 1.9);
+    });
+    S.every(dt => { for (const z of arka.zincir) zincirAdim(z, dt); }, { ambient: true });      // ambient clock: turbo never hurries the chains
+  }
+
+  // ---- the floor band: a vertical ramp (transparent at the top, calm dark stone from the chest's foot down), tinted
+  // v0.2.1: since ui-core 0.2.5 the kit dims the bar strip under a card too; the band stays as the scene's calm stone floor (part of the v0.2.0 look)
+  const ZEMIN = { renk: 0x17111d, alfa: 0.68 };
+  function zeminDoku() {
+    const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
+    for (let i = 0; i <= 16; i++) { const u = i / 16, e = u * u * (3 - 2 * u); gr.addColorStop(u, 'rgba(255,255,255,' + (e * ZEMIN.alfa).toFixed(3) + ')'); }
+    g.fillStyle = gr; g.fillRect(0, 0, 4, 256); return PX().Texture.from(c);
+  }
+
+  /* ---- the hanging chains (v0.2.0): a jointed pendulum. The top link hangs from a fixed point off the top of the screen;
+     the chain is cut into links that are nested (each one hangs from the foot of the one above), so nothing can come apart.
+     The top swings slowly as a pendulum (period ZINCIR.periyot, +-ZINCIR.genlik deg at the foot); every lower link follows the
+     one above it through a damped spring, a little late (follow-through: the chain bends, it never turns as one rigid bar).
+     A bite or a big win kicks the pendulum (zincirSars): the swing grows for a moment and dies away with the damping. */
+  const ZINCIR = { parca: 6, ust: 0.85, periyot: [3.3, 3.8], genlik: [4.2, 4.8], faz: [0, 2.1], yay: 70, sonum: 7, sarsSonum: 0.25, ort: 3 };
+  function zincirKur(key, i) {
+    const P = PX(), tex = S.doku.al(key), n = ZINCIR.parca, H = tex.frame.height, W = tex.frame.width, ort = ZINCIR.ort;
+    const view = new P.Container(); view.label = 'zincir' + i;
+    const z = { view, parcalar: [], i, T: ZINCIR.periyot[i], A: ZINCIR.genlik[i] * Math.PI / 180, faz: ZINCIR.faz[i], t: 0, x: 0, v: 0, aci: [], hiz: [] };
+    let ust = view;
+    for (let k = 0; k < n; k++) {
+      const y0 = Math.round(H * k / n), y1 = k === n - 1 ? H : Math.min(H, Math.round(H * (k + 1) / n) + ort);
+      const t = new P.Texture({ source: tex.source, frame: new P.Rectangle(tex.frame.x, tex.frame.y + y0, W, y1 - y0) });
+      const kap = new P.Container(), sp = new P.Sprite(t); sp.anchor.set(0.5, 0); kap.addChild(sp);
+      kap.position.set(0, k ? Math.round(H * k / n) - Math.round(H * (k - 1) / n) : 0);      // hangs from the foot of the link above
+      ust.addChild(kap); ust = kap; z.parcalar.push(kap); z.aci.push(0); z.hiz.push(0);
+    }
+    z.boy = H; z.w = W; return z;
+  }
+  // one clock step (ms, game clock): the pendulum of the top, the kick oscillator, the links' follow-through
+  function zincirAdim(z, dt) {
+    const h = 1 / 240, w = 2 * Math.PI / z.T; let kalan = Math.min(0.1, dt / 1000);
+    while (kalan > 1e-6) {
+      const d = Math.min(h, kalan); kalan -= d; z.t += d;
+      // the kick: a damped oscillator at the pendulum's own frequency, added to the steady swing
+      z.v += (-w * w * z.x - 2 * ZINCIR.sarsSonum * w * z.v) * d; z.x += z.v * d;
+      const tepe = z.A * ZINCIR.ust * Math.sin(w * z.t + z.faz) + z.x;
+      // absolute angle of each link: the top one is the pendulum, every lower one is pulled toward the one above
+      let onceki = tepe;
+      for (let k = 0; k < z.aci.length; k++) {
+        if (k === 0) { z.aci[0] = tepe; onceki = tepe; continue; }
+        const a = -ZINCIR.yay * (z.aci[k] - onceki) - ZINCIR.sonum * z.hiz[k];
+        z.hiz[k] += a * d; z.aci[k] += z.hiz[k] * d; onceki = z.aci[k];
+      }
+    }
+    // a nested link turns by its angle relative to the link above it
+    for (let k = 0; k < z.parcalar.length; k++) z.parcalar[k].rotation = z.aci[k] - (k ? z.aci[k - 1] : 0);
+  }
+  // a bite / a big win shakes the vault: both chains get a push (guc: 1 = a bite)
+  function zincirSars(guc) {
+    if (!arka || !arka.zincir) return; SO.sayac.zincir++;
+    arka.zincir.forEach((z, i) => { z.v += (0.06 + 0.015 * i) * (guc || 1) * (Math.cos(2 * Math.PI / z.T * z.t + z.faz) >= 0 ? 1 : -1); });   // along the swing: it grows, never stalls
+  }
+  SO.zincir = () => (arka && arka.zincir ? arka.zincir.map(z => ({ aci: z.aci.map(a => +(a * 180 / Math.PI).toFixed(3)), uc: +(z.aci[z.aci.length - 1] * 180 / Math.PI).toFixed(3), tepe: (() => { const b = z.view.getGlobalPosition(); return [+b.x.toFixed(2), +b.y.toFixed(2)]; })() })) : null);
+  function arkaCiz() {
+    const g = Y.gorunen, port = durum.port, bg = arka.bg;
+    bg.texture = S.doku.al(port ? 'bg/plate_port' : 'bg/plate_land');
+    arka.k = Math.max(g.w / bg.texture.width, g.h / bg.texture.height); arka.cx = g.x + g.w / 2; arka.cy = g.y + g.h / 2;
+    bg.position.set(arka.cx, arka.cy); bg.scale.set(arka.k * 1.04);
+    const f = SO.serbest, s = durum.k;
+    // the moonbeam falls from the top right window across the room (behind the chest)
+    arka.isik.position.set(g.x + g.w * (port ? 0.86 : 0.83), g.y - 20); arka.isik.scale.set((port ? 1.4 : 1.15) * Math.max(0.6, s));
+    arka.zincir[0].view.position.set(port ? g.x + 40 : f.x + f.w * 0.085, g.y - 30); arka.zincir[1].view.position.set(port ? g.x + g.w - 40 : f.x + f.w * 0.915, g.y - 30);
+    for (const z of arka.zincir) z.view.scale.set((port ? 0.9 : 1) * 40 / z.w * 1.6 * Math.max(0.7, s));
+    // the floor band: from a little above the chest's foot (transparent) to the bottom of the screen (dark stone)
+    const ayak = sandik ? sandik.y + (GT + durum.satir * C + BASE_H) * sandik.scale.y : g.y + g.h * 0.8, bk = SO.barKutu;
+    const z0 = Math.min(ayak - 70 * s, bk ? bk.y0 - 90 * s : ayak), z1 = bk ? Math.max(ayak + 4 * s, bk.y0 + 6 * s) : ayak + 40 * s;
+    arka.zemin.position.set(g.x - 4, z0); arka.zemin.width = g.w + 8; arka.zemin.height = Math.max(8, z1 - z0);
+    arka.zemin.dolu = { y0: z0, y1: z1 };
+    const altY = z0 + arka.zemin.height - 0.5; arka.zeminAlt.position.set(g.x - 4, altY); arka.zeminAlt.width = g.w + 8; arka.zeminAlt.height = Math.max(0, g.y + g.h + 8 - altY);
+    // gold piles: 16:9 only, in the corners beside the bar (they never reach it: x < bar left - 6, x > bar right + 6)
+    const bar = SO.barKutu;
+    arka.altin.forEach((a, i) => {
+      a.visible = !port && !!bar; if (!a.visible) return;
+      const w = Math.min(230 * s, (i ? g.x + g.w - bar.x1 : bar.x0 - g.x) - 10); a.scale.set(Math.max(0.05, w) / a.texture.width);
+      a.position.set(i ? g.x + g.w - w / 2 : g.x + w / 2, g.y + g.h + 4);
+    });
+  }
+  // ambient life: dust motes in the beam, now and then a glint on the gold piles or a chain creak (calm, no particle fog)
+  function hayatKur() {
+    const Ef = S.Efekt, K = S.katman.arka;
+    SO.hayat = {
+      sis: [Ef.ortam.sis({ y: 470, yukseklik: 300, hiz: 16, alfa: 0.16, renk: 0xb9c6f0, kat: 2, katman: K }), Ef.ortam.sis({ y: 120, yukseklik: 240, hiz: -11, alfa: 0.12, renk: 0xc8d4ff, kat: 1, katman: K })],
+      // two torches on the vault walls (warm flicker on the stone) and their glow on the chest's sides (front light, faint)
+      mesale: [Ef.ortam.titrekIsik(-999, -999, { yaricap: 340, renk: 0xff9a4a, guc: 0.42, katman: K }), Ef.ortam.titrekIsik(-999, -999, { yaricap: 340, renk: 0xff9a4a, guc: 0.42, hiz: 0.9, katman: K })],
+      yan: [Ef.ortam.titrekIsik(-999, -999, { yaricap: 210, renk: 0xffa860, guc: 0.16, katman: S.katman.on }), Ef.ortam.titrekIsik(-999, -999, { yaricap: 210, renk: 0xffa860, guc: 0.16, hiz: 1.1, katman: S.katman.on })],
+      tozYan: [Ef.yayici('toz', { x: -999, y: -999, oran: 0.9, alan: [260, 520], renk: [0xdfe8ff, 0xffe0b0], olcek: [0.05, 0.1], hiz: [4, 10], yon: -90, yayilim: 60, omur: [4, 7], katman: K }),
+        Ef.yayici('toz', { x: -999, y: -999, oran: 0.9, alan: [260, 520], renk: [0xdfe8ff, 0xffe0b0], olcek: [0.05, 0.1], hiz: [4, 10], yon: -90, yayilim: 60, omur: [4, 7], katman: K })],
+      toz: Ef.yayici('toz', { x: -999, y: -999, oran: 1.6, alan: [260, 420], renk: [0xdfe8ff, 0xbfd0ff], olcek: [0.06, 0.12], hiz: [3, 9], yon: 70, yayilim: 40, omur: [4, 7], katman: K }),
+      yasam: Ef.ortam.yasam({ aralik: [2.2, 4.5], ilk: 1.5, olaylar: [
+        { agirlik: 3, yap: () => { const a = arka.altin[Math.random() < 0.5 ? 0 : 1]; if (!a.visible) return; const b = a.getBounds(), p = K.toLocal({ x: b.x + b.width * (0.2 + 0.6 * Math.random()), y: b.y + b.height * (0.3 + 0.4 * Math.random()) });
+          Ef.patlat('isilti', p.x, p.y, { adet: 2, renk: [0xffffff, 0xffe08a], olcek: [0.25, 0.4], katman: K, ambient: true }); } },
+        { agirlik: 1, yap: () => { if (!durum.mesgul) sesCal('chain_creak', { vol: 0.6 }); } },
+        { agirlik: 2, yap: () => { if (!durum.mesgul && !durum.bonus && disDeger.every(v => v === 1)) disParilti(Math.floor(Math.random() * COLS), 0.5); } },
+        { agirlik: 2, yap: () => logoParilti() }] }),
+    };
+    K.addChild(arka.on);      // the floor band and the gold piles over the fog strips
+  }
+

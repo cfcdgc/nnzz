@@ -22,70 +22,70 @@ BONE4.win               1.3   0       0       0       0       1.343   100    13.
 BONE4.dim               0.2   0       0       0       0       0.023   0      1.126  -   yes yes 3.452 
 H1.land                 0.46  1.38    0       2.614   2.614   0.35    47     13.488 yes yes yes 0     crest
 H1.idle                 5     0.458   0       1.2     1.2     0.069   100    0.11   -   -   -   0     crest
-H1.win                  1.22  2.762   0       4.823   4.823   1.7     36     16.837 yes yes yes 0     crest
+H1.win                  1.22  2.874   0       4.973   4.973   1.768   35     17.995 yes yes yes 0     crest
 H1.dim                  0.2   0.317   0       0       0       0.039   0      1.088  -   yes yes 2.948 
 H2.land                 0.52  0       0       0       0       1.242   100    3.212  yes yes yes 0     body,coinBackL,coinBackR,coinBackM,coin1,coin2,coin3
 H2.idle                 3     0       0       0       0       0.123   100    0.029  -   -   -   0     
-H2.win                  1.24  0       0       0       31.776  5.386   100    9.549  yes yes yes 0     body,coinBackL,coinBackR,coinBackM,coin1,coin2,coin3
+H2.win                  1.24  0.013   0       0       32.295  8.181   85     16.158 yes yes yes 0     body,coinBackL,coinBackR,coinBackM,coin1,coin2,coin3
 H2.dim                  0.2   0.003   0       0       0       0.135   0      0.891  -   yes yes 2.764 
 H3.land                 0.5   0.006   0       0       2.177   1.048   13     8.554  yes yes yes 0     string1,string2,string3,string4,string5
 H3.idle                 4     0       0       0       0.897   0.012   100    0.359  -   -   -   0     
-H3.win                  1.24  0.006   0       0       6.906   2.536   21     4.748  yes yes yes 0     bar,string1,string2,string3,string4,string5
+H3.win                  1.24  0.013   0       0       8.284   4.162   15     6.134  yes yes yes 0     bar,string1,string2,string3,string4,string5
 H3.dim                  0.2   0.003   0       0       0       0.11    0      1.036  -   yes yes 2.431 
 H4.land                 0.48  0.002   0       0       0       0.686   68     15.186 yes yes yes 0     flame
 H4.idle                 2.2   0       0       0       0       0.149   100    0.896  yes yes yes 0     flame
-H4.win                  1.24  0.003   0       0       2.89    2.127   51     11.601 yes yes yes 0     flame
+H4.win                  1.24  3.051   0       3.765   6.156   2.893   55     16.535 yes yes yes 0     body,glass,flame
 H4.dim                  0.2   0.002   0       0       0       0.059   0      1.047  -   yes yes 3.011 
 L1.land                 0.44  0       0       0       0       0.389   100    7.915  yes yes yes 0.011 one,zero
 L1.idle                 5.6   0       0       0       0       0.014   100    0.031  -   -   -   0     
-L1.win                  1.06  4.297   0       0       0       0.644   100    5.208  yes yes yes 0     one,zero
+L1.win                  1.06  4.688   0       0       0       1.344   48     11.279 yes yes yes 0     one,zero
 L1.dim                  0.2   0.633   0       0       0       0.032   0      0.893  -   yes yes 2.512 
 L2.land                 0.44  0       0       0       0       0.357   0      11.289 yes yes yes 0.057 
 L2.idle                 3.5   0       0       0       0       0       0      0      -   -   -   0     
-L2.win                  1.1   0       0       0       0       0.932   0      16.093 yes yes yes 0     
+L2.win                  1.1   2.353   0       5.117   5.117   1.049   16     17.197 yes yes yes 0     glyph
 L2.dim                  0.2   0       0       0       0       0.021   0      1.009  -   yes yes 3.18  
 L3.land                 0.46  0       0       0       0       0.185   0      3.072  yes yes -   0     
 L3.idle                 4.4   0       0       0       0       0       0      0      -   -   -   0     
-L3.win                  1.2   0       0       0       0       0.72    0      7.992  yes yes yes 0     
+L3.win                  1.2   0       0       0       0       1.014   0      9.522  yes yes yes 0     
 L3.dim                  0.2   0       0       0       0       0.022   0      1.023  -   yes -   3.209 
 L4.land                 0.36  1.43    0       2.065   2.065   0.133   50     7.125  yes yes yes 0     glyph
 L4.idle                 4.8   0       0       0       0       0       0      0      -   -   -   0     
-L4.win                  1.16  2.116   0       4.765   4.765   0.639   20     15.719 yes yes yes 0     glyph
+L4.win                  1.16  2.133   0       4.765   4.765   0.74    17     14.837 yes yes yes 0     glyph
 L4.dim                  0.2   0       0       0       0       0.021   0      1.006  -   yes yes 3.173 
 L5.land                 0.42  0       0       0       0       0.155   0      7.018  yes yes yes 0.001 
 L5.idle                 4     0       0       0       0       0       0      0      -   -   -   0     
-L5.win                  1.2   0       0       0       0       0.673   0      11.102 yes yes yes 0     
+L5.win                  1.2   0       0       0       0       0.906   0      14.463 yes yes yes 0     
 L5.dim                  0.2   0       0       0       0       0.021   0      1.009  -   yes yes 3.18  
 S.land                  0.62  0.003   0       0       4.121   0.85    19     9.115  yes yes yes 0     steak
 S.idle                  3.2   0       0       0       0       0       0      0      -   -   -   0     
 S.anticipate            0.64  0.001   0       0       1.581   0.123   82     0.962  -   yes -   0     steak
-S.win                   1.3   0.003   0       0       7.172   1.58    60     10.896 yes yes yes 0     steak
+S.win                   1.3   0.003   0       0       7.172   1.665   62     11.754 yes yes yes 0     steak
 S.dim                   0.2   0.002   0       0       0       0.051   0      0.773  -   yes yes 2.453 
 W.land                  0.4   0       0       0       0       0.791   2      7.02   yes yes yes 0     
 W.stamp                 0.5   0       0       0       0       2.351   0      11.592 -   yes yes 0     
 W.idle                  2.6   0       0       0       0       0.065   100    0.054  -   -   -   0     pad3
 W.anticipate            0.6   0       0       0       0       0.257   11     0.437  -   yes -   0     pad3
-W.win                   1.2   0       0       0       0       3.348   16     13.868 yes yes yes 0     pad1,pad2,pad3,pad4,pad5
+W.win                   1.2   0       0       0       0       4.133   16     15.843 yes yes yes 0     pad1,pad2,pad3,pad4,pad5
 W.dim                   0.2   0       0       0       0       0.115   0      1.096  -   yes yes 2.781 
 (* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
 
 similarity of "win" clips (1 = same motion; limit 0.85)
             BONE1     BONE2     BONE3     BONE4     H1        H2        H3        H4        L1        L2        L3        L4        L5        S         W         
-BONE1       1.00      0.09      0.30      0.00      0.00      0.62      0.07      0.52      0.06      0.01      0.00      0.06      0.00      0.62      0.03      
-BONE2       0.09      1.00      0.78      0.18      0.17      0.00      0.05      0.12      0.00      0.01      0.00      0.09      0.00      0.00      0.03      
-BONE3       0.30      0.78      1.00      0.01      0.00      0.36      0.03      0.39      0.39      0.00      0.00      0.14      0.00      0.43      0.04      
-BONE4       0.00      0.18      0.01      1.00      0.59      0.22      0.02      0.03      0.52      0.00      0.00      0.01      0.00      0.15      0.03      
-H1          0.00      0.17      0.00      0.59      1.00      0.07      0.14      0.08      0.47      0.33      0.03      0.10      0.18      0.50      0.04      
-H2          0.62      0.00      0.36      0.22      0.07      1.00      0.14      0.66      0.40      0.02      0.01      0.14      0.01      0.57      0.05      
-H3          0.07      0.05      0.03      0.02      0.14      0.14      1.00      0.15      0.09      0.19      0.06      0.18      0.22      0.06      0.58      
-H4          0.52      0.12      0.39      0.03      0.08      0.66      0.15      1.00      0.24      0.23      0.00      0.33      0.18      0.42      0.06      
-L1          0.06      0.00      0.39      0.52      0.47      0.40      0.09      0.24      1.00      0.01      0.01      0.08      0.01      0.61      0.03      
-L2          0.01      0.01      0.00      0.00      0.33      0.02      0.19      0.23      0.01      1.00      0.03      0.50      0.55      0.03      0.04      
-L3          0.00      0.00      0.00      0.00      0.03      0.01      0.06      0.00      0.01      0.03      1.00      0.00      0.18      0.02      0.10      
-L4          0.06      0.09      0.14      0.01      0.10      0.14      0.18      0.33      0.08      0.50      0.00      1.00      0.76      0.22      0.08      
-L5          0.00      0.00      0.00      0.00      0.18      0.01      0.22      0.18      0.01      0.55      0.18      0.76      1.00      0.04      0.23      
-S           0.62      0.00      0.43      0.14      0.50      0.58      0.06      0.42      0.60      0.03      0.02      0.22      0.04      1.00      0.00      
-W           0.03      0.03      0.04      0.03      0.04      0.05      0.58      0.06      0.03      0.03      0.10      0.08      0.23      0.00      1.00      
+BONE1       1.00      0.09      0.30      0.00      0.00      0.59      0.04      0.57      0.05      0.05      0.00      0.05      0.00      0.64      0.03      
+BONE2       0.09      1.00      0.78      0.18      0.17      0.00      0.03      0.13      0.00      0.03      0.00      0.08      0.00      0.00      0.03      
+BONE3       0.30      0.78      1.00      0.01      0.00      0.31      0.02      0.36      0.27      0.08      0.00      0.12      0.00      0.43      0.04      
+BONE4       0.00      0.18      0.01      1.00      0.57      0.22      0.02      0.03      0.36      0.02      0.00      0.01      0.00      0.15      0.03      
+H1          0.00      0.17      0.00      0.57      1.00      0.04      0.08      0.00      0.24      0.31      0.10      0.11      0.16      0.48      0.04      
+H2          0.59      0.00      0.31      0.21      0.04      1.00      0.23      0.70      0.36      0.12      0.10      0.17      0.09      0.52      0.13      
+H3          0.04      0.03      0.02      0.02      0.08      0.23      1.00      0.24      0.36      0.17      0.29      0.28      0.41      0.04      0.32      
+H4          0.57      0.13      0.36      0.03      0.00      0.70      0.25      1.00      0.28      0.31      0.09      0.34      0.23      0.42      0.14      
+L1          0.05      0.00      0.27      0.36      0.24      0.36      0.36      0.28      1.00      0.13      0.32      0.46      0.32      0.43      0.34      
+L2          0.05      0.03      0.08      0.02      0.31      0.12      0.17      0.31      0.14      1.00      0.10      0.47      0.55      0.10      0.06      
+L3          0.00      0.00      0.00      0.00      0.10      0.10      0.29      0.09      0.32      0.10      1.00      0.00      0.14      0.02      0.15      
+L4          0.05      0.08      0.12      0.01      0.11      0.17      0.28      0.34      0.46      0.47      0.00      1.00      0.73      0.18      0.20      
+L5          0.00      0.00      0.00      0.00      0.16      0.09      0.42      0.23      0.32      0.55      0.15      0.73      1.00      0.04      0.37      
+S           0.64      0.00      0.43      0.15      0.48      0.52      0.04      0.42      0.42      0.10      0.02      0.18      0.04      1.00      0.01      
+W           0.03      0.03      0.04      0.03      0.04      0.13      0.32      0.14      0.34      0.06      0.15      0.20      0.37      0.01      1.00      
 
 similarity of "land" clips (1 = same motion; limit 0.85)
             BONE1     BONE2     BONE3     BONE4     H1        H2        H3        H4        L1        L2        L3        L4        L5        S         W         
@@ -107,14 +107,15 @@ W           0.17      0.43      0.32      0.48      0.27      0.12      0.84    
 
 PASS: no violations
 
-warnings (3):
-  - L3.win: reaches 16.327 % into the neighbour cell
+warnings (4):
+  - H2.win: reaches 13.015 % into the neighbour cell
+  - L3.win: reaches 24.238 % into the neighbour cell
   - W.stamp: reaches 30 % into the neighbour cell
-  - W.win: reaches 14.085 % into the neighbour cell
+  - W.win: reaches 18.501 % into the neighbour cell
 
 == PUPPETS (maskot)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
 symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
-maskot.idle             9.6   0       0       0       15.587  1.268   100    1.423  -   -   -   0     tail,chomp_jaw,chomp_tongue,chomp_lidL,chomp_lidR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR
+maskot.idle             9.6   0.171   0       1.1     15.496  2.086   100    1.555  yes -   -   0     body,tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_irisL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL_toe1,pawR_toe1
 maskot.ear_snarl        0.42  0       0       0       13.935  0.024   100    0.662  -   -   -   0     snarl_earR
 maskot.ear_chomp        0.5   0       0       0       11.993  0.037   100    0.459  -   -   -   0     
 maskot.tap_L            0.62  0       0       0       0       0.058   100    0.696  yes -   -   0     
@@ -123,8 +124,8 @@ maskot.lick_chomp       0.7   0       0       0       16      0.112   100    0.5
 maskot.blink_chomp      0.2   0       0       0       0       0.055   100    1.695  -   -   -   0     chomp_lidL,chomp_lidR
 maskot.blink_snooze     0.42  0       0       0       0       0.028   100    0.509  -   -   -   0     
 maskot.look_snarl       1.2   0       0       0       9.666   0.201   100    0.265  -   -   -   0.046 snarl_earL,snarl_earR
-maskot.spin             0.7   0       0       0       9.697   0.409   100    0.311  yes -   -   0.405 tail
-maskot.reels            0.5   0       0       0       8       0.025   100    0.067  -   -   -   0     
+maskot.spin             0.7   0       0       0       11.426  1.178   100    0.484  yes -   -   0.76  tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_earL,snooze_earR
+maskot.reels            0.5   0       0       0       8.184   0.073   100    0.069  -   -   -   0     
 maskot.grab_snarl       0.9   0       0       0       26.694  2.751   100    3.626  yes yes yes 0.039 snarl_neck,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_earL,chomp_earR,chomp_tongue,chomp_tag,snooze_earL,snooze_earR
 maskot.grab_chomp       1.24  0       0       0       22.759  2.775   100    3.017  yes yes yes 0.023 tail,snarl_earL,snarl_earR,chomp_neck,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_earL,snooze_earR
 maskot.grab_snooze      1.3   0       0       0       15.333  1.908   100    1.22   -   yes yes 0.019 snarl_earL,snarl_earR,chomp_earL,chomp_earR,snooze_neck,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag
@@ -133,11 +134,12 @@ maskot.tag_chomp        0.5   0       0       0       13.935  0.041   100    1.1
 maskot.tag_snooze       0.5   0       0       0       13.935  0.041   100    1.125  -   -   -   0     snooze_tag
 maskot.tags_clear       0.5   0       0       0       0       0.073   100    0.679  -   -   -   0     snarl_tag,chomp_tag,snooze_tag
 maskot.anticipate       1.2   0       0       0       18      1.057   100    1.399  -   -   -   0     tail,snarl_earL,snarl_earR,chomp_earL,chomp_earR,chomp_browL,chomp_browR,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
-maskot.bark2            0.95  0       0       0       14      1.192   100    1.437  -   -   -   0.05  tail,snarl_head,snarl_collar,snarl_jaw,snarl_tongue,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_irisR,chomp_lidR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_irisL,snooze_irisR
-maskot.bark3            1.05  0       0       0       15.947  1.243   100    1.437  -   -   -   0.002 tail,snarl_head,snarl_collar,snarl_jaw,snarl_tongue,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_irisR,chomp_lidR,chomp_tag,snooze_collar,snooze_jaw,snooze_tongue,snooze_tag
-maskot.react_big        1.6   0       0       0       22      3.668   100    2.125  yes -   -   0.05  tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_irisR,snooze_tag
+maskot.bark2            0.95  0.093   0       0.6     14      1.869   100    1.374  yes -   -   0.053 tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_irisR,chomp_lidR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL
+maskot.bark3            1.05  0.109   0       0.7     15.947  2.208   100    1.368  yes -   -   0.007 body,tail,snarl_neck,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_neck,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_neck,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
+maskot.react_big        1.6   0.233   0       1.498   22.033  6.274   100    2.089  yes -   -   0.05  body,tail,snarl_neck,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_neck,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_neck,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
 maskot.react_epic       2.1   0       0       0       27.071  6.651   45     1.565  yes yes yes 0.092 tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
-maskot.bonus_trigger    2.22  0       0       0       24.917  4.465   100    1.503  yes yes yes 0.037 tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
+maskot.bonus_trigger    2.22  0       0       0       29.146  5.649   100    1.503  yes yes yes 0.042 body,tail,snarl_neck,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_neck,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_neck,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawL,pawL_toe1,pawL_toe2,pawL_toe3,pawL_toe4,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
+maskot.proud            1.1   0.156   0       1       22.509  2.17    100    1.619  yes yes yes 0.088 body,tail,snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag,chomp_neck,chomp_head,chomp_earL,chomp_earR,chomp_collar,chomp_jaw,chomp_tongue,chomp_irisL,chomp_lidL,chomp_browL,chomp_irisR,chomp_lidR,chomp_browR,chomp_tag,snooze_neck,snooze_head,snooze_earL,snooze_earR,snooze_collar,snooze_jaw,snooze_tongue,snooze_irisL,snooze_lidL,snooze_browL,snooze_irisR,snooze_lidR,snooze_browR,snooze_tag,pawR,pawR_toe1,pawR_toe2,pawR_toe3,pawR_toe4
 maskot.meh              0.8   0       0       0       16      0.399   100    0.55   yes -   -   0.015 chomp_tongue
 maskot.miss             0.9   0       0       0       17      0.641   100    0.643  -   -   -   0.07  snarl_head,snarl_earL,snarl_earR,snarl_collar,snarl_jaw,snarl_tongue,snarl_irisL,snarl_lidL,snarl_browL,snarl_irisR,snarl_lidR,snarl_browR,snarl_tag
 maskot.bonus            2.4   0       0       0       15      0.57    100    0.669  -   -   -   0     tail
@@ -152,4 +154,4 @@ maskot.poke_snooze      0.62  0       0       0       12.175  0.144   100    0.6
 (* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
 
 PASS: no violations
-states of maskot: idle (base) p0, spin p1, reels (held) p1, grab_snarl p2, grab_chomp p2, grab_snooze p2, anticipate (held) p1, bark2 p1, bark3 p1, react_big p2, react_epic p2, bonus_trigger p3, miss p1, meh p1, bonus (held) p1, leash (held) p1, full (held) p2, shake_off p2, trick_nudge p1, trick_chew p1, poke_snarl p1, poke_chomp p1, poke_snooze p1
+states of maskot: idle (base) p0, spin p1, reels (held) p1, grab_snarl p2, grab_chomp p2, grab_snooze p2, anticipate (held) p1, bark2 p1, bark3 p1, proud p1, react_big p2, react_epic p2, bonus_trigger p3, miss p1, meh p1, bonus (held) p1, leash (held) p1, full (held) p2, shake_off p2, trick_nudge p1, trick_chew p1, poke_snarl p1, poke_chomp p1, poke_snooze p1

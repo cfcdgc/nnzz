@@ -37,6 +37,7 @@ const DEFS = {};
       aux('dustL', 'dust', [70, 62], { x: -84, y: 92, z: 0 }), aux('dustR', 'dust', [70, 62], { x: 84, y: 92, z: 0 }),
       P(one, 'one', 1), P(zero, 'zero', 2),
       { name: 'shine', type: 'shimmer', parent: 'zero', over: 'zero', x: 0, y: -96, rot: 20, size: [50, 300], z: 3, tint: '#ffd9a8' },
+      { name: 'shine1', type: 'shimmer', parent: 'one', over: 'one', x: 0, y: -96, rot: 20, size: [44, 300], z: 3, tint: '#ffd9a8' },
       aux('spark', 'spark4', [78, 78], { x: -30, y: -6, z: 5, blend: 'add', tint: '#ffb060' }),
       aux('spark2', 'spark4', [50, 50], { x: -22, y: -52, z: 5, blend: 'add', tint: '#ffe0b0' }),
     ],
@@ -53,18 +54,22 @@ const DEFS = {};
       // win: they lean apart, clash (sparks), rebound, then swell together and settle one after the other
       win: { dur: 1.06,
         tracks: {
-          one: { x: [[0, 0], [0.2, -11, 'sine'], [0.33, 12, 'quadIn'], [0.46, -4, 'out'], [0.62, 0, 'sine']],
+          one: { x: [[0, 0], [0.2, -12, 'sine'], [0.33, 11, 'quadIn'], [0.46, -4, 'out'], [0.62, 0, 'sine']],
                  sx: [[0, 1], [0.2, 1.03], [0.33, 0.87, 'quadIn'], [0.46, 1.06, 'out'], [0.6, 1.1], [0.74, 0.97], [0.88, 1.015], [1.0, 1]],
                  sy: [[0, 1], [0.2, 0.97], [0.33, 1.1, 'quadIn'], [0.46, 0.96, 'out'], [0.6, 1.12], [0.74, 0.96], [0.88, 1.015], [1.0, 1]] },
-          zero: { x: [[0, 0], [0.2, 11, 'sine'], [0.33, -12, 'quadIn'], [0.46, 4, 'out'], [0.62, 0, 'sine']],
+          zero: { x: [[0, 0], [0.2, 12, 'sine'], [0.33, -11, 'quadIn'], [0.46, 4, 'out'], [0.62, 0, 'sine']],
                   sx: [[0, 1], [0.2, 1.03], [0.33, 0.86, 'quadIn'], [0.48, 1.07, 'out'], [0.66, 1.13], [0.8, 0.96], [0.93, 1.02], [1.04, 1]],
                   sy: [[0, 1], [0.2, 0.97], [0.33, 1.11, 'quadIn'], [0.48, 0.95, 'out'], [0.66, 1.15], [0.8, 0.95], [0.93, 1.02], [1.04, 1]] } },
         build: [['glint', { part: 'spark', at: 0.31, dur: 0.3, scale: 1.3, spin: 80 }], ['glint', { part: 'spark2', at: 0.36, dur: 0.26, scale: 1.1, spin: -70 }],
-                ['shimmerSweep', { part: 'shine', at: 0.56, dur: 0.4, peak: 0.85 }]],
-        events: [[0.33, 'fx', 'kivilcim', { part: 'spark', adet: 16, renk: '#ff9a3c' }], [0.33, 'fx', 'halka', { part: 'spark', renk: '#ffb060' }]] },
+                ['shimmerSweep', { part: 'shine1', at: 0.5, dur: 0.36, peak: 0.95 }], ['shimmerSweep', { part: 'shine', at: 0.58, dur: 0.4, peak: 0.95 }]],
+        events: [[0.33, 'fx', 'kivilcim', { part: 'spark', adet: 22, renk: '#ff9a3c' }], [0.33, 'fx', 'halka', { part: 'spark', renk: '#ffb060' }]] },
       dim: DIM,
     },
   };
+  // v0.4.0: after the clash the two jump together (one beat) and land squashed
+  DEFS.L1.clips.win.tracks.$root = { y: [[0, 0], [0.2, 5, 'sine'], [0.44, 4, 'sine'], [0.58, -30, 'quadOut'], [0.72, 0, 'quadIn'], [0.8, -6, 'quadOut'], [0.88, 0, 'quadIn']],
+    sy: [[0, 1], [0.4, 1], [0.48, 0.9, 'sine'], [0.58, 1.08, 'out'], [0.72, 1.02], [0.76, 0.88, 'out'], [0.88, 1.03, 'sine'], [1.0, 1, 'sine']],
+    sx: [[0, 1], [0.4, 1], [0.48, 1.06, 'sine'], [0.58, 0.95, 'out'], [0.72, 0.99], [0.76, 1.1, 'out'], [0.88, 0.985, 'sine'], [1.0, 1, 'sine']] };
 }
 
 // =========================================================================================== L2 "J": the spring, tall hop
@@ -72,8 +77,9 @@ DEFS.L2 = {
   name: 'L2', size: [256, 256], base: [0, 93], varsayilan: false,
   parts: [
     aux('ring', 'ring', [150, 60], { x: 0, y: 90, z: 0, blend: 'add', tint: '#d6ff5a' }),
-    part('L2', 'body', { name: 'glyph', z: 1 }),
+    part('L2', 'body', { name: 'glyph', z: 1, arc: [-6, 6] }),
     { name: 'bubble', type: 'shimmer', parent: 'glyph', over: 'glyph', x: 0, y: -93, rot: 90, size: [70, 260], z: 2, tint: '#f6ffb0' },
+    { name: 'gleam', type: 'shimmer', parent: 'glyph', over: 'glyph', x: 0, y: -93, rot: -28, size: [56, 320], z: 3, tint: '#ffffff' },
   ],
   clips: {
     // the hook end gives first: a deep, quick squash and a tall thin rebound
@@ -83,12 +89,13 @@ DEFS.L2 = {
     idle: { dur: 3.5, loop: true, tracks: { bubble: { y: [[0, 90], [2.0, 90], [3.1, -90, 'inOut'], [3.5, -90]], alpha: [[0, 0], [2.0, 0], [2.3, 0.5, 'out'], [2.8, 0.5], [3.1, 0], [3.5, 0]] } } },
     // win: coils down, shoots up like a spring (stretches), lands with a lime shock ring, two quick after-bounces
     win: { dur: 1.1,
-      build: [['hop', { at: 0, dur: 0.7, height: 58, squash: 0.22, anticip: 0.3, land: 0.22 }]],
+      build: [['hop', { at: 0, dur: 0.74, height: 58, squash: 0.26, anticip: 0.3, land: 0.22 }], ['shimmerSweep', { part: 'gleam', at: 0.3, dur: 0.32, peak: 1 }]],
       tracks: {
         $root: { y: { layers: [[[0.7, 0], [0.79, -8, 'quadOut'], [0.88, 0, 'quadIn'], [0.94, -2.5, 'quadOut'], [1.0, 0, 'quadIn']]] },
                  sy: { layers: [[[0.86, 1], [0.92, 0.95, 'out'], [1.0, 1.01], [1.08, 1]]] }, sx: { layers: [[[0.86, 1], [0.92, 1.04, 'out'], [1.0, 0.995], [1.08, 1]]] } },
         bubble: { y: [[0.2, 90], [0.6, -100, 'out']], alpha: [[0.2, 0], [0.3, 0.9, 'out'], [0.5, 0.8], [0.62, 0]] },
-        ring: { alpha: [[0.54, 0], [0.58, 0.9, 'out'], [0.9, 0]], sx: [[0.54, 0.3], [0.9, 1.5, 'out']], sy: [[0.54, 0.3], [0.9, 1.3, 'out']] } },
+        ring: { alpha: [[0.54, 0], [0.58, 0.9, 'out'], [0.9, 0]], sx: [[0.54, 0.3], [0.9, 1.5, 'out']], sy: [[0.54, 0.3], [0.9, 1.3, 'out']] },
+        glyph: { rot: [[0, 0], [0.26, -1.5, 'sine'], [0.4, 3.8, 'out'], [0.56, -2.4, 'sine'], [0.7, 1.2, 'sine'], [0.84, 0, 'sine']] } },
       events: [[0.55, 'fx', 'halka', { part: 'ring', renk: '#c8f53c' }]] },
     dim: DIM,
   },
@@ -100,6 +107,7 @@ DEFS.L3 = {
   parts: [
     aux('core', 'soft_dot', [120, 120], { x: -9, y: -14, z: 0, blend: 'add', tint: '#ff7ab8' }),       // seen through the hole of the Q
     part('L3', 'body', { name: 'glyph', z: 1 }),
+    { name: 'gleam', type: 'shimmer', parent: 'glyph', over: 'glyph', x: 0, y: -97, rot: 30, size: [60, 320], z: 1.5, tint: '#ffe4f0' },
     aux('flare', 'spark4', [120, 120], { x: -9, y: -14, z: 2, blend: 'add', tint: '#ffd0e6' }),
     aux('dot', 'soft_dot', [26, 26], { x: 0, y: 0, z: 3, blend: 'add', tint: '#ffffff' }),
   ],
@@ -114,11 +122,12 @@ DEFS.L3 = {
     // win: pinched thin, swells wide, the light bursts out of the hole, then a long jelly wobble dies out
     win: { dur: 1.2,
       tracks: {
-        $root: { sx: { layers: [[[0, 1], [0.18, 0.84, 'sine'], [0.36, 1.3, BEZ], [0.4, 1.3]]] }, sy: { layers: [[[0, 1], [0.18, 1.12, 'sine'], [0.36, 0.9, BEZ], [0.4, 0.9]]] } },
+        $root: { sx: { layers: [[[0, 1], [0.18, 0.78, 'sine'], [0.36, 1.3, BEZ], [0.4, 1.3]]] }, sy: { layers: [[[0, 1], [0.18, 1.18, 'sine'], [0.36, 0.9, BEZ], [0.4, 0.9]]] },
+                 y: [[0, 0], [0.36, 0], [0.5, -24, 'quadOut'], [0.64, 0, 'quadIn'], [0.72, -5, 'quadOut'], [0.8, 0, 'quadIn']] },
         core: { alpha: [[0.14, 0], [0.36, 1, 'out'], [0.7, 0.6], [1.1, 0]], sx: [[0.14, 0.5], [0.36, 1.35, 'out'], [1.1, 0.8]], sy: [[0.14, 0.5], [0.36, 1.35, 'out'], [1.1, 0.8]] } },
-      build: [['jiggle', { at: 0.4, dur: 0.72, amount: 0.16, waves: 3 }], ['glint', { part: 'flare', at: 0.3, dur: 0.46, scale: 1.7, spin: 50 }]],
+      build: [['jiggle', { at: 0.4, dur: 0.72, amount: 0.2, waves: 3 }], ['glint', { part: 'flare', at: 0.3, dur: 0.46, scale: 1.9, spin: 50 }], ['shimmerSweep', { part: 'gleam', at: 0.42, dur: 0.36, peak: 0.95 }]],
       // the swell above ends at sx 1.18 / sy 0.93: the next block brings it home while the jiggle rides on top
-      events: [[0.36, 'fx', 'isilti', { part: 'core', adet: 6, renk: '#ff7ab8' }]] },
+      events: [[0.36, 'fx', 'isilti', { part: 'core', adet: 10, renk: '#ff7ab8' }], [0.36, 'fx', 'halka', { part: 'core', renk: '#ff6aa8' }]] },
     dim: DIM,
   },
 };
@@ -146,8 +155,8 @@ DEFS.L4 = {
     win: { dur: 1.16,
       tracks: {
         glyph: { rot: [[0, 0], [0.18, -1.8, 'sine'], [0.42, 3.4, BEZ], [0.58, 2.9, 'sine'], [0.72, -0.9, 'quadIn'], [0.84, 0.45, 'sine'], [0.96, -0.12, 'sine'], [1.06, 0, 'sine']] },
-        $root: { sy: [[0, 1], [0.18, 0.9, 'sine'], [0.42, 1.16, BEZ], [0.58, 1.12, 'sine'], [0.66, 1.14], [0.72, 1.06, 'quadIn'], [0.78, 0.8, 'out'], [0.9, 1.07, 'sine'], [1.02, 0.98, 'sine'], [1.12, 1, 'sine']], sx: [[0, 1], [0.18, 1.06, 'sine'], [0.42, 0.92, BEZ], [0.58, 0.95, 'sine'], [0.66, 0.94], [0.72, 0.98, 'quadIn'], [0.78, 1.16, 'out'], [0.9, 0.96, 'sine'], [1.02, 1.01, 'sine'], [1.12, 1, 'sine']],
-                 y: [[0, 0], [0.18, 0], [0.42, -30, 'quadOut'], [0.66, -26, 'sine'], [0.76, 0, 'quadIn'], [0.84, -4, 'quadOut'], [0.92, 0, 'quadIn']] } },
+        $root: { sy: [[0, 1], [0.18, 0.9, 'sine'], [0.42, 1.16, BEZ], [0.58, 1.12, 'sine'], [0.66, 1.14], [0.72, 1.06, 'quadIn'], [0.8, 0.76, 'out'], [0.92, 1.07, 'sine'], [1.02, 0.98, 'sine'], [1.12, 1, 'sine']], sx: [[0, 1], [0.18, 1.06, 'sine'], [0.42, 0.92, BEZ], [0.58, 0.95, 'sine'], [0.66, 0.94], [0.72, 0.98, 'quadIn'], [0.8, 1.18, 'out'], [0.92, 0.955, 'sine'], [1.02, 1.01, 'sine'], [1.12, 1, 'sine']],
+                 y: [[0, 0], [0.18, 0], [0.42, -38, 'quadOut'], [0.66, -33, 'sine'], [0.79, 0, 'quadIn'], [0.86, -5, 'quadOut'], [0.92, 0, 'quadIn']] } },
       build: [['glint', { part: 'sparkT', at: 0.38, dur: 0.3, scale: 1.2, spin: 60 }], ['glint', { part: 'sparkB', at: 0.44, dur: 0.3, scale: 1.1, spin: -60 }],
               ['puff', { part: 'dustL', at: 0.76, dur: 0.3, rise: 5, drift: -16, from: 0.4, to: 1.1, peak: 0.6 }], ['puff', { part: 'dustR', at: 0.76, dur: 0.3, rise: 5, drift: 16, from: 0.4, to: 1.1, peak: 0.6 }],
               ['shimmerSweep', { part: 'edge', at: 0.18, dur: 0.34, peak: 0.8, dir: -1 }]],
@@ -163,6 +172,7 @@ DEFS.L5 = {
     aux('column', 'column', [86, 210], { x: 0, y: -84, pivot: [0.5, 1], z: 0, blend: 'add', tint: '#7dfff0' }),
     part('L5', 'body', { name: 'glyph', z: 1 }),
     { name: 'bar', type: 'shimmer', parent: 'glyph', over: 'glyph', x: 0, y: -52, rot: 0, size: [60, 80], z: 2, tint: '#c8fff8' },
+    { name: 'gleam', type: 'shimmer', parent: 'glyph', over: 'glyph', x: 0, y: -93, rot: -22, size: [54, 320], z: 2.5, tint: '#ffffff' },
     aux('star', 'spark4', [84, 84], { parent: 'glyph', x: 0, y: -182, z: 4, blend: 'add', tint: '#e6fffb' }),
   ],
   clips: {
@@ -175,10 +185,10 @@ DEFS.L5 = {
     // light column, then drops back with a wide stamp
     win: { dur: 1.2,
       tracks: {
-        $root: sq([[0, 1], [0.16, 0.88, 'sine'], [0.3, 0.78, 'sine'], [0.5, 1.3, BEZ], [0.58, 1.24], [0.66, 1.28], [0.74, 1.22], [0.84, 0.88, 'quadIn'], [0.96, 1.05], [1.08, 0.99], [1.18, 1]],
-                  [[0, 1], [0.16, 1.07, 'sine'], [0.3, 1.14, 'sine'], [0.5, 0.86, BEZ], [0.58, 0.9], [0.66, 0.87], [0.74, 0.9], [0.84, 1.1, 'quadIn'], [0.96, 0.97], [1.08, 1.006], [1.18, 1]]),
+        $root: sq([[0, 1], [0.16, 0.86, 'sine'], [0.3, 0.74, 'sine'], [0.5, 1.42, BEZ], [0.58, 1.34], [0.66, 1.39], [0.74, 1.32], [0.84, 0.84, 'quadIn'], [0.96, 1.06], [1.08, 0.99], [1.18, 1]],
+                  [[0, 1], [0.16, 1.08, 'sine'], [0.3, 1.17, 'sine'], [0.5, 0.82, BEZ], [0.58, 0.87], [0.66, 0.84], [0.74, 0.87], [0.84, 1.13, 'quadIn'], [0.96, 0.97], [1.08, 1.006], [1.18, 1]]),
         column: { alpha: [[0.42, 0], [0.54, 0.95, 'out'], [0.74, 0.8], [0.96, 0]], sy: [[0.42, 0.2], [0.56, 1.0, 'out'], [0.96, 1.15]], sx: [[0.42, 1.3], [0.56, 0.9, 'out'], [0.96, 0.5]] } },
-      build: [['glint', { part: 'star', at: 0.44, dur: 0.44, scale: 1.35, spin: 90 }], ['shimmerSweep', { part: 'bar', at: 0.82, dur: 0.3, peak: 0.9 }]],
+      build: [['glint', { part: 'star', at: 0.44, dur: 0.44, scale: 1.6, spin: 90 }], ['shimmerSweep', { part: 'gleam', at: 0.5, dur: 0.3, peak: 1 }], ['shimmerSweep', { part: 'bar', at: 0.82, dur: 0.3, peak: 0.9 }]],
       events: [[0.5, 'fx', 'isin', { part: 'star', renk: '#4fe8d8' }]] },
     dim: DIM,
   },
@@ -206,11 +216,12 @@ DEFS.H4 = {
     win: { dur: 1.24,
       build: [],
       tracks: {
-        $root: Object.assign(sq([[0, 1], [0.16, 0.88, 'sine'], [0.3, 1.14, 'out'], [0.46, 0.97, 'sine'], [0.62, 1.08, 'out'], [0.8, 0.99, 'sine'], [0.96, 1, 'sine']], [[0, 1], [0.16, 1.08, 'sine'], [0.3, 0.93, 'out'], [0.46, 1.02, 'sine'], [0.62, 0.96, 'out'], [0.8, 1.006, 'sine'], [0.96, 1, 'sine']]), { y: [[0, 0], [0.16, 0], [0.3, -14, 'quadOut'], [0.46, 0, 'quadIn'], [0.62, -6, 'quadOut'], [0.74, 0, 'quadIn']] }),
-        flame: { sy: [[0, 1], [0.16, 0.62, 'sine'], [0.38, 1.75, 'sine'], [0.52, 1.1, 'sine'], [0.64, 1.55, 'sine'], [0.76, 0.95, 'sine'], [0.9, 1.2, 'sine'], [1.04, 0.97, 'sine'], [1.18, 1, 'sine']],
+        $root: Object.assign(sq([[0, 1], [0.16, 0.88, 'sine'], [0.3, 1.14, 'out'], [0.46, 0.97, 'sine'], [0.62, 1.08, 'out'], [0.8, 0.99, 'sine'], [0.96, 1, 'sine']], [[0, 1], [0.16, 1.08, 'sine'], [0.3, 0.93, 'out'], [0.46, 1.02, 'sine'], [0.62, 0.96, 'out'], [0.8, 1.006, 'sine'], [0.96, 1, 'sine']]), { y: [[0, 0], [0.16, 2, 'sine'], [0.32, -22, 'quadOut'], [0.48, 0, 'quadIn'], [0.62, -9, 'quadOut'], [0.74, 0, 'quadIn']] }),
+        flame: { sy: [[0, 1], [0.16, 0.58, 'sine'], [0.38, 1.95, 'sine'], [0.52, 1.1, 'sine'], [0.64, 1.55, 'sine'], [0.76, 0.95, 'sine'], [0.9, 1.2, 'sine'], [1.04, 0.97, 'sine'], [1.18, 1, 'sine']],
                  sx: [[0, 1], [0.16, 1.2, 'sine'], [0.36, 0.82, 'out'], [0.5, 1.04, 'sine'], [0.62, 0.86, 'out'], [0.76, 1.05, 'sine'], [0.9, 0.95, 'sine'], [1.04, 1.02, 'sine'], [1.18, 1, 'sine']],
                  tint: [[0.16, null], [0.3, '#d8f0ff', 'out'], [0.46, '#9fd0ff'], [0.62, '#d8f0ff'], [1.0, null]], rot: [[0.3, 0], [0.46, 3], [0.62, -2.5], [0.8, 1.5], [1.0, 0]] },
-        body: { tint: [[0.18, null], [0.3, '#a9c6ff', 'out'], [0.46, '#d6e2f5'], [0.62, '#a9c6ff'], [1.0, null]] },
+        body: { tint: [[0.18, null], [0.3, '#a9c6ff', 'out'], [0.46, '#d6e2f5'], [0.62, '#a9c6ff'], [1.0, null]],
+                rot: [[0, 0], [0.46, 0], [0.52, 3.5, 'out'], [0.62, -3, 'sine'], [0.74, 2, 'sine'], [0.86, -1, 'sine'], [0.98, 0, 'sine']] },
         halo: { alpha: [[0, 1], [0.16, 0.6], [0.3, 1.33, 'out'], [0.46, 1], [0.62, 1.33], [1.1, 1]], sx: [[0.16, 1], [0.3, 1.12, 'out'], [0.46, 1.03], [0.62, 1.1], [1.1, 1]], sy: [[0.16, 1], [0.3, 1.12, 'out'], [0.46, 1.03], [0.62, 1.1], [1.1, 1]] },
         gleam: { alpha: [[0.18, 0], [0.3, 0.7, 'out'], [0.46, 0.3], [0.62, 0.6], [1.0, 0]] },
         wisp: { alpha: [[0.3, 0], [0.42, 1, 'out'], [0.9, 0.7], [1.16, 0]], y: [[0.3, 0], [1.16, -170, 'out']], sx: [[0.3, 0.5], [0.6, 1.1], [1.16, 0.8]], sy: [[0.3, 0.5], [0.6, 1.2], [1.16, 1.0]] } },
@@ -225,11 +236,12 @@ DEFS.H4 = {
   const pluck = (t, a) => [[t, 0], [+(t + 0.045).toFixed(3), a, 'out'], [+(t + 0.1).toFixed(3), -a * 0.8, 'sine'], [+(t + 0.165).toFixed(3), a * 0.55, 'sine'], [+(t + 0.24).toFixed(3), -a * 0.3, 'sine'], [+(t + 0.33).toFixed(3), 0, 'sine']];
   const note = i => aux('note' + i, 'ring', [44, 46], { parent: 'body', x: r1(DOC.symbols.H3.parts.find(p => p.name === 'string' + i).rest.x - DOC.symbols.H3.parts.find(p => p.name === 'body').rest.x), y: -150, z: 3, blend: 'add', tint: '#8dffb0' });
   const T0 = 0.26, STEP = 0.085, tr = {}, build = [], events = [];
-  [1, 2, 3, 4, 5].forEach((i, n) => { const t = +(T0 + n * STEP).toFixed(3); tr['string' + i] = { rot: pluck(t, 6.5), tint: [[t, null], [+(t + 0.05).toFixed(3), '#ffffff', 'out'], [+(t + 0.3).toFixed(3), null]] };
+  [1, 2, 3, 4, 5].forEach((i, n) => { const t = +(T0 + n * STEP).toFixed(3); tr['string' + i] = { rot: pluck(t, 7.8), tint: [[t, null], [+(t + 0.05).toFixed(3), '#ffffff', 'out'], [+(t + 0.3).toFixed(3), null]] };
     build.push(['puff', { part: 'note' + i, at: +(t + 0.03).toFixed(3), dur: 0.5, rise: 92, drift: (n - 2) * 14, from: 0.45, to: 1.45, peak: 0.95 }]); events.push([t, 'fx', 'nota', { part: 'string' + i, i }]); });
   tr.$root = sq([[0, 1], [0.1, 1.02, 'sine'], [0.22, 0.94, 'sine'], [0.29, 1.025, 'out'], [0.345, 0.99], [0.375, 1.03, 'out'], [0.43, 0.99], [0.46, 1.035, 'out'], [0.515, 0.99], [0.545, 1.04, 'out'], [0.6, 0.995], [0.63, 1.05, 'out'], [0.7, 1.0], [0.84, 1.1, 'sine'], [0.98, 0.975, 'sine'], [1.1, 1.01, 'sine'], [1.2, 1, 'sine']],
                [[0, 1], [0.1, 0.985, 'sine'], [0.22, 1.05, 'sine'], [0.29, 0.985, 'out'], [0.345, 1.0], [0.375, 0.98, 'out'], [0.43, 1.0], [0.46, 0.98, 'out'], [0.515, 1.0], [0.545, 0.975, 'out'], [0.6, 1.0], [0.63, 0.97, 'out'], [0.7, 1.0], [0.84, 1.08, 'sine'], [0.98, 0.98, 'sine'], [1.1, 1.006, 'sine'], [1.2, 1, 'sine']]);
   tr.bar = { y: [[0.22, 0], [0.3, 6, 'out'], [0.44, -3], [0.6, 0]] };
+  tr.$root.y = [[0, 0], [0.7, 0], [0.84, -24, 'quadOut'], [0.98, 0, 'quadIn'], [1.06, -5, 'quadOut'], [1.14, 0, 'quadIn']];
   DEFS.H3 = {
     name: 'H3', size: [256, 256], base: [0, 117], varsayilan: false,
     parts: [part('H3', 'bar'), ...strings, part('H3', 'body'), ...[1, 2, 3, 4, 5].map(note),
@@ -253,11 +265,11 @@ DEFS.H4 = {
 // =========================================================================================== H2 ferryman's purse: squeezed, coins fountain, refills
 {
   const coins = ['coinBackL', 'coinBackR', 'coinBackM', 'coin1', 'coin2', 'coin3'];
-  const fly = (t, h, dx, spin) => ({ y: [[t, 0], [+(t + 0.2).toFixed(3), -h * 1.9, 'quadOut'], [+(t + 0.44).toFixed(3), 0, 'quadIn'], [+(t + 0.5).toFixed(3), -h * 0.18, 'quadOut'], [+(t + 0.57).toFixed(3), 0, 'quadIn']],
+  const fly = (t, h, dx, spin) => ({ y: [[t, 0], [+(t + 0.2).toFixed(3), -h * 2.3, 'quadOut'], [+(t + 0.44).toFixed(3), 0, 'quadIn'], [+(t + 0.5).toFixed(3), -h * 0.18, 'quadOut'], [+(t + 0.57).toFixed(3), 0, 'quadIn']],
     x: [[t, 0], [+(t + 0.2).toFixed(3), dx * 2.2, 'out'], [+(t + 0.44).toFixed(3), 0, 'sine']], rot: [[t, 0], [+(t + 0.2).toFixed(3), spin * 1.4, 'out'], [+(t + 0.44).toFixed(3), 0, 'sine']] });
   const winT = {
-    body: { sx: [[0, 1], [0.18, 1.14, 'sine'], [0.34, 0.8, BEZ], [0.52, 1.09, 'sine'], [0.7, 0.96, 'sine'], [0.88, 1.015, 'sine'], [1.04, 1, 'sine']],
-            sy: [[0, 1], [0.18, 0.88, 'sine'], [0.34, 1.2, BEZ], [0.52, 0.93, 'sine'], [0.7, 1.03, 'sine'], [0.88, 0.99, 'sine'], [1.04, 1, 'sine']] },
+    body: { sx: [[0, 1], [0.18, 1.18, 'sine'], [0.34, 0.72, BEZ], [0.52, 1.12, 'sine'], [0.7, 0.95, 'sine'], [0.88, 1.02, 'sine'], [1.04, 1, 'sine']],
+            sy: [[0, 1], [0.18, 0.84, 'sine'], [0.34, 1.3, BEZ], [0.52, 0.9, 'sine'], [0.7, 1.04, 'sine'], [0.88, 0.99, 'sine'], [1.04, 1, 'sine']] },
     coinBackM: fly(0.3, 58, 2, 18), coin3: fly(0.36, 50, -3, -22), coinBackL: fly(0.42, 44, -9, -26), coinBackR: fly(0.48, 46, 10, 24), coin1: fly(0.54, 36, -7, 16), coin2: fly(0.6, 38, 8, -18),
     glint: { alpha: [[0.5, 0], [0.56, 1], [0.8, 0]], sx: [[0.5, 0.3], [0.62, 1.2, 'out'], [0.8, 0.4]], sy: [[0.5, 0.3], [0.62, 1.2, 'out'], [0.8, 0.4]], rot: [[0.5, 0], [0.8, 70, 'lin']] } };
   DEFS.H2 = {
@@ -301,10 +313,10 @@ DEFS.H1 = {
     // win: sinks, hops (heavy, late), the crest fans up like a cockscomb and whips; on landing a NEW bite mark stars the cheek
     // guard and the eye slit burns red
     win: { dur: 1.22,
-      build: [['hop', { at: 0.08, dur: 0.6, height: 44, squash: 0.16, anticip: 0.36, land: 0.24 }], ['settle', { at: 0.68, dur: 0.34, amount: 0.06 }],
+      build: [['hop', { at: 0.08, dur: 0.68, height: 46, squash: 0.18, anticip: 0.36, land: 0.3 }], ['settle', { at: 0.68, dur: 0.34, amount: 0.06 }],
               ['puff', { part: 'dust', at: 0.56, dur: 0.34, rise: 4, from: 0.6, to: 1.5, peak: 0.6 }]],
       tracks: {
-        crest: { sy: [[0, 1], [0.28, 1.08, 'sine'], [0.46, 0.8, 'sine'], [0.6, 0.74, 'sine'], [0.74, 1.5, BEZ], [0.86, 1.12, 'sine'], [0.96, 1.24, 'sine'], [1.08, 0.96, 'sine'], [1.18, 1, 'sine']],
+        crest: { sy: [[0, 1], [0.28, 1.08, 'sine'], [0.46, 0.8, 'sine'], [0.6, 0.74, 'sine'], [0.74, 1.5, BEZ], [0.86, 1.12, 'sine'], [0.96, 1.26, 'sine'], [1.08, 0.96, 'sine'], [1.18, 1, 'sine']],
                  rot: [[0, 0], [0.3, -2], [0.5, 4, 'sine'], [0.74, -5, 'out'], [0.88, 3], [1.0, -1.5], [1.12, 0]] },
         bite: { alpha: [[0.56, 0], [0.6, 1], [0.84, 1], [1.02, 0]], sx: [[0.56, 0.3], [0.66, 1.35, 'out'], [1.02, 1.05]], sy: [[0.56, 0.3], [0.66, 1.35, 'out'], [1.02, 1.05]], rot: [[0.56, -12], [1.02, 6, 'out']] },
         eye: { alpha: [[0.5, 0], [0.64, 1, 'out'], [0.9, 0.7], [1.18, 0]] } },
@@ -347,12 +359,12 @@ DEFS.H1 = {
       // whole shield punches out with a heat ring and settles
       win: { dur: 1.2,
         tracks: Object.assign({
-          $root: sq([[0, 1], [0.18, 0.86, 'sine'], [0.3, 0.9], [0.6, 0.91], [0.72, 1.3, BEZ], [0.86, 0.95, 'sine'], [1.0, 1.025, 'sine'], [1.14, 1, 'sine']],
+          $root: sq([[0, 1], [0.18, 0.86, 'sine'], [0.3, 0.9], [0.6, 0.91], [0.72, 1.36, BEZ], [0.86, 0.94, 'sine'], [1.0, 1.025, 'sine'], [1.14, 1, 'sine']],
                     [[0, 1], [0.18, 1.08, 'sine'], [0.3, 1.05], [0.6, 1.05], [0.72, 1.27, BEZ], [0.86, 0.97, 'sine'], [1.0, 1.015, 'sine'], [1.14, 1, 'sine']]),
           heat: { alpha: [[0.2, 0], [0.7, 0.9, 'quadIn'], [1.1, 0]] },
           ring: { alpha: [[0.66, 0], [0.72, 0.9], [1.05, 0]], sx: [[0.66, 0.4], [1.05, 1.2, 'out']], sy: [[0.66, 0.4], [1.05, 1.2, 'out']] },
           ember1: { alpha: [[0.7, 0], [0.76, 1], [1.1, 0]], y: [[0.7, 0], [1.1, -50, 'out']], x: [[0.7, 0], [1.1, -14, 'out']] }, ember2: { alpha: [[0.72, 0], [0.8, 1], [1.14, 0]], y: [[0.72, 0], [1.14, -44, 'out']], x: [[0.72, 0], [1.14, 12, 'out']] },
-        }, { pad1: press(0.2, 1.55), pad2: press(0.28, 1.55), pad4: press(0.36, 1.55), pad5: press(0.44, 1.55), pad3: press(0.52, 1.5) }),
+        }, { pad1: press(0.2, 1.7), pad2: press(0.28, 1.7), pad4: press(0.36, 1.7), pad5: press(0.44, 1.7), pad3: press(0.52, 1.6) }),
         events: [[0.72, 'fx', 'koz', { part: 'pad3', adet: 20 }], [0.72, 'fx', 'halka', { part: 'pad3', renk: '#ff9a3c' }], [0.72, 'fx', 'sarsinti', { guc: 2 }]] },
       dim: DIM,
     },
@@ -393,7 +405,7 @@ DEFS.S = {
     // is squashed by the hit, the steak bounces once more and lies still
     win: { dur: 1.3,
       tracks: {
-        steak: { y: [[0, 0], [0.12, 8, 'sine'], [0.26, -30, 'quadOut'], [0.38, 0, 'quadIn'], [0.44, 7, 'out'], [0.66, -96, 'quadOut'], [0.88, 0, 'quadIn'], [0.96, -12, 'quadOut'], [1.04, 0, 'quadIn']],
+        steak: { y: [[0, 0], [0.12, 8, 'sine'], [0.26, -30, 'quadOut'], [0.38, 0, 'quadIn'], [0.44, 7, 'out'], [0.66, -112, 'quadOut'], [0.88, 0, 'quadIn'], [0.96, -12, 'quadOut'], [1.04, 0, 'quadIn']],
                  rot: [[0, 0], [0.26, 3], [0.38, 0], [0.66, -7, 'out'], [0.88, 4, 'sine'], [1.0, -2], [1.12, 0]],
                  sy: [[0, 1], [0.12, 0.94], [0.2, 1.05, 'out'], [0.38, 1.03], [0.44, 0.9, 'out'], [0.54, 1.1, 'out'], [0.66, 1], [0.88, 1.06, 'quadIn'], [0.94, 0.86, 'out'], [1.06, 1.04], [1.18, 1]],
                  sx: [[0, 1], [0.12, 1.04], [0.2, 0.97, 'out'], [0.38, 0.98], [0.44, 1.07, 'out'], [0.54, 0.95, 'out'], [0.66, 1], [0.88, 0.97, 'quadIn'], [0.94, 1.1, 'out'], [1.06, 0.98], [1.18, 1]] },
@@ -500,9 +512,9 @@ bone(4, { shine: '#fff0b0', glow: '#ff7a1a', bite: 0.8, dur: 1.3,
    (rays turning slowly + a soft glow), so the eye reads "this one is paying" before the motion. Timing, size, turn speed and
    peak differ per symbol (the action moment is the symbol's own first fx event). Aux parts: never part of the body. */
 const STAGE_LIGHT = {
-  L1: { c: '#ff8a3c', r: 0.9, spin: 40 }, L2: { c: '#f2e04a', r: 0.85, spin: -35 }, L3: { c: '#ff6aa8', r: 0.95, spin: 45 }, L4: { c: '#c9a8ff', r: 0.9, spin: -30 },
-  L5: { c: '#4fe8d8', r: 1.0, spin: 50 }, H4: { c: '#6fb4ff', r: 1.15, spin: 60 }, H3: { c: '#5fe08a', r: 1.1, spin: -55 }, H2: { c: '#ffd24a', r: 1.2, spin: 70 },
-  H1: { c: '#ff6040', r: 1.15, spin: -60 }, W: { c: '#ff8a2a', r: 1.25, spin: 80 },
+  L1: { c: '#ff8a3c', r: 0.9, spin: 40, lift: 1.1 }, L2: { c: '#f2e04a', r: 0.85, spin: -35, lift: 1.0 }, L3: { c: '#ff6aa8', r: 0.95, spin: 45, lift: 1.12 }, L4: { c: '#c9a8ff', r: 0.9, spin: -30, lift: 1.06 },
+  L5: { c: '#4fe8d8', r: 1.0, spin: 50, lift: 1.08 }, H4: { c: '#6fb4ff', r: 1.15, spin: 60, lift: 1.1 }, H3: { c: '#5fe08a', r: 1.1, spin: -55, lift: 1.15 }, H2: { c: '#ffd24a', r: 1.2, spin: 70, lift: 1.17 },
+  H1: { c: '#ff6040', r: 1.15, spin: -60, lift: 1.0 }, W: { c: '#ff8a2a', r: 1.25, spin: 80, lift: 1.12 },
 };
 for (const [id, L] of Object.entries(STAGE_LIGHT)) {
   const D = DEFS[id], w = D.clips.win, fx = (w.events || []).find(e => e[1] === 'fx'), t0 = fx ? fx[0] : +(w.dur * 0.35).toFixed(2), end = w.dur;
@@ -511,6 +523,12 @@ for (const [id, L] of Object.entries(STAGE_LIGHT)) {
   w.tracks = w.tracks || {};
   w.tracks.backRays = { alpha: [[a, 0], [b, 0.78, 'out'], [c, 0.5], [e, 0]], sx: [[a, 0.35], [b, L.r, 'out'], [e, L.r * 0.9]], sy: [[a, 0.35], [b, L.r, 'out'], [e, L.r * 0.9]], rot: [[a, 0], [e, L.spin, 'lin']] };
   w.tracks.backGlow = { alpha: [[a, 0], [+(t0 + 0.04).toFixed(3), 0.95, 'out'], [+(t0 + 0.3).toFixed(3), 0.45], [c, 0.35], [e, 0]], sx: [[a, 0.5], [b, 1.05 * L.r, 'out'], [e, 0.9]], sy: [[a, 0.5], [b, 1.05 * L.r, 'out'], [e, 0.9]] };
+  /* v0.4.0: the paying symbol comes forward toward the player while it acts (a layer on $root scale: the symbol's own squash and
+     stretch ride on top), and sits back into its cell during the settle. Peak and timing per symbol. */
+  const lift = L.lift == null ? 1.12 : L.lift, l0 = +(Math.max(0, t0 - 0.06)).toFixed(3), l1 = +(t0 + 0.16).toFixed(3), l2 = +(end - 0.3).toFixed(3), l3 = +(end - 0.04).toFixed(3);
+  const lk = [[l0, 1], [l1, lift, 'out'], [l2, 1 + (lift - 1) * 0.45, 'sine'], [l3, 1, 'sine']];
+  w.tracks.$root = w.tracks.$root || {};
+  for (const ch of ['sx', 'sy']) { const cur = w.tracks.$root[ch]; w.tracks.$root[ch] = !cur ? lk.map(k => k.slice()) : cur.layers ? { layers: cur.layers.concat([lk.map(k => k.slice())]) } : { layers: [cur, lk.map(k => k.slice())] }; }
 }
 
 // ------------------------------------------------------------------------------------------- win sounds (ids of game/assets/ses/manifest.json)

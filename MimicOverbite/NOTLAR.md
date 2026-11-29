@@ -7,6 +7,9 @@
 | Sembol ve sandık klipleri | `node game/anim/uret-semboller.js` · `node game/anim/uret-maskot.js` (elle JSON yazma; üreteçleri düzelt) |
 | Klip denetimi | `node ../../studio-kit/kits/sahne/kanit/klip-denetim.js game/assets/semboller/*.json game/assets/maskot.json` |
 | Hızlı bakış | `node tools/bak.js [--boyut 1280x720,720x1280] [--id <id> --mod <mod>] [--js "..."] [--adim ms,...]` → `qa/bak/` |
+| v0.3.0 önce/sonra kareleri | `node tools/kanit29.js [bosta kazanc maskot]` → `orkestra/kanit29/AW21-{bosta,kazanc,maskot}.jpg` (önce = `release/v0.2.1` ön yüzü `qa/v021-on`'a açılmış, sonra = `game/`; aynı motor turları) |
+| Sürekli gürültü denetimi | `python tools/hisirti.py` → döngülerin düzlüğü / >4 kHz payı / seviye sapması (`qa/hisirti-v030.txt`) |
+| Arka plan sanatı (v0.3.0) | `art/gen/prompts/d1.txt` → `art/gen/raw/d1.png` → `python art/tools/build3.py` (fener, yarasa gövdesi, iki kanat; `art/out/bg/bat.json` omuz pivotları) |
 | Kanıt kareleri | `node tools/kareler.js [bosta kazanc isirik buyuk bonus mystery gizli dikey alim altsent maskot]` → `orkestra/kanit27/AW21-*.jpg` |
 | v0.2.0 kareleri | `node tools/kareler.js v020disler v020bonus v020mystery v020bosta v020zincir` → `orkestra/kanit27/AW21-v020-*.jpg` (birleştirme `tools/kare-birlestir.py`; zincir açıları `qa/v020/zincir.json`) |
 | Tek mod derleme | `node ../../orkestra/sira.js aw21 -- node math/run.js --modes mystery --merge` (diğer modların dosyaları, raporu, demo kimlikleri aynı kalır) sonra `node math/verify.js` |
@@ -65,3 +68,30 @@ taban kirişi 21 px · çerçeve ekranda 0…596, bar 603'te başlar (7 px nefes
 - Kareler: `orkestra/kanit27/AW21-v021-mystery-bet.jpg` (taban $1.00 / Mystery açık $300.00 / kapalı $1.00, bar 1:1),
   `AW21-v021-bonus-giris.jpg` (bonus kartı üç boyutta; bar şeridi kartın karartmasının altında).
 - Doğrulanmayan: gerçek telefon/Studio; kitin `fx` parçacıklarının kartın arkasından geçişi yalnız DOM sırasıyla (piksel ölçümü fx'i gizler).
+
+## v0.3.0 (29 Kasım 2026): 28 Kasım reddi (arka plan durağan, sembol kazançları, karakter animasyonu)
+Ayrıntı ve kararlar `TASARIM.md` "v0.3.0" ve `SEF-NOTLARI.md`. Matematik, motor, kitaplar, kit kopyası (`game/ui`, `game/sahne`, `game/ses`, `game/rgs`) **dokunulmadı**.
+- **Arka plan** (`sahne-oyun.js` `arkaKur`, `zincirKur`, `golgeKopya`, `yarasa*`, `hayatKur`): meşale/yan ışık titreşimi, iki sis şeridi, iki yan toz
+  yayıcısı kaldırıldı. Fener sağ zincirin ucunda (ayrı yaylı halka; ışık havuzu fenerle sallanır, yavaş nefes), zincirler 7,5° / 5,6° · 4,6 / 5,4 sn,
+  zincir + fener gölgesi (koyu kopya, açı ×1,15), ay huzmesi ±6° / 17 sn + soluk ikinci huzme, 23 sn'de bir bulut (huzme söner, bulut gölgesi kayar),
+  kamera kayması 22/10 px · 24/29 sn, zincir ve fener 1,6× (paralaks), yarasa 6–12 sn'de bir (4 rota, dikeyde üst bant), büyük kazanç / bonus girişinde sürü.
+  Yeni sanat `bg/lantern`, `bg/bat_body`, `bg/bat_wingL`, `bg/bat_wingR` (`art/tools/build3.py`, `art/gen/raw/d1.png`; 0,178 $).
+- **Semboller** (`uret-semboller.js`): her semboldeki `echo` parçası (kendi resmi, renkli, eylemde büyüyerek söner), `spinY` (dikey eksende dönüş,
+  |cos|: ayna görüntüsü yok), WILD/BONUS iniş halkası, WILD kazancında `sikke` fx (yeni case `fx()`'te). Klip denetimi **ihlal 0** (`qa/klip-v030.txt`;
+  kazanç benzerliği en çok 0,79; iniş benzerliği uyarıları v0.2'deki gibi, kural gereği yalnız uyarı).
+- **Maskot** (`uret-maskot.js`): yeni klipler `drum, sniff, glance, yawn, gleam`; bütün tepkilere diş (`cene`, `crunch`, `dalga`), göz bebeği (`bebek`)
+  ve göz kapağı (`kapak`) izleri; `beden` fx olayı. Sahnede `beden()` (bütün sandık ayağından zıplar/ezilir), `ceneVur()` (alt çene her ısırıkta yukarı),
+  `gurur(c)` (diş altına/taca dönünce `gleam` ek klibi + bakış), `bostaKur()` (5–9 sn'de bir boşta hâli; tur/bonus sırasında değil), taçlar diş yuvasını izler.
+  Klip denetimi ihlal 0 (`qa/klip-maskot-v030.txt`).
+- **Ses:** `ambience` artık çalınmıyor (`basla()` → `Ses.ortam(null)`); `tools/hisirti.py` → döngüler: ambience gürültü yatağı (düzlük 0,127,
+  seviye sapması 4,5 dB; çalınmıyor), müzik 0,000–0,012, anticipation 0,004, count_loop 0,043 (yalnız büyük kazanç sayımında). Yarasa sesi denendi,
+  çıkarıldı (`ses/kaynak/tur6-istem.py` notu). Harcama bu tur **112 kredi** (defter 3.901 → 4.013; hesap 3.989 → 3.905, paylaşımlı).
+- **Logo hatası:** `logoParilti` logonun kopyasını maske yapar (kit `tarama` dış maskeyi bırakmıyordu; logo ilk parıltıdan sonra kayboluyordu).
+- Kanıt: `orkestra/kanit29/AW21-bosta.jpg`, `AW21-kazanc.jpg` (harf L1 id 17, yüksek H2 id 21), `AW21-maskot.jpg` (tam boy + react_big / bite_L önce-sonra + yawn).
+- Testler (29 Kas): `checks.js` tam **155 kontrol, 0 FAIL** (`qa/v030/checks3.log`, son koşu dikey zincir düzeltmesinden sonra), `ui-olcum aw` **820/820**
+  (`qa/ui-olcum-v030.out`), `kanit.js` **6/6** (ilk koşuda hareket 13,1 % > 12 ile FAIL; kamera kayması genişletilince 11,0 %, son tam koşuda 10,8 %, `qa/v030/kanit2.log`, `qa/kanit/hareket.txt`;
+  1 sn'de değişen piksel ortancası 31,4 %), `ses-denetim` oyun + UI **sarı, kırmızı 0**,
+  klip denetimi semboller + maskot ihlal 0. Paket `--kuru` yeşil, sonra `release/v0.3.0/` (ön yüz 443 dosya 8,5 MB `release/v0.3.0/frontend/` +
+  `MimicOverbite-v0.3.0-frontend.zip`; matematik 13 dosya v0.2.1 ile SHA-256 bayt bayt aynı).
+- Doğrulanmayan: sesleri kimse kulakla dinlemedi; gerçek telefon/GPU kare hızı; Studio; hakem paneli koşulmadı; dikey (720×1280) yalnız 2 kareyle gözle bakıldı (fener logonun yanında; yarasa üst bantta).
+

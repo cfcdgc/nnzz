@@ -5367,6 +5367,50 @@
    "body": 0.0715,
    "bodyMix": null,
    "notes": []
+  },
+  "bat_flutter.mp3": {
+   "event": "bat_flutter",
+   "take": 1,
+   "raw": "bat_flutter_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.395,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3648,
+   "sha256": "68f787f574eec262b28dcce19723e8116aa82eb9db3d35641a874995b0e74fb2",
+   "loud": -24.36,
+   "goal": -24,
+   "truePeak": -8.85,
+   "gain": 11.12,
+   "loop": null,
+   "low": 0.1191,
+   "body": 0.3246,
+   "bodyMix": null,
+   "notes": [
+    "179 ms before the hit cut"
+   ]
+  },
+  "bat_flutter.webm": {
+   "event": "bat_flutter",
+   "take": 1,
+   "raw": "bat_flutter_3.mp3",
+   "fmt": "webm",
+   "dur": 0.395,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2885,
+   "sha256": "0ed418fa5b7eb90eff82aa39b7647de20fd423d6a8e386e97c7b54022b01ffe8",
+   "loud": -24.55,
+   "goal": -24,
+   "truePeak": -9.61,
+   "gain": 11.12,
+   "loop": null,
+   "low": 0.1317,
+   "body": 0.3519,
+   "bodyMix": null,
+   "notes": [
+    "179 ms before the hit cut"
+   ]
   }
  },
  "rejected": [
@@ -6161,6 +6205,54 @@
    "raw": "sym_low_3.mp3",
    "why": "too peaky: 4.4 dB under the level even after 6 dB of limiting (a spike with no body)",
    "moved": "sym_low_3__4.mp3"
+  },
+  {
+   "t": "2026-11-29T20:37:36Z",
+   "event": "bat_flutter",
+   "take": 1,
+   "raw": "bat_flutter.mp3",
+   "why": "sub only: 97% of the energy under 150 Hz (a phone speaker plays nothing)",
+   "moved": "bat_flutter__1.mp3"
+  },
+  {
+   "t": "2026-11-29T20:37:43Z",
+   "event": "bat_flutter",
+   "take": 3,
+   "raw": "bat_flutter_3.mp3",
+   "why": "off brand: 77% of the energy under 150 Hz (limit 75%)",
+   "moved": "bat_flutter_3__1.mp3"
+  },
+  {
+   "t": "2026-11-29T20:38:11Z",
+   "event": "bat_flutter",
+   "take": 1,
+   "raw": "bat_flutter.mp3",
+   "why": "off brand: centroid 7374 Hz outside 100-3600 Hz",
+   "moved": "bat_flutter__2.mp3"
+  },
+  {
+   "t": "2026-11-29T20:38:12Z",
+   "event": "bat_flutter",
+   "take": 2,
+   "raw": "bat_flutter_2.mp3",
+   "why": "off brand: centroid 10903 Hz outside 100-3600 Hz",
+   "moved": "bat_flutter_2__1.mp3"
+  },
+  {
+   "t": "2026-11-29T20:45:04Z",
+   "event": "bat_flutter",
+   "take": 1,
+   "raw": "bat_flutter.mp3",
+   "why": "off brand: 81% of the energy under 150 Hz (limit 75%)",
+   "moved": "bat_flutter__3.mp3"
+  },
+  {
+   "t": "2026-11-29T20:45:06Z",
+   "event": "bat_flutter",
+   "take": 2,
+   "raw": "bat_flutter_2.mp3",
+   "why": "sub only: 97% of the energy under 150 Hz (a phone speaker plays nothing)",
+   "moved": "bat_flutter_2__2.mp3"
   }
  ],
  "tracks": {

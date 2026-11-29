@@ -3,14 +3,14 @@
 from ortak import keys
 
 
-def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
+def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ, backlight, burst):
     # -------------------------------------------------------------------------------------------- H4 gas pump: it pumps gold
     # Land: the tall pump lands heavy and rocks on its base. Win: it gulps twice (squash-squash, the anticipation), stretches up
     # and a crown of molten gold bursts out of the nozzle with coins; the globe flashes; the splash falls back, the pump wobbles.
     b = part('H4', 'body', z=2)
     spl = part('H4', 'splash', z=4)
     P = [aux('dustL', 'dust', [84, 74], -70, 110, z=0), aux('dustR', 'dust', [84, 74], 70, 110, z=0), b, spl, shimmer('body', b['size'][1], w=46, rot=20),
-         aux('spark', 'sparkle_gold', [62, 68], 0, -104, blend='add')]
+         aux('spark', 'sparkle_gold', [62, 68], 0, -104, blend='add'), backlight('#ffb36a', (240, 250))]
     DEFS['H4'] = base('H4', P, {
         'land': dict(dur=0.46, tracks={'$root': sq((0, 1.07), (0.05, 0.82, 'out'), (0.14, 1.09), (0.23, 0.94), (0.31, 1.04), (0.39, 0.985), (0.46, 1), k=0.35)},
                      build=[['puff', dict(part='dustL', at=0.04, dur=0.3, rise=4, drift=-16, **{'from': 0.4, 'to': 1.0}, peak=0.5)],
@@ -23,7 +23,8 @@ def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
                            dict(y=keys((0.26, 0), (0.46, -16, 'quadOut'), (0.7, -10), (0.88, 0, 'quadIn')))),
             'splash': dict(alpha=keys((0.34, 0), (0.38, 1, 'out'), (0.78, 1), (0.96, 0, 'sine')),
                            sx=keys((0.34, 0.3), (0.52, 1.1, BEZ), (0.7, 1.0), (0.96, 0.7, 'quadIn')), sy=keys((0.34, 0.2), (0.52, 1.15, BEZ), (0.7, 1.0), (0.96, 0.5, 'quadIn')),
-                           y=keys((0.34, 10), (0.52, -6, 'out'), (0.96, 18, 'quadIn')))},
+                           y=keys((0.34, 10), (0.52, -6, 'out'), (0.96, 18, 'quadIn'))),
+            'glow': burst(0.42, 0.85, 1.38, 0.46)},
             build=[['tintFlash', dict(part='body', at=0.42, dur=0.3, color='#fff0b0')], ['glint', dict(part='spark', at=0.44, dur=0.34, scale=1.35, spin=70)],
                    ['shimmerSweep', dict(at=0.56, dur=0.36, peak=0.85)], ['jiggle', dict(at=0.88, dur=0.34, amount=0.05, waves=3)]],
             events=[[0.1, 'fx', 'ses', {'ad': 'win_pump', 'not': 'scene: once per cluster at this frame'}], [0.4, 'fx', 'para', {'part': 'body', 'x': 40, 'y': -110, 'adet': 4}],
@@ -36,7 +37,7 @@ def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
     bo = part('H3', 'body', z=2)
     ht = part('H3', 'hat', z=4)
     P = [aux('dustL', 'dust', [84, 74], -76, 104, z=0), aux('dustR', 'dust', [84, 74], 76, 104, z=0), bo, ht, shimmer('body', 120, w=46, rot=18, y=-60),
-         aux('tooth', 'sparkle', [46, 48], 4, -4, z=6, blend='add')]
+         aux('tooth', 'sparkle', [46, 48], 4, -4, z=6, blend='add'), backlight('#8dffa8', (240, 250))]
     DEFS['H3'] = base('H3', P, {
         'land': dict(dur=0.5, tracks={'body': sq((0, 1.03), (0.07, 0.88, 'out'), (0.2, 1.05), (0.32, 0.98), (0.42, 1)),
                                       'hat': dict(y=keys((0, -22), (0.1, -18), (0.2, 4, 'quadIn'), (0.28, -5, 'out'), (0.38, 0, 'quadIn')),
@@ -51,7 +52,8 @@ def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
                           dict(sx=keys((0, 1), (0.18, 1.08), (0.32, 0.93, 'quadOut'), (0.44, 1.0), (0.5, 1.09, 'out'), (0.58, 1.0), (0.64, 1.09, 'out'), (0.72, 1.0), (0.9, 1.05), (1.0, 0.99), (1.1, 1)))),
             'hat': dict(y=keys((0, 0), (0.18, 10), (0.32, -84, 'quadOut'), (0.58, -96, 'sine'), (0.84, 6, 'quadIn'), (0.9, -6, 'out'), (0.98, 0, 'quadIn')),
                         rot=keys((0.18, 0), (0.32, -14), (0.58, 12, 'inOut'), (0.84, -4), (0.98, 0)),
-                        sy=keys((0.83, 1), (0.87, 0.84, 'out'), (0.95, 1.05), (1.04, 1)))},
+                        sy=keys((0.83, 1), (0.87, 0.84, 'out'), (0.95, 1.05), (1.04, 1))),
+            'glow': burst(0.32, 0.8, 1.36, 0.44)},
             build=[['glint', dict(part='tooth', at=0.5, dur=0.34, scale=1.3, spin=70)], ['shimmerSweep', dict(at=0.46, dur=0.36, peak=0.8)],
                    ['puff', dict(part='dustL', at=0.2, dur=0.32, rise=5, drift=-22, **{'from': 0.4, 'to': 1.1}, peak=0.6)],
                    ['puff', dict(part='dustR', at=0.2, dur=0.32, rise=5, drift=22, **{'from': 0.4, 'to': 1.1}, peak=0.6)]],
@@ -64,7 +66,7 @@ def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
     ca = part('H2', 'body', z=2)
     pf = part('H2', 'puff')
     P = [aux('dustL', 'dust', [84, 74], -84, 70, z=0), aux('dustR', 'dust', [84, 74], 84, 70, z=0), dict(pf, z=1), dict(pf, name='puff2', x=pf['x'] + 8, y=pf['y'] - 6, z=1), ca,
-         shimmer('body', ca['size'][1], w=52, rot=26), aux('spark', 'sparkle', [56, 58], -86, 18, z=6, blend='add')]
+         shimmer('body', ca['size'][1], w=52, rot=26), aux('spark', 'sparkle', [56, 58], -86, 18, z=6, blend='add'), backlight('#ffa6d8', (250, 230))]
 
     def pk(at):
         return dict(alpha=keys((at, 0), (at + 0.04, 1, 'out'), (at + 0.3, 0.9), (at + 0.44, 0, 'sine')),
@@ -80,7 +82,7 @@ def build_highs(DEFS, part, aux, shimmer, sq, merge, base, BEZ):
         'win': dict(dur=1.3, tracks={
             '$root': merge(sq((0, 1), (0.2, 0.82, 'out'), (0.32, 1.14, BEZ), (0.5, 1.0), (0.6, 0.88, 'out'), (0.7, 1.08), (0.84, 0.97), (0.94, 0.9, 'out'), (1.06, 1.03), (1.18, 1), k=0.4),
                            dict(y=keys((0.2, 0), (0.42, -42, 'quadOut'), (0.6, 0, 'quadIn'), (0.76, -20, 'quadOut'), (0.94, 0, 'quadIn')))),
-            'puff': pk(0.22), 'puff2': pk(0.6)},
+            'puff': pk(0.22), 'puff2': pk(0.6), 'glow': burst(0.32, 0.8, 1.36, 0.44)},
             build=[['glint', dict(part='spark', at=0.36, dur=0.32, scale=1.3, spin=70)], ['tintFlash', dict(part='body', at=0.96, dur=0.24, color='#ffe0f2')],
                    ['shimmerSweep', dict(at=0.4, dur=0.36, peak=0.85)],
                    ['puff', dict(part='dustL', at=0.6, dur=0.3, rise=4, drift=-24, **{'from': 0.4, 'to': 1.1}, peak=0.6)],

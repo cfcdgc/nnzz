@@ -1,0 +1,141 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and >4 kHz share > 0.20",
+ "kirmizi": 0,
+ "donguler": {
+  "spin_start / spin_start.mp3": {
+   "sn": 0.33,
+   "duzluk": 0.037,
+   "duzluk_p90": 0.075,
+   "ust4k": 0.036,
+   "merkez_hz": 1381,
+   "rms_db": -20.4,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_2.mp3": {
+   "sn": 0.44,
+   "duzluk": 0.098,
+   "duzluk_p90": 0.113,
+   "ust4k": 0.045,
+   "merkez_hz": 1706,
+   "rms_db": -21.4,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_3.mp3": {
+   "sn": 0.42,
+   "duzluk": 0.064,
+   "duzluk_p90": 0.097,
+   "ust4k": 0.015,
+   "merkez_hz": 545,
+   "rms_db": -18.9,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_4.mp3": {
+   "sn": 0.32,
+   "duzluk": 0.017,
+   "duzluk_p90": 0.042,
+   "ust4k": 0.002,
+   "merkez_hz": 387,
+   "rms_db": -19.1,
+   "kirmizi": false
+  },
+  "reel_spin / reel_spin.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.028,
+   "duzluk_p90": 0.046,
+   "ust4k": 0.044,
+   "merkez_hz": 1640,
+   "rms_db": -20.7,
+   "kirmizi": false
+  },
+  "reel_spin / reel_spin_2.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.007,
+   "duzluk_p90": 0.024,
+   "ust4k": 0.001,
+   "merkez_hz": 176,
+   "rms_db": -19.7,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop.mp3": {
+   "sn": 0.22,
+   "duzluk": 0.022,
+   "duzluk_p90": 0.063,
+   "ust4k": 0.003,
+   "merkez_hz": 672,
+   "rms_db": -18.1,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_2.mp3": {
+   "sn": 0.33,
+   "duzluk": 0.015,
+   "duzluk_p90": 0.04,
+   "ust4k": 0.001,
+   "merkez_hz": 356,
+   "rms_db": -18.7,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_3.mp3": {
+   "sn": 0.27,
+   "duzluk": 0.016,
+   "duzluk_p90": 0.029,
+   "ust4k": 0.002,
+   "merkez_hz": 152,
+   "rms_db": -19.3,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_4.mp3": {
+   "sn": 0.21,
+   "duzluk": 0.025,
+   "duzluk_p90": 0.031,
+   "ust4k": 0.003,
+   "merkez_hz": 354,
+   "rms_db": -17.0,
+   "kirmizi": false
+  },
+  "anticipation / anticipation.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.036,
+   "duzluk_p90": 0.079,
+   "ust4k": 0.019,
+   "merkez_hz": 1287,
+   "rms_db": -22.4,
+   "kirmizi": false
+  },
+  "anticipation / anticipation_2.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.083,
+   "duzluk_p90": 0.191,
+   "ust4k": 0.145,
+   "merkez_hz": 2076,
+   "rms_db": -25.1,
+   "kirmizi": false
+  },
+  "amb_cave / amb_cave.mp3": {
+   "sn": 8.5,
+   "duzluk": 0.002,
+   "duzluk_p90": 0.007,
+   "ust4k": 0.0,
+   "merkez_hz": 71,
+   "rms_db": -21.8,
+   "kirmizi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 23.98,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.002,
+   "ust4k": 0.0,
+   "merkez_hz": 258,
+   "rms_db": -16.2,
+   "kirmizi": false
+  },
+  "music:bonus / music_bonus.mp3": {
+   "sn": 28.97,
+   "duzluk": 0.131,
+   "duzluk_p90": 0.283,
+   "ust4k": 0.018,
+   "merkez_hz": 466,
+   "rms_db": -16.5,
+   "kirmizi": false
+  }
+ }
+}

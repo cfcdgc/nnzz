@@ -7,7 +7,8 @@
   {"name": "dustR", "x": 84.96, "y": -12.0, "size": [84, 74], "z": 0, "tex": "dust", "aux": true, "hide": true},
   {"name": "glyph", "x": 0.0, "y": 0.0, "size": [236, 194], "pivot": [0.5, 0.5], "z": 2, "tex": "L1_glyph"},
   {"name": "shimmer", "type": "shimmer", "parent": "glyph", "over": "glyph", "x": 0, "y": -97.0, "rot": 22, "size": [58, 291], "z": 5},
-  {"name": "spark", "x": 62, "y": -78, "size": [70, 72], "z": 6, "tex": "sparkle", "aux": true, "hide": true, "blend": "add"}
+  {"name": "spark", "x": 62, "y": -78, "size": [70, 72], "z": 6, "tex": "sparkle", "aux": true, "hide": true, "blend": "add"},
+  {"name": "glow", "x": 0, "y": 0, "size": [220, 230], "z": 0, "tex": "ring", "aux": true, "hide": true, "blend": "add", "tint": "#7ff5ea"}
  ],
  "clips": {
   "land": {
@@ -34,7 +35,8 @@
    "tracks": {
     "$root": {"sy": [[0.0, 1], [0.16, 0.85], [0.3, 1.13, "quadOut"], [0.44, 1.02], [0.6, 1.07, "quadIn"], [0.68, 0.86, "out"], [0.8, 1.05], [0.92, 0.985], [1.02, 1]], "sx": [[0.0, 1.0], [0.16, 1.105], [0.3, 0.909, "quadOut"], [0.44, 0.986], [0.6, 0.951, "quadIn"], [0.68, 1.098, "out"], [0.8, 0.965], [0.92, 1.01], [1.02, 1.0]], "y": [[0.16, 0], [0.4, -36, "quadOut"], [0.64, 0, "quadIn"]]},
     "glyph": {"sx": [[0.2, 1], [0.34, 0.1, "inOut"], [0.5, 1, "inOut"]]},
-    "spark": {"tint": [[0.0, "#eaff8a"], [1.1, "#eaff8a"]]}
+    "spark": {"tint": [[0.0, "#eaff8a"], [1.1, "#eaff8a"]]},
+    "glow": {"alpha": [[0.34, 0], [0.39, 0.8, "out"], [0.76, 0, "sine"]], "sx": [[0.34, 0.55], [0.76, 1.32, "out"]], "sy": [[0.34, 0.55], [0.76, 1.32, "out"]]}
    },
    "build": [
     ["glint", {"part": "spark", "at": 0.5, "dur": 0.34, "scale": 1.25, "spin": 80}],

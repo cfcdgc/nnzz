@@ -18,7 +18,7 @@
   const KAR = { 1: 'L1', 2: 'L2', 3: 'L3', 4: 'L4', 5: 'L5', 6: 'H4', 7: 'H3', 8: 'H2', 9: 'H1', W: 'W', S: 'S', N: 'N' };
   const SEMBOLLER = ['L1', 'L2', 'L3', 'L4', 'L5', 'H4', 'H3', 'H2', 'H1', 'W', 'S', 'N'];
   const YUKSEK = new Set(['H1', 'H2', 'H3', 'H4']);
-  const IZ = { L1: 0xc8f030, L2: 0x38a6ff, L3: 0xa35cff, L4: 0xff4f9e, L5: 0xf0303c, H4: 0xfff1d0, H3: 0xff9a1f, H2: 0x25c05a, H1: 0x9ff0ff, W: 0x14b8a6 };
+  const IZ = { L1: 0x2ee0d0, L2: 0xc8f030, L3: 0xa35cff, L4: 0x3a8dff, L5: 0xffd21a, H4: 0xff8a1f, H3: 0x2fd05a, H2: 0xff5fb0, H1: 0xff3a4a, W: 0x14b8a6 };   // v1.3.0: the v1.1.0 art's colours
   const HIZ = Math.max(0.1, +(Q.get('sahneHiz') || 1));
   const ASAGI = 0;                                    // v1.1.0: the beetle stands on the gantry's road deck (yerlesim.json); no offset
   const UCUS = 0;                                     // EPIC lift-off height: the bonus clip's own jump uses the 32 px room; 14 px put the antennae 9 px off a 1280x720 screen, 5 px 1 px (checks maskot)
@@ -79,13 +79,23 @@
   }
 
   // ---- background: the painted desert plate (re-graded per bonus), drifting cloud bands, a neon city on the horizon with
-  // twinkling windows, stars and shooting stars, swaying desert plants, wind-blown sand and a tumbleweed now and then
+  // twinkling windows, stars and shooting stars, swaying desert plants, wind-blown sand and a tumbleweed now and then.
+  // v1.3.0 (29 Nov, "the background is too static" on Mimic Overbite): BIG, SLOW, READABLE motion instead of small flicker:
+  // casino searchlights sweep the sky from the city (and one from beyond the mesas), the layers drift wider (parallax), and
+  // something crosses the scene every 5-9 s (a big tumbleweed, a trio of bats, a shooting star); window/star twinkle and the
+  // sand haze were slowed down and faded
   function arkaKur() {
     const PX = root.PIXI, K = S.katman.arka, Ef = S.Efekt;
     arka = { kap: new PX.Container(), uzak: new PX.Container(), bulut: new PX.Container(), sehir: new PX.Container(), on: new PX.Container(), flas: new PX.Graphics() };
     arka.bg = new PX.Sprite(S.doku.al('bg')); arka.bgAlt = new PX.Sprite(S.doku.al('bg'));
     arka.uzak.addChild(arka.bg, arka.bgAlt);
-    arka.kap.addChild(arka.uzak, arka.bulut, arka.sehir, arka.on, arka.flas); K.addChild(arka.kap);
+    arka.huzme = new PX.Container();                                                   // v1.3.0: searchlights (behind the clouds and the skyline)
+    arka.kap.addChild(arka.uzak, arka.huzme, arka.bulut, arka.sehir, arka.on, arka.flas); K.addChild(arka.kap);
+    const hd = [huzmeDoku(0.05), huzmeDoku(0.3)];
+    // [u on the skyline (or, negative, x as a share of the visible width: a casino beyond the mesas), centre angle, swing (rad),
+    // period (s), phase, tint, strength]. They sweep the sky the board leaves visible: left of the billboard and right of it.
+    arka.huzmeler = [[0.3, -0.3, 0.26, 11.0, 0.0, 0xfff1c8, 1], [0.7, -0.04, 0.3, 13.6, 2.2, 0xff9ad8, 0.9], [-0.8, 0.06, 0.3, 9.4, 4.1, 0xa8ecff, 0.85], [-0.95, -0.24, 0.26, 15.2, 1.3, 0xffe2a0, 0.8]]
+      .map(([u, c, a, p, f, renk, g]) => { const s = new PX.Sprite(hd[u < 0 ? 1 : 0]); s.anchor.set(0.5, 1); s.blendMode = 'add'; s.tint = renk; s.__h = { u, c, a, p, f, g }; arka.huzme.addChild(s); return s; });
     // two cloud bands, different speeds (6 and 10 px/s), ambient clock
     const bt = S.doku.al('cloud');
     arka.bulutlar = [0.55, 0.38, 0.3, 0.5].map((a, i) => { const t = new PX.TilingSprite({ texture: bt, width: 2600, height: bt.height }); t.alpha = a; t.tileScale.set([0.85, 0.6, 0.5, 0.45][i]); t.__hiz = [6, 10, 4, 13][i]; t.__v = [0.1, 0.26, -0.02, 0.5][i]; arka.bulut.addChild(t); return t; });   // v1.1.0: a 4th low band over the horizon glow
@@ -93,34 +103,56 @@
     arka.skyline = new PX.Sprite(S.doku.al('skyline')); arka.skyline.anchor.set(0, 1); arka.sehir.addChild(arka.skyline);
     const yum = Ef.doku('yumusak'), yil = Ef.doku('yildiz');
     arka.isiklar = PENCERE.map(([u, v, renk], i) => { const s = new PX.Sprite(yum); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = renk;
-      s.__u = u; s.__v = v; s.__p = 0.6 + (i * 0.29) % 1.8; s.__f = i * 1.7; arka.sehir.addChild(s); return s; });
+      s.__u = u; s.__v = v; s.__p = 2.2 + (i * 0.53) % 3.6; s.__f = i * 1.7; arka.sehir.addChild(s); return s; });   // v1.3.0: slow (was 0.6-2.4 s: a twinkle)
     // highway traffic on the painted road (bg plate, right): headlights come in on the left lane, tail lights drive away on the right
     arka.yol = new PX.Container(); arka.uzak.addChildAt(arka.yol, 2);
     arka.araclar = Array.from({ length: 5 }, (_, i) => { const gel = i % 2 === 0, a = { gel, p: 6 + (i * 1.9) % 4, f: i * 0.37, isik: [] };
       for (let j = 0; j < 2; j++) { const s = new PX.Sprite(yum); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = gel ? 0xfff2c8 : 0xff3a2e; arka.yol.addChild(s); a.isik.push(s); }
       return a; });
     arka.yildizlar = Array.from({ length: 56 }, (_, i) => { const s = new PX.Sprite(yil); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xfff6dc;
-      s.__u = (i * 0.618) % 1; s.__v = ((i * 0.377) % 1) * 0.5; s.__p = 1.4 + (i % 5) * 0.5; s.__f = i * 0.9; arka.uzak.addChild(s); return s; });
+      s.__u = (i * 0.618) % 1; s.__v = ((i * 0.377) % 1) * 0.5; s.__p = 2.6 + (i % 5) * 0.8; s.__f = i * 0.9; arka.uzak.addChild(s); return s; });
     // foreground plants (in front of the plate, behind the billboard), swaying from their base (background only: allowed)
     arka.bitki = ['saguaro', 'barrel', 'shrub', 'shrub', 'rock'].map((k, i) => { const s = new PX.Sprite(S.doku.al(k)); s.anchor.set(0.5, 1); arka.on.addChild(s);
       if (k !== 'rock') Ef.ortam.salinan(s, { genlik: k === 'saguaro' ? 1.2 : 3, periyot: 3.2 + i * 0.7, faz: i * 0.4 }); return s; });
-    arka.paralaks = Ef.ortam.paralaks([{ view: arka.uzak, derinlik: 0.45 }, { view: arka.bulut, derinlik: 0.6 }, { view: arka.sehir, derinlik: 0.7 }, { view: arka.on, derinlik: 1 }], { genlik: [36, 8], periyot: 16 });
+    arka.paralaks = Ef.ortam.paralaks([{ view: arka.uzak, derinlik: 0.45 }, { view: arka.huzme, derinlik: 0.7 }, { view: arka.bulut, derinlik: 0.6 }, { view: arka.sehir, derinlik: 0.7 }, { view: arka.on, derinlik: 1 }], { genlik: [50, 10], periyot: 18 });   // v1.3.0: wider (was 36 px)
     arka.sayac = S.every((dt, t) => arkaYasa(t / 1000), { ambient: true });
-    arka.yasam = Ef.ortam.yasam({ aralik: [7, 13], ilk: 4, olaylar: [
-      { agirlik: 2, yap: () => yuvarlakCali() },
-      { agirlik: 2, yap: () => kayanYildiz() },
-      { agirlik: 1, yap: () => { const g = S.yerlesim.gorunen; return Ef.ortam.ucus('yarasa', { from: { x: g.x - 60, y: g.y + g.h * 0.18 }, to: { x: g.x + g.w + 60, y: g.y + g.h * 0.1 }, sure: 6, olcek: 0.5, renk: 0x2a1530, katman: K }); } },
+    // v1.3.0: something crosses every 5-9 s (the wait starts when the last one has left), the tumbleweed most often
+    arka.yasam = Ef.ortam.yasam({ aralik: [5, 9], ilk: 2.5, olaylar: [
+      { agirlik: 3, yap: () => yuvarlakCali() },
+      { agirlik: 1, yap: () => kayanYildiz() },
+      { agirlik: 2, yap: () => yarasalar() },
     ] });
+  }
+  // a searchlight beam: bright and narrow at its foot, wide and faint at its far end, soft edges (canvas texture, made once)
+  function huzmeDoku(dip) {
+    const W = 96, H = 512, c = root.document.createElement('canvas'); c.width = W; c.height = H;
+    const g = c.getContext('2d'), im = g.createImageData(W, H);
+    for (let y = 0; y < H; y++) {
+      const v = y / (H - 1), w = 0.1 + 0.9 * (1 - v), boy = (0.3 + 0.7 * Math.pow(v, 1.2)) * Math.min(1, (1 - v) / dip) * Math.min(1, v / 0.06);   // v: 0 top .. 1 foot; dip = the faded foot
+      for (let x = 0; x < W; x++) { const u = (x / (W - 1) - 0.5) * 2 / w, a = Math.max(0, 1 - u * u) ** 1.6 * boy; const i = (y * W + x) * 4; im.data[i] = im.data[i + 1] = im.data[i + 2] = 255; im.data[i + 3] = Math.round(255 * a); }
+    }
+    g.putImageData(im, 0, 0); return root.PIXI.Texture.from(c);
+  }
+  // beams in place: feet on the skyline (behind it), the far one rises from behind the mesas at the right; long enough to
+  // reach the top of the visible area at any angle of the swing
+  function huzmeCiz(hy, sw, sh) {
+    const g = S.yerlesim.gorunen, L = (hy - g.y) * 1.35;
+    for (const s of arka.huzmeler) { const h = s.__h, uzak = h.u < 0;
+      s.position.set(uzak ? g.x + g.w * -h.u : arka.skyline.x + h.u * sw, uzak ? hy + 4 : hy + 6 - sh * 0.35);
+      s.scale.set(L * 0.3 / s.texture.width, L / s.texture.height); }
   }
   function arkaYasa(t) {
     for (const b of arka.bulutlar) b.tilePosition.x = -t * b.__hiz;
+    // searchlights: a slow sweep each (9-15 s periods, never in step), brighter at night
+    const hg = { night: 0.6, roll: 0.5, suite: 0.5, mile: 0.25 }[durum.palet] || 0.42;
+    for (const s of arka.huzmeler) { const h = s.__h; s.rotation = h.c + h.a * Math.sin(t * 2 * Math.PI / h.p + h.f); s.alpha = hg * h.g * (0.8 + 0.2 * Math.sin(t * 0.7 + h.f)); }
     for (const s of arka.isiklar) { const k = 0.5 + 0.5 * Math.sin((t + s.__f) * 2 * Math.PI / s.__p); s.alpha = (durum.palet === 'night' ? 0.55 : 0.35) + 0.6 * k * k; }
     for (const s of arka.yildizlar) { const k = 0.5 + 0.5 * Math.sin((t + s.__f) * 2 * Math.PI / s.__p); s.alpha = (durum.palet === 'night' || durum.palet === 'roll' ? 0.9 : 0.45) * k; s.scale.set(s.__o * (0.7 + 0.5 * k)); }
     if (arka.bgT) trafik(t);
     if (ampul) ampulYasa(t);
-    if (komp && komp.parlak) { const u = (t % 3.4) / 3.4; komp.parlak.position.set(GRID.x - 120 + (GRID.w + 240) * u, GRID.y + GRID.h / 2); const v = (t % 2.6) / 2.6; komp.isilti.position.set(330 + 620 * v, BEAM_Y); komp.isilti.alpha = 0.55 * Math.sin(Math.PI * v); }
+    if (komp && komp.parlak) { const u = (t % 7) / 7; komp.parlak.position.set(GRID.x - 120 + (GRID.w + 240) * u, GRID.y + GRID.h / 2); const v = (t % 2.6) / 2.6; komp.isilti.position.set(330 + 620 * v, BEAM_Y); komp.isilti.alpha = 0.55 * Math.sin(Math.PI * v); }
     if (komp && komp.lamba) for (const l of komp.lamba) l.alpha = 0.32 + 0.22 * Math.sin((t + l.__f) * 2.1);
-    if (komp && komp.kelebek && YER) { const T = YER.tabela; for (const m of komp.kelebek) { const u = t * 0.9 + m.__f; m.position.set(T.x - 10 + m.__r * 1.6 * Math.sin(u * 1.3), T.y - 6 + m.__r * 0.8 * Math.sin(u * 2.1 + 0.7)); m.alpha = 0.55 + 0.35 * Math.sin(u * 9); } }
+    if (komp && komp.kelebek && YER) { const T = YER.tabela; for (const m of komp.kelebek) { const u = t * 0.9 + m.__f; m.position.set(T.x - 10 + m.__r * 1.6 * Math.sin(u * 1.3), T.y - 6 + m.__r * 0.8 * Math.sin(u * 2.1 + 0.7)); m.alpha = 0.6 + 0.25 * Math.sin(u * 2.2); } }
     if (logo) { const k = 1 + 0.015 * Math.sin(t * 2 * Math.PI / 4); logo.spr.scale.set(logo.olcek * k, logo.olcek / k);
       if (logo.baslik.visible) { const bk = logo.w / logo.baslik.texture.width * (logo.pop || 1); logo.baslik.scale.set(bk * k, bk / k); } }
     if (kutlama && kutlama.ucus) { const h = kutlama.ucus.h * (0.8 + 0.2 * Math.sin(t * 2 * Math.PI / 1.1)); maskot.view.y = kutlama.ucus.my - h; top.k.view.y = kutlama.ucus.ty - h; }
@@ -141,10 +173,29 @@
       a.isik.forEach((s, j) => { s.position.set(T.x + (serit + (j ? ara : -ara)) * T.W * T.s, T.y + v * T.H * T.s); s.scale.set(cap / s.texture.width); s.alpha = sis * (gece ? 0.95 : 0.75); });
     }
   }
+  // v1.3.0: bigger, a little faster, a puff of sand on every bounce, rolling the way it travels (alternating sides)
+  let caliYon = 1;
   function yuvarlakCali() {
-    const PX = root.PIXI, g = S.yerlesim.gorunen, s = new PX.Sprite(S.doku.al('tumbleweed')); s.anchor.set(0.5); const k = Math.min(g.w, g.h) / 720 * 0.45; s.scale.set(k);
-    arka.on.addChild(s); const y0 = g.y + g.h - 24 * k * 2, w = g.w + 300;
-    return S.tween(9, (e, u) => { if (s.destroyed) return; s.x = g.x - 120 + w * u; s.y = y0 - Math.abs(Math.sin(u * Math.PI * 7)) * 46 * k; s.rotation = u * 22; }, S.ease.lin, { ambient: true }).then(() => s.destroy());
+    const PX = root.PIXI, g = S.yerlesim.gorunen, s = new PX.Sprite(S.doku.al('tumbleweed')); s.anchor.set(0.5); const k = Math.min(g.w, g.h) / 720 * 0.62; s.scale.set(k);
+    arka.on.addChild(s); const y0 = g.y + g.h - 30 * k * 2, w = g.w + 360, yon = caliYon; caliYon = -caliYon; let sek = 0;
+    const r = s.texture.width * k / 2, ziplama = 6;
+    return S.tween(7.5, (e, u) => { if (s.destroyed) return; const x = yon > 0 ? g.x - 150 + w * u : g.x + g.w + 150 - w * u;
+      s.x = x; s.y = y0 - Math.abs(Math.sin(u * Math.PI * ziplama)) * 70 * k; s.rotation = yon * (w * u) / r;
+      const n = Math.floor(u * ziplama); if (n > sek) { sek = n; kumPufu(s.x, s.y + s.texture.height * k / 2, k); } }, S.ease.lin, { ambient: true }).then(() => s.destroy());
+  }
+  // a sand puff where the tumbleweed lands: two soft sprites of the background layer that swell and fade on the ambient clock
+  // (not the particle pool: the pool is for the round; checks 'temizlik' expects it empty between rounds)
+  function kumPufu(x, y, k) {
+    const PX = root.PIXI;
+    for (const yon of [-1, 1]) { const p = new PX.Sprite(S.Efekt.doku('duman') || S.Efekt.doku('yumusak')); p.anchor.set(0.5, 0.7); p.tint = 0xe8b27a; arka.on.addChild(p);
+      S.tween(0.7, (e, u) => { if (p.destroyed) return; p.position.set(x + yon * 40 * k * u, y - 10 * k * u); p.scale.set((0.3 + 0.5 * u) * k); p.alpha = 0.55 * (1 - u); }, S.ease.out, { ambient: true }).then(() => p.destroy()); }
+  }
+  // three bats cross the sky together (a loose V), alternating direction
+  let yarasaYon = 1;
+  function yarasalar() {
+    const g = S.yerlesim.gorunen, yon = yarasaYon, K = S.katman.arka; yarasaYon = -yarasaYon;
+    return Promise.all([0, 1, 2].map(i => S.wait(i * 0.32).then(() => S.Efekt.ortam.ucus('yarasa', { from: { x: yon > 0 ? g.x - 80 : g.x + g.w + 80, y: g.y + g.h * (0.2 + 0.05 * i) }, to: { x: yon > 0 ? g.x + g.w + 80 : g.x - 80, y: g.y + g.h * (0.08 + 0.05 * i) },
+      sure: 6.5 - i * 0.4, olcek: 0.62 - i * 0.1, dalga: [18 + i * 6, 0.9 + i * 0.2], renk: 0x2a1530, katman: K }))));
   }
   function kayanYildiz() {
     const PX = root.PIXI, g = S.yerlesim.gorunen, s = new PX.Sprite(S.Efekt.doku('kivilcim')); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = 0xfff6dc;
@@ -160,24 +211,25 @@
     if (port && komp) { const beam = komp.y + BEAM_Y * komp.scale.y; k = Math.max(g.w / W, (beam - g.y) / (hz * H)); y0 = beam - hz * H * k; }
     else { k = Math.max(g.w / W, g.h / H); y0 = g.y + (g.h - H * k) * 0.7; }
     x0 = g.x + (g.w - W * k) / 2;
-    const pay = 24 * k;                                                // room for the parallax drift
-    arka.bg.scale.set(k * 1.04); arka.bg.position.set(x0 - pay, y0 - pay * 0.4);
-    arka.bgAlt.scale.set(k * 1.04, -k * 1.04); arka.bgAlt.position.set(x0 - pay, y0 - pay * 0.4 + 2 * H * k * 1.04 - 1);
+    const pay = 34 * k, B = 1.06;                                      // room for the parallax drift (v1.3.0: 50 px at depth 1, the plate x0.45)
+    arka.bg.scale.set(k * B); arka.bg.position.set(x0 - pay, y0 - pay * 0.4);
+    arka.bgAlt.scale.set(k * B, -k * B); arka.bgAlt.position.set(x0 - pay, y0 - pay * 0.4 + 2 * H * k * B - 1);
     arka.bgAlt.visible = y0 + H * k < g.y + g.h;
-    arka.bgT = { x: x0 - pay, y: y0 - pay * 0.4, s: k * 1.04, W, H };
+    arka.bgT = { x: x0 - pay, y: y0 - pay * 0.4, s: k * B, W, H };
     const hy = y0 + hz * H * k;                                         // horizon in design px
     for (const b of arka.bulutlar) { b.position.set(g.x - 200, Math.max(g.y - 10, y0 + H * k * b.__v)); b.height = b.texture.height * b.tileScale.y; }
     const sk = Math.min(1.4, g.w / 1280 * (port ? 1.1 : 0.62)) * (durum.palet === 'night' ? 1.35 : 1);
     arka.skyline.scale.set(sk); arka.skyline.position.set(g.x + g.w * (port ? 0.0 : 0.02), hy + 6);
     const sw = arka.skyline.texture.width * sk, sh = arka.skyline.texture.height * sk;
     for (const s of arka.isiklar) { s.scale.set(0.16 * sk); s.position.set(arka.skyline.x + s.__u * sw, hy + 6 - sh * s.__v); }
+    huzmeCiz(hy, sw, sh);
     for (const s of arka.yildizlar) { s.__o = 0.22 * Math.max(0.6, k); s.position.set(g.x + s.__u * g.w, y0 + H * k * s.__v); }
     const z = Math.min(g.w, g.h) / 720, alt = g.y + g.h + 8;
     const yerler = port ? [[0.1, 0.62], [0.9, 0.42], [0.8, 0.5], [0.22, 0.4], [0.62, 0.5]] : [[0.06, 0.6], [0.93, 0.55], [0.86, 0.62], [0.17, 0.5], [0.96, 0.55]];
     arka.bitki.forEach((s, i) => { s.scale.set(yerler[i][1] * z); s.position.set(g.x + g.w * yerler[i][0], alt); });
     arka.flas.clear().rect(g.x - 50, g.y - 50, g.w + 100, (hy - g.y) + 60).fill({ color: 0xffffff }); arka.flas.alpha = 0;
     if (arka.kum) arka.kum.yokEt();
-    arka.kum = S.Efekt.ortam.sis({ y: hy - 30, yukseklik: Math.max(160, (g.y + g.h - hy) * 1.1), hiz: 26, alfa: 0.2, renk: 0xf2b27a, katman: arka.on });
+    arka.kum = S.Efekt.ortam.sis({ y: hy - 30, yukseklik: Math.max(160, (g.y + g.h - hy) * 1.1), hiz: 12, alfa: 0.1, renk: 0xf2b27a, katman: arka.on });   // v1.3.0: slower, fainter
   }
   function paletKur(p) {
     durum.palet = p; arka.bg.texture = arka.bgAlt.texture = S.doku.al(PALET[p] || 'bg'); arkaCiz();
@@ -257,7 +309,7 @@
       case 'sarsinti': S.Efekt.sarsinti(d.amp || 1.5, 0.2, { eksen: d.eksen || 'y' }); break;
       case 'damla': S.Efekt.patlat('kivilcim', p.x, p.y, { adet: d.adet || 4, doku: 'drop', yon: -90, yayilim: 70, yercekimi: 900, katman: L, olcek: [0.2 * k, 0.32 * k], harman: 'normal', renk: 0xffffff }); break;
       case 'banknot': S.Efekt.patlat('tema', p.x, p.y, { adet: d.adet || 3, doku: 'note', yon: -90, yayilim: 60, katman: L, olcek: [0.25 * k, 0.35 * k] }); break;
-      case 'para': if (d.adet) S.Efekt.patlat('para', p.x, p.y, { adet: d.adet, katman: L }); break;
+      case 'para': if (d.adet) S.Efekt.patlat('para', p.x, p.y, { adet: d.adet, katman: L, yon: -90, yayilim: 70, olcek: [0.16 * k, 0.28 * k] }); break;   // v1.3.0: cell-sized coins (the kit's default coin covered the board)
     }
   }
   function aktorHucre(a) { for (let c = 0; c < COLS; c++) for (let r = 0; r < ROWS; r++) if (tahta.aktor(c, r) === a) return [c, r]; return null; }

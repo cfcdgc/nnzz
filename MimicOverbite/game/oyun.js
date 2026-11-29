@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.2.1';
+  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.3.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, fmtX = v => Number(v).toLocaleString('en-US');

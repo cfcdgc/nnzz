@@ -1,0 +1,60 @@
+{
+  "name": "L4",
+  "size": [256,256],
+  "base": [0,92],
+  "varsayilan": false,
+  "parts": [
+    {"name":"backRays","tex":"rays","size":[300,294],"aux":true,"hide":true,"x":0,"y":0,"z":-6,"blend":"add","tint":"#c9a8ff"},
+    {"name":"backGlow","tex":"soft_dot","size":[270,270],"aux":true,"hide":true,"x":0,"y":0,"z":-5,"blend":"add","tint":"#c9a8ff"},
+    {"name":"dustL","tex":"dust","size":[64,56],"aux":true,"hide":true,"x":-78,"y":92,"z":0},
+    {"name":"dustR","tex":"dust","size":[64,56],"aux":true,"hide":true,"x":82,"y":92,"z":0},
+    {"name":"glyph","tex":"L4","size":[256,256],"pivot":[0.5,0.8594],"z":1,"x":0,"y":92,"arc":[-4,6]},
+    {"name":"edge","type":"shimmer","parent":"glyph","over":"glyph","x":0,"y":-92,"rot":-24,"size":[34,300],"z":2,"tint":"#efe6ff"},
+    {"name":"sparkT","tex":"spark4","size":[56,56],"aux":true,"hide":true,"parent":"glyph","x":84,"y":-172,"z":4,"blend":"add","tint":"#d9c8ff"},
+    {"name":"sparkB","tex":"spark4","size":[56,56],"aux":true,"hide":true,"parent":"glyph","x":92,"y":-10,"z":4,"blend":"add","tint":"#d9c8ff"}
+  ],
+  "clips": {
+    "land": {
+      "dur": 0.36,
+      "tracks": {
+        "$root": {"sy":[[0,1.03],[0.06,0.93,"out"],[0.16,1.03],[0.26,1]],"sx":[[0,0.98],[0.06,1.05,"out"],[0.16,0.985],[0.26,1]]},
+        "glyph": {"rot":[[0,0],[0.1,2.2,"out"],[0.2,-1,"sine"],[0.29,0.4,"sine"],[0.36,0,"sine"]]}
+      }
+    },
+    "idle": {
+      "dur": 4.8,
+      "loop": true,
+      "build": [
+        ["shimmerSweep",{"part":"edge","at":1.2,"dur":0.7,"peak":0.5,"dir":-1}]
+      ]
+    },
+    "win": {
+      "dur": 1.16,
+      "tracks": {
+        "glyph": {"rot":[[0,0],[0.18,-1.8,"sine"],[0.42,3.4,[0.32,0,0.25,1.35]],[0.58,2.9,"sine"],[0.72,-0.9,"quadIn"],[0.84,0.45,"sine"],[0.96,-0.12,"sine"],[1.06,0,"sine"]]},
+        "$root": {"sy":[[0,1],[0.18,0.9,"sine"],[0.42,1.16,[0.32,0,0.25,1.35]],[0.58,1.12,"sine"],[0.66,1.14],[0.72,1.06,"quadIn"],[0.78,0.8,"out"],[0.9,1.07,"sine"],[1.02,0.98,"sine"],[1.12,1,"sine"]],"sx":[[0,1],[0.18,1.06,"sine"],[0.42,0.92,[0.32,0,0.25,1.35]],[0.58,0.95,"sine"],[0.66,0.94],[0.72,0.98,"quadIn"],[0.78,1.16,"out"],[0.9,0.96,"sine"],[1.02,1.01,"sine"],[1.12,1,"sine"]],"y":[[0,0],[0.18,0],[0.42,-30,"quadOut"],[0.66,-26,"sine"],[0.76,0,"quadIn"],[0.84,-4,"quadOut"],[0.92,0,"quadIn"]]},
+        "backRays": {"alpha":[[0.3,0],[0.56,0.78,"out"],[0.88,0.5],[1.14,0]],"sx":[[0.3,0.35],[0.56,0.9,"out"],[1.14,0.81]],"sy":[[0.3,0.35],[0.56,0.9,"out"],[1.14,0.81]],"rot":[[0.3,0],[1.14,-30,"lin"]]},
+        "backGlow": {"alpha":[[0.3,0],[0.46,0.95,"out"],[0.72,0.45],[0.88,0.35],[1.14,0]],"sx":[[0.3,0.5],[0.56,0.9450000000000001,"out"],[1.14,0.9]],"sy":[[0.3,0.5],[0.56,0.9450000000000001,"out"],[1.14,0.9]]}
+      },
+      "build": [
+        ["glint",{"part":"sparkT","at":0.38,"dur":0.3,"scale":1.2,"spin":60}],
+        ["glint",{"part":"sparkB","at":0.44,"dur":0.3,"scale":1.1,"spin":-60}],
+        ["puff",{"part":"dustL","at":0.76,"dur":0.3,"rise":5,"drift":-16,"from":0.4,"to":1.1,"peak":0.6}],
+        ["puff",{"part":"dustR","at":0.76,"dur":0.3,"rise":5,"drift":16,"from":0.4,"to":1.1,"peak":0.6}],
+        ["shimmerSweep",{"part":"edge","at":0.18,"dur":0.34,"peak":0.8,"dir":-1}]
+      ],
+      "events": [
+        [0.42,"sfx","win_low_1",{"birKez":true}],
+        [0.42,"fx","kivilcim",{"part":"sparkT","adet":9,"renk":"#c9b4ff"}],
+        [0.76,"fx","toz",{"part":"glyph","adet":10}],
+        [0.76,"fx","halka",{"part":"glyph","renk":"#c9a8ff"}]
+      ]
+    },
+    "dim": {
+      "dur": 0.2,
+      "build": [
+        ["dim",{"dur":0.18,"tint":"#5b6072","scale":0.96}]
+      ]
+    }
+  }
+}

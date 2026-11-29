@@ -4,6 +4,34 @@ Marka BunsGame. Yazan: BG7 oyun yönetmeni ajanı, 25 Kasım 2026. Tohum şefin;
 **§1'in matematik satırları ve §5 ölçülmüştür** (matematik ajanı, 25 Kasım 2026; `math/report.json`, `verify.js` "All checks passed."). Başka bölümlerdeki
 ölçülmemiş her sayı "taslak"tır. "Ön ölçüm" diye geçen sayılar `math/on-olcum.js` çıktısıdır (`math/on-olcum.txt`): kaba, ağırlıksız, yayın matematiği değil.
 
+## 0b. v1.3.0 (29 Kasım 2026): hareket düzeltmesi (bu bölüm aşağıdakilerle çelişirse geçerli)
+
+Kaynak `orkestra/ORTAK-29kasim.md`: Mimic Overbite "arka plan çok durağan, sembol kazanç ve karakter animasyonu geliştirilmeli",
+Vampire Teller "sürekli tıslama" ile reddedildi. Matematik, `publish/`, kit kopyası, bar, Mystery akışı aynen; yalnız ön yüz.
+1. **Arka plan: büyük, yavaş, okunur hareket** (`game/sahne-oyun.js` `arkaKur`/`huzmeCiz`/`arkaYasa`):
+   - **Kumarhane projektörleri:** 4 uzun ışık huzmesi gökyüzünü tarar: ikisi ufuktaki şehrin arkasından (panonun solunda), ikisi
+     sağdaki mesaların ardından ("öbür kumarhane"). Her biri kendi periyodunda (9,4 / 11 / 13,6 / 15,2 sn) ±0,26–0,30 rad salınır,
+     asla aynı anda dönmez; bulutların ve siluetin arkasında (derinlik), ayak ucu siluetin altında/ufukta solar. Gece paletinde
+     daha parlak, Golden Mile'da (gün doğumu) soluk. Kodla üretilmiş doku (yeni görsel yok).
+   - **Sahneden geçenler:** 5–9 sn'de bir (bir önceki çıkınca sayar) büyük yuvarlanan çalı (%38 büyük, her sekişte kum pufu,
+     yönü sırayla değişir, gittiği yöne döner), üçlü yarasa sürüsü (gevşek V, yön sırayla) ya da kayan yıldız.
+   - **Paralaks** 36 → 50 px (derinlik 1), periyot 18 sn; levha payı buna göre büyütüldü (kenar görünmez).
+   - **Anlamsız titreşim azaltıldı:** şehir pencereleri 0,6–2,4 → 2,2–5,8 sn döngü, yıldızlar 1,4–3,4 → 2,6–5,8 sn, kum sisi
+     hız 26 → 12 px/sn ve alfa 0,2 → 0,1, tabela kelebeklerinin hızlı yanıp sönmesi yavaşladı, pano parlaması 3,4 → 7 sn.
+2. **Sembol kazançları** (`tools/anim/semboller.py`, `semboller_v11.py`): her sembolün kendi hikâyesi korundu ve güçlendi:
+   her birinin arkasında kendi renginde bir "arka ışık" halkası eylem anında patlar (`backlight` + `burst`); J artık yaylanıp
+   zıplar ve iki yana toz bırakır, Q neon atışında zıplar, K çömelip havada tekme atar ve tozla iner (dönüş ≤ 4,7°, denetim
+   sınırı 6°), 10 ve A'nın zıplamasının tepesinde ışık; pompa/kaktüs/Cadillac'ta turuncu/yeşil/pembe arka ışık. WILD inişinde
+   şok halkası + kıvılcım, kazançta deniz yeşili arka ışık + iki küçük sikke. Sahnenin sikke kancası hücre boyunda sikke
+   atar (kitin varsayılan büyük sikkesi tahtayı örtüyordu). Kıvılcım/halka renkleri (`IZ`) v1.1 sanatın renklerine düzeltildi.
+3. **Böcek** (`tools/anim/maskot.py`): boşta döngüsü (8 sn) okunur hale geldi: eğilip tahtaya bakar, oyuncuya döner (kaşlar
+   kalkar), ağırlık aktarır, kendi kendine başını sallar, topa iki kez vurur; nefes derinleşti; yeni ek oyun `f_bak` (gözlüğün
+   üstünden tahtaya bakar, gözler iri); ek oyunlar 4–7 sn'de bir. Küçük kazançta gerçek zıplama (çömel → kalk → ezilerek in).
+   Montaj kuralı aynı: parçalar kenarların altında, ağ bükme yok; 1920×1080'de oyun içinde tam boy bakıldı.
+4. **Ses:** sürekli ortam döngüsü (`amb_desert`, enerjinin %99,7'si 4 kHz üstünde: cırcır böceği = müzik altında hışırtı)
+   artık çalınmıyor; müzik sahneyi taşıyor. Yeni ses üretilmedi (0 kredi).
+5. Sürüm **1.3.0**.
+
 ## 0a. v1.2.0 (28 Kasım 2026): sahibin sözleri (bu bölüm aşağıdakilerle çelişirse geçerli)
 
 1. **Mystery Ride'da kart dizisi yok** (sahip: "sadece spinde kaç bonus gelecek heyecanı olacak, yan yana dizme şeyi olmasın").

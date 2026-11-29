@@ -169,24 +169,36 @@ def per_class(name, dur, make, loop=False, state=None, events=None, build=None, 
 
 # ------------------------------------------------------------------------------------------------ idle: leaning on the ball
 def bosta(tr, k):
-    put(tr, 'head', 'rot', K((0, 0), (1.2, 2.5), (2.6, -2), (4.0, 1.5), (5.6, -1.2), (8, 0)))
-    put(tr, 'torso', 'rot', K((0, 0), (2, 0.9), (4, -0.6), (6, 0.7), (8, 0)))
+    # v1.3.0 (29 Nov): the idle was too small to read at 104 px. Now: he leans over to look down at the board (0.5-2.2 s), turns
+    # back to the player with raised brows (2.6-4.4), shifts his weight, nods to himself (5.6-6.4) and pats the ball twice (6.2-6.9).
+    # Every move eases in and out; the springy antennae, chain and medal follow the head and torso by themselves.
+    put(tr, 'head', 'rot', K((0, 0), (0.5, 0), (0.95, 6.5, 'out'), (2.1, 5.8), (2.65, -4.5, 'inOut'), (4.1, -4), (4.6, 0, 'inOut'), (5.6, 0), (5.74, 4.5, 'out'), (5.92, -1), (6.1, 3.5, 'out'), (6.36, 0), (8, 0)))
+    put(tr, 'torso', 'rot', K((0, 0), (1.0, 2.4, 'inOut'), (2.2, 2.0), (3.1, -1.8, 'inOut'), (4.6, -1.5), (5.5, 1.2, 'inOut'), (6.9, 0.9), (8, 0, 'inOut')))
+    put(tr, '$root', 'sy', K((0, 1), (0.9, 0.99, 'inOut'), (2.2, 0.992), (3.0, 1.006, 'inOut'), (4.4, 1.004), (5.2, 1, 'inOut'), (8, 1)))
     put(tr, 'handFar', 'rot', K((0, 0), (3.0, 0), (3.1, -11, 'out'), (3.22, 0, 'quadIn'), (3.34, -11, 'out'), (3.46, 0, 'quadIn'), (3.58, -8, 'out'), (3.72, 0, 'quadIn'), (8, 0)))
     put(tr, 'handNear', 'rot', K((0, 0), (1.0, 3), (2.0, 0), (6.2, 0), (6.5, -8, 'out'), (6.9, 0), (8, 0)))
-    put(tr, 'armNearL', 'rot', K((0, 0), (2, 2), (4, 0), (6, -2), (8, 0)))
+    put(tr, 'armNearL', 'rot', K((0, 0), (2, 2), (4, 0), (6.1, -1), (6.24, -10, 'out'), (6.38, 1, 'quadIn'), (6.52, -10, 'out'), (6.66, 1, 'quadIn'), (6.9, 0), (8, 0)))
     put(tr, 'armFarL', 'rot', K((0, 0), (2.4, -2), (4.8, 1), (8, 0)))
     put(tr, 'legNearL', 'rot', K((0, 0), (4.6, 0), (4.72, -13, 'out'), (4.84, 0, 'quadIn'), (5.0, -13, 'out'), (5.12, 0, 'quadIn'), (5.28, -9, 'out'), (5.4, 0, 'quadIn'), (8, 0)))
     for b in ('browL', 'browR'):
-        put(tr, b, 'y', K((0, 0), (6.9, 0), (7.05, -5, 'out'), (7.4, -5), (7.55, 0), (8, 0)))
+        put(tr, b, 'y', K((0, 0), (2.5, 0), (2.75, -6, 'out'), (3.6, -5), (3.9, 0), (6.9, 0), (7.05, -5, 'out'), (7.4, -5), (7.55, 0), (8, 0)))
     return [[4.84, 'fx', 'ayak', {'part': 'legNearL'}], [5.12, 'fx', 'ayak', {'part': 'legNearL'}]]
 
 
 per_class('bosta', 8.0, bosta, loop=True, build=[['shimmerSweep', dict(part='gshine', at=5.7, dur=0.5, peak=0.75)]],
-          state=dict(fidgets=[dict(clip='f_gozluk', every=[5, 9]), dict(clip='f_anten'), dict(clip='f_madalya')]))
+          state=dict(fidgets=[dict(clip='f_gozluk', every=[4, 7]), dict(clip='f_anten'), dict(clip='f_madalya'), dict(clip='f_bak')]))
 CLIPS['f_gozluk'] = dict(dur=0.7, tracks={'glasses': dict(y=K((0, 0), (0.15, -6, 'out'), (0.45, -5), (0.6, 1, 'quadIn'), (0.7, 0))), 'browL': dict(y=K((0, 0), (0.15, -4), (0.5, -3), (0.7, 0))), 'browR': dict(y=K((0, 0), (0.15, -4), (0.5, -3), (0.7, 0)))},
                          build=[['shimmerSweep', dict(part='gshine', at=0.12, dur=0.42, peak=0.85)]], events=[[0.1, 'sfx', 'bug_chirp']])
 CLIPS['f_anten'] = dict(dur=0.5, tracks={'antL': dict(rot=K((0, 0), (0.08, -20, 'out'), (0.2, 8), (0.34, -3), (0.5, 0))), 'antR': dict(rot=K((0.06, 0), (0.16, 14, 'out'), (0.3, -6), (0.5, 0)))})
 CLIPS['f_madalya'] = dict(dur=0.9, events=[[0.05, 'sfx', 'bug_chirp']], build=[['partSwing', dict(part='medal', at=0, dur=0.9, angle=16, swings=4, decay=0.6)]])
+# v1.3.0 fidget (added on top of the idle): peeks at the board over his shades, eyes wide, then settles back
+CLIPS['f_bak'] = dict(dur=1.5, tracks={
+    'torso': dict(rot=K((0, 0), (0.32, 3.5, 'out'), (1.05, 3), (1.5, 0, 'inOut'))),
+    'head': dict(rot=K((0, 0), (0.3, 6, 'out'), (1.05, 5.5), (1.45, 0, 'inOut'))),
+    'glasses': dict(y=K((0, 0), (0.3, 10, 'out'), (1.0, 9), (1.3, -1, 'inOut'), (1.42, 0))),
+    'browL': dict(y=K((0, 0), (0.3, -7, 'out'), (1.0, -6), (1.35, 0))), 'browR': dict(y=K((0, 0), (0.3, -7, 'out'), (1.0, -6), (1.35, 0))),
+    'eyesWide': dict(alpha=K((0, 0), (0.22, 0), (0.3, 1), (1.0, 1), (1.12, 0))),
+    'antL': dict(rot=K((0.1, 0), (0.3, 12, 'out'), (1.0, 10), (1.4, 0))), 'antR': dict(rot=K((0.1, 0), (0.3, -8, 'out'), (1.0, -7), (1.4, 0)))})
 
 
 # ------------------------------------------------------------------------------------------------ spin start: straightens, snaps fingers, looks at the board
@@ -328,13 +340,14 @@ def kazanc(tr, k):
     put(tr, 'head', 'rot', K((0, 0), (0.12, -4), (0.3, 8, 'out'), (0.5, -2), (0.7, 0)))
     put(tr, 'armNearL', 'rot', K((0, 0), (0.14, 12), (0.28, -28, 'out'), (0.42, -6), (0.54, -24, 'out'), (0.7, -4), (0.9, 0)))
     put(tr, 'armNearU', 'rot', K((0, 0), (0.14, 5), (0.28, -9, 'out'), (0.7, -4), (0.9, 0)))
-    put(tr, '$root', 'sy', K((0, 1), (0.12, 0.96), (0.26, 1.03, 'out'), (0.4, 0.99), (0.56, 1)))
-    put(tr, '$root', 'sx', K((0, 1), (0.12, 1.025), (0.26, 0.98, 'out'), (0.4, 1.005), (0.56, 1)))
+    put(tr, '$root', 'sy', K((0, 1), (0.12, 0.94), (0.26, 1.04, 'out'), (0.44, 0.95, 'out'), (0.58, 1.015), (0.72, 1)))
+    put(tr, '$root', 'sx', K((0, 1), (0.12, 1.035), (0.26, 0.975, 'out'), (0.44, 1.03, 'out'), (0.58, 0.993), (0.72, 1)))
+    put(tr, '$root', 'y', K((0.12, 0), (0.28, -10, 'quadOut'), (0.44, 0, 'quadIn')))
     for b in ('browL', 'browR'):
         put(tr, b, 'y', K((0.1, 0), (0.24, -6, 'out'), (0.7, -5), (0.86, 0)))
     swap(tr, 'handNear', 'handNearFist', 0.08, 0.82, 0.95)
     swap(tr, 'mouth', 'mouthLaugh', 0.14, 0.8, 0.95)
-    return [[0.28, 'fx', 'yumruk']]
+    return [[0.28, 'fx', 'yumruk'], [0.44, 'fx', 'ayak', {'part': 'legNearL'}]]
 
 
 per_class('kazanc', 0.95, kazanc)
@@ -509,7 +522,7 @@ for k in (0, 1, 2):
 
 DEF = dict(name='maskot', size=M['size'], base=M['base'], fade=0.16, initial='bosta_0', parts=PARTS,
            layers=dict(
-               breath=dict(period=3.2, parts={'torso': dict(sy=0.014), 'head': dict(y=-1.6, lag=0.12), 'armNearU': dict(rot=0.8, lag=0.1), 'armFarU': dict(rot=0.8, lag=0.14)}),
+               breath=dict(period=3.2, parts={'torso': dict(sy=0.02), 'head': dict(y=-2.4, lag=0.12), 'armNearU': dict(rot=1.2, lag=0.1), 'armFarU': dict(rot=1.2, lag=0.14)}),
                blink=dict(every=[2.4, 5], dur=0.16, double=0.2, parts={'eyes': dict(sy=-0.9), 'eyesWide': dict(sy=-0.9), 'eyesCool': dict(sy=-0.9)}),
                look=dict(origin='head', range=520, speed=6, wander=dict(every=[3, 7], amount=0.9, hold=[0.8, 2.0]),
                          parts={'head': dict(rot=3.5), 'glasses': dict(x=2.5, y=1.5), 'eyes': dict(x=4, y=3), 'eyesWide': dict(x=4, y=3), 'eyesCool': dict(x=4, y=3),

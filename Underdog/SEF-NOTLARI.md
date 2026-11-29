@@ -8,3 +8,11 @@
    alt çene + dil, kulaklar, kaşlar/göz kapakları, göz bebekleri; tasma künyeleri **boş disk** (rakam kodla, kitin boyanmış rakamıyla).
 4. Çarpan kuralı: matematik TOPLAM ve ÇARPIM'ı ölçsün; öneri yönetmeninki (taban oyun/normal/süper toplam, gizli bonusta çarpım).
 5. Animasyon bu oyunun kaderi: K3 dilimi (kemik kapma + bir yol kazancı + bir baş tepkisi) gerçek sanatla önce kurulur.
+
+**v0.4.0 (29 Kasım 2026, AW17 ajanı, brif `orkestra/ORTAK-29kasim.md`) kararları:**
+- karar: ajan (büyük sallanan nesne = mevcut boyalı Yemek Zili; duvar ayağı kodla kesildi, yeni görsel üretilmedi: zil oyunun Dinner Bell bonusunun simgesi, tavandan sarkınca mağaraya ait duruyor).
+- karar: ajan (zil yalnız yatayda: dikeyde logo ekranın üstünü kaplıyor, zil logoya binerdi; dikeyde huzmeler, zincir ve olaylar var).
+- karar: ajan (ara olaylar ruh alayı / lav fışkırması / rüzgâr: mağara temasına ait, mevcut boyalı sanatla (wisp, column, ember); kitin kodla çizilmiş yarasa silüeti jenerik durduğu için kullanılmadı).
+- karar: ajan (lav fışkırmasına ses konmadı: ortam olayının her 6–11 sn'de bir ses çalması tekrar eden ses riski).
+- karar: ajan (`amb_cave` döngüsü kaldı: ölçümde saf alçak uğultu (71 Hz, düzlük 0,002, 4 kHz üstü 0); tıslama değil).
+- karar: ajan (`J` ve miğferde öne çıkma katmanı yok: büyük zıplamalarıyla toplandığında tek karede sıçrama denetim sınırını (%18) aşıyordu).

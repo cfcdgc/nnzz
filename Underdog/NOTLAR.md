@@ -377,3 +377,48 @@ Görsel **0 $**, ses **0 kredi**.
   dışı %8,4), ses oyun + UI sarı, **kırmızı 0**. `package-release.py --kuru` yeşil, sonra `release/v0.3.1/` (ön yüz 503 dosya 8,4 MB; matematik 13 dosya; mağaza 6).
 - Kareler: `orkestra/kanit27/AW17-v031-mystery-bet.jpg`, `AW17-v031-bonus-giris.jpg`.
 - Doğrulanmayan: gerçek telefon/Studio; kitin `fx` parçacıklarının kartın arkasında kalması yalnız DOM sırasıyla.
+
+## v0.4.0 (AW17 ajanı, 29 Kasım 2026): hareketin anlamı
+
+Brif: `orkestra/ORTAK-29kasim.md` (Mimic Overbite "background too static / symbol win / character animations", Vampire Teller
+"not assembled properly / constant hissing"). Ne değişti: `TASARIM.md` §13. Matematik, RGS, kitaplar, mod seti, bar, Mystery akışı,
+kit kopyası (`game/ui`, `game/sahne`, `game/ses`, `game/rgs`) **değişmedi**. Commit, Studio, sahibe soru yok.
+
+### Dosyalar
+- `game/sahne-oyun.js`: `huzmeKur/huzmeAdim` (4 ışık huzmesi), `canKur/canAdim/canSalla` (sarkan zil), `ruhAlayi`, `lavFiskir`, `ruzgar`
+  (`E.ortam.yasam` 6–11 sn), zincire salınım + rüzgâr, köz/kül/logo parıltısı seyreldi, iki hızlı titreyen turkuaz ışık kalktı, `proud` çağrısı,
+  `testDurum().arka`. Önceki hâli `qa/sahne-oyun.v031.js`.
+- `art/build_bell.py` → `game/assets/props/bell_hang.webp` (mevcut boyalı zilin duvar ayağı kodla kesildi; yeni görsel üretilmedi).
+- `game/anim/araclar/uret-semboller.js` + `uret-maskot.js` (yama kayıtları `qa/v040/yama_*.py`; eski hâller `qa/uret-*.v031.js`,
+  `qa/semboller.v031/`, `qa/maskot.v031.json`), tanımlar yeniden üretildi. `game/anim/OKU.md` §6.
+- Araçlar: `tools/kanit29.js` (önce/sonra kanıt şeritleri), `tools/ses-dongu.py` (döngülerde geniş bant ölçümü), `checks.js` yeni `arka` grubu.
+- Sürüm 0.4.0 (`tools/ayar.json`, `oyun.js` `SURUM`, `package.json`).
+
+### Doğrulanan (sayılarla)
+- `node tools/checks.js` tam: **176 kontrol, 0 FAIL** (`qa/v040/checks2.log`, `qa/checks/checks.json`). İlk tam koşuda 2 FAIL vardı:
+  `kart 720x1280 bigwin` iki kontrolü; nedeni kartlı ekran görüntüsünün boş (5 KB) gelmesi (makine dolu, başka ajanların testleri);
+  ikinci tam koşu temiz. Yeni `arka` grubu: zil yatayda görünür ve salınıyor (2,4 sn'de açı aralığı > 4°), dört huzmenin açısı değişiyor,
+  zincirin orta halkası kendiliğinden > 3 px oynuyor, 20 sn içinde bir ara olay geldi, çarpanlı kazançta `proud` oynadı, dikeyde zil gizli.
+- `node tools/ui-olcum.js`: **820/820** (10 boyut). `node tools/kanit.js`: **6/6** (klip denetimi ihlal 0, 30 sembol şeridi, maskot durumları
+  `proud` dahil, geçiş, hareket, ölçüm). Boşta 3,9 sn bar hariç hiç kıpırdamayan blok **%6,1** (v0.3.1 %8,4; `qa/kanit/hareket.txt`).
+- Klip denetimi (`qa/v040/klip-denetim.txt`): ihlal 0; kazanç benzerliği en çok 0,78 (BONE2–BONE3, değişmedi), harfler arasında en çok 0,74 (K–A).
+- `node tools/ses-denetim.js`: oyun ve UI paketi **sarı, kırmızı 0**. `python tools/ses-dongu.py`: 15 döngü/çekim, kırmızı 0;
+  `amb_cave` merkez 71 Hz, düzlük 0,002, 4 kHz üstü 0 (tıslama değil, alçak uğultu).
+- Kanıt: `orkestra/kanit29/AW17-bosta-once.jpg` / `AW17-bosta.jpg` (4 sn, 8 kare), `AW17-kazanc-once.jpg` / `AW17-kazanc.jpg` (K yolu + lir yolu,
+  2 × 8 kare, 120 ms), `AW17-maskot-once.jpg` / `AW17-maskot.jpg` (1920×1080'de tam boy kesit + `react_big`/`bonus_trigger`/`proud` tepe kareleri +
+  spin/havlama/büyük kazanç/uluma şeridi). Maskot tam boyda ve üç tepkinin tepesinde bakıldı: kopuk uzuv, boşluk, kayan pati, yüzü örten
+  nesne görülmedi; gövde kalkarken alt kenarı lentonun arkasında kalıyor (gövde y 8–158, lento 102–168, en çok 9 px kalkış).
+
+### Doğrulanmayan
+- Hakemin göreceği gerçek etki (Studio/hakem yok). Sesler kulakla dinlenmedi (yeni ses yok). Gerçek telefon / GPU kare hızı ölçülmedi.
+- `AW17-maskot-once.jpg`'nin şeridi daha geniş kesitle çekildi (araç sonradan sıkılaştırıldı); tam boy kesit iki dosyada aynı.
+- Ruh alayı 4 sn'lik boşta şeridine denk gelmedi (olay 6–11 sn'de bir; `checks arka` geldiğini ölçtü, karesine bakılmadı).
+- Işık huzmeleri açık turkuaz zeminde ince duruyor (alfa 0,36–0,5); gözle yalnız küçük şeritte bakıldı.
+
+### Harcama
+Görsel **0 $**, ses **0 kredi** (yeni üretim yok).
+
+### Paket
+`python tools/package-release.py --kuru` yeşil (110 kullanılmayan: v0.3.1'deki liste), sonra `release/v0.4.0/`: **ön yüz** `release/v0.4.0/frontend/`
+(504 dosya, 8,4 MB; zip `Underdog-v0.4.0-frontend.zip` 7.243.280 bayt; yeni dosya `assets/props/bell_hang.webp`), matematik `math/` 13 dosya
+(SHA-256'ları v0.3.1 ile aynı; zip 291.845.871 bayt), mağaza 6 dosya. Eski sürüm klasörlerine dokunulmadı. Sunucu kapalı, geçici profil yok.
