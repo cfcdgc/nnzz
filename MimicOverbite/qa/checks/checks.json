@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-29T21:36:21.389Z",
-  "sure": 414,
+  "tarih": "2026-11-30T15:52:00.309Z",
+  "sure": 370,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -33,7 +33,7 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 155,
+  "sayi": 163,
   "kalan": 0,
   "hiz": 6
  },
@@ -221,9 +221,9 @@
   "pass": true,
   "note": "$0.065"
  },
- "tur: sub-cent balance shown in full ($999.965)": {
+ "tur: sub-cent balance shown in 2 decimals, cut ($999.96, RGS 999.965)": {
   "pass": true,
-  "note": "[\"$999.965\",true]"
+  "note": "[\"$999.96\",\"$0.10\",true]"
  },
  "sayim: sub-cent big win: the big-win card opens": {
   "pass": true,
@@ -231,11 +231,11 @@
  },
  "sayim: big-win card count to $3.445: 2 decimals mid-count, the exact amount at the end": {
   "pass": true,
-  "note": "{\"n\":28,\"kosan\":27,\"bas\":[\"$0.00\",\"$0.34\",\"$0.62\"],\"ara\":[\"$2.98\",\"$3.07\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":43,\"kosan\":42,\"bas\":[\"$0.00\",\"$0.34\",\"$0.53\"],\"ara\":[\"$2.78\",\"$2.83\"],\"son\":[\"$3.44\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: bar WIN count to $3.445: 2 decimals mid-count, every cluster total and the end exact": {
   "pass": true,
-  "note": "{\"n\":38,\"kosan\":31,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.415\",\"$0.41\"],\"son\":[\"$3.41\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":52,\"kosan\":45,\"bas\":[\"$0.00\",\"$0.01\",\"$0.02\"],\"ara\":[\"$0.61\",\"$0.75\"],\"son\":[\"$3.43\",\"$3.445\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -363,7 +363,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":134,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":128,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -383,7 +383,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":2011,\"kisa\":321,\"slam\":1}"
+  "note": "{\"tam\":1984,\"kisa\":309,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -395,7 +395,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":2112,\"hizli\":380,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1984,\"hizli\":402,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -459,15 +459,15 @@
  },
  "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":37120,\"oran\":0.547,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"alt\":{\"n\":37120,\"oran\":0.546,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
  "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":129404,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":131683,\"ornek\":[]}"
  },
  "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.421,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.447,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -475,7 +475,7 @@
  },
  "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38295,\"oran\":0.424,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -483,11 +483,11 @@
  },
  "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38520,\"oran\":0.565,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.539,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38520,\"oran\":0.562,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.542,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":176741,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":177541,\"ornek\":[]}"
  },
  "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
@@ -499,7 +499,7 @@
  },
  "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.431,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15295,\"oran\":0.417,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.43,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
@@ -507,11 +507,11 @@
  },
  "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15600,\"oran\":0.556,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.535,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.558,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.538,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":55699,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":55847,\"ornek\":[]}"
  },
  "kart: no page error": {
   "pass": true,
@@ -565,13 +565,45 @@
   "pass": true,
   "note": "0 errors"
  },
- "social: social mode: the game's social names are used and the shell finds no restricted word in the game's texts": {
+ "social: social: the game's own texts (47: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
   "pass": true,
-  "note": "[\"Extra Bait\",[]]"
+  "note": "[]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":532,\"sozluk\":155,\"oyun\":63},\"not\":[]}"
+ },
+ "social: social: no warning from the shell (restricted words in any game text)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social XGC: balance and play amount in GC, no \"$\"": {
+  "pass": true,
+  "note": "[\"1,000.36 GC\",\"1.00 GC\"]"
+ },
+ "social: social: the game's social mode names are used (Extra Bait)": {
+  "pass": true,
+  "note": "Extra Bait"
+ },
+ "social: social: a bonus round showed its intro and total cards (read for the scan)": {
+  "pass": true,
+  "note": ""
  },
  "social: no page error": {
   "pass": true,
   "note": "0 errors"
+ },
+ "social: social scan control: in the normal mode the same scan finds restricted words (38, e.g. buy, bet, paytable, pay, pays)": {
+  "pass": true,
+  "note": ""
+ },
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1618 texts) has no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social: no restricted phrase in hidden DOM texts either": {
+  "pass": true,
+  "note": "[]"
  },
  "buyuk: big win: the shell's card opens for a 40.08x round": {
   "pass": true,
@@ -651,7 +683,7 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":25.02,\"fps\":40,\"p95\":42.2,\"enKotu\":70.5}"
+  "note": "{\"kare\":600,\"ort\":19.27,\"fps\":51.9,\"p95\":29.9,\"enKotu\":50.5}"
  },
  "temizlik: no page error": {
   "pass": true,

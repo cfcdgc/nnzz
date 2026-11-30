@@ -1,0 +1,10 @@
+[sira] AW18-ses-muzik: waiting for a free slot (0 s)
+[sira] AW18-ses-muzik: waiting for a free slot (30 s)
+[sira] AW18-ses-muzik: waiting for a free slot (60 s)
+[sira] AW18-ses-muzik: waiting for a free slot (90 s)
+[sira] AW18-ses-muzik: waiting for a free slot (120 s)
+[sira] AW18-ses-muzik: running
+music_base           loop  34.60 s  loud  -16.0  tp  -3.42  13 bars of 4/4 at 90.2 BPM (34.6 s), start 0.35 s, similarity 0.915 (best 0.941)
+music_bonus          loop  27.83 s  loud  -17.8  tp  -2.06  15 bars of 4/4 at 129.4 BPM (27.8 s), start 0.05 s, similarity 0.792 (best 0.811); 1.4 dB under the goal (peak bound)
+manifest: 65 events (65 with files or alias), 358 files, 2 music tracks
+takes short: reel_stop 5/7, scatter_land_1 3/4, scatter_land_2 3/4, scatter_land_3 3/4, stomp 4/5, hut_turn 3/4, mystery_reveal 1/2

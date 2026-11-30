@@ -1,0 +1,343 @@
+{
+ "game": "Eye Owe You",
+ "note": "ids are taken from the published lookup tables; replay with engine.playRound(mode, id)",
+ "engineSha256": "39d892aa3d4d8a4f5d106307b07ef45555f9a2fc50a07c085ccbba4e3c506c52",
+ "examples": {
+  "ante_maksKazanc": {
+   "mode": "ante",
+   "id": 11337804,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "ante_tetik_iou": {
+   "mode": "ante",
+   "id": 10000000,
+   "payoutMultiplier": 2044,
+   "x": 20.44,
+   "note": "natural trigger of iou with 3 BONUS tickets"
+  },
+  "ante_tetik_paid": {
+   "mode": "ante",
+   "id": 30000000,
+   "payoutMultiplier": 26164,
+   "x": 261.64,
+   "note": "natural trigger of paid with 5 BONUS tickets"
+  },
+  "ante_tetik_tag": {
+   "mode": "ante",
+   "id": 20000000,
+   "payoutMultiplier": 16205,
+   "x": 162.05,
+   "note": "natural trigger of tag with 4 BONUS tickets"
+  },
+  "base_maksKazanc": {
+   "mode": "base",
+   "id": 497692,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "base_tetik_iou": {
+   "mode": "base",
+   "id": 10000000,
+   "payoutMultiplier": 3065,
+   "x": 30.65,
+   "note": "natural trigger of iou with 3 BONUS tickets"
+  },
+  "base_tetik_paid": {
+   "mode": "base",
+   "id": 30000000,
+   "payoutMultiplier": 20908,
+   "x": 209.08,
+   "note": "natural trigger of paid with 5 BONUS tickets"
+  },
+  "base_tetik_tag": {
+   "mode": "base",
+   "id": 20000000,
+   "payoutMultiplier": 13056,
+   "x": 130.56,
+   "note": "natural trigger of tag with 4 BONUS tickets"
+  },
+  "buyukKazanc_150x": {
+   "mode": "base",
+   "id": 257,
+   "payoutMultiplier": 15531,
+   "x": 155.31,
+   "note": "DAYLIGHT ROBBERY tier (>= 150x), plain spin: line pay 0.62x times x500"
+  },
+  "buyukKazanc_150x_bonus": {
+   "mode": "base",
+   "id": 10000044,
+   "payoutMultiplier": 21079,
+   "x": 210.79,
+   "note": ">= 150x from a bonus (iou)"
+  },
+  "buyukKazanc_20x": {
+   "mode": "base",
+   "id": 963,
+   "payoutMultiplier": 2274,
+   "x": 22.74,
+   "note": "BIG DEAL tier (>= 20x), plain spin: line pay 0.69x times x50"
+  },
+  "buyukKazanc_20x_bonus": {
+   "mode": "base",
+   "id": 10000000,
+   "payoutMultiplier": 3065,
+   "x": 30.65,
+   "note": ">= 20x from a bonus (iou)"
+  },
+  "buyukKazanc_50x": {
+   "mode": "base",
+   "id": 690,
+   "payoutMultiplier": 6036,
+   "x": 60.36,
+   "note": "HUGE DEAL tier (>= 50x), plain spin: line pay 0.6x times x250"
+  },
+  "buyukKazanc_50x_bonus": {
+   "mode": "base",
+   "id": 10000001,
+   "payoutMultiplier": 5457,
+   "x": 54.57,
+   "note": ">= 50x from a bonus (iou)"
+  },
+  "enCokHat_base": {
+   "mode": "base",
+   "id": 160265,
+   "payoutMultiplier": 477,
+   "x": 4.77,
+   "note": "most winning lines in one plain spin (40)"
+  },
+  "enCokWild_base": {
+   "mode": "base",
+   "id": 8064013,
+   "payoutMultiplier": 67970,
+   "x": 679.7,
+   "note": "most WILD symbols on a plain spin board (10)"
+  },
+  "enUzunBonus": {
+   "mode": "base",
+   "id": 10006180,
+   "payoutMultiplier": 6131,
+   "x": 61.31,
+   "note": "the bonus with the most free spins (22)"
+  },
+  "finalOffer_buyuk": {
+   "mode": "offer",
+   "id": 10,
+   "payoutMultiplier": 55000,
+   "x": 550,
+   "note": "a big Final Offer buy, tag x25"
+  },
+  "finalOffer_enDusuk": {
+   "mode": "offer",
+   "id": 516,
+   "payoutMultiplier": 1600,
+   "x": 16,
+   "note": "the lowest Final Offer buy in the table (every buy pays)"
+  },
+  "finalOffer_tipik": {
+   "mode": "offer",
+   "id": 2,
+   "payoutMultiplier": 6810,
+   "x": 68.1,
+   "note": "a typical Final Offer buy (near the median)"
+  },
+  "ikiBilet_bonusYok": {
+   "mode": "base",
+   "id": 9,
+   "payoutMultiplier": 0,
+   "x": 0,
+   "note": "two BONUS tickets, no bonus (tension is shown only for what is visible)"
+  },
+  "iou_ekSpin": {
+   "mode": "iou",
+   "id": 1,
+   "payoutMultiplier": 3490,
+   "x": 34.9,
+   "note": "retrigger: +4 spins inside I.O.U. Spins"
+  },
+  "iou_enBuyukDefter": {
+   "mode": "iou",
+   "id": 3947212,
+   "payoutMultiplier": 77874,
+   "x": 778.74,
+   "note": "the largest ledger paid in I.O.U. Spins (multiplier = value + ledger) (1058)"
+  },
+  "iou_hicOdenmedi": {
+   "mode": "iou",
+   "id": 22,
+   "payoutMultiplier": 521,
+   "x": 5.21,
+   "note": "I.O.U. Spins where no spin won through the loupe: the whole ledger (x35) stays unpaid"
+  },
+  "iou_kalanBorc": {
+   "mode": "iou",
+   "id": 1,
+   "payoutMultiplier": 3490,
+   "x": 34.9,
+   "note": "I.O.U. Spins that end with x61 still in the ledger (shown, not paid)"
+  },
+  "iou_maksKazanc": {
+   "mode": "iou",
+   "id": 272380,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "iou_tipik": {
+   "mode": "iou",
+   "id": 1,
+   "payoutMultiplier": 3490,
+   "x": 34.9,
+   "note": "a typical I.O.U. Spins round"
+  },
+  "kucukKazanc": {
+   "mode": "base",
+   "id": 3,
+   "payoutMultiplier": 12,
+   "x": 0.12,
+   "note": "small win below 1x, no line through the loupe"
+  },
+  "kucukKazanc_mercekten": {
+   "mode": "base",
+   "id": 2,
+   "payoutMultiplier": 70,
+   "x": 0.7,
+   "note": "small win below 1x, a line through the loupe is multiplied"
+  },
+  "kurusAlti": {
+   "mode": "base",
+   "id": 21,
+   "payoutMultiplier": 45,
+   "x": 0.45,
+   "note": "at a 0.10 bet the win has a third decimal (0.045) and must be shown in full"
+  },
+  "kurusAlti_0145": {
+   "mode": "base",
+   "id": 103,
+   "payoutMultiplier": 145,
+   "x": 1.45,
+   "note": "1.45x: at a 0.10 bet the win is 0.145 and must be shown in full"
+  },
+  "kurusAlti_kucuk": {
+   "mode": "base",
+   "id": 3,
+   "payoutMultiplier": 12,
+   "x": 0.12,
+   "note": "at a 0.10 bet: 0.012"
+  },
+  "mystery_iou": {
+   "mode": "mystery",
+   "id": 1,
+   "payoutMultiplier": 4726,
+   "x": 47.26,
+   "note": "Mystery Ticket result: iou"
+  },
+  "mystery_maksKazanc": {
+   "mode": "mystery",
+   "id": 10112107,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "mystery_paid": {
+   "mode": "mystery",
+   "id": 20000000,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "Mystery Ticket result: paid"
+  },
+  "mystery_tag": {
+   "mode": "mystery",
+   "id": 10000000,
+   "payoutMultiplier": 11120,
+   "x": 111.2,
+   "note": "Mystery Ticket result: tag"
+  },
+  "offer_maksKazanc": {
+   "mode": "offer",
+   "id": 16443,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "paid_ekSpin": {
+   "mode": "base",
+   "id": 30000043,
+   "payoutMultiplier": 53856,
+   "x": 538.56,
+   "note": "retrigger: +4 spins inside Paid in Full"
+  },
+  "paid_enBuyukDefter": {
+   "mode": "ante",
+   "id": 30013070,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "Paid in Full with the largest final ledger (2019)"
+  },
+  "paid_tipik": {
+   "mode": "base",
+   "id": 30000000,
+   "payoutMultiplier": 20908,
+   "x": 209.08,
+   "note": "a typical Paid in Full round"
+  },
+  "sifirKazanc": {
+   "mode": "base",
+   "id": 1,
+   "payoutMultiplier": 0,
+   "x": 0,
+   "note": "no winning line"
+  },
+  "sifirKazanc_x250Gorundu": {
+   "mode": "base",
+   "id": 501,
+   "payoutMultiplier": 0,
+   "x": 0,
+   "note": "the tag shows x250 and nothing pays (natural: value and board are independent)"
+  },
+  "tag_ayniHucre": {
+   "mode": "tag",
+   "id": 1,
+   "payoutMultiplier": 30971,
+   "x": 309.71,
+   "note": "Tag Sale: the loupe lands on a tagged cell and the tags add up"
+  },
+  "tag_ekSpin": {
+   "mode": "tag",
+   "id": 64,
+   "payoutMultiplier": 20192,
+   "x": 201.92,
+   "note": "retrigger: +4 spins inside Tag Sale"
+  },
+  "tag_enBuyukEtiketToplami": {
+   "mode": "tag",
+   "id": 1139634,
+   "payoutMultiplier": 163333,
+   "x": 1633.33,
+   "note": "the largest tag sum on a winning line in Tag Sale (1004)"
+  },
+  "tag_maksKazanc": {
+   "mode": "tag",
+   "id": 246660,
+   "payoutMultiplier": 500000,
+   "x": 5000,
+   "note": "max win 5,000x (natural round)"
+  },
+  "tag_tipik": {
+   "mode": "tag",
+   "id": 2,
+   "payoutMultiplier": 8377,
+   "x": 83.77,
+   "note": "a typical Tag Sale round"
+  },
+  "x250Odedi": {
+   "mode": "base",
+   "id": 257,
+   "payoutMultiplier": 15531,
+   "x": 155.31,
+   "note": "a line through the loupe is paid x500"
+  }
+ }
+}

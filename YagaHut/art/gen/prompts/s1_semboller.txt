@@ -1,0 +1,21 @@
+A game-asset sprite sheet for a premium cartoon slot game about Baba Yaga's hut: TWELVE separate slot symbols laid out in a strict grid of 4 columns and 3 rows on a 3:2 canvas. Every symbol is ONE single chunky object centred in its own cell. All twelve are drawn at the same scale: each symbol's longest side is about 85% of the cell height, with a plump, full silhouette. Clear empty space between neighbours; nothing touches, overlaps or is cropped by the canvas edge.
+
+BACKGROUND: one perfectly flat, uniform mid-grey (#808080) backdrop over the whole canvas, with no gradient, no vignette and no texture, also visible through every open hole. No cast shadows, no ground shadows, no glow, smoke or sparkles spilling outside the objects, no grid lines, no frames or tiles behind the symbols, no labels or captions.
+
+STYLE: exactly the painting hand of the attached reference crop (symbols of the same game), pushed a little further toward cartoon: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio; fat rounded toy-like forms, exaggerated proportions, big simple shapes, far fewer tiny details, no fine realistic texture; saturated colour; soft but crisp shading with clear highlights; a thin dark edge; rich painted materials (glossy lacquer, polished gold, cut gems, bone, iron). Every object has a strong light rim so that even the dark ones read clearly on a near-black board. Not photorealistic, no 3D-render plastic look, no flat vector look.
+
+THE GRID, row by row from the top, left to right:
+Row 1: "10", "J", "Q", "K"
+Row 2: "A", GOOSE, CAULDRON, EGG
+Row 3: DOLL, CAT, STOMP, EMBER TILE
+
+- "10", "J", "Q", "K", "A": fat, chunky slab letterforms cut from thick lacquered wood with a bevelled bone-white rim and two or three big carved folk notches, each in ONE strong saturated colour: 10 = teal turquoise, J = azure blue, Q = magenta pink, K = lime yellow-green, A = golden amber. In "10" the digit 1 and the digit 0 stand side by side as two separate pieces with a narrow clear gap between them. The round counter of the 0 and of the Q and the triangular counter of the A are open holes (background shows through).
+- GOOSE: the white head and thick S-curved neck of a mean swan-goose facing right, big orange beak closed, one angry eye with a heavy brow, a polished gold neck ring with one ruby at the cut base of the neck.
+- CAULDRON: a squat, wide black iron cauldron with two ring handles and three stubby feet, a thick polished gold rim band with round studs, brimming with glowing toxic-green brew that has two fat bubbles and one drip over the rim. The black iron carries a strong cool blue-violet rim light and warm bounce light so the whole silhouette is clearly visible on black.
+- EGG: a large gleaming golden egg standing upright, with one jagged zigzag crack running horizontally right across it about one third down from the top, glowing white-yellow from inside; around its lower third a jewelled gold band with three big cabochon gems (ruby, emerald, sapphire).
+- DOLL: a glossy crimson-red wooden nesting doll, plump pear shape, sly painted smile and rosy cheeks, a gold kerchief, big gold folk-flower ornament on the belly with a few gem dots, and a clear horizontal seam line at the waist.
+- CAT: the head only of a fat black witch's cat, face on: dark indigo-violet fur with a bright violet-blue rim light all around the silhouette, two pointed ears with pink insides, enormous round glowing yellow eyes with thin vertical slit pupils, a small pink nose, a closed smug grin with two tiny fangs, three whiskers each side, and a jewelled gold collar with one amethyst under the chin.
+- STOMP: a thick round disc of charred wood (burnt black-brown end grain, glowing orange cracks at the rim) branded with one big red-hot three-toed chicken footprint that glows hot pink-red with a white-hot core.
+- EMBER TILE: a square slab of glowing orange embers with nibbled, rounded burnt corners and a dark crust edge, with one large branded letter "W" glowing white-yellow in the middle.
+
+TEXT RULES: the only glyphs anywhere are 10, J, Q, K, A and the single W on the ember tile. No other letters, numbers, signatures or watermarks.

@@ -1,0 +1,196 @@
+== SYMBOLS (H1, H2, H3, H4, H5, L1, L2, L3, L4, L5, S, W, We, X)
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+H1.land                 0.5   0.006   0       0       0       0.946   3      8.762  yes yes yes 0     
+H1.idle                 4.4   0       0       0       0       0.044   100    0.359  -   -   -   0     pupilL,pupilR
+H1.win                  1.2   0.007   0       0       0       1.291   12     4.733  yes yes yes 0     pupilL,pupilR
+H1.dim                  0.18  0.004   0       0       0       0.1     0      1.252  -   yes yes 2.944 
+H1.pop                  0.34  0.014   0       0       0       2.227   0      10.879 yes yes -   41.194
+H2.land                 0.5   0.002   0       0       0       0.585   9      7.296  -   yes yes 0     top
+H2.idle                 4.2   0       0       0       0       0.055   100    0.395  -   -   -   0     top
+H2.win                  1.36  0.002   0       0       0       1.653   76     6.21   yes yes yes 0     small,top,gold
+H2.dim                  0.18  0.002   0       0       0       0.082   0      1.245  -   yes yes 2.603 
+H2.pop                  0.34  0.007   0       0       0       1.496   0      11.23  yes yes -   34.368
+H3.land                 0.46  0.003   0       0       0       0.65    7      4.82   -   yes yes 0     cap
+H3.idle                 4.8   0       0       0       0       0.025   100    0.2    -   -   -   0     cap
+H3.win                  1.3   0.004   0       0       5.325   1.889   50     8.331  yes yes yes 0     needle,cap
+H3.dim                  0.18  0.004   0       0       0       0.072   0      1.225  -   yes yes 2.878 
+H3.pop                  0.34  0.012   0       0       0       1.366   0      11.008 yes yes -   39.364
+H4.land                 0.44  0.005   0       0       0       0.1     0      2.991  yes yes yes 0.008 
+H4.idle                 3.6   0       0       0       0       0.01    100    0.131  -   -   -   0     
+H4.win                  1.28  0.007   0       0       0       0.406   0      8.889  yes yes yes 0     
+H4.dim                  0.18  0.004   0       0       0       0.024   0      1.118  -   yes yes 3.524 
+H4.pop                  0.34  0.012   0       0       0       0.345   0      8.87   yes yes -   42.152
+H5.land                 0.5   0       0       0       13.208  0.655   9      8.607  yes yes yes 0     jaw
+H5.idle                 5.6   0       0       0       5       0.065   100    0.835  yes yes yes 0     tongue,jaw
+H5.win                  1.2   0       0       0       28.184  1.371   37     5.835  yes yes yes 0     tongue,jaw
+H5.dim                  0.18  0       0       0       0       0.064   0      1.268  -   yes yes 3.163 
+H5.pop                  0.34  0       0       0       0       1.185   0      10.586 yes yes -   43.739
+L1.land                 0.32  0.004   0       0       0       0.143   0      6.741  yes yes yes 0     
+L1.idle                 7.2   0       0       0       0       0.006   100    0.079  -   -   -   0     
+L1.win                  1.1   0.005   0       0       0       0.297   0      3.724  yes yes yes 0     
+L1.dim                  0.18  0.004   0       0       0       0.023   0      1.11   -   yes -   3.486 
+L1.pop                  0.34  0.007   0       0       0       0.27    0      7.751  yes yes -   41.777
+L2.land                 0.34  0.002   0       0       0       0.243   48     6.67   yes yes yes 0     drop
+L2.idle                 5     0       0       0       0       0.043   100    0.987  -   yes yes 0     drop
+L2.win                  1.22  0.003   0       0       0       1.111   35     7.909  yes yes yes 0     drop
+L2.dim                  0.18  0.002   0       0       0       0.025   0      1.114  -   yes yes 2.385 
+L2.pop                  0.34  0.004   0       0       0       0.355   0      8.576  yes yes -   32.298
+L3.land                 0.4   0.005   0       0       0       0.524   30     11.247 -   yes yes 0     eye
+L3.idle                 4.6   0       0       0       0       0.225   100    6.307  -   yes yes 0     eye
+L3.win                  1.15  3.364   0       4.89    4.89    0.533   93     4.314  yes yes yes 0     body,eye
+L3.dim                  0.18  0.004   0       0       0       0.043   0      1.226  -   yes yes 3.286 
+L3.pop                  0.34  0.009   0       0       0       0.702   0      9.453  yes yes -   45.446
+L4.land                 0.34  0       0       0       0       0.121   0      7.83   yes yes yes 0     
+L4.idle                 4.4   0       0       0       0       0.006   100    0.092  -   -   -   0     
+L4.win                  1.05  0       0       0       0       0.577   0      12.291 yes yes yes 0     
+L4.dim                  0.18  0       0       0       0       0.025   0      1.238  -   yes yes 3.783 
+L4.pop                  0.34  0       0       0       0       0.352   0      9.671  yes yes -   48.751
+L5.land                 0.34  0.001   0       0       0       0.207   53     5.731  -   yes yes 0.024 flame
+L5.idle                 2.2   0       0       0       0       0.03    100    0.23   yes -   -   0     flame
+L5.win                  1.08  0.003   0       0       0       0.795   45     8.57   yes yes yes 0     flame
+L5.dim                  0.18  0.002   0       0       0       0.041   0      1.19   -   yes yes 3.104 
+L5.pop                  0.34  0.005   0       0       0       0.713   0      9.364  yes yes -   42.061
+S.land                  0.44  0.003   0       0       0       1.243   54     12.405 -   yes yes 0.013 rays,eyeL,eyeR,ribbon
+S.idle                  5     0       0       0       0       0.296   100    2.943  -   yes -   0     rays,eyeL,eyeR
+S.anticipate            0.6   0       0       0       0       0.286   100    0.819  -   yes -   0     rays,eyeL,eyeR,handL,handR
+S.win                   1.32  0       0       0       0       1.643   100    4.467  yes yes yes 0     rays,ring,eyeL,eyeR,handL,handR,ribbon
+S.dim                   0.18  0.002   0       0       0       0.124   0      1.37   -   yes yes 2.789 
+S.pop                   0.34  0.008   0       0       0       2.486   0      12.843 yes yes -   36.054
+W.land                  0.44  0       0       0       6.18    0.734   67     9.958  -   yes yes 0.008 pestle,ribbon
+W.idle                  2.6   0       0       0       1.6     0.044   100    0.088  yes -   -   0     pestle
+W.anticipate            0.6   0       0       0       5.06    0.327   64     1.869  -   yes -   0     pestle,ribbon
+W.win                   1.12  0       0       0       9.447   1.386   48     8.403  yes yes yes 0     pestle,ribbon
+W.launch                0.42  0       0       0       13.133  1.299   38     10.552 yes yes -   24.33 pestle,ribbon
+W.dim                   0.18  0       0       0       0       0.086   0      1.288  -   yes yes 3.239 
+W.pop                   0.34  0       0       0       0       1.681   0      12.323 yes yes -   43.24 
+We.land                 0.3   0.004   0       0       0       0.101   0      6.47   -   yes yes 0     
+We.ignite               0.36  0.005   0       0       0       0.456   0      13.123 -   yes yes 0     
+We.idle                 3.2   0       0       0       0       0.019   100    0.043  -   -   -   0     
+We.anticipate           0.6   0       0       0       0       0.04    0      0.488  -   -   -   0     
+We.win                  1     0.004   0       0       0       0.273   0      3.663  yes yes yes 0     
+We.dim                  0.18  0.002   0       0       0       0.027   0      1.329  -   yes yes 4.076 
+We.pop                  0.34  0.008   0       0       0       0.497   0      12.161 yes yes -   52.571
+X.land                  0.4   0.013   0       0       0       0.282   0      7.61   -   yes yes 0     
+X.idle                  2.6   0       0       0       0       0       0      0      -   -   -   0     
+X.anticipate            0.6   0       0       0       0       0.055   0      0.341  -   -   -   0     
+X.win                   1.04  0.004   0       0       0       0.418   0      11.899 yes yes yes 0     
+X.dim                   0.18  0.002   0       0       0       0.027   0      1.331  -   yes yes 4.055 
+X.pop                   0.34  0.009   0       0       0       0.531   0      13.209 yes yes -   53.302
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+similarity of "win" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        S         W         We        X         
+H1          1.00      0.08      0.09      0.33      0.65      0.64      0.20      0.35      0.44      0.57      0.08      0.04      0.26      0.00      
+H2          0.08      1.00      0.41      0.08      0.09      0.07      0.00      0.20      0.09      0.11      0.43      0.31      0.00      0.02      
+H3          0.09      0.41      1.00      0.09      0.13      0.09      0.28      0.43      0.12      0.16      0.42      0.43      0.00      0.04      
+H4          0.33      0.08      0.09      1.00      0.65      0.40      0.55      0.39      0.54      0.70      0.02      0.20      0.25      0.36      
+H5          0.65      0.09      0.13      0.65      1.00      0.65      0.42      0.37      0.67      0.66      0.06      0.25      0.19      0.23      
+L1          0.63      0.07      0.09      0.40      0.65      1.00      0.21      0.23      0.46      0.40      0.01      0.22      0.05      0.36      
+L2          0.20      0.00      0.28      0.55      0.42      0.21      1.00      0.32      0.35      0.34      0.00      0.04      0.00      0.33      
+L3          0.35      0.20      0.43      0.39      0.37      0.23      0.32      1.00      0.36      0.61      0.42      0.15      0.12      0.00      
+L4          0.44      0.09      0.12      0.54      0.67      0.46      0.35      0.36      1.00      0.60      0.01      0.06      0.27      0.11      
+L5          0.57      0.10      0.16      0.70      0.66      0.40      0.34      0.61      0.60      1.00      0.06      0.06      0.45      0.00      
+S           0.08      0.43      0.42      0.02      0.06      0.01      0.00      0.42      0.01      0.06      1.00      0.27      0.01      0.01      
+W           0.05      0.31      0.43      0.21      0.26      0.22      0.03      0.16      0.07      0.06      0.27      1.00      0.35      0.33      
+We          0.26      0.00      0.01      0.26      0.19      0.06      0.00      0.12      0.27      0.45      0.01      0.35      1.00      0.72      
+X           0.00      0.02      0.04      0.36      0.23      0.36      0.33      0.00      0.11      0.00      0.01      0.33      0.73      1.00      
+
+similarity of "land" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        S         W         We        X         
+H1          1.00      0.68      0.33      0.44      0.80      0.53      0.55      0.77      0.69      0.64      0.34      0.23      0.53      0.00      
+H2          0.68      1.00      0.55      0.18      0.81      0.49      0.59      0.62      0.64      0.57      0.03      0.32      0.44      0.00      
+H3          0.33      0.52      1.00      0.00      0.53      0.35      0.23      0.28      0.40      0.36      0.13      0.13      0.40      0.00      
+H4          0.45      0.21      0.00      1.00      0.27      0.60      0.55      0.49      0.48      0.50      0.22      0.13      0.00      0.14      
+H5          0.80      0.81      0.58      0.25      1.00      0.59      0.54      0.70      0.81      0.70      0.37      0.28      0.68      0.00      
+L1          0.53      0.47      0.40      0.59      0.57      1.00      0.28      0.53      0.75      0.64      0.19      0.19      0.27      0.03      
+L2          0.58      0.57      0.23      0.54      0.58      0.31      1.00      0.59      0.56      0.52      0.19      0.14      0.24      0.00      
+L3          0.84      0.68      0.36      0.42      0.77      0.57      0.56      1.00      0.70      0.75      0.39      0.34      0.12      0.00      
+L4          0.69      0.64      0.44      0.47      0.81      0.75      0.52      0.63      1.00      0.78      0.30      0.24      0.80      0.00      
+L5          0.64      0.57      0.38      0.52      0.70      0.63      0.54      0.72      0.78      1.00      0.39      0.37      0.82      0.00      
+S           0.34      0.03      0.11      0.22      0.38      0.19      0.26      0.39      0.31      0.39      1.00      0.55      0.25      0.00      
+W           0.23      0.32      0.13      0.13      0.28      0.19      0.19      0.33      0.24      0.36      0.55      1.00      0.22      0.00      
+We          0.49      0.50      0.47      0.00      0.67      0.36      0.34      0.42      0.69      0.59      0.25      0.18      1.00      0.00      
+X           0.00      0.00      0.06      0.18      0.00      0.11      0.00      0.10      0.00      0.00      0.00      0.00      0.00      1.00      
+
+PASS: no violations
+
+== PUPPETS (maskot-atli, maskot-bonus, maskot)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+maskot-atli.idle        5     0.309   0       0.2     12.48   0.181   100    0.076  -   -   -   0     thighR
+maskot-atli.doze        6     0.156   0       0       6.9     0.076   100    0.006  -   -   -   0     
+maskot-atli.spin_start  0.5   0       0       0       7.298   0.224   100    0.684  -   -   -   0.06  thighL,thighR,roof_back,chimney,door,crow,shinL,shinR
+maskot-atli.anticipate  0.6   0       0       0       3.87    0.197   100    0.294  -   -   -   0     thighL,thighR,shinL,shinR
+maskot-atli.win_small   1     0.799   0       0.6     15.748  0.49    100    1.338  -   -   -   0.01  thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footR
+maskot-atli.stomp       1.3   1.161   0       1.2     25      0.767   100    1.91   -   yes yes 0.007 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL
+maskot-atli.win_big     2.1   0.79    0       0.7     16.385  2.088   100    1.929  yes yes yes 0.009 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-atli.mortar_L    0.8   0.749   0       0.5     7.633   0.049   100    0.061  -   -   -   0     
+maskot-atli.mortar_R    0.8   0.749   0       0.5     7.603   0.046   100    0.054  -   -   -   0     
+maskot-atli.mortar_B    0.8   0       0       0       5.7     0.045   100    0.025  -   -   -   0     
+maskot-atli.wall_L      0.5   1.068   0       0.99    12.277  0.499   100    3.373  yes yes yes 0.023 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR
+maskot-atli.wall_R      0.5   1.068   0       0.99    12.337  0.498   100    3.333  yes yes yes 0.023 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR
+maskot-atli.wall_B      0.5   0       0       0       4.86    0.22    100    1.115  -   -   -   0.013 thighL,thighR,crow
+maskot-atli.lantern_L   0.6   0.577   0       0.5     6.917   0.2     100    0.865  -   -   -   0.015 thighL,shinL,footL
+maskot-atli.lantern_R   0.6   0.577   0       0.5     6.922   0.2     100    0.876  -   -   -   0.015 thighR,shinR,footR
+maskot-atli.lose        1.2   0       0       0       6.11    0.133   100    0.09   -   -   -   0.01  
+maskot-atli.turned      0.8   0.11    0       0       33.7    0.028   100    0.017  -   yes -   0     
+maskot-atli.bonus_exit  1.9   0.967   0       0.499   68.287  4.145   100    4.917  -   yes yes 21.646thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-atli.bonus_arrive1.05  0.11    0       0       43.57   3.088   100    4.985  -   yes yes 0.018 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-atli.mystery_open0.9   0       0       0       3.06    0.143   100    1.118  -   -   -   1.416 door
+maskot-atli.mystery_hold2     0       0       0       1.6     0.032   100    0.009  -   -   -   0     
+maskot-atli.mystery_clos0.6   0       0       0       2.58    0.085   100    1.107  -   -   -   0.002 door
+maskot-atli.reel_stop   0.28  0       0       0       0       0.024   100    0.156  -   -   -   0     
+maskot-atli.crow_fluff  0.9   0       0       0       0       0.015   100    0.164  -   -   -   0     
+maskot-atli.crow_peek   1.5   0       0       0       8       0.015   100    0.137  -   -   -   0     
+maskot-bonus.idle       2.4   0.484   0       0.25    8.86    0.405   100    1.296  -   -   -   0     thighL,thighR,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-bonus.doze       6     0.156   0       0       6.9     0.076   100    0.006  -   -   -   0     
+maskot-bonus.spin_start 0.5   0       0       0       7.298   0.224   100    0.684  -   -   -   0.06  thighL,thighR,roof_back,chimney,door,crow,shinL,shinR
+maskot-bonus.anticipate 0.6   0       0       0       3.87    0.197   100    0.294  -   -   -   0     thighL,thighR,shinL,shinR
+maskot-bonus.win_small  1     0.799   0       0.6     15.748  0.49    100    1.338  -   -   -   0.01  thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footR
+maskot-bonus.stomp      1.3   1.161   0       1.2     25      0.767   100    1.91   -   yes yes 0.007 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL
+maskot-bonus.win_big    2.1   0.79    0       0.7     16.385  2.088   100    1.929  yes yes yes 0.009 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-bonus.mortar_L   0.8   0.749   0       0.5     7.633   0.049   100    0.061  -   -   -   0     
+maskot-bonus.mortar_R   0.8   0.749   0       0.5     7.603   0.046   100    0.054  -   -   -   0     
+maskot-bonus.mortar_B   0.8   0       0       0       5.7     0.045   100    0.025  -   -   -   0     
+maskot-bonus.wall_L     0.5   1.068   0       0.99    12.277  0.499   100    3.373  yes yes yes 0.023 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR
+maskot-bonus.wall_R     0.5   1.068   0       0.99    12.337  0.498   100    3.333  yes yes yes 0.023 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR
+maskot-bonus.wall_B     0.5   0       0       0       4.86    0.22    100    1.115  -   -   -   0.013 thighL,thighR,crow
+maskot-bonus.lantern_L  0.6   0.577   0       0.5     6.917   0.2     100    0.865  -   -   -   0.015 thighL,shinL,footL
+maskot-bonus.lantern_R  0.6   0.577   0       0.5     6.922   0.2     100    0.876  -   -   -   0.015 thighR,shinR,footR
+maskot-bonus.lose       1.2   0       0       0       6.11    0.133   100    0.09   -   -   -   0.01  
+maskot-bonus.turned     0.8   0.11    0       0       33.7    0.028   100    0.017  -   yes -   0     
+maskot-bonus.bonus_exit 1.9   0.967   0       0.499   68.287  4.145   100    4.917  -   yes yes 21.646thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-bonus.bonus_arriv1.05  0.11    0       0       43.57   3.088   100    4.985  -   yes yes 0.018 thighL,thighR,floor,frame,roof_back,chimney,door,crow,shinL,shinR,footL,footR
+maskot-bonus.mystery_ope0.9   0       0       0       3.06    0.143   100    1.118  -   -   -   1.416 door
+maskot-bonus.mystery_hol2     0       0       0       1.6     0.032   100    0.009  -   -   -   0     
+maskot-bonus.mystery_clo0.6   0       0       0       2.58    0.085   100    1.107  -   -   -   0.002 door
+maskot-bonus.reel_stop  0.28  0       0       0       0       0.024   100    0.156  -   -   -   0     
+maskot-bonus.crow_fluff 0.9   0       0       0       0       0.015   100    0.164  -   -   -   0     
+maskot-bonus.crow_peek  1.5   0       0       0       8       0.015   100    0.137  -   -   -   0     
+maskot.idle             8     0.678   0       0.35    10.54   0.682   100    0.573  yes -   -   0     thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footL,footR
+maskot.doze             6     0.156   0       0       6.9     0.076   100    0.006  -   -   -   0     
+maskot.spin_start       0.5   0       0       0       7.298   0.224   100    0.684  -   -   -   0.06  thighL,thighR,roof,chimney,eyes,crow,shinL,shinR
+maskot.anticipate       0.6   0       0       0       3.87    0.195   100    0.294  -   -   -   0     thighL,thighR,shinL,shinR
+maskot.win_small        1     0.799   0       0.6     15.748  0.493   100    1.338  -   -   -   0.01  thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footR
+maskot.stomp            1.3   1.161   0       1.2     25      0.765   100    1.91   -   yes yes 0.007 thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footL
+maskot.win_big          2.1   0.79    0       0.7     16.385  2.09    100    1.929  yes yes yes 0.009 thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footL,footR
+maskot.mortar_L         0.8   0.749   0       0.5     7.633   0.049   100    0.061  -   -   -   0     
+maskot.mortar_R         0.8   0.749   0       0.5     7.603   0.046   100    0.054  -   -   -   0     
+maskot.mortar_B         0.8   0       0       0       5.7     0.045   100    0.025  -   -   -   0     
+maskot.wall_L           0.5   1.068   0       0.99    12.277  0.503   100    3.373  yes yes yes 0.023 thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR
+maskot.wall_R           0.5   1.068   0       0.99    12.337  0.498   100    3.333  yes yes yes 0.023 thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR
+maskot.wall_B           0.5   0       0       0       4.86    0.22    100    1.115  -   -   -   0.013 thighL,thighR,crow
+maskot.lantern_L        0.6   0.577   0       0.5     6.917   0.198   100    0.865  -   -   -   0.015 thighL,shinL,footL
+maskot.lantern_R        0.6   0.577   0       0.5     6.922   0.199   100    0.876  -   -   -   0.015 thighR,shinR,footR
+maskot.lose             1.2   0       0       0       6.11    0.13    100    0.09   -   -   -   0.009 
+maskot.turned           0.8   0.11    0       0       33.7    0.028   100    0.017  -   yes -   0     
+maskot.bonus_enter      1.9   0.963   0       0.499   67.4    4.131   100    4.917  -   yes yes 21.617thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footL,footR
+maskot.bonus_return     1.05  0.11    0       0       43.57   3.077   100    4.985  -   yes yes 0.018 thighL,thighR,floor,frame,roof,chimney,eyes,crow,shinL,shinR,footL,footR
+maskot.reel_stop        0.28  0       0       0       0       0.024   100    0.156  -   -   -   0     
+maskot.crow_fluff       0.9   0       0       0       0       0.015   100    0.164  -   -   -   0     
+maskot.crow_peek        1.5   0       0       0       8       0.015   100    0.137  -   -   -   0     
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+states of maskot-atli: idle (base) p0, doze (held) p1, spin_start p1, anticipate (held) p1, win_small p2, stomp p3, win_big p3, mortar_L (held) p1, mortar_R (held) p1, mortar_B (held) p1, wall_L p2, wall_R p2, wall_B p2, lantern_L p1, lantern_R p1, lose p1, turned (held) p1, bonus_exit p5, bonus_arrive p5, mystery_open p4, mystery_hold (held) p1, mystery_close p4
+states of maskot-bonus: idle (base) p0, doze (held) p1, spin_start p1, anticipate (held) p1, win_small p2, stomp p3, win_big p3, mortar_L (held) p1, mortar_R (held) p1, mortar_B (held) p1, wall_L p2, wall_R p2, wall_B p2, lantern_L p1, lantern_R p1, lose p1, turned (held) p1, bonus_exit p5, bonus_arrive p5, mystery_open p4, mystery_hold (held) p1, mystery_close p4
+states of maskot: idle (base) p0, doze (held) p1, spin_start p1, anticipate (held) p1, win_small p2, stomp p3, win_big p3, mortar_L (held) p1, mortar_R (held) p1, mortar_B (held) p1, wall_L p2, wall_R p2, wall_B p2, lantern_L p1, lantern_R p1, lose p1, turned (held) p1, bonus_enter p5, bonus_return p5

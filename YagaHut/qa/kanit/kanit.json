@@ -1,0 +1,101 @@
+{
+ "tarih": "2026-11-30T16:13:26.367Z",
+ "marka": "aw",
+ "parcalar": {
+  "denetim": {
+   "gecti": true,
+   "dosya": "qa/kanit/klip-denetim.txt"
+  },
+  "serit": {
+   "gecti": true,
+   "serit": 28,
+   "sayfa": "qa/kanit/serit.jpg"
+  },
+  "maskot": {
+   "gecti": true,
+   "durum": [
+    "on:idle",
+    "on:doze",
+    "on:spin_start",
+    "on:anticipate",
+    "on:win_small",
+    "on:stomp",
+    "on:win_big",
+    "on:mortar_L",
+    "on:mortar_R",
+    "on:mortar_B",
+    "on:wall_L",
+    "on:wall_R",
+    "on:wall_B",
+    "on:lantern_L",
+    "on:lantern_R",
+    "on:lose",
+    "on:turned",
+    "on:bonus_enter",
+    "on:bonus_return",
+    "arka:idle",
+    "arka:doze",
+    "arka:spin_start",
+    "arka:anticipate",
+    "arka:win_small",
+    "arka:stomp",
+    "arka:win_big",
+    "arka:mortar_L",
+    "arka:mortar_R",
+    "arka:mortar_B",
+    "arka:wall_L",
+    "arka:wall_R",
+    "arka:wall_B",
+    "arka:lantern_L",
+    "arka:lantern_R",
+    "arka:lose",
+    "arka:turned",
+    "arka:bonus_exit",
+    "arka:bonus_arrive",
+    "arka:mystery_open",
+    "arka:mystery_hold",
+    "arka:mystery_close",
+    "atli:idle",
+    "atli:doze",
+    "atli:spin_start",
+    "atli:anticipate",
+    "atli:win_small",
+    "atli:stomp",
+    "atli:win_big",
+    "atli:mortar_L",
+    "atli:mortar_R",
+    "atli:mortar_B",
+    "atli:wall_L",
+    "atli:wall_R",
+    "atli:wall_B",
+    "atli:lantern_L",
+    "atli:lantern_R",
+    "atli:lose",
+    "atli:turned",
+    "atli:bonus_exit",
+    "atli:bonus_arrive",
+    "atli:mystery_open",
+    "atli:mystery_hold",
+    "atli:mystery_close"
+   ],
+   "sayfa": "qa/kanit/maskot.jpg"
+  },
+  "gecis": {
+   "gecti": true,
+   "kare": 12,
+   "araMs": 80,
+   "kimlik": 10000001,
+   "sayfa": "qa/kanit/gecis.jpg"
+  },
+  "hareket": {
+   "gecti": true,
+   "rapor": "qa/kanit/hareket.txt",
+   "harita": "qa/kanit/hareket/map.png"
+  },
+  "olcum": {
+   "gecti": true,
+   "rapor": "qa/kanit/olcum.md",
+   "not": "statistics against the 3-star range: a measure, not a verdict (placeholder art)"
+  }
+ }
+}

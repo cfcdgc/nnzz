@@ -9,7 +9,8 @@
      settings (sound, music, speed, quick spin, language; kept in localStorage), game info page, replay card, intro and loader
      UI sound hooks (Kabuk.ses.cal) and the particle layer (ui.fxCanvas(), Canvas2D)
    What it never does: draw a symbol, know a rule, format money outside AW.money, invent text outside Arayuz.metin.
-   Money is atomic integers everywhere (1,000,000 = 1.00); the view turns it into text (win: up to 4 decimals, the rest up to 2).   */
+   Money is atomic integers everywhere (1,000,000 = 1.00); the view turns it into text (0.2.6: balance and bet in the currency's own
+   decimals, cut; wins every decimal). Social mode: every text of the game is checked (oyunMetinleri), Kabuk.sosyalTara() scans the page. */
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
@@ -138,6 +139,43 @@
     return { bet, version: oyun.surum || '', maxWin: cap, modes, sections: [
       { id: 'how', blocks: K.how || [] }, { id: 'pay', blocks: K.pay || [] }, { id: 'feat', blocks: K.feat || [] },
       { id: 'modes', blocks: [{ tip: 'modlar' }] }, { id: 'keys', blocks: [{ tip: 'tuslar' }] }, { id: 'gen', blocks: (K.gen || []).concat([{ tip: 'yasal' }]) }] };
+  }
+
+  /* Kabuk.oyunMetinleri(oyun, { social }) -> [{ yer, metin }]: every text of the game object a player can read, as the shell
+     shows it (social: the …Social twin when there is one): the game's name, mode names and lines (and the mode id, which is
+     the mode's name in the math files and the replay link), bonus names and rules, intro panels, the rules page (how / pay /
+     feat / gen of oyun.kurallar, its social part in social mode: html, names, symbol names, section titles), the game's own
+     dictionary (metin.social over metin.en) and its big-win titles. Pictures and canvas text are the game's own check.     */
+  function oyunMetinleri(oyun, sec) {
+    const s = sec || {}, out = [], soc = !!s.social;
+    const add = (yer, v) => { if (typeof v === 'string' && v.trim()) out.push({ yer, metin: v }); };
+    const sv = (o, alan) => (o ? (soc && o[alan + 'Social']) || o[alan] : '');
+    add('oyun.ad', oyun.ad);
+    for (const m of oyun.modlar || []) {
+      add('modlar.' + m.id + '.id', String(m.id).replace(/[_-]+/g, ' '));
+      add('modlar.' + m.id + '.ad', sv(m, 'ad')); add('modlar.' + m.id + '.cumle', sv(m, 'cumle'));
+    }
+    for (const [id, b] of Object.entries(oyun.bonuslar || {})) { add('bonuslar.' + id + '.ad', sv(b, 'ad')); add('bonuslar.' + id + '.kural', sv(b, 'kural')); }
+    (oyun.paneller || []).forEach((p, i) => { add('paneller.' + i + '.baslik', sv(p, 'baslik')); add('paneller.' + i + '.metin', sv(p, 'metin')); });
+    let K = {};
+    try { K = typeof oyun.kurallar === 'function' ? oyun.kurallar({ social: soc, dil: 'en' }) || {} : (oyun.kurallar || {}); } catch (e) { add('kurallar', 'oyun.kurallar threw: ' + (e && e.message)); }
+    if (soc && K.social) K = Object.assign({}, K, K.social);
+    for (const sec2 of ['how', 'pay', 'feat', 'gen']) (K[sec2] || []).forEach((b, i) => {
+      const y = 'kurallar.' + sec2 + '.' + i;
+      if (!b) return;
+      add(y + '.baslik', sv(b, 'baslik')); add(y + '.html', sv(b, 'html')); add(y + '.ad', sv(b, 'ad')); add(y + '.metin', sv(b, 'metin'));
+      (b.semboller || []).forEach((sy, j) => add(y + '.semboller.' + j + '.ad', sv(sy, 'ad')));
+    });
+    const M = oyun.metin || {}, dil = Object.assign({}, M.en || {}, soc ? M.social || {} : {});
+    for (const k of Object.keys(dil)) add('metin.' + k, dil[k]);
+    for (const [k, v] of Object.entries(oyun.basliklar || {})) add('basliklar.' + k, typeof v === 'string' ? (/^data:|\.(webp|png|svg|jpe?g|avif)(\?.*)?$/i.test(v) ? '' : v) : v && v.metin);
+    return out;
+  }
+  // [{ yer, ifade, metin }] for every restricted phrase in a list of { yer, metin }
+  function sosyalBul(list) {
+    const out = [];
+    for (const it of list) for (const w of A.metin.findRestricted(it.metin)) out.push({ yer: it.yer, ifade: w, metin: String(it.metin).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140) });
+    return out;
   }
 
   /* Kabuk.ses: the UI sound hook. The shell only ever calls Kabuk.ses.cal(name, opts) with a name from Kabuk.SESLER.
@@ -510,7 +548,7 @@
       if (mb && bet() > mb) { cal('red'); toast(T('bet.max'), true); return false; }
       if (S.balance >= price) return true;
       // demo only: a fully spent play-money balance resets to the start amount
-      if (rgs && rgs.refill && S.balance < S.levels[0]) { setBalance(rgs.refill(S.start || M.fromUnits('1000')).amount); toast(T('demo.refill', { amount: ui.para(S.balance) })); return false; }
+      if (rgs && rgs.refill && S.balance < S.levels[0]) { setBalance(rgs.refill(S.start || M.fromUnits('1000')).amount); toast(T('demo.refill', { amount: ui.para(S.balance, { cut: true }) })); return false; }
       cal('red'); toast(T(oto ? 'auto.stopLow' : 'bal.low'), true); log('yetersiz', price, S.balance);
       return false;
     }
@@ -589,7 +627,7 @@
       const m = modOf(id); if (!m || !bosta() || !karsilar(fiyat(id), id)) return;
       cal('onay'); log('onay', id);
       // a toggle stays on for every spin until it is switched off; a purchase plays its round now
-      if (m.tur === 'acKapa') { S.feature = id; log('ozellik', id, true); bar(); jur(); toast(T('mode.on', { name: adOf(m), cost: ui.para(fiyat(id)) })); }
+      if (m.tur === 'acKapa') { S.feature = id; log('ozellik', id, true); bar(); jur(); toast(T('mode.on', { name: adOf(m), cost: ui.para(fiyat(id), { cut: true }) })); }
       else tur(id);
     }
 
@@ -625,6 +663,71 @@
       catch (err) { root.console && root.console.error(err); log('hata', 'sahne', String(err && err.message || err)); toast(T('err.round'), true, 5000); }
       S.playing = null; S.busy = false; bar(); bildir();
       if (!S.fatal) replayKart(true);
+    }
+
+    /* kabuk.sosyalTara({ ekranlar }) -> { social, currency, temiz, bulunan: [{ yer, ifade, metin }], dolar: [{ yer, metin }], taranan, not }
+       The social-mode check a game's checks call on a game opened with social=true (and currency=XGC / XSC):
+         dom      every visible text of the page, the stage's own DOM included (text, aria-label, alt, title, placeholder)
+         ekran    (ekranlar !== false, only while idle with nothing open) each kit screen opened once with live data and closed
+                  again: feature menu, confirmation of each feature, settings, game info (every section), autoplay, bet picker,
+                  intro panels, bonus intro / total of each bonus, big-win card of each tier, replay card of each mode
+         sozluk   the kit's and the game's social dictionary (every key, as the social layer resolves it)
+         oyun     every text of the game object (Kabuk.oyunMetinleri: mode names and ids, bonus names, panels, rules page, titles)
+       dolar: in XGC / XSC (and XEC) no text may carry "$" and the balance must end in GC / SC. temiz = social, nothing found.
+       Pictures, canvas and WebGL text cannot be read here: the game checks its own painted words.                           */
+    function gorunurMetin(kok, on) {
+      const out = [], W = root.getComputedStyle ? e => root.getComputedStyle(e) : () => ({});
+      const yerOf = e => { const u = e.closest && e.closest('[data-ui]'); return on + (u ? u.dataset.ui : (e.id ? '#' + e.id : e.tagName.toLowerCase())); };
+      const els = [kok].concat([...kok.querySelectorAll('*')]);
+      for (const e of els) {
+        if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName)) continue;
+        if (!e.getClientRects().length || W(e).visibility === 'hidden') continue;
+        let t = ''; for (const n of e.childNodes) if (n.nodeType === 3) t += n.nodeValue;
+        if (t.trim()) out.push({ yer: yerOf(e), metin: t.trim() });
+        for (const a of ['aria-label', 'alt', 'title', 'placeholder']) { const v = e.getAttribute && e.getAttribute(a); if (v && v.trim()) out.push({ yer: yerOf(e) + '@' + a, metin: v.trim() }); }
+      }
+      return out;
+    }
+    function sosyalTara(op) {
+      const o2 = Object.assign({ ekranlar: true }, op), say = { dom: 0, ekran: 0, sozluk: 0, oyun: 0 }, notlar = [];
+      const coin = /^X(GC|SC|EC)$/.test(String(S.currency));
+      let hepsi = [];
+      const ekle = (tur, list) => { say[tur] += list.length; hepsi = hepsi.concat(list); };
+      ekle('dom', gorunurMetin(doc.body, ''));
+      if (o2.ekranlar !== false) {
+        if (!bosta() || Object.keys(ui.open_).length) notlar.push('ekranlar: skipped (the game is busy or a screen is open)');
+        else {
+          const ac2 = (n, d, yer) => { try { ui.open(n, d); ekle('ekran', gorunurMetin(ui.q(n), 'ekran.' + (yer || n) + ':')); } catch (e) { notlar.push(n + ': ' + (e && e.message)); } ui.close(n); };
+          const mn = menu();
+          if (mn.items.length) ac2('buy', mn);
+          for (const it of mn.items) ac2('confirm', { id: it.id, kind: it.kind, name: it.name, desc: it.desc, art: it.art, price: it.price, balanceAfter: S.balance - it.price, sticky: it.kind === 'toggle' }, 'confirm.' + it.id);
+          ac2('settings', ayarVerisi());
+          ac2('rules', kurallar(oyun, S.config, bet(), { social: S.social, dil: ui.metin().lang, alimYok: S.J.disabledBuyFeature }));
+          ac2('auto', { counts: OTOMATIK.concat([Infinity]), selected: 10, stopOnBonus: false });
+          ac2('bet', { levels: S.levels, current: bet() });
+          ac2('intro', { phase: 'game', logo: oyun.logo || null, panels: (oyun.paneller || []).map(p => ({ img: p.gorsel, title: sos(p, 'baslik'), text: sos(p, 'metin') })), progress: 1, ready: true });
+          for (const [id, b] of Object.entries(oyun.bonuslar || {})) {
+            const name = sos(b, 'ad') || adOf(modOf(id)) || id;
+            ac2('bonusintro', { id, name, rule: sos(b, 'kural'), spins: 10, art: null }, 'bonusintro.' + id);
+            ac2('bonustotal', { id, name, amount: bet() * 10, mult: 10, capped: false }, 'bonustotal.' + id);
+          }
+          for (const tier of KADEMELER) ac2('bigwin', { tier, amount: bet() * 100, mult: 100, basliklar: oyun.basliklar || null }, 'bigwin.' + tier);
+          for (const m of modlar.filter(x => x.tur !== 'gizli')) ac2('replay', { mode: adOf(m), bet: bet(), costMultiplier: carpan(m.id), payoutMultiplier: 1000, done: false }, 'replay.' + m.id);
+          bar();
+        }
+      }
+      const sz = A.metin.socialTexts(); ekle('sozluk', Object.keys(sz).map(k => ({ yer: 'metin.' + k, metin: sz[k] })));
+      ekle('oyun', oyunMetinleri(oyun, { social: true }));
+      const gor = new Set(), bulunan = sosyalBul(hepsi).filter(b => { const k = b.yer + '|' + b.ifade; if (gor.has(k)) return false; gor.add(k); return true; });
+      const dolar = [];
+      if (coin) {
+        for (const it of hepsi) if (it.metin.includes('$') && !/^(metin|oyun|modlar|bonuslar|paneller|kurallar|basliklar)\./.test(it.yer)) dolar.push({ yer: it.yer, metin: it.metin.slice(0, 140) });
+        const bal = ui.q('bar-balance-value'), bt = bal ? (bal.getAttribute('aria-label') || bal.textContent).trim() : '';
+        if (!/ (GC|SC)$/.test(bt)) dolar.push({ yer: 'bar-balance-value', metin: bt + ' (does not end in GC / SC)' });
+      }
+      if (!S.social) notlar.push('not in social mode: open the game with social=true&currency=XGC (the lists above are what the social layer would show)');
+      if (S.social && !coin) notlar.push('social mode with currency ' + S.currency + ': the "$" check needs XGC / XSC');
+      return { social: S.social, currency: S.currency, temiz: S.social && !bulunan.length && !dolar.length, bulunan, dolar, taranan: say, not: notlar };
     }
 
     // ---- every tap of the view arrives here ----
@@ -682,7 +785,7 @@
       durum: () => ({ faz: S.faz, balance: S.balance, bet: bet(), currency: S.currency, busy: S.busy, playing: S.playing, auto: S.auto, turbo: S.turbo, quick: S.quick, muted: S.muted,
         feature: S.feature, bonus: R && R.bonus ? { kind: R.bonus.kind, left: R.bonus.left } : null, fatal: S.fatal, social: S.social, replay: S.replay, rounds: S.rounds, last: S.last, son: S.son || null,
         acik: ui ? Object.keys(ui.open_) : [], bekleyen: bekleyen ? bekleyen.of : null, skip: S.skip, slam: S.slam, levels: S.levels.slice(), lang: ui ? ui.metin().lang : S.lang }),
-      spin, dur, gec, eylem,
+      spin, dur, gec, eylem, sosyalTara,
       bahis: i => bahisSec(i, i < S.betIdx ? -1 : 1),
       ozellik(id, on) { if (on === false) { if (S.feature === id) ozellikKapat(false); } else sor(id); },
       otomatik,
@@ -765,7 +868,8 @@
       await marka;             // the view is rebuilt for the RGS's currency and flags only after the brand opening has left
       const satilik = !S.J.disabledBuyFeature && modlar.some(m => m.tur === 'al' || m.tur === 'acKapa');
       ui.ayar({ currency: S.currency, social: S.social, dil: S.lang, bayraklar: { buy: satilik, turbo: !S.J.disabledTurbo, superTurbo: !S.J.disabledTurbo && !S.J.disabledSuperTurbo, auto: !S.J.disabledAutoplay } });
-      if (S.social) for (const m of modlar) for (const w of A.metin.findRestricted(adOf(m) + ' ' + sos(m, 'cumle'))) uyar('social mode: "' + w + '" in the text of mode ' + m.id);
+      // social mode: EVERY text of the game (mode names and lines, bonus names, panels, rules, its own dictionary, titles) is checked
+      if (S.social) for (const b of sosyalBul(oyunMetinleri(oyun, { social: true }))) uyar('social mode: "' + b.ifade + '" in ' + b.yer + (/^modlar\.[^.]+\.id$/.test(b.yer) ? ' (the mode name of the math files: report to the chief before renaming)' : '') + ': ' + b.metin);
       ui.update('intro', { panels: paneller(), status: T('intro.loading') });
       bar({ win: 0, locked: true }); jur();
       if (S.J.displaySessionTimer || S.J.displayRTP || S.J.displayNetPosition) jurT = setInterval(jur, 1000);
@@ -788,9 +892,11 @@
   }
 
   A.kabuk = {
-    surum: '0.2.3', son: null,
+    surum: '0.2.6', son: null,
     ESIKLER, KADEMELER, OTOMATIK, HIZLAR, KANCALAR, SESLER, SAYIM,
-    baslat, kademe, say, sayim, modKartlari, kurallar, ses, parcacik, mysteryPlan, MYSTERY,
+    baslat, kademe, say, sayim, modKartlari, kurallar, ses, parcacik, mysteryPlan, MYSTERY, oyunMetinleri, sosyalBul,
+    // scans the running game (Kabuk.son) for restricted words and '$' in social mode: see sosyalTara in baslat
+    sosyalTara: (k, op) => { const i = k && k.sosyalTara ? k : A.kabuk.son; if (!i) throw new Error('Kabuk.sosyalTara: no running game'); return i.sosyalTara(k && k.sosyalTara ? op : k); },
   };
   root.Kabuk = A.kabuk;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

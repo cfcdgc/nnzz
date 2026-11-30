@@ -1,0 +1,524 @@
+{
+"s1_semboller/L1": [
+51,
+7,
+404,
+330
+],
+"s1_semboller/L2": [
+458,
+6,
+690,
+334
+],
+"s1_semboller/L3": [
+813,
+6,
+1096,
+338
+],
+"s1_semboller/L4": [
+1182,
+6,
+1464,
+328
+],
+"s1_semboller/L5": [
+51,
+339,
+367,
+644
+],
+"s1_semboller/H4": [
+450,
+347,
+720,
+646
+],
+"s1_semboller/H3": [
+806,
+354,
+1097,
+645
+],
+"s1_semboller/H2": [
+1177,
+350,
+1466,
+646
+],
+"s1_semboller/H1": [
+33,
+662,
+348,
+979
+],
+"s1_semboller/W": [
+386,
+684,
+753,
+971
+],
+"s1_semboller/S": [
+784,
+699,
+1158,
+948
+],
+"s1_semboller/X1": [
+1217,
+649,
+1426,
+977
+],
+"s2_parcalar/tomar_govde": [
+82,
+37,
+366,
+357
+],
+"s2_parcalar/lastik": [
+423,
+123,
+729,
+271
+],
+"s2_parcalar/banknot": [
+786,
+79,
+1115,
+296
+],
+"s2_parcalar/goz_kure": [
+1167,
+44,
+1470,
+346
+],
+"s2_parcalar/goz_iris": [
+94,
+403,
+318,
+627
+],
+"s2_parcalar/goz_bebek": [
+490,
+438,
+630,
+581
+],
+"s2_parcalar/goz_kanli": [
+793,
+365,
+1071,
+645
+],
+"s2_parcalar/yuzuk_halka": [
+1144,
+389,
+1461,
+641
+],
+"s2_parcalar/yuzuk_tas": [
+59,
+699,
+370,
+961
+],
+"s2_parcalar/q_kapak": [
+428,
+744,
+710,
+933
+],
+"s2_parcalar/isin6": [
+794,
+695,
+1070,
+962
+],
+"s2_parcalar/iou_pusula": [
+1197,
+692,
+1429,
+969
+],
+"s9_efekt/pirilti4": [
+96,
+36,
+329,
+263
+],
+"s9_efekt/patlama8": [
+446,
+27,
+733,
+279
+],
+"s9_efekt/murekkep": [
+813,
+39,
+1085,
+262
+],
+"s9_efekt/toz": [
+1193,
+56,
+1433,
+260
+],
+"s9_efekt/para": [
+108,
+321,
+315,
+536
+],
+"s9_efekt/konfeti": [
+466,
+333,
+706,
+516
+],
+"s9_efekt/isin": [
+891,
+304,
+988,
+561
+],
+"s9_efekt/halka": [
+1191,
+321,
+1414,
+539
+],
+"s9_efekt/kivilcim": [
+95,
+619,
+344,
+787
+],
+"s9_efekt/firca": [
+437,
+637,
+747,
+764
+],
+"s9_efekt/tas": [
+863,
+606,
+1044,
+789
+],
+"s9_efekt/damla": [
+1252,
+592,
+1358,
+795
+],
+"s3_maskot_bas/bas": [
+51,
+19,
+975,
+546
+],
+"s3_maskot_bas/kulakL": [
+1005,
+59,
+1194,
+444
+],
+"s3_maskot_bas/kulakR": [
+1257,
+62,
+1442,
+440
+],
+"s3_maskot_bas/kapak_ust": [
+1064,
+474,
+1475,
+643
+],
+"s3_maskot_bas/kapak_alt": [
+1035,
+655,
+1481,
+795
+],
+"s3_maskot_bas/goz_aki": [
+51,
+566,
+291,
+803
+],
+"s3_maskot_bas/goz_kanli": [
+323,
+566,
+561,
+803
+],
+"s3_maskot_bas/iris": [
+595,
+614,
+747,
+767
+],
+"s3_maskot_bas/bebek": [
+773,
+640,
+872,
+739
+],
+"s3_maskot_bas/bebek_fis": [
+915,
+649,
+976,
+739
+],
+"s3_maskot_bas/kas": [
+100,
+822,
+638,
+983
+],
+"s3_maskot_bas/burun": [
+788,
+780,
+1069,
+992
+],
+"s3_maskot_bas/ter": [
+1134,
+862,
+1172,
+938
+],
+"s3_maskot_bas/gozyasi": [
+1214,
+823,
+1292,
+976
+],
+"s3_maskot_bas/damar": [
+1348,
+834,
+1468,
+966
+],
+"s4_maskot_el/omuz": [
+43,
+6,
+1492,
+313
+],
+"s4_maskot_el/kolR": [
+59,
+343,
+1109,
+642
+],
+"s4_maskot_el/lup_halka": [
+1155,
+320,
+1468,
+610
+],
+"s4_maskot_el/elL": [
+44,
+665,
+367,
+966
+],
+"s4_maskot_el/parmak1": [
+405,
+688,
+509,
+965
+],
+"s4_maskot_el/parmak2": [
+526,
+698,
+630,
+976
+],
+"s4_maskot_el/parmak3": [
+643,
+689,
+749,
+975
+],
+"s4_maskot_el/parmak4": [
+762,
+688,
+865,
+973
+],
+"s4_maskot_el/tup1": [
+897,
+678,
+1246,
+775
+],
+"s4_maskot_el/tup2": [
+898,
+791,
+1198,
+874
+],
+"s4_maskot_el/tup3": [
+899,
+891,
+1173,
+955
+],
+"s4_maskot_el/cam_hilal": [
+1294,
+707,
+1355,
+795
+],
+"s4_maskot_el/ip": [
+1237,
+824,
+1377,
+967
+],
+"s4_maskot_el/kordon": [
+1424,
+680,
+1501,
+961
+],
+"s5_cerceve/cerceve": [
+39,
+49,
+998,
+802
+],
+"s5_cerceve/demir": [
+1037,
+48,
+1097,
+803
+],
+"s5_cerceve/kilit": [
+1172,
+49,
+1414,
+375
+],
+"s5_cerceve/kepenk": [
+1127,
+416,
+1490,
+799
+],
+"s8_logo/logo": [
+8,
+0,
+631,
+770
+],
+"s8_logo/t_big_deal": [
+762,
+48,
+1046,
+239
+],
+"s8_logo/t_huge_deal": [
+748,
+254,
+1054,
+442
+],
+"s8_logo/t_daylight_robbery": [
+700,
+455,
+1089,
+631
+],
+"s8_logo/t_final_offer": [
+740,
+638,
+1044,
+815
+],
+"s8_logo/t_iou_spins": [
+1139,
+48,
+1453,
+238
+],
+"s8_logo/t_tag_sale": [
+1156,
+253,
+1428,
+438
+],
+"s8_logo/t_paid_in_full": [
+1128,
+456,
+1458,
+623
+],
+"s8_logo/t_mystery_ticket": [
+1109,
+638,
+1474,
+817
+],
+"s7_esyalar/yazarkasa": [
+26,
+75,
+343,
+429
+],
+"s7_esyalar/fis_mili": [
+363,
+101,
+565,
+414
+],
+"s7_esyalar/kasa_kapali": [
+610,
+93,
+869,
+425
+],
+"s7_esyalar/kasa_acik": [
+911,
+95,
+1240,
+428
+],
+"s7_esyalar/neon": [
+1263,
+123,
+1528,
+377
+],
+"s7_esyalar/lamba": [
+33,
+465,
+294,
+760
+],
+"s7_esyalar/bayraklar": [
+322,
+562,
+785,
+719
+],
+"s7_esyalar/defter": [
+826,
+474,
+1138,
+760
+],
+"s7_esyalar/pervane": [
+1174,
+560,
+1511,
+728
+]
+}

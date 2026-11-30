@@ -1,0 +1,294 @@
+{
+  "checkedAt": "2026-11-25T23:06:38.060Z",
+  "fullVerification": true,
+  "engineSha256": "39d892aa3d4d8a4f5d106307b07ef45555f9a2fc50a07c085ccbba4e3c506c52",
+  "targetRtp": 96.69,
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 400512,
+      "engineSamples": 12179,
+      "tailSearchSamples": 5600,
+      "honesty": {
+        "valueX25OrMoreByRule": 0.023,
+        "onAllSpins": 0.023008463,
+        "onLosingSpins": 0.022199357,
+        "onWinningSpins": 0.023431113,
+        "loupeReelShareOnLosingSpins": [
+          0.332281767,
+          0.334456081,
+          0.33326215
+        ],
+        "loupeReelShareOnWinningSpins": [
+          0.334756879,
+          0.333820249,
+          0.33142287
+        ]
+      },
+      "rtp": 96.689999,
+      "hitPct": 65.803598678,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 702,
+      "maxWinOneIn": 3378553,
+      "pAtLeast5000x": 2.95984e-7,
+      "bonuses": {
+        "iou": {
+          "meanX": 47.9309,
+          "oneIn": 310.73
+        },
+        "tag": {
+          "meanX": 144.2178,
+          "oneIn": 5998.61
+        },
+        "paid": {
+          "meanX": 671.1421,
+          "oneIn": 130158.58
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 99.660747567,
+          "expectedPct": 99.66074756722678
+        },
+        {
+          "key": "iou",
+          "pct": 0.321813614,
+          "expectedPct": 0.32181361396253594
+        },
+        {
+          "key": "tag",
+          "pct": 0.016670524,
+          "expectedPct": 0.016670525047608846
+        },
+        {
+          "key": "paid",
+          "pct": 0.000768293,
+          "expectedPct": 0.0007682937630637119
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "maxWin": 497692,
+        "iou": 10000000,
+        "tag": 20000000,
+        "paid": 30000000
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 400253,
+      "engineSamples": 11943,
+      "tailSearchSamples": 5600,
+      "honesty": {
+        "valueX25OrMoreByRule": 0.023,
+        "onAllSpins": 0.022580226,
+        "onLosingSpins": 0.023107037,
+        "onWinningSpins": 0.022298004,
+        "loupeReelShareOnLosingSpins": [
+          0.334889716,
+          0.330239663,
+          0.334870619
+        ],
+        "loupeReelShareOnWinningSpins": [
+          0.332901221,
+          0.333519475,
+          0.333579302
+        ]
+      },
+      "rtp": 96.68999,
+      "hitPct": 65.867639639,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 724,
+      "maxWinOneIn": 861474,
+      "pAtLeast5000x": 0.0000011608,
+      "bonuses": {
+        "iou": {
+          "meanX": 48.373,
+          "oneIn": 48.86
+        },
+        "tag": {
+          "meanX": 143.7617,
+          "oneIn": 968.22
+        },
+        "paid": {
+          "meanX": 672.3616,
+          "oneIn": 21130.94
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 97.845543458,
+          "expectedPct": 97.8455434552523
+        },
+        {
+          "key": "iou",
+          "pct": 2.04644274,
+          "expectedPct": 2.046442738933381
+        },
+        {
+          "key": "tag",
+          "pct": 0.103281405,
+          "expectedPct": 0.10328140698054408
+        },
+        {
+          "key": "paid",
+          "pct": 0.004732396,
+          "expectedPct": 0.004732398833783444
+        }
+      ],
+      "examples": {
+        "loss": 2,
+        "iou": 10000000,
+        "maxWin": 11337804,
+        "tag": 20000000,
+        "paid": 30000000
+      },
+      "errors": []
+    },
+    "offer": {
+      "passed": true,
+      "books": 181497,
+      "engineSamples": 31893,
+      "tailSearchSamples": 4000,
+      "rtp": 96.689983,
+      "hitPct": 100,
+      "minWin": 16,
+      "maxWin": 5000,
+      "maxWinRounds": 977,
+      "maxWinOneIn": 6094,
+      "pAtLeast5000x": 0.000164094534,
+      "bonuses": {},
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "maxWin": 16443
+      },
+      "errors": []
+    },
+    "iou": {
+      "passed": true,
+      "books": 90136,
+      "engineSamples": 10336,
+      "tailSearchSamples": 800,
+      "rtp": 96.69,
+      "hitPct": 100,
+      "minWin": 1.64,
+      "maxWin": 5000,
+      "maxWinRounds": 6,
+      "maxWinOneIn": 1029637,
+      "pAtLeast5000x": 9.71215e-7,
+      "bonuses": {
+        "iou": {
+          "meanX": 47.8774,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "iou": 1,
+        "maxWin": 272380
+      },
+      "errors": []
+    },
+    "tag": {
+      "passed": true,
+      "books": 72048,
+      "engineSamples": 12198,
+      "tailSearchSamples": 800,
+      "rtp": 96.69,
+      "hitPct": 100,
+      "minWin": 5.04,
+      "maxWin": 5000,
+      "maxWinRounds": 25,
+      "maxWinOneIn": 154427,
+      "pAtLeast5000x": 0.000006475518,
+      "bonuses": {
+        "tag": {
+          "meanX": 144.6588,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "tag": 1,
+        "maxWin": 246660
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 113351,
+      "engineSamples": 4561,
+      "tailSearchSamples": 1600,
+      "rtp": 96.69003,
+      "hitPct": 100,
+      "minWin": 1.2,
+      "maxWin": 5000,
+      "maxWinRounds": 942,
+      "maxWinOneIn": 236,
+      "pAtLeast5000x": 0.004228265945,
+      "bonuses": {
+        "iou": {
+          "meanX": 47.9406,
+          "oneIn": 2.08
+        },
+        "tag": {
+          "meanX": 144.7919,
+          "oneIn": 2.94
+        },
+        "paid": {
+          "meanX": 670.9316,
+          "oneIn": 5.55
+        }
+      },
+      "strata": [
+        {
+          "key": "iou",
+          "pct": 47.999999212,
+          "expectedPct": 48
+        },
+        {
+          "key": "tag",
+          "pct": 33.999999649,
+          "expectedPct": 34
+        },
+        {
+          "key": "paid",
+          "pct": 18.000001138,
+          "expectedPct": 18
+        }
+      ],
+      "examples": {
+        "iou": 1,
+        "tag": 10000000,
+        "maxWin": 10112107,
+        "paid": 20000000
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

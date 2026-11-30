@@ -1,0 +1,7 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+scatter_land_1            0.20  1  -20.4 -18.0  -2.18    4.0  48.0  48.6  175 ms before the hit cut; limited 6.0 dB; 2.5 dB under the goal (peak bound)
+scatter_land_1_2          0.43  1  -19.0 -18.0  -2.39    3.3   8.6  47.3  46 ms before the hit cut; limited 5.3 dB
+scatter_land_1_3          0.62  1  -20.2 -18.0  -2.12    4.7  32.8   4.6  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+358 files: mp3 1545 KB, webm 1252 KB; rejected so far 35
+manifest: 65 events (65 with files or alias), 358 files, 0 music tracks
+takes short: reel_stop 5/7, scatter_land_1 3/4, scatter_land_2 3/4, scatter_land_3 3/4, stomp 4/5, hut_turn 3/4, mystery_reveal 1/2

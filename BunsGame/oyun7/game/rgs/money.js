@@ -30,23 +30,29 @@
 
   const group = s => s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 
-  /* format(amount, currency, {exact, win, full})
-     Engine review (Glowfin, 24 Nov: $0.145 shown as $0.14 was flagged; chief's rule of 26 Nov): EVERY amount, the balance
-     included, shows every significant decimal the RGS gave: at least the currency's own decimals (USD 2, KWD 3, JPY 0), more
-     when the amount has them, trailing zeros dropped, up to 4 (999.945 -> $999.945, 1000.375 -> $1,000.375, 1000 -> $1,000.00).
-     A zero-decimal currency that shows decimals shows at least 2 (JPY 100.5 -> ¥100.50). Bets and prices sit on the bet grid,
-     so they show 2 anyway.
-     exact (default): an amount too small to show within 4 decimals (a $0.000025 win) gets as many as it needs (up to 6), so a
-     real amount never reads as 0.
-     exact:false: a number mid-count (ui-core 0.2.4, owner 28 Nov: "sayarken çok kuruşlu sayıyor"): exactly the currency's own
-     decimals (USD 2, JPY 0, KWD 3, GC/SC 2), cut toward zero, so a count never shows more than its final amount and never
-     runs through 4 digits ($1,487.1034 -> $1,487.10, ¥100.5 -> ¥100). The final value of a count is shown with exact (the
-     default) and keeps every decimal ($3.625). A non-integer amount (a value mid-tween) is always shown with exact:false.
+  /* format(amount, currency, {cut, exact, win, full})
+     Two kinds of amount (ui-core 0.2.6, Engine Support issues of 30 Nov 2026 on Bonelegs and Eye Owe You: "balance and bet amount
+     be displayed with 2 decimal places. However, in game values such as win animations, round sums, and spin wins must display
+     the exact value with additional decimal places when necessary"; "$123,123.1231" on the balance was flagged):
+     cut: true  BALANCE AND BET (balance, bet field, bet picker, feature prices, a mode's per-spin amount, balance after, the
+                session's net position): exactly the currency's own decimals (USD 2, JPY 0, KWD 3, GC/SC 2), cut toward zero, so
+                a balance never reads more than it is ($123,123.1231 -> $123,123.12, 999.9915 -> $999.99, ¥100,154.5 -> ¥100,154).
+                This replaces the 24/26 Nov rule "every amount, the balance included, in full".
+     default    WINS (win field, a count's final value, spin win, round total, bonus total, big-win card, win labels, paytable):
+                every significant decimal the RGS gave: at least the currency's own decimals, more when the amount has them,
+                trailing zeros dropped, up to 4 (999.945 -> $999.945, 1000 -> $1,000.00; Glowfin 24 Nov: $0.145 never $0.14).
+                A zero-decimal currency that shows decimals shows at least 2 (JPY 100.5 -> ¥100.50).
+                exact (default): an amount too small to show within 4 decimals (a $0.000025 win) gets as many as it needs (up to 6),
+                so a real win never reads as 0 ($0.0015 at a $0.01 bet stays $0.0015).
+     exact:false  a number mid-count (ui-core 0.2.4, owner 28 Nov: "sayarken çok kuruşlu sayıyor"): the same as cut: the
+                currency's own decimals, cut toward zero, so a count never shows more than its final amount ($1,487.1034 ->
+                $1,487.10). The final value of a count is shown with the default and keeps every decimal ($3.625). A non-integer
+                amount (a value mid-tween) is always shown this way.
      win: no effect any more (until 0.2.3 it allowed 4 decimals mid-count, the bug); kept for callers.
      full: every decimal the amount has, up to all 6, never rounded (replay summary: 10.228 GC, 0.000025 GC). */
   function format(amount, currency, opts) {
     const o = opts || {}, m = meta(currency);
-    let exact = o.exact !== false;
+    let exact = o.exact !== false && !o.cut;
     let n = Number(amount) || 0;
     if (!Number.isInteger(n)) { n = Math.trunc(n); exact = false; }
     const neg = n < 0;

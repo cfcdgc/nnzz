@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-11-30T15:43:32.250Z",
+  "sure": 36,
+  "tam": false,
+  "gruplar": [
+   "social"
+  ],
+  "sayi": 8,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "social: social: the game's own texts (54: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social XGC: balance and play amount in GC, no \"$\"": {
+  "pass": true,
+  "note": "[\"1,000.00 GC\",\"1.00 GC\"]"
+ },
+ "social: social: the game's social mode names are used (Ante Boost)": {
+  "pass": true,
+  "note": "Ante Boost"
+ },
+ "social: social: a bonus round showed its intro and total cards (read for the scan)": {
+  "pass": true,
+  "note": ""
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social scan control: in the normal mode the same scan finds restricted words (36, e.g. buy, bet, paytable, pays, pay)": {
+  "pass": true,
+  "note": ""
+ },
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1532 texts) has no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social: no restricted phrase in hidden DOM texts either": {
+  "pass": true,
+  "note": "[]"
+ }
+}

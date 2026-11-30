@@ -1,0 +1,28 @@
+{
+ "name": "L4",
+ "size": [256,256],
+ "base": [0,112.4],
+ "parts": [
+  {"name":"body","x":0,"y":112.4,"size":[221,225],"pivot":[0.5,1],"z":2,"tex":"sym/L4_body"},
+  {"name":"shine","type":"shimmer","over":"body","parent":"body","x":0,"y":-112,"size":[42,260],"z":8,"rot":18},
+  {"name":"spark1","x":-26,"y":-112,"size":[44,44],"pivot":[0.5,0.5],"z":9,"tex":"fx/spark","hide":true,"aux":true,"blend":"add","parent":"body","tint":"#c8ff5a"},
+  {"name":"spark2","x":40,"y":-176,"size":[34,34],"pivot":[0.5,0.5],"z":9,"tex":"fx/spark","hide":true,"aux":true,"blend":"add","parent":"body","tint":"#c8ff5a"},
+  {"name":"spark3","x":44,"y":-46,"size":[34,34],"pivot":[0.5,0.5],"z":9,"tex":"fx/spark","hide":true,"aux":true,"blend":"add","parent":"body","tint":"#c8ff5a"}
+ ],
+ "clips": {
+  "land": {"dur": 0.34, "build": [["squashLand",{"dur":0.18,"amount":0.075,"stretch":0.03,"rebound":0.2}],["glint",{"part":"spark1","at":0.04,"dur":0.24,"scale":0.9,"spin":40}]], "tracks": {
+    "$root": {"y":[[0.1,0],[0.19,-7,"quadOut"],[0.28,0,"quadIn"]]}
+  }},
+  "idle": {"dur": 4.4, "loop": true, "build": [["glint",{"part":"spark1","at":1.2,"dur":0.5,"scale":0.8,"spin":50}],["glint",{"part":"spark3","at":3.3,"dur":0.5,"scale":0.7,"spin":-50}]], "tracks": {
+    "body": {"sy":[[0,1],[1.2,1],[1.45,1.01],[1.7,1],[4.4,1]]}
+  }},
+  "win": {"dur": 1.05, "build": [["jiggle",{"at":0.62,"dur":0.4,"amount":0.085,"waves":3}],["glint",{"part":"spark1","at":0.26,"dur":0.4,"scale":1.5,"spin":90}],["puff",{"part":"spark2","at":0.3,"dur":0.5,"rise":56,"drift":14,"from":0.5,"to":1.2}],["puff",{"part":"spark3","at":0.34,"dur":0.5,"rise":70,"drift":-10,"from":0.5,"to":1.1}]], "events": [[0.26,"fx","sparks",{"part":"spark1","color":"#8fc43a","n":6}],[0.62,"fx","win_peak"]], "tracks": {
+    "$root": {"y":[[0,0],[0.2,0],[0.36,-30,"quadOut"],[0.48,-31],[0.62,0,"quadIn"]],"sy":[[0,1],[0.2,0.86],[0.3,1.12,"out"],[0.42,1.03],[0.62,1.08,"quadIn"],[0.67,1,"out"]],"sx":[[0,1],[0.2,1.09],[0.3,0.93,"out"],[0.42,0.99],[0.62,0.96,"quadIn"],[0.67,1,"out"]]},
+    "shine": {"x":[[0.3,-120],[0.6,120,"inOut"]],"alpha":[[0.3,0],[0.36,0.8],[0.54,0.8],[0.6,0]]}
+  }},
+  "dim": {"build": [["dim",{}]]},
+  "pop": {"dur": 0.34, "events": [[0.05,"fx","burn"]], "tracks": {
+    "$root": {"tint":[[0,null],[0.09,"#ffc070","out"],[0.3,"#2a0f06","sine"]],"sy":[[0,1],[0.1,1.1300000000000001,"out"],[0.32,0.22,"quadIn"]],"sx":[[0,1],[0.1,0.97,"out"],[0.32,1.12,"quadIn"]],"alpha":[[0,1],[0.22,1],[0.34,0,"lin"]]}
+  }}
+ }
+}

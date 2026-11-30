@@ -1,0 +1,4430 @@
+{
+ "oyun": "Bonelegs (AW18)",
+ "surum": 1,
+ "birim": "design px. semboller: 256x256 box (one cell). fener: 160x460 box. kulube / bonus / sahne: the 1280x720 landscape scene.",
+ "kurallar": [
+  "size = design px (use it for the sprite size); texSize / texScale = stored texture pixels (up to 1.5x for sharpness)",
+  "abs = pivot in the box, origin top-left",
+  "x,y = kukla.js rest transform: pivot relative to the parent pivot, or to the box CENTRE for root parts",
+  "rot in degrees, clockwise positive; sx -1 = mirrored at rest",
+  "hide = not visible in the rest pose; aux = helper sprite, not part of the body",
+  "textures live in the atlas named by `atlas` under the key `tex`"
+ ],
+ "semboller": {
+  "L1": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "glow",
+     "tex": "fx/ring_sym",
+     "atlas": "fx",
+     "size": [
+      38,
+      37
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      19.0,
+      18.5
+     ],
+     "parent": "body",
+     "z": 1,
+     "x": 43.6,
+     "y": -100.2,
+     "rot": -0.0,
+     "abs": [
+      171.4,
+      124.4
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "blend": "add",
+     "src": {
+      "sheet": "fx1_efekt",
+      "sprite": "ring",
+      "box": [
+       1196,
+       684,
+       266,
+       263
+      ]
+     },
+     "note": "ember ring that grows out of the counter of the 0 on a win",
+     "texSize": [
+      38,
+      37
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "body",
+     "tex": "sym/L1_body",
+     "atlas": "sym",
+     "size": [
+      230,
+      193
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      115.0,
+      193.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": -0.2,
+     "y": 96.6,
+     "rot": 0.0,
+     "abs": [
+      127.8,
+      224.6
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "L1",
+      "box": [
+       101,
+       32,
+       312,
+       261
+      ]
+     },
+     "texSize": [
+      230,
+      193
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "note": "the digits touch on the sheet, so 1 and 0 are one rigid piece (a straight cut would show)",
+   "fill": 0.9,
+   "statik": "sym/L1.webp",
+   "bbox": [
+    13,
+    32,
+    230,
+    193
+   ],
+   "doluluk": 0.898,
+   "kaplama": 0.538
+  },
+  "L2": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "drop",
+     "tex": "sym/L2_drop",
+     "atlas": "sym",
+     "size": [
+      26,
+      44
+     ],
+     "pivot": [
+      0.5,
+      0.05
+     ],
+     "pivotPx": [
+      13.0,
+      2.2
+     ],
+     "parent": "body",
+     "z": 1,
+     "x": -8.4,
+     "y": -25.0,
+     "rot": -0.0,
+     "abs": [
+      119.5,
+      199.3
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "L2_drop",
+      "box": [
+       878,
+       748,
+       118,
+       194
+      ]
+     },
+     "note": "hangs under the hook: its upper half is hidden behind the letter; stretches (sy) and falls on a win",
+     "texSize": [
+      26,
+      44
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "body",
+     "tex": "sym/L2_body",
+     "atlas": "sym",
+     "size": [
+      170,
+      209
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      85.0,
+      209.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": -0.1,
+     "y": 96.4,
+     "rot": 0.0,
+     "abs": [
+      127.9,
+      224.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "L2",
+      "box": [
+       494,
+       34,
+       219,
+       269
+      ]
+     },
+     "texSize": [
+      170,
+      209
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.88,
+   "statik": "sym/L2.webp",
+   "bbox": [
+    43,
+    15,
+    170,
+    226
+   ],
+   "doluluk": 0.883,
+   "kaplama": 0.369
+  },
+  "L3": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "eye",
+     "tex": "sym/L3_eye",
+     "atlas": "sym",
+     "size": [
+      74,
+      75
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      37.0,
+      37.5
+     ],
+     "parent": "body",
+     "z": 1,
+     "x": -8.5,
+     "y": -132.4,
+     "rot": -0.0,
+     "abs": [
+      119.3,
+      108.0
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "L3_eye",
+      "box": [
+       1217,
+       762,
+       169,
+       171
+      ]
+     },
+     "note": "peeks through the counter of the Q from behind; blink = sy of this part",
+     "texSize": [
+      74,
+      75
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "body",
+     "tex": "sym/L3_body",
+     "atlas": "sym",
+     "size": [
+      209,
+      225
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      104.5,
+      225.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": -0.2,
+     "y": 112.4,
+     "rot": 0.0,
+     "abs": [
+      127.8,
+      240.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "L3",
+      "box": [
+       819,
+       34,
+       250,
+       269
+      ]
+     },
+     "texSize": [
+      209,
+      225
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.88,
+   "statik": "sym/L3.webp",
+   "bbox": [
+    23,
+    15,
+    209,
+    225
+   ],
+   "doluluk": 0.879,
+   "kaplama": 0.547
+  },
+  "L4": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/L4_body",
+     "atlas": "sym",
+     "size": [
+      221,
+      225
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      110.5,
+      225.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.0,
+     "y": 112.4,
+     "rot": 0.0,
+     "abs": [
+      128.0,
+      240.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "L4",
+      "box": [
+       1162,
+       39,
+       253,
+       258
+      ]
+     },
+     "texSize": [
+      221,
+      225
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "note": "single rigid piece (arms are not separate); sparks come from the fx atlas",
+   "fill": 0.88,
+   "statik": "sym/L4.webp",
+   "bbox": [
+    18,
+    15,
+    221,
+    225
+   ],
+   "doluluk": 0.879,
+   "kaplama": 0.608
+  },
+  "L5": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/L5_body",
+     "atlas": "sym",
+     "size": [
+      225,
+      213
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      112.5,
+      213.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": -0.1,
+     "y": 106.3,
+     "rot": 0.0,
+     "abs": [
+      127.9,
+      234.3
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "L5",
+      "box": [
+       77,
+       335,
+       285,
+       270
+      ]
+     },
+     "texSize": [
+      225,
+      213
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "flame",
+     "tex": "sym/flame_s",
+     "atlas": "sym",
+     "size": [
+      21,
+      28
+     ],
+     "pivot": [
+      0.5,
+      0.96
+     ],
+     "pivotPx": [
+      10.5,
+      26.9
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": -1.8,
+     "y": -109.1,
+     "rot": -0.0,
+     "abs": [
+      126.0,
+      125.2
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "f1_fenerler",
+      "sprite": "flame_s",
+      "box": [
+       991,
+       396,
+       146,
+       191
+      ]
+     },
+     "note": "burns inside the dark triangular recess of the A; grows by sy from its base",
+     "texSize": [
+      21,
+      28
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.88,
+   "statik": "sym/L5.webp",
+   "bbox": [
+    15,
+    21,
+    225,
+    213
+   ],
+   "doluluk": 0.879,
+   "kaplama": 0.484
+  },
+  "H5": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "tongue",
+     "tex": "sym/H5_tongue",
+     "atlas": "sym",
+     "size": [
+      69,
+      22
+     ],
+     "pivot": [
+      0.04,
+      0.5
+     ],
+     "pivotPx": [
+      2.8,
+      11.0
+     ],
+     "parent": "body",
+     "z": 0,
+     "x": 10.5,
+     "y": -132.0,
+     "rot": -0.0,
+     "abs": [
+      138.5,
+      114.2
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H5_tongue",
+      "box": [
+       381,
+       604,
+       200,
+       65
+      ]
+     },
+     "note": "behind the jaw; flick with sx and a small rot",
+     "texSize": [
+      69,
+      22
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "jaw",
+     "tex": "sym/H5_jaw",
+     "atlas": "sym",
+     "size": [
+      95,
+      56
+     ],
+     "pivot": [
+      0.08,
+      0.22
+     ],
+     "pivotPx": [
+      7.6,
+      12.3
+     ],
+     "parent": "body",
+     "z": 1,
+     "x": 4.7,
+     "y": -138.5,
+     "rot": -0.0,
+     "abs": [
+      132.7,
+      107.8
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H5_jaw",
+      "box": [
+       52,
+       553,
+       264,
+       154
+      ]
+     },
+     "note": "lower beak; hidden behind the painted beak at rest, hinge = pivot, opens with rot +8..+24",
+     "texSize": [
+      95,
+      56
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "body",
+     "tex": "sym/H5_body",
+     "atlas": "sym",
+     "size": [
+      202,
+      236
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      101.0,
+      236.0
+     ],
+     "parent": null,
+     "z": 3,
+     "x": 0.0,
+     "y": 118.2,
+     "rot": 0.0,
+     "abs": [
+      128.0,
+      246.2
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "H5",
+      "box": [
+       443,
+       322,
+       271,
+       316
+      ]
+     },
+     "texSize": [
+      202,
+      236
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "lid",
+     "tex": "sym/H5_lid",
+     "atlas": "sym",
+     "size": [
+      177,
+      84
+     ],
+     "pivot": [
+      0.5,
+      0.0
+     ],
+     "pivotPx": [
+      88.5,
+      0.0
+     ],
+     "parent": "body",
+     "z": 4,
+     "x": 63.9,
+     "y": -203.9,
+     "rot": -0.0,
+     "abs": [
+      191.9,
+      42.3
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H5_lid",
+      "box": [
+       651,
+       558,
+       251,
+       120
+      ]
+     },
+     "note": "feathered eyelid; blink = show + sy 0.4->1",
+     "texSize": [
+      177,
+      84
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "feather",
+     "tex": "sym/H5_feather",
+     "atlas": "sym",
+     "size": [
+      52,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      26.0,
+      16.0
+     ],
+     "parent": null,
+     "z": 5,
+     "x": -30.4,
+     "y": 11.8,
+     "rot": 0.0,
+     "abs": [
+      97.6,
+      139.8
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H5_feather",
+      "box": [
+       960,
+       554,
+       238,
+       147
+      ]
+     },
+     "note": "loose feather for the win clip (two instances fall straight down)",
+     "texSize": [
+      52,
+      32
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.92,
+   "statik": "sym/H5.webp",
+   "bbox": [
+    27,
+    10,
+    202,
+    236
+   ],
+   "doluluk": 0.922,
+   "kaplama": 0.529
+  },
+  "H4": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/H4_body",
+     "atlas": "sym",
+     "size": [
+      236,
+      193
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      118.0,
+      193.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.2,
+     "y": 96.4,
+     "rot": 0.0,
+     "abs": [
+      128.2,
+      224.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "H4",
+      "box": [
+       757,
+       334,
+       339,
+       278
+      ]
+     },
+     "texSize": [
+      236,
+      193
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "bubble1",
+     "tex": "sym/H4_bubble",
+     "atlas": "sym",
+     "size": [
+      24,
+      24
+     ],
+     "pivot": [
+      0.5,
+      0.9
+     ],
+     "pivotPx": [
+      12.0,
+      21.6
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": -39.1,
+     "y": -155.4,
+     "rot": -0.0,
+     "abs": [
+      89.1,
+      69.0
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_bubble",
+      "box": [
+       1284,
+       556,
+       136,
+       136
+      ]
+     },
+     "note": "grows from its base on the brew surface, then pops (three phases)",
+     "texSize": [
+      24,
+      24
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "bubble2",
+     "tex": "sym/H4_bubble",
+     "atlas": "sym",
+     "size": [
+      32,
+      32
+     ],
+     "pivot": [
+      0.5,
+      0.9
+     ],
+     "pivotPx": [
+      16.0,
+      28.8
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": 4.4,
+     "y": -160.2,
+     "rot": -0.0,
+     "abs": [
+      132.6,
+      64.2
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_bubble",
+      "box": [
+       1284,
+       556,
+       136,
+       136
+      ]
+     },
+     "note": "grows from its base on the brew surface, then pops (three phases)",
+     "texSize": [
+      32,
+      32
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "bubble3",
+     "tex": "sym/H4_bubble",
+     "atlas": "sym",
+     "size": [
+      22,
+      22
+     ],
+     "pivot": [
+      0.5,
+      0.9
+     ],
+     "pivotPx": [
+      11.0,
+      19.8
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": 45.1,
+     "y": -153.1,
+     "rot": -0.0,
+     "abs": [
+      173.3,
+      71.4
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_bubble",
+      "box": [
+       1284,
+       556,
+       136,
+       136
+      ]
+     },
+     "note": "grows from its base on the brew surface, then pops (three phases)",
+     "texSize": [
+      22,
+      22
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "foam",
+     "tex": "sym/H4_foam",
+     "atlas": "sym",
+     "size": [
+      124,
+      102
+     ],
+     "pivot": [
+      0.5,
+      0.04
+     ],
+     "pivotPx": [
+      62.0,
+      4.1
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": 1.3,
+     "y": -155.3,
+     "rot": -0.0,
+     "abs": [
+      129.6,
+      69.2
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_foam",
+      "box": [
+       52,
+       747,
+       259,
+       213
+      ]
+     },
+     "note": "pours over the gold rim: sy 0->1 from its top edge",
+     "texSize": [
+      124,
+      102
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "steam",
+     "tex": "sym/H4_steam",
+     "atlas": "sym",
+     "size": [
+      72,
+      88
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      36.0,
+      88.0
+     ],
+     "parent": null,
+     "z": 4,
+     "x": 1.6,
+     "y": -57.1,
+     "rot": 0.0,
+     "abs": [
+      129.6,
+      70.9
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_steam",
+      "box": [
+       390,
+       724,
+       201,
+       245
+      ]
+     },
+     "note": "skull-shaped steam; rises by y -30% and grows",
+     "texSize": [
+      72,
+      88
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "drop",
+     "tex": "sym/H4_drop",
+     "atlas": "sym",
+     "size": [
+      15,
+      20
+     ],
+     "pivot": [
+      0.5,
+      0.1
+     ],
+     "pivotPx": [
+      7.5,
+      2.0
+     ],
+     "parent": "body",
+     "z": 4,
+     "x": 59.5,
+     "y": -142.7,
+     "rot": -0.0,
+     "abs": [
+      187.7,
+      81.7
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H4_drop",
+      "box": [
+       1278,
+       304,
+       143,
+       202
+      ]
+     },
+     "texSize": [
+      15,
+      20
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.92,
+   "statik": "sym/H4.webp",
+   "bbox": [
+    10,
+    31,
+    236,
+    193
+   ],
+   "doluluk": 0.922,
+   "kaplama": 0.517
+  },
+  "H3": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "glow",
+     "tex": "fx/rays_sym",
+     "atlas": "fx",
+     "size": [
+      155,
+      143
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "pivotPx": [
+      77.5,
+      131.6
+     ],
+     "parent": null,
+     "z": 0,
+     "x": 0.1,
+     "y": 44.2,
+     "rot": 0.0,
+     "abs": [
+      128.1,
+      172.2
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "aux": true,
+     "blend": "add",
+     "src": {
+      "sheet": "fx1_efekt",
+      "sprite": "rays",
+      "box": [
+       817,
+       701,
+       266,
+       245
+      ]
+     },
+     "note": "light column behind the shell; sy 0->1 from the opening",
+     "texSize": [
+      155,
+      143
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "base_back",
+     "tex": "sym/H3_base",
+     "atlas": "sym",
+     "size": [
+      172,
+      155
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      86.0,
+      155.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": -0.2,
+     "y": 118.0,
+     "rot": 0.0,
+     "abs": [
+      127.8,
+      246.0
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H3_base",
+      "box": [
+       950,
+       747,
+       245,
+       220
+      ]
+     },
+     "note": "full lower shell with the glowing opening (back layer)",
+     "texSize": [
+      172,
+      155
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "needle",
+     "tex": "sym/H3_needle",
+     "atlas": "sym",
+     "size": [
+      25,
+      101
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      12.5,
+      101.0
+     ],
+     "parent": "base_back",
+     "z": 2,
+     "x": 0.0,
+     "y": -7.6,
+     "rot": -0.0,
+     "abs": [
+      127.8,
+      238.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H3_needle",
+      "box": [
+       1310,
+       717,
+       66,
+       262
+      ]
+     },
+     "note": "hidden inside the shell (behind base_front); rises by y on a win",
+     "texSize": [
+      25,
+      101
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "base_front",
+     "tex": "sym/H3_base_front",
+     "atlas": "sym",
+     "size": [
+      172,
+      155
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      86.0,
+      155.0
+     ],
+     "parent": "base_back",
+     "z": 3,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": -0.0,
+     "abs": [
+      127.8,
+      246.0
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H3_base",
+      "box": [
+       950,
+       747,
+       245,
+       220
+      ]
+     },
+     "note": "same shell with the opening cut away: the needle rises between back and front",
+     "texSize": [
+      172,
+      155
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "cap",
+     "tex": "sym/H3_cap",
+     "atlas": "sym",
+     "size": [
+      155,
+      108
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      77.5,
+      108.0
+     ],
+     "parent": "base_back",
+     "z": 4,
+     "x": 0.3,
+     "y": -127.7,
+     "rot": -0.0,
+     "abs": [
+      128.1,
+      118.2
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H3_cap",
+      "box": [
+       662,
+       746,
+       218,
+       151
+      ]
+     },
+     "note": "top shell; lifts by y -14%, drops back with a tap",
+     "texSize": [
+      155,
+      108
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.92,
+   "statik": "sym/H3.webp",
+   "bbox": [
+    42,
+    10,
+    172,
+    236
+   ],
+   "doluluk": 0.922,
+   "kaplama": 0.487
+  },
+  "H2": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "bottom_back",
+     "tex": "sym/H2_bottom",
+     "atlas": "sym",
+     "size": [
+      173,
+      126
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      86.5,
+      126.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": -0.2,
+     "y": 117.8,
+     "rot": 0.0,
+     "abs": [
+      127.8,
+      245.8
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H2_bottom",
+      "box": [
+       361,
+       317,
+       252,
+       183
+      ]
+     },
+     "texSize": [
+      173,
+      126
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "gold",
+     "tex": "sym/H2_gold",
+     "atlas": "sym",
+     "size": [
+      52,
+      81
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      26.0,
+      81.0
+     ],
+     "parent": "small",
+     "z": 2,
+     "x": -0.2,
+     "y": -3.0,
+     "rot": -0.0,
+     "abs": [
+      127.8,
+      236.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H2_gold",
+      "box": [
+       1008,
+       328,
+       116,
+       180
+      ]
+     },
+     "note": "innermost doll: hidden behind the small doll, rises above its head",
+     "texSize": [
+      52,
+      81
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "small",
+     "tex": "sym/H2_small",
+     "atlas": "sym",
+     "size": [
+      104,
+      136
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      52.0,
+      136.0
+     ],
+     "parent": "bottom_back",
+     "z": 2.5,
+     "x": 0.3,
+     "y": -6.4,
+     "rot": -0.0,
+     "abs": [
+      128.0,
+      239.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H2_small",
+      "box": [
+       694,
+       286,
+       175,
+       229
+      ]
+     },
+     "note": "inner doll: hidden behind top and bottom_front at rest, rises by y when the top lifts",
+     "texSize": [
+      104,
+      136
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "bottom_front",
+     "tex": "sym/H2_bottom_front",
+     "atlas": "sym",
+     "size": [
+      173,
+      126
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      86.5,
+      126.0
+     ],
+     "parent": "bottom_back",
+     "z": 3,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": -0.0,
+     "abs": [
+      127.8,
+      245.8
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H2_bottom",
+      "box": [
+       361,
+       317,
+       252,
+       183
+      ]
+     },
+     "note": "bottom half with the hollow cut away",
+     "texSize": [
+      173,
+      126
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "top",
+     "tex": "sym/H2_top",
+     "atlas": "sym",
+     "size": [
+      180,
+      141
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      90.0,
+      141.0
+     ],
+     "parent": "bottom_back",
+     "z": 4,
+     "x": 0.1,
+     "y": -94.5,
+     "rot": -0.0,
+     "abs": [
+      127.8,
+      151.2
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H2_top",
+      "box": [
+       41,
+       280,
+       276,
+       216
+      ]
+     },
+     "note": "lifts by y -22% (never rotates)",
+     "texSize": [
+      180,
+      141
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.92,
+   "statik": "sym/H2.webp",
+   "bbox": [
+    38,
+    10,
+    180,
+    236
+   ],
+   "doluluk": 0.922,
+   "kaplama": 0.505
+  },
+  "H1": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/H1_body",
+     "atlas": "sym",
+     "size": [
+      241,
+      223
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      120.5,
+      223.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.2,
+     "y": 111.3,
+     "rot": 0.0,
+     "abs": [
+      128.2,
+      239.3
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "H1",
+      "box": [
+       374,
+       636,
+       379,
+       352
+      ]
+     },
+     "texSize": [
+      241,
+      223
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "eyeL",
+     "tex": "sym/H1_eye",
+     "atlas": "sym",
+     "size": [
+      41,
+      41
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      20.5,
+      20.5
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": -46.9,
+     "y": -126.3,
+     "rot": -0.0,
+     "abs": [
+      81.2,
+      113.0
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_eye",
+      "box": [
+       92,
+       58,
+       168,
+       170
+      ]
+     },
+     "note": "blank eyeball laid over the painted eye so the pupil can move and change shape",
+     "texSize": [
+      41,
+      41
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "eyeR",
+     "tex": "sym/H1_eye",
+     "atlas": "sym",
+     "size": [
+      39,
+      40
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      19.5,
+      20.0
+     ],
+     "parent": "body",
+     "z": 3,
+     "x": 42.9,
+     "y": -126.4,
+     "rot": -0.0,
+     "abs": [
+      171.1,
+      112.8
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_eye",
+      "box": [
+       92,
+       58,
+       168,
+       170
+      ]
+     },
+     "note": "blank eyeball laid over the painted eye so the pupil can move and change shape",
+     "texSize": [
+      39,
+      40
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "pupilL",
+     "tex": "sym/H1_pupil",
+     "atlas": "sym",
+     "size": [
+      35,
+      36
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      17.5,
+      18.0
+     ],
+     "parent": "eyeL",
+     "z": 4,
+     "x": -0.4,
+     "y": 0.2,
+     "rot": -0.0,
+     "abs": [
+      80.9,
+      113.2
+     ],
+     "rotAbs": 0,
+     "sx": 0.3,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_pupil",
+      "box": [
+       414,
+       99,
+       100,
+       98
+      ]
+     },
+     "note": "round pupil texture squeezed to a slit by the rest sx 0.3; dilate = sx toward 1 (multiply by up to 3.3); look = x,y +-2",
+     "texSize": [
+      35,
+      36
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "pupilR",
+     "tex": "sym/H1_pupil",
+     "atlas": "sym",
+     "size": [
+      34,
+      35
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      17.0,
+      17.5
+     ],
+     "parent": "eyeR",
+     "z": 4,
+     "x": 0.0,
+     "y": -0.1,
+     "rot": -0.0,
+     "abs": [
+      171.1,
+      112.7
+     ],
+     "rotAbs": 0,
+     "sx": 0.3,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_pupil",
+      "box": [
+       414,
+       99,
+       100,
+       98
+      ]
+     },
+     "note": "round pupil texture squeezed to a slit by the rest sx 0.3; dilate = sx toward 1 (multiply by up to 3.3); look = x,y +-2",
+     "texSize": [
+      34,
+      35
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "lidL",
+     "tex": "sym/H1_lid",
+     "atlas": "sym",
+     "size": [
+      48,
+      43
+     ],
+     "pivot": [
+      0.5,
+      0.0
+     ],
+     "pivotPx": [
+      24.0,
+      0.0
+     ],
+     "parent": "body",
+     "z": 5,
+     "x": -46.9,
+     "y": -149.0,
+     "rot": -0.0,
+     "abs": [
+      81.2,
+      90.2
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_lid",
+      "box": [
+       654,
+       45,
+       227,
+       202
+      ]
+     },
+     "note": "blink: show, sy 0.3->1 from the top edge",
+     "texSize": [
+      48,
+      43
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "lidR",
+     "tex": "sym/H1_lid",
+     "atlas": "sym",
+     "size": [
+      46,
+      41
+     ],
+     "pivot": [
+      0.5,
+      0.0
+     ],
+     "pivotPx": [
+      23.0,
+      0.0
+     ],
+     "parent": "body",
+     "z": 5,
+     "x": 43.0,
+     "y": -148.7,
+     "rot": -0.0,
+     "abs": [
+      171.1,
+      90.5
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_lid",
+      "box": [
+       654,
+       45,
+       227,
+       202
+      ]
+     },
+     "note": "blink: show, sy 0.3->1 from the top edge",
+     "texSize": [
+      46,
+      41
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "mouth",
+     "tex": "sym/H1_mouth",
+     "atlas": "sym",
+     "size": [
+      70,
+      64
+     ],
+     "pivot": [
+      0.5,
+      0.06
+     ],
+     "pivotPx": [
+      35.0,
+      3.8
+     ],
+     "parent": "body",
+     "z": 5,
+     "x": -2.2,
+     "y": -89.8,
+     "rot": -0.0,
+     "abs": [
+      125.9,
+      149.5
+     ],
+     "rotAbs": 0,
+     "hide": true,
+     "src": {
+      "sheet": "s3_parcalar",
+      "sprite": "H1_mouth",
+      "box": [
+       948,
+       41,
+       234,
+       213
+      ]
+     },
+     "note": "hissing mouth; opens with sy 0->1 from its top edge over the painted grin",
+     "texSize": [
+      70,
+      64
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.94,
+   "statik": "sym/H1.webp",
+   "bbox": [
+    8,
+    16,
+    241,
+    223
+   ],
+   "doluluk": 0.941,
+   "kaplama": 0.545
+  },
+  "W": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body_back",
+     "tex": "sym/W_body",
+     "atlas": "sym",
+     "size": [
+      174,
+      183
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      87.0,
+      183.0
+     ],
+     "parent": null,
+     "z": 1,
+     "x": 0.0,
+     "y": 124.6,
+     "rot": 0.0,
+     "abs": [
+      128.0,
+      252.6
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "W_body",
+      "box": [
+       461,
+       75,
+       232,
+       290
+      ]
+     },
+     "texSize": [
+      174,
+      183
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "pestle",
+     "tex": "sym/W_pestle",
+     "atlas": "sym",
+     "size": [
+      115,
+      133
+     ],
+     "pivot": [
+      0.14,
+      0.88
+     ],
+     "pivotPx": [
+      16.1,
+      117.0
+     ],
+     "parent": "body_back",
+     "z": 2,
+     "x": -20.8,
+     "y": -131.7,
+     "rot": -0.0,
+     "abs": [
+      107.2,
+      120.9
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "W_pestle",
+      "box": [
+       841,
+       74,
+       235,
+       273
+      ]
+     },
+     "note": "bone pestle; its lower end is inside the mortar (behind body_front). Bob with y, small rot about the hidden end",
+     "texSize": [
+      115,
+      133
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "body_front",
+     "tex": "sym/W_body_front",
+     "atlas": "sym",
+     "size": [
+      174,
+      183
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      87.0,
+      183.0
+     ],
+     "parent": "body_back",
+     "z": 3,
+     "x": 0.0,
+     "y": 0.0,
+     "rot": -0.0,
+     "abs": [
+      128.0,
+      252.6
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "W_body",
+      "box": [
+       461,
+       75,
+       232,
+       290
+      ]
+     },
+     "texSize": [
+      174,
+      183
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "ribbon",
+     "tex": "sym/W_ribbon",
+     "atlas": "sym",
+     "size": [
+      223,
+      94
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      111.5,
+      47.0
+     ],
+     "parent": "body_back",
+     "z": 4,
+     "x": 0.1,
+     "y": -73.3,
+     "rot": -0.0,
+     "abs": [
+      128.1,
+      179.3
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "W_ribbon",
+      "box": [
+       1131,
+       139,
+       357,
+       150
+      ]
+     },
+     "note": "WILD banner; unrolls with sx 0->1 from its centre",
+     "texSize": [
+      223,
+      94
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.97,
+   "statik": "sym/W.webp",
+   "bbox": [
+    17,
+    4,
+    223,
+    249
+   ],
+   "doluluk": 0.973,
+   "kaplama": 0.487
+  },
+  "S": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "rays",
+     "tex": "sym/S_rays",
+     "atlas": "sym",
+     "size": [
+      245,
+      243
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      122.5,
+      121.5
+     ],
+     "parent": null,
+     "z": 0,
+     "x": 0.1,
+     "y": -2.7,
+     "rot": 0.0,
+     "abs": [
+      128.1,
+      125.3
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_rays",
+      "box": [
+       785,
+       403,
+       310,
+       307
+      ]
+     },
+     "note": "sunburst behind the window; pulse by scale only, never rotate",
+     "texSize": [
+      245,
+      243
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "ring",
+     "tex": "sym/S_ring",
+     "atlas": "sym",
+     "size": [
+      204,
+      194
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      102.0,
+      97.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.4,
+     "y": -2.4,
+     "rot": 0.0,
+     "abs": [
+      128.4,
+      125.6
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_ring",
+      "box": [
+       426,
+       408,
+       296,
+       282
+      ]
+     },
+     "texSize": [
+      204,
+      194
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "eyeL",
+     "tex": "sym/S_eyeL",
+     "atlas": "sym",
+     "size": [
+      41,
+      35
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      20.5,
+      17.5
+     ],
+     "parent": "ring",
+     "z": 3,
+     "x": -30.4,
+     "y": 3.2,
+     "rot": -0.0,
+     "abs": [
+      98.0,
+      128.9
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_eyes",
+      "box": [
+       78,
+       799,
+       260,
+       91
+      ]
+     },
+     "note": "blink = sy toward 0.1; look = x,y +-3; grow on a win",
+     "texSize": [
+      41,
+      35
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "eyeR",
+     "tex": "sym/S_eyeR",
+     "atlas": "sym",
+     "size": [
+      41,
+      35
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      20.5,
+      17.5
+     ],
+     "parent": "ring",
+     "z": 3,
+     "x": 29.5,
+     "y": 3.2,
+     "rot": -0.0,
+     "abs": [
+      157.9,
+      128.9
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_eyes",
+      "box": [
+       78,
+       799,
+       260,
+       91
+      ]
+     },
+     "note": "blink = sy toward 0.1; look = x,y +-3; grow on a win",
+     "texSize": [
+      41,
+      35
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "handL",
+     "tex": "sym/S_hand",
+     "atlas": "sym",
+     "size": [
+      41,
+      53
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      20.5,
+      53.0
+     ],
+     "parent": null,
+     "z": 3.5,
+     "x": -55.7,
+     "y": 116.6,
+     "rot": 0.0,
+     "abs": [
+      72.3,
+      244.6
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_hand",
+      "box": [
+       486,
+       724,
+       187,
+       242
+      ]
+     },
+     "note": "hidden behind the ribbon at rest; climbs up (y) and hooks its fingers over the ring on a win",
+     "texSize": [
+      41,
+      53
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "handR",
+     "tex": "sym/S_hand",
+     "atlas": "sym",
+     "size": [
+      41,
+      53
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      20.5,
+      53.0
+     ],
+     "parent": null,
+     "z": 3.5,
+     "x": 56.0,
+     "y": 116.6,
+     "rot": 0.0,
+     "abs": [
+      184.0,
+      244.6
+     ],
+     "rotAbs": 0,
+     "sx": -1,
+     "mirrored": true,
+     "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_hand",
+      "box": [
+       486,
+       724,
+       187,
+       242
+      ]
+     },
+     "note": "hidden behind the ribbon at rest; climbs up (y) and hooks its fingers over the ring on a win",
+     "texSize": [
+      41,
+      53
+     ],
+     "texScale": 1.0
+    },
+    {
+     "name": "ribbon",
+     "tex": "sym/S_ribbon",
+     "atlas": "sym",
+     "size": [
+      229,
+      77
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "pivotPx": [
+      114.5,
+      38.5
+     ],
+     "parent": null,
+     "z": 5,
+     "x": 0.0,
+     "y": 86.1,
+     "rot": 0.0,
+     "abs": [
+      128.0,
+      214.1
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s2_ozel",
+      "sprite": "S_ribbon",
+      "box": [
+       1121,
+       520,
+       391,
+       131
+      ]
+     },
+     "note": "BONUS banner; wave = three sy pulses",
+     "texSize": [
+      229,
+      77
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "fill": 0.97,
+   "statik": "sym/S.webp",
+   "bbox": [
+    6,
+    4,
+    245,
+    249
+   ],
+   "doluluk": 0.973,
+   "kaplama": 0.648
+  },
+  "X": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/X_body",
+     "atlas": "sym",
+     "size": [
+      233,
+      243
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      116.5,
+      243.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": 0.1,
+     "y": 121.4,
+     "rot": 0.0,
+     "abs": [
+      128.1,
+      249.4
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "X",
+      "box": [
+       774,
+       644,
+       312,
+       326
+      ]
+     },
+     "texSize": [
+      233,
+      243
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "note": "single piece: charred disc with the branded footprint; embers and smoke ring come from the fx atlas",
+   "fill": 0.95,
+   "statik": "sym/X.webp",
+   "bbox": [
+    12,
+    6,
+    233,
+    243
+   ],
+   "doluluk": 0.949,
+   "kaplama": 0.684
+  },
+  "We": {
+   "size": [
+    256,
+    256
+   ],
+   "parts": [
+    {
+     "name": "body",
+     "tex": "sym/We_body",
+     "atlas": "sym",
+     "size": [
+      243,
+      240
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "pivotPx": [
+      121.5,
+      240.0
+     ],
+     "parent": null,
+     "z": 2,
+     "x": -0.1,
+     "y": 119.9,
+     "rot": 0.0,
+     "abs": [
+      127.9,
+      247.9
+     ],
+     "rotAbs": 0,
+     "src": {
+      "sheet": "s1_semboller",
+      "sprite": "We",
+      "box": [
+       1134,
+       650,
+       326,
+       322
+      ]
+     },
+     "texSize": [
+      243,
+      240
+     ],
+     "texScale": 1.0
+    }
+   ],
+   "note": "single piece ember tile; grows from the cell floor with sy",
+   "fill": 0.95,
+   "statik": "sym/We.webp",
+   "bbox": [
+    6,
+    8,
+    243,
+    240
+   ],
+   "doluluk": 0.949,
+   "kaplama": 0.843
+  }
+ },
+ "fener": {
+  "size": [
+   160,
+   460
+  ],
+  "parts": [
+   {
+    "name": "stake",
+    "tex": "fener/fener_stake",
+    "atlas": "fener",
+    "size": [
+     84,
+     343
+    ],
+    "pivot": [
+     0.5,
+     0.0
+    ],
+    "pivotPx": [
+     42.0,
+     0.0
+    ],
+    "parent": null,
+    "z": 0,
+    "x": 0.0,
+    "y": -83.1,
+    "rot": 0.0,
+    "abs": [
+     80.0,
+     146.9
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "stakeA",
+     "box": [
+      57,
+      52,
+      225,
+      921
+     ]
+    },
+    "note": "top end is hidden behind the skull; runs down to the ground",
+    "texSize": [
+     126,
+     516
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "plaque",
+    "tex": "fener/fener_plaque",
+    "atlas": "fener",
+    "size": [
+     74,
+     73
+    ],
+    "pivot": [
+     0.5,
+     0.06
+    ],
+    "pivotPx": [
+     37.0,
+     4.4
+    ],
+    "parent": "stake",
+    "z": 1,
+    "x": 0.0,
+    "y": 52.2,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     199.0
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "plaque",
+     "box": [
+      1237,
+      62,
+      262,
+      260
+     ]
+    },
+    "note": "optional hanging plaque for the painted multiplier digits (swings on a spring from its ropes)",
+    "texSize": [
+     111,
+     110
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "jaw",
+    "tex": "fener/fener_jaw",
+    "atlas": "fener",
+    "size": [
+     87,
+     63
+    ],
+    "pivot": [
+     0.5,
+     0.12
+    ],
+    "pivotPx": [
+     43.5,
+     7.6
+    ],
+    "parent": "skull",
+    "z": 2,
+    "x": 0.0,
+    "y": -26.3,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     142.9
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "jaw",
+     "box": [
+      950,
+      135,
+      234,
+      170
+     ]
+    },
+    "note": "hinge ends are hidden behind the cheeks; \"tak\" = y +6 or rot about the hinge line",
+    "texSize": [
+     130,
+     95
+    ],
+    "texScale": 1.494
+   },
+   {
+    "name": "skull",
+    "tex": "fener/fener_skull",
+    "atlas": "fener",
+    "size": [
+     96,
+     96
+    ],
+    "pivot": [
+     0.5,
+     0.95
+    ],
+    "pivotPx": [
+     48.0,
+     91.2
+    ],
+    "parent": "stake",
+    "z": 3,
+    "x": 0.0,
+    "y": 22.3,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     169.2
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "skull",
+     "box": [
+      625,
+      62,
+      258,
+      257
+     ]
+    },
+    "texSize": [
+     144,
+     143
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "embers",
+    "tex": "fener/fener_embers",
+    "atlas": "fener",
+    "size": [
+     63,
+     30
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "pivotPx": [
+     31.5,
+     15.0
+    ],
+    "parent": "skull",
+    "z": 4,
+    "x": 0.2,
+    "y": -46.0,
+    "rot": -0.0,
+    "abs": [
+     80.2,
+     123.2
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "embers",
+     "box": [
+      643,
+      448,
+      210,
+      99
+     ]
+    },
+    "note": "coals in the eye sockets: unlit = scale 0.45 and tint dark, lit = scale 1",
+    "texSize": [
+     94,
+     45
+    ],
+    "texScale": 1.492
+   },
+   {
+    "name": "flame_s",
+    "tex": "fener/flame_s",
+    "atlas": "fener",
+    "size": [
+     60,
+     78
+    ],
+    "pivot": [
+     0.5,
+     0.97
+    ],
+    "pivotPx": [
+     30.0,
+     75.7
+    ],
+    "parent": "skull",
+    "z": 5,
+    "x": 0.0,
+    "y": -65.3,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     103.9
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "flame_s",
+     "box": [
+      991,
+      396,
+      146,
+      191
+     ]
+    },
+    "note": "flame stage standing on the cranium; grows with sy from its base (pivot)",
+    "texSize": [
+     90,
+     118
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "flame_b",
+    "tex": "fener/flame_b",
+    "atlas": "fener",
+    "size": [
+     104,
+     117
+    ],
+    "pivot": [
+     0.5,
+     0.97
+    ],
+    "pivotPx": [
+     52.0,
+     113.5
+    ],
+    "parent": "skull",
+    "z": 5,
+    "x": 0.0,
+    "y": -62.2,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     107.0
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "flame_b",
+     "box": [
+      1212,
+      346,
+      263,
+      296
+     ]
+    },
+    "note": "flame stage standing on the cranium; grows with sy from its base (pivot)",
+    "texSize": [
+     156,
+     176
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "flame_g",
+    "tex": "fener/flame_g",
+    "atlas": "fener",
+    "size": [
+     132,
+     144
+    ],
+    "pivot": [
+     0.5,
+     0.97
+    ],
+    "pivotPx": [
+     66.0,
+     139.7
+    ],
+    "parent": "skull",
+    "z": 5,
+    "x": 0.0,
+    "y": -59.6,
+    "rot": -0.0,
+    "abs": [
+     80.0,
+     109.6
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "flame_g",
+     "box": [
+      551,
+      611,
+      309,
+      338
+     ]
+    },
+    "note": "flame stage standing on the cranium; grows with sy from its base (pivot)",
+    "texSize": [
+     198,
+     217
+    ],
+    "texScale": 1.5
+   }
+  ],
+  "yerler16x9": [
+   {
+    "skullCentre": [
+     154,
+     216
+    ],
+    "origin": [
+     74,
+     90.2
+    ]
+   },
+   {
+    "skullCentre": [
+     83,
+     345
+    ],
+    "origin": [
+     3,
+     219.2
+    ]
+   },
+   {
+    "skullCentre": [
+     141,
+     475
+    ],
+    "origin": [
+     61,
+     349.2
+    ]
+   },
+   {
+    "skullCentre": [
+     1126,
+     150
+    ],
+    "origin": [
+     1046,
+     24.2
+    ]
+   },
+   {
+    "skullCentre": [
+     1197,
+     292
+    ],
+    "origin": [
+     1117,
+     166.2
+    ]
+   },
+   {
+    "skullCentre": [
+     1139,
+     440
+    ],
+    "origin": [
+     1059,
+     314.2
+    ]
+   }
+  ],
+  "note": "one lantern kit used six times (3 left, 3 right); origin = top-left of the 160x460 box for each lantern"
+ },
+ "kulube": {
+  "size": [
+   1280,
+   720
+  ],
+  "parts": [
+   {
+    "name": "shinL",
+    "tex": "kulube/shin",
+    "atlas": "kulube",
+    "size": [
+     55,
+     179
+    ],
+    "pivot": [
+     0.5,
+     0.09
+    ],
+    "pivotPx": [
+     27.5,
+     16.1
+    ],
+    "parent": "thighL",
+    "z": 3,
+    "x": 0.0,
+    "y": 120.7,
+    "rot": -25.0,
+    "abs": [
+     253.8,
+     456.0
+    ],
+    "rotAbs": 5,
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "shin",
+     "box": [
+      627,
+      63,
+      179,
+      577
+     ]
+    },
+    "note": "knee knob under the thigh feathers, ankle knob behind the foot knuckle",
+    "texSize": [
+     82,
+     266
+    ],
+    "texScale": 1.491
+   },
+   {
+    "name": "shinR",
+    "tex": "kulube/shin",
+    "atlas": "kulube",
+    "size": [
+     55,
+     179
+    ],
+    "pivot": [
+     0.5,
+     0.09
+    ],
+    "pivotPx": [
+     27.5,
+     16.1
+    ],
+    "parent": "thighR",
+    "z": 3,
+    "x": 0.1,
+    "y": 120.7,
+    "rot": -25.0,
+    "abs": [
+     1025.8,
+     456.0
+    ],
+    "rotAbs": -5,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "shin",
+     "box": [
+      627,
+      63,
+      179,
+      577
+     ]
+    },
+    "note": "knee knob under the thigh feathers, ankle knob behind the foot knuckle",
+    "texSize": [
+     82,
+     266
+    ],
+    "texScale": 1.491
+   },
+   {
+    "name": "thighL",
+    "tex": "kulube/thigh",
+    "atlas": "kulube",
+    "size": [
+     135,
+     188
+    ],
+    "pivot": [
+     0.5,
+     0.16
+    ],
+    "pivotPx": [
+     67.5,
+     30.1
+    ],
+    "parent": null,
+    "z": 4,
+    "x": -325.9,
+    "y": -8.5,
+    "rot": 30.0,
+    "abs": [
+     314.1,
+     351.5
+    ],
+    "rotAbs": 30,
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "thigh",
+     "box": [
+      92,
+      34,
+      437,
+      608
+     ]
+    },
+    "note": "hip end hidden behind the frame and the board floor; the feather skirt covers the knee. Safe arc about +-18 deg",
+    "texSize": [
+     202,
+     282
+    ],
+    "texScale": 1.496
+   },
+   {
+    "name": "thighR",
+    "tex": "kulube/thigh",
+    "atlas": "kulube",
+    "size": [
+     135,
+     188
+    ],
+    "pivot": [
+     0.5,
+     0.16
+    ],
+    "pivotPx": [
+     67.5,
+     30.1
+    ],
+    "parent": null,
+    "z": 4,
+    "x": 325.5,
+    "y": -8.5,
+    "rot": -30.0,
+    "abs": [
+     965.5,
+     351.5
+    ],
+    "rotAbs": -30,
+    "sx": -1,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "thigh",
+     "box": [
+      92,
+      34,
+      437,
+      608
+     ]
+    },
+    "note": "hip end hidden behind the frame and the board floor; the feather skirt covers the knee. Safe arc about +-18 deg",
+    "texSize": [
+     202,
+     282
+    ],
+    "texScale": 1.496
+   },
+   {
+    "name": "footL",
+    "tex": "kulube/foot",
+    "atlas": "kulube",
+    "size": [
+     164,
+     157
+    ],
+    "pivot": [
+     0.56,
+     0.17
+    ],
+    "pivotPx": [
+     91.8,
+     26.7
+    ],
+    "parent": "shinL",
+    "z": 5,
+    "x": 0.2,
+    "y": 134.1,
+    "rot": -5.0,
+    "abs": [
+     242.3,
+     589.6
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "foot",
+     "box": [
+      866,
+      198,
+      529,
+      481
+     ]
+    },
+    "note": "ankle knuckle covers the shin end; stomp = lift 24 px together with the shin. Third (middle) toe added in code (fix_foot)",
+    "texSize": [
+     246,
+     236
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "footR",
+    "tex": "kulube/foot",
+    "atlas": "kulube",
+    "size": [
+     164,
+     157
+    ],
+    "pivot": [
+     0.56,
+     0.17
+    ],
+    "pivotPx": [
+     91.8,
+     26.7
+    ],
+    "parent": "shinR",
+    "z": 5,
+    "x": -0.3,
+    "y": 134.1,
+    "rot": -5.0,
+    "abs": [
+     1037.7,
+     589.6
+    ],
+    "rotAbs": 0,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "foot",
+     "box": [
+      866,
+      198,
+      529,
+      481
+     ]
+    },
+    "note": "ankle knuckle covers the shin end; stomp = lift 24 px together with the shin. Third (middle) toe added in code (fix_foot)",
+    "texSize": [
+     246,
+     236
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "frame",
+    "tex": "kulube/kulube_frame",
+    "atlas": "kulube",
+    "size": [
+     659,
+     574
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     329.5,
+     574.0
+    ],
+    "parent": null,
+    "z": 10,
+    "x": -1.5,
+    "y": 274.0,
+    "rot": 0.0,
+    "abs": [
+     638.5,
+     634.0
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "h1_kulube",
+     "sprite": "frame",
+     "box": [
+      417,
+      365,
+      704,
+      634
+     ]
+    },
+    "note": "log frame, 9-sliced in build_export.slice9 so the opening is exactly cols x rows cells; borders L/T/R/B = 81/32/78/42 px",
+    "texSize": [
+     659,
+     574
+    ],
+    "texScale": 1.0
+   },
+   {
+    "name": "chimney",
+    "tex": "kulube/kulube_chimney",
+    "atlas": "kulube",
+    "size": [
+     62,
+     92
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     31.0,
+     92.0
+    ],
+    "parent": "roof",
+    "z": 11,
+    "x": 216.3,
+    "y": -58.4,
+    "rot": -0.0,
+    "abs": [
+     853.9,
+     88.2
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "chimney",
+     "box": [
+      282,
+      672,
+      218,
+      323
+     ]
+    },
+    "note": "base hidden behind the roof; puffs come from the fx atlas",
+    "texSize": [
+     93,
+     138
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "roof",
+    "tex": "kulube/kulube_roof",
+    "atlas": "kulube",
+    "size": [
+     746,
+     168
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     373.0,
+     168.0
+    ],
+    "parent": null,
+    "z": 12,
+    "x": -2.4,
+    "y": -213.4,
+    "rot": 0.0,
+    "abs": [
+     637.6,
+     146.6
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "h1_kulube",
+     "sprite": "roof",
+     "box": [
+      24,
+      16,
+      1493,
+      336
+     ]
+    },
+    "note": "eave; its ridge runs off the top of the screen. Bounces 2 px on reel stops",
+    "texSize": [
+     1119,
+     252
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "eyes",
+    "tex": "kulube/kulube_eyes",
+    "atlas": "kulube",
+    "size": [
+     49,
+     19
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "pivotPx": [
+     24.5,
+     9.5
+    ],
+    "parent": "roof",
+    "z": 13,
+    "x": 2.4,
+    "y": -105.1,
+    "rot": -0.0,
+    "abs": [
+     640.0,
+     41.5
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "h2_bacak",
+     "sprite": "eyes",
+     "box": [
+      635,
+      797,
+      257,
+      99
+     ]
+    },
+    "note": "look = x,y +-3 inside the dark window; doze/blink = sy",
+    "texSize": [
+     74,
+     28
+    ],
+    "texScale": 1.51
+   }
+  ],
+  "board": {
+   "x": 390,
+   "y": 92,
+   "cell": 100,
+   "cols": 5,
+   "rows": 5,
+   "floor": "#15101a",
+   "painted_floor": [
+    17,
+    12,
+    22
+   ],
+   "floorRect": [
+    350,
+    66,
+    580,
+    548
+   ],
+   "opening": [
+    369,
+    92,
+    524,
+    504
+   ],
+   "note": "the frame opening is transparent; draw the flat floor colour over floorRect (it reaches under the logs, roof and sill, whose inner edges are irregular), then the symbols, then the frame. opening = the area actually free of frame pixels"
+  },
+  "dormer": {
+   "cx": 640.0,
+   "cy": 40.5,
+   "r": 28.2,
+   "note": "inside of the round dormer window: eyes when idle, total multiplier when lit (the painted digits may overflow the ring)"
+  }
+ },
+ "bonus": {
+  "size": [
+   1280,
+   720
+  ],
+  "parts": [
+   {
+    "name": "rider",
+    "tex": "bonus/bonus_rider",
+    "atlas": "bonus",
+    "size": [
+     230,
+     275
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "pivotPx": [
+     115.0,
+     137.5
+    ],
+    "parent": null,
+    "z": 1,
+    "x": 420.0,
+    "y": -152.5,
+    "rot": 0.0,
+    "abs": [
+     1060.0,
+     207.5
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "rider",
+     "box": [
+      1052,
+      392,
+      472,
+      564
+     ]
+    },
+    "note": "hidden bonus (Black Rider): crosses the sky in front of the moon, slides in x only",
+    "texSize": [
+     345,
+     412
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "roof_back",
+    "tex": "bonus/bonus_roof_back",
+    "atlas": "bonus",
+    "size": [
+     746,
+     216
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     373.0,
+     216.0
+    ],
+    "parent": null,
+    "z": 12,
+    "x": 3.9,
+    "y": -158.6,
+    "rot": 0.0,
+    "abs": [
+     643.9,
+     201.4
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "roof_back",
+     "box": [
+      27,
+      36,
+      1484,
+      430
+     ]
+    },
+    "note": "back face of the roof (oven mouth, garlic, peppers): swapped for `roof` at the zero point of the 180 degree turn",
+    "texSize": [
+     1119,
+     324
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "side",
+    "tex": "bonus/bonus_side",
+    "atlas": "bonus",
+    "size": [
+     198,
+     645
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     99.0,
+     645.0
+    ],
+    "parent": null,
+    "z": 12,
+    "x": 0.0,
+    "y": 273.6,
+    "rot": 0.0,
+    "abs": [
+     640.0,
+     633.6
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "side",
+     "box": [
+      336,
+      453,
+      146,
+      477
+     ]
+    },
+    "note": "in-between frame of the turn: shown while the front/back sx passes through 0 (with dust and a hop)",
+    "texSize": [
+     198,
+     645
+    ],
+    "texScale": 1.0
+   },
+   {
+    "name": "door",
+    "tex": "bonus/bonus_door",
+    "atlas": "bonus",
+    "size": [
+     105,
+     115
+    ],
+    "pivot": [
+     0.96,
+     0.5
+    ],
+    "pivotPx": [
+     100.8,
+     57.5
+    ],
+    "parent": "roof_back",
+    "z": 13,
+    "x": 45.4,
+    "y": -136.3,
+    "rot": -0.0,
+    "abs": [
+     689.4,
+     65.1
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "door",
+     "box": [
+      32,
+      579,
+      289,
+      318
+     ]
+    },
+    "note": "iron oven door; hinge on its right edge (opens with sx 1->0.1 for the Mystery reveal)",
+    "texSize": [
+     158,
+     173
+    ],
+    "texScale": 1.505
+   },
+   {
+    "name": "card",
+    "tex": "bonus/bonus_card",
+    "atlas": "bonus",
+    "size": [
+     150,
+     331
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     75.0,
+     331.0
+    ],
+    "parent": "roof_back",
+    "z": 14,
+    "x": -3.9,
+    "y": 159.6,
+    "rot": -0.0,
+    "abs": [
+     640.0,
+     361.0
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "card",
+     "box": [
+      854,
+      538,
+      198,
+      437
+     ]
+    },
+    "note": "hand with a blank card: rises out of the oven mouth; the card face (bonus name or blank) is drawn on top in code",
+    "texSize": [
+     198,
+     437
+    ],
+    "texScale": 1.32
+   },
+   {
+    "name": "witch",
+    "tex": "bonus/bonus_witch",
+    "atlas": "bonus",
+    "size": [
+     300,
+     435
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     150.0,
+     435.0
+    ],
+    "parent": null,
+    "z": 20,
+    "x": 0.0,
+    "y": 225.0,
+    "rot": 0.0,
+    "abs": [
+     640.0,
+     585.0
+    ],
+    "rotAbs": 0,
+    "hide": true,
+    "src": {
+     "sheet": "bn1_bonus",
+     "sprite": "witch",
+     "box": [
+      497,
+      449,
+      360,
+      522
+     ]
+    },
+    "note": "bonus intro / Mystery card art (not on the board)",
+    "texSize": [
+     360,
+     522
+    ],
+    "texScale": 1.2
+   }
+  ]
+ },
+ "sahne": {
+  "size": [
+   1280,
+   720
+  ],
+  "parts": [
+   {
+    "name": "trunkL",
+    "tex": "sahne/trunkA",
+    "atlas": "sahne",
+    "size": [
+     118,
+     565
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     59.0,
+     565.0
+    ],
+    "parent": null,
+    "z": 1,
+    "x": -648.0,
+    "y": 400.4,
+    "rot": 0.0,
+    "abs": [
+     -8.0,
+     760.4
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "trunkA",
+     "box": [
+      24,
+      0,
+      214,
+      1024
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     177,
+     847
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "trunkR",
+    "tex": "sahne/trunkB",
+    "atlas": "sahne",
+    "size": [
+     84,
+     585
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     42.0,
+     585.0
+    ],
+    "parent": null,
+    "z": 1,
+    "x": 622.0,
+    "y": 399.9,
+    "rot": 0.0,
+    "abs": [
+     1262.0,
+     759.9
+    ],
+    "rotAbs": 0,
+    "sx": -1,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "trunkB",
+     "box": [
+      266,
+      0,
+      147,
+      1024
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     126,
+     878
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "moundR",
+    "tex": "sahne/mound",
+    "atlas": "sahne",
+    "size": [
+     170,
+     85
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     85.0,
+     85.0
+    ],
+    "parent": null,
+    "z": 4,
+    "x": 596.0,
+    "y": 290.2,
+    "rot": 0.0,
+    "abs": [
+     1236.0,
+     650.2
+    ],
+    "rotAbs": 0,
+    "sx": -1,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "mound",
+     "box": [
+      413,
+      788,
+      413,
+      206
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     255,
+     127
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "moundL",
+    "tex": "sahne/mound",
+    "atlas": "sahne",
+    "size": [
+     150,
+     75
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     75.0,
+     75.0
+    ],
+    "parent": null,
+    "z": 6,
+    "x": -490.0,
+    "y": 252.2,
+    "rot": 0.0,
+    "abs": [
+     150.0,
+     612.2
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "mound",
+     "box": [
+      413,
+      788,
+      413,
+      206
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     225,
+     112
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "leavesL",
+    "tex": "sahne/leaves",
+    "atlas": "sahne",
+    "size": [
+     96,
+     56
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     48.0,
+     56.0
+    ],
+    "parent": null,
+    "z": 6,
+    "x": -580.0,
+    "y": 279.6,
+    "rot": 0.0,
+    "abs": [
+     60.0,
+     639.6
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "leaves",
+     "box": [
+      1220,
+      821,
+      267,
+      157
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     144,
+     85
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "grassR",
+    "tex": "sahne/grass",
+    "atlas": "sahne",
+    "size": [
+     120,
+     65
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     60.0,
+     65.0
+    ],
+    "parent": null,
+    "z": 6,
+    "x": 556.0,
+    "y": 323.9,
+    "rot": 0.0,
+    "abs": [
+     1196.0,
+     683.9
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "grass",
+     "box": [
+      1131,
+      569,
+      293,
+      159
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     180,
+     98
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "branchL",
+    "tex": "sahne/branchA",
+    "atlas": "sahne",
+    "size": [
+     120,
+     201
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     60.0,
+     201.0
+    ],
+    "parent": null,
+    "z": 30,
+    "x": -618.0,
+    "y": -146.1,
+    "rot": 0.0,
+    "abs": [
+     22.0,
+     213.9
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "branchA",
+     "box": [
+      470,
+      21,
+      256,
+      429
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     180,
+     302
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "branchR",
+    "tex": "sahne/branchB",
+    "atlas": "sahne",
+    "size": [
+     84,
+     235
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     42.0,
+     235.0
+    ],
+    "parent": null,
+    "z": 30,
+    "x": 622.0,
+    "y": -124.4,
+    "rot": 0.0,
+    "abs": [
+     1262.0,
+     235.6
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "branchB",
+     "box": [
+      842,
+      18,
+      157,
+      440
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     126,
+     353
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "fernL",
+    "tex": "sahne/fern",
+    "atlas": "sahne",
+    "size": [
+     220,
+     178
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     110.0,
+     178.0
+    ],
+    "parent": null,
+    "z": 31,
+    "x": -580.0,
+    "y": 381.8,
+    "rot": 0.0,
+    "abs": [
+     60.0,
+     741.8
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "fern",
+     "box": [
+      1044,
+      106,
+      447,
+      362
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     330,
+     267
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "fernR",
+    "tex": "sahne/fern",
+    "atlas": "sahne",
+    "size": [
+     200,
+     162
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     100.0,
+     162.0
+    ],
+    "parent": null,
+    "z": 31,
+    "x": 596.0,
+    "y": 386.0,
+    "rot": 0.0,
+    "abs": [
+     1236.0,
+     746.0
+    ],
+    "rotAbs": 0,
+    "sx": -1,
+    "mirrored": true,
+    "note_flip": "drawn mirrored in the rest pose; the texture is stored unmirrored (shared with the left side) and pivot is in texture space. The mirror comes from sx = -1 on this part or on its parent chain",
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "fern",
+     "box": [
+      1044,
+      106,
+      447,
+      362
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     300,
+     243
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "rootR",
+    "tex": "sahne/root",
+    "atlas": "sahne",
+    "size": [
+     150,
+     79
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     75.0,
+     79.0
+    ],
+    "parent": null,
+    "z": 31,
+    "x": 584.0,
+    "y": 356.4,
+    "rot": 0.0,
+    "abs": [
+     1224.0,
+     716.4
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "root",
+     "box": [
+      838,
+      788,
+      372,
+      195
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     225,
+     118
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "shroomsL",
+    "tex": "sahne/shrooms3",
+    "atlas": "sahne",
+    "size": [
+     104,
+     80
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     52.0,
+     80.0
+    ],
+    "parent": null,
+    "z": 32,
+    "x": -544.0,
+    "y": 361.9,
+    "rot": 0.0,
+    "abs": [
+     96.0,
+     721.9
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "shrooms3",
+     "box": [
+      436,
+      505,
+      292,
+      225
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     156,
+     120
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "shroomR",
+    "tex": "sahne/shroom1",
+    "atlas": "sahne",
+    "size": [
+     60,
+     72
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     30.0,
+     72.0
+    ],
+    "parent": null,
+    "z": 32,
+    "x": 460.0,
+    "y": 356.0,
+    "rot": 0.0,
+    "abs": [
+     1100.0,
+     716.0
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "b2_orta",
+     "sprite": "shroom1",
+     "box": [
+      842,
+      513,
+      180,
+      216
+     ]
+    },
+    "note": "mid/near scenery; sway = small rot about the pivot (branches hang: pivot would be their top)",
+    "texSize": [
+     90,
+     108
+    ],
+    "texScale": 1.5
+   },
+   {
+    "name": "crow",
+    "tex": "sahne/sahne_crow",
+    "atlas": "sahne",
+    "size": [
+     58,
+     53
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "pivotPx": [
+     29.0,
+     53.0
+    ],
+    "parent": null,
+    "z": 40,
+    "x": 322.0,
+    "y": -249.5,
+    "rot": 0.0,
+    "abs": [
+     962.0,
+     110.5
+    ],
+    "rotAbs": 0,
+    "src": {
+     "sheet": "f1_fenerler",
+     "sprite": "crow",
+     "box": [
+      1208,
+      680,
+      281,
+      259
+     ]
+    },
+    "note": "perched on the right end of the roof, facing the board; one rigid piece (no separate head): fluff = squash/stretch, never flies",
+    "texSize": [
+     87,
+     80
+    ],
+    "texScale": 1.5
+   }
+  ]
+ },
+ "ekDokular": {
+  "fener/stakeB": "second stake shape (same scale as fener/fener_stake): swap by tex for variety",
+  "kulube/tuft": "loose feather tuft for stomps and the 180 degree turn (particle, about 70 design px)",
+  "fx/fireball": "ember ball that flies from a lit lantern to the dormer window"
+ },
+ "fx": {
+  "atlas": "fx",
+  "dokular": {
+   "spark": [
+    96,
+    95
+   ],
+   "ember": [
+    96,
+    91
+   ],
+   "lick": [
+    72,
+    110
+   ],
+   "comet": [
+    180,
+    80
+   ],
+   "splinter": [
+    72,
+    72
+   ],
+   "feather": [
+    72,
+    74
+   ],
+   "leaf": [
+    64,
+    73
+   ],
+   "bone": [
+    72,
+    62
+   ],
+   "smoke": [
+    128,
+    135
+   ],
+   "dust": [
+    200,
+    107
+   ],
+   "rays": [
+    256,
+    236
+   ],
+   "ring": [
+    256,
+    253
+   ],
+   "fireball": [
+    120,
+    67
+   ],
+   "ring_sym": [
+    38,
+    37
+   ],
+   "rays_sym": [
+    155,
+    143
+   ]
+  },
+  "note": "spark, ember, lick, comet, smoke, dust, rays, ring: brightness-keyed (work with normal or add blending); splinter, feather, leaf, bone: solid"
+ },
+ "atlaslar": {
+  "sym": {
+   "w": 2007,
+   "h": 567,
+   "n": 44
+  },
+  "fener": {
+   "w": 1193,
+   "h": 517,
+   "n": 9
+  },
+  "kulube": {
+   "w": 1652,
+   "h": 828,
+   "n": 8
+  },
+  "bonus": {
+   "w": 1281,
+   "h": 971,
+   "n": 6
+  },
+  "sahne": {
+   "w": 2040,
+   "h": 878,
+   "n": 12
+  },
+  "fx": {
+   "w": 1907,
+   "h": 253,
+   "n": 15
+  }
+ },
+ "tekler": {
+  "arkaplan": {
+   "dosya": "bg/orman.jpg",
+   "size": [
+    1536,
+    864
+   ],
+   "note": "far plate, cover-fit behind everything; the ground continues under the bet bar"
+  },
+  "logo": {
+   "dosya": "logo.webp",
+   "size": [
+    640,
+    304
+   ],
+   "yer16x9": [
+    20,
+    14,
+    256
+   ],
+   "note": "x, y, width in design px (20% of 1280)"
+  }
+ }
+}

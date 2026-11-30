@@ -1,0 +1,6 @@
+{
+ "blur": 4.0,
+ "brightness": 1.04,
+ "saturation": 0.88,
+ "note": "applied to the 1536x864 plate by build_export.bg_plate(); K4 (d): background softer than the board; bitirme 26 Nov: blur 3 -> 4, saturation 1 -> 0.88 (K6: background/board saturation 1.07 vs reference median 0.79; detail 0.75 vs 0.53). karar: ajan"
+}

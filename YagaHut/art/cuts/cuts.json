@@ -1,0 +1,987 @@
+{
+ "cuts": {
+  "s1_semboller/L1": {
+   "box": [
+    101,
+    32,
+    312,
+    261
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/L2": {
+   "box": [
+    494,
+    34,
+    219,
+    269
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/L3": {
+   "box": [
+    819,
+    34,
+    250,
+    269
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/L4": {
+   "box": [
+    1162,
+    39,
+    253,
+    258
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/L5": {
+   "box": [
+    77,
+    335,
+    285,
+    270
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/H5": {
+   "box": [
+    443,
+    322,
+    271,
+    316
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/H4": {
+   "box": [
+    757,
+    334,
+    339,
+    278
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/H3": {
+   "box": [
+    1170,
+    315,
+    250,
+    314
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/H2": {
+   "box": [
+    66,
+    624,
+    288,
+    359
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/H1": {
+   "box": [
+    374,
+    636,
+    379,
+    352
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/X": {
+   "box": [
+    774,
+    644,
+    312,
+    326
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s1_semboller/We": {
+   "box": [
+    1134,
+    650,
+    326,
+    322
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/W_full": {
+   "box": [
+    69,
+    34,
+    300,
+    334
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/W_body": {
+   "box": [
+    461,
+    75,
+    232,
+    290
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/W_pestle": {
+   "box": [
+    841,
+    74,
+    235,
+    273
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/W_ribbon": {
+   "box": [
+    1131,
+    139,
+    357,
+    150
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/S_full": {
+   "box": [
+    32,
+    389,
+    358,
+    332
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/S_ring": {
+   "box": [
+    426,
+    408,
+    296,
+    282
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/S_rays": {
+   "box": [
+    785,
+    403,
+    310,
+    307
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/S_ribbon": {
+   "box": [
+    1121,
+    520,
+    391,
+    131
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/S_eyes": {
+   "box": [
+    78,
+    799,
+    260,
+    91
+   ],
+   "comps": 2,
+   "touches_edge": false
+  },
+  "s2_ozel/S_hand": {
+   "box": [
+    486,
+    724,
+    187,
+    242
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/L2_drop": {
+   "box": [
+    878,
+    748,
+    118,
+    194
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s2_ozel/L3_eye": {
+   "box": [
+    1217,
+    762,
+    169,
+    171
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/stakeA": {
+   "box": [
+    57,
+    52,
+    225,
+    921
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/stakeB": {
+   "box": [
+    314,
+    50,
+    225,
+    927
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/skull": {
+   "box": [
+    625,
+    62,
+    258,
+    257
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/jaw": {
+   "box": [
+    950,
+    135,
+    234,
+    170
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/plaque": {
+   "box": [
+    1237,
+    62,
+    262,
+    260
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/embers": {
+   "box": [
+    643,
+    448,
+    210,
+    99
+   ],
+   "comps": 2,
+   "touches_edge": false
+  },
+  "f1_fenerler/flame_s": {
+   "box": [
+    991,
+    396,
+    146,
+    191
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/flame_b": {
+   "box": [
+    1212,
+    346,
+    263,
+    296
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/flame_g": {
+   "box": [
+    551,
+    611,
+    309,
+    338
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "f1_fenerler/fireball": {
+   "box": [
+    906,
+    748,
+    261,
+    145
+   ],
+   "comps": 7,
+   "touches_edge": false
+  },
+  "f1_fenerler/crow": {
+   "box": [
+    1208,
+    680,
+    281,
+    259
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/spark": {
+   "box": [
+    95,
+    65,
+    226,
+    224
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/ember": {
+   "box": [
+    454,
+    70,
+    234,
+    223
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/lick": {
+   "box": [
+    863,
+    49,
+    164,
+    251
+   ],
+   "comps": 3,
+   "touches_edge": false
+  },
+  "fx1_efekt/comet": {
+   "box": [
+    1142,
+    107,
+    351,
+    156
+   ],
+   "comps": 4,
+   "touches_edge": false
+  },
+  "fx1_efekt/splinter": {
+   "box": [
+    97,
+    387,
+    222,
+    222
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/feather": {
+   "box": [
+    465,
+    387,
+    211,
+    218
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/leaf": {
+   "box": [
+    850,
+    382,
+    201,
+    228
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/bone": {
+   "box": [
+    1227,
+    417,
+    210,
+    182
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/smoke": {
+   "box": [
+    80,
+    684,
+    244,
+    257
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/dust": {
+   "box": [
+    395,
+    734,
+    348,
+    186
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/rays": {
+   "box": [
+    817,
+    701,
+    266,
+    245
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "fx1_efekt/ring": {
+   "box": [
+    1196,
+    684,
+    266,
+    263
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "t1_logo/logo": {
+   "box": [
+    21,
+    70,
+    1482,
+    705
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H1_eye": {
+   "box": [
+    92,
+    58,
+    168,
+    170
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H1_pupil": {
+   "box": [
+    414,
+    99,
+    100,
+    98
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H1_lid": {
+   "box": [
+    654,
+    45,
+    227,
+    202
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H1_mouth": {
+   "box": [
+    948,
+    41,
+    234,
+    213
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H1_ear": {
+   "box": [
+    1247,
+    38,
+    202,
+    240
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H2_top": {
+   "box": [
+    41,
+    280,
+    276,
+    216
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H2_bottom": {
+   "box": [
+    361,
+    317,
+    252,
+    183
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H2_small": {
+   "box": [
+    694,
+    286,
+    175,
+    229
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H2_gold": {
+   "box": [
+    1008,
+    328,
+    116,
+    180
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H4_drop": {
+   "box": [
+    1278,
+    304,
+    143,
+    202
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H5_jaw": {
+   "box": [
+    52,
+    553,
+    264,
+    154
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H5_tongue": {
+   "box": [
+    381,
+    604,
+    200,
+    65
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H5_lid": {
+   "box": [
+    651,
+    558,
+    251,
+    120
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H5_feather": {
+   "box": [
+    960,
+    554,
+    238,
+    147
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H4_bubble": {
+   "box": [
+    1284,
+    556,
+    136,
+    136
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H4_foam": {
+   "box": [
+    52,
+    747,
+    259,
+    213
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H4_steam": {
+   "box": [
+    390,
+    724,
+    201,
+    245
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H3_cap": {
+   "box": [
+    662,
+    746,
+    218,
+    151
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H3_base": {
+   "box": [
+    950,
+    747,
+    245,
+    220
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "s3_parcalar/H3_needle": {
+   "box": [
+    1310,
+    717,
+    66,
+    262
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h1_kulube/roof": {
+   "box": [
+    24,
+    16,
+    1493,
+    336
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h1_kulube/frame": {
+   "box": [
+    417,
+    365,
+    704,
+    634
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h2_bacak/thigh": {
+   "box": [
+    92,
+    34,
+    437,
+    608
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h2_bacak/shin": {
+   "box": [
+    627,
+    63,
+    179,
+    577
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h2_bacak/foot": {
+   "box": [
+    866,
+    198,
+    529,
+    481
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h2_bacak/chimney": {
+   "box": [
+    282,
+    672,
+    218,
+    323
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "h2_bacak/eyes": {
+   "box": [
+    635,
+    797,
+    257,
+    99
+   ],
+   "comps": 2,
+   "touches_edge": false
+  },
+  "h2_bacak/tuft": {
+   "box": [
+    1025,
+    705,
+    257,
+    250
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/trunkA": {
+   "box": [
+    24,
+    0,
+    214,
+    1024
+   ],
+   "comps": 1,
+   "touches_edge": true
+  },
+  "b2_orta/trunkB": {
+   "box": [
+    266,
+    0,
+    147,
+    1024
+   ],
+   "comps": 1,
+   "touches_edge": true
+  },
+  "b2_orta/branchA": {
+   "box": [
+    470,
+    21,
+    256,
+    429
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/branchB": {
+   "box": [
+    842,
+    18,
+    157,
+    440
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/fern": {
+   "box": [
+    1044,
+    106,
+    447,
+    362
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/shrooms3": {
+   "box": [
+    436,
+    505,
+    292,
+    225
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/shroom1": {
+   "box": [
+    842,
+    513,
+    180,
+    216
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/grass": {
+   "box": [
+    1131,
+    569,
+    293,
+    159
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/mound": {
+   "box": [
+    413,
+    788,
+    413,
+    206
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/root": {
+   "box": [
+    838,
+    788,
+    372,
+    195
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "b2_orta/leaves": {
+   "box": [
+    1220,
+    821,
+    267,
+    157
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/roof_back": {
+   "box": [
+    27,
+    36,
+    1484,
+    430
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/door": {
+   "box": [
+    32,
+    579,
+    289,
+    318
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/side": {
+   "box": [
+    336,
+    453,
+    146,
+    477
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/witch": {
+   "box": [
+    497,
+    449,
+    360,
+    522
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/card": {
+   "box": [
+    854,
+    538,
+    198,
+    437
+   ],
+   "comps": 1,
+   "touches_edge": false
+  },
+  "bn1_bonus/rider": {
+   "box": [
+    1052,
+    392,
+    472,
+    564
+   ],
+   "comps": 1,
+   "touches_edge": false
+  }
+ },
+ "missing": [],
+ "bg": {
+  "s1_semboller": [
+   130.0,
+   131.0,
+   132.0
+  ],
+  "s2_ozel": [
+   130.0,
+   130.0,
+   130.0
+  ],
+  "f1_fenerler": [
+   130.0,
+   129.0,
+   129.0
+  ],
+  "fx1_efekt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "t1_logo": [
+   127.0,
+   126.0,
+   126.0
+  ],
+  "s3_parcalar": [
+   130.0,
+   129.0,
+   129.0
+  ],
+  "h1_kulube": [
+   130.0,
+   129.0,
+   129.0
+  ],
+  "h2_bacak": [
+   131.0,
+   132.0,
+   134.0
+  ],
+  "b2_orta": [
+   122.0,
+   121.0,
+   122.0
+  ],
+  "bn1_bonus": [
+   128.0,
+   127.0,
+   127.0
+  ]
+ }
+}

@@ -1,0 +1,323 @@
+{
+ "not": "written by tools/ui-gorsel.py from art/parcalar.json; design px of the 1280x720 scene",
+ "fener": [
+  {
+   "skullCentre": [
+    154,
+    216
+   ],
+   "origin": [
+    74,
+    90.2
+   ]
+  },
+  {
+   "skullCentre": [
+    83,
+    345
+   ],
+   "origin": [
+    3,
+    219.2
+   ]
+  },
+  {
+   "skullCentre": [
+    141,
+    475
+   ],
+   "origin": [
+    61,
+    349.2
+   ]
+  },
+  {
+   "skullCentre": [
+    1126,
+    150
+   ],
+   "origin": [
+    1046,
+    24.2
+   ]
+  },
+  {
+   "skullCentre": [
+    1197,
+    292
+   ],
+   "origin": [
+    1117,
+    166.2
+   ]
+  },
+  {
+   "skullCentre": [
+    1139,
+    440
+   ],
+   "origin": [
+    1059,
+    314.2
+   ]
+  }
+ ],
+ "sahne": [
+  {
+   "name": "trunkL",
+   "tex": "sahne/trunkA",
+   "size": [
+    118,
+    565
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -648.0,
+   "y": 400.4,
+   "z": 1,
+   "rot": 0.0
+  },
+  {
+   "name": "trunkR",
+   "tex": "sahne/trunkB",
+   "size": [
+    84,
+    585
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 622.0,
+   "y": 399.9,
+   "z": 1,
+   "sx": -1,
+   "rot": 0.0
+  },
+  {
+   "name": "moundR",
+   "tex": "sahne/mound",
+   "size": [
+    170,
+    85
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 596.0,
+   "y": 290.2,
+   "z": 4,
+   "sx": -1,
+   "rot": 0.0
+  },
+  {
+   "name": "moundL",
+   "tex": "sahne/mound",
+   "size": [
+    150,
+    75
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -490.0,
+   "y": 252.2,
+   "z": 6,
+   "rot": 0.0
+  },
+  {
+   "name": "leavesL",
+   "tex": "sahne/leaves",
+   "size": [
+    96,
+    56
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -580.0,
+   "y": 279.6,
+   "z": 6,
+   "rot": 0.0
+  },
+  {
+   "name": "grassR",
+   "tex": "sahne/grass",
+   "size": [
+    120,
+    65
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 556.0,
+   "y": 323.9,
+   "z": 6,
+   "rot": 0.0
+  },
+  {
+   "name": "branchL",
+   "tex": "sahne/branchA",
+   "size": [
+    120,
+    201
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -618.0,
+   "y": -146.1,
+   "z": 30,
+   "rot": 0.0
+  },
+  {
+   "name": "branchR",
+   "tex": "sahne/branchB",
+   "size": [
+    84,
+    235
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 622.0,
+   "y": -124.4,
+   "z": 30,
+   "rot": 0.0
+  },
+  {
+   "name": "fernL",
+   "tex": "sahne/fern",
+   "size": [
+    220,
+    178
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -580.0,
+   "y": 381.8,
+   "z": 31,
+   "rot": 0.0
+  },
+  {
+   "name": "fernR",
+   "tex": "sahne/fern",
+   "size": [
+    200,
+    162
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 596.0,
+   "y": 386.0,
+   "z": 31,
+   "sx": -1,
+   "rot": 0.0
+  },
+  {
+   "name": "rootR",
+   "tex": "sahne/root",
+   "size": [
+    150,
+    79
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 584.0,
+   "y": 356.4,
+   "z": 31,
+   "rot": 0.0
+  },
+  {
+   "name": "shroomsL",
+   "tex": "sahne/shrooms3",
+   "size": [
+    104,
+    80
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": -544.0,
+   "y": 361.9,
+   "z": 32,
+   "rot": 0.0
+  },
+  {
+   "name": "shroomR",
+   "tex": "sahne/shroom1",
+   "size": [
+    60,
+    72
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "x": 460.0,
+   "y": 356.0,
+   "z": 32,
+   "rot": 0.0
+  }
+ ],
+ "board": {
+  "x": 390,
+  "y": 92,
+  "cell": 100,
+  "cols": 5,
+  "rows": 5,
+  "floor": "#15101a",
+  "painted_floor": [
+   17,
+   12,
+   22
+  ],
+  "floorRect": [
+   350,
+   66,
+   580,
+   548
+  ],
+  "opening": [
+   369,
+   92,
+   524,
+   504
+  ],
+  "note": "the frame opening is transparent; draw the flat floor colour over floorRect (it reaches under the logs, roof and sill, whose inner edges are irregular), then the symbols, then the frame. opening = the area actually free of frame pixels"
+ },
+ "dormer": {
+  "cx": 640.0,
+  "cy": 40.5,
+  "r": 28.2,
+  "note": "inside of the round dormer window: eyes when idle, total multiplier when lit (the painted digits may overflow the ring)"
+ },
+ "logo": {
+  "dosya": "logo.webp",
+  "size": [
+   640,
+   304
+  ],
+  "yer16x9": [
+   20,
+   14,
+   256
+  ],
+  "note": "x, y, width in design px (20% of 1280)"
+ }
+}

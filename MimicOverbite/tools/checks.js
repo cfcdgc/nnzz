@@ -229,9 +229,10 @@ const GRUPLAR = {
     yeni({ force: { base: ID.kurus }, defaultBetLevel: 0.1 * S }); await ac(); await spin();
     const beklenen = '$' + (kb.payoutMultiplier / 1000).toFixed(3);
     t('sub-cent win shown with every decimal the RGS pays (' + beklenen + ')', await metin('bar-win-value'), beklenen);
-    // the balance too (26 Nov chief's rule, Glowfin lesson): 1000 - 0.10 + a sub-cent win shows every decimal, never cut to 2
-    const bakiye = (await durum()).balance, bBek = require(path.join(GAME, 'rgs', 'money.js')).format(bakiye, 'USD');
-    t('sub-cent balance shown in full (' + bBek + ')', [await metin('bar-balance-value'), /\.\d{3,}$/.test(bBek)], [bBek, true]);
+    // the balance is NOT (ui-core 0.2.6, Engine Support 30 Nov 2026 replaces the 26 Nov rule): balance and bet in the currency's
+    // own decimals, cut toward zero: 1000 - 0.10 + a sub-cent win reads 2 decimals and never more than the RGS balance
+    const bakiye = (await durum()).balance, bBek = '$' + (Math.floor(bakiye / 10000) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    t('sub-cent balance shown in 2 decimals, cut (' + bBek + ', RGS ' + bakiye / S + ')', [await metin('bar-balance-value'), await metin('bar-bet-value'), bakiye % 10000 !== 0], [bBek, '$0.10', true]);
     hataYok();
   },
 
@@ -496,14 +497,54 @@ const GRUPLAR = {
     hataYok();
   },
 
+  // social mode (stake.us, Engine Support issue 30 Nov): every text the player can meet uses the approved words
+  // (tools/sosyal-tara.js): the game's own texts, then every DOM text + aria/alt/title in each screen, a bonus round's
+  // cards and the replay window; XGC shows GC, never "$". Hits are written to qa/checks/sosyal-tarama.json.
   async social() {
-    yeni({ force: { base: ID.kazanc } }); await ac({ social: 'true' });
-    await spin(); await tikla('bar-buy');
-    const ad = await metinler('buy-item-name');
-    t('social mode: the game\'s social names are used and the shell finds no restricted word in the game\'s texts', [ad[0], await J(`${K}.test.uyarilar`)], ['Extra Bait', []]);
+    const ST = require('./sosyal-tara.js'), rows = [];
+    const al = async ad => { const r = await J(ST.TOPLA); for (const x of r) rows.push([ad + ':' + x[0], x[1], x[2]]); return r.length; };
+    yeni({ force: { base: ID.kazanc }, currency: 'XGC' }); await ac({ social: 'true', currency: 'XGC' });
+    const oy = await J(ST.OYUN_METIN), oyHit = ST.tara(oy);
+    t('social: the game\'s own texts (' + oy.length + ': modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase', oyHit, []);
+    // kit 0.2.6: the shell's own scan (whole page, every kit screen opened once with live data, both dictionaries, the game object)
+    const r = await J('Kabuk.sosyalTara()');
+    ok('social scan (Kabuk.sosyalTara): clean, no "$" in XGC', r.temiz === true, { bulunan: r.bulunan.slice(0, 12), dolar: r.dolar.slice(0, 6), taranan: r.taranan, not: r.not });
+    t('social: no warning from the shell (restricted words in any game text)', await J(`${K}.test.uyarilar`), []);
+    await al('bar'); await spin(); await al('spin');
+    const bal = await metin('bar-balance-value'), betv = await metin('bar-bet-value');
+    ok('social XGC: balance and play amount in GC, no "$"', /GC/.test(bal + betv) && !/\$/.test(bal + betv), [bal, betv]);
+    await p.eval(`${K}.eylem('buy')`); await kadar(`${K}.ui.isOpen('buy')`, 3000); await al('buy');
+    const ad = await metinler('buy-item-name'), ids = await J(`[...document.querySelectorAll('[data-ui="buy-item"]')].map(e => e.dataset.id)`);
+    t('social: the game\'s social mode names are used (Extra Bait)', ad[0], 'Extra Bait');
+    for (const id of ids) { await p.eval(`${K}.eylem('buyAsk', { id: '${id}' })`); if (await kadar(`${K}.ui.isOpen('confirm')`, 3000)) await al('confirm-' + id); await p.eval(`${K}.eylem('confirmCancel')`); await sleep(60); }
+    await p.eval(`${K}.ui.closeAll()`);
+    for (const [e, ekran] of [['rules', 'rules'], ['menu', 'settings'], ['auto', 'auto'], ['betPick', 'bet']]) {
+      await p.eval(`${K}.eylem('${e}')`); await kadar(`${K}.ui.isOpen('${ekran}')`, 3000);
+      if (ekran === 'rules') for (const tab of await J(`[...document.querySelectorAll('[data-ui="rules-tab"]')].map((x, i) => i)`)) { await p.eval(`(document.querySelectorAll('[data-ui="rules-tab"]')[${tab}] || {}).click && document.querySelectorAll('[data-ui="rules-tab"]')[${tab}].click()`); await sleep(80); await al('rules-tab' + tab); }
+      await al(ekran); await p.eval(`${K}.ui.closeAll()`); await sleep(60);
+    }
+    // a bonus round: the bonus intro and total cards are held open and read
+    mock.ayar({ force: { base: ID.bonus } }); await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+    if (await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 40000)) { await al('bonusintro'); await p.eval(`${K}.eylem('continue', { of: 'bonusintro' })`); }
+    const toplam = await kadar(`${K}.durum().bekleyen === 'bonustotal'`, 120000); if (toplam) await al('bonustotal');
+    ok('social: a bonus round showed its intro and total cards (read for the scan)', toplam);
+    await p.eval('window.__tut = false'); await bosta(120000);
+    hataYok();
+    // the replay window in social mode (an ante round)
+    yeni({ currency: 'XGC' }); await ac({ replay: 'true', social: 'true', game: AYAR.slug, version: '1', mode: 'ante', event: 1, amount: S, currency: 'XGC', sessionID: null });
+    await al('replay');
+    await tikla('replay-start'); await kadar(`${K}.durum().rounds === 1 && ${K}.ui.isOpen('replay')`, 30000); await al('replay-end');
+    // control: the same scan in the normal (USD) mode does find the ordinary words (bet, buy, pays...) on the bar, menu and rules
+    yeni(); await ac(); await p.eval(`${K}.eylem('buy')`); await sleep(200); const kont = await J(ST.TOPLA); await p.eval(`${K}.ui.closeAll(); ${K}.eylem('rules')`); await sleep(300); const kont2 = kont.concat(await J(ST.TOPLA)), kontHit = ST.tara(kont2.filter(r => r[2]));
+    ok('social scan control: in the normal mode the same scan finds restricted words (' + kontHit.length + ', e.g. ' + [...new Set(kontHit.map(h => h[1]))].slice(0, 5).join(', ') + ')', kontHit.length > 0);
+    await p.eval(`${K}.ui.closeAll()`);
+    const vis = ST.tara(rows.filter(r => r[2])), gizli = ST.tara(rows.filter(r => !r[2]));
+    fs.mkdirSync(path.join(QA, 'checks'), { recursive: true });
+    fs.writeFileSync(path.join(QA, 'checks', 'sosyal-tarama.json'), JSON.stringify({ tarih: new Date().toISOString(), oyunMetni: oy.length, ekranMetni: rows.length, gorunur: rows.filter(r => r[2]).length, oyunHit: oyHit, gorunurHit: vis, gizliHit: gizli }, null, 1));
+    t('social: every visible text in bar, spin, buy menu, ' + ids.length + ' confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (' + rows.filter(r => r[2]).length + ' texts) has no restricted phrase', vis.slice(0, 12), []);
+    ok('social: no restricted phrase in hidden DOM texts either', gizli.length === 0, gizli.slice(0, 8));
     hataYok();
   },
-
   async buyuk() {
     const b = kitap('base', ID.buyuk);
     // hizli=0 here: in fast mode the shell's own card waits take no time, so the card would open and close in one frame

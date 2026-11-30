@@ -1,0 +1,10 @@
+{
+ "track": "hidden",
+ "source": "derived",
+ "from": "music_bonus.mp3",
+ "how": "ffmpeg: -3 semitones (asetrate 0.8409, so 132 -> 111 bpm), lowpass 4.2 kHz, low shelf +3 dB, two short echoes; no API call",
+ "bpm": 111,
+ "beats": 4,
+ "maxLoop": 38,
+ "made": "2026-11-26"
+}

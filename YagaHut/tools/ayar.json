@@ -1,0 +1,11 @@
+{
+  "ad": "Bonelegs",
+  "slug": "bonelegs",
+  "surum": "1.1.0",
+  "marka": "aw",
+  "port": 8620,
+  "pakete": [
+    "assets/ui",
+    "assets/sym"
+  ]
+}

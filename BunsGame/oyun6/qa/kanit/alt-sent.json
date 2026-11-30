@@ -1,0 +1,36 @@
+{
+ "kazanc": {
+  "id": 21,
+  "rgs": 0.045,
+  "bar": "$0.045",
+  "bakiye": "$999.945",
+  "bakiyeRgs": 999.945
+ },
+ "buyuk": {
+  "id": 9994,
+  "rgs": 2.925,
+  "kart": "$2.925",
+  "bakiyeRgs": 1002.825,
+  "bakiye": "$1,002.825"
+ },
+ "bonus": {
+  "id": 10000000,
+  "rgs": 3.065,
+  "kart": "$3.065",
+  "bakiyeKartta": "$999.90",
+  "bakiyeRgs": 1002.965,
+  "bakiye": "$1,002.965"
+ },
+ "replay": {
+  "id": 21,
+  "bakiye": "$0.00",
+  "satirlar": [
+   "ModeBase game",
+   "Base Bet$0.10",
+   "Cost Multiplier1×",
+   "Total Bet Cost$0.10",
+   "Payout Multiplier0.45×",
+   "Total Win$0.045"
+  ]
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "ids": {
+  "kazanc": 5,
+  "bonus": 10000000
+ },
+ "basta": {
+  "context": "running",
+  "manifest": true,
+  "music": {
+   "want": "base",
+   "playing": null,
+   "decoded": []
+  },
+  "ambience": "amb_shop",
+  "muted": false
+ },
+ "kazancTuru": true,
+ "bonusTuru": true,
+ "son": {
+  "context": "running",
+  "muted": false,
+  "music": {
+   "want": "base",
+   "playing": "base",
+   "decoded": [
+    "base",
+    "bonus"
+   ]
+  },
+  "ambience": "amb_shop",
+  "volume": {
+   "sfx": 0.8,
+   "music": 0.7
+  }
+ },
+ "olay": 74,
+ "calan": [
+  "ui_spin",
+  "spin_start",
+  "lens_slide",
+  "tag_flip",
+  "reel_stop",
+  "land_letter",
+  "land_cash",
+  "land_eye",
+  "land_ring",
+  "land_wild",
+  "scatter_land_1",
+  "scatter_land_2",
+  "scatter_land_3",
+  "anticipation",
+  "anticipation_end",
+  "win_small",
+  "win_mid",
+  "win_big",
+  "win_cash",
+  "tag_big",
+  "mult_snap",
+  "mult_stamp_1",
+  "mult_stamp_2",
+  "mult_stamp_3",
+  "mult_stamp_4",
+  "iou_stick",
+  "iou_pay",
+  "count_tick",
+  "count_end",
+  "ogre_hmm",
+  "ogre_smug",
+  "ogre_sigh",
+  "ogre_gasp",
+  "ogre_greed",
+  "ogre_pain",
+  "ogre_sob",
+  "finger_tap",
+  "shutter_down",
+  "shutter_up",
+  "padlock",
+  "bonus_enter",
+  "bonus_exit",
+  "sig_iou",
+  "total_receipt",
+  "amb_shop",
+  "amb_rain"
+ ],
+ "hazir": 170,
+ "yuklenemeyen": [],
+ "sayfaHatasi": [],
+ "sorun": []
+}

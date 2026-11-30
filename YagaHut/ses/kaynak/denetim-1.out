@@ -1,0 +1,27 @@
+[sira] AW18-ses-denetim: waiting for a free slot (0 s)
+[sira] AW18-ses-denetim: waiting for a free slot (30 s)
+[sira] AW18-ses-denetim: running
+SES DENETIMI  ses: SARI   olay 65, dosya 362, kirmizi 0, sari 21, mp3 2414 KB, webm 1965 KB
+  [SARI   ] spin_start: çekimlerin vuruş sayısı farklı: 3/1/3/2 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] reel_stop / reel_stop_4.webm: seviye -20.1 dB, rol hedefi -16 (-4.1 dB)
+  [SARI   ] reel_stop / reel_stop_4.mp3: seviye -20.4 dB, rol hedefi -16 (-4.4 dB)
+  [SARI   ] reel_stop: çekimler arası seviye farkı 3.9 dB
+  [SARI   ] scatter_land_1: çekim süreleri çok farklı: 0.17 - 0.61 sn (aynı olay gibi durmayabilir)
+  [SARI   ] scatter_land_1: çekimlerin vuruş sayısı farklı: 1/2/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] scatter_land_3 / scatter_land_3_3.webm: seviye -19.5 dB, rol hedefi -15 (-4.5 dB)
+  [SARI   ] scatter_land_3 / scatter_land_3_3.mp3: seviye -19.2 dB, rol hedefi -15 (-4.2 dB)
+  [SARI   ] skull_ignite_big / skull_ignite_big_3.webm: vuruş dosyanın 94. ms'sinde
+  [SARI   ] skull_ignite_big / skull_ignite_big_3.mp3: vuruş dosyanın 94. ms'sinde
+  [SARI   ] skull_ignite_big: çekimler arası seviye farkı 3.5 dB
+  [SARI   ] sym_win_h3 / sym_win_h3_3.webm: seviye -17.0 dB, rol hedefi -13 (-4.0 dB)
+  [SARI   ] sym_win_h3: çekimler arası seviye farkı 4.0 dB
+  [SARI   ] mult_fly: mult_fly ve mult_fly_2 çok benzer (benzerlik 0.959)
+  [SARI   ] mult_add: çekimler arası seviye farkı 3.1 dB
+  [SARI   ] count_loop / count_loop.webm: seviye -23.1 dB, rol hedefi -17 (-6.1 dB)
+  [SARI   ] count_loop / count_loop.mp3: seviye -22.2 dB, rol hedefi -17 (-5.2 dB)
+  [SARI   ] hut_idle_creak: çekimlerin vuruş sayısı farklı: 3/4/5/2/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] hut_stand: çekimlerin vuruş sayısı farklı: 5/4/6 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] hut_turn: çekimlerin vuruş sayısı farklı: 2/5/5 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] ambience / ambience.mp3: seviye -28.3 dB, rol hedefi -24 (-4.3 dB)
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

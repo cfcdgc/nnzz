@@ -1,0 +1,1116 @@
+{
+ "meta": {
+  "note": "Bonelegs (AW18) game sound pack. World: a Slavic fairy-tale forest at night, dark but funny: a creaking log hut on chicken legs, hen clucks and a wordless witch cackle, a flying iron mortar, skull lanterns that catch fire, a ground-shaking STOMP. UI sounds are NOT here (the brand ui_* set comes from kits/asteraworks-ui/ses). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = one prompt per take, s = seconds, n = takes.",
+  "note2": "Prompt rules (kits/ses/README section 7): the object is described, never 'deep / dull / muffled / low / boom / dark' (comes back as sub rumble), never 'coin / clink / metal' (hiss above 8 kHz), never 'soft / gentle / quiet' (comes back faint). Tight roles (reel, land, multiplier) are cut to the hit by the master, so their prompts start with the loudest part.",
+  "pack": "bonelegs",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no music, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     300,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   },
+   "tavuk": {
+    "cap": 1,
+    "fade": 0.06
+   },
+   "karga": {
+    "cap": 1,
+    "fade": 0.1
+   }
+  },
+  "note3": "26 Nov (second agent): the prompt of every rejected take slot rewritten (loud and close, a sustained part after the hit, no bare single hit); run_win_4 / run_win_5 renamed run_win_four / run_win_five (their raw and output names were also take 4 / 5 of run_win, so the files overwrote each other).",
+  "note4": "26 Nov round 3: slots rejected twice rewritten again (brighter objects: clapperboard, temple block, rattling glass panes instead of singing glass, crackle instead of sizzle); reel_stop n 7 and scatter_land_* n 4 give spare candidates; fs_spin_tick n 3 (slot 4 came back faint twice).",
+  "note5": "26 Nov round 4: ember_trail and count_tick (fast series, one call per cell / digit) get db -18 and peaky: true; raw takes restored from ham/ret: ember_trail__1.mp3 -> ember_trail.mp3, ember_trail_3__2.mp3 -> ember_trail_2.mp3, count_tick__2.mp3 -> count_tick.mp3, count_tick_2__2.mp3 -> count_tick_2.mp3, count_tick__1.mp3 -> count_tick_3.mp3 (slot names no longer match the prompt index for these). count_tick centroid limit 5.6 kHz.",
+  "note6": "26 Nov round 5: scatter_land_1 (the first, quietest of the three scatter steps) gets db -18 and peaky: true; raw takes restored from ham/ret: scatter_land_1_4__2.mp3 -> scatter_land_1_4.mp3 (round 4, 5.2 dB short at -15), scatter_land_1_2__1.mp3 -> scatter_land_1_2.mp3 (round 1, 5.5 dB short at -15). Slots 1, 2 and 4 were rejected 3-4 times with changed prompts."
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "An old log cabin crouching: one short loud creak of thick timber starting at once, then a small puff of air from a chimney.",
+    "A heavy wooden door hinge creaks once, short and firm, starting at once, and a hen gives one short cluck right after.",
+    "Thick wooden beams groan once under a sudden weight, a short woody creak starting at once, then a dusty puff.",
+    "A big wooden rocking chair creaks once sharply, starting at once, followed by one quick hen 'bok'."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 7,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "t": [
+    "A wooden cutting board slapped flat onto a kitchen table, loud and close: a firm woody clap with a short table rattle.",
+    "A wooden stool banged down on floorboards, loud and close: a firm woody knock and a short rattle of its legs.",
+    "A wooden crate dropped flat onto a plank floor, loud and close: a firm wooden clap and the planks rattling briefly.",
+    "A thick wooden rolling pin banged on a kitchen table, loud and close: a clear woody knock with a short table rattle.",
+    "A wooden chair knocked over onto a plank floor, loud and close: a firm wooden clap and a short clatter.",
+    "A wooden shutter latch snapped closed, close-up: a crisp woody clack with a short rattle.",
+    "A wooden bench dropped onto a plank floor, loud and close: a solid woody clap with the boards rattling briefly."
+   ]
+  },
+  "sym_land_high": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 3,
+   "body": 0.35,
+   "t": [
+    "A full wooden bucket set down hard on a plank floor, loud and close: a firm woody thunk with a short slosh of water.",
+    "A cast-iron cooking pot set down hard on a wooden table: one solid thunk, a single hit.",
+    "A heavy clay pot set down hard on a wooden shelf, loud and close: a solid knock and a short rattle of the shelf."
+   ]
+  },
+  "scatter_land_1": {
+   "role": "land",
+   "s": 0.8,
+   "n": 4,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "send": 0.3,
+   "t": [
+    "A wooden box with a glass lid set down hard on a table, loud and close: a firm woody knock and the glass lid rattling.",
+    "A bone dropped into a glass jar, loud and close: a firm knock and a short glassy rattle with a breathy hiss.",
+    "A heavy bone ring dropped on a wooden sill: one firm thud and a short glass chime.",
+    "A wooden window frame knocked once, loud and close: a firm woody knock and the old glass pane buzzing briefly."
+   ],
+   "peaky": true,
+   "db": -18
+  },
+  "scatter_land_2": {
+   "role": "land",
+   "s": 0.8,
+   "n": 4,
+   "p": 2,
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.34,
+   "t": [
+    "A bone struck on a large glass bottle, loud and close: a firm knock, then a bright glass tone ringing on for half a second.",
+    "A bone knocked hard on a glass window pane, close-up: a strong knock, the pane rattling and a bright glassy shimmer with a breathy whisper.",
+    "A wooden cabinet with glass jars inside knocked hard, close-up: a strong woody knock, the jars rattling and chiming together.",
+    "A tray of glass bottles set down hard on a wooden table, close-up: a strong knock and the bottles chiming and rattling."
+   ]
+  },
+  "scatter_land_3": {
+   "role": "land",
+   "s": 0.8,
+   "n": 4,
+   "p": 2,
+   "cap": 1,
+   "body": 0.8,
+   "send": 0.4,
+   "t": [
+    "A very hard knock of bone on a round window frame: one big thud, then a high bright glass chime swelling up with an eerie breathy hiss.",
+    "A big glass-paned door slammed, close-up: a big woody knock, the glass panes rattling and chiming, and a ghostly breathy whoosh.",
+    "A crate of glass jars dropped on a wooden floor without breaking, close-up: a big knock, the jars chiming and rattling, then a rising breathy whoosh.",
+    "A heavy bone knocked on a glass lantern, close-up: a big knock, a rattling glassy shimmer rising in pitch and an eerie breath."
+   ]
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "db": -17,
+   "cap": 1,
+   "t": [
+    "Dry bones rattling fast in a wooden bowl without pause, with a male choir humming one sustained tense note underneath."
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A handful of dry bones dropped into a wooden bowl: one loud clatter starting at once that settles quickly.",
+    "A wooden box full of dry bones shaken once and slammed down, loud and close: a rattling clatter ending in a firm knock.",
+    "Dry bones thrown onto a wooden board: one sharp clatter starting at once and stopping."
+   ]
+  },
+  "mortar_land": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "body": 0.6,
+   "send": 0.25,
+   "t": [
+    "A heavy cast-iron cauldron dropped onto a wooden floor: one firm iron clang with a woody thud, then a short ember sizzle.",
+    "A big iron mortar set down hard on thick planks: one solid iron bong with a wooden thump and a brief crackle of hot coals.",
+    "A heavy iron pot landing on a wooden stage: one hard iron knock with a plank thud, then a short hiss of embers."
+   ]
+  },
+  "mortar_flight": {
+   "role": "reel",
+   "s": 0.8,
+   "n": 4,
+   "p": 2,
+   "cap": 2,
+   "t": [
+    "A heavy iron pot swung fast past the microphone: one quick strong airy whoosh starting at once, with a wooden pestle rattling inside it.",
+    "A burning log thrown fast past the microphone: one quick fiery whoosh starting at once with crackling sparks.",
+    "A big wooden club swung hard through the air: one fast strong whoosh starting at once, then a short wooden rattle.",
+    "A heavy sled sliding fast past on wooden planks: one quick rushing whoosh starting at once with a rattle of wood on iron."
+   ]
+  },
+  "ember_trail": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 5,
+   "gap": 0.03,
+   "series": {
+    "step": 2,
+    "max": 5,
+    "reset": 0.45
+   },
+   "character": {
+    "centroid": [
+     300,
+     8000
+    ],
+    "maxHigh": 0.55,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A burning log cracking open, close-up: one short burst of crackling embers with a woody pop.",
+    "A glowing coal dropped onto a wooden plank, close-up: a quick crackle and a woody tap.",
+    "A torch swept quickly past the microphone: a short fiery whoosh with a crackle of sparks.",
+    "A handful of dry twigs thrown on a fire, close-up: a short burst of crackles and a small flame puff."
+   ],
+   "peaky": true,
+   "db": -18
+  },
+  "wall_burst": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "body": 0.5,
+   "send": 0.25,
+   "t": [
+    "A thick dry log snapped in two: one loud wooden crack with splinters, a single hit.",
+    "A log cabin wall beam cracking under a blow, close-up: a loud woody crack and the logs knocking against each other.",
+    "A heavy dry branch breaking: one clear loud crack, then a few small splinter ticks."
+   ]
+  },
+  "skull_ignite_small": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 3,
+   "body": 0.3,
+   "t": [
+    "A gas torch lit with a whoosh, loud and close: a short breathy flame puff that keeps burning for half a second.",
+    "A torch wrapped in rags catching fire, close-up: a short flame whoosh with a woody crackle.",
+    "A torch wick catching fire: one small breathy flame puff, then one dry bone tick."
+   ]
+  },
+  "skull_ignite_mid": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 3,
+   "body": 0.5,
+   "t": [
+    "A big oil lamp flaring up, close-up: a full flame whoosh that swells and burns on with a steady crackle for half a second.",
+    "Oil poured on hot coals, loud and close: a big flame whoosh that roars on for a moment with crackles.",
+    "A campfire flaring when a cup of spirit is thrown on it: one strong flame burst with crackle."
+   ]
+  },
+  "skull_ignite_big": {
+   "role": "multiplier",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "body": 0.8,
+   "send": 0.36,
+   "t": [
+    "A big bonfire bursting up with a roar for one second, then two dry bone clacks like teeth snapping shut.",
+    "A furnace door thrown open: a roaring rush of flame starting at once that swells and settles, with a dry bone rattle at the end.",
+    "A huge torch igniting with a roaring whoosh of fire for one second, ending with one hard wooden jaw clack."
+   ]
+  },
+  "skull_step_up": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 4,
+   "p": 2,
+   "cap": 3,
+   "body": 0.4,
+   "series": {
+    "step": 1,
+    "max": 9,
+    "reset": 0.6
+   },
+   "t": [
+    "Bellows blown once into glowing coals: one short rising flare of flame.",
+    "A fire fanned hard once: the flames leap up with one short rising roar and crackle.",
+    "A splash of oil on a burning torch: one short flare that rises quickly.",
+    "A blacksmith forge puffed once: one short rising whoosh of fire with sparks."
+   ]
+  },
+  "skull_fizzle": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "character": {
+    "centroid": [
+     250,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A campfire smothered with a shovel of earth, close-up: a hiss, a sputter and a few crackles dying away.",
+    "A burning torch pushed into wet sand: one short hiss and a few sad crackles.",
+    "A flame smothered by a wet cloth: one 'pshhh' starting at once, then a tiny pop."
+   ]
+  },
+  "lantern_out": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "db": -18,
+   "character": {
+    "centroid": [
+     250,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A big candle flame blown out with one strong breath: one short 'pfft' and a wisp of smoke.",
+    "A candle flame blown out with a sharp breath, close: a short breathy puff and a small crackle of the wick.",
+    "A torch dunked into a bucket of water, close: a short loud hiss that fades at once."
+   ]
+  },
+  "stomp": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 5,
+   "p": 2,
+   "cap": 1,
+   "body": 1.0,
+   "send": 0.4,
+   "duck": [
+    0.5,
+    0.7
+   ],
+   "t": [
+    "A giant chicken foot slamming onto a wooden porch, close-up: a loud wooden slam, the planks rattling and clattering, pebbles bouncing.",
+    "A heavy tree trunk dropped upright on forest ground: one massive thud with dirt spraying and twigs snapping.",
+    "A sledgehammer slammed onto a wooden stage covered in sand: one hard thud, the planks rattle and the sand hisses.",
+    "A huge wooden mallet slamming onto a wooden stage, close-up: a loud woody slam, the stage boards clattering and gravel scattering.",
+    "A heavy sandbag dropped from a height onto wooden boards and gravel: one thick slam with debris scattering and a feather flutter."
+   ]
+  },
+  "stomp_land": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "t": [
+    "A branding iron stamped hard onto a wooden disc: one firm stamp thud with a quick sizzle.",
+    "A heavy wooden seal stamped onto a charred board: one solid stamp, a single hit.",
+    "A hot branding iron slammed onto a wooden board, loud and close: a firm wooden thud with a sharp sizzle hissing on."
+   ]
+  },
+  "run_win": {
+   "role": "win",
+   "s": 0.6,
+   "n": 5,
+   "p": 2,
+   "cap": 3,
+   "gap": 0.05,
+   "tonal": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 10,
+    "reset": 0.9
+   },
+   "t": [
+    "One note struck hard on a wooden marimba, close-up and loud, a bright clear woody tone ringing for half a second with a crackle of sparks.",
+    "One bar of a bone xylophone struck once, a clear woody note with a small flick of flame.",
+    "One bright note on a wooden xylophone struck hard, close-up, clear and ringing, with a spark crackle.",
+    "One plucked note on a balalaika string, loud and close, bright and ringing, with a tiny flame flick.",
+    "One plucked note on a wooden zither string with a tiny burst of sparks."
+   ]
+  },
+  "run_win_four": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "tonal": true,
+   "body": 0.4,
+   "t": [
+    "Two quick rising notes on a wooden marimba with a short flare of flame on the second note.",
+    "Two quick rising notes on a bone xylophone, clear and woody, with a crackle of sparks.",
+    "Two quick rising plucked notes on a wooden zither with a short fiery whoosh."
+   ]
+  },
+  "run_win_five": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "tonal": true,
+   "body": 0.55,
+   "t": [
+    "Three quick rising notes on a wooden marimba ending on a strong high note, with a whoosh of flame.",
+    "A quick rising three-note flourish on a bone xylophone with a burst of sparks on the last note.",
+    "Three quick rising plucked notes on a wooden zither with one frame drum hit on the last note and a flare of fire."
+   ]
+  },
+  "cross_win": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "tonal": true,
+   "body": 0.45,
+   "t": [
+    "Two wooden marimba notes struck together as a chord, full and clear, with a short crackle of sparks.",
+    "Two bone xylophone bars struck at the same time, a bright woody chord with a quick flare.",
+    "Two zither strings plucked together as a chord with one small frame drum tap."
+   ]
+  },
+  "sym_win_h1": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "character": {
+    "centroid": [
+     300,
+     7000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   },
+   "t": [
+    "An angry cat hissing once, short and sharp, starting at once.",
+    "A cat giving one short spitting hiss followed by a short growl.",
+    "A cat yowling 'mrrow' once and then one quick hiss."
+   ]
+  },
+  "sym_win_h2": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A big wooden nesting doll twisted open, close-up: a woody creak, a hollow wooden pop and a small doll knocking inside.",
+    "A big wooden nesting doll unscrewed with a creaky wooden twist, a hollow pop and a wooden rattle, loud and close.",
+    "Wooden nesting dolls tumbling out of a bigger doll onto a wooden table, a hollow wooden rattle and clatter, loud and close, ending with one knock."
+   ]
+  },
+  "sym_win_h3": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "tonal": true,
+   "character": {
+    "centroid": [
+     250,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6
+   },
+   "t": [
+    "An eggshell cracking open with a small crunch, then one bright glassy chime ringing out.",
+    "A warm bronze bell tone ringing for a second with eggshell crunching under it, loud and close.",
+    "One crunch of eggshell, then a rising shimmer of small chimes."
+   ]
+  },
+  "sym_win_h4": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.35,
+   "t": [
+    "A big iron pot of thick stew bubbling hard and boiling over onto the fire with a short hiss.",
+    "Thick soup in a cauldron: three big gloopy bubbles bursting, then a splash and a sizzle.",
+    "A cauldron bubbling up fast with big thick bubbles, then one foamy overflow hiss."
+   ]
+  },
+  "sym_win_h5": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "One loud angry goose honk, starting at once.",
+    "A big goose honking loudly twice, close-up, a full nasal honk.",
+    "Two quick loud goose honks."
+   ]
+  },
+  "mult_fly": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 4,
+   "p": 2,
+   "cap": 4,
+   "gap": 0.05,
+   "body": 0.2,
+   "t": [
+    "A burning torch swung quickly past the microphone: one short fiery whoosh starting at once.",
+    "A flaming arrow flying past: one quick whoosh of fire starting at once with a crackle.",
+    "A ball of burning rags thrown past the microphone: one short roaring whoosh starting at once.",
+    "A fire stick spun once through the air: one quick flame whoosh starting at once."
+   ]
+  },
+  "mult_add": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 4,
+   "p": 2,
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0.5,
+   "series": {
+    "step": 1,
+    "max": 6,
+    "reset": 0.9
+   },
+   "t": [
+    "A burst of flame puffing out of a small wooden window, loud and close: a full whoomp of fire that crackles on for half a second.",
+    "A torch thrust into a pot of oil, loud and close: a quick roaring flare that swells and crackles.",
+    "A small wooden barrel bursting into flames, loud and close: a punchy flame whump with crackles.",
+    "A torch thrown hard onto a wooden floor, loud and close: a firm knock and a burst of flame crackling."
+   ]
+  },
+  "mult_slam": {
+   "role": "multiplier",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 1.2,
+   "send": 0.4,
+   "duck": [
+    1.0,
+    0.6
+   ],
+   "t": [
+    "A column of fire roaring down with a loud whoosh and a hard wooden slam on the hit, close-up, crackling for a second.",
+    "A blast of fire slamming down onto a wooden floor: one heavy impact starting at once, then embers scattering.",
+    "A huge war drum struck once with a roaring whoosh of flame right on the hit, then crackling."
+   ]
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "t": [
+    "A small wooden rattle shaken once, close-up: a short bright woody rattle.",
+    "A handful of wooden beads poured once onto a wooden tray, close-up: a short bright clatter.",
+    "A short string of wooden beads dropped onto a wooden tray, close-up: a quick bright clatter."
+   ],
+   "peaky": true,
+   "db": -18,
+   "character": {
+    "centroid": [
+     200,
+     5600
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   }
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "db": -17,
+   "cap": 1,
+   "t": [
+    "Small bones and wooden chips pouring steadily into a wooden bowl: a continuous even dry rattle."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36,
+   "t": [
+    "A wooden chest lid slammed shut once with a short rattle of bones inside.",
+    "A wooden chest lid slammed shut hard, loud and close, with bones and wooden chips rattling inside for half a second.",
+    "A handful of bones and wooden chips dumped into a wooden bowl, ending with one firm knock."
+   ]
+  },
+  "fs_spin_tick": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "db": -18,
+   "t": [
+    "A hanging wooden sign flipped over once: one clear wooden clack, a single hit.",
+    "A wooden counting bead slid along a rod and stopping: one woody clack, a single hit.",
+    "A wooden peg knocked into a tally board once: one short firm knock, a single hit.",
+    "A wooden tally board flipped and knocked against a post, loud and close: one clear wooden clack with a short rattle."
+   ]
+  },
+  "hut_idle_creak": {
+   "role": "reel",
+   "s": 0.8,
+   "n": 5,
+   "p": 2,
+   "cap": 1,
+   "db": -24,
+   "cool": 3,
+   "turbo": false,
+   "send": 0.2,
+   "t": [
+    "An old log cabin wall creaking once as it settles: one slow woody groan starting at once.",
+    "A wooden floorboard creaking once under a slow step, starting at once.",
+    "A thick old log beam creaking slowly under weight, close: a long woody groan of the beam.",
+    "An old wooden shutter hinge creaking slowly once, starting at once.",
+    "An old wooden chair creaking once as weight shifts on it, starting at once."
+   ]
+  },
+  "hut_cluck": {
+   "role": "voice",
+   "group": "tavuk",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cool": 1.2,
+   "turbo": false,
+   "t": [
+    "A happy hen clucking three times quickly, 'bok-bok-bok'.",
+    "A hen giving two pleased clucks and a short trill.",
+    "A big hen clucking proudly, four quick clucks."
+   ]
+  },
+  "hut_squawk": {
+   "role": "voice",
+   "group": "tavuk",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cool": 1.0,
+   "t": [
+    "A startled chicken giving one loud short squawk.",
+    "A surprised hen squawking once and flapping its wings briefly.",
+    "A chicken letting out one sharp alarmed 'bwak'."
+   ]
+  },
+  "hut_nervous": {
+   "role": "voice",
+   "group": "tavuk",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "cool": 2,
+   "t": [
+    "A nervous hen clucking fast and anxiously without pause, short worried clucks.",
+    "A worried chicken making quick uneasy murmuring clucks, getting faster.",
+    "A startled hen giving three quick nervous clucks and a little shaky squawk, short."
+   ]
+  },
+  "hut_snore": {
+   "role": "voice",
+   "group": "tavuk",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "db": -20,
+   "cool": 4,
+   "turbo": false,
+   "t": [
+    "A sleeping hen purring a slow sleepy coo, one breath in and one breath out.",
+    "A sleepy chicken snoring: one slow whistling breath in and a cooing breath out."
+   ]
+  },
+  "witch_cackle": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cool": 2,
+   "t": [
+    "An old woman's short wicked cackle, three or four raspy 'heh-heh-heh' laughs, no words.",
+    "An old witch laughing with a short gleeful high cackle, no words.",
+    "An old woman's short cracked chuckle rising into a cackle, no words."
+   ]
+  },
+  "witch_grumble": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cool": 3,
+   "turbo": false,
+   "t": [
+    "An old woman's short annoyed grumble, one 'hmph', no words.",
+    "An old woman's short disappointed groan and a tongue click, no words.",
+    "An old woman's sharp scolding 'tsk tsk' and a short nasal huff, no words."
+   ]
+  },
+  "crow_caw": {
+   "role": "voice",
+   "group": "karga",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "db": -21,
+   "cool": 8,
+   "turbo": false,
+   "send": 0.3,
+   "t": [
+    "A crow cawing twice, clear and harsh.",
+    "A single raven croak, hoarse and short.",
+    "A crow cawing three times quickly."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 1.8,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "One big bronze bell struck at once, loud and clear, ringing on while a wordless female choir swells up with dry bone rattles.",
+    "A heavy gong hit with a frame drum, starting at once, then an eerie rising wordless choir and a short witch cackle."
+   ]
+  },
+  "hut_stand": {
+   "role": "reel",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "send": 0.2,
+   "t": [
+    "A big old wooden cabin lifting off the ground: one long loud creak of straining timber starting at once, with planks rattling.",
+    "Heavy wooden beams stretching under a great weight: one long rising woody groan starting at once.",
+    "An old wooden ship hull creaking loudly as it rises on a wave: one long strained creak starting at once."
+   ]
+  },
+  "hut_turn": {
+   "role": "reel",
+   "s": 1.6,
+   "n": 4,
+   "p": 3,
+   "cap": 1,
+   "send": 0.2,
+   "t": [
+    "Four heavy clawed footsteps on wooden planks, loud and close, each step a woody thud with claws scratching the wood and the boards creaking.",
+    "A big hen walking four steps across a wooden porch, loud and close: clawed feet scraping and knocking on planks, one hen cluck.",
+    "A giant hen stomping four steps around on a wooden porch, loud and close: heavy woody footfalls, claws clicking on the planks, a creak and a cluck.",
+    "Four heavy steps on a creaking wooden floor, loud and close, each step a knock of wood with a scrape of claws, the whole log house creaking."
+   ]
+  },
+  "hut_sit": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "body": 0.8,
+   "send": 0.3,
+   "t": [
+    "A big wooden hut dropping down onto the ground: one heavy woody slam starting at once, with rattling planks and a dust puff.",
+    "A heavy wooden crate dropped onto packed earth: one big thud starting at once and a rattle of loose boards.",
+    "A loaded wooden cart dropping onto its axle: one heavy wooden crash starting at once, then a short creak."
+   ]
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.8,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.0,
+    0.55
+   ],
+   "t": [
+    "One gong hit starting at once, ringing for a second, with an old witch's short raspy chuckle over it, no words.",
+    "A bronze gong struck loudly at once, ringing for a second, with a short raspy old woman's cackle on top, no words."
+   ]
+  },
+  "bonus_sig_ride": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.55
+   ],
+   "t": [
+    "Three fast fiery whooshes passing one after another, each ending in an iron clang, then a burst of crackling fire."
+   ]
+  },
+  "bonus_sig_turn": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.55
+   ],
+   "t": [
+    "A fast wild folk fiddle flourish with hand claps and a tambourine, two seconds, loud and clear, ending on one big drum hit."
+   ]
+  },
+  "bonus_sig_scorch": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.55
+   ],
+   "t": [
+    "A line of fire racing fast across dry wood with a roaring crackle and a searing hiss, ending in one heavy thud."
+   ]
+  },
+  "bonus_sig_rider": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A horse galloping up fast, one loud horse neigh, then one big church bell toll with a ghostly wordless choir."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 1.8,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.0,
+    0.6
+   ],
+   "t": [
+    "One closing gong hit starting at once with a wordless choir sighing downward and a gust of wind.",
+    "A frame drum hit starting at once, then a falling wordless choir note and torches being snuffed out."
+   ]
+  },
+  "retrigger": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "character": {
+    "centroid": [
+     250,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6
+   },
+   "t": [
+    "Three rising notes on a wooden marimba, quick, warm and clear, each note louder than the last.",
+    "Three rising notes on a wooden marimba doubled by small bells, quick and bright.",
+    "Three church-like bell notes rising step by step, quick, with a warm ring."
+   ]
+  },
+  "egg_lay": {
+   "role": "voice",
+   "group": "tavuk",
+   "s": 1.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A hen's loud proud cluck 'ba-GAWK', then one hollow pop.",
+    "A chicken straining with rising clucks, then one loud squawk and a cork-like pop.",
+    "A big hen clucking twice, then a loud triumphant squawk and one thud of an egg on straw."
+   ]
+  },
+  "egg_crack": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "body": 0.5,
+   "character": {
+    "centroid": [
+     250,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A big eggshell cracking open with crunchy shell pieces, then a bright shimmering chime rising.",
+    "A big eggshell cracking open slowly with crunching pieces, then a warm glowing bell tone ringing out, loud and close.",
+    "An eggshell crunching apart piece by piece, ending with one bright ringing chime."
+   ]
+  },
+  "mystery_open": {
+   "role": "reel",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "send": 0.25,
+   "t": [
+    "A heavy iron oven door creaking open on rusty hinges, starting at once, with fire crackling inside.",
+    "A thick iron stove door pulled open with a loud squeal of hinges, starting at once, and a roar of flames behind it.",
+    "A heavy furnace hatch swinging open with a long rusty creak, starting at once, then a clunk."
+   ]
+  },
+  "mystery_blank": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "t": [
+    "The door of a cold iron stove bumped shut, close-up: a dry puff of ash and a short tinny rattle.",
+    "An empty wooden box lid dropped shut: one hollow knock and a puff of dust.",
+    "An empty wooden box shaken once, close-up: a hollow woody rattle and a short puff of dust."
+   ]
+  },
+  "mystery_reveal": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A wooden oven door swinging open with a creak, then a warm rising wordless choir note with a bronze bell, loud and clear.",
+    "A wooden oven door creaking open, then a bright rising bell shimmer ending on one frame drum hit, loud and clear."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A Slavic folk choir shouting one wordless triumphant chord over two pounding drum hits, a short victory sting.",
+    "Two big frame drum hits and a wordless male choir shout 'hah', with a bright fiddle stab, a short victory sting."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.8,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.45
+   ],
+   "t": [
+    "A bigger victory sting: a wordless mixed choir rising through three chords over a rolling drum, ending on a big hit with bells.",
+    "A triumphant wordless choir rising through three chords with ringing church bells and a fiddle over pounding drums, loud and clear, ending on a big chord."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.0,
+    0.4
+   ],
+   "t": [
+    "A huge epic victory sting: thunderous drums, a full wordless choir climbing to a blazing final chord, bells ringing and a roar of flame."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    5.0,
+    0.35
+   ],
+   "t": [
+    "The biggest victory fanfare: massive war drums, a giant wordless choir and tolling bells building for three seconds to an enormous final chord with an explosion of fire."
+   ]
+  },
+  "ambience": {
+   "role": "ambience",
+   "s": 14.0,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "t": [
+    "A birch forest at night: steady light wind through leaves, an owl hooting far away now and then, a small campfire crackling nearby."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental Slavic folk-tale theme at 92 BPM in a minor key, 4/4: plucked gusli and balalaika playing a sly, creeping melody, a hurdy-gurdy drone, low male voices humming without words, a slow frame drum on the beat. Mysterious and darkly humorous, calm, steady level from the first bar to the last, no intro, no outro, no fade, no vocals with words.",
+   "ms": 40000,
+   "bpm": 92,
+   "beats": 4,
+   "maxLoop": 38
+  },
+  "bonus": {
+   "t": "Instrumental fast Slavic folk dance at 132 BPM in a minor key, 4/4: stomping drums on every beat, a wild fiddle melody, balalaika strumming, hand claps and a hurdy-gurdy drone. Fiery, driving and mischievous, steady level from the first bar to the last, no intro, no outro, no fade, no vocals with words.",
+   "ms": 34000,
+   "bpm": 132,
+   "beats": 4,
+   "maxLoop": 32
+  },
+  "hidden": {
+   "alias": "bonus"
+  }
+ }
+}

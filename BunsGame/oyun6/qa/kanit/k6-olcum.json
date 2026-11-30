@@ -1,0 +1,74 @@
+{
+ "BG6 bosta": {
+  "tahta_yuk": 69.0,
+  "tahta_gen": 46.8,
+  "sembol_kaplama_pct": 49,
+  "hucre_kaplama_25alti": "0/20",
+  "koyu_V10_pct": 5.7,
+  "canli_pct": 53.5,
+  "en_buyuk_ton_pay": 32,
+  "zemin_ayrinti_orani": 0.67,
+  "zemin_V": 69.1,
+  "tahta_V": 45.7
+ },
+ "Paperclip Deal with the Devil": {
+  "tahta_yuk": 79.7,
+  "tahta_gen": 45.8,
+  "sembol_kaplama_pct": 52,
+  "hucre_kaplama_25alti": "0/25",
+  "koyu_V10_pct": 19.6,
+  "canli_pct": 18.9,
+  "en_buyuk_ton_pay": 48,
+  "zemin_ayrinti_orani": 0.76,
+  "zemin_V": 40.6,
+  "tahta_V": 32.3
+ },
+ "Uppercut King Coin": {
+  "tahta_yuk": 78.9,
+  "tahta_gen": 41.4,
+  "sembol_kaplama_pct": 49,
+  "hucre_kaplama_25alti": "0/25",
+  "koyu_V10_pct": 13.4,
+  "canli_pct": 23.6,
+  "en_buyuk_ton_pay": 46,
+  "zemin_ayrinti_orani": 0.49,
+  "zemin_V": 62.1,
+  "tahta_V": 34.2
+ },
+ "BG6 buyuk kazanc": {
+  "tahta_yuk": 69.0,
+  "tahta_gen": 46.8,
+  "sembol_kaplama_pct": 57,
+  "hucre_kaplama_25alti": "1/20",
+  "koyu_V10_pct": 11.0,
+  "canli_pct": 17.1,
+  "en_buyuk_ton_pay": 92,
+  "zemin_ayrinti_orani": 0.5,
+  "zemin_V": 32.8,
+  "tahta_V": 56.3
+ },
+ "Uppercut King Coin spin": {
+  "tahta_yuk": 78.9,
+  "tahta_gen": 41.4,
+  "sembol_kaplama_pct": 42,
+  "hucre_kaplama_25alti": "0/25",
+  "koyu_V10_pct": 15.6,
+  "canli_pct": 23.1,
+  "en_buyuk_ton_pay": 42,
+  "zemin_ayrinti_orani": 0.55,
+  "zemin_V": 61.9,
+  "tahta_V": 31.0
+ },
+ "Uppercut Vampire 1000": {
+  "tahta_yuk": 74.4,
+  "tahta_gen": 49.8,
+  "sembol_kaplama_pct": 45,
+  "hucre_kaplama_25alti": "4/25",
+  "koyu_V10_pct": 2.8,
+  "canli_pct": 13.0,
+  "en_buyuk_ton_pay": 36,
+  "zemin_ayrinti_orani": 0.42,
+  "zemin_V": 45.9,
+  "tahta_V": 45.4
+ }
+}

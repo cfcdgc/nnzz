@@ -2,123 +2,46 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-28T06:17:45.727Z",
-  "sure": 119,
+  "tarih": "2026-11-30T15:44:12.676Z",
+  "sure": 23,
   "tam": false,
   "gruplar": [
-   "kart",
-   "bet"
+   "social"
   ],
-  "sayi": 27,
-  "kalan": 15,
+  "sayi": 8,
+  "kalan": 0,
   "hiz": 6
  },
- "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.396,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
- },
- "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "social: social: the game's own texts (47: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+  "note": "[]"
  },
- "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":1.002,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.415,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
- },
- "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "social: social XGC: balance and play amount in GC, no \"$\"": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+  "note": "[\"1,000.36 GC\",\"1.00 GC\"]"
  },
- "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":37120,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
- },
- "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "social: social: the game's social mode names are used (Extra Bait)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":129404,\"ornek\":[]}"
+  "note": "Extra Bait"
  },
- "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.423,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
- },
- "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "social: social: a bonus round showed its intro and total cards (read for the scan)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+  "note": ""
  },
- "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.437,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
- },
- "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
-  "pass": true,
-  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
- },
- "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":38520,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.542,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
- },
- "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
-  "pass": true,
-  "note": "{\"onde\":0,\"n\":175430,\"ornek\":[]}"
- },
- "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":1,\"acik\":0.9993,\"onde\":0.00013,\"ornek\":[[258,761,172,120],[252,805,64,21]]},\"ust\":{\"n\":6409,\"oran\":0.418,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
- },
- "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
-  "pass": true,
-  "note": "{\"onde\":0.00008,\"n\":38289,\"ornek\":[[320,762,147,80],[324,768,141,80],[252,770,145,104]]}"
- },
- "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.431,\"acik\":0.0015,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
- },
- "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
-  "pass": true,
-  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
- },
- "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
-  "pass": false,
-  "note": "{\"alt\":{\"n\":15600,\"oran\":1,\"acik\":1,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.536,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
- },
- "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
-  "pass": true,
-  "note": "{\"onde\":0,\"n\":55365,\"ornek\":[]}"
- },
- "kart: no page error": {
+ "social: no page error": {
   "pass": true,
   "note": "0 errors"
  },
- "bet: the feature menu has switches (ante, the one-spin buy, Mystery)": {
+ "social: social scan control: in the normal mode the same scan finds restricted words (38, e.g. buy, bet, paytable, pay, pays)": {
   "pass": true,
-  "note": "[\"ante\",\"crown\",\"mystery\"]"
+  "note": ""
  },
- "bet: ante (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$1.00\",\"ante\",\"$1.00\",\"$1.00\",[\"ante:1000000\"],null,\"$1.00\"],\"expected\":[\"$1.00\",\"ante\",\"$3.00\",\"$3.00\",[\"ante:1000000\"],null,\"$1.00\"]}"
- },
- "bet: crown (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$1.00\",\"crown\",\"$1.00\",\"$1.00\",[\"crown:1000000\"],null,\"$1.00\"],\"expected\":[\"$1.00\",\"crown\",\"$100.00\",\"$100.00\",[\"crown:1000000\"],null,\"$1.00\"]}"
- },
- "bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$1.00\",\"mystery\",\"$1.00\",\"$1.00\",[\"mystery:1000000\"],null,\"$1.00\"],\"expected\":[\"$1.00\",\"mystery\",\"$300.00\",\"$300.00\",[\"mystery:1000000\"],null,\"$1.00\"]}"
- },
- "bet: ante (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$0.20\",\"ante\",\"$0.20\",\"$0.20\",[\"ante:200000\"],null,\"$0.20\"],\"expected\":[\"$0.20\",\"ante\",\"$0.60\",\"$0.60\",[\"ante:200000\"],null,\"$0.20\"]}"
- },
- "bet: crown (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$0.20\",\"crown\",\"$0.20\",\"$0.20\",[\"crown:200000\"],null,\"$0.20\"],\"expected\":[\"$0.20\",\"crown\",\"$20.00\",\"$20.00\",[\"crown:200000\"],null,\"$0.20\"]}"
- },
- "bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
-  "pass": false,
-  "note": "{\"got\":[\"$0.20\",\"mystery\",\"$0.20\",\"$0.20\",[\"mystery:200000\"],null,\"$0.20\"],\"expected\":[\"$0.20\",\"mystery\",\"$60.00\",\"$60.00\",[\"mystery:200000\"],null,\"$0.20\"]}"
- },
- "bet: no page error": {
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1649 texts) has no restricted phrase": {
   "pass": true,
-  "note": "0 errors"
+  "note": "[]"
+ },
+ "social: social: no restricted phrase in hidden DOM texts either": {
+  "pass": true,
+  "note": "[]"
  }
 }

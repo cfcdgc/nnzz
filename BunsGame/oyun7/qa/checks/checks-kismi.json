@@ -2,25 +2,75 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-11-28T07:06:06.509Z",
-  "sure": 6,
+  "tarih": "2026-11-30T15:43:18.295Z",
+  "sure": 28,
   "tam": false,
   "gruplar": [
-   "dokun"
+   "sosyal",
+   "social",
+   "altsent"
   ],
-  "sayi": 3,
+  "sayi": 15,
   "kalan": 0,
   "hiz": 6
  },
- "dokun: a tap on the beetle plays its tap reaction (dokun), whatever DOM element lies over the canvas": {
+ "sosyal: social Mystery Ride: the bonus card names the hidden Golden Mile": {
   "pass": true,
-  "note": "{\"hedef\":\"CANVAS.sahne-tuval\",\"dokun\":1,\"maskot\":[\"bosta_0\",\"dokun_0\",\"bosta_0\"]}"
+  "note": "true"
  },
- "dokun: a tap away from the beetle does nothing": {
+ "sosyal: social mode: no restricted phrase in any text a player can read (714 texts: game object 66, screens 648)": {
   "pass": true,
-  "note": "1"
+  "note": "[]"
  },
- "dokun: no page error": {
+ "sosyal: social mode (XGC): no \"$\" on any screen, the balance ends in GC": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode: the shell has no warning": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social mode: names shown and the shell finds no restricted word in the game's texts": {
+  "pass": true,
+  "note": "[\"Fast Lane\",[]]"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "altsent: bet 0.10, 0.45x: bar win and the sign show every decimal the RGS pays": {
+  "pass": true,
+  "note": "[\"$0.045\",\"0.045\",999945000]"
+ },
+ "altsent: the bar BALANCE (999.945 -> $999.945, every RGS decimal, kit 0.2.5) and the bet ($0.10)": {
+  "pass": true,
+  "note": "[\"$999.945\",\"$0.10\"]"
+ },
+ "altsent: sub-cent BIG win: the card opens": {
+  "pass": true,
+  "note": ""
+ },
+ "altsent: the big-win card ends on the full sub-cent amount ($3.375)": {
+  "pass": true,
+  "note": "$3.375"
+ },
+ "altsent: big-win round: every sound played is in a pack; the card's count end (kit sayimBitti) plays the game's count_end": {
+  "pass": true,
+  "note": "{\"yok\":[],\"count_end\":2}"
+ },
+ "altsent: after the card: bar win, sign and BALANCE in full, balance = RGS": {
+  "pass": true,
+  "note": "[\"$3.375\",\"3.375\",\"$1,003.275\",1003275000]"
+ },
+ "altsent: replay at 0.10: card bet and win rows, bar win after the round, all in full": {
+  "pass": true,
+  "note": "[\"$0.10\",\"$0.045\",\"$0.045\",\"$0.045\"]"
+ },
+ "altsent: no page error": {
   "pass": true,
   "note": "0 errors"
  }

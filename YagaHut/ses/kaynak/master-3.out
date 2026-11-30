@@ -1,0 +1,134 @@
+[sira] AW18-ses-master: waiting for a free slot (0 s)
+[sira] AW18-ses-master: waiting for a free slot (30 s)
+[sira] AW18-ses-master: waiting for a free slot (60 s)
+[sira] AW18-ses-master: waiting for a free slot (90 s)
+[sira] AW18-ses-master: waiting for a free slot (120 s)
+[sira] AW18-ses-master: waiting for a free slot (150 s)
+[sira] AW18-ses-master: waiting for a free slot (180 s)
+[sira] AW18-ses-master: waiting for a free slot (210 s)
+[sira] AW18-ses-master: waiting for a free slot (240 s)
+[sira] AW18-ses-master: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop.mp3            REJECTED: too faint after the low cut (needs +26 dB)
+reel_stop_2.mp3          REJECTED: off brand: 84% of the energy under 150 Hz (limit 75%)
+reel_stop                 0.27  1  -17.3 -16.0  -2.95   -0.8   0.0   1.0  limited 0.8 dB
+reel_stop_2               0.32  1  -19.1 -16.0  -2.30    5.5   3.8  25.7  limited 6.0 dB; 3.1 dB under the goal (peak bound)
+reel_stop_5.mp3          REJECTED: too faint after the low cut (needs +23 dB)
+sym_land_high             0.30  1  -16.2 -15.0  -2.14   -2.9   0.1  35.6  30 ms before the hit cut
+sym_land_high_2           0.20  1  -17.9 -15.0  -2.19   14.8   4.0  76.7  end click dropped; limited 6.0 dB; 2.8 dB under the goal (peak bound)
+sym_land_high_3           0.21  1  -16.8 -15.0  -2.13   14.8   5.9   3.0  limited 6.0 dB; 1.7 dB under the goal (peak bound)
+scatter_land_1.mp3       REJECTED: too faint (peak -37 dBFS)
+scatter_land_1_2.mp3     REJECTED: off brand: a pure tone (99% of the energy at one frequency; limit 90%)
+scatter_land_1            0.43  1  -19.0 -15.0  -2.53    3.9   8.6  47.4  46 ms before the hit cut; limited 6.0 dB; 3.4 dB under the goal (peak bound)
+scatter_land_2            0.42  1  -15.5 -15.0  -3.63   17.0   0.0   0.0  limited 0.6 dB
+scatter_land_2_2.mp3     REJECTED: off brand: a pure tone (90% of the energy at one frequency; limit 90%)
+scatter_land_2_3.mp3     REJECTED: off brand: 86% of the energy under 150 Hz (limit 75%)
+scatter_land_3            0.36  1  -18.3 -15.0  -2.71    4.6  66.9  12.4  limited 6.0 dB; 3.1 dB under the goal (peak bound)
+scatter_land_3_2.mp3     REJECTED: too faint after the low cut (needs +24 dB)
+scatter_land_3_3.mp3     REJECTED: too faint after the low cut (needs +21 dB)
+anticipation_end          0.58  1  -17.7 -15.0  -2.28    2.6   0.1   0.1  limited 6.0 dB; 1.2 dB under the goal (peak bound)
+anticipation_end_2        0.40  1  -15.9 -15.0  -2.95   11.8   5.5   1.5  36 ms before the hit cut; limited 2.7 dB
+anticipation_end_3        0.34  1  -18.3 -15.0  -2.27    3.4   0.2   0.4  limited 6.0 dB; 2.4 dB under the goal (peak bound)
+ember_trail.mp3          REJECTED: off brand: centroid 10598 Hz outside 300-8000 Hz
+ember_trail_2.mp3        REJECTED: off brand: centroid 8283 Hz outside 300-8000 Hz
+ember_trail_3.mp3        REJECTED: too peaky: 3.6 dB under the level even after 6 dB of limiting (a spike with no body)
+ember_trail_4.mp3        REJECTED: off brand: centroid 9487 Hz outside 300-8000 Hz
+wall_burst                0.24  1  -17.6 -15.0  -2.68    3.0  20.3   3.6  28 ms before the hit cut; limited 6.0 dB; 0.6 dB under the goal (peak bound)
+wall_burst_2.mp3         REJECTED: off brand: centroid 6246 Hz outside 100-3600 Hz
+wall_burst_2              0.52  1  -17.1 -15.0  -2.25    1.4   1.2   1.5  39 ms before the hit cut; limited 6.0 dB; 0.6 dB under the goal (peak bound)
+skull_ignite_small        0.69  2  -13.0 -13.0  -2.38   -5.2  13.2  21.3  
+skull_ignite_small_2.mp3 REJECTED: off brand: centroid 5674 Hz outside 120-5000 Hz
+skull_ignite_small_2      0.52  2  -14.6 -13.0  -2.39    1.8  23.6  38.5  end click dropped; limited 4.0 dB; 1.2 dB under the goal (peak bound)
+skull_ignite_mid.mp3     REJECTED: too peaky: 7.1 dB under the level even after 4 dB of limiting (a spike with no body)
+skull_ignite_mid          0.58  2  -13.2 -13.0  -2.56   -3.2  16.1  12.1  end click dropped
+skull_ignite_mid_2        0.69  2  -13.4 -13.0  -2.43    0.1  24.4  29.9  limited 0.8 dB
+skull_fizzle.mp3         REJECTED: off brand: centroid 249 Hz outside 250-8000 Hz
+skull_fizzle              0.26  1  -15.8 -15.0  -2.62   -2.3  15.6  12.2  296 ms before the hit cut
+skull_fizzle_2            0.65  1  -15.1 -15.0  -5.82   -5.3   0.0   0.0  
+lantern_out               0.32  1  -18.4 -18.0  -7.28   -0.9  11.3  37.7  
+lantern_out_2             0.21  1  -19.2 -18.0  -5.68    1.8   1.2  11.8  
+lantern_out_3             0.46  1  -19.6 -18.0  -7.97   -6.7   0.0   8.2  
+stomp.mp3                REJECTED: too faint after the low cut (needs +29 dB)
+stomp                     0.32  1  -14.4 -13.0  -2.03    0.9   1.5   6.9  end click dropped; limited 4.0 dB; 1.1 dB under the goal (peak bound)
+stomp_2                   0.26  1  -16.3 -13.0  -2.07    1.6  47.9  16.8  65 ms before the hit cut; limited 4.0 dB; 2.5 dB under the goal (peak bound)
+stomp_4.mp3              REJECTED: too faint after the low cut (needs +26 dB)
+stomp_3                   0.34  2  -16.1 -13.0  -2.63    1.1  40.0  13.6  limited 4.0 dB; 2.5 dB under the goal (peak bound)
+stomp_land                0.20  1  -18.3 -15.0  -2.09    3.2   1.4  16.4  limited 6.0 dB; 2.6 dB under the goal (peak bound)
+stomp_land_2              0.20  1  -18.6 -15.0  -2.24    3.7  64.0  26.5  limited 6.0 dB; 3.3 dB under the goal (peak bound)
+stomp_land_3              0.20  1  -16.4 -15.0  -2.27    5.0  73.5  16.8  limited 6.0 dB; 1.2 dB under the goal (peak bound)
+run_win                   0.60  2  -14.7 -13.0  -2.12   20.0   4.1   9.2  body (sub-harmonic 249 Hz + thump) mixed in: 150-300 Hz 0.1% -> 9.4%; limited 4.0 dB; 1.8 dB under the goal (peak bound)
+run_win_2                 0.60  2  -13.0 -13.0  -2.11   18.1   3.7   6.9  limited 2.9 dB
+run_win_3.mp3            REJECTED: too faint (peak -32 dBFS)
+run_win_4.mp3            REJECTED: too faint (peak -38 dBFS)
+run_win_3                 0.60  2  -13.1 -13.0  -2.85    6.5   0.8   7.7  limited 0.8 dB
+run_win_four              0.80  1  -13.0 -13.0  -4.56   -4.9   0.7  12.2  body (sub-harmonic 197 Hz + thump) mixed in: 150-300 Hz 0.6% -> 12.2%
+run_win_four_2            0.52  1  -13.0 -13.0  -3.48   -3.6   0.5   9.8  end click dropped; body (sub-harmonic 196 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.8%
+run_win_four_3            0.72  1  -13.0 -13.0  -5.45   -5.8   0.1  45.8  
+run_win_five              0.47  2  -13.2 -13.0  -2.34   -3.1   1.0   8.7  end click dropped; body (sub-harmonic 265 Hz + thump) mixed in: 150-300 Hz 3.0% -> 8.7%
+run_win_five_2            0.42  2  -13.3 -13.0  -2.15   -4.0   1.0   9.4  end click dropped; body (sub-harmonic 287 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.6%; limited 1.5 dB
+run_win_five_3            0.69  1  -12.9 -13.0  -2.08   -3.5   1.4  10.1  body (sub-harmonic 178 Hz + thump) mixed in: 150-300 Hz 1.1% -> 10.3%
+sym_win_h2.mp3           REJECTED: off brand: centroid 5618 Hz outside 200-4800 Hz
+sym_win_h2                0.59  2  -13.3 -13.0  -2.29   -3.3   8.4   6.9  body (thump) mixed in: 150-300 Hz 0.1% -> 7.8%; limited 0.8 dB
+sym_win_h2_2              0.67  2  -14.8 -13.0  -2.02    0.9   7.4   6.8  body (thump) mixed in: 150-300 Hz 0.0% -> 5.9%; limited 4.0 dB; 1.9 dB under the goal (peak bound)
+sym_win_h3                0.49  2  -16.8 -13.0  -2.18   -0.7   1.3  10.5  end click dropped; body (sub-harmonic 236 Hz + thump) mixed in: 150-300 Hz 0.1% -> 9.5%; limited 4.0 dB; 3.2 dB under the goal (peak bound)
+sym_win_h3_2.mp3         REJECTED: too peaky: 3.5 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_win_h3_2              0.72  2  -17.0 -13.0  -2.63   -0.2   4.0   7.9  body (sub-harmonic 178 Hz + thump) mixed in: 150-300 Hz 0.1% -> 7.4%; limited 4.0 dB; 3.5 dB under the goal (peak bound)
+sym_win_h5                0.37  2  -13.0 -13.0  -3.84   -9.5  11.1   7.8  body (thump) mixed in: 150-300 Hz 0.0% -> 7.4%
+sym_win_h5_2              0.53  2  -13.0 -13.0  -3.50   -8.9   5.0   5.2  body (thump) mixed in: 150-300 Hz 0.8% -> 5.2%
+sym_win_h5_3              0.51  2  -13.0 -13.0  -2.27   -9.5   9.5   7.6  body (thump) mixed in: 150-300 Hz 0.0% -> 7.4%
+mult_add.mp3             REJECTED: too faint after the low cut (needs +21 dB)
+mult_add_2.mp3           REJECTED: sub only: 94% of the energy under 150 Hz (a phone speaker plays nothing)
+mult_add                  0.30  2  -14.8 -13.0  -2.84   -1.0  29.3  29.3  29 ms before the hit cut; limited 3.5 dB
+mult_add_2                0.34  2  -15.1 -13.0  -2.33   -1.4  27.6  23.8  limited 4.0 dB; 0.9 dB under the goal (peak bound)
+mult_slam.mp3            REJECTED: sub only: 99% of the energy under 150 Hz (a phone speaker plays nothing)
+mult_slam                 0.70  2  -12.9 -13.0  -3.75   -6.4  36.2  32.1  
+mult_slam_2               0.90  2  -13.0 -13.0  -4.98   -6.7  53.5  38.4  
+count_tick.mp3           REJECTED: too peaky: 5.0 dB under the level even after 4 dB of limiting (a spike with no body)
+count_tick_2.mp3         REJECTED: too peaky: 7.7 dB under the level even after 4 dB of limiting (a spike with no body)
+count_tick_3.mp3         REJECTED: off brand: centroid 135 Hz outside 200-4800 Hz
+count_end                 0.27  2  -16.4 -13.0  -2.49    0.1   9.5  43.9  limited 4.0 dB; 2.2 dB under the goal (peak bound)
+count_end_2               0.34  2  -16.9 -13.0  -2.00   -0.5   1.9   9.3  limited 4.0 dB; 2.3 dB under the goal (peak bound)
+count_end_3               0.40  2  -14.0 -13.0  -2.27   -3.3   6.8   5.6  body (thump) mixed in: 150-300 Hz 0.1% -> 6.1%; limited 1.5 dB
+fs_spin_tick              0.20  1  -19.9 -18.0  -2.04    6.0   0.2   4.2  limited 6.0 dB; 1.8 dB under the goal (peak bound)
+fs_spin_tick_2            0.32  1  -19.2 -18.0  -9.51   12.2   0.0   0.0  
+fs_spin_tick_3            0.20  1  -19.5 -18.0  -2.01    4.2   3.4  24.1  limited 6.0 dB; 1.0 dB under the goal (peak bound)
+fs_spin_tick_4.mp3       REJECTED: too faint after the low cut (needs +22 dB)
+hut_idle_creak            0.66  1  -24.5 -24.0  -8.53   -1.6   3.4  21.9  
+hut_idle_creak_2          0.61  1  -24.0 -24.0  -6.89   -5.0   0.1  24.7  
+hut_idle_creak_3          0.74  1  -24.5 -24.0  -9.49  -10.5  14.3  35.4  
+hut_idle_creak_4          0.58  1  -24.8 -24.0 -12.27   -5.8   0.2   1.6  
+hut_idle_creak_5          0.40  1  -24.7 -24.0  -5.84   -2.8   0.0   2.7  53 ms before the hit cut
+bonus_trigger             1.74  2  -11.4 -11.0  -2.39    3.0   2.7   5.7  body (thump) mixed in: 150-300 Hz 3.4% -> 5.7%; limited 1.2 dB
+bonus_trigger_2           1.76  1  -11.0 -11.0  -3.51   -3.7   3.0  67.7  ringing at the cut, faded
+hut_turn                  0.90  1  -16.5 -16.0  -2.50    4.5  54.0  35.2  
+hut_turn_2                1.36  1  -18.7 -16.0  -2.20    3.3   0.9   7.9  limited 6.0 dB; 2.1 dB under the goal (peak bound)
+hut_turn_3.mp3           REJECTED: too faint after the low cut (needs +24 dB)
+bonus_card                1.46  2  -12.6 -11.0  -2.38   -3.2   8.2   7.4  body (thump) mixed in: 150-300 Hz 0.1% -> 7.2%; limited 3.0 dB; 1.1 dB under the goal (peak bound)
+bonus_card_2              1.76  1  -11.5 -11.0  -2.07   -5.8   7.9   6.9  body (thump) mixed in: 150-300 Hz 0.1% -> 7.9%; limited 3.0 dB; 0.5 dB under the goal (peak bound)
+bonus_sig_turn            1.53  2  -14.2 -11.0  -2.09   -2.2  19.9   6.0  end click dropped; body (thump) mixed in: 150-300 Hz 0.6% -> 5.4%; limited 3.0 dB; 2.6 dB under the goal (peak bound)
+retrigger                 1.11  2  -12.9 -13.0  -2.03   -4.0   0.5  10.2  body (sub-harmonic 175 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.3%; limited 1.0 dB
+retrigger_2               0.81  1  -13.0 -13.0  -4.16   -2.7   0.9  10.8  body (sub-harmonic 262 Hz + thump) mixed in: 150-300 Hz 0.0% -> 10.7%
+retrigger_3               1.20  1  -13.0 -13.0  -4.01   -2.5   0.2   9.9  ringing at the cut, faded; body (sub-harmonic 293 Hz + thump) mixed in: 150-300 Hz 0.0% -> 9.9%
+egg_crack                 0.69  2  -14.6 -13.0  -2.43   -0.9   9.3   6.7  end click dropped; body (thump) mixed in: 150-300 Hz 0.2% -> 5.0%; limited 4.0 dB; 1.1 dB under the goal (peak bound)
+egg_crack_2               0.71  2  -15.6 -13.0  -2.15   -1.8   8.3   6.8  body (thump) mixed in: 150-300 Hz 1.7% -> 5.1%; limited 4.0 dB; 0.9 dB under the goal (peak bound)
+egg_crack_3               0.61  2  -13.8 -13.0  -2.30   -0.4   6.8   5.5  body (thump) mixed in: 150-300 Hz 0.4% -> 5.1%; limited 4.0 dB; 0.8 dB under the goal (peak bound)
+mystery_blank.mp3        REJECTED: too peaky: 4.2 dB under the level even after 6 dB of limiting (a spike with no body)
+mystery_blank             0.25  1  -15.9 -15.0  -2.61    0.0  26.9  55.6  69 ms before the hit cut; limited 2.2 dB
+mystery_blank_3.mp3      REJECTED: too faint after the low cut (needs +21 dB)
+mystery_reveal.mp3       REJECTED: too peaky: 4.0 dB under the level even after 3 dB of limiting (a spike with no body)
+mystery_reveal            0.91  1  -11.9 -11.0  -2.00    0.1   2.4   6.3  limited 3.0 dB; 0.9 dB under the goal (peak bound)
+bigwin_mega               2.76  2  -11.3 -11.0  -2.29   -7.1   3.2   5.2  body (thump) mixed in: 150-300 Hz 3.7% -> 5.2%
+bigwin_mega_2             2.76  2  -11.4 -11.0  -2.38   -5.4  17.4   5.2  ringing at the cut, faded; body (thump) mixed in: 150-300 Hz 2.6% -> 5.2%
+Traceback (most recent call last):
+  File "C:\Users\cifci\Desktop\fizzlab\studio-kit\kits\ses\araclar\ses-master.py", line 514, in <module>
+    main()
+  File "C:\Users\cifci\Desktop\fizzlab\studio-kit\kits\ses\araclar\ses-master.py", line 507, in main
+    bad = master_sfx(P, raw, out, meta_path, only, '--govde-yok' in a, '--ret-yok' in a)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cifci\Desktop\fizzlab\studio-kit\kits\ses\araclar\ses-master.py", line 335, in master_sfx
+    meta['files'] = {k: meta['files'][k] for k in sorted(meta['files'], key=lambda k: (order.index(meta['files'][k]['event']), meta['files'][k]['take'], k))}
+                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\cifci\Desktop\fizzlab\studio-kit\kits\ses\araclar\ses-master.py", line 335, in <lambda>
+    meta['files'] = {k: meta['files'][k] for k in sorted(meta['files'], key=lambda k: (order.index(meta['files'][k]['event']), meta['files'][k]['take'], k))}
+                                                                                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: 'run_win_4' is not in list

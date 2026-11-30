@@ -1,0 +1,232 @@
+{
+  "checkedAt": "2026-11-30T15:32:52.241Z",
+  "fullVerification": true,
+  "engineSha256": "659615d73de24c99cc90cc08d730d6ea90852ea0aa55c03d472aa15315fe24d9",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 419475,
+      "engineSamples": 2303,
+      "rtp": 96.219999,
+      "hitPct": 38.584304,
+      "maxWin": 10000,
+      "maxWinOneIn": 4727407,
+      "pAtLeast5000xPct": 0.000146,
+      "pAtLeast10000xPct": 0.000021,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 99.692006,
+          "wantPct": 99.6920066
+        },
+        {
+          "key": "turn",
+          "pct": 0.29666,
+          "wantPct": 0.2966607
+        },
+        {
+          "key": "scorch",
+          "pct": 0.011164,
+          "wantPct": 0.01116465
+        },
+        {
+          "key": "rider",
+          "pct": 0.000168,
+          "wantPct": 0.00016807
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "meanWinX": 96.4033,
+          "oneIn": 337.08
+        },
+        "scorch": {
+          "meanWinX": 290.2914,
+          "oneIn": 8956.84
+        },
+        "rider": {
+          "meanWinX": 2016.9547,
+          "oneIn": 594990.17
+        }
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 419058,
+      "engineSamples": 2367,
+      "rtp": 96.22,
+      "hitPct": 38.706625,
+      "maxWin": 10000,
+      "maxWinOneIn": 347274,
+      "pAtLeast5000xPct": 0.001391,
+      "pAtLeast10000xPct": 0.000287,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 98.0354,
+          "wantPct": 98.0354003
+        },
+        {
+          "key": "turn",
+          "pct": 1.818998,
+          "wantPct": 1.81899834
+        },
+        {
+          "key": "scorch",
+          "pct": 0.141216,
+          "wantPct": 0.141216137
+        },
+        {
+          "key": "rider",
+          "pct": 0.004385,
+          "wantPct": 0.00438527006
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "meanWinX": 97.1711,
+          "oneIn": 54.97
+        },
+        "scorch": {
+          "meanWinX": 292.136,
+          "oneIn": 708.13
+        },
+        "rider": {
+          "meanWinX": 2008.2534,
+          "oneIn": 22803.61
+        }
+      },
+      "errors": []
+    },
+    "ride": {
+      "passed": true,
+      "books": 128304,
+      "engineSamples": 315,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 67928,
+      "pAtLeast5000xPct": 0.0286,
+      "pAtLeast10000xPct": 0.001472,
+      "strata": [
+        {
+          "key": "all",
+          "pct": 100,
+          "wantPct": 100
+        }
+      ],
+      "bonuses": {
+        "ride": {
+          "meanWinX": 96.2199,
+          "oneIn": 1
+        }
+      },
+      "errors": []
+    },
+    "turn": {
+      "passed": true,
+      "books": 105899,
+      "engineSamples": 229,
+      "rtp": 96.22,
+      "hitPct": 99.952883,
+      "maxWin": 10000,
+      "maxWinOneIn": 177059,
+      "pAtLeast5000xPct": 0.027718,
+      "pAtLeast10000xPct": 0.000564,
+      "strata": [
+        {
+          "key": "all",
+          "pct": 100,
+          "wantPct": 100
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "meanWinX": 96.2015,
+          "oneIn": 1
+        }
+      },
+      "errors": []
+    },
+    "scorch": {
+      "passed": true,
+      "books": 84895,
+      "engineSamples": 2036,
+      "rtp": 96.219999,
+      "hitPct": 99.990386,
+      "maxWin": 10000,
+      "maxWinOneIn": 539,
+      "pAtLeast5000xPct": 0.527677,
+      "pAtLeast10000xPct": 0.185254,
+      "strata": [
+        {
+          "key": "all",
+          "pct": 100,
+          "wantPct": 100
+        }
+      ],
+      "bonuses": {
+        "scorch": {
+          "meanWinX": 288.6445,
+          "oneIn": 1
+        }
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 129403,
+      "engineSamples": 1274,
+      "rtp": 96.22,
+      "hitPct": 84.623357,
+      "maxWin": 10000,
+      "maxWinOneIn": 1214,
+      "pAtLeast5000xPct": 0.380173,
+      "pAtLeast10000xPct": 0.082338,
+      "strata": [
+        {
+          "key": "none",
+          "pct": 24.999999,
+          "wantPct": 25
+        },
+        {
+          "key": "turn",
+          "pct": 34,
+          "wantPct": 34
+        },
+        {
+          "key": "scorch",
+          "pct": 33,
+          "wantPct": 33
+        },
+        {
+          "key": "rider",
+          "pct": 8,
+          "wantPct": 8
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "meanWinX": 94.8586,
+          "oneIn": 2.94
+        },
+        "scorch": {
+          "meanWinX": 287.2175,
+          "oneIn": 3.03
+        },
+        "rider": {
+          "meanWinX": 2018.001,
+          "oneIn": 12.49
+        }
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

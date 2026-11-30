@@ -1,0 +1,40 @@
+{
+  "modes": [
+    {
+      "name": "base",
+      "cost": 1,
+      "events": "books_base.jsonl.zst",
+      "weights": "lookUpTable_base_0.csv"
+    },
+    {
+      "name": "ante",
+      "cost": 2,
+      "events": "books_ante.jsonl.zst",
+      "weights": "lookUpTable_ante_0.csv"
+    },
+    {
+      "name": "offer",
+      "cost": 100,
+      "events": "books_offer.jsonl.zst",
+      "weights": "lookUpTable_offer_0.csv"
+    },
+    {
+      "name": "iou",
+      "cost": 50,
+      "events": "books_iou.jsonl.zst",
+      "weights": "lookUpTable_iou_0.csv"
+    },
+    {
+      "name": "tag",
+      "cost": 150,
+      "events": "books_tag.jsonl.zst",
+      "weights": "lookUpTable_tag_0.csv"
+    },
+    {
+      "name": "mystery",
+      "cost": 200,
+      "events": "books_mystery.jsonl.zst",
+      "weights": "lookUpTable_mystery_0.csv"
+    }
+  ]
+}

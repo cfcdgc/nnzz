@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
-  A.surum = '0.2.5';
+  A.surum = '0.2.6';
   const MINFS = 9;                 // smallest text on screen, CSS px (Engine review + owner)
   const doc = root.document;
 
@@ -88,17 +88,22 @@
     ui.q = q; ui.qa = qa;
 
     // ---- text, money, icons, painted numbers (the only places they are made) ----
-    const fmt = (v, opt) => M.format(v, o.currency, opt);
+    const fmt = (v, opt) => (opt && opt.cut ? kes(v) : M.format(v, o.currency, opt));
     ui.para = fmt;
-    /* A count's running value (0.2.4, owner 28 Nov: "sayarken çok kuruşlu sayıyor"): exactly the currency's own decimals
-       (USD 2, JPY 0, GC/SC 2), cut toward zero so it never passes the final amount. Done here, not only in money.js, so an
-       older money.js copy in a game cannot bring the 4-digit count back. The count's final value goes through fmt (exact). */
-    const sayimPara = v => {
+    /* kes (0.2.6): the currency's own decimals (USD 2, JPY 0, KWD 3, GC/SC 2), cut toward zero. Used for
+       (a) BALANCE AND BET: balance, bet field, bet picker, feature prices, a mode's per-spin amount, balance after, net position
+           (Engine Support 30 Nov 2026, Bonelegs + Eye Owe You: "balance and bet amount be displayed with 2 decimal places";
+           $123,123.1231 on the balance was flagged). A balance never reads more than it is ($999.9915 -> $999.99).
+       (b) a count's running value (0.2.4, owner 28 Nov: "sayarken çok kuruşlu sayıyor"): it never passes the final amount.
+       WINS (win field, a count's end, round and bonus totals, big-win card, paytable) keep every decimal: fmt(v) / tutar().
+       Done here, not only in money.js, so an older money.js copy in a game cannot bring the long balance back.          */
+    const kes = v => {
       const d = M.meta ? M.meta(o.currency).decimals : 2, k = Math.pow(10, 6 - Math.min(6, Math.max(0, d))), n = Math.trunc(Number(v) || 0);
-      return fmt(n - n % k);
+      return M.format(n - n % k, o.currency);
     };
+    const sayimPara = kes;
     const tutar = (v, exact) => (exact === false ? sayimPara(v) : fmt(v, { win: true }));
-    ui.sayimPara = sayimPara;
+    ui.sayimPara = sayimPara; ui.kesPara = kes;
     // the multiplier line (x1,487.1): never more than 2 decimals, mid-count or not
     const carpan = x => (x ? T('win.x', { x: Number(x).toLocaleString('en-US', { maximumFractionDigits: 2 }) }) : '');
     const deco = e => { const t = skin.sablonlar && skin.sablonlar[e.dataset.ui]; if (t) { const d = h('span', { 'data-ui-deco': true, 'aria-hidden': 'true', html: t }); e.prepend(d); } return e; };
@@ -205,7 +210,7 @@
     S.buy = { modal: true, dismiss: true,
       build: () => sheet('buy', 'ui-panel--wide', [head('buy', 'buy.title', stepper('buy-bet', 'betDown', 'betUp')), el('p', 'buy-sub', { cls: 'ui-small', html: T('buy.sub') }), el('div', 'buy-list')]),
       render(d) {
-        num(q('buy-bet-value'), fmt(d.bet), 'price');
+        num(q('buy-bet-value'), kes(d.bet), 'price');
         q('buy-bet-minus').disabled = !d.canBetDown; q('buy-bet-plus').disabled = !d.canBetUp;
         const list = q('buy-list'), n = d.items.length; list.textContent = '';
         list.dataset.n = n;
@@ -217,7 +222,7 @@
             el('span', 'buy-item-art', null, img(it.art)),
             el('h3', 'buy-item-name', { fit: true, text: it.name }), vol,
             el('p', 'buy-item-desc', { text: it.desc }),
-            num(el('b', 'buy-item-price', { fit: true }), fmt(it.price), 'price'),
+            num(el('b', 'buy-item-price', { fit: true }), kes(it.price), 'price'),
             el('button', 'buy-item-action', { cls: 'ui-btn', act: it.on ? 'featureOff' : it.kind === 'toggle' ? 'featureAsk' : 'buyAsk', data: { id: it.id }, disabled: (lowNow || it.disabled) ? true : undefined }, h('span', { fit: true, html: T(label) }))]));
         }
       } };
@@ -236,7 +241,7 @@
         q('confirm-desc').textContent = d.desc || ''; q('confirm-desc').hidden = !d.desc;
         q('confirm-note').innerHTML = d.sticky ? T('cf.sticky') : ''; q('confirm-note').hidden = !d.sticky;
         q('confirm-price-label').innerHTML = T(d.kind === 'toggle' ? 'cf.perSpin' : 'cf.cost');
-        num(q('confirm-price'), fmt(d.price), 'price'); num(q('confirm-after'), fmt(d.balanceAfter), 'price');
+        num(q('confirm-price'), kes(d.price), 'price'); num(q('confirm-after'), kes(d.balanceAfter), 'price');
         q('confirm-ok').dataset.id = d.id;
       } };
 
@@ -292,7 +297,7 @@
           for (const b of s.blocks || []) {
             if (b.tip === 'metin') sec.append(el('p', 'rules-p', { html: b.html }));
             else if (b.tip === 'odeme') {
-              sec.append(el('p', 'rules-p', { cls: 'ui-small', html: T('rules.paysAt', { bet: fmt(d.bet) }) }));
+              sec.append(el('p', 'rules-p', { cls: 'ui-small', html: T('rules.paysAt', { bet: kes(d.bet) }) }));
               sec.append(el('div', 'rules-pay', null, b.semboller.map(sy => el('div', 'rules-pay-item', null, [
                 el('span', 'rules-pay-img', null, img(sy.gorsel)),
                 el('div', 'rules-pay-rows', null, [el('span', 'rules-pay-name', { fit: true, text: sy.ad })].concat(Object.keys(sy.odemeler).sort((a, c) => parseFloat(c) - parseFloat(a)).map(n =>
@@ -407,7 +412,7 @@
       build: () => sheet('bet', '', [head('bet', 'bet.choose'), el('div', 'bet-grid', { cls: 'ui-grid' })]),
       render(d) {
         const g = q('bet-grid'); g.textContent = '';
-        for (const v of d.levels) g.append(el('button', 'bet-level', { cls: v === d.current ? 'is-on' : '', act: 'betLevel', data: { value: v } }, num(h('span', { 'data-ui-fit': '' }), fmt(v), 'price')));
+        for (const v of d.levels) g.append(el('button', 'bet-level', { cls: v === d.current ? 'is-on' : '', act: 'betLevel', data: { value: v } }, num(h('span', { 'data-ui-fit': '' }), kes(v), 'price')));
       } };
 
     // fatal error card: data { title, text, action }
@@ -435,12 +440,12 @@
       cls('is-bonus', st.bonus); cls('is-spinning', st.spinning); cls('is-auto', st.auto > 0); cls('is-turbo1', st.turbo === 1); cls('is-turbo2', st.turbo === 2);
       cls('is-muted', st.muted); cls('is-feature', st.feature); cls('is-locked', st.locked); cls('is-replay', st.replay); cls('is-social', T.social); cls('has-win', st.win > 0);
       cls('no-buy', f.buy === false); cls('no-turbo', f.turbo === false); cls('no-auto', f.auto === false);
-      num(q('bar-balance-value'), fmt(st.balance), 'bar'); num(q('bar-win-value'), st.win > 0 ? tutar(st.win, st.winExact) : '', 'bar');
+      num(q('bar-balance-value'), kes(st.balance), 'bar'); num(q('bar-win-value'), st.win > 0 ? tutar(st.win, st.winExact) : '', 'bar');
       num(q('bar-total-value'), tutar(st.total || 0, st.totalExact), 'bar');
       /* 0.2.5: while a sticky mode is on (ante, Mystery, a one-spin buy kept on) BET shows what one spin really costs
          (base bet x mode cost = st.feature.cost, the same amount the balance drops by); off: the base bet again */
       const betShown = st.feature && st.feature.cost > 0 ? st.feature.cost : st.bet;
-      const bv = q('bar-bet-value'), bt = fmt(betShown); bv._kisa = kisa(bt); num(bv, bt, 'bar'); q('bar-bet').classList.toggle('is-mode', betShown !== st.bet);
+      const bv = q('bar-bet-value'), bt = kes(betShown); bv._kisa = kisa(bt); num(bv, bt, 'bar'); q('bar-bet').classList.toggle('is-mode', betShown !== st.bet);
       num(q('bar-fs-value'), st.bonus ? String(st.bonus.left) : '', 'bar');
       const busy = st.spinning || st.auto > 0, spin = q('bar-spin');
       setIcon(spin, busy ? 'stop' : 'spin'); spin.dataset.act = busy ? 'stop' : 'spin'; spin.setAttribute('aria-label', T(busy ? 'aria.stop' : 'aria.spin')); spin.disabled = !!st.locked && !busy;
@@ -454,9 +459,9 @@
       const text = ft ? String(ft.name).toUpperCase().split(' ').join('<br>') : T('bar.buy');
       if (lab._h !== text) { lab._h = text; lab.innerHTML = text; }
       buy.dataset.act = ft ? 'featureOff' : 'buy'; buy.classList.toggle('is-on', !!ft); buy.disabled = ft ? !!st.locked : !idle;      // a feature that is on can be switched off any time (one tap), also mid-spin and in autoplay
-      buy.setAttribute('aria-label', ft ? T('aria.featOff', { name: ft.name, cost: fmt(ft.cost || 0) }) : T('aria.buy'));
+      buy.setAttribute('aria-label', ft ? T('aria.featOff', { name: ft.name, cost: kes(ft.cost || 0) }) : T('aria.buy'));
       const j = st.jur, jb = q('jur'); jb.hidden = !j;
-      if (j) { q('jur-rtp').textContent = j.rtp ? T('bar.rtp', { v: j.rtp }) : ''; q('jur-session').textContent = j.session ? T('bar.session', { v: j.session }) : ''; q('jur-net').textContent = j.net !== undefined && j.net !== null ? T('bar.net', { v: fmt(j.net) }) : ''; }
+      if (j) { q('jur-rtp').textContent = j.rtp ? T('bar.rtp', { v: j.rtp }) : ''; q('jur-session').textContent = j.session ? T('bar.session', { v: j.session }) : ''; q('jur-net').textContent = j.net !== undefined && j.net !== null ? T('bar.net', { v: kes(j.net) }) : ''; }
     }
     ui.set = function (patch) { Object.assign(st, patch); renderBar(); fitTexts(q('bar')); return ui; };
 

@@ -1,0 +1,47 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "buns",
+  "tarih": "2026-11-30T15:59:03.147Z",
+  "sure": 81,
+  "tam": false,
+  "gruplar": [
+   "sosyal"
+  ],
+  "sayi": 8,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "sosyal: social copy: the hidden bonus is \"Settled in Full\" and the Mystery line names it": {
+  "pass": true,
+  "note": "Always a bonus: count the tickets that land. 3 I.O.U. Spins (48%), 4 Tag Sale (34%), 5 the hidden Settled in Full (18%)."
+ },
+ "sosyal: kit sweep (Kabuk.sosyalTara): clean in social mode, XGC, no \"$\"": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":483,\"sozluk\":155,\"oyun\":62},\"not\":[]}"
+ },
+ "sosyal: social Mystery round: the bonus card names the hidden bonus \"Settled in Full\"": {
+  "pass": true,
+  "note": "[[\"bonusintro-name\",\"Settled in Full\"],[\"bonusintro-rule\",\"The loupe grows to 2×2. Every appraisal is added to a debt book that never resets; wins through the loupe are multiplied by the whole book.\"],[\"bonusintro-spins-value@aria-label\",\"10\"],[\"bonusintro-spins-label\",\"FREE SPINS\"],[\"bonusintro-go\",\"START\"]]"
+ },
+ "sosyal: kit sweep in XSC too: clean, the balance ends in SC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"bakiye\":\"1,000.00 SC\"}"
+ },
+ "sosyal: social mode: no restricted phrase in any text a player can read (773 texts: game object 62, screens 711)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode (XGC): no \"$\" on any screen, the balance ends in GC": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode: the shell has no warning": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

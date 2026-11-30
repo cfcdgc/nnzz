@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.3.0';
+  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.4.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, fmtX = v => Number(v).toLocaleString('en-US');
@@ -27,8 +27,29 @@
   const aralik = k => { const f = E.T.sizeFrom; return k === f.length - 1 ? f[k] + '+' : (f[k + 1] - 1 > f[k] ? f[k] + '-' + (f[k + 1] - 1) : String(f[k])); };
   const odeme = E.REG.slice().reverse().map(id => ({ ad: AD_SYM[id], gorsel: SYM + RESIM[id] + '.webp', odemeler: Object.fromEntries(E.T.sizeFrom.map((f, k) => [aralik(k), E.T.pay[id][k]])) }));
 
-  function oyunNesnesi(o) {
-    const SO = root.SahneOyun, marka = (root.Arayuz && root.Arayuz.gorunum && root.Arayuz.gorunum.son) || MARKA;
+  // the rules page; social (stake.us, v0.4.0, Engine Support 30 Nov): the same rules in the approved words (no pay / bet /
+  // bought / cost / sale). The kit takes kurallar.social.{how, pay, feat} when social=true; tools/checks.js `social` scans all.
+  function kurallar(so) {
+    const w = (normal, social) => (so ? social : normal);
+    return {
+      how: [{ tip: 'metin', html: 'The board is the mouth of the chest: <b>7 columns and 6 rows</b>. <b>5 or more</b> of the same symbol touching side to side or up and down form a cluster and ' + w('pay', 'win') + '. All the clusters of a drop ' + w('pay', 'win') + ' together, then they are eaten and new symbols fall in (tumble) until no cluster is left. A cluster ' + w('pays', 'wins') + ' its table value times the <b>sum of the teeth</b> above the columns it touches. The <b>Wild</b> joins every cluster it touches and ' + w('pays', 'wins') + ' nothing on its own. Malfunction voids all ' + w('pays', 'wins') + ' and plays.' }],
+      pay: [{ tip: 'odeme', semboller: odeme }],
+      feat: [
+        { tip: 'ozellik', gorsel: BON + 'ladder.webp', ad: 'The Teeth', html: 'Seven teeth hang over the seven columns. Each shows its column\'s multiplier: <b>' + LAD + '</b>. After the clusters of a drop ' + w('are paid', 'have won') + ', the chest bites: every column under a ' + w('paying', 'winning') + ' cluster climbs <b>one rung</b> (a column climbs at most once per drop). A tooth turns gold at ×10 and wears a crown from ×100. In the base game every tooth returns to ×1 before each spin.' },
+        { tip: 'ozellik', gorsel: SYM + 'wild.webp', ad: 'Gold Denture Wild', html: 'The <b>Wild</b> stands for every ' + w('paying', 'winning') + ' symbol in a cluster. It never ' + w('pays', 'wins') + ' on its own and it is not a padlock.' },
+        { tip: 'ozellik', gorsel: SYM + 'bonus.webp', ad: 'Padlocks', html: 'Padlocks land on the opening drop of a spin, one per column at most, and fall with the tumbles. <b>3</b> padlocks start Feeding Time, <b>4</b> start Gold Fillings, <b>5 or more</b> start the hidden Open Wide. In free spins 3 or more padlocks add <b>' + E.T.retrigger + ' spins</b> (' + E.T.maxSpins + ' free spins per bonus at most).' },
+        { tip: 'ozellik', gorsel: BON + 'feeding.webp', ad: 'Feeding Time', html: '<b>' + FS.feed.spins + ' free spins</b>. The teeth start at ×' + FS.feed.start + ' and <b>never reset</b>: every bite of every free spin keeps them climbing one rung.' },
+        { tip: 'ozellik', gorsel: BON + 'fillings.webp', ad: 'Gold Fillings', html: '<b>' + FS.gold.spins + ' free spins</b>. Every tooth starts gold at <b>×' + FS.gold.start + '</b>, the teeth never reset and every bite climbs <b>two rungs</b>.' },
+        { tip: 'ozellik', gorsel: BON + 'openwide.webp', ad: 'Open Wide', html: 'A hidden bonus, ' + w('never for sale', 'never in the feature menu') + ': <b>5 or more padlocks</b> or the Mystery Chest. The jaw opens a <b>7th row</b>. <b>' + FS.open.spins + ' free spins</b>, the teeth start at <b>×' + FS.open.start + '</b>, never reset and climb <b>two rungs</b> per bite. Every retrigger opens the jaw one more row (8 rows at most); the board only grows between spins.' },
+        { tip: 'ozellik', gorsel: BON + 'crown.webp', ad: 'Gold Crown', html: 'One spin. Before it, each of the seven teeth gets a gold crown on its own: ' + tacOran + '. The opening drop always has at least one cluster, so this spin always ' + w('pays', 'wins') + '. Bites climb one rung. Stays on until switched off.' },
+        { tip: 'ozellik', gorsel: BON + 'mystery.webp', ad: 'Mystery Chest', html: 'One spin that shows the result on the board: the padlocks land column by column, and <b>3, 4 or 5</b> padlocks start Feeding Time, Gold Fillings or Open Wide. The shares: <b>no bonus ' + pay('none') + '%</b> (a base game spin; 0 to 2 padlocks land as often as in the base game) · Feeding Time ' + pay('feed') + '% · Gold Fillings ' + pay('gold') + '% · <b>Open Wide ' + pay('open') + '%</b>. The spin ' + w('pays its own wins', 'keeps its own wins') + '. Stays on until switched off.' },
+        { tip: 'ozellik', gorsel: BON + 'bait.webp', ad: 'Extra Bait', html: w('Costs 3× the bet per spin', 'Can be played for 3× the play amount per spin') + ': padlocks land more often and the bonus starts about <b>6 times as often</b>. Nothing else changes. Stays on until switched off.' },
+        { tip: 'ozellik', gorsel: BON + 'ladder.webp', ad: w('Bought bonuses', 'Bonus features'), html: w('A bought Feeding Time or Gold Fillings', 'A Feeding Time or Gold Fillings from the feature menu') + ' opens with a regular base game spin that shows its padlocks (that spin ' + w('pays', 'keeps') + ' its own wins). The maximum win is <b>' + fmtX(maks) + '×</b> the ' + w('bet', 'play amount') + ' in every mode; the round ends when it is reached.' },
+      ],
+    };
+  }
+
+  function oyunNesnesi(o) {    const SO = root.SahneOyun, marka = (root.Arayuz && root.Arayuz.gorunum && root.Arayuz.gorunum.son) || MARKA;
     return {
       ad: AD, surum: SURUM, marka, accent: '#c8352b', accentInk: '#fff', logo: 'assets/logo/logo.webp',
       motor: E, paket: PK ? { modes: PK.modes } : null,
@@ -51,25 +72,10 @@
       mystery: { mod: 'mystery', sonuclar: MY.kinds.map(k => (k === 'none' ? { id: 'blank', bos: true, pay: pay('none'), gorsel: BON + 'blank.webp' } : { id: k, pay: pay(k), ust: k === 'open' })) },
       paneller: [
         { gorsel: BON + 'ladder.webp', baslik: 'Overbite', metin: 'Every win is bitten: the teeth over it climb up to x500.' },
-        { gorsel: BON + 'crown.webp', baslik: 'Tooth Sum', metin: 'A cluster pays times the teeth over its columns, added up.' },
-        { gorsel: BON + 'openwide.webp', baslik: 'Win up to ' + fmtX(maks) + 'x', metin: 'Small cluster pays meet big tooth sums.' },
+        { gorsel: BON + 'crown.webp', baslik: 'Tooth Sum', metin: 'A cluster pays times the teeth over its columns, added up.', metinSocial: 'A cluster wins times the teeth over its columns, added up.' },
+        { gorsel: BON + 'openwide.webp', baslik: 'Win up to ' + fmtX(maks) + 'x', metin: 'Small cluster pays meet big tooth sums.', metinSocial: 'Small cluster wins meet big tooth sums.' },
       ],
-      kurallar: {
-        how: [{ tip: 'metin', html: 'The board is the mouth of the chest: <b>7 columns and 6 rows</b>. <b>5 or more</b> of the same symbol touching side to side or up and down form a cluster and pay. All the clusters of a drop pay together, then they are eaten and new symbols fall in (tumble) until no cluster is left. A cluster pays its table value times the <b>sum of the teeth</b> above the columns it touches. The <b>Wild</b> joins every cluster it touches and pays nothing on its own. Malfunction voids all pays and plays.' }],
-        pay: [{ tip: 'odeme', semboller: odeme }],
-        feat: [
-          { tip: 'ozellik', gorsel: BON + 'ladder.webp', ad: 'The Teeth', html: 'Seven teeth hang over the seven columns. Each shows its column\'s multiplier: <b>' + LAD + '</b>. After the clusters of a drop are paid, the chest bites: every column under a paying cluster climbs <b>one rung</b> (a column climbs at most once per drop). A tooth turns gold at ×10 and wears a crown from ×100. In the base game every tooth returns to ×1 before each spin.' },
-          { tip: 'ozellik', gorsel: SYM + 'wild.webp', ad: 'Gold Denture Wild', html: 'The <b>Wild</b> stands for every paying symbol in a cluster. It never pays on its own and it is not a padlock.' },
-          { tip: 'ozellik', gorsel: SYM + 'bonus.webp', ad: 'Padlocks', html: 'Padlocks land on the opening drop of a spin, one per column at most, and fall with the tumbles. <b>3</b> padlocks start Feeding Time, <b>4</b> start Gold Fillings, <b>5 or more</b> start the hidden Open Wide. In free spins 3 or more padlocks add <b>' + E.T.retrigger + ' spins</b> (' + E.T.maxSpins + ' free spins per bonus at most).' },
-          { tip: 'ozellik', gorsel: BON + 'feeding.webp', ad: 'Feeding Time', html: '<b>' + FS.feed.spins + ' free spins</b>. The teeth start at ×' + FS.feed.start + ' and <b>never reset</b>: every bite of every free spin keeps them climbing one rung.' },
-          { tip: 'ozellik', gorsel: BON + 'fillings.webp', ad: 'Gold Fillings', html: '<b>' + FS.gold.spins + ' free spins</b>. Every tooth starts gold at <b>×' + FS.gold.start + '</b>, the teeth never reset and every bite climbs <b>two rungs</b>.' },
-          { tip: 'ozellik', gorsel: BON + 'openwide.webp', ad: 'Open Wide', html: 'A hidden bonus, never for sale: <b>5 or more padlocks</b> or the Mystery Chest. The jaw opens a <b>7th row</b>. <b>' + FS.open.spins + ' free spins</b>, the teeth start at <b>×' + FS.open.start + '</b>, never reset and climb <b>two rungs</b> per bite. Every retrigger opens the jaw one more row (8 rows at most); the board only grows between spins.' },
-          { tip: 'ozellik', gorsel: BON + 'crown.webp', ad: 'Gold Crown', html: 'One spin. Before it, each of the seven teeth gets a gold crown on its own: ' + tacOran + '. The opening drop always has at least one cluster, so this spin always pays. Bites climb one rung. Stays on until switched off.' },
-          { tip: 'ozellik', gorsel: BON + 'mystery.webp', ad: 'Mystery Chest', html: 'One spin that shows the result on the board: the padlocks land column by column, and <b>3, 4 or 5</b> padlocks start Feeding Time, Gold Fillings or Open Wide. The shares: <b>no bonus ' + pay('none') + '%</b> (a base game spin; 0 to 2 padlocks land as often as in the base game) · Feeding Time ' + pay('feed') + '% · Gold Fillings ' + pay('gold') + '% · <b>Open Wide ' + pay('open') + '%</b>. The spin pays its own wins. Stays on until switched off.' },
-          { tip: 'ozellik', gorsel: BON + 'bait.webp', ad: 'Extra Bait', html: 'Costs 3× the bet per spin: padlocks land more often and the bonus starts about <b>6 times as often</b>. Nothing else changes. Stays on until switched off.' },
-          { tip: 'ozellik', gorsel: BON + 'ladder.webp', ad: 'Bought bonuses', html: 'A bought Feeding Time or Gold Fillings opens with a regular base game spin that shows its padlocks (that spin pays its own wins). The maximum win is <b>' + fmtX(maks) + '×</b> the bet in every mode; the round ends when it is reached.' },
-        ],
-      },
+      kurallar: Object.assign(kurallar(false), { social: kurallar(true) }),
       metin: { en: {}, tr: {} },
       esikler: SO.esikler,
 

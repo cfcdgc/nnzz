@@ -33,3 +33,9 @@
   bütün sembolü döndürme/sarkaç yasağı ve 6° denetim sınırı korundu (K tekmesi 5,2° → 4,7°).
 - karar: ajan (böcek): kukla yapısı aynı (montaj aynı), yalnız klipler: boşta döngüsü büyüdü, yeni ek oyun `f_bak`, küçük kazançta zıplama.
   Boyut 104 px aynı (büyütmek kutlamada antenleri ekrandan çıkarıyordu, v1.1 kararı).
+
+## 30 Kasım 2026 — v1.3.1: kit ui-core 0.2.6 + sosyal tarama (BG7 ajanı; sahibe soru yok)
+- Sosyal metin taraması (kitin en yeni yasak listesi: Stake listesi + cost/costs + çekimler) oyun nesnesinde 66, ekranlarda 600+ metinde **0 bulgu**:
+  Roll Model metinleri baştan yasak kelimesiz yazılmıştı ("Texts avoid the stake.us restricted words"), `…Social` ikizi gerekmedi. Resimlerde yalnız
+  BONUS / WILD yazısı (kontrol sayfasına bakıldı), tuvalde yalnız rakam.
+- karar: ajan (sürüm): yalnız kit + test aracı değişti → 1.3.1 (v1.2.1 kit 0.2.5'te de böyleydi). Mystery ve animasyona dokunulmadı.

@@ -1,0 +1,544 @@
+{
+ "meta": {
+  "note": "Eye Owe You (BG6, BunsGame) game sound pack. World: a comic-book pawn shop at night; money and dark humour. Cash register bell and drawer, coins, banknotes, rubber stamps, loupe / telescope clicks and glass tings, price tags, the one-eyed giant's wordless grunts, shop ambience. UI sounds are NOT here (the brand set ui_* comes from kits/bunsgame-ui/ses). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = prompt per take, s = seconds, n = takes. Event names are the contract for the scene and the animation clips: ses/OLAYLAR.md.",
+  "pack": "eye-owe-you",
+  "brand": "buns",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": ["webm", "mp3"],
+  "suffix": {
+   "reel": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "land": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Real foley recording, close microphone, clear and full, short, dry, no reverb, no music, no voice, no background noise.",
+   "multiplier": "Real foley recording, close microphone, clear and full, starts instantly on the hit, dry, no reverb, no voice, no background noise.",
+   "big": "Punchy comedy film sound design, clear and full, starts instantly, no voice, no speech, no singing, no crowd.",
+   "voice": "One single male cartoon creature voice, close microphone, clear, dry, no words, no speech, no music, no background noise.",
+   "ambience": "Seamless loop, steady and even room tone, no music, no voice, no sudden events.",
+   "loop": "Seamless loop, steady and even, constant intensity, no melody, no voice, no sudden events."
+  },
+  "character": {
+   "reel": { "centroid": [150, 6000], "maxHigh": 0.4, "maxSub": 0.6, "maxTone": 0.92 },
+   "land": { "centroid": [150, 6500], "maxHigh": 0.45, "maxSub": 0.6, "maxTone": 0.9 },
+   "win": { "centroid": [200, 7000], "maxHigh": 0.5, "maxSub": 0.5 },
+   "multiplier": { "centroid": [150, 6500], "maxHigh": 0.45, "maxSub": 0.6 },
+   "voice": { "centroid": [100, 4500], "maxHigh": 0.3, "maxSub": 0.6 },
+   "big": { "maxHigh": 0.5, "maxSub": 0.6 }
+  }
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel", "s": 0.5, "n": 4, "p": 1, "cap": 1, "gap": 0.08,
+   "t": [
+    "A brass cash register lever pulled once: one clear firm mechanical clack with a short cloth swish, close-up.",
+    "A wooden shop drawer latch released: one clear firm clack and a quick fabric whoosh, close-up.",
+    "A heavy velvet curtain tugged once with a brass ring sliding on a rail: one firm click and a short swish, close-up.",
+    "An old cash register key pressed down hard: one clear chunky mechanical clunk followed by a quick short whoosh, close-up."
+   ]
+  },
+  "lens_slide": {
+   "role": "reel", "s": 0.7, "n": 4, "p": 1, "cap": 1, "gap": 0.1,
+   "t": [
+    "A brass telescope unlatched with one firm click and extended quickly: a click, then a short zip of sliding brass tubes, close-up.",
+    "A small brass spyglass snapped open: one firm clack followed by a quick ratchety slide, close-up.",
+    "A jeweler's loupe on a telescopic arm released with a click and pulled out: firm click, then a short sliding zip, close-up.",
+    "A telescopic radio antenna pulled out in one quick motion: a firm start click and a short rising zip, close-up."
+   ]
+  },
+  "tag_flip": {
+   "role": "land", "s": 0.5, "n": 5, "p": 1, "cap": 2, "gap": 0.06,
+   "t": [
+    "A thick cardboard price tag flipped over and slapped flat on a wooden counter: one clear snappy smack, close-up.",
+    "A stiff playing card snapped down on a wooden table: one clear crisp slap, close-up.",
+    "A cardboard luggage tag flicked hard with a finger: one clear papery snap, close-up.",
+    "A thick paper ticket slapped onto a wooden desk with a flat palm: one clear firm slap, close-up.",
+    "A stiff cardboard flap flipped shut on a box: one clear dry snap, close-up."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel", "s": 0.5, "n": 5, "p": 1, "cap": 3, "gap": 0.05,
+   "t": [
+    "A heavy jewelry box set down on a velvet-covered wooden counter: one clear firm thud, close-up.",
+    "A thick leather wallet dropped on a wooden counter: one clear plump thump, close-up.",
+    "A wooden display tray pushed into its slot: one clear firm wooden clunk, close-up.",
+    "A heavy brass paperweight placed on a felt desk pad: one clear firm tok, close-up.",
+    "The wooden drawer of a cash register pushed shut: one clear firm thunk, close-up."
+   ]
+  },
+  "land_letter": {
+   "role": "land", "s": 0.5, "n": 3, "p": 2, "cap": 2, "gap": 0.08, "turbo": false,
+   "character": { "centroid": [200, 8500], "maxHigh": 0.6, "maxSub": 0.6, "maxTone": 0.9 },
+   "t": [
+    "A chunky gold chain necklace dropped on a wooden counter: one short clear jingle and thud, close-up.",
+    "A heavy brass key ring dropped on a felt mat: one short clear jangle, close-up.",
+    "A thick metal chain bracelet dropped into a wooden bowl: one short clear rattle, close-up."
+   ]
+  },
+  "land_cash": {
+   "role": "land", "s": 0.5, "n": 3, "p": 2, "cap": 2, "gap": 0.08, "turbo": false,
+   "t": [
+    "A thick roll of banknotes slapped down on a wooden counter: one clear papery thump, close-up.",
+    "A fat stack of paper money dropped on a desk: one clear flat paper smack, close-up.",
+    "A bundle of banknotes tapped edge-down on a table to square it: one clear firm paper knock, close-up."
+   ]
+  },
+  "land_eye": {
+   "role": "land", "s": 0.5, "n": 3, "p": 2, "cap": 2, "gap": 0.08, "turbo": false,
+   "character": { "centroid": [200, 8000], "maxHigh": 0.55, "maxSub": 0.6, "maxTone": 0.9 },
+   "t": [
+    "A large glass marble dropped on a wooden counter: one clear glassy knock with a tiny second bounce, close-up.",
+    "A heavy glass ball set down firmly on a wooden table: one clear round glassy knock, close-up.",
+    "A big glass marble tapped against a ceramic saucer: one clear round clack, close-up."
+   ]
+  },
+  "land_tooth": {
+   "role": "land", "s": 0.5, "n": 3, "p": 2, "cap": 2, "gap": 0.08, "turbo": false,
+   "character": { "centroid": [200, 8000], "maxHigh": 0.55, "maxSub": 0.6, "maxTone": 0.88 },
+   "t": [
+    "A gold nugget dropped into a small porcelain dish: one clear bright ting with a short ring, close-up.",
+    "A heavy gold ring tapped once on a glass counter top: one clear warm ting, close-up.",
+    "A small brass weight dropped onto a jeweler's scale pan: one clear ting and a tiny rattle, close-up."
+   ]
+  },
+  "land_ring": {
+   "role": "land", "s": 0.5, "n": 3, "p": 2, "cap": 2, "gap": 0.08, "turbo": false,
+   "character": { "centroid": [200, 9000], "maxHigh": 0.6, "maxSub": 0.6, "maxTone": 0.88 },
+   "t": [
+    "A diamond ring dropped onto a glass tray: one clear sparkling tink with a short ring and a tiny rattle, close-up.",
+    "A crystal wine glass flicked once with a fingernail and set down on wood: one clear ringing ping and a knock, close-up.",
+    "A small crystal bell struck once with a wooden stick: one clear bright ding with a short shimmer, close-up."
+   ]
+  },
+  "land_wild": {
+   "role": "land", "s": 0.7, "n": 3, "p": 2, "cap": 2, "gap": 0.1,
+   "t": [
+    "A neon sign switched on: one clear firm electric zap and a short buzzing flicker, close-up.",
+    "An old fluorescent tube starting up: a firm electric click, a quick crackle and a short buzz, close-up.",
+    "A big electric knife switch thrown: one clear clack with a short sizzling spark, close-up."
+   ]
+  },
+  "scatter_land_1": {
+   "role": "land", "s": 0.8, "n": 3, "p": 2, "cap": 1, "send": 0.2,
+   "t": [
+    "A heavy rubber stamp slammed once on a paper pad on a wooden desk: one clear firm thump, close-up.",
+    "A wooden office stamp hit hard onto a paper ticket: one clear solid stamp thud, close-up.",
+    "A metal ticket punch squeezed once through cardboard: one clear chunky ka-chunk, close-up."
+   ]
+  },
+  "scatter_land_2": {
+   "role": "land", "s": 1.0, "n": 3, "p": 2, "cap": 1, "send": 0.24,
+   "t": [
+    "A heavy rubber stamp slammed hard on a wooden desk, then one bright desk bell ding: thump and ding, close-up.",
+    "A big wooden stamp hit hard onto a ticket and one coin rattling in a tray right after: firm thud and a short jingle, close-up.",
+    "A metal ticket punch squeezed hard through cardboard followed by one small shop bell ting: ka-chunk and ting, close-up."
+   ]
+  },
+  "scatter_land_3": {
+   "role": "land", "s": 1.2, "n": 3, "p": 2, "cap": 1, "send": 0.3, "maxDur": 1.5,
+   "t": [
+    "A very heavy stamp slammed onto a desk making coins jump, then a cash register bell rings once: big thump, jingle and bright ding, close-up.",
+    "A huge wooden stamp smashed onto a counter and a cash register drawer springs open with a bell: thud and ka-ching, close-up.",
+    "A big ticket punch slammed through thick card, then two bright shop bell dings rising in pitch: ka-chunk, ding-ding, close-up."
+   ]
+  },
+  "anticipation": {
+   "role": "reel", "s": 4, "n": 2, "p": 2, "loop": true, "cap": 1,
+   "t": [
+    "Fast tense ticking of an old mechanical wall clock with a steady tight snare drum roll played with brushes underneath, suspense.",
+    "A quick steady tick-tock of a pocket watch with a tense trembling violin tremolo on one note, suspense."
+   ]
+  },
+  "anticipation_end": {
+   "role": "land", "s": 0.7, "n": 3, "p": 2, "cap": 1,
+   "t": [
+    "A snare drum roll ending with one firm rimshot hit, close-up.",
+    "One firm final tock of a big wall clock together with a short choked hi-hat, close-up.",
+    "One firm tap on a snare drum with a drum brush and a short brush sweep after it, close-up."
+   ]
+  },
+  "win_small": {
+   "role": "win", "s": 0.7, "n": 4, "p": 1, "cap": 2, "gap": 0.08,
+   "t": [
+    "A few heavy brass coins dropped into the wooden drawer of a cash register: a short full clatter, close-up.",
+    "Three thick coins tossed onto a wooden counter: a short warm clatter, close-up.",
+    "A small handful of coins poured into a leather pouch: a short full jingle and thump, close-up.",
+    "Two heavy coins dropped into a wooden bowl: two warm knocks with a short ring, close-up."
+   ]
+  },
+  "win_mid": {
+   "role": "win", "s": 1.0, "n": 4, "p": 2, "cap": 2, "gap": 0.1,
+   "t": [
+    "A handful of coins poured into a cash register drawer and one bright register bell ding: full clatter and ding, close-up.",
+    "An old cash register rings once and its drawer slides open with coins rattling: ka-ching, warm and full, close-up.",
+    "A pile of coins scooped across a wooden counter into a tin box with one shop bell ding: full jingle and ding, close-up.",
+    "Coins cascading from a hand into a wooden till, ending with a single desk bell ding: full and warm, close-up."
+   ]
+  },
+  "win_big": {
+   "role": "win", "s": 1.5, "n": 3, "p": 2, "cap": 1, "body": 0.45,
+   "t": [
+    "An old cash register rings twice, the drawer shoots open and a big pile of coins pours in: ka-ching ka-ching and a rich coin cascade, close-up.",
+    "A sack of coins emptied onto a wooden counter while a cash register bell rings three times fast: rich, full, exciting, close-up.",
+    "A cash register drawer slammed open, a rich cascade of coins with banknotes fluttering, ending on a bright bell ding: full, close-up."
+   ]
+  },
+  "win_cash": {
+   "role": "win", "s": 1.0, "n": 3, "p": 2, "cap": 2, "gap": 0.1,
+   "t": [
+    "A rubber band snapping off a thick roll of banknotes, then the notes fanned out fast: a snap and a full paper flutter, close-up.",
+    "A fat stack of banknotes riffled quickly by a thumb and slapped on a counter: a full paper flutter and a firm smack, close-up.",
+    "A money counting machine flicking through a stack of bills for a moment and stopping with a clunk: a fast full paper purr, close-up."
+   ]
+  },
+  "win_eye": {
+   "role": "win", "s": 1.0, "n": 3, "p": 2, "cap": 2, "gap": 0.1,
+   "t": [
+    "A big glass marble bouncing three times on a wooden table, each bounce quicker, then one squeaky rubber blink: full and clear, close-up.",
+    "A rubber squeaky toy squeezed twice while a glass marble rolls around a wooden bowl: playful, full and clear, close-up.",
+    "A wet cartoon eyeball blink: two quick squishy pops and a glass ball knocking on wood, full and clear, close-up."
+   ]
+  },
+  "win_tooth": {
+   "role": "win", "s": 1.0, "n": 3, "p": 2, "cap": 2, "gap": 0.1,
+   "t": [
+    "A small brass hand bell struck once with a wooden mallet, then two coins dropped on a wooden counter: a warm full ding and knocks, close-up.",
+    "A gold coin flipped with a thumb, spinning in the air and caught in a palm: a bright ping, a short ringing whirr and a firm clap, close-up.",
+    "A cash register bell struck once and a heavy coin set spinning on a wooden counter: a warm ding and a short wobbling rattle, close-up."
+   ]
+  },
+  "win_ring": {
+   "role": "win", "s": 1.0, "n": 3, "p": 2, "cap": 2, "gap": 0.1,
+   "character": { "centroid": [200, 9000], "maxHigh": 0.6, "maxSub": 0.5 },
+   "t": [
+    "A crystal glass struck once with a spoon, then a bright glittering chime sweep going up: rich and full, close-up.",
+    "A jewelry box lid popped open with a short music-box sparkle of rising glass chimes: full and clear, close-up.",
+    "Three crystal glasses tapped quickly in rising pitch, ending in a shimmering ring: rich and clear, close-up."
+   ]
+  },
+  "tag_big": {
+   "role": "multiplier", "s": 1.0, "n": 3, "p": 3, "cap": 1,
+   "t": [
+    "A cardboard tag slapped down, then a bright cash register bell and a quick rising slide whistle: playful, full, close-up.",
+    "A firm card slap followed by two rising bell dings and a short sparkle of chimes: exciting, full, close-up.",
+    "A stiff tag snapped onto a hook with a bright shop bell ring and a short rising harp glissando: full, close-up."
+   ]
+  },
+  "mult_snap": {
+   "role": "reel", "s": 0.5, "n": 4, "p": 2, "cap": 1,
+   "t": [
+    "A taut string snapped with one sharp pluck, then a quick whoosh of a card flying past: close-up.",
+    "A thin rubber band snapping once, followed by a short fast swish through the air: close-up.",
+    "A thread pulled tight and breaking with a pop, then a quick paper whoosh: close-up.",
+    "A twanged string breaking with a snap, then a short fast swoosh of a thrown card: close-up."
+   ]
+  },
+  "mult_stamp_1": {
+   "role": "multiplier", "s": 0.7, "n": 4, "p": 2, "cap": 1, "body": 0.3,
+   "t": [
+    "A rubber stamp hit firmly on a paper pad on a wooden desk: one clear solid stamp thump, close-up.",
+    "A heavy office stamp pressed down hard on a receipt: one clear firm ka-thunk, close-up.",
+    "A wooden stamp slapped onto an ink pad: one clear plump thud, close-up.",
+    "A self-inking stamp punched down once on a stack of paper: one clear firm chunk, close-up."
+   ]
+  },
+  "mult_stamp_2": {
+   "role": "multiplier", "s": 0.8, "n": 3, "p": 2, "cap": 1, "body": 0.45,
+   "t": [
+    "A heavy rubber stamp slammed on a desk and one cash register bell ding right after: a full thump and a bright ding, close-up.",
+    "A big office stamp punched down hard with coins jumping in a tray: a full thud with a short jingle, close-up.",
+    "A wooden stamp slammed on a counter with one desk bell ring: a firm thump and a clear ding, close-up."
+   ]
+  },
+  "mult_stamp_3": {
+   "role": "multiplier", "s": 1.0, "n": 3, "p": 3, "cap": 1, "body": 0.7,
+   "t": [
+    "A very heavy stamp slammed on a wooden counter, a cash register rings ka-ching and coins spill: big, full, close-up.",
+    "A giant rubber stamp smashed down, then two bright rising bell dings and a splash of coins: big, full, exciting, close-up.",
+    "A heavy stamp slam with a cash drawer springing open and a rich coin rattle: big thump and ka-ching, close-up."
+   ]
+  },
+  "mult_stamp_4": {
+   "role": "multiplier", "s": 1.5, "n": 3, "p": 3, "cap": 1, "body": 1.0, "duck": [1.5, 0.6],
+   "t": [
+    "A huge stamp slammed down like a hammer, a cash register rings three rising dings and a rich cascade of coins pours out: huge, full, exciting.",
+    "A massive stamp smash, then a jackpot bell ringing fast and coins pouring into a metal tray: huge, full, exciting.",
+    "A giant stamp crashes onto a counter, a brass band hits one loud happy chord and coins shower down: huge, full."
+   ]
+  },
+  "mult_stamp_5": {
+   "role": "multiplier", "s": 2.0, "n": 3, "p": 3, "cap": 1, "body": 1.3, "duck": [2, 0.5],
+   "t": [
+    "An enormous stamp slammed down with a crash, a short triumphant brass fanfare, a jackpot bell ringing wildly and a huge waterfall of coins: gigantic, rich, exciting.",
+    "A gigantic stamp smash that shakes the room, cash registers ringing all at once, a rising brass sting and a long shower of coins: gigantic, rich.",
+    "A colossal stamp hit, a big drum and cymbal crash, bells ringing fast and a heavy rain of coins and banknotes: gigantic, rich, exciting."
+   ]
+  },
+  "iou_stick": {
+   "role": "land", "s": 0.5, "n": 4, "p": 2, "cap": 1,
+   "t": [
+    "A paper receipt spiked onto a metal bill spike on a desk: one clear paper punch with a short metallic ting, close-up.",
+    "A paper slip stabbed onto a metal spindle: one clear crisp pop and a tiny ring, close-up.",
+    "A cardboard ticket pushed down onto a metal desk spike: one clear firm punch, close-up.",
+    "A note pinned to a cork board with a firm push pin: one clear paper tap and thunk, close-up."
+   ]
+  },
+  "iou_pay": {
+   "role": "win", "s": 1.5, "n": 3, "p": 3, "cap": 1, "body": 0.6,
+   "t": [
+    "A thick stack of paper slips ripped off a metal spike and slammed on a counter, then a cash register rings ka-ching: full, close-up.",
+    "A wad of receipts torn off a spindle, a heavy stamp slam and a drawer of coins sliding open: full, exciting, close-up.",
+    "Paper slips riffled fast, one firm stamp thump and a bright double bell ding with coins: full, close-up."
+   ]
+  },
+  "tag_stick": {
+   "role": "land", "s": 0.5, "n": 4, "p": 2, "cap": 2, "gap": 0.08,
+   "t": [
+    "A price sticker pressed firmly onto a cardboard box with a thumb: one clear tacky smack, close-up.",
+    "A price tag gun clicked once on a package: one clear chunky plastic click-clack, close-up.",
+    "A strip of sticky tape slapped onto paper: one clear short sticky pat, close-up.",
+    "A label gun squeezed once: one clear firm ka-chick, close-up."
+   ]
+  },
+  "ledger_tick": {
+   "role": "land", "s": 0.5, "n": 4, "p": 2, "cap": 2, "gap": 0.06, "series": { "step": 1, "max": 12, "reset": 4 },
+   "t": [
+    "A mechanical hand tally counter clicked once: one clear chunky ratchet click, close-up.",
+    "An old flip number counter advancing one digit: one clear firm clack with a tiny rattle, close-up.",
+    "A mechanical odometer wheel turning one step: one clear solid tick-clack, close-up.",
+    "A cash register number tab popping up: one clear firm mechanical chunk, close-up."
+   ]
+  },
+  "count_tick": {
+   "role": "win", "s": 0.5, "n": 4, "p": 2, "cap": 3, "gap": 0.05, "body": 0, "series": { "scale": [0, 2, 4, 7, 9], "max": 24, "reset": 0.7 },
+   "t": [
+    "One key of an old mechanical cash register pressed: one clear chunky clack, close-up.",
+    "A heavy mechanical typewriter key struck once: one clear firm clack, close-up.",
+    "An adding machine key punched once: one clear solid mechanical chunk, close-up.",
+    "An old cash register button pressed and released: one clear full click-clack, close-up."
+   ]
+  },
+  "count_end": {
+   "role": "win", "s": 1.0, "n": 3, "p": 2, "cap": 1, "body": 0.4,
+   "t": [
+    "An old cash register rings once and the drawer slams shut: a bright ding and a firm wooden thunk, close-up.",
+    "A cash register total lever pulled: a firm ratchet crank and one bright bell ding, close-up.",
+    "A receipt torn off a cash register and the drawer pushed shut with a bell ding: full, close-up."
+   ]
+  },
+  "ogre_hmm": {
+   "role": "voice", "s": 1.0, "n": 3, "p": 2, "cool": 4, "turbo": false,
+   "t": [
+    "A big gruff cartoon ogre makes a short curious 'hmmm?' with his mouth closed, rising in pitch.",
+    "A huge grumpy cartoon monster makes a short thoughtful grunt 'hmm' through his nose.",
+    "A big cartoon troll makes a short suspicious rumbling 'mmm-hmm'."
+   ]
+  },
+  "ogre_smug": {
+   "role": "voice", "s": 1.0, "n": 3, "p": 2, "cool": 5, "turbo": false,
+   "t": [
+    "A big greedy cartoon ogre gives a short smug chuckle 'heh heh heh'.",
+    "A huge cartoon monster snickers to himself, pleased and sneaky: 'hee hee hee'.",
+    "A gruff cartoon troll gives one short satisfied snort and a chuckle 'hmph, heh'."
+   ]
+  },
+  "ogre_sigh": {
+   "role": "voice", "s": 1.0, "n": 3, "p": 2, "cool": 5, "turbo": false,
+   "t": [
+    "A big gruff cartoon ogre lets out one annoyed loud sigh through his nose.",
+    "A huge cartoon monster gives one short grumbling 'hrmph'.",
+    "A big cartoon troll breathes out a tired grumpy 'haaah' sigh."
+   ]
+  },
+  "ogre_gasp": {
+   "role": "voice", "s": 1.0, "n": 2, "p": 2, "cool": 2,
+   "t": [
+    "A big cartoon ogre takes one sharp loud gasp of breath in and holds it.",
+    "A huge cartoon monster sucks in air through his teeth in suspense: one long nervous inhale."
+   ]
+  },
+  "ogre_greed": {
+   "role": "voice", "s": 1.0, "n": 2, "p": 2, "cool": 2,
+   "t": [
+    "A big greedy cartoon ogre goes 'ooooh' with delight, rising in pitch.",
+    "A huge cartoon monster licks his lips and makes an excited greedy 'mmm-hm-hm' sound."
+   ]
+  },
+  "ogre_pain": {
+   "role": "voice", "s": 1.0, "n": 3, "p": 2, "cool": 2,
+   "t": [
+    "A big cartoon ogre groans in pain 'ooough' as if punched in the belly, short and comic.",
+    "A huge grumpy cartoon monster lets out a short whining 'aaargh' of annoyance.",
+    "A gruff cartoon troll winces with a short 'oof, nngh' grunt."
+   ]
+  },
+  "ogre_sob": {
+   "role": "voice", "s": 1.5, "n": 3, "p": 3, "cool": 2,
+   "t": [
+    "A big cartoon ogre whimpers and sobs like a baby: three short comic sobs 'boo-hoo-hoo'.",
+    "A huge cartoon monster lets out a long miserable wail 'waaah' that trails off into a sniffle.",
+    "A gruff cartoon troll sniffles twice and gives one shaky defeated moan."
+   ]
+  },
+  "ogre_poke": {
+   "role": "voice", "s": 1.0, "n": 3, "p": 3, "cool": 1.5,
+   "t": [
+    "A big cartoon ogre yelps a short surprised 'agh!' when poked in the eye, comic.",
+    "A huge cartoon monster makes a short startled 'gah!' and an annoyed grunt.",
+    "A gruff cartoon troll gives one short surprised bark 'uh!' and a low growl."
+   ]
+  },
+  "ogre_snore": {
+   "role": "voice", "s": 2.0, "n": 2, "p": 3, "cool": 6, "turbo": false,
+   "t": [
+    "A big cartoon ogre snores once, long and rattling, then wakes up with a startled snort.",
+    "A huge cartoon monster dozing: one whistling snore and a sudden surprised 'huh?' grunt."
+   ]
+  },
+  "finger_tap": {
+   "role": "land", "s": 0.5, "n": 4, "p": 2, "cap": 1, "cool": 1.5, "turbo": false, "vol": 0.8,
+   "t": [
+    "Four fingernails drumming once in a quick roll on a brass rail: a short clear tap-tap-tap-tap, close-up.",
+    "Fingers drumming impatiently on a metal counter edge: one quick clear four-tap roll, close-up.",
+    "Thick fingernails tapping a brass pipe in a quick roll: four clear ticking taps, close-up.",
+    "Fingertips drumming on a wooden counter with a metal trim: one quick clear roll of four taps, close-up."
+   ]
+  },
+  "shutter_down": {
+   "role": "big", "s": 1.5, "n": 2, "p": 3, "cap": 1, "duck": [1.5, 0.5], "body": 0.6,
+   "t": [
+    "A corrugated metal roller shutter pulled down fast and slamming onto the ground with a rattle of chain: loud, full, close-up.",
+    "A heavy steel shop shutter rattling down quickly and hitting the floor with a bang and a short bounce: full, close-up."
+   ]
+  },
+  "shutter_up": {
+   "role": "big", "s": 1.5, "n": 2, "p": 3, "cap": 1, "body": 0.3,
+   "t": [
+    "A corrugated metal roller shutter rolled up fast with a rattling chain, ending with a firm clank: full, close-up.",
+    "A steel shop shutter yanked upward quickly, rattling and winding into its roll with a final clunk: full, close-up."
+   ]
+  },
+  "padlock": {
+   "role": "land", "s": 0.5, "n": 3, "p": 3, "cap": 1,
+   "t": [
+    "A heavy brass padlock snapped shut: one clear firm metallic click-clunk, close-up.",
+    "A big padlock clicked closed on a steel hasp: one clear solid clack, close-up.",
+    "A chunky padlock shackle pushed in: one clear firm snap, close-up."
+   ]
+  },
+  "bonus_enter": {
+   "role": "big", "s": 2.5, "n": 2, "p": 3, "cap": 1, "duck": [2.5, 0.45],
+   "t": [
+    "A cash register drawer bursts open with a loud ka-ching and a small jazz brass section plays a short cheeky sting: full, punchy.",
+    "A shop door bell jingles, a heavy stamp slams and a small jazz brass section hits a short cheeky fanfare: full, punchy."
+   ]
+  },
+  "bonus_exit": {
+   "role": "big", "s": 2.5, "n": 2, "p": 3, "cap": 1, "duck": [2, 0.6], "body": 0.4,
+   "t": [
+    "A short jazzy brass ending phrase going down, a final muted trumpet wah-wah and a cash drawer pushed shut: full, cheeky.",
+    "A gust from a fan blows a pile of paper slips fluttering away, then a shop door bell jingles and a door shuts firmly: full, clear."
+   ]
+  },
+  "sig_iou": {
+   "role": "big", "s": 2.5, "n": 2, "p": 3, "cap": 1, "body": 0.4,
+   "t": [
+    "A fountain pen scribbling fast on paper, the page torn off a pad and spiked onto a metal spindle with a ting, then a sneaky muted trumpet wah-wah: clear, full, cheeky.",
+    "A pencil scratching a quick signature, a paper slip ripped off and a rubber stamp thump, followed by a sly double bass slide: clear, full."
+   ]
+  },
+  "sig_tag": {
+   "role": "big", "s": 2.5, "n": 2, "p": 3, "cap": 1, "body": 0.4,
+   "t": [
+    "A price tag gun clicking five times fast, a shop door bell jingling and a happy little brass hit with a bicycle horn honk: bright, full, playful.",
+    "A string of paper flags flapping open, the quick ka-chick ka-chick of a label gun and a cheerful desk bell ringing twice: bright, full, playful."
+   ]
+  },
+  "sig_paid": {
+   "role": "big", "s": 3.5, "n": 2, "p": 3, "cap": 1, "duck": [3.5, 0.4], "body": 1.0,
+   "t": [
+    "A heavy steel bank vault door unlocked with a spinning dial and swinging open with a groan, then a grand brass fanfare chord and a shimmer of gold: huge, rich, dramatic.",
+    "Big vault bolts clunking open one after another, the heavy steel door creaking wide and a triumphant timpani roll with a brass hit: huge, rich, dramatic."
+   ]
+  },
+  "retrigger": {
+   "role": "win", "s": 1.0, "n": 3, "p": 3, "cap": 1, "body": 0.4,
+   "t": [
+    "A shop counter bell rung four times fast with a ticket punch ka-chunk: bright, full, close-up.",
+    "A ticket machine spitting out tickets with a quick ratchet and two bright bell dings: full, close-up.",
+    "Four quick rising desk bell dings and a firm stamp thump: bright, full, close-up."
+   ]
+  },
+  "mystery_flip": {
+   "role": "land", "s": 0.5, "n": 3, "p": 3, "cap": 2, "gap": 0.08,
+   "t": [
+    "A thick cardboard ticket flipped over on a wooden table: one clear papery flap and tap, close-up.",
+    "A stiff card turned face up with a snap: one clear crisp flick, close-up.",
+    "A cardboard coaster flipped and dropped on a counter: one clear flat pat, close-up."
+   ]
+  },
+  "mystery_reveal": {
+   "role": "big", "s": 2.0, "n": 2, "p": 3, "cap": 1, "duck": [2, 0.5],
+   "t": [
+    "A short snare drum roll ending in a cymbal hit and a loud cash register ka-ching: full, punchy, exciting.",
+    "A quick rising brass and drum build with a stamp slam and a bright bell at the top: full, punchy, exciting."
+   ]
+  },
+  "total_receipt": {
+   "role": "win", "s": 1.5, "n": 3, "p": 3, "cap": 1, "body": 0.2,
+   "t": [
+    "A cash register printing a long receipt with a buzzing printer, then the paper torn off with one rip: full, clear, close-up.",
+    "An old receipt printer chattering out paper and a firm tear at the end: full, clear, close-up.",
+    "An adding machine cranking out a paper roll with a ratchet whirr and the slip ripped off: full, clear, close-up."
+   ]
+  },
+  "bigwin_1": {
+   "role": "big", "s": 3.0, "n": 2, "p": 3, "cap": 1, "duck": [3, 0.45],
+   "t": [
+    "A cash register drawer shoots open with a loud ka-ching, coins pour out and a small jazz brass band plays a short cheeky fanfare: full, rich, happy.",
+    "A loud cash register bell, a cascade of coins on a wooden counter and a punchy trumpet and trombone hit: full, rich, happy."
+   ]
+  },
+  "bigwin_2": {
+   "role": "big", "s": 4.0, "n": 2, "p": 3, "cap": 1, "duck": [4, 0.4], "body": 1.0,
+   "t": [
+    "Two cash registers ringing, a big shower of coins and banknotes, and a brass big band playing a rising swinging fanfare with drums: bigger, rich, exciting.",
+    "A jackpot bell ringing fast, heavy coins pouring into a metal tray and a swing big band hitting three rising brass stabs with a cymbal: rich, exciting."
+   ]
+  },
+  "bigwin_3": {
+   "role": "big", "s": 5.0, "n": 2, "p": 3, "cap": 1, "duck": [5, 0.35], "body": 1.2,
+   "t": [
+    "An alarm bell ringing, a vault of coins bursting open in a huge waterfall, and a full swing big band blasting a triumphant heist fanfare with timpani and crash cymbals: huge, rich, thrilling.",
+    "Cash registers ringing all at once, a giant avalanche of coins and a roaring big band brass fanfare rising to a big final chord with drums: huge, rich, thrilling."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big", "s": 5.5, "n": 1, "p": 3, "cap": 1, "duck": [5.5, 0.3], "body": 1.4,
+   "t": [
+    "The biggest jackpot: a huge bank vault door blown open, a roaring waterfall of gold coins, alarm bells, and a full big band with timpani playing a grand triumphant fanfare ending on a long final chord: gigantic, rich, epic."
+   ]
+  },
+  "amb_shop": {
+   "role": "ambience", "s": 14, "n": 1, "p": 2, "loop": true,
+   "t": [
+    "Inside a small pawn shop at night: a slow ceiling fan turning, an old wall clock ticking steadily, an electric neon sign buzzing and distant city traffic outside."
+   ]
+  },
+  "amb_rain": {
+   "role": "ambience", "s": 12, "n": 1, "p": 3, "loop": true,
+   "t": [
+    "Inside a small shop at night: rain falling steadily on a window, an electric neon sign buzzing and a clock ticking."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Lazy, sneaky late-night jazz-funk instrumental for a comic pawn shop run by a greedy one-eyed giant: walking upright bass, brushed drums, muted trumpet riffs with a wah mute, cheap combo organ stabs, finger snaps. Sly, humorous, relaxed groove. 96 BPM, 4/4, D minor. Steady energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 46000, "bpm": 96, "beats": 4, "maxLoop": 42
+  },
+  "bonus": {
+   "t": "Up-tempo sneaky heist jazz-funk instrumental, cheeky and exciting: driving upright bass up front, hand claps, a baritone saxophone riff, punchy brass stabs, swinging drums with ride cymbal, cheap combo organ. Bold and playful, like a cartoon robbery. 124 BPM, 4/4, D minor. Full energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 38000, "bpm": 124, "beats": 4, "maxLoop": 34
+  },
+  "hidden": { "alias": "bonus" }
+ }
+}

@@ -95,3 +95,14 @@ Ayrıntı ve kararlar `TASARIM.md` "v0.3.0" ve `SEF-NOTLARI.md`. Matematik, moto
   `MimicOverbite-v0.3.0-frontend.zip`; matematik 13 dosya v0.2.1 ile SHA-256 bayt bayt aynı).
 - Doğrulanmayan: sesleri kimse kulakla dinlemedi; gerçek telefon/GPU kare hızı; Studio; hakem paneli koşulmadı; dikey (720×1280) yalnız 2 kareyle gözle bakıldı (fener logonun yanında; yarasa üst bantta).
 
+
+## v0.4.0 (AW oyun ajanı, 30 Kasım 2026): Engine Support Issue (sosyal mod, para) — kit 0.2.6
+
+Brif: `orkestra/ORTAK-30kasim.md` madde 1 ve 3. Mystery, animasyon, matematik **dokunulmadı**.
+- **Sosyal metin:** kurallar sayfasının sosyal hali yoktu: `oyun.js` `kurallar(so)` → `{ …, social: kurallar(true) }` (pay/pays/paying, "Malfunction voids
+  all pays", "never for sale", "this spin always pays", "Costs 3× the bet", "Bought bonuses"/"A bought …" sosyalde wins/won/play amount/"can be played for"/
+  "Bonus features"/"from the feature menu"); giriş panellerine `metinSocial` ("cluster pays" → "cluster wins").
+- **Kit:** `node tools/kit-kur.js aw --ikinci yok` → ui-core **0.2.5 → 0.2.6**.
+- **Araçlar:** `tools/checks.js` `social` (XGC; `Kabuk.sosyalTara()` + kabuk uyarısı + `tools/sosyal-tara.js` tam metin taraması + denetim), `tur`: bakiye
+  2 ondalık kesik. `tools/kanit30.js`. Sürüm **0.4.0** (`oyun.js`, `tools/ayar.json`).
+- `checks.js` tam: **163 kontrol, 0 FAIL** (`qa/v040/checks-tam.log`).

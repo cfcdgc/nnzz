@@ -1,0 +1,11 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop                 0.26  1  -16.2 -16.0  -2.94   -3.0  33.5  28.2  
+reel_stop_2               0.27  1  -17.3 -16.0  -2.95   -0.8   0.0   1.0  limited 0.8 dB
+reel_stop_3               0.32  1  -19.1 -16.0  -2.30    5.5   3.8  25.7  limited 6.0 dB; 3.1 dB under the goal (peak bound)
+reel_stop_4               0.24  1  -17.1 -16.0  -2.76    9.4   0.1   0.6  
+mult_fly                  0.38  2  -15.1 -13.0  -2.00   -0.7  18.2  43.3  38 ms before the hit cut; limited 4.0 dB; 1.0 dB under the goal (peak bound)
+mult_fly_2                0.42  2  -13.6 -13.0  -2.13   -0.7  33.2  63.8  limited 3.9 dB
+mult_fly_3                0.41  2  -14.2 -13.0  -2.76    1.3  41.8  44.7  limited 4.0 dB
+354 files: mp3 1539 KB, webm 1247 KB; rejected so far 35
+manifest: 65 events (65 with files or alias), 354 files, 2 music tracks
+takes short: reel_stop 4/7, scatter_land_1 3/4, scatter_land_2 3/4, scatter_land_3 3/4, stomp 4/5, mult_fly 3/4, hut_turn 3/4, mystery_reveal 1/2

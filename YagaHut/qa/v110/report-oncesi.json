@@ -1,0 +1,639 @@
+{
+  "game": "bonelegs",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-11-25T23:09:33.361Z",
+  "targetRtp": 0.9622,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "scale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.3858,
+      "hitOneIn": 2.592,
+      "winBelowCostPct": 33.85,
+      "maxWin": 10000,
+      "maxWinOneIn": 4727407,
+      "maxWinNatural": {
+        "found": 1467,
+        "searched": 12310000
+      },
+      "tilt": 0.00065,
+      "books": 419475,
+      "naturalRtp": 96,
+      "naturalRtpStdErr": 0.49,
+      "seconds": 235.7,
+      "strata": [
+        {
+          "key": "none",
+          "naturalShare": 0.9969200657999997,
+          "sims": 320000,
+          "search": 10000000,
+          "keepX": 100,
+          "published": 329773,
+          "maxWinsFound": 0,
+          "naturalMeanX": 0.6395,
+          "pct": 99.6920066,
+          "oneIn": 1.00309,
+          "meanWinX": 0.641
+        },
+        {
+          "key": "turn",
+          "naturalShare": 0.0029666070000000004,
+          "sims": 50000,
+          "search": 1500000,
+          "keepX": 2000,
+          "published": 55607,
+          "maxWinsFound": 3,
+          "naturalMeanX": 96.6377,
+          "pct": 0.2966607,
+          "oneIn": 337.085,
+          "meanWinX": 96.793
+        },
+        {
+          "key": "scorch",
+          "naturalShare": 0.00011164650000000003,
+          "sims": 20000,
+          "search": 800000,
+          "keepX": 5000,
+          "published": 24095,
+          "maxWinsFound": 1441,
+          "naturalMeanX": 290.252,
+          "pct": 0.0111646,
+          "oneIn": 8956.84,
+          "meanWinX": 290.673
+        },
+        {
+          "key": "rider",
+          "naturalShare": 0.0000016807000000000007,
+          "sims": 10000,
+          "search": 10000,
+          "keepX": 0,
+          "published": 10000,
+          "maxWinsFound": 23,
+          "naturalMeanX": 2017.0296,
+          "pct": 0.0001681,
+          "oneIn": 594990,
+          "meanWinX": 2017.194
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "oneIn": 337.085,
+          "meanWinX": 96.403,
+          "meanSpins": 8.1,
+          "meanEndLanternTotal": 47.4,
+          "retriggerPct": 2.45,
+          "pAtLeast5000xPct": 0.0282,
+          "maxWinPct": 0.0002
+        },
+        "scorch": {
+          "oneIn": 8956.84,
+          "meanWinX": 290.291,
+          "meanSpins": 8.098,
+          "meanEndLanternTotal": 35.4,
+          "retriggerPct": 2.46,
+          "pAtLeast5000xPct": 0.5271,
+          "maxWinPct": 0.1807
+        },
+        "rider": {
+          "oneIn": 594990,
+          "meanWinX": 2016.955,
+          "meanSpins": 10.126,
+          "meanEndLanternTotal": 107.3,
+          "retriggerPct": 3.12,
+          "pAtLeast5000xPct": 2.6119,
+          "maxWinPct": 0.2302
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 603.682,
+        "lanternShareOfWin": 0.987,
+        "withLanternTotal100PlusPct": 54.88,
+        "withLanternTotal250PlusPct": 34.2
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 146.573,
+        "atLeast50xOneIn": 302.53,
+        "atLeast200xOneIn": 1303.24,
+        "atLeast1000xOneIn": 10310.8
+      },
+      "firstSpin": {
+        "mortarOneIn": 12.1498,
+        "mortarNoWinPct": 3.85,
+        "mortarMeanWinX": 7.472,
+        "stompOneIn": 39.5638,
+        "lanternTotal250PlusOneIn": 1120.92
+      },
+      "risk": {
+        "stdDevBet": 23.828,
+        "stdDevPerCost": 23.828,
+        "pAtLeast5000x": 0.00000147,
+        "pAtLeast10000x": 2.115e-7,
+        "etlOver40xCost": 0.6694,
+        "cvar1pctBet": 80.4,
+        "cvar1pctPerCost": 80.44
+      }
+    },
+    "ante": {
+      "cost": 3,
+      "label": "Ante Bet",
+      "rtp": 96.22,
+      "hitRate": 0.3871,
+      "hitOneIn": 2.584,
+      "winBelowCostPct": 35.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 347274,
+      "maxWinNatural": {
+        "found": 1532,
+        "searched": 12310000
+      },
+      "tilt": 0.00453,
+      "books": 419058,
+      "naturalRtp": 95.164,
+      "naturalRtpStdErr": 0.211,
+      "seconds": 224.3,
+      "strata": [
+        {
+          "key": "none",
+          "naturalShare": 0.9803540025739157,
+          "sims": 320000,
+          "search": 10000000,
+          "keepX": 100,
+          "published": 329445,
+          "maxWinsFound": 0,
+          "naturalMeanX": 0.614,
+          "pct": 98.0354003,
+          "oneIn": 1.02004,
+          "meanWinX": 0.623
+        },
+        {
+          "key": "turn",
+          "naturalShare": 0.01818998335592202,
+          "sims": 50000,
+          "search": 1500000,
+          "keepX": 2000,
+          "published": 55539,
+          "maxWinsFound": 5,
+          "naturalMeanX": 96.5389,
+          "pct": 1.8189983,
+          "oneIn": 54.9753,
+          "meanWinX": 97.57
+        },
+        {
+          "key": "scorch",
+          "naturalShare": 0.0014121613695909886,
+          "sims": 20000,
+          "search": 800000,
+          "keepX": 5000,
+          "published": 24074,
+          "maxWinsFound": 1502,
+          "naturalMeanX": 289.544,
+          "pct": 0.1412161,
+          "oneIn": 708.134,
+          "meanWinX": 292.45
+        },
+        {
+          "key": "rider",
+          "naturalShare": 0.00004385270057140223,
+          "sims": 10000,
+          "search": 10000,
+          "keepX": 0,
+          "published": 10000,
+          "maxWinsFound": 25,
+          "naturalMeanX": 2007.4752,
+          "pct": 0.0043853,
+          "oneIn": 22803.6,
+          "meanWinX": 2008.616
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "oneIn": 54.9753,
+          "meanWinX": 97.171,
+          "meanSpins": 8.102,
+          "meanEndLanternTotal": 47.8,
+          "retriggerPct": 2.49,
+          "pAtLeast5000xPct": 0.0282,
+          "maxWinPct": 0.0003
+        },
+        "scorch": {
+          "oneIn": 708.134,
+          "meanWinX": 292.136,
+          "meanSpins": 8.094,
+          "meanEndLanternTotal": 34.8,
+          "retriggerPct": 2.35,
+          "pAtLeast5000xPct": 0.5342,
+          "maxWinPct": 0.1917
+        },
+        "rider": {
+          "oneIn": 22803.6,
+          "meanWinX": 2008.253,
+          "meanSpins": 10.121,
+          "meanEndLanternTotal": 106.6,
+          "retriggerPct": 2.97,
+          "pAtLeast5000xPct": 2.6137,
+          "maxWinPct": 0.2519
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 187.62,
+        "lanternShareOfWin": 0.9837,
+        "withLanternTotal100PlusPct": 46.52,
+        "withLanternTotal250PlusPct": 23
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 60.6084,
+        "atLeast50xOneIn": 106.699,
+        "atLeast200xOneIn": 362.708,
+        "atLeast1000xOneIn": 2478.35
+      },
+      "firstSpin": {
+        "mortarOneIn": 12.1975,
+        "mortarNoWinPct": 4.55,
+        "mortarMeanWinX": 7.247,
+        "stompOneIn": 40.2125,
+        "lanternTotal250PlusOneIn": 1099.67
+      },
+      "risk": {
+        "stdDevBet": 54.054,
+        "stdDevPerCost": 18.018,
+        "pAtLeast5000x": 0.00001392,
+        "pAtLeast10000x": 0.00000288,
+        "etlOver40xCost": 0.6868,
+        "cvar1pctBet": 244.5,
+        "cvar1pctPerCost": 81.49
+      }
+    },
+    "ride": {
+      "cost": 100,
+      "label": "Wild Ride",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 80.57,
+      "maxWin": 10000,
+      "maxWinOneIn": 67929,
+      "maxWinNatural": {
+        "found": 59,
+        "searched": 4000000
+      },
+      "tilt": -0.00047,
+      "books": 128304,
+      "naturalRtp": 96.273,
+      "naturalRtpStdErr": 0.135,
+      "seconds": 36.5,
+      "strata": [
+        {
+          "key": "all",
+          "naturalShare": 1,
+          "sims": 120000,
+          "search": 4000000,
+          "keepX": 3000,
+          "published": 128304,
+          "maxWinsFound": 59,
+          "naturalMeanX": 96.2725,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "ride": {
+          "oneIn": 1,
+          "meanWinX": 96.22,
+          "meanSpins": 1,
+          "meanEndLanternTotal": 35.9,
+          "retriggerPct": 0,
+          "pAtLeast5000xPct": 0.0286,
+          "maxWinPct": 0.0015
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 5.14643,
+        "lanternShareOfWin": 0.9873,
+        "withLanternTotal100PlusPct": 46.8,
+        "withLanternTotal250PlusPct": 16.72
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.67758,
+        "atLeast50xOneIn": 2.82697,
+        "atLeast200xOneIn": 10.2326,
+        "atLeast1000xOneIn": 90.7446
+      },
+      "firstSpin": {
+        "mortarOneIn": 1,
+        "mortarNoWinPct": 0,
+        "mortarMeanWinX": 96.248,
+        "stompOneIn": 41.141,
+        "lanternTotal250PlusOneIn": 30.7773
+      },
+      "risk": {
+        "stdDevBet": 269.041,
+        "stdDevPerCost": 2.69,
+        "pAtLeast5000x": 0.000286,
+        "pAtLeast10000x": 0.00001472,
+        "etlOver40xCost": 0.0297,
+        "cvar1pctBet": 2145.1,
+        "cvar1pctPerCost": 21.45
+      }
+    },
+    "turn": {
+      "cost": 100,
+      "label": "Turn, Hut, Turn",
+      "rtp": 96.22,
+      "hitRate": 0.9995,
+      "hitOneIn": 1,
+      "winBelowCostPct": 80.01,
+      "maxWin": 10000,
+      "maxWinOneIn": 177060,
+      "maxWinNatural": {
+        "found": 17,
+        "searched": 3000000
+      },
+      "tilt": -0.0008,
+      "books": 105899,
+      "naturalRtp": 96.316,
+      "naturalRtpStdErr": 0.158,
+      "seconds": 213,
+      "strata": [
+        {
+          "key": "all",
+          "naturalShare": 1,
+          "sims": 100000,
+          "search": 3000000,
+          "keepX": 3000,
+          "published": 105899,
+          "maxWinsFound": 17,
+          "naturalMeanX": 96.3157,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "oneIn": 1,
+          "meanWinX": 96.202,
+          "meanSpins": 8.099,
+          "meanEndLanternTotal": 48.1,
+          "retriggerPct": 2.43,
+          "pAtLeast5000xPct": 0.0277,
+          "maxWinPct": 0.0006
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 5.01337,
+        "lanternShareOfWin": 0.9861,
+        "withLanternTotal100PlusPct": 48.68,
+        "withLanternTotal250PlusPct": 20.76
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.77152,
+        "atLeast50xOneIn": 2.91884,
+        "atLeast200xOneIn": 9.66471,
+        "atLeast1000xOneIn": 81.3827
+      },
+      "firstSpin": {
+        "mortarOneIn": null,
+        "mortarNoWinPct": null,
+        "mortarMeanWinX": null,
+        "stompOneIn": null,
+        "lanternTotal250PlusOneIn": null
+      },
+      "risk": {
+        "stdDevBet": 274.165,
+        "stdDevPerCost": 2.742,
+        "pAtLeast5000x": 0.0002772,
+        "pAtLeast10000x": 0.000005648,
+        "etlOver40xCost": 0.0308,
+        "cvar1pctBet": 2196.4,
+        "cvar1pctPerCost": 21.96
+      }
+    },
+    "scorch": {
+      "cost": 300,
+      "label": "Scorched Trail",
+      "rtp": 96.22,
+      "hitRate": 0.9999,
+      "hitOneIn": 1,
+      "winBelowCostPct": 78.76,
+      "maxWin": 10000,
+      "maxWinOneIn": 540,
+      "maxWinNatural": {
+        "found": 1871,
+        "searched": 1000000
+      },
+      "tilt": -0.00321,
+      "books": 84895,
+      "naturalRtp": 96.575,
+      "naturalRtpStdErr": 0.25,
+      "seconds": 93.1,
+      "strata": [
+        {
+          "key": "all",
+          "naturalShare": 1,
+          "sims": 80000,
+          "search": 1000000,
+          "keepX": 5000,
+          "published": 84895,
+          "maxWinsFound": 1871,
+          "naturalMeanX": 289.7264,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "scorch": {
+          "oneIn": 1,
+          "meanWinX": 288.645,
+          "meanSpins": 8.095,
+          "meanEndLanternTotal": 35.2,
+          "retriggerPct": 2.4,
+          "pAtLeast5000xPct": 0.5277,
+          "maxWinPct": 0.1853
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 2.30256,
+        "lanternShareOfWin": 0.9733,
+        "withLanternTotal100PlusPct": 14.27,
+        "withLanternTotal250PlusPct": 5.44
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.10779,
+        "atLeast50xOneIn": 1.55825,
+        "atLeast200xOneIn": 3.65244,
+        "atLeast1000xOneIn": 18.0332
+      },
+      "firstSpin": {
+        "mortarOneIn": null,
+        "mortarNoWinPct": null,
+        "mortarMeanWinX": null,
+        "stompOneIn": null,
+        "lanternTotal250PlusOneIn": null
+      },
+      "risk": {
+        "stdDevBet": 747.208,
+        "stdDevPerCost": 2.491,
+        "pAtLeast5000x": 0.005277,
+        "pAtLeast10000x": 0.001853,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 6133.6,
+        "cvar1pctPerCost": 20.45
+      }
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Bonus",
+      "rtp": 96.22,
+      "hitRate": 0.8488,
+      "hitOneIn": 1.178,
+      "winBelowCostPct": 67.57,
+      "maxWin": 10000,
+      "maxWinOneIn": 1214,
+      "maxWinNatural": {
+        "found": 1015,
+        "searched": 1545000
+      },
+      "tilt": -0.01117,
+      "books": 129403,
+      "naturalRtp": 96.794,
+      "naturalRtpStdErr": 0.212,
+      "seconds": 101.2,
+      "strata": [
+        {
+          "key": "none",
+          "naturalShare": 0.25,
+          "sims": 25000,
+          "search": 25000,
+          "keepX": 0,
+          "published": 25000,
+          "maxWinsFound": 0,
+          "naturalMeanX": 0.5711,
+          "pct": 25,
+          "oneIn": 4,
+          "meanWinX": 0.568
+        },
+        {
+          "key": "turn",
+          "naturalShare": 0.34,
+          "sims": 40000,
+          "search": 1000000,
+          "keepX": 3000,
+          "published": 41890,
+          "maxWinsFound": 4,
+          "naturalMeanX": 95.7342,
+          "pct": 34,
+          "oneIn": 2.94118,
+          "meanWinX": 94.893
+        },
+        {
+          "key": "scorch",
+          "naturalShare": 0.33,
+          "sims": 40000,
+          "search": 500000,
+          "keepX": 5000,
+          "published": 42513,
+          "maxWinsFound": 957,
+          "naturalMeanX": 291.0173,
+          "pct": 33,
+          "oneIn": 3.0303,
+          "meanWinX": 287.302
+        },
+        {
+          "key": "rider",
+          "naturalShare": 0.08,
+          "sims": 20000,
+          "search": 20000,
+          "keepX": 0,
+          "published": 20000,
+          "maxWinsFound": 54,
+          "naturalMeanX": 2020.6689,
+          "pct": 8,
+          "oneIn": 12.5,
+          "meanWinX": 2018.062
+        }
+      ],
+      "bonuses": {
+        "turn": {
+          "oneIn": 2.94118,
+          "meanWinX": 94.874,
+          "meanSpins": 8.102,
+          "meanEndLanternTotal": 47.1,
+          "retriggerPct": 2.5,
+          "pAtLeast5000xPct": 0.0265,
+          "maxWinPct": 0.0004
+        },
+        "scorch": {
+          "oneIn": 3.0303,
+          "meanWinX": 287.286,
+          "meanSpins": 8.096,
+          "meanEndLanternTotal": 34.5,
+          "retriggerPct": 2.37,
+          "pAtLeast5000xPct": 0.5263,
+          "maxWinPct": 0.1849
+        },
+        "rider": {
+          "oneIn": 12.5,
+          "meanWinX": 2018.05,
+          "meanSpins": 10.124,
+          "meanEndLanternTotal": 107.4,
+          "retriggerPct": 3.04,
+          "pAtLeast5000xPct": 2.4704,
+          "maxWinPct": 0.2654
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 3.43803,
+        "lanternShareOfWin": 0.976,
+        "withLanternTotal100PlusPct": 21.44,
+        "withLanternTotal250PlusPct": 8.01
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.75296,
+        "atLeast50xOneIn": 2.4525,
+        "atLeast200xOneIn": 4.87489,
+        "atLeast1000xOneIn": 9.80124
+      },
+      "firstSpin": {
+        "mortarOneIn": 49.3186,
+        "mortarNoWinPct": 2.42,
+        "mortarMeanWinX": 6.67,
+        "stompOneIn": 143.268,
+        "lanternTotal250PlusOneIn": 8373.39
+      },
+      "risk": {
+        "stdDevBet": 740.048,
+        "stdDevPerCost": 2.467,
+        "pAtLeast5000x": 0.003803,
+        "pAtLeast10000x": 0.0008239,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 5123,
+        "cvar1pctPerCost": 17.08
+      }
+    }
+  },
+  "checks": {
+    "rtpBand_96_15_96_30": true,
+    "rtpSpreadAtMost0_15": true,
+    "baseHitAtLeast1in20": true,
+    "baseStdDevAtLeast0_6": true,
+    "maxWinObtainableEveryMode": true,
+    "maxWinAtLeast1in10M": true,
+    "tiltSmall": true,
+    "p5000xUnder1pct": true,
+    "p10000xUnder0_2pct": true,
+    "etlOver40xUnder0_8": true,
+    "cvarPerCostUnder700": true,
+    "maxCostUnder1000": true,
+    "wildRideAlwaysPays": true,
+    "mysterySharesExact": true
+  }
+}

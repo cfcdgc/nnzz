@@ -1,0 +1,33 @@
+The attached image is the finished symbol sheet of a cartoon slot game (goose, cauldron, golden egg, nesting doll, cat). Paint a second sprite sheet with the separate MOVING PARTS of those five symbols. The parts will be laid over or assembled into the symbols in code, so each one must match its symbol exactly in design, colour, lighting, painting hand and drawing scale (a part is drawn at the size it has on the symbol in the attached sheet, enlarged by the same factor for all parts). TWENTY cells in a strict grid of 5 columns and 4 rows on a 3:2 canvas. Each part is drawn whole and alone, centred in its own cell with clear empty space around it; nothing touches, overlaps or is cropped.
+
+BACKGROUND: one perfectly flat, uniform mid-grey (#808080) backdrop over the whole canvas, with no gradient, no vignette and no texture. No cast shadows, no ground shadows, no glow, smoke or sparkles spilling outside the parts, no grid lines, no labels, no text, no numbers.
+
+STYLE: chunky, full-volume stylized cartoon painting, fat rounded toy-like forms, big simple shapes, few tiny details, saturated colour, soft but crisp shading, thin dark edge, light rim. Not photorealistic.
+
+Row 1 - CAT parts:
+1. CAT EYE: one complete round glowing yellow eyeball with a thin dark rim and NO pupil at all (a blank yellow eye).
+2. CAT PUPIL: one perfectly round glossy black pupil with one small white highlight.
+3. CAT EYELID: one closed eyelid: a round dome of dark indigo-violet fur with a curved dark lash line along its lower edge, big enough to cover one whole eye.
+4. CAT MOUTH: an open hissing cat mouth as a separate shape: dark red inside, a pink tongue, two long upper fangs and two small lower fangs, with a rim of indigo fur around it.
+5. CAT EAR: one pointed cat ear, indigo-violet fur with pink inside and violet-blue rim light, with extra plain fur length at its root.
+
+Row 2 - DOLL parts (the nesting doll opened at its waist seam):
+6. DOLL TOP: the upper half of the red nesting doll (head with face and gold kerchief, shoulders), cut straight at the waist seam.
+7. DOLL BOTTOM: the lower half of the same doll with the gold flower ornament and red gem, with an open hollow rim at the top showing a dark inside.
+8. SMALL DOLL: a smaller complete nesting doll of the same family, glossy emerald green with gold ornaments and a sly face.
+9. GOLD DOLL: a tiny complete nesting doll made of solid polished gold with one ruby on its belly.
+10. GREEN DROP: one fat glossy drop of toxic-green brew.
+
+Row 3 - GOOSE and CAULDRON parts:
+11. GOOSE LOWER BEAK: the lower half of the orange goose beak alone, a long tapering mandible with a darker inside on top, with extra plain length at the hinge end.
+12. GOOSE TONGUE: one long pointed pink goose tongue.
+13. GOOSE EYELID: one white feathered eyelid with a heavy angry brow, big enough to cover the eye of the goose.
+14. FEATHER: one fluffy white goose feather.
+15. BUBBLE: one fat glossy toxic-green brew bubble with a bright highlight.
+
+Row 4 - CAULDRON and EGG parts:
+16. FOAM: a thick wide blob of toxic-green foam with three long drips hanging down, as if it were pouring over a rim.
+17. STEAM SKULL: a puff of pale green steam shaped like a simple cartoon skull, soft but with a clear outline.
+18. EGG CAP: the top third of the golden egg alone, a dome whose lower edge is the jagged zigzag crack.
+19. EGG BASE: the lower two thirds of the same golden egg with its jewelled band, whose upper edge is the matching jagged zigzag crack, open on top with bright white-yellow light glowing inside the opening.
+20. NEEDLE: one long shining golden sewing needle with an eye at its top end, standing upright.

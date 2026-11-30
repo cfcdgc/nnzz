@@ -1,0 +1,18 @@
+A game-asset sprite sheet of separate CUT-OUT PARTS for one cartoon "skull lantern on a stake" used in a slot game about a fairy-tale witch hut. 3:2 canvas. The parts are separate objects that will be assembled and animated in code, so every part is drawn whole, on its own, with clear empty space around it; nothing touches or overlaps; nothing is cropped by the canvas edge.
+
+BACKGROUND: one perfectly flat, uniform mid-grey (#808080) over the whole canvas, no gradient, no vignette, no texture. No cast shadows, no ground shadows, no glow or smoke spilling onto the background, no grid lines, no labels, no text or numbers anywhere.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio; funny-scary and toy-like, not anatomical; big simple rounded shapes, far fewer tiny details than the attached reference crop (which shows the palette and materials of the same game: use its bone, wood and fire colours, but make the skull rounder, simpler and more cartoon). Saturated colour, soft but crisp shading, thin dark edge, light rim.
+
+LAYOUT:
+- LEFT THIRD of the canvas: two tall crooked sharpened wooden fence stakes standing side by side, each almost as tall as the canvas, weathered brown wood with two or three big knots and short stubby branch pegs, a few simple patches of teal moss. One leans slightly left, the other slightly right. Their top ends are plain and blunt (a skull will sit on them).
+- RIGHT TWO THIRDS: a grid of 3 columns and 3 rows with these nine parts:
+  1. SKULL: one big cartoon skull seen from the front WITHOUT its lower jaw: oversized round cranium, two huge round eye sockets that are flat dark and EMPTY (no glow, no eyes), a tiny upside-down-heart nose hole, a row of five big square upper teeth. Warm bone colour with a clear light rim.
+  2. JAW: the matching separate lower jaw with five big square lower teeth, drawn on its own, with the two hinge ends extended a little longer than natural (they will be hidden behind the cheeks of the skull).
+  3. PLAQUE: a small blank hanging wooden plaque, charred dark wood with a pale bone rim, hanging from two short ropes, completely empty face.
+  4. SOCKET EMBERS: a pair of two round glowing orange ember coals side by side (they will sit inside the eye sockets), white-yellow hot centres.
+  5. SMALL FLAME: a small chunky cartoon flame, orange with a yellow core, crisp solid shape.
+  6. BIG FLAME: a big roaring cartoon flame with three tongues, orange-red with yellow-white core, crisp solid shape.
+  7. GHOST FLAME: a huge wild ghost flame with five tongues, spectral green with a white core, crisp solid shape.
+  8. FIREBALL: a round ember fireball with a short comet tail of sparks pointing left.
+  9. CROW: a fat cartoon crow perched and seen from the side, facing left, charcoal blue-black feathers with a strong blue rim light, big beak, one beady yellow eye.

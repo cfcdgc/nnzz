@@ -1,18 +1,4 @@
-checks  2026-11-28T06:17:45.727Z  brand aw  groups: kart bet
-27 checks, 15 failed, 119 s
+checks  2026-11-30T15:44:12.676Z  brand aw  groups: social
+8 checks, 0 failed, 23 s
 
-FAIL kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":25770,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":7380,"oran":0.396,"acik":0,"onde":0,"ornek":[]},"zoneB":117}
-FAIL kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":25770,"oran":1.002,"acik":1,"onde":0,"ornek":[]},"ust":{"n":7380,"oran":0.415,"acik":0,"onde":0,"ornek":[]},"zoneB":117}
-FAIL kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":37120,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":26240,"oran":0.53,"acik":0,"onde":0,"ornek":[]},"zoneB":117}
-FAIL kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":38295,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":12285,"oran":0.423,"acik":0,"onde":0,"ornek":[]},"zoneB":215}
-FAIL kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":38295,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":12285,"oran":0.437,"acik":0,"onde":0,"ornek":[]},"zoneB":215}
-FAIL kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":38520,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":14760,"oran":0.542,"acik":0,"onde":0,"ornek":[]},"zoneB":215}
-FAIL kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":15295,"oran":1,"acik":0.9993,"onde":0.00013,"ornek":[[258,761,172,120],[252,805,64,21]]},"ust":{"n":6409,"oran":0.418,"acik":0,"onde":0,"ornek":[]},"zoneB":161}
-FAIL kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":15295,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":6409,"oran":0.431,"acik":0.0015,"onde":0,"ornek":[]},"zoneB":161}
-FAIL kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)  {"alt":{"n":15600,"oran":1,"acik":1,"onde":0,"ornek":[]},"ust":{"n":7995,"oran":0.536,"acik":0,"onde":0,"ornek":[]},"zoneB":161}
-FAIL bet: ante (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$1.00","ante","$1.00","$1.00",["ante:1000000"],null,"$1.00"],"expected":["$1.00","ante","$3.00","$3.00",["ante:1000000"],null,"$1.00"]}
-FAIL bet: crown (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$1.00","crown","$1.00","$1.00",["crown:1000000"],null,"$1.00"],"expected":["$1.00","crown","$100.00","$100.00",["crown:1000000"],null,"$1.00"]}
-FAIL bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$1.00","mystery","$1.00","$1.00",["mystery:1000000"],null,"$1.00"],"expected":["$1.00","mystery","$300.00","$300.00",["mystery:1000000"],null,"$1.00"]}
-FAIL bet: ante (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$0.20","ante","$0.20","$0.20",["ante:200000"],null,"$0.20"],"expected":["$0.20","ante","$0.60","$0.60",["ante:200000"],null,"$0.20"]}
-FAIL bet: crown (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$0.20","crown","$0.20","$0.20",["crown:200000"],null,"$0.20"],"expected":["$0.20","crown","$20.00","$20.00",["crown:200000"],null,"$0.20"]}
-FAIL bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet  {"got":["$0.20","mystery","$0.20","$0.20",["mystery:200000"],null,"$0.20"],"expected":["$0.20","mystery","$60.00","$60.00",["mystery:200000"],null,"$0.20"]}
+

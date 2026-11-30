@@ -1,0 +1,1805 @@
+{
+ "note": "Example round ids from the published books (engine.playRound(mode, id) rebuilds each one). x = payout in bets. Written by math/verify.js.",
+ "builtFromEngineSha256": "659615d73de24c99cc90cc08d730d6ea90852ea0aa55c03d472aa15315fe24d9",
+ "modes": {
+  "base": {
+   "mostMortarsBaseSpin": [
+    {
+     "id": 30007798,
+     "x": 1870.45,
+     "mortars": 3
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 20419763,
+     "x": 9998.55
+    }
+   ],
+   "smallWin": [
+    {
+     "id": 2,
+     "x": 0.05
+    },
+    {
+     "id": 3,
+     "x": 0.1
+    }
+   ],
+   "subCent_5": [
+    {
+     "id": 2,
+     "x": 0.05,
+     "at010Bet": 0.005
+    },
+    {
+     "id": 4,
+     "x": 0.05,
+     "at010Bet": 0.005
+    }
+   ],
+   "zeroWin": [
+    {
+     "id": 6
+    },
+    {
+     "id": 7
+    }
+   ],
+   "mortarPlusStomp": [
+    {
+     "id": 17,
+     "x": 1.25,
+     "total": 5
+    },
+    {
+     "id": 1061,
+     "x": 0.9,
+     "total": 3
+    }
+   ],
+   "twoBonusNoTrigger": [
+    {
+     "id": 18,
+     "x": 0
+    },
+    {
+     "id": 35,
+     "x": 0
+    }
+   ],
+   "subCent_25": [
+    {
+     "id": 30,
+     "x": 0.25,
+     "at010Bet": 0.025
+    },
+    {
+     "id": 573,
+     "x": 0.25,
+     "at010Bet": 0.025
+    }
+   ],
+   "subCent_15": [
+    {
+     "id": 45,
+     "x": 0.15,
+     "at010Bet": 0.015
+    },
+    {
+     "id": 52,
+     "x": 0.15,
+     "at010Bet": 0.015
+    }
+   ],
+   "stompAloneNoWin": [
+    {
+     "id": 68,
+     "x": 0
+    },
+    {
+     "id": 86,
+     "x": 0
+    }
+   ],
+   "stompAloneWin": [
+    {
+     "id": 77,
+     "x": 0.1
+    },
+    {
+     "id": 408,
+     "x": 0.3
+    }
+   ],
+   "trailOverBonusOrStomp": [
+    {
+     "id": 343,
+     "x": 1.75
+    },
+    {
+     "id": 527,
+     "x": 0.6
+    }
+   ],
+   "mortarLanternNoWin": [
+    {
+     "id": 536,
+     "total": 2
+    },
+    {
+     "id": 795,
+     "total": 2
+    }
+   ],
+   "win50x": [
+    {
+     "id": 2150,
+     "x": 50.5
+    },
+    {
+     "id": 2838,
+     "x": 50
+    }
+   ],
+   "lantern250BaseSpin": [
+    {
+     "id": 2231,
+     "x": 125,
+     "total": 250
+    },
+    {
+     "id": 2371,
+     "x": 214.2,
+     "total": 252
+    }
+   ],
+   "win20x": [
+    {
+     "id": 6951,
+     "x": 21.25
+    },
+    {
+     "id": 6961,
+     "x": 20
+    }
+   ],
+   "lantern500BaseSpin": [
+    {
+     "id": 10392,
+     "x": 125,
+     "total": 500
+    },
+    {
+     "id": 13457,
+     "x": 325,
+     "total": 500
+    }
+   ],
+   "win150x": [
+    {
+     "id": 12589,
+     "x": 155
+    },
+    {
+     "id": 18970,
+     "x": 160
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 26177,
+     "x": 1262.5
+    },
+    {
+     "id": 50189,
+     "x": 1275
+    }
+   ],
+   "trigger_turn": [
+    {
+     "id": 10000001,
+     "x": 1.8,
+     "spins": 8
+    },
+    {
+     "id": 10000002,
+     "x": 86.8,
+     "spins": 8
+    },
+    {
+     "id": 10000003,
+     "x": 9.55,
+     "spins": 8
+    }
+   ],
+   "longestBonus_turn": [
+    {
+     "id": 10036238,
+     "x": 3020.6,
+     "spins": 24
+    }
+   ],
+   "highestLanternTotal_turn": [
+    {
+     "id": 10352803,
+     "x": 4919.65,
+     "total": 1528
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 30006778,
+     "x": 8910.95,
+     "flights": 18
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 10000007,
+     "x": 12.15
+    },
+    {
+     "id": 10000010,
+     "x": 43.9
+    }
+   ],
+   "retrigger_turn": [
+    {
+     "id": 10000029,
+     "x": 19.55,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 10000076,
+     "x": 19.5,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 10000148,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 10003908,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "subCent_145": [
+    {
+     "id": 10000401,
+     "x": 1.45,
+     "at010Bet": 0.145
+    },
+    {
+     "id": 10003953,
+     "x": 1.45,
+     "at010Bet": 0.145
+    }
+   ],
+   "maxWin_turn": [
+    {
+     "id": 10123373,
+     "spins": 11
+    },
+    {
+     "id": 10845253,
+     "spins": 11
+    },
+    {
+     "id": 11256674,
+     "spins": 8
+    }
+   ],
+   "trigger_scorch": [
+    {
+     "id": 20000001,
+     "x": 708.75,
+     "spins": 8
+    },
+    {
+     "id": 20000002,
+     "x": 3,
+     "spins": 8
+    },
+    {
+     "id": 20000003,
+     "x": 5.85,
+     "spins": 8
+    }
+   ],
+   "longestBonus_scorch": [
+    {
+     "id": 20052826,
+     "x": 6058.4,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_scorch": [
+    {
+     "id": 20736110,
+     "x": 10000,
+     "total": 1325
+    }
+   ],
+   "mostEmbers_scorch": [
+    {
+     "id": 20648385,
+     "x": 7177.5,
+     "embers": 21
+    }
+   ],
+   "retrigger_scorch": [
+    {
+     "id": 20000007,
+     "x": 424.1,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 20000031,
+     "x": 452.55,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_scorch": [
+    {
+     "id": 20000160,
+     "spins": 8
+    },
+    {
+     "id": 20001015,
+     "spins": 8
+    },
+    {
+     "id": 20001739,
+     "spins": 8
+    }
+   ],
+   "trigger_rider": [
+    {
+     "id": 30000001,
+     "x": 1860.3,
+     "spins": 10
+    },
+    {
+     "id": 30000002,
+     "x": 1838.1,
+     "spins": 10
+    },
+    {
+     "id": 30000003,
+     "x": 1626.75,
+     "spins": 10
+    }
+   ],
+   "longestBonus_rider": [
+    {
+     "id": 30006778,
+     "x": 8910.95,
+     "spins": 18
+    }
+   ],
+   "highestLanternTotal_rider": [
+    {
+     "id": 30000369,
+     "x": 10000,
+     "total": 1200
+    }
+   ],
+   "retrigger_rider": [
+    {
+     "id": 30000015,
+     "x": 5364.6,
+     "spins": 14,
+     "retriggers": 1
+    },
+    {
+     "id": 30000042,
+     "x": 8668.8,
+     "spins": 14,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_rider": [
+    {
+     "id": 30000369,
+     "spins": 14
+    },
+    {
+     "id": 30001443,
+     "spins": 14
+    },
+    {
+     "id": 30001754,
+     "spins": 14
+    }
+   ]
+  },
+  "ante": {
+   "smallWin": [
+    {
+     "id": 1,
+     "x": 0.15
+    },
+    {
+     "id": 5,
+     "x": 0.05
+    }
+   ],
+   "subCent_15": [
+    {
+     "id": 1,
+     "x": 0.15,
+     "at010Bet": 0.015
+    },
+    {
+     "id": 39,
+     "x": 0.15,
+     "at010Bet": 0.015
+    }
+   ],
+   "twoBonusNoTrigger": [
+    {
+     "id": 1,
+     "x": 0.15
+    },
+    {
+     "id": 26,
+     "x": 0
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 20334589,
+     "x": 9996.75
+    }
+   ],
+   "zeroWin": [
+    {
+     "id": 2
+    },
+    {
+     "id": 3
+    }
+   ],
+   "subCent_5": [
+    {
+     "id": 5,
+     "x": 0.05,
+     "at010Bet": 0.005
+    },
+    {
+     "id": 11,
+     "x": 0.05,
+     "at010Bet": 0.005
+    }
+   ],
+   "mostMortarsBaseSpin": [
+    {
+     "id": 2091909,
+     "x": 322,
+     "mortars": 4
+    }
+   ],
+   "win50x": [
+    {
+     "id": 75,
+     "x": 55
+    },
+    {
+     "id": 2491,
+     "x": 50
+    }
+   ],
+   "mortarPlusStomp": [
+    {
+     "id": 85,
+     "x": 100,
+     "total": 250
+    },
+    {
+     "id": 419,
+     "x": 0.9,
+     "total": 3
+    }
+   ],
+   "lantern250BaseSpin": [
+    {
+     "id": 85,
+     "x": 100,
+     "total": 250
+    },
+    {
+     "id": 8654,
+     "x": 1250,
+     "total": 250
+    }
+   ],
+   "stompAloneNoWin": [
+    {
+     "id": 114,
+     "x": 0
+    },
+    {
+     "id": 126,
+     "x": 0
+    }
+   ],
+   "subCent_25": [
+    {
+     "id": 135,
+     "x": 0.25,
+     "at010Bet": 0.025
+    },
+    {
+     "id": 440,
+     "x": 0.25,
+     "at010Bet": 0.025
+    }
+   ],
+   "stompAloneWin": [
+    {
+     "id": 142,
+     "x": 0.1
+    },
+    {
+     "id": 244,
+     "x": 0.3
+    }
+   ],
+   "trailOverBonusOrStomp": [
+    {
+     "id": 532,
+     "x": 0.7
+    },
+    {
+     "id": 537,
+     "x": 0.6
+    }
+   ],
+   "mortarLanternNoWin": [
+    {
+     "id": 871,
+     "total": 2
+    },
+    {
+     "id": 1549,
+     "total": 3
+    }
+   ],
+   "win20x": [
+    {
+     "id": 1813,
+     "x": 20
+    },
+    {
+     "id": 8928,
+     "x": 20
+    }
+   ],
+   "lantern500BaseSpin": [
+    {
+     "id": 3603,
+     "x": 175,
+     "total": 500
+    },
+    {
+     "id": 4827,
+     "x": 175,
+     "total": 500
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 8654,
+     "x": 1250
+    },
+    {
+     "id": 10822,
+     "x": 1287.5
+    }
+   ],
+   "win150x": [
+    {
+     "id": 58417,
+     "x": 150
+    },
+    {
+     "id": 61237,
+     "x": 150
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 2091909,
+     "x": 322
+    },
+    {
+     "id": 10000001,
+     "x": 117.4
+    }
+   ],
+   "trigger_turn": [
+    {
+     "id": 10000001,
+     "x": 117.4,
+     "spins": 8
+    },
+    {
+     "id": 10000002,
+     "x": 112.1,
+     "spins": 8
+    },
+    {
+     "id": 10000003,
+     "x": 136.2,
+     "spins": 8
+    }
+   ],
+   "longestBonus_turn": [
+    {
+     "id": 10025048,
+     "x": 381.85,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_turn": [
+    {
+     "id": 10196659,
+     "x": 3700,
+     "total": 2000
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 30003955,
+     "x": 10000,
+     "flights": 18
+    }
+   ],
+   "retrigger_turn": [
+    {
+     "id": 10000029,
+     "x": 15.55,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 10000058,
+     "x": 155.2,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "subCent_145": [
+    {
+     "id": 10000180,
+     "x": 1.45,
+     "at010Bet": 0.145
+    },
+    {
+     "id": 10000950,
+     "x": 1.45,
+     "at010Bet": 0.145
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 10000666,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 10001206,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "maxWin_turn": [
+    {
+     "id": 10159565,
+     "spins": 7
+    },
+    {
+     "id": 10755914,
+     "spins": 7
+    },
+    {
+     "id": 10822944,
+     "spins": 7
+    }
+   ],
+   "lanternAlreadyAtTop": [
+    {
+     "id": 10196659,
+     "x": 3700
+    }
+   ],
+   "trigger_scorch": [
+    {
+     "id": 20000001,
+     "x": 124.6,
+     "spins": 8
+    },
+    {
+     "id": 20000002,
+     "x": 1019.45,
+     "spins": 8
+    },
+    {
+     "id": 20000003,
+     "x": 384.95,
+     "spins": 8
+    }
+   ],
+   "longestBonus_scorch": [
+    {
+     "id": 20013770,
+     "x": 665.45,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_scorch": [
+    {
+     "id": 20379464,
+     "x": 10000,
+     "total": 1075
+    }
+   ],
+   "mostEmbers_scorch": [
+    {
+     "id": 20731174,
+     "x": 7825.8,
+     "embers": 22
+    }
+   ],
+   "retrigger_scorch": [
+    {
+     "id": 20000014,
+     "x": 242.9,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 20000078,
+     "x": 468.95,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_scorch": [
+    {
+     "id": 20000020,
+     "spins": 7
+    },
+    {
+     "id": 20000919,
+     "spins": 8
+    },
+    {
+     "id": 20001525,
+     "spins": 4
+    }
+   ],
+   "trigger_rider": [
+    {
+     "id": 30000001,
+     "x": 1660,
+     "spins": 10
+    },
+    {
+     "id": 30000002,
+     "x": 1848.6,
+     "spins": 10
+    },
+    {
+     "id": 30000003,
+     "x": 1865.7,
+     "spins": 10
+    }
+   ],
+   "longestBonus_rider": [
+    {
+     "id": 30003955,
+     "x": 10000,
+     "spins": 18
+    }
+   ],
+   "highestLanternTotal_rider": [
+    {
+     "id": 30007077,
+     "x": 10000,
+     "total": 1200
+    }
+   ],
+   "retrigger_rider": [
+    {
+     "id": 30000120,
+     "x": 5297.7,
+     "spins": 14,
+     "retriggers": 1
+    },
+    {
+     "id": 30000134,
+     "x": 4468.2,
+     "spins": 14,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_rider": [
+    {
+     "id": 30000318,
+     "spins": 14
+    },
+    {
+     "id": 30000590,
+     "spins": 14
+    },
+    {
+     "id": 30000594,
+     "spins": 17
+    }
+   ]
+  },
+  "ride": {
+   "win150x": [
+    {
+     "id": 1,
+     "x": 152.25
+    },
+    {
+     "id": 132,
+     "x": 165.85
+    }
+   ],
+   "highestLanternTotal_ride": [
+    {
+     "id": 3269488,
+     "x": 5925,
+     "total": 1500
+    }
+   ],
+   "ride_3mortars": [
+    {
+     "id": 1,
+     "x": 152.25
+    },
+    {
+     "id": 2,
+     "x": 68.4
+    }
+   ],
+   "ride_lowestWin": [
+    {
+     "id": 5564,
+     "x": 3.9
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 3,
+     "x": 856.8,
+     "flights": 5
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 3199770,
+     "x": 9753.6
+    }
+   ],
+   "ride_5mortars": [
+    {
+     "id": 3,
+     "x": 856.8
+    },
+    {
+     "id": 40,
+     "x": 131.25
+    }
+   ],
+   "win20x": [
+    {
+     "id": 4,
+     "x": 21.75
+    },
+    {
+     "id": 5,
+     "x": 24
+    }
+   ],
+   "ride_4mortars": [
+    {
+     "id": 8,
+     "x": 21.6
+    },
+    {
+     "id": 25,
+     "x": 40
+    }
+   ],
+   "win50x": [
+    {
+     "id": 12,
+     "x": 51.2
+    },
+    {
+     "id": 56,
+     "x": 57.15
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 33,
+     "x": 278.25
+    },
+    {
+     "id": 75,
+     "x": 148.5
+    }
+   ],
+   "ride_withStomp": [
+    {
+     "id": 149,
+     "x": 190
+    },
+    {
+     "id": 174,
+     "x": 96.8
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 310,
+     "x": 1033.5
+    },
+    {
+     "id": 792,
+     "x": 1039.35
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 942,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 1094,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "maxWin_ride": [
+    {
+     "id": 139933,
+     "spins": 1
+    },
+    {
+     "id": 416820,
+     "spins": 1
+    },
+    {
+     "id": 679416,
+     "spins": 1
+    }
+   ]
+  },
+  "turn": {
+   "longestBonus_turn": [
+    {
+     "id": 2411115,
+     "x": 4195.45,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_turn": [
+    {
+     "id": 1736885,
+     "x": 5668.15,
+     "total": 1755
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 71075,
+     "x": 209.1,
+     "flights": 16
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 1248104,
+     "x": 9942.8
+    }
+   ],
+   "trailOverBonusOrStomp": [
+    {
+     "id": 4,
+     "x": 7.3
+    },
+    {
+     "id": 46,
+     "x": 866.85
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 9,
+     "x": 25.9
+    },
+    {
+     "id": 12,
+     "x": 196.1
+    }
+   ],
+   "win20x": [
+    {
+     "id": 18,
+     "x": 20
+    },
+    {
+     "id": 35,
+     "x": 20.85
+    }
+   ],
+   "win50x": [
+    {
+     "id": 67,
+     "x": 55.7
+    },
+    {
+     "id": 115,
+     "x": 55.6
+    }
+   ],
+   "retrigger_turn": [
+    {
+     "id": 84,
+     "x": 20.65,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 98,
+     "x": 119.95,
+     "spins": 16,
+     "retriggers": 2
+    }
+   ],
+   "win150x": [
+    {
+     "id": 175,
+     "x": 158.35
+    },
+    {
+     "id": 313,
+     "x": 164.15
+    }
+   ],
+   "subCent_145": [
+    {
+     "id": 248,
+     "x": 1.45,
+     "at010Bet": 0.145
+    },
+    {
+     "id": 1548,
+     "x": 1.45,
+     "at010Bet": 0.145
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 300,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 693,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "subCent_25": [
+    {
+     "id": 320,
+     "x": 0.25,
+     "at010Bet": 0.025
+    },
+    {
+     "id": 351,
+     "x": 0.25,
+     "at010Bet": 0.025
+    }
+   ],
+   "subCent_15": [
+    {
+     "id": 388,
+     "x": 0.15,
+     "at010Bet": 0.015
+    },
+    {
+     "id": 1678,
+     "x": 0.15,
+     "at010Bet": 0.015
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 751,
+     "x": 1149.9
+    },
+    {
+     "id": 1066,
+     "x": 1297.2
+    }
+   ],
+   "subCent_5": [
+    {
+     "id": 867,
+     "x": 0.05,
+     "at010Bet": 0.005
+    },
+    {
+     "id": 2728,
+     "x": 0.05,
+     "at010Bet": 0.005
+    }
+   ],
+   "zeroWin": [
+    {
+     "id": 873
+    },
+    {
+     "id": 1248
+    }
+   ],
+   "maxWin_turn": [
+    {
+     "id": 61127,
+     "spins": 8
+    },
+    {
+     "id": 77483,
+     "spins": 5
+    },
+    {
+     "id": 275762,
+     "spins": 8
+    }
+   ],
+   "lanternAlreadyAtTop": [
+    {
+     "id": 857524,
+     "x": 3907.1
+    }
+   ]
+  },
+  "scorch": {
+   "longestBonus_scorch": [
+    {
+     "id": 358191,
+     "x": 5296.35,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_scorch": [
+    {
+     "id": 248772,
+     "x": 10000,
+     "total": 1085
+    }
+   ],
+   "mostEmbers_scorch": [
+    {
+     "id": 355834,
+     "x": 8123.4,
+     "embers": 24
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 14491,
+     "x": 1820.2,
+     "flights": 8
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 350850,
+     "x": 9999.9
+    }
+   ],
+   "win20x": [
+    {
+     "id": 9,
+     "x": 20.25
+    },
+    {
+     "id": 40,
+     "x": 24.05
+    }
+   ],
+   "trailOverBonusOrStomp": [
+    {
+     "id": 11,
+     "x": 16.95
+    },
+    {
+     "id": 27,
+     "x": 133
+    }
+   ],
+   "win150x": [
+    {
+     "id": 16,
+     "x": 155.25
+    },
+    {
+     "id": 37,
+     "x": 154.25
+    }
+   ],
+   "win50x": [
+    {
+     "id": 49,
+     "x": 52.9
+    },
+    {
+     "id": 60,
+     "x": 57
+    }
+   ],
+   "maxWin_scorch": [
+    {
+     "id": 84,
+     "spins": 4
+    },
+    {
+     "id": 372,
+     "spins": 4
+    },
+    {
+     "id": 822,
+     "spins": 8
+    }
+   ],
+   "retrigger_scorch": [
+    {
+     "id": 105,
+     "x": 481.1,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 157,
+     "x": 313.85,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 113,
+     "x": 763.95
+    },
+    {
+     "id": 122,
+     "x": 64.7
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 114,
+     "x": 1081.1
+    },
+    {
+     "id": 255,
+     "x": 1078.3
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 635,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 5398,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "zeroWin": [
+    {
+     "id": 12762
+    },
+    {
+     "id": 39881
+    }
+   ],
+   "subCent_5": [
+    {
+     "id": 14462,
+     "x": 0.05,
+     "at010Bet": 0.005
+    }
+   ]
+  },
+  "mystery": {
+   "smallWin": [
+    {
+     "id": 1,
+     "x": 0.15
+    },
+    {
+     "id": 3,
+     "x": 0.05
+    }
+   ],
+   "subCent_15": [
+    {
+     "id": 1,
+     "x": 0.15,
+     "at010Bet": 0.015
+    },
+    {
+     "id": 18,
+     "x": 0.15,
+     "at010Bet": 0.015
+    }
+   ],
+   "mystery_none": [
+    {
+     "id": 1,
+     "x": 0.15
+    },
+    {
+     "id": 2,
+     "x": 0
+    },
+    {
+     "id": 3,
+     "x": 0.05
+    }
+   ],
+   "mystery_none_0bonus": [
+    {
+     "id": 1,
+     "x": 0.15
+    },
+    {
+     "id": 4,
+     "x": 0
+    },
+    {
+     "id": 6,
+     "x": 0
+    }
+   ],
+   "biggestBelowCap": [
+    {
+     "id": 30003295,
+     "x": 9997.9
+    }
+   ],
+   "zeroWin": [
+    {
+     "id": 2
+    },
+    {
+     "id": 4
+    }
+   ],
+   "mystery_none_1bonus": [
+    {
+     "id": 2,
+     "x": 0
+    },
+    {
+     "id": 3,
+     "x": 0.05
+    },
+    {
+     "id": 5,
+     "x": 1.1
+    }
+   ],
+   "subCent_5": [
+    {
+     "id": 3,
+     "x": 0.05,
+     "at010Bet": 0.005
+    },
+    {
+     "id": 9,
+     "x": 0.05,
+     "at010Bet": 0.005
+    }
+   ],
+   "mostMortarsBaseSpin": [
+    {
+     "id": 18106,
+     "x": 11.6,
+     "mortars": 3
+    }
+   ],
+   "mystery_none_2bonus": [
+    {
+     "id": 12,
+     "x": 0
+    },
+    {
+     "id": 37,
+     "x": 0.1
+    },
+    {
+     "id": 66,
+     "x": 0.05
+    }
+   ],
+   "twoBonusNoTrigger": [
+    {
+     "id": 12,
+     "x": 0
+    },
+    {
+     "id": 37,
+     "x": 0.1
+    }
+   ],
+   "mortarPlusStomp": [
+    {
+     "id": 33,
+     "x": 1.05,
+     "total": 3
+    },
+    {
+     "id": 369,
+     "x": 1.5,
+     "total": 5
+    }
+   ],
+   "stompAloneWin": [
+    {
+     "id": 37,
+     "x": 0.1
+    },
+    {
+     "id": 50,
+     "x": 0.1
+    }
+   ],
+   "stompAloneNoWin": [
+    {
+     "id": 88,
+     "x": 0
+    },
+    {
+     "id": 105,
+     "x": 0
+    }
+   ],
+   "trailOverBonusOrStomp": [
+    {
+     "id": 158,
+     "x": 0.3
+    },
+    {
+     "id": 847,
+     "x": 0.3
+    }
+   ],
+   "subCent_25": [
+    {
+     "id": 162,
+     "x": 0.25,
+     "at010Bet": 0.025
+    },
+    {
+     "id": 308,
+     "x": 0.25,
+     "at010Bet": 0.025
+    }
+   ],
+   "mortarLanternNoWin": [
+    {
+     "id": 479,
+     "total": 2
+    },
+    {
+     "id": 846,
+     "total": 2
+    }
+   ],
+   "win50x": [
+    {
+     "id": 1267,
+     "x": 55
+    },
+    {
+     "id": 1542,
+     "x": 50
+    }
+   ],
+   "win20x": [
+    {
+     "id": 1685,
+     "x": 20
+    },
+    {
+     "id": 2668,
+     "x": 21.8
+    }
+   ],
+   "lantern250BaseSpin": [
+    {
+     "id": 1978,
+     "x": 37.5,
+     "total": 250
+    },
+    {
+     "id": 2750,
+     "x": 25,
+     "total": 250
+    }
+   ],
+   "lantern500BaseSpin": [
+    {
+     "id": 2167,
+     "x": 2575,
+     "total": 500
+    },
+    {
+     "id": 13888,
+     "x": 100,
+     "total": 500
+    }
+   ],
+   "win150x": [
+    {
+     "id": 3255,
+     "x": 165
+    },
+    {
+     "id": 3934,
+     "x": 150
+    }
+   ],
+   "mystery_turn": [
+    {
+     "id": 10000001,
+     "x": 171.85
+    },
+    {
+     "id": 10000002,
+     "x": 39.2
+    },
+    {
+     "id": 10000003,
+     "x": 7.5
+    }
+   ],
+   "longestBonus_turn": [
+    {
+     "id": 10001835,
+     "x": 63.9,
+     "spins": 16
+    }
+   ],
+   "highestLanternTotal_turn": [
+    {
+     "id": 10914740,
+     "x": 10000,
+     "total": 1630
+    }
+   ],
+   "sideFullLowestClimbs": [
+    {
+     "id": 10000001,
+     "x": 171.85
+    },
+    {
+     "id": 10000004,
+     "x": 65.15
+    }
+   ],
+   "mostFlights": [
+    {
+     "id": 30012676,
+     "x": 10000,
+     "flights": 18
+    }
+   ],
+   "retrigger_turn": [
+    {
+     "id": 10000008,
+     "x": 20.5,
+     "spins": 12,
+     "retriggers": 1
+    },
+    {
+     "id": 10000045,
+     "x": 146.5,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "win1000x": [
+    {
+     "id": 10000292,
+     "x": 1203.65
+    },
+    {
+     "id": 10000465,
+     "x": 1291.25
+    }
+   ],
+   "subCent_145": [
+    {
+     "id": 10000940,
+     "x": 1.45,
+     "at010Bet": 0.145
+    },
+    {
+     "id": 10001049,
+     "x": 1.45,
+     "at010Bet": 0.145
+    }
+   ],
+   "subCent_1445": [
+    {
+     "id": 10004373,
+     "x": 14.45,
+     "at010Bet": 1.445
+    },
+    {
+     "id": 10004608,
+     "x": 14.45,
+     "at010Bet": 1.445
+    }
+   ],
+   "maxWin_turn": [
+    {
+     "id": 10025951,
+     "spins": 7
+    },
+    {
+     "id": 10309743,
+     "spins": 8
+    },
+    {
+     "id": 10383669,
+     "spins": 7
+    }
+   ],
+   "mystery_scorch": [
+    {
+     "id": 20000001,
+     "x": 1045.65
+    },
+    {
+     "id": 20000002,
+     "x": 142
+    },
+    {
+     "id": 20000003,
+     "x": 62.7
+    }
+   ],
+   "longestBonus_scorch": [
+    {
+     "id": 20024721,
+     "x": 389.8,
+     "spins": 20
+    }
+   ],
+   "highestLanternTotal_scorch": [
+    {
+     "id": 20373511,
+     "x": 6304.75,
+     "total": 1045
+    }
+   ],
+   "mostEmbers_scorch": [
+    {
+     "id": 20024309,
+     "x": 1185.15,
+     "embers": 20
+    }
+   ],
+   "retrigger_scorch": [
+    {
+     "id": 20000004,
+     "x": 103.8,
+     "spins": 16,
+     "retriggers": 2
+    },
+    {
+     "id": 20000047,
+     "x": 133.95,
+     "spins": 12,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_scorch": [
+    {
+     "id": 20000026,
+     "spins": 8
+    },
+    {
+     "id": 20000178,
+     "spins": 8
+    },
+    {
+     "id": 20000344,
+     "spins": 4
+    }
+   ],
+   "mystery_rider": [
+    {
+     "id": 30000001,
+     "x": 1414
+    },
+    {
+     "id": 30000002,
+     "x": 1838.3
+    },
+    {
+     "id": 30000003,
+     "x": 1874.8
+    }
+   ],
+   "longestBonus_rider": [
+    {
+     "id": 30012676,
+     "x": 10000,
+     "spins": 18
+    }
+   ],
+   "highestLanternTotal_rider": [
+    {
+     "id": 30018797,
+     "x": 8306.35,
+     "total": 1200
+    }
+   ],
+   "retrigger_rider": [
+    {
+     "id": 30000021,
+     "x": 4004.4,
+     "spins": 14,
+     "retriggers": 1
+    },
+    {
+     "id": 30000027,
+     "x": 4208.75,
+     "spins": 14,
+     "retriggers": 1
+    }
+   ],
+   "maxWin_rider": [
+    {
+     "id": 30000908,
+     "spins": 17
+    },
+    {
+     "id": 30001226,
+     "spins": 14
+    },
+    {
+     "id": 30001624,
+     "spins": 14
+    }
+   ]
+  }
+ }
+}

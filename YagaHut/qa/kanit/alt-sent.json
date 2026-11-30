@@ -1,0 +1,40 @@
+{
+ "id": 17,
+ "payoutMultiplier": 125,
+ "bet": "0.10",
+ "expectedWin": "$0.125",
+ "expectedBalance": "$1,000.025",
+ "rgsBalance": 1000025000,
+ "balanceBefore": "$1,000.00",
+ "bar": {
+  "win": "$0.125",
+  "balance": "$1,000.025",
+  "bet": "$0.10"
+ },
+ "confirmCard": {
+  "price": "$10.00",
+  "balanceAfter": "$990.025",
+  "expectedAfter": "$990.025"
+ },
+ "replayCard": [
+  "mode=Base game",
+  "bet=$0.10",
+  "cost=1×",
+  "real=$0.10",
+  "pm=1.25×",
+  "win=$0.125"
+ ],
+ "replayEnd": {
+  "card": [
+   "mode=Base game",
+   "bet=$0.10",
+   "cost=1×",
+   "real=$0.10",
+   "pm=1.25×",
+   "win=$0.125"
+  ],
+  "barWin": "$0.125",
+  "barBalance": "$0.00"
+ },
+ "gecti": true
+}

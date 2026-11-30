@@ -1,0 +1,5 @@
+[sira] BG6-ses-muzik: running
+music_base           loop  35.35 s  loud  -16.9  tp  -2.00  14 bars of 4/4 at 95.0 BPM (35.4 s), start 0.53 s, similarity 0.936 (best 0.938); 0.6 dB under the goal (peak bound)
+music_bonus          loop  25.54 s  loud  -17.6  tp  -2.45  13 bars of 4/4 at 122.1 BPM (25.5 s), start 0.03 s, similarity 0.643 (best 0.666); 0.5 dB under the goal (peak bound)
+manifest: 63 events (63 with files or alias), 342 files, 2 music tracks
+takes short: spin_start 3/4, reel_stop 4/5, land_letter 3/4, land_ring 3/4, land_wild 3/4, anticipation_end 3/5, win_small 3/4, win_mid 3/4, iou_stick 3/4, tag_stick 3/4, ledger_tick 3/4, count_tick 3/4, finger_tap 3/4, padlock 3/4, sig_iou 1/2, bigwin_2 1/2

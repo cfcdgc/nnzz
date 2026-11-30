@@ -2,108 +2,46 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-29T20:39:40.433Z",
-  "sure": 27,
+  "tarih": "2026-11-30T15:43:48.333Z",
+  "sure": 15,
   "tam": false,
   "gruplar": [
-   "arka",
-   "maskot",
-   "kemik"
+   "social"
   ],
-  "sayi": 23,
-  "kalan": 1,
+  "sayi": 8,
+  "kalan": 0,
   "hiz": 6
  },
- "arka: the Dinner Bell hangs in the cave (landscape) and swings (angle range over 2.4 s > 4 deg)": {
-  "pass": false,
-  "note": "[\"1.6\",\"4.1\",\"5.4\",\"5.1\",\"3.2\",\"0.3\",\"-2.7\",\"-4.9\"]"
- },
- "arka: four light shafts sweep the walls (every angle moved)": {
+ "social: social: the game's own texts (51: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
   "pass": true,
-  "note": "{\"h0\":[-11.55,14.89,4.27,-8.11],\"h1\":[-5.6,11.24,2,-2.45]}"
+  "note": "[]"
  },
- "arka: the chain to the pillar sways by itself (middle link moves > 3 px)": {
+ "social: social XGC: balance and play amount in GC, no \"$\"": {
   "pass": true,
-  "note": "{\"zx\":[958.6,927.4,926.7,944,951.5,944.4,938.4,946.4],\"zy\":[340.9,388.6,383.8,376.7,373.5,377.5,383.7,378]}"
+  "note": "[\"1,001.25 GC\",\"1.00 GC\"]"
  },
- "arka: a background event (souls / lava geyser / gust) came within 20 s of idle": {
+ "social: social: the game's social mode names are used (Dog Whistle)": {
   "pass": true,
-  "note": "1"
+  "note": "Dog Whistle"
  },
- "arka: the tags multiplied the win: the dog played its proud reaction": {
+ "social: social: a bonus round showed its intro and total cards (read for the scan)": {
   "pass": true,
-  "note": "1"
+  "note": ""
  },
- "arka: portrait: the bell is hidden (the logo takes the top)": {
-  "pass": true,
-  "note": "true"
- },
- "arka: no page error": {
+ "social: no page error": {
   "pass": true,
   "note": "0 errors"
  },
- "maskot: the tail is visible and wags (rotation changes over 1.5 s)": {
+ "social: social scan control: in the normal mode the same scan finds restricted words (38, e.g. buy, bet, purchase, pays, paytable)": {
   "pass": true,
-  "note": "[\"-0.436\",\"-0.349\",\"-0.284\",\"-0.293\",\"-0.352\",\"-0.437\"]"
+  "note": ""
  },
- "maskot: the dog reacted to the spin (grab, bark): head clips fired": {
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1392 texts) has no restricted phrase": {
   "pass": true,
-  "note": "{\"isirik\":4,\"kirik\":2,\"koz\":4,\"kunye\":2,\"nota\":15,\"halka\":2,\"sarsinti\":2}"
+  "note": "[]"
  },
- "maskot: poking a head plays its own reaction (its own \"woof\")": {
+ "social: social: no restricted phrase in hidden DOM texts either": {
   "pass": true,
-  "note": "true"
- },
- "maskot: one stage canvas": {
-  "pass": true,
-  "note": "1"
- },
- "maskot: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "kemik: bones: one grab per bone, the dog bites, each bone flies to its head": {
-  "pass": true,
-  "note": "[2,true,true]"
- },
- "kemik: tags show the book's tags (×N in the kit's painted digits)": {
-  "pass": true,
-  "note": "[\"×5\",\"\",\"\"]"
- },
- "kemik: grabbed cells are WILD on the board": {
-  "pass": true,
-  "note": "[[\"H3\",\"L1\",\"H4\",\"L1\"],[\"W\",\"W\",\"H1\",\"H3\"],[\"L4\",\"L2\",\"L4\",\"H3\"],[\"H4\",\"H2\",\"L1\",\"L1\"],[\"H1\",\"L1\",\"L1\",\"L5\"]]"
- },
- "kemik: the multiplier was stamped (×5) and the amount reached the bar (count_end)": {
-  "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"bones\":1,\"win\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"kapma\":2,\"ucus\":3,\"damga\":3,\"numara\":0,\"olu\":0,\"kademe\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":5,\"land_high\":4,\"land_bone\":4,\"bone_grab_snarl\":2,\"dog_gulp\":2,\"tag_up_1\":2,\"wild_stamp\":2,\"win_mid\":1,\"bark_snarl\":1,\"bark_chomp\":1,\"win_lyre\":1,\"tag_fly\":1,\"mult_stamp\":1,\"count_end\":1},\"fx\":{\"isir"
- },
- "kemik: the gauge reads \"base ×multiplier\" of the book (0.60 ×5)": {
-  "pass": true,
-  "note": "0.60 ×5"
- },
- "kemik: the gauge is visible, inside the window and does not cover the board (overlap px²)": {
-  "pass": true,
-  "note": "[true,true,0]"
- },
- "kemik: the dog barked the win (2 or 3 heads)": {
-  "pass": true,
-  "note": "true"
- },
- "kemik: a filled tag with no win: tag_lost (miss reaction)": {
-  "pass": true,
-  "note": "true"
- },
- "kemik: the next base spin empties the tags": {
-  "pass": true,
-  "note": "[\"\",\"\",\"\"]"
- },
- "kemik: a 2-way win: each way shown alone, then all together": {
-  "pass": true,
-  "note": "3"
- },
- "kemik: no page error": {
-  "pass": true,
-  "note": "0 errors"
+  "note": "[]"
  }
 }

@@ -1,0 +1,15 @@
+A game-asset sprite sheet of separate CUT-OUT PARTS for a cartoon hut that stands on giant chicken legs (a slot game mascot). The parts will be assembled and animated in code as a rigid cut-out puppet, so every part is drawn whole, on its own, in a neutral straight pose, with extra length at each joint end; clear empty space between parts; nothing touches, overlaps or is cropped by the canvas edge. The attached reference crop shows the earlier look of one leg (use its orange-yellow scales, glossy black claws and cream feathers, but make the forms simpler, fatter and more cartoon, with only a few large scale plates). 3:2 canvas.
+
+BACKGROUND: one perfectly flat, uniform mid-grey (#808080) over the whole canvas, no gradient, no vignette, no texture. No cast shadows, no ground, no glow or smoke spilling onto the background, no grid lines, no labels, no text.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: fat rounded toy-like forms, big simple shapes, few tiny details, saturated colour, soft but crisp shading, thin dark edge, light rim. Not anatomical, not photorealistic.
+
+TOP ROW (about 62% of the canvas height), three big parts of ONE left leg, side by side, each drawn upright:
+1. THIGH: a plump drumstick-shaped upper leg completely covered in fluffy cream-white feathers. Its top end is a plain rounded feathered stump (it will be hidden behind the hut). Its bottom end flares into a wide skirt of big feather tufts (it will overlap and hide the knee joint).
+2. SHIN: the lower leg: a thick, straight, orange-yellow chicken shank with a few large rounded scale plates. BOTH ends are simple rounded knobs with extra length (the top end will be hidden under the thigh feathers, the bottom end behind the ankle of the foot).
+3. FOOT: one huge chicken foot planted flat on the floor, seen from the front and slightly from above: three fat scaly toes spread wide toward the viewer and one short spur at the back, each toe ending in a big glossy black claw; on top of the foot a thick round scaly ankle knuckle (it will overlap and hide the lower end of the shin).
+
+BOTTOM ROW (about 38% of the canvas height), three smaller parts side by side:
+4. CHIMNEY: a short, bent, chunky stone chimney stub with a dark opening on top, with extra plain length at its base (it will be hidden behind a roof).
+5. EYES: a pair of two angry glowing orange eyes with dark pupils, side by side, with nothing around them (they will sit inside a dark round window).
+6. FEATHER TUFT: a loose tuft of three fluffy cream-white feathers.

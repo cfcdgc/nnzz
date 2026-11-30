@@ -1,0 +1,18 @@
+{
+ "name": "fis_mili",
+ "size": [1280, 720],
+ "base": [0, 360],
+ "fade": 0.2,
+ "parts": [
+   {"name": "fis_mili", "x": -361.6, "y": 255.0, "size": [80.8, 125.2], "pivot": [0.5, 1.0], "z": 33, "tex": "fis_mili"}
+ ],
+ "clips": {
+   "idle": {"dur": 2.2, "loop": true, "tracks": {"fis_mili": {"sx": [[0, 1], [0.5, 0.985, "sine"], [1.1, 1.005, "sine"], [1.6, 0.99, "sine"], [2.2, 1, "sine"]]}}},
+   "saplan": {"dur": 0.45, "tracks": {"fis_mili": {"sy": [[0, 1], [0.05, 0.9, "out"], [0.16, 1.04], [0.28, 0.99], [0.45, 1]], "sx": [[0, 1], [0.05, 1.06, "out"], [0.16, 0.98], [0.45, 1]]}}}
+  },
+ "initial": "idle",
+ "states": {
+   "idle": {},
+   "saplan": {"priority": 2}
+  }
+}

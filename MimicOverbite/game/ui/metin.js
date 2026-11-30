@@ -3,7 +3,7 @@
    A skin never carries text. A game adds its own keys (feature names, rule texts) with Arayuz.metin.ekle().
    Layering is the same as kits/rgs/strings.js: social overlay (English only) -> language -> English; a missing key
    never shows the raw key. Values may carry <b>..</b> and <br>: our own constant markup.
-   findRestricted() lists the stake.us restricted phrases found in a text (tests, new copy).                      */
+   findRestricted() lists the stake.us restricted phrases found in a text (tests, new copy); socialTexts() every social text.                      */
 (function (root) {
   'use strict';
 
@@ -157,20 +157,41 @@
   const DICTS = { en, tr };
   const extra = { en: {}, tr: {}, social: {} };
 
-  // restricted phrase -> suggested replacement (Engine jurisdiction requirements, stake.us); same list as kits/rgs/strings.js
-  const RESTRICTED = {
-    'at the cost of': 'for', "be awarded to player's accounts": "appear in player's accounts", 'bet': 'play',
-    'bet/s': 'play/s', 'betting': 'play / playing', 'bets': 'plays', 'bonus buy': 'bonus / feature',
-    'bought': 'instantly triggered', 'buy': 'play', 'buy bonus': 'get bonus', 'cash': 'coins', 'cost of': 'can be played for',
-    'credit': 'balance', 'currency': 'token', 'deposit': 'get coins', 'fund': 'balance', 'gamble': 'play', 'money': 'coins',
-    'paid': 'won', 'paid out': 'win', 'pay': 'win', 'pay table': 'win table', 'paytable': 'win table', 'pay out': 'win / won', 'payer': 'winner', 'pays': 'wins',
-    'pays out': 'won', 'place your bets': 'come and play / join in the game', 'purchase': 'play', 'rebet': 'respin',
-    'stake': 'play amount', 'total bet': 'total play', 'wager': 'play', 'withdraw': 'redeem', 'win feature': 'play feature',
+  /* restricted phrase -> suggested replacement: the Stake Engine jurisdiction list for social mode (stake.us), in full
+     (studio.engine.io/docs/approval-guidelines/jurisdiction-requirements, as copied in orkestra/ORTAK-30kasim.md), plus what a
+     reviewer flagged beyond it ("cost" / "costs": Eye Owe You, 30 Nov 2026) and the plain inflections of the listed words
+     (buys, purchased, credits, payouts...). Matched as whole words (an apostrophe or a slash may sit inside), any case,
+     any run of spaces. Same list in kits/rgs/strings.js.                                                                    */
+  const STAKE = {
+    'at the cost of': 'for', "be awarded to player's accounts": "appear in player's accounts", 'bet': 'play', 'bet/s': 'play/s',
+    'betting': 'play / playing', 'bets': 'plays', 'bonus buy': 'bonus / feature', 'bought': 'instantly triggered', 'buy': 'play',
+    'buy bonus': 'get bonus', 'cash': 'coins', 'cost of': 'can be played for', 'credit': 'balance', 'currency': 'token',
+    'deposit': 'get coins', 'fund': 'balance', 'gamble': 'play', 'money': 'coins', 'paid': 'won', 'paid out': 'win', 'pay': 'win',
+    'pay out': 'win / won', 'payer': 'winner', 'pays': 'wins', 'pays out': 'won', 'place your bets': 'come and play / join in the game',
+    'purchase': 'play', 'rebet': 'respin', 'stake': 'play amount', 'total bet': 'total play', 'wager': 'play', 'withdraw': 'redeem',
+    'win feature': 'play feature',
   };
+  const EK = {
+    'cost': 'can be played for', 'costs': 'can be played for', 'pay table': 'win table', 'paytable': 'win table', 'paytables': 'win tables',
+    'buys': 'plays', 'buying': 'playing', 'purchases': 'plays', 'purchased': 'instantly triggered', 'purchasing': 'playing',
+    'credits': 'balance', 'credited': 'added to the balance', 'funds': 'balance', 'funded': 'topped up', 'funding': 'balance',
+    'gambling': 'playing', 'gambles': 'plays', 'wagers': 'plays', 'wagering': 'playing', 'wagered': 'played', 'deposits': 'get coins',
+    'withdrawal': 'redemption', 'withdrawals': 'redemptions', 'paying': 'winning', 'payers': 'winners', 'payout': 'win', 'payouts': 'wins',
+    'stakes': 'play amounts', 'cashout': 'redeem', 'currencies': 'tokens', 'rebets': 'respins',
+  };
+  const RESTRICTED = Object.assign({}, STAKE, EK);
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]").replace(/ /g, '\\s+');
   const RX = new RegExp('(?<![A-Za-z])(' + Object.keys(RESTRICTED).sort((a, b) => b.length - a.length).map(esc).join('|') + ')(?![A-Za-z])', 'gi');
+  // the phrases of the list found in a text (markup and {placeholders} left out), lower case, in order
   function findRestricted(text) {
-    return [...String(text).replace(/<[^>]+>/g, ' ').matchAll(RX)].map(m => m[1].toLowerCase());
+    return [...String(text === undefined || text === null ? '' : text).replace(/<[^>]+>/g, ' ').replace(/\{\w+\}/g, ' ').replace(/&nbsp;/g, ' ').matchAll(RX)]
+      .map(m => m[1].toLowerCase().replace(/\s+/g, ' ').replace(/’/g, "'"));
+  }
+  // every text the social layer shows, key -> text: the kit's own keys and the game's (metin.social over metin.en)
+  function socialTexts() {
+    const t = create({ social: true }), out = {};
+    for (const k of new Set([].concat(Object.keys(en), Object.keys(social), Object.keys(extra.en), Object.keys(extra.social)))) out[k] = t(k);
+    return out;
   }
 
   // a game adds its own keys: ekle({ en: {...}, tr: {...}, social: {...} }); kit keys cannot be replaced
@@ -201,7 +222,7 @@
     return t;
   }
 
-  const API = { create, ekle, findRestricted, RESTRICTED, DICTS, LANGS: Object.keys(DICTS), social, en };
+  const API = { create, ekle, findRestricted, socialTexts, RESTRICTED, STAKE, DICTS, LANGS: Object.keys(DICTS), social, en };
   const A = root.Arayuz || (root.Arayuz = {});
   A.metin = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;

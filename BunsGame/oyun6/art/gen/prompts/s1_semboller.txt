@@ -1,0 +1,27 @@
+A sprite sheet of 12 separate slot-game symbols for a pawn-shop themed game, in the exact drawing style of the symbols in the reference image (use the reference only for style; draw new, bigger, chunkier versions).
+
+LAYOUT: a strict invisible grid of 4 columns and 3 rows on a perfectly flat, uniform, pure magenta background (#FF00FF) that will be keyed out: no texture, no vignette, no shading on it, and no magenta tint or reflection on the objects. Each cell holds exactly ONE object, centred, viewed straight-on, upright (not tilted). Every object is drawn big and chunky so that it fills about 88% of its cell and its overall shape is roughly as wide as it is tall; a clear empty margin separates it from its neighbours, nothing touches or overlaps. No cell borders, no labels, no numbers besides the symbols themselves, no ground shadows, no glow, no sparkles or stars floating around the objects.
+
+STYLE: hand-inked comic-book cel painting. Thick black ink outline around every object with lively varying line weight, flat saturated colour fills, exactly one hard-edged shadow tone and one hard-edged white highlight shape per form, a few halftone-dot patches. No gradients, no airbrush, no soft glow, no 3D render look, no photorealism. All objects share the same outline thickness and the same scale of detail.
+
+The five letter/number symbols are jeweller's "bling" pendants from a pawn-shop tray, not typeface letters: each is a very fat, blocky, slightly lopsided hand-cut slab shape, cast in polished yellow gold with a thick gold rim all around, and its whole face is one big flat-cut coloured gemstone slab with two or three crisp flat facet planes; a small gold bail ring sits on top where a chain would go. Each one has a different single colour.
+
+Row 1, left to right:
+1. The number 10 pendant, deep emerald-teal gem (#0FA596). The digit 1 and the digit 0 are two separate fat pieces standing side by side with a thin clear gap between them, each with its own small gold ring on top; the hole of the 0 is open and shows the magenta background.
+2. The letter J pendant, hot pink gem (#FF4FA3).
+3. The letter Q pendant, violet gem (#9B5CFF); the round opening in the middle of the Q is a clean open hole that shows the magenta background.
+4. The letter K pendant, royal blue gem (#2F7BFF).
+
+Row 2, left to right:
+5. The letter A pendant, cherry red gem (#F0353F); its triangular opening shows the magenta background.
+6. A fat upright roll of green banknotes (#46B83D), nearly as wide as tall, held by one thick red rubber band around its middle, the corner of the outer bill curling off at the top.
+7. A glass eye: a big glossy cream-white ball (#FFF4DC) with a huge amber iris (#E8891C) and a round black pupil looking straight at the viewer, one crisp window-shaped highlight; shiny, cute, cartoonish, no veins, nothing gory.
+8. A chunky shining gold molar tooth (#FFC21A) with a broad crown and two short stubby roots.
+
+Row 3, left to right:
+9. A diamond ring: a short chunky gold band carrying one enormous brilliant-cut diamond, very pale ice-blue that is almost white (#C9F6FF) with crisp flat facets; the diamond is wider than the band.
+10. A neon sign: a wide matt black rounded sign plate with a thin gold rim, the word WILD across it in thick glowing lime-green neon tube letters (#C8FF2E), and three small gold balls hanging under it on very short chains. It is as wide as its cell.
+11. A bright orange pawn ticket (#FF7A1A), a fat horizontal rectangle with zig-zag cut top and bottom edges and a perforated tear-off stub at its left end, the word BONUS stamped across the main part in bold black letters. It is as wide as its cell.
+12. A blank cream paper price tag (#FFF1CF) with clipped top corners, a reinforced punched hole and a short loop of string; nothing written on it.
+
+The only words in the image are WILD (once) and BONUS (once). No other text, no watermark, no signature.

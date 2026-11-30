@@ -1,5 +1,13 @@
 # Roll Model (BG7) — çalışma notları
 
+## v1.3.1 (30 Kasım 2026): kit ui-core 0.2.6 (bakiye 2 ondalık, sosyal tarayıcı) + sosyal tarama
+Kaynak `orkestra/ORTAK-30kasim.md`, `KIT-0.2.6-HAZIR.md`. Matematik, `engine.js`, `publish/`, sahne, Mystery, animasyon **değişmedi**; oyun kodunda
+yalnız sürüm (`game/oyun.js` 1.3.1, `tools/ayar.json`). Para: 0 $, 0 kredi.
+- `node tools/kit-kur.js buns --ikinci yok`: ui-core 0.2.5 → 0.2.6 (Buns 3.2.2). Bakiye/bahis USD 2 ondalık kesik (`$999.94`, RGS 999,945), kazanç tam.
+- `tools/checks.js`: `altsent` bakiye beklentisi kit sürümüne göre + BET `$0.10`; `social` XGC + `Kabuk.sosyalTara`; yeni `sosyal` (oyun nesnesi + ekranlar
+  + Golden Mile'a giden Mystery Ride'ın kartları + replay, kitin en yeni yasak listesiyle; XGC ve XSC). Bulgu 0: metinler baştan yasak kelimesizdi.
+- Kanıt: `orkestra/kanit30/BG-rm-sosyal.json` (= `qa/checks/sosyal.json`).
+
 ## v1.3.0 (29 Kasım 2026): hareket düzeltmesi (arka plan, sembol kazançları, böcek, ses)
 Kaynak `orkestra/ORTAK-29kasim.md`; kararlar `TASARIM.md` §0b, `SEF-NOTLARI.md`. Matematik, `engine.js`, `publish/`, kit kopyası
 (`game/ui`, `game/sahne`, `game/ses`, `game/rgs`) **değişmedi**. Para: görsel 0 $, ses 0 kredi.

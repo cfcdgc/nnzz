@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-11-29T21:13:07.114Z",
-  "sure": 499,
+  "tarih": "2026-11-30T16:07:53.635Z",
+  "sure": 504,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -24,6 +24,7 @@
    "ante",
    "replay",
    "social",
+   "sosyal",
    "buyuk",
    "kademe",
    "kurallar",
@@ -37,7 +38,7 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 195,
+  "sayi": 203,
   "kalan": 0,
   "hiz": 6
  },
@@ -185,9 +186,9 @@
   "pass": true,
   "note": "[\"$0.045\",\"0.045\",999945000]"
  },
- "altsent: the bar BALANCE shows the RGS balance in full (999.945 -> $999.945, never cut to 2 decimals)": {
+ "altsent: the bar BALANCE (999.945 -> $999.94, 2 decimals, cut, kit 0.2.6) and the bet ($0.10)": {
   "pass": true,
-  "note": "$999.945"
+  "note": "[\"$999.94\",\"$0.10\"]"
  },
  "altsent: sub-cent BIG win: the card opens": {
   "pass": true,
@@ -203,7 +204,7 @@
  },
  "altsent: after the card: bar win, sign and BALANCE in full, balance = RGS": {
   "pass": true,
-  "note": "[\"$3.375\",\"3.375\",\"$1,003.275\",1003275000]"
+  "note": "[\"$3.375\",\"3.375\",\"$1,003.27\",1003275000]"
  },
  "altsent: replay at 0.10: card bet and win rows, bar win after the round, all in full": {
   "pass": true,
@@ -223,11 +224,11 @@
  },
  "sayim: the bar win field: every running value at most 2 decimals, the final $3.375": {
   "pass": true,
-  "note": "{\"ara\":[\"$0.86\",\"$1.46\",\"$1.95\",\"$2.48\",\"$2.79\",\"$3.04\",\"$3.22\",\"$3.34\"],\"son\":[\"$3.375\"]}"
+  "note": "{\"ara\":[\"$0.00\",\"$0.83\",\"$1.43\",\"$2.09\",\"$2.49\",\"$2.80\",\"$3.03\",\"$3.20\"],\"son\":[\"$3.375\"]}"
  },
- "sayim: the big-win card counts (48 running values) with at most 2 decimals and ends on $3.375": {
+ "sayim: the big-win card counts (49 running values) with at most 2 decimals and ends on $3.375": {
   "pass": true,
-  "note": "{\"ara\":[\"$0.00\",\"$0.18\",\"$0.29\",\"$0.45\",\"$0.59\",\"$0.72\",\"$0.86\",\"$0.96\"],\"son\":[\"$3.375\"]}"
+  "note": "{\"ara\":[\"$0.00\",\"$0.16\",\"$0.31\",\"$0.48\",\"$0.66\",\"$0.83\",\"$0.92\",\"$1.09\"],\"son\":[\"$3.375\"]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -283,7 +284,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":167,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":119,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -303,7 +304,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1782,\"kisa\":453,\"slam\":1}"
+  "note": "{\"tam\":1720,\"kisa\":388,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -315,7 +316,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":5896,\"hizli\":2319,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":5770,\"hizli\":2282,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -359,7 +360,7 @@
  },
  "roll: One Big Roll: the ball reached its mystery size (x20) before the drop": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"bigRoll\":1,\"reveal\":1,\"win\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"ucus\":7,\"cikartma\":7,\"boy\":1,\"beklenti\":0,\"bosta\":5,\"kayip\":0,\"bonusSay\":0,\"bonusSayKind\":null,\"ayakYol\":12.001964122704067,\"ayakKayma\":3.709639032874321}"
+  "note": "{\"tur\":1,\"olay\":{\"bigRoll\":1,\"reveal\":1,\"win\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"ucus\":7,\"cikartma\":7,\"boy\":1,\"beklenti\":0,\"bosta\":5,\"kayip\":0,\"bonusSay\":0,\"bonusSayKind\":null,\"ayakYol\":11.376373744555792,\"ayakKayma\":4.737701135720272}"
  },
  "roll: one tap switches it off": {
   "pass": true,
@@ -465,7 +466,39 @@
   "pass": true,
   "note": "[\"Fast Lane\",[]]"
  },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":504,\"sozluk\":155,\"oyun\":66},\"not\":[]}"
+ },
  "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "sosyal: kit sweep (Kabuk.sosyalTara): clean in social mode, XGC, no \"$\"": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":504,\"sozluk\":155,\"oyun\":66},\"not\":[]}"
+ },
+ "sosyal: social Mystery Ride: the bonus card names the hidden Golden Mile": {
+  "pass": true,
+  "note": "Golden Mile"
+ },
+ "sosyal: kit sweep in XSC too: clean, the balance ends in SC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"bakiye\":\"1,000.00 SC\"}"
+ },
+ "sosyal: social mode: no restricted phrase in any text a player can read (763 texts: game object 66, screens 697)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode (XGC): no \"$\" on any screen, the balance ends in GC": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode: the shell has no warning": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: no page error": {
   "pass": true,
   "note": "0 errors"
  },
@@ -591,7 +624,7 @@
  },
  "kart: bonus intro 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":118,\"alt\":0.529,\"ust\":0.504,\"hucre\":1178,\"acik\":0}"
+  "note": "{\"bant\":118,\"alt\":0.524,\"ust\":0.504,\"hucre\":1178,\"acik\":0}"
  },
  "kart: 1280x720: bonus total card open": {
   "pass": true,
@@ -607,7 +640,7 @@
  },
  "kart: bonus total 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":118,\"alt\":0.517,\"ust\":0.509,\"hucre\":1179,\"acik\":0}"
+  "note": "{\"bant\":118,\"alt\":0.514,\"ust\":0.507,\"hucre\":1176,\"acik\":0}"
  },
  "kart: 1280x720: big win card open with the stage celebrating behind it": {
   "pass": true,
@@ -643,7 +676,7 @@
  },
  "kart: bonus intro 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.488,\"ust\":0.485,\"hucre\":1350,\"acik\":0}"
+  "note": "{\"bant\":240,\"alt\":0.489,\"ust\":0.485,\"hucre\":1350,\"acik\":0}"
  },
  "kart: 720x1280: bonus total card open": {
   "pass": true,
@@ -659,7 +692,7 @@
  },
  "kart: bonus total 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.488,\"ust\":0.488,\"hucre\":1349,\"acik\":0}"
+  "note": "{\"bant\":240,\"alt\":0.489,\"ust\":0.487,\"hucre\":1350,\"acik\":0}"
  },
  "kart: 720x1280: big win card open with the stage celebrating behind it": {
   "pass": true,
@@ -675,7 +708,7 @@
  },
  "kart: big win 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.45,\"ust\":0.47,\"hucre\":1350,\"acik\":0}"
+  "note": "{\"bant\":240,\"alt\":0.451,\"ust\":0.469,\"hucre\":1350,\"acik\":0}"
  },
  "kart: 390x844: bonus intro card open": {
   "pass": true,
@@ -723,7 +756,7 @@
  },
  "kart: big win 390x844: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":180,\"alt\":0.454,\"ust\":0.479,\"hucre\":552,\"acik\":0}"
+  "note": "{\"bant\":180,\"alt\":0.454,\"ust\":0.482,\"hucre\":552,\"acik\":0}"
  },
  "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
   "pass": true,
@@ -799,7 +832,7 @@
  },
  "maskot: the beetle never leaves the screen in its widest states (3 sizes x 8 states, sampled every 30 ms): 0 px over": {
   "pass": true,
-  "note": "[[\"1280x720\",\"buyuk_0\",25,362,487],[\"1280x720\",\"bonus_0\",14,357,493],[\"1280x720\",\"buyuk_2\",13,362,487]]"
+  "note": "[[\"1280x720\",\"buyuk_0\",23,362,487],[\"1280x720\",\"bonus_0\",10,343,493],[\"1280x720\",\"buyuk_2\",12,362,491]]"
  },
  "maskot: no page error": {
   "pass": true,
@@ -819,6 +852,6 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":21.6,\"fps\":46.3,\"p95\":27.6,\"enKotu\":40.5}"
+  "note": "{\"kare\":600,\"ort\":16.85,\"fps\":59.3,\"p95\":18.7,\"enKotu\":23.4}"
  }
 }

@@ -1,0 +1,90 @@
+
+== PUPPETS (fener, fener-b, havan, atli)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+fener.idle              3.2   0       0       0       0       0.03    100    0.087  -   yes -   0     embers
+fener.jaw_clack         0.55  0       0       0       0       0.049   100    2.964  -   yes yes 0     jaw
+fener.lit_2             1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_2           0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener.flare_2           1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener.lit_3             1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_3           0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener.flare_3           1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener.lit_5             1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_5           0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener.flare_5           1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener.lit_10            1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_10          0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener.flare_10          1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener.lit_25            1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_25          0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener.flare_25          1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener.lit_50            1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_50          0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener.flare_50          1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener.lit_100           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_100         0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener.flare_100         1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener.lit_250           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_250         0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener.flare_250         1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener.lit_500           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener.light_500         0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener.flare_500         1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener.step_3            0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener.step_5            0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener.step_10           0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener.step_25           0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener.step_50           0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener.step_100          0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener.step_250          0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener.step_500          0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener.out               0.8   0       0       0       0       0.053   100    0.938  -   yes yes 0     embers
+fener-b.idle            3.2   0       0       0       0       0.03    100    0.087  -   yes -   0     embers
+fener-b.jaw_clack       0.55  0       0       0       0       0.049   100    2.964  -   yes yes 0     jaw
+fener-b.lit_2           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_2         0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_2         1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_3           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_3         0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_3         1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_5           1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_5         0.95  0       0       0       0       0.315   100    8.779  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_5         1     0       0       0       0       0.137   100    1.428  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_10          1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_10        0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_10        1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_25          1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_25        0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_25        1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_50          1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_50        0.95  0       0       0       0       0.325   100    8.871  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_50        1     0       0       0       0       0.143   100    1.529  -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_100         1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_100       0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_100       1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_250         1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_250       0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_250       1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener-b.lit_500         1.2   0       0       0       0       0       0      0      -   yes -   0     
+fener-b.light_500       0.95  0       0       0       0       0.341   100    9.011  yes yes yes 5.888 skull,embers,jaw
+fener-b.flare_500       1     0       0       0       0       0.152   100    1.68   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_3          0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_5          0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_10         0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_25         0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_50         0.8   0       0       0       0       0.181   100    3.75   -   yes yes 5.888 skull,embers,jaw
+fener-b.step_100        0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener-b.step_250        0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener-b.step_500        0.8   0       0       0       0       0.196   100    3.871  -   yes yes 5.888 skull,embers,jaw
+fener-b.out             0.8   0       0       0       0       0.053   100    0.938  -   yes yes 0     embers
+havan.fly               0.6   0       0       0       6.089   0.446   62     2.889  -   yes -   0     pestle
+havan.burst             0.36  0       0       0       12.34   0.81    21     14.235 yes yes -   4.756 pestle
+atli.gallop             0.7   0       0       0       0       0.102   100    1.248  -   yes -   0     rider
+atli.rear               1.1   0       0       0       0       0.182   100    3.147  yes yes yes 0     rider
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+states of fener: idle (base) p0, out p2, lit_2 (held) p1, light_2 p2, flare_2 p3, lit_3 (held) p1, light_3 p2, flare_3 p3, step_3 p2, lit_5 (held) p1, light_5 p2, flare_5 p3, step_5 p2, lit_10 (held) p1, light_10 p2, flare_10 p3, step_10 p2, lit_25 (held) p1, light_25 p2, flare_25 p3, step_25 p2, lit_50 (held) p1, light_50 p2, flare_50 p3, step_50 p2, lit_100 (held) p1, light_100 p2, flare_100 p3, step_100 p2, lit_250 (held) p1, light_250 p2, flare_250 p3, step_250 p2, lit_500 (held) p1, light_500 p2, flare_500 p3, step_500 p2
+states of fener-b: idle (base) p0, out p2, lit_2 (held) p1, light_2 p2, flare_2 p3, lit_3 (held) p1, light_3 p2, flare_3 p3, step_3 p2, lit_5 (held) p1, light_5 p2, flare_5 p3, step_5 p2, lit_10 (held) p1, light_10 p2, flare_10 p3, step_10 p2, lit_25 (held) p1, light_25 p2, flare_25 p3, step_25 p2, lit_50 (held) p1, light_50 p2, flare_50 p3, step_50 p2, lit_100 (held) p1, light_100 p2, flare_100 p3, step_100 p2, lit_250 (held) p1, light_250 p2, flare_250 p3, step_250 p2, lit_500 (held) p1, light_500 p2, flare_500 p3, step_500 p2
+states of havan: fly (base) p0, burst p2
+states of atli: gallop (base) p0, rear p2

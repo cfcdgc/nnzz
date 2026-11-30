@@ -1,0 +1,2819 @@
+{
+ "aciklama": "BG6 Eye Owe You parca listesi. Birimler 1280x720 yatay tasarim pikseli; doku = boyut x doku_olcegi. konum = parcanin sol ust kosesi (dinlenme pozu, sahne koordinati); pivot = donme/olcek merkezi, parca koordinatinda (sol ustten). z buyuk olan ustte. Kukla tanimina cevirirken: x,y = konum + pivot - ebeveynin (konum + pivot). Hicbir parca bukulmez.",
+ "tasarim": {
+  "yatay": [
+   1280,
+   720
+  ],
+  "doku_olcegi": 2,
+  "hucre": 114,
+  "izgara": [
+   5,
+   4
+  ],
+  "ic_alan": [
+   355,
+   146,
+   925,
+   602
+  ],
+  "cerceve_dis": [
+   327.5,
+   109.0,
+   951.5,
+   626.5
+  ],
+  "cerceve_bant": {
+   "sol": 27.5,
+   "ust": 37.0,
+   "sag": 26.5,
+   "alt": 24.5
+  },
+  "tahta_rengi": "#16112A",
+  "goz_merkez": [
+   640,
+   58
+  ],
+  "goz_yuvasi_cap": 84,
+  "mercek": {
+   "dinlenme_hucre": [
+    2,
+    1
+   ],
+   "merkez": [
+    640.0,
+    317.0
+   ],
+   "ic_cap": 102.6,
+   "dis_cap": 132,
+   "satir_merkez_y": [
+    203.0,
+    317.0,
+    431.0,
+    545.0
+   ],
+   "sutun_merkez_x": [
+    412.0,
+    526.0,
+    640.0,
+    754.0,
+    868.0
+   ]
+  },
+  "tezgah_ust_y": 595,
+  "bar_bolgesi_y": 626,
+  "dikey": {
+   "hucre": 132,
+   "ic_alan_boyut": [
+    660,
+    528
+   ],
+   "cerceve": "sahne/cerceve_dikey.webp",
+   "cerceve_ic": [
+    31.5,
+    43.0,
+    691.5,
+    571.0
+   ],
+   "not": "dikey duzen kodla dizilir; parcalar ayni, olcek 132/114"
+  }
+ },
+ "cerceve": {
+  "yatay": {
+   "dosya": "sahne/cerceve_yatay.webp",
+   "boyut": [
+    624.0,
+    517.5
+   ],
+   "ic_alan_dokuda": [
+    55,
+    74,
+    1195,
+    986
+   ],
+   "not": "ici seffaf; tahta_zemin (duz renk) ve semboller altinda, cerceve ustte. 9 dilim: kose 150x138 kaynak px, kenarlar aynali eklemeyle uzatildi (percinler yuvarlak kalir)"
+  },
+  "dikey": {
+   "dosya": "sahne/cerceve_dikey.webp",
+   "ic_alan_dokuda": [
+    63,
+    86,
+    1383,
+    1142
+   ]
+  },
+  "demir": {
+   "dosya": "sahne/demir.webp",
+   "not": "4 ince pirinc makara ayiricisi; sembollerin altinda"
+  }
+ },
+ "semboller": {
+  "L1": {
+   "kare": "symbols.json#L1",
+   "ad": "10",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 90.2,
+    "gorunen_uzun_kenar": 89.8,
+    "kaplama": 47.7
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "bir",
+     "kare": "L1_bir",
+     "x": 13.0,
+     "y": 25.1,
+     "w": 115,
+     "h": 208,
+     "pivot": [
+      23.0,
+      208.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "sifir",
+     "kare": "L1_sifir",
+     "x": 102.8,
+     "y": 22.5,
+     "w": 141,
+     "h": 207,
+     "pivot": [
+      95.9,
+      207.0
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "kivilcim",
+     "kare": "L1_kivilcim",
+     "x": 153.6,
+     "y": 120.2,
+     "w": 36,
+     "h": 24,
+     "pivot": [
+      18.0,
+      12.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "x4, 0 deliginden yukari"
+    }
+   ]
+  },
+  "L2": {
+   "kare": "symbols.json#L2",
+   "ad": "J",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 87.9,
+    "gorunen_uzun_kenar": 86.7,
+    "kaplama": 29.7
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "govde",
+     "kare": "L2_govde",
+     "x": 48.5,
+     "y": 15.5,
+     "w": 159,
+     "h": 225,
+     "pivot": [
+      79.5,
+      225.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "tas",
+     "kare": "L2_tas",
+     "x": 65.2,
+     "y": 175.4,
+     "w": 38,
+     "h": 38,
+     "pivot": [
+      19.0,
+      19.0
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "tint": "#FF8FC6",
+     "not": "kanca ucunda kirpisan tas (olcek 1>1.3)"
+    },
+    {
+     "ad": "damla",
+     "kare": "L2_damla",
+     "x": 74.9,
+     "y": 187.9,
+     "w": 21,
+     "h": 40,
+     "pivot": [
+      10.5,
+      20.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    }
+   ]
+  },
+  "L3": {
+   "kare": "symbols.json#L3",
+   "ad": "Q",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 87.9,
+    "gorunen_uzun_kenar": 87.5,
+    "kaplama": 41.0
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "goz_aki",
+     "kare": "L3_goz_aki",
+     "x": 102.1,
+     "y": 104.8,
+     "w": 49,
+     "h": 49,
+     "pivot": [
+      24.5,
+      24.5
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "iris",
+     "kare": "L3_iris",
+     "x": 112.4,
+     "y": 115.1,
+     "w": 30,
+     "h": 30,
+     "pivot": [
+      15.0,
+      15.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "lupu izler <=3 px"
+    },
+    {
+     "ad": "bebek",
+     "kare": "L3_bebek",
+     "x": 120.6,
+     "y": 123.3,
+     "w": 13,
+     "h": 13,
+     "pivot": [
+      6.5,
+      6.5
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "kapak",
+     "kare": "L3_kapak",
+     "x": 97.9,
+     "y": 86.9,
+     "w": 58,
+     "h": 24,
+     "pivot": [
+      29.0,
+      0.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "kirpma: y +62 px (govdenin arkasinda kayar)"
+    },
+    {
+     "ad": "govde",
+     "kare": "L3_govde",
+     "x": 32.0,
+     "y": 15.5,
+     "w": 192,
+     "h": 225,
+     "pivot": [
+      96.0,
+      225.0
+     ],
+     "z": 5,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    }
+   ]
+  },
+  "L4": {
+   "kare": "symbols.json#L4",
+   "ad": "K",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 87.9,
+    "gorunen_uzun_kenar": 86.7,
+    "kaplama": 44.8
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "kol_alt",
+     "kare": "L4_kol_alt",
+     "x": 116.6,
+     "y": 129.6,
+     "w": 110,
+     "h": 110,
+     "pivot": [
+      15.6,
+      43.2
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "kokunden uzar; pivot govde kenarinda"
+    },
+    {
+     "ad": "kol_ust",
+     "kare": "L4_kol_ust",
+     "x": 116.6,
+     "y": 47.4,
+     "w": 108,
+     "h": 87,
+     "pivot": [
+      15.6,
+      45.0
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "kokunden uzar (olcek 1>1.18); pivot govde kenarinda"
+    },
+    {
+     "ad": "govde",
+     "kare": "L4_govde",
+     "x": 29.5,
+     "y": 15.5,
+     "w": 108,
+     "h": 225,
+     "pivot": [
+      21.6,
+      225.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "yildiz",
+     "kare": "L4_yildiz",
+     "x": 173.3,
+     "y": 28.3,
+     "w": 61,
+     "h": 54,
+     "pivot": [
+      30.5,
+      27.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    }
+   ]
+  },
+  "L5": {
+   "kare": "symbols.json#L5",
+   "ad": "A",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 87.9,
+    "gorunen_uzun_kenar": 87.9,
+    "kaplama": 40.7
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "govde",
+     "kare": "L5_govde",
+     "x": 15.5,
+     "y": 19.5,
+     "w": 225,
+     "h": 217,
+     "pivot": [
+      112.5,
+      217.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "cubuk",
+     "kare": "L5_cubuk",
+     "x": 89.1,
+     "y": 145.1,
+     "w": 79,
+     "h": 30,
+     "pivot": [
+      39.5,
+      19.5
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "1 px inip cikar"
+    },
+    {
+     "ad": "pirilti",
+     "kare": "L5_pirilti",
+     "x": 94.9,
+     "y": 61.4,
+     "w": 67,
+     "h": 66,
+     "pivot": [
+      33.5,
+      33.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "delikten yukari cikan elmas piriltisi"
+    }
+   ]
+  },
+  "H4": {
+   "kare": "symbols.json#H4",
+   "ad": "tomar",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 92.2,
+    "gorunen_uzun_kenar": 91.4,
+    "kaplama": 56.1
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "govde",
+     "kare": "H4_govde",
+     "x": 23.5,
+     "y": 10.0,
+     "w": 209,
+     "h": 236,
+     "pivot": [
+      104.5,
+      236.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "lastik",
+     "kare": "H4_lastik",
+     "x": 25.0,
+     "y": 127.8,
+     "w": 191,
+     "h": 47,
+     "pivot": [
+      95.5,
+      23.5
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "gerilir (olcekX 1>1.2), kopup yukari firlar"
+    },
+    {
+     "ad": "banknot1",
+     "kare": "H4_banknot1",
+     "x": 36.9,
+     "y": 23.4,
+     "w": 103,
+     "h": 68,
+     "pivot": [
+      51.5,
+      34.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "yukari suzulur, olcekX cevirmeli"
+    },
+    {
+     "ad": "banknot2",
+     "kare": "H4_banknot2",
+     "x": 104.0,
+     "y": 4.0,
+     "w": 103,
+     "h": 68,
+     "pivot": [
+      51.5,
+      34.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "yukari suzulur, olcekX cevirmeli"
+    },
+    {
+     "ad": "banknot3",
+     "kare": "H4_banknot3",
+     "x": 141.3,
+     "y": 38.3,
+     "w": 103,
+     "h": 68,
+     "pivot": [
+      51.5,
+      34.0
+     ],
+     "z": 5,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "yukari suzulur, olcekX cevirmeli"
+    }
+   ]
+  },
+  "H3": {
+   "kare": "symbols.json#H3",
+   "ad": "cam goz",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 89.8,
+    "gorunen_uzun_kenar": 89.1,
+    "kaplama": 54.2
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "kure",
+     "kare": "H3_kure",
+     "x": 13.0,
+     "y": 13.0,
+     "w": 230,
+     "h": 230,
+     "pivot": [
+      115.0,
+      230.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "kanli",
+     "kare": "H3_kanli",
+     "x": 11.5,
+     "y": 11.5,
+     "w": 233,
+     "h": 233,
+     "pivot": [
+      116.5,
+      116.5
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "kazancta bir an belirir (alpha)"
+    },
+    {
+     "ad": "iris",
+     "kare": "H3_iris",
+     "x": 58.5,
+     "y": 57.7,
+     "w": 139,
+     "h": 139,
+     "pivot": [
+      69.5,
+      69.5
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "lupu izler <=8 px"
+    },
+    {
+     "ad": "bebek",
+     "kare": "H3_bebek",
+     "x": 97.0,
+     "y": 96.2,
+     "w": 62,
+     "h": 62,
+     "pivot": [
+      31.0,
+      31.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "1>1.6 buyur"
+    },
+    {
+     "ad": "yildiz",
+     "kare": "H3_yildiz",
+     "x": 50.0,
+     "y": 42.3,
+     "w": 63,
+     "h": 61,
+     "pivot": [
+      31.5,
+      30.5
+     ],
+     "z": 5,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    }
+   ]
+  },
+  "H2": {
+   "kare": "symbols.json#H2",
+   "ad": "altin dis",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 92.2,
+    "gorunen_uzun_kenar": 91.4,
+    "kaplama": 55.4
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "halka1",
+     "kare": "H2_halka1",
+     "x": 46.9,
+     "y": 48.7,
+     "w": 162,
+     "h": 158,
+     "pivot": [
+      81.0,
+      79.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    },
+    {
+     "ad": "halka2",
+     "kare": "H2_halka2",
+     "x": 46.9,
+     "y": 48.7,
+     "w": 162,
+     "h": 158,
+     "pivot": [
+      81.0,
+      79.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    },
+    {
+     "ad": "govde",
+     "kare": "H2_govde",
+     "x": 13.0,
+     "y": 10.0,
+     "w": 230,
+     "h": 236,
+     "pivot": [
+      115.0,
+      236.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "pirilti",
+     "kare": "H2_pirilti",
+     "x": 164.6,
+     "y": 15.6,
+     "w": 85,
+     "h": 81,
+     "pivot": [
+      42.5,
+      40.5
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "kosede acilip kapanir; kazancta hucrenin %60ina buyur"
+    }
+   ]
+  },
+  "H1": {
+   "kare": "symbols.json#H1",
+   "ad": "yuzuk",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 93.4,
+    "gorunen_uzun_kenar": 93.0,
+    "kaplama": 37.0
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "diken1",
+     "kare": "H1_diken1",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 0
+    },
+    {
+     "ad": "diken2",
+     "kare": "H1_diken2",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 60
+    },
+    {
+     "ad": "diken3",
+     "kare": "H1_diken3",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 120
+    },
+    {
+     "ad": "diken4",
+     "kare": "H1_diken4",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 180
+    },
+    {
+     "ad": "diken5",
+     "kare": "H1_diken5",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 240
+    },
+    {
+     "ad": "diken6",
+     "kare": "H1_diken6",
+     "x": 112.5,
+     "y": 13.9,
+     "w": 31,
+     "h": 81,
+     "pivot": [
+      15.5,
+      81.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "rot": 300
+    },
+    {
+     "ad": "halka",
+     "kare": "H1_halka",
+     "x": 28.0,
+     "y": 89.4,
+     "w": 200,
+     "h": 159,
+     "pivot": [
+      100.0,
+      159.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "olcekY 1.08 uzar"
+    },
+    {
+     "ad": "tas",
+     "kare": "H1_tas",
+     "x": 49.8,
+     "y": 7.5,
+     "w": 159,
+     "h": 134,
+     "pivot": [
+      79.5,
+      120.6
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "14 px yukselir, 1.25 buyur"
+    },
+    {
+     "ad": "pirilti1",
+     "kare": "H1_pirilti1",
+     "x": 45.9,
+     "y": 13.9,
+     "w": 45,
+     "h": 44,
+     "pivot": [
+      22.5,
+      22.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    },
+    {
+     "ad": "pirilti2",
+     "kare": "H1_pirilti2",
+     "x": 173.9,
+     "y": 45.9,
+     "w": 33,
+     "h": 32,
+     "pivot": [
+      16.5,
+      16.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null
+    }
+   ]
+  },
+  "W": {
+   "kare": "symbols.json#W",
+   "ad": "WILD",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 96.9,
+    "gorunen_uzun_kenar": 96.5,
+    "kaplama": 37.5
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "top1",
+     "kare": "W_top1",
+     "x": 30.7,
+     "y": 167.8,
+     "w": 49,
+     "h": 57,
+     "pivot": [
+      24.5,
+      5.7
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "2 px inip cikar; kazancta 8 px ziplar (ust pay levhanin altinda)"
+    },
+    {
+     "ad": "top2",
+     "kare": "W_top2",
+     "x": 103.9,
+     "y": 167.8,
+     "w": 49,
+     "h": 57,
+     "pivot": [
+      24.5,
+      5.7
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "2 px inip cikar; kazancta 8 px ziplar (ust pay levhanin altinda)"
+    },
+    {
+     "ad": "top3",
+     "kare": "W_top3",
+     "x": 177.8,
+     "y": 167.8,
+     "w": 49,
+     "h": 57,
+     "pivot": [
+      24.5,
+      5.7
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "2 px inip cikar; kazancta 8 px ziplar (ust pay levhanin altinda)"
+    },
+    {
+     "ad": "levha",
+     "kare": "W_levha",
+     "x": 4.0,
+     "y": 31.0,
+     "w": 248,
+     "h": 145,
+     "pivot": [
+      124.0,
+      108.8
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "harfler sonuk"
+    },
+    {
+     "ad": "harf_W",
+     "kare": "W_harf_W",
+     "x": 30.0,
+     "y": 53.6,
+     "w": 77,
+     "h": 92,
+     "pivot": [
+      38.5,
+      46.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "yanik neon harf (alpha ile yan/son)"
+    },
+    {
+     "ad": "harf_I",
+     "kare": "W_harf_I",
+     "x": 106.6,
+     "y": 53.6,
+     "w": 21,
+     "h": 92,
+     "pivot": [
+      10.5,
+      46.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "yanik neon harf (alpha ile yan/son)"
+    },
+    {
+     "ad": "harf_L",
+     "kare": "W_harf_L",
+     "x": 130.6,
+     "y": 54.3,
+     "w": 44,
+     "h": 92,
+     "pivot": [
+      22.0,
+      46.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "yanik neon harf (alpha ile yan/son)"
+    },
+    {
+     "ad": "harf_D",
+     "kare": "W_harf_D",
+     "x": 173.7,
+     "y": 54.3,
+     "w": 57,
+     "h": 92,
+     "pivot": [
+      28.5,
+      46.0
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "yanik neon harf (alpha ile yan/son)"
+    }
+   ]
+  },
+  "S": {
+   "kare": "symbols.json#S",
+   "ad": "BONUS",
+   "tuval": 256,
+   "doluluk": {
+    "uzun_kenar": 96.9,
+    "gorunen_uzun_kenar": 96.1,
+    "kaplama": 41.2
+   },
+   "parca_atlasi": "sympart.json",
+   "parcalar": [
+    {
+     "ad": "isin1",
+     "kare": "S_isin1",
+     "x": 34.2,
+     "y": -5.7,
+     "w": 75,
+     "h": 88,
+     "pivot": [
+      37.5,
+      44.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "isin2",
+     "kare": "S_isin2",
+     "x": 149.0,
+     "y": -1.7,
+     "w": 74,
+     "h": 85,
+     "pivot": [
+      37.0,
+      42.5
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "isin3",
+     "kare": "S_isin3",
+     "x": -10.1,
+     "y": 101.0,
+     "w": 85,
+     "h": 60,
+     "pivot": [
+      42.5,
+      30.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "isin4",
+     "kare": "S_isin4",
+     "x": 181.9,
+     "y": 101.0,
+     "w": 85,
+     "h": 58,
+     "pivot": [
+      42.5,
+      29.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "isin5",
+     "kare": "S_isin5",
+     "x": 33.5,
+     "y": 173.5,
+     "w": 75,
+     "h": 89,
+     "pivot": [
+      37.5,
+      44.5
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "isin6",
+     "kare": "S_isin6",
+     "x": 147.0,
+     "y": 174.2,
+     "w": 74,
+     "h": 88,
+     "pivot": [
+      37.0,
+      44.0
+     ],
+     "z": 0,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "arkadan acilir, sirayla uzar/kisalir (olcek, donme yok)"
+    },
+    {
+     "ad": "fis",
+     "kare": "S_fis",
+     "x": 38.9,
+     "y": 46.0,
+     "w": 213,
+     "h": 164,
+     "pivot": [
+      106.5,
+      164.0
+     ],
+     "z": 1,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null
+    },
+    {
+     "ad": "kocan",
+     "kare": "S_kocan",
+     "x": 4.0,
+     "y": 47.3,
+     "w": 35,
+     "h": 163,
+     "pivot": [
+      2.5,
+      81.5
+     ],
+     "z": 2,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "delik cizgisinden asagi duser"
+    },
+    {
+     "ad": "damga",
+     "kare": "S_damga",
+     "x": 55.0,
+     "y": 85.6,
+     "w": 187,
+     "h": 79,
+     "pivot": [
+      106.6,
+      39.5
+     ],
+     "z": 3,
+     "dinlenmede_gorunur": true,
+     "ebeveyn": null,
+     "not": "inis: 1.6 > 1"
+    },
+    {
+     "ad": "delik1",
+     "kare": "S_delik1",
+     "x": 83.2,
+     "y": 71.5,
+     "w": 22,
+     "h": 18,
+     "pivot": [
+      11.0,
+      9.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "zimba deligi"
+    },
+    {
+     "ad": "delik2",
+     "kare": "S_delik2",
+     "x": 204.0,
+     "y": 182.2,
+     "w": 22,
+     "h": 18,
+     "pivot": [
+      11.0,
+      9.0
+     ],
+     "z": 4,
+     "dinlenmede_gorunur": false,
+     "ebeveyn": null,
+     "not": "zimba deligi"
+    }
+   ]
+  }
+ },
+ "maskot": [
+  {
+   "ad": "omuz",
+   "dosya": "maskot.json#omuz",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     43,
+     6,
+     1492,
+     313
+    ]
+   },
+   "boyut": [
+    610.0,
+    224.4
+   ],
+   "konum": [
+    335,
+    -12
+   ],
+   "pivot": [
+    305.0,
+    224.4
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 10,
+   "gizli": false,
+   "not": "nefes y +-3 px; alt kisim kodla uzatildi (cercevenin arkasinda sakli pay)"
+  },
+  {
+   "ad": "kulakL",
+   "dosya": "maskot.json#kulakL",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1005,
+     59,
+     1194,
+     444
+    ]
+   },
+   "boyut": [
+    57.8,
+    117.8
+   ],
+   "konum": [
+    454.7,
+    -8
+   ],
+   "pivot": [
+    49.1,
+    94.2
+   ],
+   "pivot_oran": [
+    0.85,
+    0.8
+   ],
+   "ebeveyn": "bas",
+   "z": 12,
+   "gizli": false,
+   "not": "olcekle kipirdar; koku basin altinda (15 px pay)"
+  },
+  {
+   "ad": "kulakR",
+   "dosya": "maskot.json#kulakR",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1257,
+     62,
+     1442,
+     440
+    ]
+   },
+   "boyut": [
+    56.6,
+    115.7
+   ],
+   "konum": [
+    731.6,
+    -8
+   ],
+   "pivot": [
+    8.5,
+    92.6
+   ],
+   "pivot_oran": [
+    0.15,
+    0.8
+   ],
+   "ebeveyn": "bas",
+   "z": 12,
+   "gizli": false,
+   "not": "olcekle kipirdar; koku basin altinda (15 px pay)"
+  },
+  {
+   "ad": "goz_aki",
+   "dosya": "maskot.json#goz_aki",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     51,
+     566,
+     291,
+     803
+    ]
+   },
+   "boyut": [
+    96,
+    94.8
+   ],
+   "konum": [
+    592.0,
+    10.0
+   ],
+   "pivot": [
+    48.0,
+    47.4
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "bas",
+   "z": 14,
+   "gizli": false,
+   "not": "yuvadan 6 px buyuk; odeme acisinda 1.12"
+  },
+  {
+   "ad": "goz_kanli",
+   "dosya": "maskot.json#goz_kanli",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     323,
+     566,
+     561,
+     803
+    ]
+   },
+   "boyut": [
+    96,
+    95.6
+   ],
+   "konum": [
+    592.0,
+    10.0
+   ],
+   "pivot": [
+    48.0,
+    47.8
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "bas",
+   "z": 14.5,
+   "gizli": true,
+   "not": "kanli goz katmani (alpha)"
+  },
+  {
+   "ad": "iris",
+   "dosya": "maskot.json#iris",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     595,
+     614,
+     747,
+     767
+    ]
+   },
+   "boyut": [
+    42,
+    42.3
+   ],
+   "konum": [
+    619.0,
+    44.0
+   ],
+   "pivot": [
+    21.0,
+    21.1
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "goz_aki",
+   "z": 15,
+   "gizli": false,
+   "not": "makaralari izler; gezinme yaricapi <= 20 px"
+  },
+  {
+   "ad": "bebek",
+   "dosya": "maskot.json#bebek",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     773,
+     640,
+     872,
+     739
+    ]
+   },
+   "boyut": [
+    19,
+    19.0
+   ],
+   "konum": [
+    630.5,
+    55.5
+   ],
+   "pivot": [
+    9.5,
+    9.5
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "iris",
+   "z": 16,
+   "gizli": false,
+   "not": "igne: olcek 0.45; normal 1"
+  },
+  {
+   "ad": "bebek_fis",
+   "dosya": "maskot.json#bebek_fis",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     915,
+     649,
+     976,
+     739
+    ]
+   },
+   "boyut": [
+    14,
+    20.7
+   ],
+   "konum": [
+    633,
+    55
+   ],
+   "pivot": [
+    7.0,
+    10.3
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "iris",
+   "z": 16.5,
+   "gizli": true,
+   "not": "acgozluluk: fis bicimli goz bebegi"
+  },
+  {
+   "ad": "kapak_ust",
+   "dosya": "maskot.json#kapak_ust",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1064,
+     474,
+     1475,
+     643
+    ]
+   },
+   "boyut": [
+    112,
+    70.6
+   ],
+   "konum": [
+    584.0,
+    -45.6
+   ],
+   "pivot": [
+    56.0,
+    70.6
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": "bas",
+   "z": 17,
+   "gizli": false,
+   "not": "basin ARKASINDA; dinlenmede bas siluetine kirpildi. En cok y +41 px iner (ust kenari yuvaya girmeden); tam kapanis icin alt kapak y -37 px cikar"
+  },
+  {
+   "ad": "kapak_alt",
+   "dosya": "maskot.json#kapak_alt",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1035,
+     655,
+     1481,
+     795
+    ]
+   },
+   "boyut": [
+    112,
+    100.4
+   ],
+   "konum": [
+    584.0,
+    93.0
+   ],
+   "pivot": [
+    56.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "bas",
+   "z": 17.2,
+   "gizli": false,
+   "not": "basin ARKASINDA; alt payi (65 px) cerceve/tahta arkasinda sakli; %30 kisma y -25 px, en cok y -60 px"
+  },
+  {
+   "ad": "bas",
+   "dosya": "maskot.json#bas",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     51,
+     19,
+     975,
+     546
+    ]
+   },
+   "boyut": [
+    282.8,
+    161.3
+   ],
+   "konum": [
+    482.6,
+    -35.3
+   ],
+   "pivot": [
+    141.4,
+    161.3
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 18,
+   "gizli": false,
+   "not": "tek parca; goz yuvasi seffaf delik; y +-10; alt 16 px cercevenin arkasinda"
+  },
+  {
+   "ad": "kas",
+   "dosya": "maskot.json#kas",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     100,
+     822,
+     638,
+     983
+    ]
+   },
+   "boyut": [
+    132,
+    39.5
+   ],
+   "konum": [
+    574.0,
+    -17
+   ],
+   "pivot": [
+    66.0,
+    23.7
+   ],
+   "pivot_oran": [
+    0.5,
+    0.6
+   ],
+   "ebeveyn": "bas",
+   "z": 19,
+   "gizli": false,
+   "not": "y +-10 px, egim <= +-7 derece"
+  },
+  {
+   "ad": "ter",
+   "dosya": "maskot.json#ter",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1134,
+     862,
+     1172,
+     938
+    ]
+   },
+   "boyut": [
+    9,
+    18.0
+   ],
+   "konum": [
+    704,
+    18
+   ],
+   "pivot": [
+    4.5,
+    9.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "bas",
+   "z": 19.5,
+   "gizli": true
+  },
+  {
+   "ad": "gozyasi",
+   "dosya": "maskot.json#gozyasi",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1214,
+     823,
+     1292,
+     976
+    ]
+   },
+   "boyut": [
+    13,
+    25.5
+   ],
+   "konum": [
+    668,
+    88
+   ],
+   "pivot": [
+    6.5,
+    12.8
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "bas",
+   "z": 19.5,
+   "gizli": true
+  },
+  {
+   "ad": "damar",
+   "dosya": "maskot.json#damar",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     1348,
+     834,
+     1468,
+     966
+    ]
+   },
+   "boyut": [
+    24,
+    26.4
+   ],
+   "konum": [
+    716,
+    6
+   ],
+   "pivot": [
+    12.0,
+    13.2
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "bas",
+   "z": 19.5,
+   "gizli": true
+  },
+  {
+   "ad": "elL",
+   "dosya": "maskot.json#elL",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     44,
+     665,
+     367,
+     966
+    ]
+   },
+   "boyut": [
+    118,
+    110.0
+   ],
+   "konum": [
+    338,
+    59.0
+   ],
+   "pivot": [
+    59.0,
+    110.0
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 38,
+   "gizli": false,
+   "not": "tahtanin ARKASINDA; alt yarisi cerceve/zemin altinda sakli"
+  },
+  {
+   "ad": "parmak1",
+   "dosya": "maskot.json#parmak1",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     405,
+     688,
+     509,
+     965
+    ]
+   },
+   "boyut": [
+    28,
+    59.8
+   ],
+   "konum": [
+    340,
+    85.2
+   ],
+   "pivot": [
+    14.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "elL",
+   "z": 56,
+   "gizli": false,
+   "not": "cercevenin ONUNDE; tikirti y -6 px; ust ucu duz kesik (kremsi kapak kirpildi), el sirtina biner"
+  },
+  {
+   "ad": "parmak2",
+   "dosya": "maskot.json#parmak2",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     526,
+     698,
+     630,
+     976
+    ]
+   },
+   "boyut": [
+    28,
+    60.0
+   ],
+   "konum": [
+    370,
+    85.0
+   ],
+   "pivot": [
+    14.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "elL",
+   "z": 56,
+   "gizli": false,
+   "not": "cercevenin ONUNDE; tikirti y -6 px; ust ucu duz kesik (kremsi kapak kirpildi), el sirtina biner"
+  },
+  {
+   "ad": "parmak3",
+   "dosya": "maskot.json#parmak3",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     643,
+     689,
+     749,
+     975
+    ]
+   },
+   "boyut": [
+    28,
+    60.5
+   ],
+   "konum": [
+    400,
+    84.5
+   ],
+   "pivot": [
+    14.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "elL",
+   "z": 56,
+   "gizli": false,
+   "not": "cercevenin ONUNDE; tikirti y -6 px; ust ucu duz kesik (kremsi kapak kirpildi), el sirtina biner"
+  },
+  {
+   "ad": "parmak4",
+   "dosya": "maskot.json#parmak4",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     762,
+     688,
+     865,
+     973
+    ]
+   },
+   "boyut": [
+    28,
+    62.0
+   ],
+   "konum": [
+    430,
+    83.0
+   ],
+   "pivot": [
+    14.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "elL",
+   "z": 56,
+   "gizli": false,
+   "not": "cercevenin ONUNDE; tikirti y -6 px; ust ucu duz kesik (kremsi kapak kirpildi), el sirtina biner"
+  },
+  {
+   "ad": "burun",
+   "dosya": "maskot.json#burun",
+   "kaynak": {
+    "sayfa": "s3_maskot_bas",
+    "kutu": [
+     788,
+     780,
+     1069,
+     992
+    ]
+   },
+   "boyut": [
+    68,
+    51.3
+   ],
+   "konum": [
+    606.0,
+    94.7
+   ],
+   "pivot": [
+    34.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": "bas",
+   "z": 57,
+   "gizli": false,
+   "not": "cercevenin ONUNDE; y +-4 px; hucreye girmez"
+  },
+  {
+   "ad": "cam",
+   "dosya": "maskot.json#cam",
+   "kaynak": null,
+   "boyut": [
+    106.6,
+    106.6
+   ],
+   "konum": [
+    586.7,
+    263.7
+   ],
+   "pivot": [
+    53.3,
+    53.3
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "lup_halka",
+   "z": 59,
+   "gizli": false,
+   "not": "duz acik mavi disk (kodla); icine 1.2x buyutulmus hucre cizilir"
+  },
+  {
+   "ad": "cam_hilal",
+   "dosya": "maskot.json#cam_hilal",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     1294,
+     707,
+     1355,
+     795
+    ]
+   },
+   "boyut": [
+    17,
+    24.5
+   ],
+   "konum": [
+    603.1,
+    278.0
+   ],
+   "pivot": [
+    8.5,
+    12.2
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": "lup_halka",
+   "z": 60,
+   "gizli": false
+  },
+  {
+   "ad": "tup3",
+   "dosya": "maskot.json#tup3",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     899,
+     891,
+     1173,
+     955
+    ]
+   },
+   "boyut": [
+    152,
+    13.0
+   ],
+   "konum": [
+    718.2,
+    307.4
+   ],
+   "pivot": [
+    152.0,
+    6.5
+   ],
+   "pivot_oran": [
+    1.0,
+    0.5
+   ],
+   "ebeveyn": "lup_halka",
+   "z": 61,
+   "gizli": false,
+   "not": "katı boru, ic ice kayar (x); sag ucu bir kalin borunun/yumrugun icinde sakli"
+  },
+  {
+   "ad": "tup2",
+   "dosya": "maskot.json#tup2",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     898,
+     791,
+     1198,
+     874
+    ]
+   },
+   "boyut": [
+    152,
+    16.5
+   ],
+   "konum": [
+    747.8,
+    305.7
+   ],
+   "pivot": [
+    152.0,
+    8.2
+   ],
+   "pivot_oran": [
+    1.0,
+    0.5
+   ],
+   "ebeveyn": "tup1",
+   "z": 62,
+   "gizli": false,
+   "not": "katı boru, ic ice kayar (x); sag ucu bir kalin borunun/yumrugun icinde sakli"
+  },
+  {
+   "ad": "tup1",
+   "dosya": "maskot.json#tup1",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     897,
+     678,
+     1246,
+     775
+    ]
+   },
+   "boyut": [
+    152,
+    19.5
+   ],
+   "konum": [
+    777.5,
+    304.2
+   ],
+   "pivot": [
+    152.0,
+    9.8
+   ],
+   "pivot_oran": [
+    1.0,
+    0.5
+   ],
+   "ebeveyn": "kolR",
+   "z": 63,
+   "gizli": false,
+   "not": "katı boru, ic ice kayar (x); sag ucu bir kalin borunun/yumrugun icinde sakli"
+  },
+  {
+   "ad": "lup_halka",
+   "dosya": "maskot.json#lup_halka",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     1155,
+     320,
+     1468,
+     610
+    ]
+   },
+   "boyut": [
+    148.4,
+    137.5
+   ],
+   "konum": [
+    574.8,
+    248.3
+   ],
+   "pivot": [
+    65.2,
+    68.8
+   ],
+   "pivot_oran": [
+    0.43929712460063897,
+    0.5
+   ],
+   "ebeveyn": null,
+   "z": 64,
+   "gizli": false,
+   "not": "dis cap 132 px; ic delik 103 px; Final Offer / Paid in Full icin olceklenir"
+  },
+  {
+   "ad": "ip",
+   "dosya": "maskot.json#ip",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     1237,
+     824,
+     1377,
+     967
+    ]
+   },
+   "boyut": [
+    22,
+    22.5
+   ],
+   "konum": [
+    691.8,
+    355.2
+   ],
+   "pivot": [
+    11.0,
+    1.1
+   ],
+   "pivot_oran": [
+    0.5,
+    0.05
+   ],
+   "ebeveyn": "lup_halka",
+   "z": 65,
+   "gizli": false,
+   "not": "etiket ipi; carpmada kopar, lupta bos ip kalir"
+  },
+  {
+   "ad": "etiket",
+   "dosya": "maskot.json#etiket",
+   "kaynak": {
+    "sayfa": "s1_semboller",
+    "kutu": [
+     1217,
+     649,
+     1426,
+     977
+    ]
+   },
+   "boyut": [
+    46,
+    72.2
+   ],
+   "konum": [
+    682.1,
+    362.9
+   ],
+   "pivot": [
+    20.7,
+    9.4
+   ],
+   "pivot_oran": [
+    0.45,
+    0.13
+   ],
+   "ebeveyn": "ip",
+   "z": 66,
+   "gizli": false,
+   "rot": 7,
+   "not": "carpan kodla yazilir (kit rakami), yazi alani ~36x30 px merkez (0.5,0.6); kademe: tint krem/#FFE066/#FF9A3C/#FF4A3C + etiket_siyah; x250-x500 olcek 1.5"
+  },
+  {
+   "ad": "kordon",
+   "dosya": "maskot.json#kordon",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     1424,
+     680,
+     1501,
+     961
+    ]
+   },
+   "boyut": [
+    30.8,
+    112.4
+   ],
+   "konum": [
+    1244,
+    -6
+   ],
+   "pivot": [
+    15.4,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": null,
+   "z": 67,
+   "gizli": true,
+   "not": "bonusa giriste sag el ceker (kepenk)"
+  },
+  {
+   "ad": "kolR",
+   "dosya": "maskot.json#kolR",
+   "kaynak": {
+    "sayfa": "s4_maskot_el",
+    "kutu": [
+     59,
+     343,
+     1109,
+     642
+    ]
+   },
+   "boyut": [
+    384.3,
+    109.4
+   ],
+   "konum": [
+    911.5,
+    256.3
+   ],
+   "pivot": [
+    76.9,
+    54.7
+   ],
+   "pivot_oran": [
+    0.2,
+    0.5
+   ],
+   "ebeveyn": null,
+   "z": 68,
+   "gizli": false,
+   "not": "tek kati parca (yumruk+mansert+kol); cercevenin sag kenarinda dikey kayar; sag ucu ekran disinda"
+  }
+ ],
+ "sahne": [
+  {
+   "ad": "bg_duvar",
+   "dosya": "sahne/bg_duvar.webp",
+   "kaynak": "s6_arkaplan[0:590] dikey 1.21x",
+   "boyut": [
+    1280,
+    596.7
+   ],
+   "konum": [
+    0,
+    0
+   ],
+   "pivot": [
+    0,
+    0.0
+   ],
+   "pivot_oran": [
+    0,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 0,
+   "gizli": false,
+   "not": "uzak katman"
+  },
+  {
+   "ad": "neon",
+   "dosya": "sahne/neon.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     1263,
+     123,
+     1528,
+     377
+    ]
+   },
+   "boyut": [
+    148.4,
+    142.2
+   ],
+   "konum": [
+    1124,
+    34
+   ],
+   "pivot": [
+    74.2,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": null,
+   "z": 5,
+   "gizli": false,
+   "not": "nefes alan parlaklik + bozuk tup titremesi"
+  },
+  {
+   "ad": "lamba",
+   "dosya": "sahne/lamba.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     33,
+     465,
+     294,
+     760
+    ]
+   },
+   "boyut": [
+    130.5,
+    147.5
+   ],
+   "konum": [
+    972,
+    -24
+   ],
+   "pivot": [
+    65.2,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": null,
+   "z": 6,
+   "gizli": false,
+   "not": "<=2 derece salinir"
+  },
+  {
+   "ad": "pervane",
+   "dosya": "sahne/pervane.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     1174,
+     560,
+     1511,
+     728
+    ]
+   },
+   "boyut": [
+    33.7,
+    16.8
+   ],
+   "konum": [
+    1066,
+    146
+   ],
+   "pivot": [
+    16.9,
+    8.4
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": null,
+   "z": 7,
+   "gizli": false,
+   "not": "lambanin cevresinde dolanir"
+  },
+  {
+   "ad": "bayraklar",
+   "dosya": "sahne/bayraklar.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     322,
+     562,
+     785,
+     719
+    ]
+   },
+   "boyut": [
+    305.6,
+    103.6
+   ],
+   "konum": [
+    330,
+    2
+   ],
+   "pivot": [
+    152.8,
+    51.8
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": null,
+   "z": 8,
+   "gizli": true,
+   "not": "Tag Sale: tavanda; yana dogru yinelenir"
+  },
+  {
+   "ad": "bg_tezgah",
+   "dosya": "sahne/bg_tezgah.webp",
+   "kaynak": "s6_arkaplan[588:864]",
+   "boyut": [
+    1280,
+    230.0
+   ],
+   "konum": [
+    0,
+    593.3
+   ],
+   "pivot": [
+    0,
+    0.0
+   ],
+   "pivot_oran": [
+    0,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 30,
+   "gizli": false,
+   "not": "orta katman; yatayda alt 100 px ekran disi, dikeyde tam gorunur"
+  },
+  {
+   "ad": "yazarkasa",
+   "dosya": "sahne/yazarkasa.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     26,
+     75,
+     343,
+     429
+    ]
+   },
+   "boyut": [
+    196.5,
+    219.5
+   ],
+   "konum": [
+    34,
+    395.5
+   ],
+   "pivot": [
+    98.2,
+    219.5
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 32,
+   "gizli": false,
+   "not": "kazancta bayraklar firlar"
+  },
+  {
+   "ad": "kasa_kapali",
+   "dosya": "sahne/kasa_kapali.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     610,
+     93,
+     869,
+     425
+    ]
+   },
+   "boyut": [
+    165.8,
+    212.5
+   ],
+   "konum": [
+    1088,
+    402.5
+   ],
+   "pivot": [
+    82.9,
+    212.5
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 32,
+   "gizli": false,
+   "not": "kadran tiklar"
+  },
+  {
+   "ad": "kasa_acik",
+   "dosya": "sahne/kasa_acik.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     911,
+     95,
+     1240,
+     428
+    ]
+   },
+   "boyut": [
+    210.6,
+    213.1
+   ],
+   "konum": [
+    1043,
+    401.9
+   ],
+   "pivot": [
+    105.3,
+    213.1
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 32,
+   "gizli": true,
+   "not": "Paid in Full: kapi acik, altin isik"
+  },
+  {
+   "ad": "fis_mili",
+   "dosya": "sahne/fis_mili.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     363,
+     101,
+     565,
+     414
+    ]
+   },
+   "boyut": [
+    80.8,
+    125.2
+   ],
+   "konum": [
+    238,
+    489.8
+   ],
+   "pivot": [
+    40.4,
+    125.2
+   ],
+   "pivot_oran": [
+    0.5,
+    1.0
+   ],
+   "ebeveyn": null,
+   "z": 33,
+   "gizli": false,
+   "not": "I.O.U. pusulalari buraya saplanir"
+  },
+  {
+   "ad": "defter",
+   "dosya": "sahne/defter.webp",
+   "kaynak": {
+    "sayfa": "s7_esyalar",
+    "kutu": [
+     826,
+     474,
+     1138,
+     760
+    ]
+   },
+   "boyut": [
+    226,
+    207.2
+   ],
+   "konum": [
+    26,
+    0
+   ],
+   "pivot": [
+    113.0,
+    103.6
+   ],
+   "pivot_oran": [
+    0.5,
+    0.5
+   ],
+   "ebeveyn": null,
+   "z": 70,
+   "gizli": true,
+   "not": "Paid in Full: logonun yerine iner, defter toplami kodla yazilir"
+  },
+  {
+   "ad": "logo",
+   "dosya": "sahne/logo.webp",
+   "kaynak": {
+    "sayfa": "s8_logo",
+    "kutu": [
+     8,
+     0,
+     631,
+     770
+    ]
+   },
+   "boyut": [
+    226,
+    279.3
+   ],
+   "konum": [
+    26,
+    0
+   ],
+   "pivot": [
+    113.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0.0
+   ],
+   "ebeveyn": null,
+   "z": 70,
+   "gizli": false,
+   "not": "zincirle asili; hafif salinim"
+  }
+ ],
+ "tahta": [
+  {
+   "ad": "tahta_zemin",
+   "dosya": "sahne/tahta_zemin.webp",
+   "kaynak": null,
+   "boyut": [
+    570,
+    456.0
+   ],
+   "konum": [
+    355,
+    146
+   ],
+   "pivot": [
+    0,
+    0.0
+   ],
+   "pivot_oran": [
+    0,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 40,
+   "gizli": false,
+   "not": "duz renk #16112A; kodla da cizilebilir"
+  },
+  {
+   "ad": "demir1",
+   "dosya": "sahne/demir1.webp",
+   "kaynak": null,
+   "boyut": [
+    10.0,
+    466.0
+   ],
+   "konum": [
+    464.0,
+    141
+   ],
+   "pivot": [
+    5.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 41,
+   "gizli": false
+  },
+  {
+   "ad": "demir2",
+   "dosya": "sahne/demir2.webp",
+   "kaynak": null,
+   "boyut": [
+    10.0,
+    466.0
+   ],
+   "konum": [
+    578.0,
+    141
+   ],
+   "pivot": [
+    5.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 41,
+   "gizli": false
+  },
+  {
+   "ad": "demir3",
+   "dosya": "sahne/demir3.webp",
+   "kaynak": null,
+   "boyut": [
+    10.0,
+    466.0
+   ],
+   "konum": [
+    692.0,
+    141
+   ],
+   "pivot": [
+    5.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 41,
+   "gizli": false
+  },
+  {
+   "ad": "demir4",
+   "dosya": "sahne/demir4.webp",
+   "kaynak": null,
+   "boyut": [
+    10.0,
+    466.0
+   ],
+   "konum": [
+    806.0,
+    141
+   ],
+   "pivot": [
+    5.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0.5,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 41,
+   "gizli": false
+  },
+  {
+   "ad": "cerceve",
+   "dosya": "sahne/cerceve.webp",
+   "kaynak": {
+    "sayfa": "s5_cerceve",
+    "kutu": [
+     39,
+     49,
+     998,
+     802
+    ]
+   },
+   "boyut": [
+    624.0,
+    517.5
+   ],
+   "konum": [
+    327.5,
+    109.0
+   ],
+   "pivot": [
+    0.0,
+    0.0
+   ],
+   "pivot_oran": [
+    0,
+    0
+   ],
+   "ebeveyn": null,
+   "z": 50,
+   "gizli": false,
+   "not": "ic alan: x 355..925, y 146..602"
+  }
+ ],
+ "efekt": {
+  "atlas": "fx.json",
+  "kareler": [
+   "banknot",
+   "damla",
+   "etiket",
+   "etiket_siyah",
+   "firca",
+   "halka",
+   "iou_pusula",
+   "isin",
+   "isin_yumusak",
+   "kivilcim",
+   "konfeti",
+   "murekkep",
+   "para",
+   "patlama8",
+   "pirilti4",
+   "tas",
+   "toz"
+  ],
+  "not": "isin_yumusak: merkezden sonen isin (add/screen); etiket_siyah: en ust kademe etiketi"
+ },
+ "arayuz": {
+  "logo": "ui/logo.webp",
+  "basliklar": [
+   "ui/t_big_deal.webp",
+   "ui/t_huge_deal.webp",
+   "ui/t_daylight_robbery.webp",
+   "ui/t_final_offer.webp",
+   "ui/t_iou_spins.webp",
+   "ui/t_tag_sale.webp",
+   "ui/t_paid_in_full.webp",
+   "ui/t_mystery_ticket.webp"
+  ]
+ },
+ "bonus_sahneleri": {
+  "not": "yeni uretim yok: katman tonlamasi (Pixi tint / carpma katmani)",
+  "iou_spins": {
+   "bg_duvar_tint": "#8C7BD8",
+   "bg_tezgah_tint": "#9A8AD0",
+   "neon": "parlak",
+   "ek": "kepenk yari inik, fis_mili 1.5x"
+  },
+  "tag_sale": {
+   "bg_duvar_tint": "#FFE9B0",
+   "ek": "bayraklar gorunur; tahtada etiketler (fx#etiket) birikir"
+  },
+  "paid_in_full": {
+   "bg_duvar_tint": "#FFB08A",
+   "ek": "kasa_acik gorunur (kasa_kapali gizli), goz_kanli alpha 1, lup_halka olcek 2 (2x2), defter logonun yerine"
+  },
+  "giris_karti": "kepenk.webp (doseme) + kilit.webp + ui/t_*.webp + resim: fis_mili / fx#etiket yelpazesi / kasa_acik"
+ }
+}

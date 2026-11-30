@@ -1,0 +1,133 @@
+{
+ "frames": {
+  "bonus/bonus_side": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 198,
+    "h": 645
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 198,
+    "h": 645
+   },
+   "sourceSize": {
+    "w": 198,
+    "h": 645
+   }
+  },
+  "bonus/bonus_witch": {
+   "frame": {
+    "x": 200,
+    "y": 0,
+    "w": 360,
+    "h": 522
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 360,
+    "h": 522
+   },
+   "sourceSize": {
+    "w": 360,
+    "h": 522
+   }
+  },
+  "bonus/bonus_card": {
+   "frame": {
+    "x": 562,
+    "y": 0,
+    "w": 198,
+    "h": 437
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 198,
+    "h": 437
+   },
+   "sourceSize": {
+    "w": 198,
+    "h": 437
+   }
+  },
+  "bonus/bonus_rider": {
+   "frame": {
+    "x": 762,
+    "y": 0,
+    "w": 345,
+    "h": 412
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 345,
+    "h": 412
+   },
+   "sourceSize": {
+    "w": 345,
+    "h": 412
+   }
+  },
+  "bonus/bonus_roof_back": {
+   "frame": {
+    "x": 0,
+    "y": 647,
+    "w": 1119,
+    "h": 324
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 1119,
+    "h": 324
+   },
+   "sourceSize": {
+    "w": 1119,
+    "h": 324
+   }
+  },
+  "bonus/bonus_door": {
+   "frame": {
+    "x": 1121,
+    "y": 647,
+    "w": 158,
+    "h": 173
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 158,
+    "h": 173
+   },
+   "sourceSize": {
+    "w": 158,
+    "h": 173
+   }
+  }
+ },
+ "meta": {
+  "image": "bonus.webp",
+  "size": {
+   "w": 1281,
+   "h": 971
+  },
+  "scale": "1",
+  "format": "RGBA8888"
+ }
+}

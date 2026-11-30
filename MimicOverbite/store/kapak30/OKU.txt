@@ -1,0 +1,10 @@
+Kapak katmanları (30 Kasım 2026, kapak ajanı). Studio tile editörüne yüklenecekler:
+- bg-3x4.png (1200x1600) ve bg-16x9.png (1920x1080): arka plan, yazı/ızgara yok.
+- fg.png: şeffaf ön plan (mevcut art/out/store/char_chest.webp, yeni üretim yok). Alt kenar ve çerçeveye değen yanlar yumuşak sönümlü; editörde ortala,
+  alt kenarı başlık gradyanının altına gelecek kadar (önizlemede kutucuk yüksekliğinin ~%16'i yukarıda) yerleştir.
+- gradyan.txt: önerilen başlık bandı rengi.
+- onizleme-*.jpg yalnız kontrol (Studio'ya yüklenmez; başlık fontu Studio'nunki değil, Impact).
+- izgara.jpg: kapak-izgara testi (anahtar .anahtar.txt, sahip cevap vermeden açılmaz).
+- ham/: model çıktıları ya da mevcut sanattan türetilmiş kaynaklar; istem/: istemler.
+Karar: ajan (mevcut katmanlar kurala uyuyordu; yalnız 3:4 arka planın koyu alt bandı açıldı)
+Araçlar: orkestra/kanit30/kapak-araclari (kes.py, birlestir.py ...).

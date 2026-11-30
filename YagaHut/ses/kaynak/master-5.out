@@ -1,0 +1,48 @@
+[sira] AW18-ses-master: waiting for a free slot (0 s)
+[sira] AW18-ses-master: waiting for a free slot (30 s)
+[sira] AW18-ses-master: waiting for a free slot (60 s)
+[sira] AW18-ses-master: waiting for a free slot (90 s)
+[sira] AW18-ses-master: waiting for a free slot (120 s)
+[sira] AW18-ses-master: waiting for a free slot (150 s)
+[sira] AW18-ses-master: waiting for a free slot (180 s)
+[sira] AW18-ses-master: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_stop.mp3            REJECTED: too faint (peak -43 dBFS)
+reel_stop                 0.26  1  -16.2 -16.0  -2.94   -3.0  33.5  28.2  
+reel_stop_2               0.27  1  -17.3 -16.0  -2.95   -0.8   0.0   1.0  limited 0.8 dB
+reel_stop_3               0.32  1  -19.1 -16.0  -2.30    5.5   3.8  25.7  limited 6.0 dB; 3.1 dB under the goal (peak bound)
+reel_stop_5.mp3          REJECTED: too faint after the low cut (needs +22 dB)
+reel_stop_4               0.20  1  -20.1 -16.0  -2.16    2.5   3.2   8.3  limited 6.0 dB; 2.7 dB under the goal (peak bound)
+reel_stop_5               0.24  1  -17.1 -16.0  -2.76    9.4   0.1   0.6  
+scatter_land_1.mp3       REJECTED: too faint after the low cut (needs +22 dB)
+scatter_land_1_2.mp3     REJECTED: off brand: centroid 6542 Hz outside 100-3600 Hz
+scatter_land_1            0.43  1  -19.0 -15.0  -2.53    3.9   8.6  47.4  46 ms before the hit cut; limited 6.0 dB; 3.4 dB under the goal (peak bound)
+scatter_land_1_4.mp3     REJECTED: too peaky: 5.2 dB under the level even after 6 dB of limiting (a spike with no body)
+scatter_land_2            0.42  1  -15.5 -15.0  -3.63   17.0   0.0   0.0  limited 0.6 dB
+scatter_land_2_2.mp3     REJECTED: off brand: 75% of the energy under 150 Hz (limit 75%)
+scatter_land_2_2          0.37  1  -15.9 -15.0  -2.45    4.5  26.6  54.5  134 ms before the hit cut; limited 6.0 dB
+scatter_land_2_3          0.26  1  -15.4 -15.0  -3.75   -4.0   0.3   0.2  
+scatter_land_3            0.36  1  -18.3 -15.0  -2.71    4.6  66.9  12.4  limited 6.0 dB; 3.1 dB under the goal (peak bound)
+scatter_land_3_2.mp3     REJECTED: off brand: 80% of the energy under 150 Hz (limit 75%)
+scatter_land_3_2          0.35  1  -16.6 -15.0  -2.28   -0.7   0.0   0.4  end click dropped; limited 2.7 dB
+scatter_land_3_3          0.58  1  -19.5 -15.0  -2.32   15.9  17.3  21.7  end click dropped; limited 6.0 dB; 3.5 dB under the goal (peak bound)
+ember_trail               0.20  1  -20.7 -18.0  -2.56   10.7   2.6   0.4  limited 6.0 dB; 2.1 dB under the goal (peak bound)
+ember_trail_2             0.26  1  -20.1 -18.0  -2.33    5.2   0.1   0.8  65 ms before the hit cut; limited 6.0 dB; 0.6 dB under the goal (peak bound)
+ember_trail_3             0.34  1  -18.2 -18.0  -3.52   -5.9  10.4  61.2  35 ms before the hit cut
+sym_win_h3                0.49  2  -16.8 -13.0  -2.18   -0.7   1.3  10.5  end click dropped; body (sub-harmonic 236 Hz + thump) mixed in: 150-300 Hz 0.1% -> 9.5%; limited 4.0 dB; 3.2 dB under the goal (peak bound)
+sym_win_h3_2              0.55  2  -13.0 -13.0  -2.71    1.5   0.8   9.6  body (sub-harmonic 174 Hz + thump) mixed in: 150-300 Hz 0.1% -> 10.2%
+sym_win_h3_3              0.72  2  -17.0 -13.0  -2.63   -0.2   4.0   7.9  body (sub-harmonic 178 Hz + thump) mixed in: 150-300 Hz 0.1% -> 7.4%; limited 4.0 dB; 3.5 dB under the goal (peak bound)
+mult_add                  0.38  2  -16.0 -13.0  -2.03   14.2  68.6  26.2  limited 4.0 dB; 3.1 dB under the goal (peak bound)
+mult_add_2                0.39  2  -12.9 -13.0  -4.71   -7.9   2.9  36.3  end click dropped
+mult_add_3                0.30  2  -14.8 -13.0  -2.84   -1.0  29.3  29.3  29 ms before the hit cut; limited 3.5 dB
+mult_add_4                0.34  2  -15.1 -13.0  -2.33   -1.4  27.6  23.8  limited 4.0 dB; 0.9 dB under the goal (peak bound)
+count_tick                0.29  1  -18.4 -18.0  -2.30    2.5   0.8  11.8  body (sub-harmonic 288 Hz + thump) mixed in: 150-300 Hz 0.3% -> 10.7%; limited 3.1 dB
+count_tick_2              0.20  2  -20.8 -18.0  -2.35    3.7  21.6  17.7  end click dropped; body (sub-harmonic 272 Hz + thump) mixed in: 150-300 Hz 0.1% -> 13.1%; limited 4.0 dB; 2.7 dB under the goal (peak bound)
+count_tick_3              0.27  2  -19.5 -18.0  -2.54    1.5   2.0  10.2  end click dropped; body (sub-harmonic 247 Hz + thump) mixed in: 150-300 Hz 0.4% -> 6.8%; limited 4.0 dB; 1.5 dB under the goal (peak bound)
+hut_turn                  0.90  1  -16.5 -16.0  -2.50    4.5  54.0  35.2  
+hut_turn_2                1.36  1  -18.7 -16.0  -2.20    3.3   0.9   7.9  limited 6.0 dB; 2.1 dB under the goal (peak bound)
+hut_turn_3.mp3           REJECTED: too faint after the low cut (needs +28 dB)
+hut_turn_3                1.38  1  -16.4 -16.0  -2.32    3.5  21.6  10.2  limited 6.0 dB
+354 files: mp3 1538 KB, webm 1246 KB; rejected so far 35
+manifest: 65 events (65 with files or alias), 354 files, 0 music tracks
+takes short: reel_stop 5/7, scatter_land_1 1/4, scatter_land_2 3/4, scatter_land_3 3/4, stomp 4/5, hut_turn 3/4, mystery_reveal 1/2

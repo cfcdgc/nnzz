@@ -422,3 +422,13 @@ Görsel **0 $**, ses **0 kredi** (yeni üretim yok).
 `python tools/package-release.py --kuru` yeşil (110 kullanılmayan: v0.3.1'deki liste), sonra `release/v0.4.0/`: **ön yüz** `release/v0.4.0/frontend/`
 (504 dosya, 8,4 MB; zip `Underdog-v0.4.0-frontend.zip` 7.243.280 bayt; yeni dosya `assets/props/bell_hang.webp`), matematik `math/` 13 dosya
 (SHA-256'ları v0.3.1 ile aynı; zip 291.845.871 bayt), mağaza 6 dosya. Eski sürüm klasörlerine dokunulmadı. Sunucu kapalı, geçici profil yok.
+
+## v0.5.0 (AW oyun ajanı, 30 Kasım 2026): Engine Support Issue (sosyal mod, para) — kit 0.2.6
+
+Brif: `orkestra/ORTAK-30kasim.md` madde 1 ve 3. Mystery, animasyon, matematik **dokunulmadı** (`engine.js`, `math/`, `publish/` aynı).
+- **Sosyal metin:** `oyun.js` `SOSYAL` listesi genişledi: `costs` → "can be played for" (Dog Whistle kuralı "every spin costs 3× the bet" sosyalde
+  kalıyordu), büyük harfli `Pays` → "Wins" ("Pays are per way" kalıyordu), "Every purchase" → "Every play", `bet` → "play amount".
+- **Kit:** `node tools/kit-kur.js aw --ikinci yok` → ui-core **0.2.5 → 0.2.6** (bakiye/bahis 2 ondalık kesik, kazanç tam; `Kabuk.sosyalTara`).
+- **Araçlar:** `tools/checks.js` `social` (XGC; `Kabuk.sosyalTara()` + kabuk uyarısı + `tools/sosyal-tara.js` tam metin taraması + denetim),
+  `tur` ve `buyuk`: bakiye 2 ondalık kesik (`kes`), kazanç tam (`tam`). `tools/kanit30.js` (sosyal + para şeritleri). Sürüm **0.5.0**.
+- `checks.js` tam: **184 kontrol, 0 FAIL** (`qa/v050/checks-tam.log`). `ui-olcum aw`: **820/820**.

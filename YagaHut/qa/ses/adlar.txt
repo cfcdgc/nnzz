@@ -1,0 +1,7 @@
+sound names  2026-11-26T07:05:22.793Z
+clip sfx names: 16 (ember_trail hut_idle_creak hut_sit hut_stand hut_turn mortar_flight mortar_land mystery_open skull_ignite_big skull_ignite_mid skull_ignite_small skull_step_up spin_start stomp sym_land_high wall_burst)
+engine event types in the example rounds: addSpins finalWin fsEnd fsSpin fsTrigger mortar mystery reveal stomp trigger win wincap
+names in the stage code: 39
+names used: 67, names in the manifests: 80
+MISSING (0):
+warning: p <= 2 events with fewer than 3 takes (0; the engine never plays the same take twice in a row):

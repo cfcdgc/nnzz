@@ -10,7 +10,7 @@
   'use strict';
   const E = root.UnderdogEngine, PK = root.UNDERDOG_PACK || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'underdog', AD = 'Underdog', SURUM = '0.4.0';
+  const SLUG = 'underdog', AD = 'Underdog', SURUM = '0.5.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;
@@ -59,7 +59,9 @@
   }
 
   // stake.us wording for the rules page (social mode): no pay / bet / buy words in the game's own text
-  const SOSYAL = [[/\bcannot be bought\b/g, 'is never offered'], [/\bpays\b/g, 'awards'], [/\bpaid\b/g, 'awarded'], [/\bpay\b/g, 'award'], [/\bpurchases?\b/g, 'play'], [/\bbought\b/g, 'chosen'], [/\bbet\b/g, 'play'], [/\bbuy\b/g, 'get']];
+  // v0.5.0 (30 Nov, Engine Support: restricted terms in social mode): also 'costs' and capitalised 'Pays'; bet -> play amount.
+  // tools/checks.js `social` scans every text the player can see against the full list (tools/sosyal-tara.js).
+  const SOSYAL = [[/\bcannot be bought\b/g, 'is never offered'], [/\bcosts\b/g, 'can be played for'], [/\bPays\b/g, 'Wins'], [/\bpays\b/g, 'awards'], [/\bpaid\b/g, 'awarded'], [/\bpay\b/g, 'award'], [/\bEvery purchase\b/g, 'Every play'], [/\bpurchases?\b/g, 'play'], [/\bbought\b/g, 'chosen'], [/\bbet\b/g, 'play amount'], [/\bbuy\b/g, 'get']];
   const sosyal = k => JSON.parse(SOSYAL.reduce((t, [r, y]) => t.replace(r, y), JSON.stringify(k)));
 
   function oyunNesnesi(o) {

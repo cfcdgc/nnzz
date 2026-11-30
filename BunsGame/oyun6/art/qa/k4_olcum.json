@@ -1,0 +1,139 @@
+{
+ "doluluk": {
+  "L1": {
+   "uzun_kenar": 90.2,
+   "gorunen_uzun_kenar": 89.8,
+   "kaplama": 47.7
+  },
+  "L2": {
+   "uzun_kenar": 87.9,
+   "gorunen_uzun_kenar": 86.7,
+   "kaplama": 29.7
+  },
+  "L3": {
+   "uzun_kenar": 87.9,
+   "gorunen_uzun_kenar": 87.5,
+   "kaplama": 41.0
+  },
+  "L4": {
+   "uzun_kenar": 87.9,
+   "gorunen_uzun_kenar": 86.7,
+   "kaplama": 44.8
+  },
+  "L5": {
+   "uzun_kenar": 87.9,
+   "gorunen_uzun_kenar": 87.9,
+   "kaplama": 40.7
+  },
+  "H4": {
+   "uzun_kenar": 92.2,
+   "gorunen_uzun_kenar": 91.4,
+   "kaplama": 56.1
+  },
+  "H3": {
+   "uzun_kenar": 89.8,
+   "gorunen_uzun_kenar": 89.1,
+   "kaplama": 54.2
+  },
+  "H2": {
+   "uzun_kenar": 92.2,
+   "gorunen_uzun_kenar": 91.4,
+   "kaplama": 55.4
+  },
+  "H1": {
+   "uzun_kenar": 93.4,
+   "gorunen_uzun_kenar": 93.0,
+   "kaplama": 37.0
+  },
+  "W": {
+   "uzun_kenar": 96.9,
+   "gorunen_uzun_kenar": 96.5,
+   "kaplama": 37.5
+  },
+  "S": {
+   "uzun_kenar": 96.9,
+   "gorunen_uzun_kenar": 96.1,
+   "kaplama": 41.2
+  }
+ },
+ "doluluk_medyan": 90.2,
+ "gorunen_medyan": 89.8,
+ "olcum": {
+  "tahta_gen": 48.8,
+  "tahta_yuk": 71.8,
+  "tahta_ust": 15.1,
+  "tahta_alt": 86.9,
+  "tahta_merkez_x": 50.0,
+  "tahta_alan": 35.0,
+  "hucre_px": [
+   114,
+   114
+  ],
+  "S_ort": 69.5,
+  "V_ort": 60.0,
+  "canli_pct": 57.6,
+  "zemin_V": 69.9,
+  "zemin_S": 67.6,
+  "tahta_V": 46.3,
+  "sicak_10_50_pay": 36,
+  "ton_kutusu_5pct": 5,
+  "en_buyuk_ton_pay": 34,
+  "koyu_V10_pct": 5.7,
+  "bos_siyah_tahta_disi_pct": 0.0,
+  "alt16_bos_siyah_pct": 0.0,
+  "zemin_ayrinti_orani": 0.68,
+  "sembol_kaplama_pct": 52,
+  "hucre_kaplama_25alti": "0/20",
+  "kutle_kalinlik_hucre_pct": 21,
+  "sembol_uzun_kenar_pct": 85,
+  "sembol_S": 76,
+  "sembol_zemin_parlaklik_farki": 113
+ },
+ "atlas": {
+  "symbols": [
+   [
+    1032,
+    772
+   ],
+   11
+  ],
+  "sympart": [
+   [
+    1024,
+    976
+   ],
+   61
+  ],
+  "maskot": [
+   [
+    2048,
+    959
+   ],
+   32
+  ],
+  "fx": [
+   [
+    1024,
+    397
+   ],
+   17
+  ]
+ },
+ "store": {
+  "kapak_16x9": [
+   1920,
+   1080
+  ],
+  "kutucuk_3x4": [
+   1200,
+   1600
+  ]
+ },
+ "sayim": {
+  "sembol": 11,
+  "sembol_parcasi": 61,
+  "maskot_parcasi": 31,
+  "sahne": 12,
+  "efekt": 17
+ }
+}

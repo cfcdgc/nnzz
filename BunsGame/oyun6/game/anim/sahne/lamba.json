@@ -1,0 +1,18 @@
+{
+ "name": "lamba",
+ "size": [1280, 720],
+ "base": [0, 360],
+ "fade": 0.2,
+ "parts": [
+   {"name": "lamba", "x": 397.2, "y": -384.0, "size": [130.5, 147.5], "pivot": [0.5, 0.0], "z": 6, "tex": "lamba"}
+ ],
+ "clips": {
+   "idle": {"dur": 6.0, "loop": true, "tracks": {"lamba": {"rot": [[0, -1.6], [3.0, 1.6, "sine"], [6.0, -1.6, "sine"]]}}},
+   "sars": {"dur": 1.6, "tracks": {"lamba": {"rot": [[0, 0], [0.12, 2, "out"], [0.42, -1.8, "sine"], [0.74, 1.3, "sine"], [1.06, -0.8, "sine"], [1.36, 0.3, "sine"], [1.6, 0, "sine"]]}}}
+  },
+ "initial": "idle",
+ "states": {
+   "idle": {},
+   "sars": {"priority": 2}
+  }
+}

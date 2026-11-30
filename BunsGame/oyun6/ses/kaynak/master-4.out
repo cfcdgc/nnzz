@@ -1,0 +1,87 @@
+[sira] BG6-ses-master: waiting for a free slot (0 s)
+[sira] BG6-ses-master: waiting for a free slot (30 s)
+[sira] BG6-ses-master: waiting for a free slot (60 s)
+[sira] BG6-ses-master: waiting for a free slot (90 s)
+[sira] BG6-ses-master: waiting for a free slot (120 s)
+[sira] BG6-ses-master: waiting for a free slot (150 s)
+[sira] BG6-ses-master: waiting for a free slot (180 s)
+[sira] BG6-ses-master: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+land_letter               0.35  1  -22.1 -21.0  -2.33   -0.3   0.0   1.2  limited 1.7 dB
+land_letter_2             0.27  1  -21.4 -21.0  -2.30   13.8   1.8  34.4  limited 0.9 dB
+land_letter_3             0.20  1  -21.4 -21.0  -2.17    2.4   4.0   1.5  58 ms before the hit cut; limited 4.1 dB
+land_ring                 0.20  1  -21.3 -20.0  -2.96   -0.3   1.7   1.6  123 ms before the hit cut; limited 1.9 dB
+land_ring_2               0.41  1  -20.1 -20.0  -3.76   -3.3   0.4   5.6  
+land_ring_3               0.48  1  -20.3 -20.0 -10.84   -6.8   0.1   0.0  
+anticipation              4.50  1  -27.1 -16.0  -2.27   -1.9   0.8   0.1  11.0 dB under the goal (peak bound)
+anticipation_2            4.50  1  -26.1 -16.0  -2.10   -1.0   0.0   0.1  10.1 dB under the goal (peak bound)
+anticipation_end          0.62  1  -15.5 -15.0  -2.81    3.8   0.3  89.0  48 ms before the hit cut; limited 2.1 dB
+anticipation_end_2.mp3   REJECTED: sub only: 95% of the energy under 150 Hz (a phone speaker plays nothing)
+anticipation_end_2        0.54  1  -15.0 -15.0  -6.62   11.2   0.0   0.0  
+anticipation_end_3        0.21  1  -18.0 -15.0  -2.15    2.3  14.7  57.3  limited 6.0 dB; 2.8 dB under the goal (peak bound)
+anticipation_end_5.mp3   REJECTED: too faint after the low cut (needs +22 dB)
+win_tooth                 0.81  2  -13.6 -13.0  -2.00   11.6   7.8   6.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.2%; limited 2.7 dB
+win_tooth_2               0.67  2  -13.3 -13.0  -2.06   18.4   8.3   7.4  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.6%; limited 0.9 dB
+win_tooth_3               0.74  2  -12.9 -13.0  -4.58   -3.4   8.2   8.3  body (thump) mixed in: 150-300 Hz 0.1% -> 8.2%
+win_ring                  0.47  2  -16.0 -16.0  -2.70    2.7   8.2   6.8  body (thump) mixed in: 150-300 Hz 0.0% -> 6.7%
+win_ring_2                0.45  2  -18.2 -16.0  -2.12    0.4  15.2  10.4  body (thump) mixed in: 150-300 Hz 0.1% -> 7.3%; limited 4.0 dB; 2.0 dB under the goal (peak bound)
+win_ring_3                0.41  2  -16.4 -16.0  -2.29    0.3   9.1   6.7  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 6.9%; limited 1.3 dB
+mult_stamp_3              0.27  2  -15.1 -13.0  -2.54    0.3   0.1   6.7  limited 4.0 dB; 2.1 dB under the goal (peak bound)
+mult_stamp_3_2            0.54  1  -13.3 -13.0  -2.03   -3.8  24.1  13.8  
+mult_stamp_3_3            0.45  2  -15.6 -13.0  -2.29    1.4   2.1  25.4  limited 4.0 dB; 2.7 dB under the goal (peak bound)
+mult_stamp_5              1.11  2  -13.1 -13.0  -2.87   -3.2   6.3   5.7  body (thump) mixed in: 150-300 Hz 0.2% -> 6.1%; limited 1.0 dB
+mult_stamp_5_2            1.07  2  -12.9 -13.0  -5.28   -8.6   3.9  15.8  
+mult_stamp_5_3            1.34  2  -13.1 -13.0  -3.16   -6.4   7.1   6.2  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 7.2%
+iou_pay                   0.60  2  -15.2 -13.0  -2.33    1.2   6.0   5.5  body (thump) mixed in: 150-300 Hz 0.6% -> 5.4%; limited 4.0 dB; 2.1 dB under the goal (peak bound)
+iou_pay_2                 0.63  2  -14.6 -13.0  -2.17    0.8   7.8   6.7  body (thump) mixed in: 150-300 Hz 0.2% -> 6.4%; limited 2.8 dB
+iou_pay_3                 0.68  2  -12.9 -13.0  -6.24   -3.0   6.2   5.8  body (thump) mixed in: 150-300 Hz 0.0% -> 5.6%
+ogre_hmm                  0.94  1  -14.0 -14.0  -7.68   -7.2   2.6  88.4  
+ogre_hmm_2                0.84  1  -14.1 -14.0  -7.48   -7.1  37.3  50.9  
+ogre_hmm_3                0.94  1  -14.1 -14.0  -7.60   -7.2  47.4  37.2  
+ogre_smug                 0.95  1  -14.1 -14.0  -6.33   -6.1   8.3  75.6  
+ogre_smug_2               0.81  1  -14.2 -14.0  -5.57   -5.6   0.0   0.0  
+ogre_smug_3               0.77  1  -14.0 -14.0  -7.56   -7.9   1.4  41.5  
+ogre_sigh                 0.98  1  -14.0 -14.0  -7.27   -7.4   5.3  57.7  
+ogre_sigh_2               0.88  1  -14.0 -14.0  -6.18   -6.0   1.1  16.0  
+ogre_sigh_3               0.94  1  -14.0 -14.0  -7.83   -8.2  37.9  40.0  
+ogre_gasp                 0.89  1  -14.0 -14.0  -8.45   -8.4   0.4  86.2  
+ogre_gasp_2               0.89  1  -14.0 -14.0  -5.36   -4.9   0.0   0.1  
+ogre_greed                1.00  1  -14.1 -14.0  -7.74   -8.1   1.2  53.4  
+ogre_greed_2              0.95  1  -14.1 -14.0  -6.56   -6.8   1.8  71.0  
+ogre_pain                 0.93  1  -14.1 -14.0  -6.72   -7.0   0.8  59.8  
+ogre_pain_2               0.88  1  -14.1 -14.0  -6.33   -5.9   0.0   0.1  end click dropped
+ogre_pain_3               0.98  1  -14.2 -14.0  -4.95   -4.8   3.4  18.8  
+ogre_sob                  1.26  1  -14.0 -14.0  -9.85   -9.8   0.0  37.1  
+ogre_sob_2                1.34  1  -14.0 -14.0  -7.40   -7.7   0.0   0.0  
+ogre_sob_3                1.46  1  -14.1 -14.0  -4.95   -4.8   0.0   0.2  
+ogre_poke                 0.86  1  -14.0 -14.0  -7.20   -7.2   3.5  61.5  
+ogre_poke_2               0.86  1  -14.0 -14.0  -6.33   -7.2   0.3   5.6  
+ogre_poke_3               0.73  1  -14.2 -14.0  -4.27   -4.8   0.3   2.6  
+ogre_snore                1.90  1  -14.0 -14.0  -8.29   -9.9  14.4  56.3  
+ogre_snore_2              1.72  1  -14.2 -14.0  -6.72   -6.4   1.2  27.9  
+shutter_down              1.06  2  -13.7 -11.0  -2.36    1.1   3.1  15.3  limited 3.0 dB; 2.5 dB under the goal (peak bound)
+shutter_down_2            0.65  2  -12.8 -11.0  -2.11   -1.9   5.3   5.4  body (thump) mixed in: 150-300 Hz 0.2% -> 5.5%; limited 3.0 dB; 1.2 dB under the goal (peak bound)
+shutter_up                1.00  2  -12.0 -11.0  -2.13   -0.5   5.9   5.2  body (thump) mixed in: 150-300 Hz 0.2% -> 5.2%; limited 3.0 dB; 0.8 dB under the goal (peak bound)
+shutter_up_2              0.68  2  -13.7 -11.0  -2.12   -1.8   8.4   7.9  body (thump) mixed in: 150-300 Hz 0.0% -> 8.2%; limited 3.0 dB; 2.8 dB under the goal (peak bound)
+bonus_enter               1.21  2  -11.9 -11.0  -2.20   -1.7   3.8   7.2  body (thump) mixed in: 150-300 Hz 4.0% -> 7.6%; limited 2.6 dB
+bonus_enter_2             1.77  2  -13.9 -11.0  -2.27    0.8   6.2   6.1  body (thump) mixed in: 150-300 Hz 0.1% -> 6.9%; limited 3.0 dB; 3.0 dB under the goal (peak bound)
+bonus_exit                2.15  2  -11.9 -11.0  -2.07   -3.6   7.0   7.6  body (thump) mixed in: 150-300 Hz 0.0% -> 8.1%; limited 3.0 dB; 0.8 dB under the goal (peak bound)
+bonus_exit_2              2.17  2  -14.7 -11.0  -2.67   -1.6   9.3   5.0  limited 3.0 dB; 3.4 dB under the goal (peak bound)
+sig_iou                   2.48  2  -14.5 -11.0  -2.28    3.1   3.9   5.8  body (thump) mixed in: 150-300 Hz 3.4% -> 5.6%; limited 3.0 dB; 2.9 dB under the goal (peak bound)
+sig_tag                   1.68  2  -11.6 -11.0  -2.41   -3.0   8.0   8.1  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 8.1%; limited 1.5 dB
+sig_tag_2                 1.20  2  -11.4 -11.0  -2.02    6.2   8.5   7.6  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.4%; limited 0.9 dB
+sig_paid                  2.79  2  -12.0 -11.0  -2.32   -4.0   0.2   7.4  limited 0.5 dB
+sig_paid_2                2.39  2  -11.0 -11.0  -2.62   -4.6  15.4  16.7  
+mystery_reveal            1.26  2  -12.4 -11.0  -2.04   -2.2   0.7  79.5  limited 1.4 dB
+mystery_reveal_2          1.57  2  -11.1 -11.0  -2.25   -4.7   7.5   9.8  
+bigwin_1                  1.40  2  -12.6 -11.0  -2.29   -5.5   3.3   5.2  body (thump) mixed in: 150-300 Hz 2.3% -> 5.3%
+bigwin_1_2                2.02  2  -11.6 -11.0  -2.25   -1.8   8.0   7.1  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 7.1%; limited 1.6 dB
+bigwin_2                  2.94  2  -12.1 -11.0  -2.48   -3.4   4.9   4.9  body (thump) mixed in: 150-300 Hz 0.5% -> 5.2%; limited 3.0 dB
+bigwin_3                  4.01  2  -12.0 -11.0  -2.05   -6.1   6.1   5.2  body (thump) mixed in: 150-300 Hz 0.1% -> 5.7%; limited 3.0 dB; 0.5 dB under the goal (peak bound)
+bigwin_3_2                2.96  2  -11.0 -11.0  -2.28   -2.9  10.9   5.6  
+bigwin_max                3.56  2  -11.4 -11.0  -2.30   -2.6  14.3  11.6  
+amb_shop                 14.50  2  -30.9 -24.0  -2.43   -1.4  37.4  11.5  6.9 dB under the goal (peak bound)
+amb_rain                 12.50  2  -30.9 -24.0  -2.31   -1.3   0.7   8.4  7.0 dB under the goal (peak bound)
+342 files: mp3 1775 KB, webm 1457 KB; rejected so far 54
+manifest: 63 events (63 with files or alias), 342 files, 0 music tracks
+takes short: spin_start 3/4, reel_stop 4/5, land_letter 3/4, land_ring 3/4, land_wild 3/4, anticipation_end 3/5, win_small 3/4, win_mid 3/4, iou_stick 3/4, tag_stick 3/4, ledger_tick 3/4, count_tick 3/4, finger_tap 3/4, padlock 3/4, sig_iou 1/2, bigwin_2 1/2

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /* Behaviour checks of the game on its mock RGS, on the REAL stage, in fast mode (hizli=1, giris=0, mute=1, sahneHiz=6).
      node tools/checks.js [group ...] [--port 8682] [--yavas]
-   Groups: kurulum ses acilis tur altsent sayim beklenti bonus skip slam turbo otomatik alim roll mystery ante replay social buyuk betmod kart kademe kurallar dokun maks boyut dikey maskot hata temizlik
+   Groups: kurulum ses acilis tur altsent sayim beklenti bonus skip slam turbo otomatik alim roll mystery ante replay social sosyal buyuk betmod kart kademe kurallar dokun maks boyut dikey maskot hata temizlik
    Rounds are never searched by spinning: the engine finds an id with the wanted shape, the mock RGS is told to deal it.
    Output: qa/checks/checks.json (+ ozet.txt); exit code 1 when a check failed. tools/package-release.py refuses to build
    without a full green run that is newer than the game's files. One headless browser (kits/tools/cdp.js).            */
@@ -16,6 +16,22 @@ const eq = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const t = (ad, got, exp) => ok(ad, eq(got, exp), eq(got, exp) ? got : { got, expected: exp });
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 let mock, p, sid = 0;
+// the installed ui-core version (game/ui/SURUM.json): money rules changed in 0.2.6 (balance and bet in the currency's own decimals)
+const KIT_SURUM = (() => { try { return JSON.parse(fs.readFileSync(path.join(GAME, 'ui', 'SURUM.json'), 'utf8')).cekirdek; } catch (e) { return '0'; } })();
+const surumEn = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0); } return true; };
+const KIT026 = surumEn(KIT_SURUM, '0.2.6');
+// stake.us restricted phrases: the kit's newest list (studio-kit/kits/ui-core/metin.js; the Stake list + cost / costs + inflections)
+const METIN = require(path.join(KITS, 'ui-core', 'metin.js'));
+// every visible text of the page (text nodes + aria-label / alt / title / placeholder), as the kit's sosyalTara reads it
+const DOM_METIN = `(() => { const out = [], W = e => getComputedStyle(e);
+  for (const e of [document.body, ...document.body.querySelectorAll('*')]) {
+    if (/^(SCRIPT|STYLE|NOSCRIPT|TEMPLATE)$/.test(e.tagName) || !e.getClientRects().length || W(e).visibility === 'hidden') continue;
+    const u = e.closest('[data-ui]'), yer = u ? u.dataset.ui : e.tagName.toLowerCase();
+    let t = ''; for (const n of e.childNodes) if (n.nodeType === 3) t += n.nodeValue;
+    if (t.trim()) out.push([yer, t.trim()]);
+    for (const a of ['aria-label', 'alt', 'title', 'placeholder']) { const v = e.getAttribute(a); if (v && v.trim()) out.push([yer + '@' + a, v.trim()]); }
+  } return out; })()`;
+
 
 // ---------- page helpers ----------
 const K = 'Kabuk.son';
@@ -253,11 +269,13 @@ const GRUPLAR = {
   //      every significant decimal, at least 2, trailing zeros dropped, at most 4.
   async altsent() {
     const kb = kitap('base', ID.kurus), kk = kitap('base', ID.buyukKurus), tam = pm => '$' + (pm / 1000).toFixed(3);
-    const tamBak = a => { const f = String(a % S).padStart(6, '0').slice(0, 4).replace(/0+$/, ''); return '$' + Math.floor(a / S).toLocaleString('en-US') + '.' + (f.length < 2 ? f.padEnd(2, '0') : f); };
+    // the BALANCE: kit ui-core 0.2.6 (Engine Support issue 30 Nov) shows it in the currency's own decimals, sub-cent cut toward
+    // zero; before 0.2.6 every RGS decimal (chief's rule 26 Nov)
+    const tamBak = a => { if (KIT026) return '$' + (Math.floor(a / 10000) / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); const f = String(a % S).padStart(6, '0').slice(0, 4).replace(/0+$/, ''); return '$' + Math.floor(a / S).toLocaleString('en-US') + '.' + (f.length < 2 ? f.padEnd(2, '0') : f); };
     yeni({ force: { base: ID.kurus }, defaultBetLevel: 0.1 * S }); await ac(); await spin();
     let bal = 1000 * S - 0.1 * S + kb.payoutMultiplier * S / 1000;
     t('bet 0.10, ' + kb.payoutMultiplier / 100 + 'x: bar win and the sign show every decimal the RGS pays', [await metin('bar-win-value'), (await sahne()).oyun.tabela, (await durum()).balance], [tam(kb.payoutMultiplier), tam(kb.payoutMultiplier).slice(1), bal]);
-    t('the bar BALANCE shows the RGS balance in full (' + (bal / S) + ' -> ' + tamBak(bal) + ', never cut to 2 decimals)', await metin('bar-balance-value'), tamBak(bal));
+    t('the bar BALANCE (' + (bal / S) + ' -> ' + tamBak(bal) + (KIT026 ? ', 2 decimals, cut' : ', every RGS decimal') + ', kit ' + KIT_SURUM + ') and the bet ($0.10)', [await metin('bar-balance-value'), await metin('bar-bet-value')], [tamBak(bal), '$0.10']);
     mock.ayar({ force: { base: ID.buyukKurus } }); await ac({ hizli: 0 }); await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
     ok('sub-cent BIG win: the card opens', await kadar(`${K}.ui.isOpen('bigwin')`, 60000));
     const kart = await kadar(`(() => { const e = document.querySelector('[data-ui="bigwin-amount"]'); return !!e && ${OKU}(e).replace(/\\s+/g, '') === ${JSON.stringify(tam(kk.payoutMultiplier))}; })()`, 20000);
@@ -447,10 +465,73 @@ const GRUPLAR = {
   },
 
   async social() {
-    yeni({ force: { base: ID.kazanc } }); await ac({ social: 'true' });
+    yeni({ force: { base: ID.kazanc }, currency: 'XGC' }); await ac({ social: 'true', currency: 'XGC' });
     await spin(); await tikla('bar-buy');
     const ad = await metinler('buy-item-name');
     t('social mode: names shown and the shell finds no restricted word in the game\'s texts', [ad[0], await J(`${K}.test.uyarilar`)], ['Fast Lane', []]);
+    await p.eval(`${K}.ui.closeAll()`); const r = await J(`${K}.sosyalTara()`);
+    ok('social scan (Kabuk.sosyalTara): clean, no "$" in XGC', r.temiz === true, { bulunan: r.bulunan.slice(0, 12), dolar: r.dolar.slice(0, 6), taranan: r.taranan, not: r.not });
+    hataYok();
+  },
+
+  async sosyal() {
+    // 1. the game object (node, no browser): every mode name / line / id, bonus name / rule, panel, rules page (how / pay / feat), dictionary
+    const yerler = [];
+    { const g = { location: { search: '?social=true' }, Motor: E, RollModelEngine: E, OYUN_PAKET: mock.paket, BUNS_PACK: mock.paket, SahneOyun: { esikler: {} }, Kabuk: { baslat: ({ oyun }) => oyun } }; g.window = g;
+      const kod = fs.readFileSync(path.join(GAME, 'oyun.js'), 'utf8'); new Function('window', 'globalThis', kod)(g, g);
+      const o = g.Oyun.baslat({ host: null }), sv = (x, k) => (x ? x[k + 'Social'] || x[k] : '');
+      const add = (y, v) => { if (v) yerler.push(['oyun.' + y, String(v)]); };
+      add('ad', o.ad);
+      for (const m of o.modlar) { add('modlar.' + m.id + '.id', String(m.id).replace(/[_-]+/g, ' ')); add('modlar.' + m.id + '.ad', sv(m, 'ad')); add('modlar.' + m.id + '.cumle', sv(m, 'cumle')); }
+      for (const [k, b] of Object.entries(o.bonuslar || {})) { add('bonuslar.' + k + '.ad', sv(b, 'ad')); add('bonuslar.' + k + '.kural', sv(b, 'kural')); }
+      (o.paneller || []).forEach((x, i) => { add('paneller.' + i + '.baslik', sv(x, 'baslik')); add('paneller.' + i + '.metin', sv(x, 'metin')); });
+      let KR = typeof o.kurallar === 'function' ? o.kurallar({ social: true, dil: 'en' }) : o.kurallar; if (KR && KR.social) KR = Object.assign({}, KR, KR.social);
+      for (const sec of ['how', 'pay', 'feat', 'gen']) (KR[sec] || []).forEach((x, i) => { add('kurallar.' + sec + i + '.html', sv(x, 'html')); add('kurallar.' + sec + i + '.ad', sv(x, 'ad')); (x.semboller || []).forEach((y, j) => add('kurallar.' + sec + i + '.sym' + j, sv(y, 'ad'))); });
+      const MT = o.metin || {}; for (const [k, v] of Object.entries(Object.assign({}, MT.en || {}, MT.social || {}))) add('metin.' + k, v); }
+    // 2. the running game, social=true, currency XGC: idle screen, feature menu, each confirmation, rules page, the kit's own sweep
+    //    (Kabuk sosyalTara, ui-core 0.2.6+) and a Mystery Ride that ends in the hidden Golden Mile (bonus card, total card)
+    const b = kitap('mystery', ID.mile);
+    yeni({ force: { mystery: b.id }, balance: 100000 * S, currency: 'XGC' }); await ac({ social: 'true', currency: 'XGC' });
+    const al = async on => { for (const [y, m] of await J(DOM_METIN)) yerler.push([on + ':' + y, m]); };
+    await al('idle');
+    await tikla('bar-buy'); await kadar(`${K}.ui.isOpen('buy')`, 5000); await al('buy');
+    const itemler = await J(`[...document.querySelectorAll('[data-ui="buy-item"]')].map(e => e.dataset.id)`);
+    for (const id of itemler) {
+      await tiklaSec(`[data-ui="buy-item"][data-id="${id}"] [data-ui="buy-item-action"]`);
+      if (await kadar(`${K}.ui.isOpen('confirm')`, 3000)) { await al('confirm.' + id); await tikla('confirm-cancel'); await kadar(`!${K}.ui.isOpen('confirm')`, 3000); }
+      if (!await acik('buy')) { await tikla('bar-buy'); await kadar(`${K}.ui.isOpen('buy')`, 5000); }
+    }
+    await p.eval(`${K}.ui.closeAll()`);
+    await p.eval(`${K}.eylem('rules')`); await kadar(`${K}.ui.isOpen('rules')`, 5000); await al('rules'); await p.eval(`${K}.ui.closeAll()`);
+    let kit = null;
+    if (await p.eval(`typeof ${K}.sosyalTara === 'function'`)) { kit = await J(`${K}.sosyalTara({ ekranlar: true })`); ok('kit sweep (Kabuk.sosyalTara): clean in social mode, XGC, no "$"', kit.temiz === true, { bulunan: kit.bulunan.slice(0, 6), dolar: kit.dolar.slice(0, 4), taranan: kit.taranan, not: kit.not }); }
+    await satinAl('mystery'); await p.eval(`${K}.ui.closeAll()`);
+    await p.eval(`window.__tut = false; window.__metin = new Map(); window.__metinT = setInterval(() => { for (const [y, m] of ${DOM_METIN}) window.__metin.set(y + '|' + m, [y, m]); }, 60)`);
+    await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
+    // the bonus card and the total card are held open and read whole (the painted name is read through its aria-label)
+    const kartlar = {};
+    for (const kart of ['bonusintro', 'bonustotal']) {
+      if (await kadar(`${K}.durum().bekleyen === '${kart}'`, 120000)) { await sleep(400); kartlar[kart] = await metin(kart + '-name'); await al('kart.' + kart); }
+      await p.eval(`${K}.eylem('continue', { of: '${kart}' })`);
+    }
+    await p.eval('window.__tut = false'); await bosta(180000);
+    const tur = await J(`(clearInterval(window.__metinT), [...window.__metin.values()])`);
+    for (const [y, m] of tur) yerler.push(['round:' + y, m]);
+    t('social Mystery Ride: the bonus card names the hidden Golden Mile', kartlar.bonusintro, 'Golden Mile');
+    // the kit's sweep once more in XSC (the other social currency)
+    if (kit) { yeni({ currency: 'XSC' }); await ac({ social: 'true', currency: 'XSC' }); const k2 = await J(`${K}.sosyalTara({ ekranlar: true })`);
+      ok('kit sweep in XSC too: clean, the balance ends in SC', k2.temiz === true && / SC$/.test(await metin('bar-balance-value') || ''), { bulunan: k2.bulunan.slice(0, 4), dolar: k2.dolar.slice(0, 4), bakiye: await metin('bar-balance-value') }); }
+    // 3. the replay card in social mode
+    yeni(); await ac({ replay: 'true', social: 'true', game: AYAR.slug, version: '1', mode: 'mystery', event: ID.myNight, amount: S, currency: 'XGC', sessionID: null });
+    await kadar(`${K}.ui.isOpen('replay')`, 10000); await al('replay');
+    const bulunan = [], dolar = [];
+    for (const [y, m] of yerler) { const f = METIN.findRestricted(m); if (f.length) bulunan.push(y + ' [' + f.join(',') + ']: ' + m.replace(/<[^>]+>/g, ' ').slice(0, 90)); if (!y.startsWith('oyun.') && m.includes('$')) dolar.push(y + ': ' + m.slice(0, 60)); }
+    const say = { oyun: yerler.filter(x => x[0].startsWith('oyun.')).length, ekran: yerler.filter(x => !x[0].startsWith('oyun.')).length, kit: kit ? kit.taranan : 'kit < 0.2.6' };
+    const alan = {}; for (const [y] of yerler) { const k = y.split(/[:.]/)[0]; alan[k] = (alan[k] || 0) + 1; }
+    yaz(path.join(QA, 'checks', 'sosyal.json'), { tarih: new Date().toISOString(), kit: KIT_SURUM, say, alan, bulunan, dolar, metinler: yerler.length });
+    ok('social mode: no restricted phrase in any text a player can read (' + yerler.length + ' texts: game object ' + say.oyun + ', screens ' + say.ekran + ')', bulunan.length === 0, bulunan.slice(0, 5));
+    ok('social mode (XGC): no "$" on any screen, the balance ends in GC', dolar.length === 0 && /GC$/.test(await metin('bar-balance-value') || 'GC'), dolar.slice(0, 4));
+    t('social mode: the shell has no warning', await J(`${K}.test.uyarilar`), []);
     hataYok();
   },
 

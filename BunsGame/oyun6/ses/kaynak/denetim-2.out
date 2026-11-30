@@ -1,0 +1,22 @@
+[sira] BG6-ses-denetim: waiting for a free slot (0 s)
+[sira] BG6-ses-denetim: running
+SES DENETIMI  ses: SARI   olay 63, dosya 346, kirmizi 0, sari 17, mp3 2623 KB, webm 2154 KB
+  [SARI   ] lens_slide / lens_slide_2.webm: saf ton: enerjinin %91'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] lens_slide / lens_slide_2.mp3: saf ton: enerjinin %91'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] lens_slide / lens_slide_3.webm: vuruş dosyanın 90. ms'sinde
+  [SARI   ] lens_slide / lens_slide_3.mp3: vuruş dosyanın 90. ms'sinde
+  [SARI   ] land_ring: çekim süreleri çok farklı: 0.10 - 0.47 sn (aynı olay gibi durmayabilir)
+  [SARI   ] land_wild / land_wild.webm: seviye -23.2 dB, rol hedefi -19 (-4.2 dB)
+  [SARI   ] land_wild: çekimler arası seviye farkı 4.2 dB
+  [SARI   ] scatter_land_1 / scatter_land_1.webm: seviye -23.2 dB, rol hedefi -19 (-4.2 dB)
+  [SARI   ] scatter_land_1: çekim süreleri çok farklı: 0.07 - 0.46 sn (aynı olay gibi durmayabilir)
+  [SARI   ] scatter_land_1: çekimler arası seviye farkı 3.2 dB
+  [SARI   ] scatter_land_2 / scatter_land_2_3.mp3: seviye -21.4 dB, rol hedefi -17 (-4.4 dB)
+  [SARI   ] anticipation_end: çekimlerin vuruş sayısı farklı: 3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] count_end / count_end_3.webm: seviye -17.4 dB, rol hedefi -13 (-4.4 dB)
+  [SARI   ] padlock / padlock.webm: seviye -19.7 dB, rol hedefi -15 (-4.7 dB)
+  [SARI   ] padlock / padlock_3.webm: seviye -19.0 dB, rol hedefi -15 (-4.0 dB)
+  [SARI   ] padlock: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] retrigger: çekimler arası seviye farkı 3.6 dB
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
