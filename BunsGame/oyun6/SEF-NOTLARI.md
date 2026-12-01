@@ -23,3 +23,6 @@
   `KABUK_TUR` ile `full` der. Sosyal adı "Settled in Full", "Cash Roll" sembolünün sosyal adı "Coin Roll".
 - karar: ajan (sosyal metin): körlemesine kelime değiştirme (`sos()` regex) kaldırıldı; her metnin sosyal ikizi elle yazıldı (`ikiz`,
   `kurallar(social)`); "Costs 200× the bet" → "Can be played for 200× the play amount".
+
+## 1 Aralık 2026: sosyal mod kazanç tablosu denetimi
+Underdog Issue ("The win table is missing in Social Mode") üzerine yayındaki/son paket sahte RGS'te USD ve XGC+social ile karşılaştırıldı: Game Info'nun 6 bölümü ve Symbol Wins tablosu (sembol, resim, satır, tutar) iki modda aynı, TAMAM; paket değişmedi. `tools/checks.js` `social` grubuna kalıcı karşılaştırma denetimi eklendi (geçti). Kanıt: orkestra/kanit30/sosyal-tablo-*.jpg. karar: ajan (oyun kodu bozuk değil, sürüm yükseltilmedi).

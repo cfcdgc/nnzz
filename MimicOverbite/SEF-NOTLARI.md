@@ -35,3 +35,6 @@ Kararlar (karar: ajan):
 - **Logo hatası** (v0.2.x'te de vardı): logo parıltısı logoyu maske yapıyordu, kit `tarama` bitince maskeyi bırakmadığı için logo boşta ekrandan
   kayboluyordu. Oyun tarafında kopya maskeyle çözüldü. Kitte de düzeltilmeli (`efekt.js` `tarama`: dış maske verildiyse bitince `v.mask = null`);
   kit dosyasına yazmadım (görev sınırı), şefe raporda.
+
+## 1 Aralık 2026: sosyal mod kazanç tablosu denetimi
+Underdog Issue ("The win table is missing in Social Mode") üzerine yayındaki/son paket sahte RGS'te USD ve XGC+social ile karşılaştırıldı: Game Info'nun 6 bölümü ve Symbol Wins tablosu (sembol, resim, satır, tutar) iki modda aynı, TAMAM; paket değişmedi. `tools/checks.js` `social` grubuna kalıcı karşılaştırma denetimi eklendi (geçti). Kanıt: orkestra/kanit30/sosyal-tablo-*.jpg. karar: ajan (oyun kodu bozuk değil, sürüm yükseltilmedi).

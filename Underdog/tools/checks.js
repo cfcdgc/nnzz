@@ -48,6 +48,12 @@ const sahne = () => J('Sahne.test.durum()');
 const bosta = ms => p.eval(`${K}.test.bosta(${ms || 60000}).then(() => true, e => String(e))`);
 const olaylar = async ad => (await J(`${K}.test.olaylar`)).filter(o => !ad || o[0] === ad);
 const OKU = `(e => (e.classList.contains('is-painted') ? e.getAttribute('aria-label') : (e.textContent.trim() || [...e.querySelectorAll('img[alt]')].map(i => i.alt).join(' '))))`;
+// Game Info as the player sees it, section by section (group social: the social mode against the normal mode)
+const BILGI = `({ bolum: [...document.querySelectorAll('[data-ui="rules-section"]')].map(s => ({ sec: s.dataset.sec,
+  p: s.querySelectorAll('[data-ui="rules-p"]').length, ozellik: s.querySelectorAll('[data-ui="rules-feature"]').length,
+  kalem: s.querySelectorAll('[data-ui="rules-pay-item"]').length, satir: s.querySelectorAll('[data-ui="rules-pay-row"]').length,
+  resim: [...s.querySelectorAll('[data-ui="rules-pay-img"] img, [data-ui="rules-feature-img"] img')].map(i => (i.getAttribute('src') || '').split('/').pop()),
+  tutar: [...s.querySelectorAll('[data-ui="rules-pay-amt"]')].map(e => e.textContent.replace(/[^0-9.]/g, '')) })) })`;
 const metin = n => p.eval(`(() => { const e = document.querySelector('[data-ui="${n}"]'); return e ? ${OKU}(e).replace(/\\s+/g, ' ').trim() : null; })()`);
 const metinler = n => p.eval(`[...document.querySelectorAll('[data-ui="${n}"]')].map(e => ${OKU}(e).replace(/\\s+/g, ' ').trim())`);
 const tikla = n => p.eval(`(() => { const e = document.querySelector('[data-ui="${n}"]'); if (!e) return 'yok'; if (e.disabled) return 'kapali'; e.click(); return 'ok'; })()`);
@@ -133,9 +139,21 @@ const GRUPLAR = {
     t('engine.js and game/engine.js are the same file', sha(path.join(ROOT, 'engine.js')), sha(path.join(GAME, 'engine.js')));
     const surum = JSON.parse(fs.readFileSync(path.join(GAME, 'ui', 'SURUM.json'), 'utf8')), src = fs.readFileSync(path.join(GAME, 'oyun.js'), 'utf8');
     t('one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA', [surum.marka, (src.match(/const MARKA = '([a-z]+)'/) || [])[1]], [AYAR.marka, AYAR.marka]);
+    // v0.6.0 (Engine Support 1 Dec: the title "Underdog" is already live on Stake): one title everywhere the player reads it
+    const ht = fs.readFileSync(path.join(GAME, 'index.html'), 'utf8'), pj = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+    t('one title and version: tools/ayar.json, Oyun.AD / SURUM, <title>, package.json', [(src.match(/AD = '([^']+)'/) || [])[1], (src.match(/SURUM = '([^']+)'/) || [])[1], (ht.match(/<title>([^<]*)<\/title>/) || [])[1], pj.version],
+      [AYAR.ad, AYAR.surum, AYAR.ad, AYAR.surum]);
+    t('the old title "Underdog" is in no player text of the game object (oyun.js strings)', (src.match(/'[^'\n]*\b(Under ?dog|UNDER ?DOG)\b[^'\n]*'/g) || []), []);
     const skin = { aw: 'asteraworks-ui', buns: 'bunsgame-ui' }[surum.marka];
-    const eski = Object.entries(surum.dosyalar).filter(([rel, h]) => { const kaynak = rel.startsWith('gorunum/') ? path.join(KITS, skin, 'v3', rel.slice(8)) : rel.startsWith('ses/') ? path.join(KITS, skin, 'ses', rel.slice(4)) : path.join(KITS, 'ui-core', rel); return !fs.existsSync(kaynak) || sha(kaynak) !== h || !fs.existsSync(path.join(GAME, 'ui', rel)) || sha(path.join(GAME, 'ui', rel)) !== h; }).map(x => x[0]);
-    ok('game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)', eski.length === 0, eski.slice(0, 6));
+    // v0.6.0 (1 Dec): another session is changing kits/ui-core in the working tree (AsteraBurst, no KIT-*-HAZIR flag yet). The
+    // released kit is the committed one, so a kit file counts when the working tree OR the last commit (git HEAD) has it.
+    // karar: ajan (an unreleased kit is never installed into a game under review)
+    // (git keeps LF, the installed copy may have CRLF: the committed text is compared with line ends ignored)
+    const lf = b => crypto.createHash('sha256').update(b.toString('latin1').replace(/\r\n/g, '\n')).digest('hex');
+    const gitLf = abs => { const r = spawnSync('git', ['-C', path.dirname(KITS), 'show', 'HEAD:' + path.relative(path.dirname(KITS), abs).split(path.sep).join('/')], { encoding: 'buffer', maxBuffer: 64 << 20 }); return r.status === 0 ? lf(r.stdout) : null; };
+    const kitte = (abs, h, kopya) => fs.existsSync(abs) && (sha(abs) === h || (fs.existsSync(kopya) && gitLf(abs) === lf(fs.readFileSync(kopya))));
+    const eski = Object.entries(surum.dosyalar).filter(([rel, h]) => { const kaynak = rel.startsWith('gorunum/') ? path.join(KITS, skin, 'v3', rel.slice(8)) : rel.startsWith('ses/') ? path.join(KITS, skin, 'ses', rel.slice(4)) : path.join(KITS, 'ui-core', rel); return !kitte(kaynak, h, path.join(GAME, 'ui', rel)) || !fs.existsSync(path.join(GAME, 'ui', rel)) || sha(path.join(GAME, 'ui', rel)) !== h; }).map(x => x[0]);
+    ok('game/ui is a byte copy of the released kit (working tree or git HEAD; else: node tools/kit-kur.js)', eski.length === 0, eski.slice(0, 6));
     const kitler = JSON.parse(fs.readFileSync(path.join(GAME, 'KITLER.json'), 'utf8')), eski2 = Object.entries(kitler.dosyalar).filter(([rel, h]) => sha(path.join(KITS, rel)) !== h || sha(path.join(GAME, rel)) !== h).map(x => x[0]);
     ok('game/sahne, game/ses, game/rgs are byte copies of the current kits', eski2.length === 0, eski2);
     const a = JSON.stringify(E.playRound('base', ID.bonus)), b = JSON.stringify(E.playRound('base', ID.bonus));
@@ -425,7 +443,19 @@ const GRUPLAR = {
     yeni(); await ac(); await p.eval(`${K}.eylem('buy')`); await sleep(200); const kont = await J(ST.TOPLA); await p.eval(`${K}.ui.closeAll(); ${K}.eylem('rules')`); await sleep(300); const kont2 = kont.concat(await J(ST.TOPLA)), kontHit = ST.tara(kont2.filter(r => r[2]));
     ok('social scan control: in the normal mode the same scan finds restricted words (' + kontHit.length + ', e.g. ' + [...new Set(kontHit.map(h => h[1]))].slice(0, 5).join(', ') + ')', kontHit.length > 0);
     await p.eval(`${K}.ui.closeAll()`);
-    const vis = ST.tara(rows.filter(r => r[2])), gizli = ST.tara(rows.filter(r => !r[2]));
+    // v0.6.0 (Engine Support 1 Dec: "The win table is missing in Social Mode"): Game Info in social mode (XGC) against the
+    // normal mode (USD), same bet: the same sections in the same order, and in every section the same number of text
+    // blocks, features, Symbol Wins items, pictures (same files), rows and amounts (digits; the currency differs).
+    const bilgi = async q => { yeni(q.social ? { currency: 'XGC' } : null); await ac(q); await p.eval(`${K}.eylem('rules')`); await kadar(`${K}.ui.isOpen('rules')`, 3000); await sleep(150);
+      const r = await J(BILGI); r.bet = (await metin('bar-bet-value') || '').replace(/[^0-9.]/g, ''); await p.eval(`${K}.ui.closeAll()`); return r; };
+    const nb = await bilgi({}), sb = await bilgi({ social: 'true', currency: 'XGC' });
+    const iz = b => b.bolum.map(s => s.sec), pay = b => b.bolum.find(s => s.sec === 'pay') || {};
+    t('social Game Info: the same sections in the same order as the normal mode (' + iz(nb).join(' ') + ')', iz(sb), iz(nb));
+    t('social Game Info: the same bet as the normal mode (amounts comparable)', sb.bet, nb.bet);
+    ok('social Symbol Wins: as many symbols as the normal mode (' + (pay(nb).kalem || 0) + ', 9 expected: 4 high + 5 low)', pay(nb).kalem === 9 && pay(sb).kalem === pay(nb).kalem, [pay(nb).kalem, pay(sb).kalem]);
+    t('social Symbol Wins: the same pictures (' + (pay(nb).resim || []).length + ')', pay(sb).resim, pay(nb).resim);
+    ok('social Symbol Wins: the same rows (' + (pay(nb).satir || 0) + ' = 9 x 3) and amounts', pay(nb).satir === 27 && eq(pay(sb).tutar, pay(nb).tutar) && pay(sb).satir === pay(nb).satir, { normal: (pay(nb).tutar || []).slice(0, 6), social: (pay(sb).tutar || []).slice(0, 6) });
+    t('social Game Info: every section has the same counts (text blocks, features, items, rows, pictures)', sb.bolum.map(s => [s.sec, s.p, s.ozellik, s.kalem, s.satir, s.resim.length]), nb.bolum.map(s => [s.sec, s.p, s.ozellik, s.kalem, s.satir, s.resim.length]));    const vis = ST.tara(rows.filter(r => r[2])), gizli = ST.tara(rows.filter(r => !r[2]));
     fs.mkdirSync(path.join(QA, 'checks'), { recursive: true });
     fs.writeFileSync(path.join(QA, 'checks', 'sosyal-tarama.json'), JSON.stringify({ tarih: new Date().toISOString(), oyunMetni: oy.length, ekranMetni: rows.length, gorunur: rows.filter(r => r[2]).length, oyunHit: oyHit, gorunurHit: vis, gizliHit: gizli }, null, 1));
     t('social: every visible text in bar, spin, buy menu, ' + ids.length + ' confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (' + rows.filter(r => r[2]).length + ' texts) has no restricted phrase', vis.slice(0, 12), []);

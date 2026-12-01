@@ -2,17 +2,29 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-11-30T15:44:12.676Z",
-  "sure": 23,
+  "tarih": "2026-12-01T08:06:47.742Z",
+  "sure": 44,
   "tam": false,
   "gruplar": [
    "social"
   ],
-  "sayi": 8,
+  "sayi": 11,
   "kalan": 0,
   "hiz": 6
  },
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 72 rows and amounts, every picture loaded": {
+  "pass": true,
+  "note": "{\"normal\":[\"how:0/0/0\",\"pay:9/9/72\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:9/9/72\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+ },
  "social: social: the game's own texts (47: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":532,\"sozluk\":155,\"oyun\":63},\"not\":[]}"
+ },
+ "social: social: no warning from the shell (restricted words in any game text)": {
   "pass": true,
   "note": "[]"
  },
@@ -36,7 +48,7 @@
   "pass": true,
   "note": ""
  },
- "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1649 texts) has no restricted phrase": {
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1644 texts) has no restricted phrase": {
   "pass": true,
   "note": "[]"
  },

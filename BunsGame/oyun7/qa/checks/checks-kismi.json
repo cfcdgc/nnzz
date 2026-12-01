@@ -2,75 +2,29 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-11-30T15:43:18.295Z",
-  "sure": 28,
+  "tarih": "2026-12-01T08:11:03.611Z",
+  "sure": 16,
   "tam": false,
   "gruplar": [
-   "sosyal",
-   "social",
-   "altsent"
+   "social"
   ],
-  "sayi": 15,
+  "sayi": 4,
   "kalan": 0,
   "hiz": 6
  },
- "sosyal: social Mystery Ride: the bonus card names the hidden Golden Mile": {
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 63 rows and amounts, every picture loaded": {
   "pass": true,
-  "note": "true"
- },
- "sosyal: social mode: no restricted phrase in any text a player can read (714 texts: game object 66, screens 648)": {
-  "pass": true,
-  "note": "[]"
- },
- "sosyal: social mode (XGC): no \"$\" on any screen, the balance ends in GC": {
-  "pass": true,
-  "note": "[]"
- },
- "sosyal: social mode: the shell has no warning": {
-  "pass": true,
-  "note": "[]"
- },
- "sosyal: no page error": {
-  "pass": true,
-  "note": "0 errors"
+  "note": "{\"normal\":[\"how:0/0/0\",\"pay:9/9/63\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:9/9/63\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
  },
  "social: social mode: names shown and the shell finds no restricted word in the game's texts": {
   "pass": true,
   "note": "[\"Fast Lane\",[]]"
  },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":504,\"sozluk\":155,\"oyun\":66},\"not\":[]}"
+ },
  "social: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "altsent: bet 0.10, 0.45x: bar win and the sign show every decimal the RGS pays": {
-  "pass": true,
-  "note": "[\"$0.045\",\"0.045\",999945000]"
- },
- "altsent: the bar BALANCE (999.945 -> $999.945, every RGS decimal, kit 0.2.5) and the bet ($0.10)": {
-  "pass": true,
-  "note": "[\"$999.945\",\"$0.10\"]"
- },
- "altsent: sub-cent BIG win: the card opens": {
-  "pass": true,
-  "note": ""
- },
- "altsent: the big-win card ends on the full sub-cent amount ($3.375)": {
-  "pass": true,
-  "note": "$3.375"
- },
- "altsent: big-win round: every sound played is in a pack; the card's count end (kit sayimBitti) plays the game's count_end": {
-  "pass": true,
-  "note": "{\"yok\":[],\"count_end\":2}"
- },
- "altsent: after the card: bar win, sign and BALANCE in full, balance = RGS": {
-  "pass": true,
-  "note": "[\"$3.375\",\"3.375\",\"$1,003.275\",1003275000]"
- },
- "altsent: replay at 0.10: card bet and win rows, bar win after the round, all in full": {
-  "pass": true,
-  "note": "[\"$0.10\",\"$0.045\",\"$0.045\",\"$0.045\"]"
- },
- "altsent: no page error": {
   "pass": true,
   "note": "0 errors"
  }

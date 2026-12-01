@@ -1,4 +1,8 @@
-# UNDERDOG — tasarım belgesi (AW17, AsteraWorks)
+# HELLFETCH (eski adı UNDERDOG) — tasarım belgesi (AW17, AsteraWorks)
+
+> **1 Aralık 2026 (v0.6.0):** Engine Support "A game with the same title is already live on Stake" dedi (Uppercut Gaming'in
+> "Underdog"u). Şef kararıyla oyunun adı **Hellfetch**. Kod klasörü `asteraworks/Underdog`, Studio slug'ı `underdog`, motor globali
+> `UnderdogEngine` ve matematik dosyaları aynı kaldı (oyuncu görmez). Aşağıdaki eski bölümlerde geçen "Underdog" tarihçedir; §14.
 
 Durum: K2 karesi üretildi, sahibin sözü bekleniyor (25 Kasım 2026). Yazan: oyun yönetmeni ajanı. Sahibe soru sorulmadı (orkestra kuralı).
 **Matematik tamamlandı (25 Kasım 2026, matematik ajanı):** §5'teki bütün sayılar `engine.js` + `math/report.json` + `math/verify.js`
@@ -750,3 +754,26 @@ taşıyan parça, lentonun arkasında) artık tepkileri taşır; patiler lentoda
 
 **4. Ses:** sürekli geniş bantlı döngü yok. `tools/ses-dongu.py` her döngüyü ölçer (düzlük 200 Hz–8 kHz, 4 kHz üstü pay):
 `amb_cave` saf alçak uğultu (merkez 71 Hz, düzlük 0,002, 4 kHz üstü 0); hiçbir döngü kırmızı değil (`qa/ses/dongu.json`). Yeni ses yok.
+
+## 14. v0.6.0 (1 Aralık 2026): ad Hellfetch, sosyal modda ödeme tablosu
+
+Engine Support'un 1 Aralık'taki iki Issue'su. Matematik, motor, mod adları, kitaplar **değişmedi**.
+
+**1. Ad.** Yeni ad **Hellfetch** (şef kararı). "Hell" + "fetch" (getir oyunu): cehennem kapısındaki köpek kemik kapıyor. `orkestra/stake-adlar.txt`
+(9.773 satır, 1 Aralık): `hellfetch` 0 sonuç; en yakınlar "Fetch Frenzy" (LMBT), "Hell Forge", "Hellfoil", "Hellshot" (aynı değil). Yasak
+kalıp yok.
+- **Logo** (`game/assets/logo/logo.webp`, 560×354, kaynak `art/gen/raw/logo_hf2.png`, kesim `art/build_logo_hf.py`): eski logonun tarzı aynen:
+  tombul, pahlı erimiş altın harfler, koyu kontur, çatlak kara demir levha. İki satır **HELL / FETCH**. Espri: son H'nin sağ üst köşesinden
+  dişli bir **ısırık** kopmuş (ısırık kenarında kızgın turuncu çekirdek); levhanın altından iki halkalı zincirle **boş pirinç künye**
+  sarkıyor (oyunun künye mekaniği). Eski logo `qa/v060/logo-underdog.webp`.
+- Logo boyutu artık dokunun kendisinden okunur (`sahne-oyun.js` `LW/LH`; eski sabit 554×391). Yatayda sol üst, dikeyde tahtanın üstünde ortalı.
+- Görünen her yerde ad: `index.html` `<title>`, `oyun.js` `AD` (kit yükleme/giriş/replay/kurallar buradan okur), `tools/ayar.json` `ad`
+  (paket dosya adları `Hellfetch-v0.6.0-*.zip`), `package.json` açıklaması. Oyun içi metinlerde ad geçmiyordu (kurallar, paneller, bonuslar).
+- Bonus başlık levhaları (Dinner Bell, Feeding Frenzy, Off the Leash, One Big Bite) adı taşımadığı için değişmedi.
+
+**2. Sosyal modda ödeme tablosu yoktu.** `oyun.js` `sosyal()` kurallar nesnesini JSON metnine çevirip yasak kelime listesini (`\bpay\b` →
+"award") **bütün metne** uyguluyordu; kitin okuduğu bölüm anahtarı `pay` da `award` oldu, kit "Symbol wins" sekmesini boş çizdi. Şimdi
+dönüşüm yalnız **metin değerlerine** uygulanır (anahtarlar, `tip`, `gorsel` dokunulmaz; sayılar sayı kalır). `tools/checks.js` `social`
+grubu Game Info'yu normal mod (USD) ile sosyal mod (XGC) arasında aynı bahiste karşılaştırır: bölümler ve sırası, her bölümde metin bloğu,
+özellik, sembol, satır, resim sayısı; Symbol Wins'te 9 sembol, aynı 9 resim, 27 satır ve aynı tutarlar.
+

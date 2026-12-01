@@ -432,3 +432,49 @@ Brif: `orkestra/ORTAK-30kasim.md` madde 1 ve 3. Mystery, animasyon, matematik **
 - **Araçlar:** `tools/checks.js` `social` (XGC; `Kabuk.sosyalTara()` + kabuk uyarısı + `tools/sosyal-tara.js` tam metin taraması + denetim),
   `tur` ve `buyuk`: bakiye 2 ondalık kesik (`kes`), kazanç tam (`tam`). `tools/kanit30.js` (sosyal + para şeritleri). Sürüm **0.5.0**.
 - `checks.js` tam: **184 kontrol, 0 FAIL** (`qa/v050/checks-tam.log`). `ui-olcum aw`: **820/820**.
+
+## v0.6.0 (AW17 ajanı, 1 Aralık 2026): ad Hellfetch + sosyal modda ödeme tablosu — Engine Support iki Issue
+
+Brif: şefin 1 Aralık görevi (`orkestra/ORTAK-30kasim.md` + `ORTAK.md`). Ne ve neden: `TASARIM.md` §14, kararlar `SEF-NOTLARI.md`.
+Matematik, motor (`engine.js` = `game/engine.js`), `publish/`, mod adları, kit kopyaları **değişmedi**. Commit, Studio, sahibe soru yok.
+
+### Dosyalar
+- `game/oyun.js`: `AD = 'Hellfetch'`, `SURUM = '0.6.0'`; `sosyal()` artık yalnız metin değerlerini dönüştürür (anahtar, `tip`, `gorsel` aynı).
+  Eski hâli kurallar JSON'unu bütünüyle dönüştürüp kitin `pay` bölüm anahtarını `award` yapıyordu: sosyal modda Symbol Wins boştu.
+- `game/assets/logo/logo.webp`: yeni logo 560×354 (HELL / FETCH, ısırık + künye). Üretim `art/gen/prompts/logo_hellfetch.txt` →
+  `art/gen/raw/logo_hf2.png`, kesim `python art/build_logo_hf.py`. İlk üretim `logo_hf1.png` kullanılmadı (künye C'yi küçültmüştü).
+  Eski logo `qa/v060/logo-underdog.webp`.
+- `game/sahne-oyun.js`: logo oranı sabit 554×391 yerine dokunun kendi boyutundan.
+- `game/index.html` `<title>Hellfetch</title>`, `tools/ayar.json` `ad`/`surum` (paket adı `Hellfetch-v0.6.0-*.zip`), `package.json` sürüm + açıklama.
+- `tools/checks.js`: `kurulum` → ad ve sürüm her yerde aynı (ayar.json, `Oyun.AD/SURUM`, `<title>`, package.json), oyun.js metinlerinde
+  "Underdog" yok; kit kopyası denetimi git HEAD'i de kabul eder (aşağıda). `social` → Game Info normal (USD) ↔ sosyal (XGC) karşılaştırması
+  (6 kontrol: bölümler ve sıra, aynı bahis, 9 sembol, aynı 9 resim, 27 satır + aynı tutarlar, her bölümde aynı sayımlar).
+- `tools/kanit60.js` (`logo`, `sosyal-tablo`): kanıt kareleri.
+- Değişmeyen iç adlar: klasör `Underdog`, slug `underdog`, `UnderdogEngine`, `UNDERDOG_PACK`, ses paketi anahtarı `underdog`, ses denetim
+  raporundaki yol (oyuncu görmez; motor matematikle bayt bayt aynı kalmalı).
+
+### Kit notu
+1 Aralık sabahı başka bir oturum (AsteraBurst kit ajanı) `studio-kit/kits/ui-core`'da commit'siz değişiklik yapıyor (KIT bayrağı yok). Oyuna
+kurulmadı; oyundaki kopya yayınlanmış 0.2.6 (git HEAD ile satır sonları hariç aynı). `checks kurulum` buna göre uyarlandı.
+
+### Doğrulanan
+- `node tools/checks.js` tam: **192 kontrol, 0 FAIL** (353 sn; `qa/v060/checks-tam.log`, `qa/checks/checks.json`). İlk tam koşuda tek FAIL
+  `kart 1280x720 bigwin` (bar şeridi kararması): kartlı ekran görüntüsü boş geldi (4 KB düz koyu kare, `qa/v060/kart-1280-bigwin-a-bos.png`;
+  makine dolu, v0.4.0'daki aynı durum), ikinci tam koşuda geçti (`qa/v060/checks-tam1.log` ilk koşu).
+- Yeni `social` karşılaştırması: normal ve sosyal Game Info'da bölümler how pay feat modes keys gen; Symbol Wins 9 sembol, 9 resim, 27 satır,
+  tutarlar aynı ($2.50 / 2.50 GC ...). `Kabuk.sosyalTara()` temiz, kabuk uyarısı yok, görünür/gizli metinde yasak ifade yok.
+- `node tools/ui-olcum.js`: aw **820/820** (10 boyut). `node tools/kanit.js`: **6/6** (denetim, şerit, maskot, geçiş, hareket, ölçüm).
+- Kanıt: `orkestra/kanit30/AW17-hellfetch-logo.jpg` (1280×720 + 720×1280 ilk ekran; `<title>` Hellfetch, logo görünür; gözle bakıldı:
+  harfler HELL / FETCH doğru, yatayda sol üstte, dikeyde tahtanın üstünde ortalı, künye ve ısırık okunuyor), `AW17-sosyal-tablo.jpg`
+  (normal "Paytable" ↔ sosyal "Symbol wins", aynı tablo). Ham kareler `qa/kanit60/`.
+- Paket: `python tools/package-release.py --kuru` yeşil, sonra **`release/v0.6.0/`**: `Hellfetch-v0.6.0-frontend.zip` (512 dosya, 8,6 MB;
+  v0.5.0'a göre değişen 4 dosya: `assets/logo/logo.webp`, `index.html`, `oyun.js`, `sahne-oyun.js`), `Hellfetch-v0.6.0-math.zip` (13 dosya,
+  SHA-256'ları v0.5.0 ile aynı: matematik yeniden yüklenmez), `Hellfetch-v0.6.0-store-art.zip` (19 dosya).
+
+### Doğrulanmayan
+- Studio'nun gerçek sosyal modu (stake.us) ve gerçek RGS: yalnız yerel sahte RGS'te XGC ile denendi.
+- Logo gerçek telefonda; kapak/kutucuk başlığı (Studio editörü yazar, şefin işi). `store/` görsellerinde yazı yok, değişmedi.
+- Logonun espri öğeleri (ısırık, künye) küçük ekranda (400×225) okunuyor mu: yalnız 1280×720 ve 720×1280 karesine bakıldı.
+
+### Harcama
+Görsel: OpenRouter `openai/gpt-5.4-image-2`, 2 çağrı, **0,348 $** (0,1737 + 0,1744; tavan 0,60 $; defter `art/gen/spend.jsonl`). Ses 0.

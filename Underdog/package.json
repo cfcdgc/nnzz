@@ -1,7 +1,7 @@
 {
   "name": "underdog",
-  "version": "0.5.0",
-  "description": "Underdog by AsteraWorks: Stake Engine slot (5x4, 1,024 ways, three-headed dog, collar-tag multipliers)",
+  "version": "0.6.0",
+  "description": "Hellfetch by AsteraWorks (code folder and Studio slug: underdog): Stake Engine slot (5x4, 1,024 ways, three-headed dog, collar-tag multipliers)",
   "private": true,
   "engines": { "node": ">=22.15" },
   "scripts": {

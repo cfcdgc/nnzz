@@ -1,8 +1,8 @@
-/* oyun.js — Underdog (AW17): the game object handed to the shell (Kabuk, ui-core API.md §2) and the wiring between shell,
-   stage and sound. Built from kits/sablon-oyun/game/oyun.js (same shape, Underdog's content).
+/* oyun.js — Hellfetch (AW17; code folder and Studio slug still 'underdog', the title was renamed in v0.6.0): the game object handed to the shell (Kabuk, ui-core API.md §2) and the wiring between shell,
+   stage and sound. Built from kits/sablon-oyun/game/oyun.js (same shape, the game's own content).
      - modes, rules content, feature panels, bonus cards: data the shell shows (it never reads a book)
      - playRound(round, hooks, ctx): hands the book to the stage (SahneOyun.oynat), which calls the shell's hooks
-     - sound: Ses.kur with two packs (the AW interface pack from the kit, then Underdog's own), bound to the stage hook
+     - sound: Ses.kur with two packs (the AW interface pack from the kit, then the game's own), bound to the stage hook
        (Sahne.sfx, routed by SahneOyun.sesYolla) and to the shell (Kabuk.ses)
    Numbers shown to the player (RTP, max win, Mystery shares) come from math/report.json through game/demo-pack.js and
    from the engine (pays), never typed by hand. */
@@ -10,7 +10,9 @@
   'use strict';
   const E = root.UnderdogEngine, PK = root.UNDERDOG_PACK || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'underdog', AD = 'Underdog', SURUM = '0.5.0';
+  // v0.6.0 (1 Dec, Engine Support: "a game with the same title is already live on Stake"): the title is Hellfetch.
+  // The slug, the engine global (UnderdogEngine) and the math files keep the old internal name: the player never sees them.
+  const SLUG = 'underdog', AD = 'Hellfetch', SURUM = '0.6.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;
@@ -62,7 +64,14 @@
   // v0.5.0 (30 Nov, Engine Support: restricted terms in social mode): also 'costs' and capitalised 'Pays'; bet -> play amount.
   // tools/checks.js `social` scans every text the player can see against the full list (tools/sosyal-tara.js).
   const SOSYAL = [[/\bcannot be bought\b/g, 'is never offered'], [/\bcosts\b/g, 'can be played for'], [/\bPays\b/g, 'Wins'], [/\bpays\b/g, 'awards'], [/\bpaid\b/g, 'awarded'], [/\bpay\b/g, 'award'], [/\bEvery purchase\b/g, 'Every play'], [/\bpurchases?\b/g, 'play'], [/\bbought\b/g, 'chosen'], [/\bbet\b/g, 'play amount'], [/\bbuy\b/g, 'get']];
-  const sosyal = k => JSON.parse(SOSYAL.reduce((t, [r, y]) => t.replace(r, y), JSON.stringify(k)));
+  // v0.6.0 (1 Dec, Engine Support: "The win table is missing in Social Mode"): only the TEXT values are reworded. The old
+  // version ran the list over the whole JSON, so the section key `pay` itself became `award` and the kit found no Symbol
+  // Wins section. Keys, the block type (tip) and picture paths (gorsel) are never touched; numbers stay numbers.
+  // tools/checks.js `social` compares every Game Info section of the social mode with the normal mode.
+  const sosyalMetin = s => SOSYAL.reduce((t, [r, y]) => t.replace(r, y), s);
+  const sosyal = k => (Array.isArray(k) ? k.map(sosyal)
+    : k && typeof k === 'object' ? Object.fromEntries(Object.entries(k).map(([a, v]) => [a, a === 'tip' || a === 'gorsel' ? v : sosyal(v)]))
+      : typeof k === 'string' ? sosyalMetin(k) : k);
 
   function oyunNesnesi(o) {
     const SO = root.SahneOyun, marka = (root.Arayuz && root.Arayuz.gorunum && root.Arayuz.gorunum.son) || MARKA;
@@ -120,14 +129,14 @@
     };
   }
 
-  // ---- sound: the AW interface pack (from the kit, never changed) + Underdog's own pack; one engine for stage and shell.
+  // ---- sound: the AW interface pack (from the kit, never changed) + the game's own pack; one engine for stage and shell.
   // The stage's calls go through SahneOyun.sesYolla (loops, once-per-win names, BONUS landing count, turbo rules).
   function sesKur(ui) {
     const Ses = root.Ses; if (!Ses) return;
     Ses.kur({ packs: [{ base: ui + 'ses/' }, { base: 'assets/ses/' }], key: SLUG });
     root.Sahne.sfx.bagla((ad, op) => root.SahneOyun.sesYolla(ad, op));
-    // the shell's moments that have no sound in the interface pack get Underdog's own events (SahneOyun.kabukSes picks them)
-    // the count end (kit 26 Nov) gets Underdog's count_end; the count itself is a one-shot sting, not a loop, so the shell's
+    // the shell's moments that have no sound in the interface pack get the game's own events (SahneOyun.kabukSes picks them)
+    // the count end (kit 26 Nov) gets the game's count_end; the count itself is a one-shot sting, not a loop, so the shell's
     // stop at the end of the count is a no-op here (karar: ajan: the sting finishes, nothing loops)
     root.Kabuk.ses.bagla((ad, op) => root.SahneOyun.kabukSes(ad, op), { sayim: '#sayim', sayimBitti: '#sayimBitti', kademe: '#kademe', maks: '#maks', bonusKart: '#bonusKart', toplamKart: '#toplamKart', mystery: '#mystery', uyari: 'ui_error' }, () => {});
   }

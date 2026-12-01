@@ -39,3 +39,6 @@
   Roll Model metinleri baştan yasak kelimesiz yazılmıştı ("Texts avoid the stake.us restricted words"), `…Social` ikizi gerekmedi. Resimlerde yalnız
   BONUS / WILD yazısı (kontrol sayfasına bakıldı), tuvalde yalnız rakam.
 - karar: ajan (sürüm): yalnız kit + test aracı değişti → 1.3.1 (v1.2.1 kit 0.2.5'te de böyleydi). Mystery ve animasyona dokunulmadı.
+
+## 1 Aralık 2026: sosyal mod kazanç tablosu denetimi
+Underdog Issue ("The win table is missing in Social Mode") üzerine yayındaki/son paket sahte RGS'te USD ve XGC+social ile karşılaştırıldı: Game Info'nun 6 bölümü ve Symbol Wins tablosu (sembol, resim, satır, tutar) iki modda aynı, TAMAM; paket değişmedi. `tools/checks.js` `social` grubuna kalıcı karşılaştırma denetimi eklendi (geçti). Kanıt: orkestra/kanit30/sosyal-tablo-*.jpg. karar: ajan (oyun kodu bozuk değil, sürüm yükseltilmedi).

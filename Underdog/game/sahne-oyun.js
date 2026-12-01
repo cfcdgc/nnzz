@@ -357,7 +357,8 @@
     const Y = S.yerlesim; if (!Y || !komp) return;
     const g = Y.gorunen; let f = { x: g.x, y: g.y, w: g.w, h: g.h * 0.86 };
     if (bolge && bolge.free && bolge.free.w > 0 && bolge.free.h > 0) f = { x: (bolge.free.x - Y.x) / Y.k, y: (bolge.free.y - Y.y) / Y.k, w: bolge.free.w / Y.k, h: bolge.free.h / Y.k };
-    const port = Y.layout === 'port' || f.h > f.w * 1.05, LW = 554, LH = 391;
+    // v0.6.0: the logo's own size (Hellfetch logo 560x354; the old Underdog logo was 554x391)
+    const port = Y.layout === 'port' || f.h > f.w * 1.05, LW = logo.texture.width || 554, LH = logo.texture.height || 391;
     let s, lw;
     if (!port) {
       // the block runs from the heads' top (+ a 6 px margin) to 6 px under the frame sill: it fills the free height, so the

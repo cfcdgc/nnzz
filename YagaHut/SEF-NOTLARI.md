@@ -17,3 +17,5 @@
   cadı kıkırtısı (sonucu söylemez), boş sonuçta makaralar durduktan sonra homurtu. Mor Mystery tonu kalktı (sonuç ekranda yalnız BONUS sayısıyla).
 - karar: ajan — sosyal kurallar metni ayrı yazıldı (`oyun.js` `kurallar().social`), Ante adı sosyalde "Ante Boost" (önceden vardı). Mod kimlikleri
   (`base ante ride turn scorch mystery`) yasak terim içermiyor, matematikte ve oyunda aynı.
+## 1 Aralık 2026: sosyal mod kazanç tablosu denetimi
+Underdog Issue ("The win table is missing in Social Mode") üzerine yayındaki/son paket sahte RGS'te USD ve XGC+social ile karşılaştırıldı: Game Info'nun 6 bölümü ve Symbol Wins tablosu (sembol, resim, satır, tutar) iki modda aynı, TAMAM; paket değişmedi. `tools/checks.js` `social` grubuna kalıcı karşılaştırma denetimi eklendi (geçti). Kanıt: orkestra/kanit30/sosyal-tablo-*.jpg. karar: ajan (oyun kodu bozuk değil, sürüm yükseltilmedi).

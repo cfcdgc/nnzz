@@ -1,0 +1,40 @@
+{
+ "normal": {
+  "tab": "Paytable",
+  "bolumler": [
+   "how",
+   "pay",
+   "feat",
+   "modes",
+   "keys",
+   "gen"
+  ],
+  "kalem": 9,
+  "satir": 27,
+  "resim": 9,
+  "ilk": [
+   "$2.50",
+   "$1.00",
+   "$0.40"
+  ]
+ },
+ "social": {
+  "tab": "Symbol wins",
+  "bolumler": [
+   "how",
+   "pay",
+   "feat",
+   "modes",
+   "keys",
+   "gen"
+  ],
+  "kalem": 9,
+  "satir": 27,
+  "resim": 9,
+  "ilk": [
+   "2.50 GC",
+   "1.00 GC",
+   "0.40 GC"
+  ]
+ }
+}
