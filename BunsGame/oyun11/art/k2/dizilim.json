@@ -1,0 +1,27 @@
+{
+ "board_outer": [
+  296,
+  8,
+  984,
+  626
+ ],
+ "interior": [
+  330,
+  62,
+  957,
+  586
+ ],
+ "grid_origin": [
+  337.8,
+  62.0
+ ],
+ "cell_px": 87.3,
+ "mascot_xy_scale": [
+  876,
+  -4,
+  0.4
+ ],
+ "board_h_pct": 85.8,
+ "board_w_pct": 53.8,
+ "board_bottom_pct": 86.9
+}

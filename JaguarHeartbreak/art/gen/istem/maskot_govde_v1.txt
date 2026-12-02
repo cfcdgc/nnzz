@@ -1,0 +1,29 @@
+A CUT-OUT PUPPET PARTS SHEET for the mascot of the cartoon slot game "Jaguar Heartbreak": the jaguar warrior in the reference image, taken apart into separate rigid body pieces so a game engine can pose him (crouching on pyramid steps, leaping from step to step, climbing, throwing a ruby heart). Same character, same colours, same painting style as the reference: golden-yellow fur with bold black rosettes, cream belly, quilted red cotton chest armour with gold edging, red-and-gold loincloth, gold wrist and ankle cuffs, long spotted tail with a black tip.
+
+Transparent background. Every piece is a separate object with wide empty transparent space around it; nothing touches, nothing overlaps, nothing is cropped by the sheet edge. All pieces are drawn at the SAME scale (as if the whole jaguar were about 1.4 times the sheet height), lit from the upper left, straight and relaxed, seen from the front-three-quarter view of the reference.
+
+THE JOINT RULE (most important): every limb piece has an extra, plain, rounded ROOT at its joint end that would normally be hidden under the costume edge of the piece above it (under the armour arm hole, under the loincloth hem, under a gold cuff). Draw that root as plain fur, rounded off, about 25% longer than it would show. No piece has a cut-off flat stump, no visible seam, no gap.
+
+ROW 1 (big pieces):
+1. TORSO: the chest and belly with the quilted red-and-gold chest armour, the waist with the gold belt and the upper hem of the loincloth at the hips. NO head, NO neck above the armour collar (end at a rounded fur neck stub that sinks under the collar), NO arms (the armour has two empty rounded arm holes at the shoulders, edged in gold), NO legs (the bottom edge is the loincloth hem, with two rounded fur hip stubs hidden behind it). Front view, symmetrical.
+2. LOINCLOTH FRONT FLAP: the separate hanging front panel of the loincloth, red with a gold step-fret border, a gold ring at its top; it hangs straight down.
+3. TAIL ROOT: the thick first third of the spotted tail, straight, pointing down, rounded at both ends.
+4. TAIL MIDDLE: the middle third of the tail, straight, slightly thinner, rounded at both ends.
+5. TAIL TIP: the last third of the tail with the black tip, straight, slightly curved at the very end.
+
+ROW 2 (arms, each hanging straight down, the shoulder end at the top):
+6. LEFT UPPER ARM: a thick muscular furry upper arm with a gold arm band near the elbow; rounded shoulder root at the top.
+7. LEFT FOREARM WITH OPEN PAW: the forearm with a gold wrist cuff and a big open cat paw, four thick fingers and a thumb spread as if gripping a stone ledge, black claws out, palm facing the viewer; rounded elbow root at the top.
+8. RIGHT UPPER ARM: like piece 6, mirrored.
+9. RIGHT FOREARM WITH CUPPED PAW: like piece 7 mirrored, but the paw is cupped upward as if holding a round object (the paw is EMPTY: no heart in it).
+10. RUBY HEART: a big glowing faceted crimson ruby heart with a small gold cap and a jade bead, a bright glint (the heart he holds and throws).
+
+ROW 3 (legs, each straight, the hip or knee end at the top):
+11. LEFT THIGH: a thick furry thigh, rounded hip root at the top, rounded knee at the bottom.
+12. LEFT SHIN AND FOOT: the lower leg with a gold ankle cuff and a big cat foot with four toes and black claws, the foot flat and pointing to the left; rounded knee root at the top.
+13. RIGHT THIGH: like piece 11, mirrored.
+14. RIGHT SHIN AND FOOT: like piece 12, mirrored, foot pointing to the right.
+
+ART STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: exaggerated proportions (broad chest, chunky paws), fat rounded forms, saturated colour, soft but crisp shading, thin dark outline around every piece, rich materials (fur, quilted cloth, gold, ruby). Not photorealistic, no 3D-render plastic look.
+
+No text, no labels, no numbers, no guide lines, no shadows on the background.

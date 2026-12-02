@@ -1,0 +1,8 @@
+BG28 ses paketi - kalan sarilar (ses-denetim, 0 kirmizi, 22 sari oyun paketi + 7 sari kit ui paketi). Kulakla dinlenmedi.
+- reel_stop_2 hedefin 4,2 dB altinda, cekimler arasi 4,0 dB, sureler 0,11-0,36 sn: sivri vurus, sinirlayici tavani; durma sesi oldugu icin birakildi.
+- land_wild_3 saf ton %93-99 (pirinc zil tek nota; marka kapisi gevsetilerek ret klasorunden geri alindi), vurus sayilari 1/2/4.
+- anticipation_end saf ton %92: zil/kapak tini; bip degil nesne sesi istendi, kredi korunmak icin birakildi.
+- smoke_ribbon_4 vurusu 120 ms'de (yumusak suzulme, kabararak baslar) ve sureler 0,27-0,85 sn: duman seridi icin istenen.
+- seal_light cekimler arasi 3,4 dB; contract_sign 3,6 dB; mult_apply 1. ve 3. cekim hedefin 4-7 dB altinda (damga sivri, peaky).
+- retrigger sonunda 364 ms sessizlik (kuyruk kesimi; zarar yok).
+- ui_* sarilari Buns kitinin kendi sarilari (kits/ses README §5), oyunda degistirilmez.

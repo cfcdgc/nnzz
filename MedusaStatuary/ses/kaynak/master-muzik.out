@@ -1,0 +1,4 @@
+music_base           loop  31.46 s  loud  -16.0  tp  -3.29  12 bars of 4/4 at 91.5 BPM (31.5 s), start 0.03 s, similarity 0.787 (best 0.808)
+music_bonus          loop  19.36 s  loud  -16.1  tp  -2.03  10 bars of 4/4 at 124.0 BPM (19.4 s), start 0.06 s, similarity 0.858 (best 0.876)
+manifest: 40 events (3 with files or alias), 0 files, 2 music tracks
+no file yet: reel_stop, respin_go, eye_land_a, eye_land_c, anticipation, line_win, petrify, plinth_up, crumble, count_tick, count_loop, count_end, win_small, win_mid, win_big, sym_helmet, sym_lyre, sym_mirror, sym_grapes, sym_wild, hiss, laugh, gaze, glance_sweep, fs_spin, counter_reset, floor_up, bonus_trigger, bonus_intro, bonus_outro, bonus_card, total_card, bigwin_big, bigwin_mega, bigwin_epic, max_win, ambience

@@ -1,0 +1,519 @@
+{
+ "birim": "design px, 1280x720 landscape; texScale = stored px / design px",
+ "cell": 74,
+ "reels": [
+  5,
+  6,
+  7,
+  7,
+  6,
+  5
+ ],
+ "piramit": {
+  "x": 0,
+  "y": -42.3,
+  "w": 1280,
+  "h": 674.7,
+  "panel_x": [
+   418,
+   492,
+   566,
+   640,
+   714,
+   788,
+   862
+  ],
+  "panel_bottom": 612,
+  "column_tops": [
+   242,
+   168,
+   94,
+   94,
+   168,
+   242
+  ],
+  "note": "frame sprite top-left at (x, y); the dark panel is empty, cells are CELL x CELL squares on panel_bottom",
+  "flat": {
+   "tex": "cerceve/piramit_duz",
+   "note": "Night of the Jaguar: same placement; every reel 7 cells"
+  },
+  "basamak_bloklari": {
+   "reel1": {
+    "tex": "cerceve/basamak1",
+    "x": 414,
+    "y": 94,
+    "w": 82,
+    "h": 155,
+    "note": "stone above a short reel; sits on piramit_duz in the base game, sinks away when the steps flatten"
+   },
+   "reel2": {
+    "tex": "cerceve/basamak2",
+    "x": 488,
+    "y": 94,
+    "w": 82,
+    "h": 81,
+    "note": "stone above a short reel; sits on piramit_duz in the base game, sinks away when the steps flatten"
+   },
+   "reel5": {
+    "tex": "cerceve/basamak5",
+    "x": 710,
+    "y": 94,
+    "w": 82,
+    "h": 81,
+    "note": "stone above a short reel; sits on piramit_duz in the base game, sinks away when the steps flatten"
+   },
+   "reel6": {
+    "tex": "cerceve/basamak6",
+    "x": 784,
+    "y": 94,
+    "w": 82,
+    "h": 155,
+    "note": "stone above a short reel; sits on piramit_duz in the base game, sinks away when the steps flatten"
+   }
+  },
+  "tex": "cerceve/piramit"
+ },
+ "disk": {
+  "design_diameter": 285,
+  "center": [
+   640,
+   96
+  ],
+  "note": "behind the summit; halka1 = innermost .. halka5 = outermost. Suggested order (karar: ajan): the OUTERMOST ring lights first (halka5 = x2, halka4 = x5, halka3 = x10, halka2 = x25, halka1 = x100 next to the sun face), so the first rings are the most visible; a lit ring = its halka sprite at full alpha over disk_kapali; isinlar/gobek flare on every lit ring",
+  "rings": [
+   {
+    "tex": "disk/halka1",
+    "inner_r": 14.9,
+    "outer_r": 34.1,
+    "offset": [
+     0.2,
+     0.2
+    ],
+    "size": [
+     69.0,
+     69.0
+    ]
+   },
+   {
+    "tex": "disk/halka2",
+    "inner_r": 34.1,
+    "outer_r": 53.3,
+    "offset": [
+     0.2,
+     0.2
+    ],
+    "size": [
+     107.1,
+     107.1
+    ]
+   },
+   {
+    "tex": "disk/halka3",
+    "inner_r": 53.3,
+    "outer_r": 72.5,
+    "offset": [
+     0.2,
+     0.2
+    ],
+    "size": [
+     145.9,
+     145.9
+    ]
+   },
+   {
+    "tex": "disk/halka4",
+    "inner_r": 72.5,
+    "outer_r": 91.7,
+    "offset": [
+     0.2,
+     0.2
+    ],
+    "size": [
+     184.0,
+     184.0
+    ]
+   },
+   {
+    "tex": "disk/halka5",
+    "inner_r": 91.7,
+    "outer_r": 110.9,
+    "offset": [
+     0.2,
+     0.2
+    ],
+    "size": [
+     222.1,
+     222.1
+    ]
+   }
+  ]
+ },
+ "arkaplan": {
+  "tex": "arkaplan/uzak",
+  "size": [
+   1280,
+   720
+  ],
+  "note": "far plate: sky, valley, waterfall, plaza (bar zone dark); cover the visible area"
+ },
+ "nesneler": {
+  "yilan_heykel": {
+   "tex": "nesne/yilan_heykel",
+   "size": [
+    190.0,
+    179.5
+   ]
+  },
+  "mangal": {
+   "tex": "nesne/mangal",
+   "size": [
+    120.0,
+    97.0
+   ]
+  },
+  "alev": {
+   "tex": "nesne/alev",
+   "size": [
+    60.3,
+    90.0
+   ],
+   "pivot": [
+    0.5,
+    0.95
+   ],
+   "note": "sits in the brazier bowl; scaleY breathing + skew, every frame"
+  },
+  "monstera": {
+   "tex": "nesne/monstera",
+   "size": [
+    330.0,
+    293.7
+   ],
+   "pivot": [
+    0.08,
+    0.95
+   ],
+   "note": "hangs in from the lower-left screen corner; sway around the stem joint"
+  },
+  "palmiye": {
+   "tex": "nesne/palmiye",
+   "size": [
+    360.0,
+    326.3
+   ],
+   "pivot": [
+    0.95,
+    0.5
+   ],
+   "note": "reaches in from the right edge; sway around the stem joint"
+  },
+  "sarmasik": {
+   "tex": "nesne/sarmasik",
+   "size": [
+    82.1,
+    260.0
+   ],
+   "pivot": [
+    0.5,
+    0.0
+   ],
+   "note": "hangs from a terrace edge; pendulum sway"
+  },
+  "kus_govde": {
+   "tex": "nesne/kus_govde",
+   "size": [
+    150.0,
+    75.4
+   ],
+   "note": "quetzal crossing every 5-12 s, flying left; wings rotate at the shoulder"
+  },
+  "kus_kanat": {
+   "tex": "nesne/kus_kanat",
+   "size": [
+    78.9,
+    80.0
+   ],
+   "pivot": [
+    0.12,
+    0.85
+   ]
+  },
+  "kus_kanat2": {
+   "tex": "nesne/kus_kanat2",
+   "size": [
+    80.0,
+    63.9
+   ],
+   "pivot": [
+    0.12,
+    0.85
+   ]
+  }
+ },
+ "fx": {
+  "atlas": "fx",
+  "frames": {
+   "yakut_kirik": {
+    "size": [
+     124,
+     128
+    ],
+    "blend": "add"
+   },
+   "kalp_isik": {
+    "size": [
+     128,
+     123
+    ],
+    "blend": "add"
+   },
+   "kor": {
+    "size": [
+     128,
+     118
+    ],
+    "blend": "add"
+   },
+   "gunes_isin": {
+    "size": [
+     128,
+     127
+    ],
+    "blend": "add"
+   },
+   "sok_halka": {
+    "size": [
+     128,
+     126
+    ],
+    "blend": "add"
+   },
+   "yesim_parilti": {
+    "size": [
+     128,
+     123
+    ],
+    "blend": "add"
+   },
+   "tutsu_duman": {
+    "size": [
+     114,
+     128
+    ],
+    "blend": "add"
+   },
+   "isik_huzme": {
+    "size": [
+     102,
+     192
+    ],
+    "blend": "add"
+   },
+   "pence_iz": {
+    "size": [
+     128,
+     124
+    ],
+    "blend": "add"
+   },
+   "kalp_iz": {
+    "size": [
+     192,
+     68
+    ],
+    "blend": "add"
+   }
+  },
+  "note": "painted on black: alpha = brightness, use additive blending"
+ },
+ "logo": {
+  "tex": "logo/logo",
+  "size": [
+   268.8,
+   123.0
+  ],
+  "pos": [
+   14,
+   10
+  ],
+  "kalp": {
+   "tex": "logo/kalp",
+   "size": [
+    75.1,
+    90.0
+   ],
+   "note": "cracked ruby heart ornament; sits on the right end of the HEARTBREAK line, beats / cracks on big wins"
+  }
+ },
+ "bonus_amblem": {
+  "items": {
+   "obsidian_strike": {
+    "tex": "bonus/obsidian_strike",
+    "size": [
+     280,
+     275.3
+    ],
+    "texScale": 1.5
+   },
+   "fifth_sun": {
+    "tex": "bonus/fifth_sun",
+    "size": [
+     280,
+     275.9
+    ],
+    "texScale": 1.5
+   },
+   "feathered_serpent": {
+    "tex": "bonus/feathered_serpent",
+    "size": [
+     280,
+     276.4
+    ],
+    "texScale": 1.5
+   },
+   "night_of_the_jaguar": {
+    "tex": "bonus/night_of_the_jaguar",
+    "size": [
+     280,
+     275.9
+    ],
+    "texScale": 1.5
+   },
+   "mystery_sun": {
+    "tex": "bonus/mystery_sun",
+    "size": [
+     280,
+     275.9
+    ],
+    "texScale": 1.5
+   },
+   "war_drums": {
+    "tex": "bonus/war_drums",
+    "size": [
+     280,
+     275.3
+    ],
+    "texScale": 1.5
+   }
+  },
+  "note": "one emblem per feature for its intro / outro and the rules page; War Drums = ante, Mystery Sun = mystery"
+ },
+ "yilan": {
+  "parca": {
+   "govde": {
+    "tex": "yilan/govde",
+    "size": [
+     138.7,
+     518.0
+    ],
+    "x": 0,
+    "y": 0,
+    "z": 1,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "note": "coiled body: anchor its bottom on the reel bottom, centred on the reel; grows in from the bottom (mask / scaleY reveal), slow sine slither (skewX +-3 deg); uniform scale = reel cells * 74 / 518 for shorter reels"
+   },
+   "bas": {
+    "tex": "yilan/bas",
+    "size": [
+     197.2,
+     169.8
+    ],
+    "x": -121.3,
+    "y": -58.1,
+    "z": 3,
+    "pivot": [
+     0.945,
+     0.382
+    ],
+    "note": "head, faces left over the board; rotates about the neck root: rears back, then strikes the cell that turns WILD"
+   },
+   "cene": {
+    "tex": "yilan/cene",
+    "size": [
+     158.9,
+     62.2
+    ],
+    "x": -136.3,
+    "y": 63.9,
+    "z": 2,
+    "pivot": [
+     0.94,
+     0.275
+    ],
+    "note": "lower jaw, child of the head, behind it; opens 0 -> 25 deg on the strike / hiss"
+   }
+  },
+  "texScale": 1.5,
+  "birim": "x,y = part top-left relative to the body top-left, design px",
+  "note": "Feathered Serpent bonus: wraps one reel (body over the reel cells, under the frame lip), head strikes 1-2 cells and they turn WILD (math/OLAYLAR.md serpent event); leaves by sliding down out of the reel"
+ },
+ "yerlesim": {
+  "disk": {
+   "center": [
+    640,
+    96
+   ]
+  },
+  "logo": {
+   "pos": [
+    14,
+    10
+   ],
+   "kalp": [
+    262,
+    66
+   ]
+  },
+  "yilan_heykel": {
+   "pos": [
+    -14,
+    470
+   ],
+   "flip": false
+  },
+  "mangal": {
+   "pos": [
+    1150,
+    530
+   ]
+  },
+  "alev": {
+   "pos": [
+    1178,
+    470
+   ]
+  },
+  "monstera": {
+   "pos": [
+    -60,
+    0
+   ],
+   "flip": false,
+   "rot": 0
+  },
+  "palmiye": {
+   "pos": [
+    1080,
+    -110
+   ]
+  },
+  "sarmasik": {
+   "pos": [
+    880,
+    150
+   ]
+  },
+  "maskot": {
+   "pose": "comelme",
+   "foot": [
+    960,
+    318
+   ],
+   "scale": 1.0,
+   "note": "rest pose: crouched on the right terrace beside column 6, front paw on the step edge; leaps along winning ways"
+  }
+ }
+}

@@ -1,0 +1,13 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+sym_pistol.mp3           REJECTED: too peaky: 8.8 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol                0.21  1  -16.3 -13.0  -2.37    1.2   9.8   9.3  131 ms before the hit cut; limited 4.0 dB; 2.9 dB under the goal (peak bound)
+sym_pistol_3.mp3         REJECTED: too peaky: 7.0 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_4.mp3         REJECTED: too peaky: 9.4 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_2              0.41  2  -16.3 -13.0  -2.46   -0.1   7.8  69.8  231 ms before the hit cut; limited 4.0 dB; 2.5 dB under the goal (peak bound)
+sym_pistol_6.mp3         REJECTED: off brand: centroid 9104 Hz outside 200-7000 Hz
+sym_pistol_3              0.70  1  -15.0 -13.0  -2.20    1.1   7.6   6.6  body (thump) mixed in: 150-300 Hz 0.0% -> 6.6%; limited 4.0 dB; 2.0 dB under the goal (peak bound)
+sym_pistol_8.mp3         REJECTED: off brand: centroid 164 Hz outside 200-7000 Hz
+sym_pistol_4              0.57  2  -14.4 -13.0  -2.20   -0.3   5.6   6.1  body (thump) mixed in: 150-300 Hz 0.1% -> 5.9%; limited 4.0 dB; 1.0 dB under the goal (peak bound)
+212 files: mp3 1044 KB, webm 904 KB; rejected so far 99
+manifest: 39 events (39 with files or alias), 212 files, 2 music tracks
+takes short: spin_start 3/4, reel_stop 4/9, anticipation_end 3/4, land_letter 5/7, land_clam 3/4, land_pistol 3/5, land_cash 2/6, dice_land 4/7, card_flip 3/6, mult_stamp 3/5, win_big 2/5, count_tick 3/6, count_end 4/6, sym_clam 2/6, sym_pistol 4/9, sym_cash 1/6, retrigger 2/3, bonus_card 2/3

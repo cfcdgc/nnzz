@@ -1,0 +1,135 @@
+ok   kurulum: engine.js and game/engine.js are the same file
+ok   kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA
+ok   kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)
+ok   kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there
+ok   kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits
+ok   kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier
+ok   kurulum: test ids found by the engine
+ok   kurulum: demo pack: every mode has ids and every id belongs to a layer
+ok   kurulum: math verification passed for this engine (node math/verify.js)
+ok   kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)
+ok   kurulum: every engine symbol has a definition
+ok   kurulum: rules quote the engine's pay range (0.004× to 0.300× per way)
+ok   kurulum: Mystery shares in the engine are 25/33/34/8 %
+ok   ses: every sfx name in the symbol and jaguar clips is in the game's pack (5 names)
+ok   ses: every sound the stage itself calls is in a pack (SahneOyun.SESLER, 44 names)
+ok   ses: every literal ses('name') in sahne-oyun.js is listed in SESLER
+ok   ses: board core hooks (spin_start, reel_stop, anticipation, anticipation_end) exist
+ok   acilis: ready on the mock RGS: playable, the brand of game/ui is loaded
+ok   acilis: balance and bet come from the RGS
+ok   acilis: one WebGL canvas under the shell; no missing texture
+ok   acilis: the composition (board + mascot) lies inside the free area the shell reports
+ok   acilis: the board is large: it takes at least 30 % of the window
+ok   acilis: a full pyramid of symbol actors (5-6-7-7-6-5 = 36)
+ok   acilis: the Sun Disk: five rings, dark at rest
+ok   acilis: idle life: every symbol loops its idle clip, the jaguar is in its idle state
+ok   acilis: Sun Disk rings turn slowly (each ring moved 0.005-0.5 rad in 0.5 s, alternating directions)
+ok   acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded
+ok   acilis: shell told the stage its speed and layout
+ok   acilis: no warnings from the shell (brand mix, restricted words)
+ok   acilis: no page error
+ok   kurallar: rules: the page opens from the shell
+ok   kurallar: rules: 6 sections; every picture loads (18 img, 0 background pictures)
+ok   kurallar: rules: pay unit + rounding, Obsidian Strike respins until it wins, Night 300× floor, Mystery 25/33/34/8 %, ways counts, disk top
+ok   kurallar: rules: every symbol's 3/4/5/6 pays are shown as bet multiples (10 symbols, 40 values = the engine's 40)
+ok   kurallar: no page error
+ok   tur: losing spin: one play request, no end-round, balance = start - bet
+ok   tur: losing spin: hooks in order
+ok   tur: winning spin: hooks in order, the round total reaches the shell
+ok   tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount
+ok   tur: the board shows the book's board
+ok   tur: hearts fly to the Sun Disk: one heart per winning symbol, the disk shows the book's rings and multiplier
+ok   tur: the board shows the book's board (heart win)
+ok   tur: base game: the disk goes dark again on the next spin
+ok   tur: no page error
+ok   tur: sub-cent win shown with every decimal the RGS pays ($0.025)
+ok   tur: sub-cent balance shown in 2 decimals, cut ($999.92, RGS 999.925)
+ok   tur: no page error
+ok   bonus: bonus trigger: the shell's bonus card opens and waits for the player
+ok   bonus: bonus card: name and spins from the engine
+ok   bonus: bonus runs in the bonus look (stage flag set after the transition)
+ok   bonus: bar is in bonus mode during the free spins
+ok   bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final
+ok   bonus: bonus total card got the bonus win; the round total is the book's
+ok   bonus: two transitions (in and out); the stage is back in the base look
+ok   bonus: balance after the bonus = RGS
+ok   bonus: no page error
+ok   bonus: retrigger: the shell is told the added spins
+ok   bonus: no page error
+ok   skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)
+ok   skip: skip: the total card shows the FULL bonus win
+ok   skip: skip: the board shows the bonus's last board
+ok   skip: skip: the payout is not reduced
+ok   skip: no page error
+ok   slam: slam stop: the spin ends at once (the stage is told once)
+ok   slam: after a slam the clock is back to normal
+ok   slam: no page error
+ok   turbo: turbo: the stage is told the speed and the spin is shorter
+ok   turbo: no page error
+ok   otomatik: autoplay: three spins, three play requests, then idle
+ok   otomatik: no page error
+ok   alim: feature menu: the game's cards with prices = bet x cost
+ok   alim: feature menu: the hidden bonus is not for sale
+ok   alim: confirmation before anything is bought
+ok   alim: bought bonus: one play in mode "bonus" at the base bet, played on the stage
+ok   alim: bought bonus: balance = 1000 - 100 + payout
+ok   alim: no page error
+ok   ante: War Drums switched on: it stays on and nothing is played yet
+ok   ante: every spin is played in mode "ante" without asking again
+ok   ante: one tap switches it off; the next spin is a base spin
+ok   ante: no page error
+ok   replay: replay: the card is up before anything plays; six rows
+ok   replay: replay: the recorded round is played on the stage, no wallet call
+ok   replay: no page error
+ok   social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 0 symbols, 0 rows and amounts, every picture loaded
+ok   social: social mode: the game's social names are used and the shell finds no restricted word in ANY game text (ui-core 0.2.6)
+ok   social: social scan (Kabuk.sosyalTara): clean, no "$" in XGC
+ok   social: no page error
+ok   buyuk: big win: the shell's card opens for a 21.2x round
+ok   buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)
+ok   buyuk: big win: the celebration ends with the card; the amount is the RGS's
+ok   buyuk: no page error
+ok   maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap
+ok   maks: no page error
+ok   boyut: 390x844: the window size took effect
+ok   boyut: 390x844: the frame ends above the bar; board + frame <= 88 % of the height; cell 71.1 design px
+ok   boyut: 390x844: the composition follows the free area; nothing scrolls
+ok   boyut: 400x225: the window size took effect
+ok   boyut: 400x225: the frame ends above the bar; board + frame <= 88 % of the height; cell 65.7 design px
+ok   boyut: 400x225: the composition follows the free area; nothing scrolls
+ok   boyut: 1920x1080: the window size took effect
+ok   boyut: 1920x1080: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.5 design px
+ok   boyut: 1920x1080: the composition follows the free area; nothing scrolls
+ok   boyut: 1280x720: the window size took effect
+ok   boyut: 1280x720: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.4 design px
+ok   boyut: 1280x720: the composition follows the free area; nothing scrolls
+ok   boyut: a spin still plays after the resizes
+ok   boyut: no page error
+ok   marka: second brand: not installed (a real game has one brand)
+ok   strike: Obsidian Strike: the disk is lit to ×10 before the reels stop
+ok   strike: Obsidian Strike: played in mode "strike", reel 1 all WILD on the board, the round pays the book
+ok   strike: no page error
+ok   serpent: Feathered Serpent: the bonus look (stage flag)
+ok   serpent: Feathered Serpent: one strike per serpent event (8, 10 cells), never on screen while a win is shown, gone at the end
+ok   serpent: Feathered Serpent: one bonus, the round total is the book's, back to the base look
+ok   serpent: no page error
+ok   gece: Night of the Jaguar: the flat pyramid (7 rows on every reel, blocks sunk)
+ok   gece: Night of the Jaguar: the board has 7 rows on every reel
+ok   gece: Night of the Jaguar: the 300x floor is played on stage (nightFloor, +74.6x), the round total is the book's (300x)
+ok   gece: after the Night: the stepped pyramid again
+ok   gece: no page error
+ok   mystery: Mystery empty outcome: played in mode "mystery", no Mystery card, no bonus
+ok   mystery: Mystery empty outcome: the board shows the book's 2 BONUS and two of them slowed the remaining reels
+ok   mystery: Mystery → Fifth Sun: the shell's bonus card opens (no Mystery card before it)
+ok   mystery: Mystery → Fifth Sun: 3 BONUS on the board, the card says Fifth Sun, no Mystery card
+ok   mystery: Mystery → Fifth Sun: the round ends with the book's total
+ok   mystery: Mystery can give the hidden bonus: Night of the Jaguar plays from the Mystery
+ok   mystery: Mystery → Night: 5 BONUS on the opening spin, the round ends with the book's total, no Mystery card
+ok   mystery: no page error
+ok   hata: the stage breaks mid-round: the round is still closed at the RGS and paid
+ok   hata: a refused play is not sent again and nothing is played
+ok   temizlik: after six rounds (a bonus, wins): no effect handle left beyond the idle scene own, particles bounded (ambient embers only), awake actors bounded
+ok   temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)
+ok   temizlik: no page error
+
+131 checks, 0 failed (135 s)  C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\checks\checks.json

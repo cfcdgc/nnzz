@@ -1,0 +1,30 @@
+[sira] aw27-ses: running
+ses-denetim: oyun: 110 files ...
+SES DENETIMI  ses: SARI   olay 43, dosya 226, kirmizi 0, sari 13, mp3 2477 KB, webm 2116 KB
+  [SARI   ] claw_strike / claw_strike_4.webm: seviye -17.4 dB, rol hedefi -13 (-4.4 dB)
+  [SARI   ] claw_strike: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] sym_bullet / sym_bullet.mp3: seviye -17.5 dB, rol hedefi -13 (-4.5 dB)
+  [SARI   ] sym_bullet / sym_bullet_2.webm: seviye -18.4 dB, rol hedefi -13 (-5.4 dB)
+  [SARI   ] sym_bullet / sym_bullet_2.mp3: seviye -18.6 dB, rol hedefi -13 (-5.6 dB)
+  [SARI   ] sym_bullet: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] sym_hood / sym_hood.mp3: seviye -17.0 dB, rol hedefi -13 (-4.0 dB)
+  [SARI   ] sym_hood / sym_hood_3.mp3: seviye -17.2 dB, rol hedefi -13 (-4.2 dB)
+  [SARI   ] count_tick: çekim süreleri çok farklı: 0.13 - 0.47 sn (aynı olay gibi durmayabilir)
+  [SARI   ] fs_spin: çekimler arası seviye farkı 3.4 dB
+  [SARI   ] splinter / splinter_3.webm: seviye -19.6 dB, rol hedefi -15 (-4.6 dB)
+  [SARI   ] splinter: çekimler arası seviye farkı 3.6 dB
+  [SARI   ] sign_creak: çekimlerin vuruş sayısı farklı: 3/2/5 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\WerewolfCurfew\qa\ses\oyun\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\WerewolfCurfew\qa\ses\oyun\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+ses-denetim: ui: 35 files ...
+SES DENETIMI  ses: SARI   olay 11, dosya 70, kirmizi 0, sari 7, mp3 95 KB, webm 81 KB
+  [SARI   ] ui_click / ui_click.webm: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click / ui_click.mp3: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click: çekim süreleri çok farklı: 0.09 - 0.39 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_bet_up: çekim süreleri çok farklı: 0.13 - 0.42 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_spin / ui_spin_3.webm: vuruş dosyanın 46. ms'sinde
+  [SARI   ] ui_spin / ui_spin_3.mp3: vuruş dosyanın 48. ms'sinde
+  [SARI   ] ui_menu_open: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\WerewolfCurfew\qa\ses\ui\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\WerewolfCurfew\qa\ses\ui\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+{"oyun":{"durum":"sari","dosya":110,"kod":0,"rapor":"qa/ses/oyun/ses-denetim.md"},"ui":{"durum":"sari","dosya":35,"kod":0,"rapor":"qa/ses/ui/ses-denetim.md"}}

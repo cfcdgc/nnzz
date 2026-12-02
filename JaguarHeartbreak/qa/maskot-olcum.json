@@ -1,0 +1,260 @@
+{
+ "idle": {
+  "govde": {
+   "dx": 0,
+   "dy": 0,
+   "maxAdim": 0
+  },
+  "bas": {
+   "dx": 1,
+   "dy": 7.6,
+   "maxAdim": 0.4
+  },
+  "kuyruk3": {
+   "dx": 2.4,
+   "dy": 20.2,
+   "maxAdim": 1.6
+  },
+  "kol_on_alt": {
+   "dx": 13.9,
+   "dy": 7.1,
+   "maxAdim": 5.4
+  },
+  "kol_arka_alt": {
+   "dx": 4.1,
+   "dy": 2.4,
+   "maxAdim": 1.6
+  },
+  "kalp": {
+   "dx": 9.3,
+   "dy": 5.6,
+   "maxAdim": 3.6
+  },
+  "tac_on": {
+   "dx": 6.2,
+   "dy": 9.6,
+   "maxAdim": 0.9
+  },
+  "pestamal": {
+   "dx": 0.2,
+   "dy": 0.3,
+   "maxAdim": 0.1
+  },
+  "durumSonu": "idle"
+ },
+ "react_small": {
+  "govde": {
+   "dx": 13,
+   "dy": 22.9,
+   "maxAdim": 5.6
+  },
+  "bas": {
+   "dx": 5,
+   "dy": 26.1,
+   "maxAdim": 5.6
+  },
+  "kuyruk3": {
+   "dx": 75.2,
+   "dy": 90.4,
+   "maxAdim": 33.5
+  },
+  "kol_on_alt": {
+   "dx": 29.7,
+   "dy": 45.4,
+   "maxAdim": 14.5
+  },
+  "kol_arka_alt": {
+   "dx": 18.5,
+   "dy": 18.5,
+   "maxAdim": 5.2
+  },
+  "kalp": {
+   "dx": 80,
+   "dy": 20.1,
+   "maxAdim": 26.2
+  },
+  "tac_on": {
+   "dx": 15.1,
+   "dy": 26.2,
+   "maxAdim": 6
+  },
+  "pestamal": {
+   "dx": 14.3,
+   "dy": 22.6,
+   "maxAdim": 5.8
+  },
+  "durumSonu": "idle"
+ },
+ "react_big": {
+  "govde": {
+   "dx": 0.2,
+   "dy": 84.5,
+   "maxAdim": 21.2
+  },
+  "bas": {
+   "dx": 10.1,
+   "dy": 92.1,
+   "maxAdim": 25.4
+  },
+  "kuyruk3": {
+   "dx": 31.8,
+   "dy": 166.5,
+   "maxAdim": 46.9
+  },
+  "kol_on_alt": {
+   "dx": 28.7,
+   "dy": 112.2,
+   "maxAdim": 29.9
+  },
+  "kol_arka_alt": {
+   "dx": 41.8,
+   "dy": 154.3,
+   "maxAdim": 47.6
+  },
+  "kalp": {
+   "dx": 51.7,
+   "dy": 172.3,
+   "maxAdim": 54.5
+  },
+  "tac_on": {
+   "dx": 26.9,
+   "dy": 103.1,
+   "maxAdim": 30.5
+  },
+  "pestamal": {
+   "dx": 1.5,
+   "dy": 83.6,
+   "maxAdim": 20.6
+  },
+  "durumSonu": "idle"
+ },
+ "carpan": {
+  "govde": {
+   "dx": 9.4,
+   "dy": 25,
+   "maxAdim": 7.2
+  },
+  "bas": {
+   "dx": 8.2,
+   "dy": 29.2,
+   "maxAdim": 8.4
+  },
+  "kuyruk3": {
+   "dx": 15.3,
+   "dy": 61,
+   "maxAdim": 20.5
+  },
+  "kol_on_alt": {
+   "dx": 10.2,
+   "dy": 24.8,
+   "maxAdim": 7.1
+  },
+  "kol_arka_alt": {
+   "dx": 41.5,
+   "dy": 74.5,
+   "maxAdim": 22.6
+  },
+  "kalp": {
+   "dx": 50.7,
+   "dy": 83.8,
+   "maxAdim": 25.2
+  },
+  "tac_on": {
+   "dx": 47.5,
+   "dy": 36.3,
+   "maxAdim": 20.5
+  },
+  "pestamal": {
+   "dx": 9.6,
+   "dy": 24.4,
+   "maxAdim": 7
+  },
+  "durumSonu": "idle"
+ },
+ "bonus_trigger": {
+  "govde": {
+   "dx": 0,
+   "dy": 35.9,
+   "maxAdim": 8
+  },
+  "bas": {
+   "dx": 11.7,
+   "dy": 39.9,
+   "maxAdim": 9.2
+  },
+  "kuyruk3": {
+   "dx": 9.1,
+   "dy": 71.1,
+   "maxAdim": 16.8
+  },
+  "kol_on_alt": {
+   "dx": 5.8,
+   "dy": 48.6,
+   "maxAdim": 11.5
+  },
+  "kol_arka_alt": {
+   "dx": 50,
+   "dy": 86.2,
+   "maxAdim": 36.2
+  },
+  "kalp": {
+   "dx": 64.5,
+   "dy": 97,
+   "maxAdim": 43.5
+  },
+  "tac_on": {
+   "dx": 18.2,
+   "dy": 38.3,
+   "maxAdim": 9
+  },
+  "pestamal": {
+   "dx": 1.8,
+   "dy": 35.6,
+   "maxAdim": 8
+  },
+  "durumSonu": "idle"
+ },
+ "sad": {
+  "govde": {
+   "dx": 0,
+   "dy": 8,
+   "maxAdim": 1.9
+  },
+  "bas": {
+   "dx": 0.8,
+   "dy": 12.3,
+   "maxAdim": 1.9
+  },
+  "kuyruk3": {
+   "dx": 30.3,
+   "dy": 79.2,
+   "maxAdim": 18.8
+  },
+  "kol_on_alt": {
+   "dx": 15.9,
+   "dy": 11.5,
+   "maxAdim": 4.3
+  },
+  "kol_arka_alt": {
+   "dx": 1.1,
+   "dy": 9.1,
+   "maxAdim": 1.9
+  },
+  "kalp": {
+   "dx": 2.3,
+   "dy": 10,
+   "maxAdim": 1.9
+  },
+  "tac_on": {
+   "dx": 14.3,
+   "dy": 15.2,
+   "maxAdim": 4.1
+  },
+  "pestamal": {
+   "dx": 0.1,
+   "dy": 7.9,
+   "maxAdim": 1.9
+  },
+  "durumSonu": "idle"
+ }
+}

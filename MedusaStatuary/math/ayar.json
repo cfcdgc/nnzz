@@ -1,0 +1,24 @@
+{
+  "oyun": "medusa_statuary",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.15,
+  "paket": { "varsayilan": 2500, "base": 6000, "hiss": 6000, "mystery": 3000 },
+  "tiltSiniri": 0.1,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 20,
+  "tabanStdEnAz": 15,
+  "mystery": { "fiyat": 300, "ustSonuc": "unveiled", "p10Hedef": 450 },
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000 },
+  "plan": {
+    "_": "rounds per layer: the first `sims` ids are all published; ids up to `search` are published when they pay `keep` bets or more",
+    "spin":    [{ "sims": 250000, "search": 2000000, "keep": 200 }, { "sims": 15000, "search": 1500000, "keep": 3000 }, { "sims": 6000, "search": 300000, "keep": 3000 }, { "sims": 4000, "search": 40000, "keep": 8000 }],
+    "glance":  [{ "sims": 50000, "search": 600000, "keep": 2000 }],
+    "garden":  [{ "sims": 30000, "search": 1500000, "keep": 3000 }],
+    "glare":   [{ "sims": 25000, "search": 300000, "keep": 3000 }],
+    "mystery": [{ "sims": 20000, "search": 20000, "keep": 0 }, { "sims": 20000, "search": 1500000, "keep": 3000 }, { "sims": 20000, "search": 300000, "keep": 3000 }, { "sims": 15000, "search": 60000, "keep": 8000 }]
+  }
+}

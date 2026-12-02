@@ -1,0 +1,336 @@
+{
+ "name": "L5",
+ "size": [
+  256,
+  256
+ ],
+ "base": [
+  0,
+  105
+ ],
+ "fill": 1,
+ "fade": 0.12,
+ "meta": {
+  "tex": "A"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "x": 0,
+   "y": 105,
+   "size": [
+    256,
+    256
+   ],
+   "pivot": [
+    0.5,
+    0.9102
+   ],
+   "z": 2,
+   "tex": "A",
+   "ph": {
+    "shape": "round",
+    "r": 40,
+    "color": "#ff8a1a",
+    "stroke": "#1a0f24",
+    "sw": 6,
+    "box": [
+     0.1,
+     0.1,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  {
+   "name": "shimmer",
+   "type": "shimmer",
+   "parent": "body",
+   "over": "body",
+   "x": 0,
+   "y": -105,
+   "rot": 24,
+   "size": [
+    40,
+    300
+   ],
+   "z": 3
+  },
+  {
+   "name": "dustL",
+   "x": -70,
+   "y": 98,
+   "size": [
+    52,
+    47.3
+   ],
+   "z": 1,
+   "tex": "puff",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#d8e6ff",
+    "alpha": 0.8
+   }
+  },
+  {
+   "name": "dustR",
+   "x": 70,
+   "y": 98,
+   "size": [
+    52,
+    47.3
+   ],
+   "z": 1,
+   "tex": "puff",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#d8e6ff",
+    "alpha": 0.8
+   }
+  },
+  {
+   "name": "spark",
+   "parent": "body",
+   "x": 0,
+   "y": -217,
+   "size": [
+    46,
+    49.5
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.34,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.34,
+      "amount": 0.17,
+      "stretch": 0.08,
+      "rebound": 0.45
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "dustL",
+      "at": 0.02,
+      "dur": 0.3,
+      "rise": 4,
+      "drift": -18,
+      "from": 0.4,
+      "to": 1.1,
+      "peak": 0.6
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "dustR",
+      "at": 0.02,
+      "dur": 0.3,
+      "rise": 4,
+      "drift": 18,
+      "from": 0.4,
+      "to": 1.1,
+      "peak": 0.6
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 2.8,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       1.4,
+       1.013
+      ],
+      [
+       2.8,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.4,
+       0.9948
+      ],
+      [
+       2.8,
+       1
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 1.9,
+      "dur": 0.36,
+      "scale": 0.85,
+      "spin": 60
+     }
+    ]
+   ]
+  },
+  "anticipate": {
+   "dur": 0.5,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "y": [
+      [
+       0.0,
+       0
+      ],
+      [
+       0.25,
+       -4
+      ],
+      [
+       0.5,
+       0
+      ]
+     ],
+     "sy": [
+      [
+       0.0,
+       0.98
+      ],
+      [
+       0.25,
+       1.04
+      ],
+      [
+       0.5,
+       0.98
+      ]
+     ]
+    }
+   }
+  },
+  "win": {
+   "dur": 1.3,
+   "build": [
+    [
+     "hop",
+     {
+      "at": 0,
+      "dur": 0.74,
+      "height": 30,
+      "squash": 0.19,
+      "anticip": 0.32,
+      "land": 0.26
+     }
+    ],
+    [
+     "hop",
+     {
+      "at": 0.8,
+      "dur": 0.4,
+      "height": 7,
+      "squash": 0.06,
+      "anticip": 0.12,
+      "land": 0.4
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "dustL",
+      "at": 0.55,
+      "dur": 0.42,
+      "rise": 6,
+      "drift": -26,
+      "from": 0.5,
+      "to": 1.3,
+      "peak": 0.75
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "dustR",
+      "at": 0.55,
+      "dur": 0.42,
+      "rise": 6,
+      "drift": 26,
+      "from": 0.5,
+      "to": 1.3,
+      "peak": 0.75
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 0.3,
+      "dur": 0.36,
+      "scale": 1.3,
+      "spin": 70
+     }
+    ],
+    [
+     "shimmerSweep",
+     {
+      "at": 0.62,
+      "dur": 0.4
+     }
+    ]
+   ]
+  },
+  "dim": {
+   "dur": 0.18,
+   "build": [
+    [
+     "dim",
+     {
+      "dur": 0.18,
+      "scale": 0.95
+     }
+    ]
+   ]
+  },
+  "pop": {
+   "dur": 0.32,
+   "build": [
+    [
+     "pop",
+     {
+      "dur": 0.32,
+      "swell": 1.22
+     }
+    ]
+   ]
+  }
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "cell_design_px": 84,
+ "texture_px": 256,
+ "symbols": {
+  "ring": {
+   "id": "H1",
+   "file": "sym/ring.webp",
+   "fill_long": 0.9,
+   "fill_w": 0.836,
+   "fill_h": 0.898,
+   "cover": 0.572,
+   "lum": 43.0,
+   "sat": 88.2,
+   "hue": 350
+  },
+  "carpet": {
+   "id": "H2",
+   "file": "sym/carpet.webp",
+   "fill_long": 0.9,
+   "fill_w": 0.898,
+   "fill_h": 0.789,
+   "cover": 0.447,
+   "lum": 44.9,
+   "sat": 90.2,
+   "hue": 50
+  },
+  "potion": {
+   "id": "H3",
+   "file": "sym/potion.webp",
+   "fill_long": 0.9,
+   "fill_w": 0.684,
+   "fill_h": 0.898,
+   "cover": 0.376,
+   "lum": 44.9,
+   "sat": 70.3,
+   "hue": 270
+  },
+  "briefcase": {
+   "id": "H4",
+   "file": "sym/briefcase.webp",
+   "fill_long": 0.9,
+   "fill_w": 0.898,
+   "fill_h": 0.844,
+   "cover": 0.601,
+   "lum": 40.6,
+   "sat": 84.2,
+   "hue": 150
+  },
+  "hourglass": {
+   "id": "H5",
+   "file": "sym/hourglass.webp",
+   "fill_long": 0.9,
+   "fill_w": 0.727,
+   "fill_h": 0.898,
+   "cover": 0.508,
+   "lum": 38.1,
+   "sat": 87.9,
+   "hue": 330
+  },
+  "wild": {
+   "id": "WILD",
+   "file": "sym/wild.webp",
+   "fill_long": 0.93,
+   "fill_w": 0.867,
+   "fill_h": 0.93,
+   "cover": 0.666,
+   "lum": 41.6,
+   "sat": 80.8,
+   "hue": 330
+  },
+  "bonus": {
+   "id": "BONUS",
+   "file": "sym/bonus.webp",
+   "fill_long": 0.93,
+   "fill_w": 0.93,
+   "fill_h": 0.898,
+   "cover": 0.501,
+   "lum": 44.7,
+   "sat": 78.3,
+   "hue": 50
+  },
+  "A": {
+   "id": "L5",
+   "file": "sym/A.webp",
+   "fill_long": 0.82,
+   "fill_w": 0.793,
+   "fill_h": 0.82,
+   "cover": 0.394,
+   "lum": 45.1,
+   "sat": 92.9,
+   "hue": 30
+  },
+  "K": {
+   "id": "L4",
+   "file": "sym/K.webp",
+   "fill_long": 0.82,
+   "fill_w": 0.773,
+   "fill_h": 0.82,
+   "cover": 0.476,
+   "lum": 35.6,
+   "sat": 82.7,
+   "hue": 350
+  },
+  "Q": {
+   "id": "L3",
+   "file": "sym/Q.webp",
+   "fill_long": 0.82,
+   "fill_w": 0.766,
+   "fill_h": 0.82,
+   "cover": 0.432,
+   "lum": 40.1,
+   "sat": 75.5,
+   "hue": 270
+  },
+  "J": {
+   "id": "L2",
+   "file": "sym/J.webp",
+   "fill_long": 0.82,
+   "fill_w": 0.68,
+   "fill_h": 0.82,
+   "cover": 0.355,
+   "lum": 49.4,
+   "sat": 86.2,
+   "hue": 90
+  },
+  "10": {
+   "id": "L1",
+   "file": "sym/10.webp",
+   "fill_long": 0.82,
+   "fill_w": 0.82,
+   "fill_h": 0.699,
+   "cover": 0.448,
+   "lum": 40.2,
+   "sat": 83.6,
+   "hue": 210
+  }
+ }
+}

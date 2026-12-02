@@ -1,0 +1,30 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+land_cash.mp3            REJECTED: too peaky: 4.3 dB under the level even after 6 dB of limiting (a spike with no body)
+land_cash_2.mp3          REJECTED: too faint after the low cut (needs +27 dB)
+land_cash_3.mp3          REJECTED: too peaky: 4.6 dB under the level even after 6 dB of limiting (a spike with no body)
+land_cash_4.mp3          REJECTED: too faint (peak -35 dBFS)
+land_cash                 0.20  1  -18.2 -17.0  -3.50   -3.8   6.7   3.7  
+land_cash_2               0.25  1  -19.2 -17.0  -2.20   18.9   2.6  10.0  limited 6.0 dB; 1.1 dB under the goal (peak bound)
+win_big.mp3              REJECTED: off brand: centroid 9871 Hz outside 200-7000 Hz
+win_big                   1.27  2  -16.2 -13.0  -2.36    1.4   4.8   5.0  body (thump) mixed in: 150-300 Hz 0.0% -> 5.0%; limited 4.0 dB; 3.1 dB under the goal (peak bound)
+win_big_3.mp3            REJECTED: off brand: centroid 8654 Hz outside 200-7000 Hz
+win_big_2                 1.24  2  -13.0 -13.0  -5.15   -3.5   7.4   7.6  body (thump) mixed in: 150-300 Hz 0.1% -> 7.7%
+win_big_5.mp3            REJECTED: off brand: centroid 9575 Hz outside 200-7000 Hz
+sym_clam                  0.59  2  -16.5 -13.0  -2.32    0.6   7.8   7.7  body (thump) mixed in: 150-300 Hz 0.1% -> 6.4%; limited 4.0 dB; 3.3 dB under the goal (peak bound)
+sym_clam_2.mp3           REJECTED: too peaky: 8.1 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_3.mp3           REJECTED: too peaky: 5.0 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_4.mp3           REJECTED: too faint after the low cut (needs +21 dB)
+sym_clam_5.mp3           REJECTED: too peaky: 4.9 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_2                0.70  1  -15.6 -13.0  -2.17    8.7   9.4   8.0  body (thump) mixed in: 150-300 Hz 0.1% -> 6.6%; limited 4.0 dB; 2.6 dB under the goal (peak bound)
+sym_cash.mp3             REJECTED: too peaky: 6.1 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash_2.mp3           REJECTED: off brand: centroid 7160 Hz outside 200-7000 Hz
+sym_cash_3.mp3           REJECTED: too peaky: 7.3 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash_4.mp3           REJECTED: too peaky: 4.7 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash                  0.58  2  -14.0 -13.0  -2.07    3.9  11.3   7.5  body (thump) mixed in: 150-300 Hz 0.4% -> 7.6%
+sym_cash_2                0.71  2  -16.3 -13.0  -2.10   12.4  21.8   8.2  body (thump) mixed in: 150-300 Hz 1.1% -> 7.1%; limited 4.0 dB; 3.4 dB under the goal (peak bound)
+retrigger                 0.63  2  -15.5 -13.0  -2.20    2.2   6.9   6.7  84 ms before the hit cut; body (thump) mixed in: 150-300 Hz 0.1% -> 6.8%; limited 4.0 dB; 2.1 dB under the goal (peak bound)
+retrigger_2               0.74  2  -14.6 -13.0  -2.30    0.2   7.8   8.4  body (thump) mixed in: 150-300 Hz 0.1% -> 7.5%; limited 4.0 dB; 1.2 dB under the goal (peak bound)
+retrigger_3               0.77  2  -16.3 -13.0  -2.25    0.4   8.5   8.2  body (thump) mixed in: 150-300 Hz 0.1% -> 7.6%; limited 4.0 dB; 3.3 dB under the goal (peak bound)
+216 files: mp3 1063 KB, webm 920 KB; rejected so far 114
+manifest: 39 events (39 with files or alias), 216 files, 2 music tracks
+takes short: spin_start 3/4, reel_stop 4/9, anticipation_end 3/4, land_letter 5/7, land_clam 3/4, land_pistol 3/5, land_cash 2/6, dice_land 4/7, card_flip 3/6, mult_stamp 3/5, win_big 2/5, count_tick 3/6, count_end 4/6, sym_clam 2/6, sym_pistol 4/9, sym_cash 2/6, bonus_card 2/3

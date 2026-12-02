@@ -1,0 +1,156 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+spin_start                0.32  1  -19.3 -16.0  -2.26   10.5  48.8   5.5  44 ms before the hit cut; limited 6.0 dB; 1.7 dB under the goal (peak bound)
+spin_start_2              0.39  1  -17.0 -16.0  -2.44    8.0  41.5  12.7  limited 5.3 dB
+spin_start_3              0.28  1  -19.9 -16.0  -2.83    7.5  34.7  13.4  31 ms before the hit cut; limited 6.0 dB; 2.9 dB under the goal (peak bound)
+spin_start_4.mp3         REJECTED: too peaky: 4.2 dB under the level even after 6 dB of limiting (a spike with no body)
+reel_stop.mp3            REJECTED: off brand: 70% of the energy under 150 Hz (limit 60%)
+reel_stop_2.mp3          REJECTED: too peaky: 7.5 dB under the level even after 6 dB of limiting (a spike with no body)
+reel_stop                 0.38  1  -18.4 -16.0  -3.06   -1.4   0.1   0.1  
+reel_stop_4.mp3          REJECTED: off brand: 71% of the energy under 150 Hz (limit 60%)
+reel_stop_5.mp3          REJECTED: too peaky: 3.6 dB under the level even after 6 dB of limiting (a spike with no body)
+reel_stop_2               0.23  1  -16.3 -16.0  -2.18    1.8  38.3  49.5  limited 0.6 dB
+reel_stop_7.mp3          REJECTED: too faint (peak -38 dBFS)
+reel_stop_3               0.20  1  -18.9 -16.0  -2.09    4.0  65.1   6.3  285 ms before the hit cut; limited 6.0 dB; 2.6 dB under the goal (peak bound)
+reel_stop_4               0.42  1  -16.2 -16.0  -2.96    0.5   0.1   0.6  limited 2.1 dB
+anticipation              4.50  1  -25.0 -25.0  -8.89   -6.4  57.4  38.2  
+anticipation_2            4.25  1  -25.0 -25.0  -9.73  -10.0   0.0  58.8  seam step 3.0 level -5.4 spec 0.4 -> crossfaded
+anticipation_end          0.43  1  -16.3 -15.0  -2.37    2.8   0.0   0.1  89 ms before the hit cut; limited 6.0 dB; 1.2 dB under the goal (peak bound)
+anticipation_end_2        0.28  1  -18.8 -15.0  -2.46   17.5   0.5  32.6  limited 6.0 dB; 3.4 dB under the goal (peak bound)
+anticipation_end_3.mp3   REJECTED: off brand: a pure tone (91% of the energy at one frequency; limit 90%)
+anticipation_end_3        0.32  1  -17.8 -15.0  -2.11    3.8   0.0   8.8  limited 6.0 dB; 2.2 dB under the goal (peak bound)
+land_letter.mp3          REJECTED: too faint after the low cut (needs +28 dB)
+land_letter               0.41  1  -20.2 -18.0  -4.95   -2.2   0.2   0.3  
+land_letter_2             0.48  1  -19.9 -18.0  -2.57   -2.5   0.0   0.2  
+land_letter_3             0.38  1  -21.1 -18.0  -3.12    6.9   0.2   0.6  limited 6.0 dB; 1.2 dB under the goal (peak bound)
+land_letter_5.mp3        REJECTED: off brand: a pure tone (93% of the energy at one frequency; limit 90%)
+land_letter_4             0.28  1  -21.3 -18.0  -2.16    4.3   9.7  17.8  limited 6.0 dB; 3.3 dB under the goal (peak bound)
+land_letter_5             0.20  1  -18.4 -18.0  -2.11    3.6  17.9  45.2  limited 5.6 dB
+land_clam                 0.20  1  -21.0 -17.0  -2.54    6.6   0.8  21.5  limited 6.0 dB; 3.3 dB under the goal (peak bound)
+land_clam_2.mp3          REJECTED: too peaky: 5.9 dB under the level even after 6 dB of limiting (a spike with no body)
+land_clam_2               0.20  1  -17.7 -17.0  -2.21    7.1   0.0   1.6  end click dropped; limited 6.0 dB
+land_clam_3               0.20  1  -19.5 -17.0  -2.09    6.9   5.3   1.9  28 ms before the hit cut; limited 6.0 dB; 2.1 dB under the goal (peak bound)
+land_chips                0.39  1  -17.1 -17.0  -5.00   -4.4   0.1   0.1  
+land_chips_2              0.36  1  -17.0 -17.0  -6.59   -2.2   0.1   0.1  end click dropped
+land_chips_3              0.32  1  -17.0 -17.0  -6.20   -5.2   0.1   0.4  
+land_chips_4              0.33  1  -16.8 -17.0  -4.37   -2.6   0.0   0.0  76 ms before the hit cut
+land_pistol.mp3          REJECTED: off brand: centroid 9992 Hz outside 150-6500 Hz
+land_pistol_2.mp3        REJECTED: off brand: centroid 9440 Hz outside 150-6500 Hz
+land_pistol               0.20  1  -19.2 -18.0  -2.79   12.8   2.6  29.4  end click dropped; limited 4.7 dB
+land_pistol_2             0.20  1  -19.4 -18.0  -2.58   10.9   2.2  55.3  24 ms before the hit cut; limited 6.0 dB; 1.1 dB under the goal (peak bound)
+land_pistol_3             0.20  1  -18.5 -18.0  -2.33    2.5   0.3  58.0  end click dropped; limited 0.8 dB
+land_cash.mp3            REJECTED: too faint (peak -43 dBFS)
+land_cash_2.mp3          REJECTED: off brand: 78% of the energy under 150 Hz (limit 60%)
+land_cash_3.mp3          REJECTED: too peaky: 7.9 dB under the level even after 6 dB of limiting (a spike with no body)
+land_cash_4.mp3          REJECTED: too faint after the low cut (needs +26 dB)
+land_cash                 0.20  1  -18.2 -17.0  -3.50   -3.8   6.7   3.7  
+land_cash_2               0.25  1  -19.2 -17.0  -2.20   18.9   2.6  10.0  limited 6.0 dB; 1.1 dB under the goal (peak bound)
+dice_land                 0.40  1  -20.4 -15.0  -4.65   14.7   0.0   0.0  limited 6.0 dB; 3.2 dB under the goal (peak bound)
+dice_land_2.mp3          REJECTED: too peaky: 4.6 dB under the level even after 6 dB of limiting (a spike with no body)
+dice_land_3.mp3          REJECTED: too peaky: 5.2 dB under the level even after 6 dB of limiting (a spike with no body)
+dice_land_2               0.40  1  -17.0 -15.0  -2.10   11.0   0.0   0.0  limited 6.0 dB; 1.5 dB under the goal (peak bound)
+dice_land_3               0.55  1  -16.0 -15.0  -2.34    6.2   0.0   0.0  43 ms before the hit cut; limited 6.0 dB; 1.0 dB under the goal (peak bound)
+dice_land_4               0.40  1  -20.6 -15.0  -3.63    7.7   0.0   7.0  26 ms before the hit cut; limited 6.0 dB; 3.2 dB under the goal (peak bound)
+dice_land_7.mp3          REJECTED: too peaky: 6.3 dB under the level even after 6 dB of limiting (a spike with no body)
+sleeve_slide              0.21  1  -17.0 -15.0  -3.74    1.1   0.2   0.2  
+sleeve_slide_2            0.30  1  -17.4 -15.0  -2.63    7.5   3.1   0.6  176 ms before the hit cut; limited 6.0 dB; 1.8 dB under the goal (peak bound)
+sleeve_slide_3            0.20  1  -18.8 -15.0  -2.43    5.4  55.8  30.9  39 ms before the hit cut; limited 6.0 dB; 3.3 dB under the goal (peak bound)
+sleeve_slide_4            0.21  1  -15.2 -15.0  -2.81   10.0   7.7   3.6  131 ms before the hit cut
+card_flip                 0.20  1  -17.7 -15.0  -3.27    3.9  18.3  16.9  60 ms before the hit cut; limited 6.0 dB; 1.1 dB under the goal (peak bound)
+card_flip_2.mp3          REJECTED: too peaky: 4.6 dB under the level even after 6 dB of limiting (a spike with no body)
+card_flip_3.mp3          REJECTED: too peaky: 8.3 dB under the level even after 6 dB of limiting (a spike with no body)
+card_flip_2               0.20  1  -18.3 -15.0  -3.05    3.2  22.0   4.0  216 ms before the hit cut; limited 6.0 dB; 2.2 dB under the goal (peak bound)
+card_flip_3               0.42  1  -16.9 -15.0  -2.82    7.3  18.6   3.3  
+card_flip_6.mp3          REJECTED: off brand: centroid 6800 Hz outside 150-6500 Hz
+arm_stretch               0.53  1  -19.1 -19.0  -3.26    0.0   0.2   0.1  46 ms before the hit cut
+arm_stretch_2             0.58  1  -20.4 -19.0  -3.58   -0.3   0.0   0.0  
+arm_stretch_3             0.59  1  -19.0 -19.0  -5.10   -5.7   0.1   0.1  
+arm_suck                  0.26  1  -19.1 -19.0  -4.19   -3.8   4.8  45.7  
+arm_suck_2                0.20  1  -22.1 -19.0  -2.23    4.2   5.2   1.8  limited 6.0 dB; 3.0 dB under the goal (peak bound)
+arm_suck_3                0.20  1  -19.5 -19.0  -4.00   -1.8  20.6   0.0  end click dropped
+mult_stamp                0.41  2  -14.7 -13.0  -2.36    0.6   1.5  12.3  end click dropped; limited 4.0 dB; 0.8 dB under the goal (peak bound)
+mult_stamp_2              0.36  2  -13.2 -13.0  -2.02   -3.1  11.6   7.7  body (thump) mixed in: 150-300 Hz 0.0% -> 8.2%; limited 1.8 dB
+mult_stamp_3              0.32  1  -15.7 -13.0  -2.30    1.5   7.8  67.3  limited 4.0 dB; 2.3 dB under the goal (peak bound)
+mult_stamp_4.mp3         REJECTED: too faint (peak -40 dBFS)
+mult_stamp_5.mp3         REJECTED: too faint after the low cut (needs +35 dB)
+mult_big                  0.51  2  -14.6 -13.0  -2.51   -4.0   2.2  15.4  
+mult_big_2                0.55  2  -12.9 -13.0  -2.80   -6.2   6.5   5.5  end click dropped; body (thump) mixed in: 150-300 Hz 0.2% -> 5.8%
+mult_big_3                0.90  2  -13.1 -13.0  -2.31    9.4   6.0   5.4  body (thump) mixed in: 150-300 Hz 0.0% -> 5.5%; limited 0.7 dB
+win_small                 0.57  2  -13.0 -13.0  -2.00   -0.3   6.3   6.1  body (thump) mixed in: 150-300 Hz 0.0% -> 6.1%; limited 3.3 dB
+win_small_2               0.57  2  -13.0 -13.0  -2.35    0.6   8.0   7.0  body (thump) mixed in: 150-300 Hz 0.0% -> 6.3%; limited 2.4 dB
+win_small_3               0.54  2  -13.7 -13.0  -2.09    3.1   9.0   8.1  body (thump) mixed in: 150-300 Hz 0.0% -> 7.1%; limited 4.0 dB
+win_small_4               0.58  2  -13.2 -13.0  -2.31   -1.0   9.6   8.0  body (thump) mixed in: 150-300 Hz 0.2% -> 7.5%; limited 3.0 dB
+win_mid                   0.72  2  -14.6 -13.0  -3.02   -1.0   0.1   5.6  limited 2.5 dB
+win_mid_2                 0.81  2  -13.1 -13.0  -3.70   -3.4   7.7   6.2  end click dropped; body (thump) mixed in: 150-300 Hz 0.2% -> 6.6%
+win_mid_3                 0.71  2  -13.6 -13.0  -2.27    4.3   4.1   4.5  body (thump) mixed in: 150-300 Hz 1.1% -> 5.1%; limited 1.8 dB
+win_big.mp3              REJECTED: off brand: centroid 8897 Hz outside 200-7000 Hz
+win_big                   1.27  2  -16.2 -13.0  -2.36    1.4   4.8   5.0  body (thump) mixed in: 150-300 Hz 0.0% -> 5.0%; limited 4.0 dB; 3.1 dB under the goal (peak bound)
+win_big_3.mp3            REJECTED: off brand: centroid 8805 Hz outside 200-7000 Hz
+win_big_2                 1.24  2  -13.0 -13.0  -5.15   -3.5   7.4   7.6  body (thump) mixed in: 150-300 Hz 0.1% -> 7.7%
+win_big_5.mp3            REJECTED: off brand: centroid 8779 Hz outside 200-7000 Hz
+count_tick                0.20  2  -18.1 -18.0  -2.56    1.7   0.9   8.1  body (sub-harmonic 293 Hz + thump) mixed in: 150-300 Hz 0.1% -> 6.5%; limited 3.6 dB
+count_tick_2.mp3         REJECTED: off brand: centroid 9648 Hz outside 200-7000 Hz
+count_tick_2              0.22  2  -21.0 -18.0  -2.69    1.7  13.2  17.5  body (sub-harmonic 246 Hz + thump) mixed in: 150-300 Hz 0.2% -> 13.5%; limited 4.0 dB; 3.0 dB under the goal (peak bound)
+count_tick_3              0.41  2  -18.1 -18.0  -6.65   -6.5   0.4  11.2  body (sub-harmonic 211 Hz + thump) mixed in: 150-300 Hz 0.1% -> 10.6%
+count_tick_5.mp3         REJECTED: off brand: centroid 8728 Hz outside 200-7000 Hz
+count_tick_6.mp3         REJECTED: off brand: centroid 13085 Hz outside 200-7000 Hz
+count_end                 0.56  2  -14.2 -14.0  -2.24   -2.1   0.8   6.4  end click dropped
+count_end_2               0.94  2  -14.0 -14.0  -2.25   -3.3   5.2   6.4  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 6.5%
+count_end_3.mp3          REJECTED: off brand: centroid 11724 Hz outside 200-7000 Hz
+count_end_3               0.51  2  -15.2 -14.0  -2.60   -1.9   0.3  13.8  limited 2.9 dB
+count_end_4               0.81  2  -14.1 -14.0  -2.24   -0.2   6.3   6.4  body (thump) mixed in: 150-300 Hz 0.0% -> 6.5%; limited 1.9 dB
+count_end_6.mp3          REJECTED: too faint after the low cut (needs +23 dB)
+sym_clam                  0.59  2  -16.5 -13.0  -2.32    0.6   7.8   7.7  body (thump) mixed in: 150-300 Hz 0.1% -> 6.4%; limited 4.0 dB; 3.3 dB under the goal (peak bound)
+sym_clam_2.mp3           REJECTED: too peaky: 9.8 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_3.mp3           REJECTED: too peaky: 5.7 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_4.mp3           REJECTED: too faint after the low cut (needs +30 dB)
+sym_clam_5.mp3           REJECTED: too peaky: 5.5 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_clam_2                0.70  1  -15.6 -13.0  -2.17    8.7   9.4   8.0  body (thump) mixed in: 150-300 Hz 0.1% -> 6.6%; limited 4.0 dB; 2.6 dB under the goal (peak bound)
+sym_chips                 0.72  2  -13.6 -13.0  -2.24   -1.0   7.8   7.8  body (thump) mixed in: 150-300 Hz 0.0% -> 7.5%; limited 1.3 dB
+sym_chips_2               0.54  1  -13.3 -13.0  -2.32    0.5   6.8   6.2  body (thump) mixed in: 150-300 Hz 0.1% -> 5.9%; limited 3.0 dB
+sym_chips_3               0.52  2  -13.2 -13.0  -2.09   -2.1   6.3   5.9  body (thump) mixed in: 150-300 Hz 0.1% -> 5.8%
+sym_chips_4               0.72  2  -12.9 -13.0  -3.12   -1.1   4.7   4.8  body (thump) mixed in: 150-300 Hz 0.1% -> 5.1%
+sym_pistol.mp3           REJECTED: too peaky: 10.5 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_2.mp3         REJECTED: too peaky: 9.4 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_3.mp3         REJECTED: too peaky: 11.6 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_4.mp3         REJECTED: too faint (peak -37 dBFS)
+sym_pistol_5.mp3         REJECTED: too peaky: 3.8 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_pistol_6.mp3         REJECTED: off brand: centroid 10283 Hz outside 200-7000 Hz
+sym_cash.mp3             REJECTED: too peaky: 7.4 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash_2.mp3           REJECTED: too peaky: 5.3 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash_3.mp3           REJECTED: too peaky: 6.3 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash_4.mp3           REJECTED: too peaky: 4.2 dB under the level even after 4 dB of limiting (a spike with no body)
+sym_cash                  0.58  2  -14.0 -13.0  -2.07    3.9  11.3   7.5  body (thump) mixed in: 150-300 Hz 0.4% -> 7.6%
+sym_cash_6.mp3           REJECTED: too peaky: 6.0 dB under the level even after 4 dB of limiting (a spike with no body)
+octo_laugh                0.77  1  -14.2 -14.0  -3.30   -4.2   0.0   1.0  
+octo_laugh_2              0.79  1  -14.7 -14.0  -4.48   -5.3   0.0   0.1  
+octo_laugh_3              0.81  1  -14.2 -14.0  -5.24   -6.4   0.0   0.3  
+octo_gasp                 0.42  1  -14.0 -14.0  -4.49    0.4   0.0   1.5  
+octo_gasp_2               0.65  1  -14.2 -14.0  -7.13   -7.2   0.0   0.0  
+octo_gasp_3               0.64  1  -14.7 -14.0  -6.54   -1.6   0.0   0.1  
+octo_grumble              0.62  1  -14.2 -14.0  -8.30   -8.8   0.0   0.1  
+octo_grumble_2            0.70  1  -14.5 -14.0  -3.84   -3.3   0.0   2.9  
+retrigger                 0.63  2  -15.5 -13.0  -2.20    2.2   6.9   6.7  84 ms before the hit cut; body (thump) mixed in: 150-300 Hz 0.1% -> 6.8%; limited 4.0 dB; 2.1 dB under the goal (peak bound)
+retrigger_2               0.74  2  -14.6 -13.0  -2.30    0.2   7.8   8.4  body (thump) mixed in: 150-300 Hz 0.1% -> 7.5%; limited 4.0 dB; 1.2 dB under the goal (peak bound)
+retrigger_3.mp3          REJECTED: off brand: centroid 7386 Hz outside 150-6500 Hz
+riverboat_horn            1.36  1  -11.5 -11.0  -2.03   -6.9   8.7   7.8  body (thump) mixed in: 150-300 Hz 0.0% -> 8.2%; limited 2.3 dB
+riverboat_horn_2          1.36  1  -11.1 -11.0  -2.07   -9.3   7.6   6.8  end click dropped; body (thump) mixed in: 150-300 Hz 0.0% -> 7.1%; limited 0.8 dB
+bonus_enter               1.55  2  -12.2 -11.0  -2.11   -4.3   3.1  17.2  
+bonus_enter_2             2.15  2  -12.4 -11.0  -2.28    2.8   6.0   5.0  body (thump) mixed in: 150-300 Hz 0.0% -> 5.8%; limited 3.0 dB; 0.9 dB under the goal (peak bound)
+bonus_exit                1.46  2  -11.2 -11.0  -2.02   -4.7   6.9   9.6  
+bonus_exit_2              1.34  1  -11.8 -11.0  -2.15   -6.1   6.1   5.3  body (thump) mixed in: 150-300 Hz 0.0% -> 6.2%; limited 3.0 dB
+bonus_card                0.70  2  -13.9 -14.0  -3.08   -5.0   3.6  17.6  
+bonus_card_2.mp3         REJECTED: too peaky: 5.7 dB under the level even after 3 dB of limiting (a spike with no body)
+bonus_card_2              0.46  2  -16.4 -14.0  -2.29   -1.2  17.9   7.0  body (thump) mixed in: 150-300 Hz 3.4% -> 6.4%; limited 3.0 dB; 1.4 dB under the goal (peak bound)
+total_card                0.69  2  -16.2 -13.0  -2.12    0.3   6.6   7.3  body (thump) mixed in: 150-300 Hz 3.9% -> 7.6%; limited 3.0 dB; 3.2 dB under the goal (peak bound)
+total_card_2              1.22  2  -14.3 -13.0  -2.19   -4.5   7.3   7.6  body (thump) mixed in: 150-300 Hz 0.1% -> 7.7%
+bigwin_1                  1.39  2  -11.7 -11.0  -2.05   -1.1   4.6   5.5  body (thump) mixed in: 150-300 Hz 1.0% -> 5.6%; limited 2.9 dB
+bigwin_1_2                1.73  2  -12.4 -11.0  -2.30   -1.4   8.3   7.5  body (thump) mixed in: 150-300 Hz 0.1% -> 7.7%; limited 3.0 dB; 1.0 dB under the goal (peak bound)
+bigwin_1_3                1.60  2  -13.4 -11.0  -2.28   -1.8   6.7   7.1  end click dropped; body (thump) mixed in: 150-300 Hz 2.3% -> 6.5%; limited 3.0 dB; 0.9 dB under the goal (peak bound)
+bigwin_2                  3.33  2  -11.8 -11.0  -2.32   -2.9   0.1   7.6  limited 0.7 dB
+bigwin_3                  3.35  2  -11.8 -11.0  -2.57   -7.2   5.7   4.9  body (thump) mixed in: 150-300 Hz 0.0% -> 5.1%; limited 1.2 dB
+bigwin_max                3.83  2  -11.1 -11.0  -2.73   -4.8   0.1   7.0  
+amb_river                14.50  2  -31.6 -30.0  -2.30    3.6  38.7  16.4  1.6 dB under the goal (peak bound)
+204 files: mp3 1023 KB, webm 884 KB; rejected so far 94
+manifest: 39 events (38 with files or alias), 204 files, 0 music tracks
+no file yet: sym_pistol
+takes short: spin_start 3/4, reel_stop 4/9, anticipation_end 3/4, land_letter 5/7, land_clam 3/4, land_pistol 3/5, land_cash 2/6, dice_land 4/7, card_flip 3/6, mult_stamp 3/5, win_big 2/5, count_tick 3/6, count_end 4/6, sym_clam 2/6, sym_cash 1/6, retrigger 2/3, bonus_card 2/3

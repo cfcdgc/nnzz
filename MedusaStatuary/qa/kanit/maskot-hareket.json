@@ -1,0 +1,36 @@
+{
+ "once": {
+  "idle": {
+   "ortFark": 7.71,
+   "enCokFark": 10.11,
+   "degisenPiksel%": 14.3
+  },
+  "petrify": {
+   "ortFark": 7.74,
+   "enCokFark": 15.78,
+   "degisenPiksel%": 15.0
+  },
+  "react_big": {
+   "ortFark": 14.24,
+   "enCokFark": 20.23,
+   "degisenPiksel%": 25.2
+  }
+ },
+ "sonra": {
+  "idle": {
+   "ortFark": 12.86,
+   "enCokFark": 19.27,
+   "degisenPiksel%": 22.9
+  },
+  "petrify": {
+   "ortFark": 9.44,
+   "enCokFark": 21.68,
+   "degisenPiksel%": 16.8
+  },
+  "react_big": {
+   "ortFark": 15.3,
+   "enCokFark": 24.17,
+   "degisenPiksel%": 26.4
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "oyun": "rat_knotwork",
+  "studyo": "BunsGame",
+  "hedefRtp": 96.69,
+  "bant": [96.68, 96.70],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 100000,
+    "katman": { "dogal": 300000, "race": 30000, "court": 20000, "king": 12000 },
+    "mod": {
+      "ante": { "dogal": 200000, "race": 25000, "court": 15000, "king": 10000 },
+      "squeak": { "squeak": 150000 },
+      "race": { "race": 60000 },
+      "court": { "court": 40000 },
+      "mystery": { "race": 30000, "court": 20000, "king": 12000 }
+    }
+  },
+  "arama": {
+    "squeak": { "squeak": { "kadar": 450000, "esik": 1500 } },
+    "race": { "race": { "kadar": 3000000, "esik": 1000 } },
+    "court": { "court": { "kadar": 400000, "esik": 1500 } }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "ante": 6000 },
+  "tiltSiniri": 0.1,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 3,
+  "tabanStdEnCok": 7.5,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

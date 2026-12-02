@@ -1,0 +1,690 @@
+{
+ "meta": {
+  "note": "Werewolf Curfew (AW27) game sound pack. A village square at night; the board is a barricaded oak inn door with an old werewolf innkeeper locked inside (claws punch through the planks, a moon window fills phase by phase). Dark-epic with humour, AW room (long, dark, wet). UI sounds come from the AW kit (ui_*). No ambience bed (Vampire Teller 'constant hissing'). Tools: ses/araclar (copy of studio-kit/kits/ses/araclar).",
+  "pack": "werewolf-curfew",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no hiss, no wind, no noise, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "events": {
+  "reel_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A heavy wooden inn door rattling once against its iron bolt, loud and close: a quick woody clack and rattle.",
+    "A heavy wooden door rattling once against its iron latch, loud and close: a quick woody clack and rattle.",
+    "A wooden plank barricade jolting against a door frame, loud and close: a quick double woody clack.",
+    "A wooden barricade plank knocked against a door frame, loud and close: a quick firm woody clack."
+   ]
+  },
+  "reel_stop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "t": [
+    "A thick oak plank dropped flat onto a wooden floor, loud and close: one firm woody thud with a short rattle of an iron bolt.",
+    "A heavy wooden crate dropped onto wooden planks, loud and close: a full woody thud with a short rattle of an iron latch.",
+    "A heavy wooden plank dropped flat onto a wooden floor, loud and close: a firm thud and a short rattle of iron nails.",
+    "A wooden crossbar dropped into iron brackets on a door, loud and close: a firm woody clunk with a short iron rattle.",
+    "A wooden crossbar dropped hard onto a wooden floor, loud and close: a full woody thud with a short iron rattle."
+   ]
+  },
+  "bonus_land_1": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.4,
+   "send": 0.3,
+   "t": [
+    "A heavy silver medallion set down on an oak table with one clear ringing celesta note, loud and close.",
+    "A firm wooden knock followed by a single bright silvery bell note ringing for half a second, close and clear.",
+    "A silver medallion dropped onto wood: a firm knock and one shimmering glockenspiel note, close and clear."
+   ]
+  },
+  "bonus_land_2": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "send": 0.34,
+   "alias": {
+    "of": "bonus_land_1",
+    "semis": 4,
+    "vol": 1.05
+   }
+  },
+  "bonus_land_3": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.7,
+   "send": 0.4,
+   "alias": {
+    "of": "bonus_land_1",
+    "semis": 7,
+    "vol": 1.12
+   }
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4.0,
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "t": [
+    "A tense trembling tremolo of violins and violas on one held minor chord in the middle register, clearly audible, getting no louder, constant and even, clean orchestral recording."
+   ]
+  },
+  "claw_strike": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0.4,
+   "t": [
+    "Claws smashing through a wooden door plank, loud and close: a sharp woody crack and splinters falling.",
+    "A thick wooden board smashed by a hammer blow, loud and close: a sharp loud crack and splinters rattling.",
+    "A thick wooden plank split by a heavy blow, loud and close: one sharp crack and splinters rattling.",
+    "A wooden door panel bursting under a heavy punch, loud and close: a loud crunching crack and wood pieces falling."
+   ]
+  },
+  "claw_slash": {
+   "role": "win",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.3,
+   "t": [
+    "Big claws raked fast across a wooden door, loud and close: a quick tearing scrape of wood.",
+    "A sharp claw scratching hard and fast across oak planks, loud and close: one swift ripping scrape.",
+    "Four claws dragged quickly across a wooden board with a short whoosh, loud and close.",
+    "A fast swipe of claws ripping across wood with a short tearing sound, loud and close."
+   ]
+  },
+  "moon_up": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.35,
+   "tonal": true,
+   "series": {
+    "step": 2,
+    "max": 10,
+    "reset": 1.5
+   },
+   "t": [
+    "A bright silvery celesta playing three quick rising notes, close and clear.",
+    "A rising run of small bright bells ending on one ringing note, close and clear.",
+    "A shimmering glockenspiel arpeggio rising quickly upward, close and clear.",
+    "A quick rising harp and celesta sparkle of four notes, close and clear."
+   ]
+  },
+  "moon_mult": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.36,
+   "t": [
+    "A big gong struck once with a bright silver shimmer of bells swelling over it, close and clear.",
+    "A large bronze gong hit with a shimmering rising sparkle of chimes, close and clear.",
+    "A big bronze gong struck once with a warm harp glissando rising over it, close and clear."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A short sly pizzicato string flourish of three notes with a bright celesta note on top, close and clear.",
+    "Two bright music-box notes and a short plucked harp sparkle, close and clear.",
+    "A short cheeky accordion and pizzicato phrase of three notes, close and clear."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "t": [
+    "A rising folk fiddle and celesta flourish ending on a bright chord, close and clear.",
+    "A short triumphant pizzicato string run ending with a ringing bell, close and clear.",
+    "A music-box melody of five rising notes over a warm cello pluck, close and clear."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.8,
+   "t": [
+    "A short gothic orchestral fanfare with brass, timpani and a ringing church bell, close and clear.",
+    "A triumphant minor-key string and brass sting ending on a big ringing chord, close and clear.",
+    "A rising orchestral fanfare with a fiddle run and a bright bell ending on a major chord, close and clear."
+   ]
+  },
+  "sym_low": {
+   "role": "win",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.04,
+   "body": 0.2,
+   "t": [
+    "A short bright plucked harp chord over a firm wooden knock, ringing for half a second, close and clear.",
+    "A plucked harp note with a firm wooden knock under it, close and clear.",
+    "One loud woody knock on a wooden chest and a short music-box note, close and clear.",
+    "Two quick wooden marimba notes with a short shimmer, close and clear."
+   ]
+  },
+  "sym_bullet": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A heavy brass bullet dropped onto an oak table, loud and close: a firm knock and a short warm ringing hum.",
+    "A revolver cylinder spun with a quick ratcheting whirr and closed with a heavy clunk, loud and close, no gunshot.",
+    "A big brass cartridge rolled across a wooden table and stopped with a knock and a short ring, loud and close."
+   ],
+   "peaky": true
+  },
+  "sym_hood": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A wool blanket shaken out with two quick flaps and a small brass bell ring, loud and close.",
+    "A thick red velvet cape flung in the air with a heavy flap and a short warm bell tone, loud and close.",
+    "A heavy cloth hood pulled up with a quick thick rustle and one small bell ring, loud and close."
+   ],
+   "peaky": true
+  },
+  "sym_lamb": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A comic frightened lamb bleating once, short and wobbly, loud and close.",
+    "A little lamb giving a startled high bleat, short and funny, loud and close.",
+    "A scared baby sheep bleating a quick trembling baa, loud and close."
+   ]
+  },
+  "sym_torch": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A burning torch swung through the air, a quick roaring whoosh of flame, loud and close.",
+    "A torch flaring up with a fast whoosh and crackle of fire, loud and close.",
+    "Flames bursting up from a torch with a short roar, loud and close."
+   ]
+  },
+  "sym_wolfsbane": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A magical bloom: a warm rising harp glissando and a puff of air, close and clear.",
+    "A short rising swell of pizzicato strings and celesta with an airy puff, close and clear.",
+    "A cork popping from a glass jar followed by a warm harp sparkle, close and clear."
+   ]
+  },
+  "sym_wild": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A short vicious wolf snarl, loud and close, no words.",
+    "A big wolf baring its teeth with a quick rumbling snarl, loud and close, no words.",
+    "An angry wolf snapping with a short throaty snarl, loud and close, no words."
+   ]
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "peaky": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "t": [
+    "A single wooden checker piece set down on a wooden board, close-up: one firm woody click.",
+    "A small wooden bead dropped into a wooden bowl, close-up: one firm woody click.",
+    "One wooden domino set down on an oak table, close-up: one firm click."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "t": [
+    "A bright music box playing a fast repeating run of notes, clearly audible, constant and even, clean recording."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36,
+   "t": [
+    "A heavy oak door slammed shut with a firm iron bolt sliding into place, loud and close.",
+    "A big wooden chest lid shut hard with one firm knock and a bright bell ring, loud and close.",
+    "A heavy oak door shut firmly, loud and close: a full woody slam and a short bolt rattle."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A gothic orchestral fanfare with brass, timpani and a ringing church bell, ending with a short wolf howl.",
+    "A rousing dark folk fanfare with fiddles, brass and a big drum, ending on a bright chord."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A bigger triumphant gothic orchestral fanfare with timpani rolls, brass, a wordless choir and church bells.",
+    "A swelling heroic minor-key fanfare with choir chord without words, tolling bells and a cymbal crash."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.45
+   ],
+   "t": [
+    "An epic gothic orchestral victory fanfare with timpani, full wordless choir, church bells and a huge cymbal crash.",
+    "A grand dark orchestral climax with brass, pipe organ chord, tolling bells and a distant wolf howl."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.0,
+    0.4
+   ],
+   "t": [
+    "A colossal triumphant gothic orchestral finale with wordless choir, brass, timpani, pipe organ and ringing church bells, ending on a huge chord."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A big orchestral hit with timpani and brass, then a long distant wolf howl.",
+    "A big orchestral hit with low brass and a timpani roll, followed by a long wolf howl in the distance."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A tense rising orchestral swell of low strings and timpani roll building to a big chord, with a church bell strike.",
+    "A dark cinematic transition: a rising string and brass swell, a heavy door slam and a ringing bell."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "A heavy wooden door creaking shut with a firm iron bolt, then a satisfied short growl and a soft ending string chord."
+   ]
+  },
+  "bonus_card": {
+   "role": "win",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.6,
+   "t": [
+    "A heavy wooden door flung open with a bright brass chord and a church bell strike, close and clear.",
+    "A bronze gong hit with a short wolf growl over it and a bright string chord, no words."
+   ]
+  },
+  "total_card": {
+   "role": "win",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.7,
+   "t": [
+    "A triumphant orchestral chord with brass, timpani and a ringing church bell, close and clear.",
+    "A triumphant string and brass chord with tolling bells and a timpani roll, close and clear."
+   ]
+  },
+  "mystery_card": {
+   "role": "win",
+   "s": 1.5,
+   "n": 1,
+   "p": 3,
+   "need": 1,
+   "body": 0.6,
+   "t": [
+    "A mysterious harp glissando and a celesta reveal chord with a short drum hit, close and clear."
+   ]
+  },
+  "fs_spin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A big clock tower mechanism ticking once with a short airy whoosh, loud and close.",
+    "One heavy wooden clock tick with a quick whoosh, loud and close.",
+    "A large wooden clock ticking once, a firm woody tock with a short whoosh, loud and close."
+   ]
+  },
+  "retrigger": {
+   "role": "win",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.6,
+   "t": [
+    "A church bell struck once followed by a short wolf howl, close and clear.",
+    "A bright bell strike and a quick rising wolf howl, close and clear, no words."
+   ]
+  },
+  "bell_toll": {
+   "role": "big",
+   "s": 2.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A large church bell tolling once, a full ringing strike with a long warm hum, close and clear.",
+    "A heavy bronze church bell struck once, ringing clearly, close.",
+    "A village curfew bell tolling once from a bell tower, a firm clang and a ringing hum."
+   ]
+  },
+  "howl": {
+   "role": "voice",
+   "s": 2.0,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A big werewolf howling at the moon, a long rising howl, loud and close, no words.",
+    "A wolf howl rising and falling for two seconds, loud and close, no words.",
+    "A huge wolf giving a long mournful howl, loud and close, no words."
+   ]
+  },
+  "growl": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A large dog growling with bared teeth, a raspy throaty snarl, loud and close, no words.",
+    "A short menacing werewolf growl, raspy, loud and close, no words.",
+    "A large beast giving a quick rumbling growl, close-up, no words."
+   ]
+  },
+  "chuckle": {
+   "role": "voice",
+   "s": 1.4,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "An old raspy cartoon monster chuckling mischievously, short, close-up, no words.",
+    "A sly gravelly cartoon creature giggle, short and comic, close-up, no words.",
+    "A cheeky throaty beast laugh, short, close-up, no words."
+   ]
+  },
+  "huff": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A big animal snorting through its nose in disappointment, one short huff, close-up, no words.",
+    "A large dog giving a grumpy short sigh and snort, close-up, no words."
+   ]
+  },
+  "door_rip": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.45
+   ],
+   "t": [
+    "A heavy oak door torn off its hinges: a huge wood crack, iron hinges snapping with a clang and the door crashing onto the ground.",
+    "A massive wooden door ripped away: splintering wood, two iron bolts snapping and a heavy crash of the door falling flat."
+   ]
+  },
+  "splinter": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "t": [
+    "A small wooden crate breaking apart, loud and close: a short woody crunch and pieces falling on a wooden floor.",
+    "A handful of broken wood pieces falling onto planks, loud and close: a quick woody clatter.",
+    "Wooden planks cracking and splintering for half a second, loud and close: a crunchy woody crackle."
+   ],
+   "peaky": true
+  },
+  "sign_creak": {
+   "role": "land",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "db": -22,
+   "t": [
+    "A rusty iron hanging shop sign swinging slowly on its hinge, one long squeaky creak.",
+    "An old wooden door creaking slowly on stiff hinges, a short groaning creak, close and clear.",
+    "A wooden ship mast creaking slowly in the wind, a long groaning wooden creak, close and clear."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental spooky comic folk waltz at 138 BPM in 3/4, minor key: low cello and double bass pizzicato on every downbeat, a creaky music box melody, celesta sparkles, a sly accordion countermelody and a light hand drum. A cheeky werewolf in a sleeping village at night, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 52000,
+   "bpm": 138,
+   "beats": 3,
+   "maxLoop": 50
+  },
+  "bonus": {
+   "t": "Instrumental fast tense gothic folk chase at 150 BPM in 4/4, minor key: driving staccato low strings, pounding toms on every beat, a frantic fiddle melody, music box runs and a church bell ringing on the first beat of every second bar. Exciting and a little comic, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 40000,
+   "bpm": 150,
+   "beats": 4,
+   "maxLoop": 38
+  },
+  "hidden": {
+   "t": "Instrumental epic gothic folk theme at 120 BPM in 4/4, minor key: a wordless male choir chanting, big taiko drums, church bells ringing on the first beat of every bar, a wild fiddle melody and music box runs. A blood moon rising over a village at night, grand and wild, steady level from the first bar to the last, no intro, no outro, no fade, no vocals with words.",
+   "ms": 34000,
+   "bpm": 120,
+   "beats": 4,
+   "maxLoop": 32
+  }
+ }
+}

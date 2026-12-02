@@ -1,0 +1,21 @@
+[sira] aw27-ses: running
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+reel_start                0.31  1  -17.7 -16.0  -2.49    9.0  29.0  19.0  limited 6.0 dB; 0.8 dB under the goal (peak bound)
+reel_start_2              0.38  1  -16.9 -16.0  -3.00    9.9  38.7  18.7  
+reel_start_3              0.34  1  -16.6 -16.0  -3.22   -4.1  44.9   8.6  
+reel_start_4              0.20  1  -18.9 -16.0  -2.21    7.9   7.1  78.5  limited 6.0 dB; 2.9 dB under the goal (peak bound)
+sym_low.mp3              REJECTED: too faint (peak -33 dBFS)
+sym_low                   0.43  1  -13.5 -13.0  -2.21   15.6   9.2   7.3  body (thump) mixed in: 150-300 Hz 0.7% -> 7.3%; limited 2.9 dB
+sym_low_2                 0.48  2  -13.0 -13.0  -2.64   17.5   7.9   5.9  ringing at the cut, faded; body (thump) mixed in: 150-300 Hz 0.5% -> 6.1%
+sym_bullet                0.32  2  -16.9 -13.0  -2.06    3.0  15.9  10.7  body (thump) mixed in: 150-300 Hz 0.2% -> 6.6%; limited 4.0 dB; 3.9 dB under the goal (peak bound)
+sym_bullet_2              0.20  2  -18.4 -13.0  -2.18   -1.0  36.2  19.5  end click dropped; body (thump) mixed in: 150-300 Hz 0.7% -> 8.3%; limited 4.0 dB; 4.1 dB under the goal (peak bound)
+sym_bullet_3              0.30  1  -14.8 -13.0  -2.23    1.2   0.5  15.3  limited 4.0 dB; 1.0 dB under the goal (peak bound)
+sym_hood                  0.46  2  -16.9 -13.0  -2.29   -1.2  19.1  38.5  limited 4.0 dB; 3.6 dB under the goal (peak bound)
+sym_hood_2                0.22  2  -15.9 -13.0  -2.16    0.9  22.4  15.5  limited 4.0 dB; 2.6 dB under the goal (peak bound)
+sym_hood_3                0.52  2  -16.1 -13.0  -2.11    2.5  18.4  23.4  limited 4.0 dB; 3.1 dB under the goal (peak bound)
+splinter                  0.34  1  -17.4 -15.0  -2.17    5.0   2.0   9.7  limited 6.0 dB; 1.6 dB under the goal (peak bound)
+splinter_2                0.43  1  -16.0 -15.0  -5.92   -6.5   0.2   1.1  
+splinter_3                0.34  1  -19.6 -15.0  -2.99    3.7   0.4   2.1  limited 6.0 dB; 3.5 dB under the goal (peak bound)
+216 files: mp3 1147 KB, webm 992 KB; rejected so far 46
+manifest: 43 events (43 with files or alias), 216 files, 2 music tracks
+takes short: sym_low 2/3

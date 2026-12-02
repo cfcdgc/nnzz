@@ -1,0 +1,222 @@
+{
+ "design": [
+  1280,
+  720
+ ],
+ "texture_scale": 1.5,
+ "note": "x,y,w,h = suggested design-pixel placement (1280x720 landscape). Textures are TEXK x design size.",
+ "layers": {
+  "bg_far": {
+   "file": "sahne/bg_far.webp",
+   "x": 0,
+   "y": 0,
+   "w": 1280,
+   "h": 720,
+   "z": 0,
+   "note": "wall + its own dark cushion strip (bottom 13%)"
+  },
+  "bg_port": {
+   "file": "sahne/bg_port.webp",
+   "x": 0,
+   "y": 0,
+   "w": 720,
+   "h": 1280,
+   "z": 0,
+   "note": "portrait 720x1280"
+  },
+  "bg_near": {
+   "file": "sahne/bg_near.webp",
+   "x": 0,
+   "y": 622.7,
+   "w": 1280,
+   "h": 97.3,
+   "z": 6,
+   "note": "cushion + plinth in front of the lamp foot; the bar islands sit on it"
+  },
+  "lamp": {
+   "file": "sahne/lamp.webp",
+   "x": 72.0,
+   "y": -107.7,
+   "w": 1184.7,
+   "h": 777.3,
+   "z": 4,
+   "opening": [
+    388,
+    66,
+    892,
+    570
+   ],
+   "cell": 84,
+   "sockets": [
+    [
+     158.6,
+     168.6
+    ],
+    [
+     146.8,
+     314.4
+    ],
+    [
+     146.8,
+     460.2
+    ]
+   ],
+   "spout_tip": [
+    1250.1,
+    477.3
+   ],
+   "note": "top is cut by the screen edge (lid knob off-screen, K2 decision); foot hidden behind bg_near"
+  },
+  "curtainL": {
+   "file": "sahne/curtainL.webp",
+   "x": -20,
+   "y": -6,
+   "w": 175,
+   "h": 494.2,
+   "z": 1,
+   "note": "mid layer behind the lamp (visible at the screen sides, wide screens and portrait): slow sway, pivot top centre"
+  },
+  "curtainR": {
+   "file": "sahne/curtainR.webp",
+   "x": 1125,
+   "y": -6,
+   "w": 175,
+   "h": 493.1,
+   "z": 1,
+   "note": "mid layer behind the lamp (visible at the screen sides, wide screens and portrait): slow sway, pivot top centre"
+  },
+  "lantern": {
+   "file": "sahne/lantern.webp",
+   "x": 1010,
+   "y": -4,
+   "w": 70,
+   "h": 152.8,
+   "z": 2,
+   "note": "hangs from the chain ring (pivot top centre) between the lamp and the genie: slow pendulum 4-6 s"
+  },
+  "smoke_big": {
+   "file": "sahne/smoke_big.webp",
+   "x": 1000,
+   "y": 150,
+   "w": 200,
+   "h": 167.1,
+   "z": 1,
+   "note": "mid layer: drift slowly sideways, gentle scale breathing"
+  },
+  "smoke_small": {
+   "file": "sahne/smoke_small.webp",
+   "x": 1150,
+   "y": 40,
+   "w": 110,
+   "h": 118.0,
+   "z": 1,
+   "note": "mid layer: drift slowly sideways, gentle scale breathing"
+  },
+  "carpet_cat": {
+   "file": "sahne/carpet_cat.webp",
+   "x": 1290,
+   "y": 70,
+   "w": 200,
+   "h": 82.0,
+   "z": 3,
+   "note": "passer: every 7-12 s glides in from the right screen edge at y 40-120, right to left behind the genie, bobbing, and disappears behind the lamp right cheek (flip horizontally for that direction)"
+  },
+  "fx_seal_off": {
+   "file": "fx/seal_off.webp",
+   "z": null
+  },
+  "fx_seal_on": {
+   "file": "fx/seal_on.webp",
+   "z": null
+  },
+  "fx_sparkle": {
+   "file": "fx/sparkle.webp",
+   "z": null
+  },
+  "fx_puff": {
+   "file": "fx/puff.webp",
+   "z": null
+  },
+  "fx_flame": {
+   "file": "fx/flame.webp",
+   "z": null
+  },
+  "fx_smoke_ring": {
+   "file": "fx/smoke_ring.webp",
+   "z": null
+  },
+  "fx_coin": {
+   "file": "fx/coin.webp",
+   "z": null
+  },
+  "fx_smoke_ribbon": {
+   "file": "fx/smoke_ribbon.webp",
+   "z": null
+  },
+  "logo": {
+   "file": "logo/logo.webp",
+   "x": 10,
+   "y": 4,
+   "w": 228,
+   "h": 108.3,
+   "z": 8,
+   "note": "texture 2x design; top-left; must not cover the top seal (y >= 119)"
+  }
+ },
+ "seals": {
+  "off": "fx/seal_off.webp",
+  "on": "fx/seal_on.webp",
+  "diameter": 100,
+  "centres": [
+   [
+    158.6,
+    168.6
+   ],
+   [
+    146.8,
+    314.4
+   ],
+   [
+    146.8,
+    460.2
+   ]
+  ],
+  "note": "blank seals; the multiplier (x2/x5/x10, bonus x25/x50/x100) is written by code in Lilita One, cream with black outline"
+ },
+ "bonus_cards": {
+  "one_wish": "bonus/one_wish.webp",
+  "three_wishes": "bonus/three_wishes.webp",
+  "master_wish": "bonus/master_wish.webp",
+  "mystery_lamp": "bonus/mystery_lamp.webp",
+  "unbottled": "bonus/unbottled.webp"
+ },
+ "bonus_light": {
+  "one_wish": "#18D6E0",
+  "three_wishes": "#FF4FB0",
+  "master_wish": "#FFC21A",
+  "mystery_lamp": "#8A3CFF",
+  "unbottled": "#FF2E63"
+ },
+ "genie": {
+  "scale_from_sheet": 0.4,
+  "texture_scale": 0.75,
+  "waist": [
+   1112,
+   352
+  ],
+  "z": 7,
+  "note": "place torso pivot (waist) here; draw scale = gk / texture_scale; tail tip curls toward the spout tip"
+ },
+ "measure": {
+  "frame_top": 0,
+  "frame_visible_bottom": 626.7,
+  "frame_h_pct": 87.0,
+  "near_top": 622.7,
+  "genie_box": [
+   853,
+   97,
+   1263,
+   585
+  ]
+ }
+}

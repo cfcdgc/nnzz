@@ -1,0 +1,578 @@
+{
+ "nokta": {
+  "tarih": "2026-12-02T05:52:07.946Z",
+  "birim": "design px (1280x720 layout), puppet points via Kukla.nokta, 30 fps sampling",
+  "klip": {
+   "idle": {
+    "kare": 145,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 25.5,
+      "yAralik": 13.9,
+      "enUzak": 22.9,
+      "enBuyukKareAdimi": 1.2,
+      "adimKare": 134
+     },
+     "boyun": {
+      "xAralik": 16.4,
+      "yAralik": 12.7,
+      "enUzak": 13.1,
+      "enBuyukKareAdimi": 0.6,
+      "adimKare": 134
+     },
+     "omuz": {
+      "xAralik": 14,
+      "yAralik": 14.1,
+      "enUzak": 13.4,
+      "enBuyukKareAdimi": 0.6,
+      "adimKare": 134
+     },
+     "el": {
+      "xAralik": 36,
+      "yAralik": 1.6,
+      "enUzak": 26.1,
+      "enBuyukKareAdimi": 1.1,
+      "adimKare": 58
+     },
+     "kulakL": {
+      "xAralik": 33.4,
+      "yAralik": 22.3,
+      "enUzak": 38.1,
+      "enBuyukKareAdimi": 4.8,
+      "adimKare": 104
+     },
+     "ponpon": {
+      "xAralik": 33.5,
+      "yAralik": 15.2,
+      "enUzak": 29.7,
+      "enBuyukKareAdimi": 4.7,
+      "adimKare": 137
+     }
+    },
+    "enUzak": 38.1
+   },
+   "react_small": {
+    "kare": 46,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 88.6,
+      "yAralik": 14.2,
+      "enUzak": 53.5,
+      "enBuyukKareAdimi": 19.4,
+      "adimKare": 7
+     },
+     "boyun": {
+      "xAralik": 53.5,
+      "yAralik": 12.1,
+      "enUzak": 38.8,
+      "enBuyukKareAdimi": 13.1,
+      "adimKare": 7
+     },
+     "omuz": {
+      "xAralik": 46,
+      "yAralik": 26,
+      "enUzak": 37.8,
+      "enBuyukKareAdimi": 12.2,
+      "adimKare": 7
+     },
+     "el": {
+      "xAralik": 92.2,
+      "yAralik": 7,
+      "enUzak": 64.1,
+      "enBuyukKareAdimi": 22.5,
+      "adimKare": 7
+     },
+     "kulakL": {
+      "xAralik": 96.4,
+      "yAralik": 11.1,
+      "enUzak": 52.2,
+      "enBuyukKareAdimi": 21.7,
+      "adimKare": 8
+     },
+     "ponpon": {
+      "xAralik": 101.5,
+      "yAralik": 30.8,
+      "enUzak": 58.1,
+      "enBuyukKareAdimi": 22.8,
+      "adimKare": 9
+     }
+    },
+    "enUzak": 64.1
+   },
+   "react_big": {
+    "kare": 76,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 126.5,
+      "yAralik": 22.5,
+      "enUzak": 77.1,
+      "enBuyukKareAdimi": 24.7,
+      "adimKare": 10
+     },
+     "boyun": {
+      "xAralik": 62.1,
+      "yAralik": 22.6,
+      "enUzak": 40.9,
+      "enBuyukKareAdimi": 12.8,
+      "adimKare": 10
+     },
+     "omuz": {
+      "xAralik": 53.2,
+      "yAralik": 38.7,
+      "enUzak": 41.5,
+      "enBuyukKareAdimi": 12.8,
+      "adimKare": 10
+     },
+     "el": {
+      "xAralik": 117.8,
+      "yAralik": 8.8,
+      "enUzak": 67.9,
+      "enBuyukKareAdimi": 23,
+      "adimKare": 10
+     },
+     "kulakL": {
+      "xAralik": 157.9,
+      "yAralik": 41.6,
+      "enUzak": 99.4,
+      "enBuyukKareAdimi": 32.3,
+      "adimKare": 10
+     },
+     "ponpon": {
+      "xAralik": 162.6,
+      "yAralik": 62.7,
+      "enUzak": 99.8,
+      "enBuyukKareAdimi": 32.9,
+      "adimKare": 10
+     }
+    },
+    "enUzak": 99.8
+   },
+   "slash": {
+    "kare": 45,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 96.3,
+      "yAralik": 11,
+      "enUzak": 48.7,
+      "enBuyukKareAdimi": 20,
+      "adimKare": 10
+     },
+     "boyun": {
+      "xAralik": 56.7,
+      "yAralik": 7.9,
+      "enUzak": 33.4,
+      "enBuyukKareAdimi": 12.8,
+      "adimKare": 10
+     },
+     "omuz": {
+      "xAralik": 48.5,
+      "yAralik": 22.5,
+      "enUzak": 31.7,
+      "enBuyukKareAdimi": 11.8,
+      "adimKare": 10
+     },
+     "el": {
+      "xAralik": 235.9,
+      "yAralik": 65.8,
+      "enUzak": 158.5,
+      "enBuyukKareAdimi": 69,
+      "adimKare": 12
+     },
+     "kulakL": {
+      "xAralik": 107,
+      "yAralik": 18.2,
+      "enUzak": 59.1,
+      "enBuyukKareAdimi": 24.8,
+      "adimKare": 11
+     },
+     "ponpon": {
+      "xAralik": 117.1,
+      "yAralik": 34.3,
+      "enUzak": 62.3,
+      "enBuyukKareAdimi": 24.3,
+      "adimKare": 11
+     }
+    },
+    "enUzak": 158.5
+   },
+   "bonus": {
+    "kare": 82,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 125.5,
+      "yAralik": 24.9,
+      "enUzak": 74.8,
+      "enBuyukKareAdimi": 24.5,
+      "adimKare": 11
+     },
+     "boyun": {
+      "xAralik": 58.7,
+      "yAralik": 25,
+      "enUzak": 38.9,
+      "enBuyukKareAdimi": 12.5,
+      "adimKare": 11
+     },
+     "omuz": {
+      "xAralik": 50.3,
+      "yAralik": 40.2,
+      "enUzak": 40.2,
+      "enBuyukKareAdimi": 12.6,
+      "adimKare": 11
+     },
+     "el": {
+      "xAralik": 104.5,
+      "yAralik": 8.1,
+      "enUzak": 68.9,
+      "enBuyukKareAdimi": 19.7,
+      "adimKare": 11
+     },
+     "kulakL": {
+      "xAralik": 158.7,
+      "yAralik": 37.9,
+      "enUzak": 95.4,
+      "enBuyukKareAdimi": 31.7,
+      "adimKare": 11
+     },
+     "ponpon": {
+      "xAralik": 163.1,
+      "yAralik": 57.7,
+      "enUzak": 101.2,
+      "enBuyukKareAdimi": 33.1,
+      "adimKare": 11
+     }
+    },
+    "enUzak": 101.2
+   },
+   "multiplier": {
+    "kare": 55,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 87.2,
+      "yAralik": 10.3,
+      "enUzak": 51,
+      "enBuyukKareAdimi": 22,
+      "adimKare": 11
+     },
+     "boyun": {
+      "xAralik": 45.1,
+      "yAralik": 8.9,
+      "enUzak": 29.5,
+      "enBuyukKareAdimi": 11.5,
+      "adimKare": 11
+     },
+     "omuz": {
+      "xAralik": 38.6,
+      "yAralik": 20.6,
+      "enUzak": 28.6,
+      "enBuyukKareAdimi": 10.9,
+      "adimKare": 11
+     },
+     "el": {
+      "xAralik": 103.5,
+      "yAralik": 9.7,
+      "enUzak": 74.6,
+      "enBuyukKareAdimi": 24.6,
+      "adimKare": 11
+     },
+     "kulakL": {
+      "xAralik": 107.4,
+      "yAralik": 26.4,
+      "enUzak": 62.6,
+      "enBuyukKareAdimi": 29,
+      "adimKare": 11
+     },
+     "ponpon": {
+      "xAralik": 109.6,
+      "yAralik": 37.7,
+      "enUzak": 61.8,
+      "enBuyukKareAdimi": 28.8,
+      "adimKare": 11
+     }
+    },
+    "enUzak": 74.6
+   },
+   "spin": {
+    "kare": 43,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 55.8,
+      "yAralik": 10.1,
+      "enUzak": 29.5,
+      "enBuyukKareAdimi": 10.1,
+      "adimKare": 3
+     },
+     "boyun": {
+      "xAralik": 32.7,
+      "yAralik": 8.2,
+      "enUzak": 21.4,
+      "enBuyukKareAdimi": 4.6,
+      "adimKare": 11
+     },
+     "omuz": {
+      "xAralik": 28,
+      "yAralik": 16.5,
+      "enUzak": 21,
+      "enBuyukKareAdimi": 4.4,
+      "adimKare": 11
+     },
+     "el": {
+      "xAralik": 22.3,
+      "yAralik": 1,
+      "enUzak": 11.4,
+      "enBuyukKareAdimi": 4.7,
+      "adimKare": 3
+     },
+     "kulakL": {
+      "xAralik": 57.5,
+      "yAralik": 13.7,
+      "enUzak": 36.6,
+      "enBuyukKareAdimi": 10.8,
+      "adimKare": 3
+     },
+     "ponpon": {
+      "xAralik": 67.1,
+      "yAralik": 22.2,
+      "enUzak": 38.8,
+      "enBuyukKareAdimi": 13.9,
+      "adimKare": 3
+     }
+    },
+    "enUzak": 38.8
+   },
+   "anticipate": {
+    "kare": 55,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 48.5,
+      "yAralik": 4.2,
+      "enUzak": 48.5,
+      "enBuyukKareAdimi": 14.9,
+      "adimKare": 3
+     },
+     "boyun": {
+      "xAralik": 33.6,
+      "yAralik": 5.1,
+      "enUzak": 33.7,
+      "enBuyukKareAdimi": 10.7,
+      "adimKare": 3
+     },
+     "omuz": {
+      "xAralik": 29,
+      "yAralik": 13.4,
+      "enUzak": 31.2,
+      "enBuyukKareAdimi": 10.2,
+      "adimKare": 3
+     },
+     "el": {
+      "xAralik": 6.1,
+      "yAralik": 0.3,
+      "enUzak": 5.9,
+      "enBuyukKareAdimi": 2.4,
+      "adimKare": 3
+     },
+     "kulakL": {
+      "xAralik": 54.5,
+      "yAralik": 8.5,
+      "enUzak": 55.1,
+      "enBuyukKareAdimi": 12.8,
+      "adimKare": 3
+     },
+     "ponpon": {
+      "xAralik": 52.5,
+      "yAralik": 27.2,
+      "enUzak": 54.6,
+      "enBuyukKareAdimi": 18.6,
+      "adimKare": 3
+     }
+    },
+    "enUzak": 55.1
+   },
+   "sad": {
+    "kare": 58,
+    "fps": 30,
+    "noktalar": {
+     "basUst": {
+      "xAralik": 51.6,
+      "yAralik": 16.8,
+      "enUzak": 53.2,
+      "enBuyukKareAdimi": 8.8,
+      "adimKare": 6
+     },
+     "boyun": {
+      "xAralik": 22.1,
+      "yAralik": 11.8,
+      "enUzak": 23.3,
+      "enBuyukKareAdimi": 4.5,
+      "adimKare": 6
+     },
+     "omuz": {
+      "xAralik": 18.8,
+      "yAralik": 15.9,
+      "enUzak": 22.7,
+      "enBuyukKareAdimi": 4.6,
+      "adimKare": 6
+     },
+     "el": {
+      "xAralik": 12.7,
+      "yAralik": 0.4,
+      "enUzak": 11.4,
+      "enBuyukKareAdimi": 2.6,
+      "adimKare": 6
+     },
+     "kulakL": {
+      "xAralik": 78.4,
+      "yAralik": 13.9,
+      "enUzak": 78.8,
+      "enBuyukKareAdimi": 11.2,
+      "adimKare": 6
+     },
+     "ponpon": {
+      "xAralik": 71.8,
+      "yAralik": 38.7,
+      "enUzak": 73,
+      "enBuyukKareAdimi": 11.4,
+      "adimKare": 6
+     }
+    },
+    "enUzak": 78.8
+   }
+  },
+  "hedef": {
+   "idle: torso breath (neck point y range) 12-20 px (= +-6..10)": [
+    12.7,
+    true
+   ],
+   "idle: ear and arm swing visible (ear tip and hand move >= 8 px)": [
+    [
+     38.1,
+     26.1
+    ],
+    true
+   ],
+   "reactions: >= 60 design px of motion toward the board (largest point reach)": [
+    [
+     "react_small 64.1",
+     "react_big 99.8",
+     "slash 158.5",
+     "bonus 101.2",
+     "multiplier 74.6"
+    ],
+    true
+   ],
+   "no single-frame jump: at 30 fps no point (reach >= 15 px) moves more than 55 % of its reach in one frame: the action spreads over 2+ frames at 30 fps (4+ at 60)": [
+    [
+     "idle 16%",
+     "react_small 42%",
+     "react_big 34%",
+     "slash 44%",
+     "bonus 33%",
+     "multiplier 47%",
+     "spin 36%",
+     "anticipate 34%",
+     "sad 20%"
+    ],
+    true
+   ]
+  }
+ },
+ "piksel": {
+  "tarih": "2026-12-02T05:54:21.383Z",
+  "bolge": [
+   830,
+   0,
+   1280,
+   640
+  ],
+  "aralik": {
+   "idle": 600,
+   "react_small": 140,
+   "react_big": 280,
+   "slash": 140
+  },
+  "sonuc": {
+   "idle": {
+    "ortFark": 19.09,
+    "enAzFark": 11.26,
+    "degisenPikselYuzde": 35.4,
+    "enAzDegisenYuzde": 21.4
+   },
+   "react_small": {
+    "ortFark": 25.24,
+    "enAzFark": 15.99,
+    "degisenPikselYuzde": 41.9,
+    "enAzDegisenYuzde": 28.6
+   },
+   "react_big": {
+    "ortFark": 22.6,
+    "enAzFark": 11.78,
+    "degisenPikselYuzde": 37.9,
+    "enAzDegisenYuzde": 22.7
+   },
+   "slash": {
+    "ortFark": 25.47,
+    "enAzFark": 19.31,
+    "degisenPikselYuzde": 42.4,
+    "enAzDegisenYuzde": 33.5
+   }
+  }
+ },
+ "ortme": {
+  "tarih": "2026-12-02T06:01:40.334Z",
+  "gizlenenPay": 12.8,
+  "hucre": "symbol face = centre 84 % of the cell; covered = pixels changing > 24 when the puppet is hidden",
+  "dinlenmeEnCokYuzde": 1.5,
+  "slashKareYuzde": [
+   0.9,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2.9,
+   9.9,
+   19,
+   32.7,
+   49.3,
+   59.5,
+   58.6,
+   59.6,
+   59.3,
+   55,
+   49.2,
+   44.5,
+   42.1,
+   40.6,
+   37.2,
+   29.4,
+   20.7,
+   9.5,
+   5,
+   2.2,
+   1.6,
+   1.6,
+   1.6,
+   1.6,
+   1.6,
+   1.6,
+   1.6,
+   1.6,
+   1.5
+  ],
+  "slashOrtuluMs": 433,
+  "hedef": {
+   "rest: no symbol face more than 10 % covered": true,
+   "slash: a symbol face more than 25 % covered for at most 500 ms": true
+  }
+ }
+}

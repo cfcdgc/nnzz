@@ -1,0 +1,609 @@
+{
+ "birim": "design px; one cell = 74 x 74; x,y = part centre relative to the cell centre; texScale 2.4",
+ "atlas": "sym",
+ "semboller": {
+  "heart": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "heart",
+   "statikSize": [
+    62.6,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.496,
+   "parts": [
+    {
+     "name": "l",
+     "tex": "heart_l",
+     "atlas": "sym",
+     "size": [
+      33.7,
+      47.0
+     ],
+     "x": -15.5,
+     "y": 6.0,
+     "z": 2,
+     "pivot": [
+      0.95,
+      0.9
+     ],
+     "note": "cracks away to the left, rotates about the bottom tip"
+    },
+    {
+     "name": "r",
+     "tex": "heart_r",
+     "atlas": "sym",
+     "size": [
+      33.2,
+      47.0
+     ],
+     "x": 15.7,
+     "y": 6.0,
+     "z": 2,
+     "pivot": [
+      0.05,
+      0.9
+     ],
+     "note": "cracks away to the right"
+    },
+    {
+     "name": "cap",
+     "tex": "heart_cap",
+     "atlas": "sym",
+     "size": [
+      40.6,
+      28.1
+     ],
+     "x": 0.1,
+     "y": -15.4,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "pops up when the heart splits, falls back"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "mask": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "mask",
+   "statikSize": [
+    65.1,
+    62.0
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.559,
+   "parts": [
+    {
+     "name": "jaw",
+     "tex": "mask_jaw",
+     "atlas": "sym",
+     "size": [
+      47.0,
+      25.0
+     ],
+     "x": 0.0,
+     "y": 19.8,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.1
+     ],
+     "note": "chatters: drops 6-10 px and snaps back (behind the mask)"
+    },
+    {
+     "name": "top",
+     "tex": "mask_top",
+     "atlas": "sym",
+     "size": [
+      57.4,
+      46.6
+     ],
+     "x": 0.0,
+     "y": -9.1,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "body"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "skull": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "skull",
+   "statikSize": [
+    61.6,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.567,
+   "parts": [
+    {
+     "name": "jaw",
+     "tex": "skull_jaw",
+     "atlas": "sym",
+     "size": [
+      47.5,
+      24.6
+     ],
+     "x": 0.0,
+     "y": 20.0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.1
+     ],
+     "note": "laughs: jaw drops and clacks 3 times"
+    },
+    {
+     "name": "top",
+     "tex": "skull_top",
+     "atlas": "sym",
+     "size": [
+      48.9,
+      46.5
+     ],
+     "x": 0.0,
+     "y": -9.1,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "body"
+    },
+    {
+     "name": "eyes",
+     "tex": "skull_eyes",
+     "atlas": "sym",
+     "size": [
+      39.2,
+      16.7
+     ],
+     "x": 0.2,
+     "y": -6.8,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "red eye glow: fades in and flares on the win, additive feel"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "plume": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "plume",
+   "statikSize": [
+    65.1,
+    60.4
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.48,
+   "parts": [
+    {
+     "name": "back",
+     "tex": "plume_back",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      51.8
+     ],
+     "x": 0.0,
+     "y": -2.9,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "note": "fans out: scaleX 1 -> 1.25 with a whip"
+    },
+    {
+     "name": "front",
+     "tex": "plume_front",
+     "atlas": "sym",
+     "size": [
+      51.2,
+      55.1
+     ],
+     "x": 0.0,
+     "y": 1.2,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "note": "sways about the gold band"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "cacao": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "cacao",
+   "statikSize": [
+    59.8,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.536,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "cacao_body",
+     "atlas": "sym",
+     "size": [
+      54.8,
+      63.7
+     ],
+     "x": -1.7,
+     "y": 0.5,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "pod with beans"
+    },
+    {
+     "name": "lid",
+     "tex": "cacao_lid",
+     "atlas": "sym",
+     "size": [
+      53.4,
+      62.8
+     ],
+     "x": 2.4,
+     "y": -0.9,
+     "z": 2,
+     "pivot": [
+      0.15,
+      0.85
+     ],
+     "note": "shell lid: rest = closed over the beans; win = pops open (rotate -40 deg) and falls back"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "10": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "10",
+   "statikSize": [
+    63.6,
+    56.0
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.538,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "10",
+     "atlas": "sym",
+     "size": [
+      63.6,
+      56.0
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "J": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "J",
+   "statikSize": [
+    59.2,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.466,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "J",
+     "atlas": "sym",
+     "size": [
+      59.2,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "Q": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "Q",
+   "statikSize": [
+    62.7,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.549,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "Q",
+     "atlas": "sym",
+     "size": [
+      62.7,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "K": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "K",
+   "statikSize": [
+    61.4,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.565,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "K",
+     "atlas": "sym",
+     "size": [
+      61.4,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "A": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "A",
+   "statikSize": [
+    63.6,
+    61.3
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.484,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "A",
+     "atlas": "sym",
+     "size": [
+      63.6,
+      61.3
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "wild": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "wild",
+   "statikSize": [
+    65.1,
+    64.8
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.633,
+   "parts": [
+    {
+     "name": "disc",
+     "tex": "wild_disc",
+     "atlas": "sym",
+     "size": [
+      57.9,
+      57.7
+     ],
+     "x": 0.0,
+     "y": -3.1,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "obsidian disc, turns a little / flashes"
+    },
+    {
+     "name": "jaw",
+     "tex": "wild_jaw",
+     "atlas": "sym",
+     "size": [
+      30.4,
+      22.2
+     ],
+     "x": 0.0,
+     "y": 11.7,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.15
+     ],
+     "note": "roar: jaw drops wide"
+    },
+    {
+     "name": "head",
+     "tex": "wild_head",
+     "atlas": "sym",
+     "size": [
+      42.3,
+      33.0
+     ],
+     "x": 0.0,
+     "y": -8.1,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.7
+     ],
+     "note": "roar: head lifts back"
+    },
+    {
+     "name": "ribbon",
+     "tex": "wild_ribbon",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      29.4
+     ],
+     "x": 0.0,
+     "y": 17.2,
+     "z": 4,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "WILD ribbon, stays readable"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "bonus": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "bonus",
+   "statikSize": [
+    63.9,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.626,
+   "parts": [
+    {
+     "name": "rays",
+     "tex": "bonus_rays",
+     "atlas": "sym",
+     "size": [
+      51.4,
+      51.2
+     ],
+     "x": 0.0,
+     "y": -3.0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "ray ring spins slowly, fast on land/win"
+    },
+    {
+     "name": "stone",
+     "tex": "bonus_stone",
+     "atlas": "sym",
+     "size": [
+      32.4,
+      31.6
+     ],
+     "x": 0.0,
+     "y": -3.0,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "sun stone face, pulses"
+    },
+    {
+     "name": "ribbon",
+     "tex": "bonus_ribbon",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      25.9
+     ],
+     "x": 0.0,
+     "y": 15.7,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "BONUS ribbon, stays readable"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  }
+ },
+ "spark": {
+  "tex": "spark",
+  "size": [
+   40,
+   40
+  ],
+  "blend": "add"
+ }
+}

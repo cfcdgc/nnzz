@@ -1,0 +1,634 @@
+{
+ "meta": {
+  "note": "Medusa Statuary (AW31) game sound pack. A marble temple terrace at golden dusk; the board is a marble statue plinth. Paying symbols turn to stone statues on small plinths whose multipliers climb. Medusa (snake hair, sly smile) watches from the right. UI sounds come from the AW kit (ui_*). Tools: kits/ses/araclar.",
+  "pack": "medusa-statuary",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no music, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     300,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "events": {
+  "reel_stop": {
+   "role": "land",
+   "s": 0.7,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "t": [
+    "A heavy wooden chest lid slammed shut, a full solid thump with a short wooden rattle, loud and close.",
+    "A thick stone lid slid shut onto a stone box, a full heavy thump with a short grind, loud and close.",
+    "A heavy oak door bumped shut with a full round thud, loud and close.",
+    "A sandbag dropped onto a wooden stage, a full heavy thump, loud and close.",
+    "A big clay pot set down hard on a wooden table, a full round thud with a short rattle, loud and close."
+   ]
+  },
+  "respin_go": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A stone slab slid quickly across a stone floor, loud and close: a short gritty scrape.",
+    "A heavy marble lid pushed sideways a short way, loud and close: a quick grinding scrape.",
+    "Gravel swept quickly across a stone step with a broom, loud and close: a short gritty swish."
+   ]
+  },
+  "eye_land_a": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "send": 0.3,
+   "t": [
+    "A heavy bronze medallion dropped onto a marble table, loud and close: a firm knock with a short ringing hum.",
+    "A carved stone amulet slapped down on a stone altar, loud and close: a solid knock and a short glassy shimmer.",
+    "A thick bronze disc dropped flat onto a wooden chest, loud and close: a full knock and a short bright ring."
+   ]
+  },
+  "eye_land_b": {
+   "role": "land",
+   "s": 0.7,
+   "p": 2,
+   "n": 0,
+   "t": [],
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.34,
+   "alias": {
+    "of": "eye_land_a",
+    "semis": 3
+   }
+  },
+  "eye_land_c": {
+   "role": "land",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.38,
+   "t": [
+    "A large bronze bell struck once with a wooden mallet, a firm warm ring, close and clear.",
+    "A heavy bronze medallion slammed onto a wooden altar with a warm gong-like ring after it, close and clear.",
+    "A big brass bowl struck with a padded mallet, a full warm ring, close and clear."
+   ]
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 3,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "cap": 1,
+   "db": -17,
+   "t": [
+    "A tense steady rattle of many small snakes hissing together with a held eerie string tremolo underneath, constant and even."
+   ]
+  },
+  "line_win": {
+   "role": "win",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "body": 0.3,
+   "t": [
+    "A marble block struck with a wooden mallet followed by a bright harp pluck, close and clear.",
+    "Two bright lyre notes plucked over a firm stone knock, close and clear.",
+    "A stone bowl tapped with a wooden stick with a short warm chime ringing, close and clear.",
+    "A short bright marimba run of three notes over a stony knock, close and clear."
+   ]
+  },
+  "petrify": {
+   "role": "multiplier",
+   "s": 0.9,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.35,
+   "t": [
+    "A heavy stone block sliding into place on a stone floor with a firm thud and a short gritty grind, close and clear.",
+    "A heavy sandbag dropped onto a stone floor, a full thud with a gritty crunch of sand, loud and close.",
+    "A large clay pot set down hard on a wooden table, a full round thud and a short gritty scrape, loud and close.",
+    "A heavy stone lid dragged shut on a stone box, a full grind ending in a firm thud, loud and close."
+   ]
+  },
+  "plinth_up": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0.35,
+   "series": {
+    "step": 1,
+    "max": 9,
+    "reset": 1.2
+   },
+   "t": [
+    "A stone block slid up a stone ramp ending in a bright crystal ping, close and clear.",
+    "A heavy stone tapped twice with a hammer then a rising glass chime, close and clear.",
+    "A stone slab pushed up a short stone ramp with a low scrape, ending in a soft bright bell ping, close and clear."
+   ]
+  },
+  "mult_show": {
+   "role": "multiplier",
+   "s": 0.7,
+   "p": 2,
+   "n": 0,
+   "t": [],
+   "cap": 2,
+   "alias": {
+    "of": "plinth_up",
+    "semis": 5
+   }
+  },
+  "crumble": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A pile of clay bricks collapsing onto a wooden floor, a full long rumble and tumble, close and clear.",
+    "A clay statue falling over and breaking on a wooden floor, a firm thud with chunky pieces, close and clear.",
+    "A sack of rubble dropped onto a wooden floor, a full gritty thud, close and clear."
+   ]
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "peaky": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "t": [
+    "A single small marble set down on a stone table, close-up: one firm click.",
+    "A small stone game piece placed down on a stone board, close-up: one firm click.",
+    "A small pebble dropped into a stone bowl, close-up: one firm click with a short rattle."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "cap": 1,
+   "db": -17,
+   "t": [
+    "A steady stream of dry rice poured onto a wooden tray: a continuous even dense rattle, the same level from start to end."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36,
+   "t": [
+    "A heavy stone lid set down on a stone urn full of gems, loud and close: a firm stony thud and a short rattle.",
+    "A marble block slammed down onto a wooden floor with a warm chime ringing after it, loud and close.",
+    "A handful of gems dumped into a stone urn ending with one firm knock, loud and close."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 1,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A short cheerful pluck of a lyre and a bright glass chime, close and clear.",
+    "Two bright harp notes and a sparkle, close and clear.",
+    "A short bright pan flute trill of three notes, close and clear."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.45,
+   "t": [
+    "A warm rising lyre run with a stone knock and a soft chime chord, close and clear.",
+    "A short cheerful harp glissando ending in a bright chime chord, close and clear.",
+    "A playful pan flute flourish over a frame drum hit and a sparkle, close and clear."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.6,
+   "t": [
+    "A triumphant harp glissando with brass stab and bright chimes, close and clear.",
+    "A short heroic lyre and horn flourish with a frame drum roll, close and clear.",
+    "A bright rising harp run ending in a big chime chord and a cymbal swell, close and clear."
+   ]
+  },
+  "sym_helmet": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A bronze war helmet set down on a wooden table with a full warm clunk and a short ring, close and clear.",
+    "A bronze shield struck once with a wooden club, a full warm bong, close and clear.",
+    "A heavy bronze pot lid dropped onto a wooden table, a full warm clang that settles, close and clear."
+   ]
+  },
+  "sym_lyre": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "tonal": true,
+   "t": [
+    "A quick bright strum across all the strings of a lyre, close and clear.",
+    "A short rising arpeggio plucked on a lyre, close and clear.",
+    "A lyre strummed once and its strings ringing for half a second, close and clear."
+   ]
+  },
+  "sym_mirror": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A wine glass struck with a spoon once, a bright sustained ring, close and clear.",
+    "A small brass bell rung once, a bright clear ring, close and clear.",
+    "A crystal bowl tapped with a felt mallet, a bright sustained ring, close and clear."
+   ]
+  },
+  "sym_grapes": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A ripe watermelon slapped with an open hand, a juicy round thump, close and clear.",
+    "A ripe tomato squashed in a fist over a wooden bowl, a wet juicy squelch with a thump, close and clear.",
+    "A wet sponge slapped onto a wooden table, a juicy thump with a splash, close and clear."
+   ]
+  },
+  "sym_wild": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A thick rope whipped hard onto a wooden floor, a fast whoosh ending in a firm thump, close and clear.",
+    "A wooden staff struck hard on a wooden stage floor with a short woody rattle, close and clear.",
+    "A leather bag thrown onto a wooden table, a firm slap and a short rattle of beads inside, close and clear."
+   ]
+  },
+  "hiss": {
+   "role": "voice",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A sly woman humming mm-hmm through closed lips, low, warm and amused, close and clear.",
+    "A smug woman letting out a short amused breathy laugh through her nose, close and clear.",
+    "A playful woman humming a short low teasing tune of three notes, close and clear."
+   ]
+  },
+  "laugh": {
+   "role": "voice",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "group": "voice",
+   "t": [
+    "A sly wicked woman laughing softly through her nose, short and close.",
+    "A smug playful woman chuckle, three short notes, close and clear.",
+    "A dark amused woman laugh with a short snake hiss at the end, close and clear."
+   ]
+  },
+  "gaze": {
+   "role": "multiplier",
+   "s": 1,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A warm magical brass swell rising quickly into a soft gong hit, close and clear.",
+    "A short warm magical whoomp with a low harp glissando, close and clear.",
+    "A quick rising warm organ chord ending with a firm stone knock, close and clear."
+   ]
+  },
+  "glance_sweep": {
+   "role": "big",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A long warm brass swell rising from left to right with a big frame drum hit at the end.",
+    "A sweeping orchestral string rise with a warm gong hit at the end."
+   ]
+  },
+  "mystery_stare": {
+   "role": "voice",
+   "s": 1,
+   "p": 3,
+   "n": 0,
+   "t": [],
+   "group": "voice",
+   "alias": {
+    "of": "hiss",
+    "semis": -3
+   }
+  },
+  "fs_spin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A big wooden rattle swung slowly once, a dense wooden clatter, loud and close.",
+    "A wooden prize wheel given one quick spin, a fast clatter of its pointer, loud and close.",
+    "A big wooden rattle swung once, a fast dense clatter, loud and close."
+   ]
+  },
+  "counter_reset": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "Three bright harp notes rising quickly over a stony knock, close and clear.",
+    "A short bright chime chord and a stone tap, close and clear.",
+    "Three warm marimba notes rising quickly over a stony knock, close and clear."
+   ]
+  },
+  "floor_up": {
+   "role": "big",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A heavy stone pillar rising from the ground with a grinding rumble and a bright brass chord on top.",
+    "A grand bronze gong and rising harp glissando with stones grinding underneath."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "Three heavy stone knocks then a warm bronze gong and a rising brass chord.",
+    "A big stone door grinding open with a bright brass chord and a snake hiss.",
+    "A big wooden door grinding open with a full warm brass chord."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.5
+   ],
+   "t": [
+    "A mythic orchestral sting with warm brass, a harp glissando and a big frame drum hit.",
+    "A grand bronze gong with a rising wordless choir swell and bright chimes."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2,
+    0.55
+   ],
+   "t": [
+    "A warm triumphant brass chord with a harp glissando settling down.",
+    "A short heroic orchestral ending with a frame drum hit and bright chimes."
+   ]
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2,
+    0.55
+   ],
+   "t": [
+    "A big stone slab slammed down with a bright brass chord and a sparkle.",
+    "A bronze gong hit with a warm low brass chord, no words."
+   ]
+  },
+  "total_card": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A triumphant brass and harp chord with a stone slam and sparkling chimes.",
+    "A short grand orchestral cadence with a bronze gong and shimmering chimes."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.5
+   ],
+   "t": [
+    "A playful triumphant orchestral sting with lyre, brass and chimes, a sly woman chuckle at the end, no words.",
+    "A short heroic brass fanfare with a harp glissando and sparkling chimes."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.5
+   ],
+   "t": [
+    "A bigger heroic brass fanfare with a frame drum roll, harp runs and bright chimes.",
+    "A grand orchestral fanfare with a wordless choir swell and bright chimes."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.45
+   ],
+   "t": [
+    "An epic mythic fanfare with full brass, war drums, a wordless choir and shimmering chimes.",
+    "A huge triumphant orchestral climax with brass, timpani, harp glissando and bright chimes."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    4,
+    0.4
+   ],
+   "t": [
+    "A colossal mythic orchestral finale with full brass, timpani rolls, a wordless choir and a bronze gong.",
+    "A massive triumphant fanfare with war drums, brass, harp glissando and a big cymbal crash."
+   ]
+  },
+  "ambience": {
+   "role": "ambience",
+   "s": 12,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "t": [
+    "A calm warm evening by the sea: steady gentle waves lapping on stone and a light breeze, an even constant level with no gusts and no sudden sounds."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental mythic Greek fantasy theme at 92 BPM in a minor key, 4/4: plucked lyre and harp ostinato, a sly low woodwind melody, soft frame drum on the beat, light shimmering chimes. Sly, dangerous and playful golden-dusk mood, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 36000,
+   "bpm": 92,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Instrumental fast mythic Greek adventure at 124 BPM in a minor key, 4/4: driving staccato strings, frame drums and taiko on every beat, a bold brass melody, fast lyre runs and bright chimes. Exciting and dangerous, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 124,
+   "beats": 4,
+   "maxLoop": 28
+  },
+  "hidden": {
+   "alias": "bonus"
+  }
+ }
+}

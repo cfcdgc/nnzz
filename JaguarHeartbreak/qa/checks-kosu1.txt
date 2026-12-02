@@ -1,0 +1,69 @@
+ok   acilis: ready on the mock RGS: playable, the brand of game/ui is loaded
+ok   acilis: balance and bet come from the RGS
+ok   acilis: one WebGL canvas under the shell; no missing texture
+ok   acilis: the composition (board + mascot) lies inside the free area the shell reports
+ok   acilis: the board is large: it takes at least 30 % of the window
+FAIL acilis: a full pyramid of symbol actors (5-6-7-7-6-5 = 36)  {"got":[[5,6,7,7,6,5],"piramit",{"duz":false,"blok":0}],"expected":[[5,6,7,7,6,5],"piramit",{"duz":false,"blok":4}]}
+ok   acilis: the Sun Disk: five rings, dark at rest
+ok   acilis: idle life: every symbol loops its idle clip, the jaguar is in its idle state
+ok   acilis: Sun Disk rings turn slowly (each ring moved 0.005-0.5 rad in 0.5 s, alternating directions)
+ok   acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded
+ok   acilis: shell told the stage its speed and layout
+ok   acilis: no warnings from the shell (brand mix, restricted words)
+ok   acilis: no page error
+ok   kurallar: rules: the page opens from the shell
+ok   kurallar: rules: 6 sections; every picture loads (18 img, 0 background pictures)
+FAIL kurallar: rules: pay unit + rounding, Obsidian Strike respins until it wins, Night 300× floor, Mystery 25/33/34/8 %, ways counts, disk top  {"got":["until it wins"],"expected":[]}
+FAIL kurallar: rules: the pay table shows amounts for the bet (0 cells)  []
+ok   kurallar: no page error
+ok   tur: losing spin: one play request, no end-round, balance = start - bet
+ok   tur: losing spin: hooks in order
+ok   tur: winning spin: hooks in order, the round total reaches the shell
+ok   tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount
+ok   tur: the board shows the book's board
+ok   tur: hearts fly to the Sun Disk: one heart per winning symbol, the disk shows the book's rings and multiplier
+ok   tur: the board shows the book's board (heart win)
+ok   tur: base game: the disk goes dark again on the next spin
+ok   tur: no page error
+ok   tur: sub-cent win shown with every decimal the RGS pays ($0.025)
+ok   tur: sub-cent balance shown in 2 decimals, cut ($999.92, RGS 999.925)
+ok   tur: no page error
+ok   bonus: bonus trigger: the shell's bonus card opens and waits for the player
+ok   bonus: bonus card: name and spins from the engine
+ok   bonus: bonus runs in the bonus look (stage flag set after the transition)
+ok   bonus: bar is in bonus mode during the free spins
+ok   bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final
+ok   bonus: bonus total card got the bonus win; the round total is the book's
+FAIL bonus: two transitions (in and out); the stage is back in the base look  {"got":[2,null,null],"expected":[2,false,null]}
+ok   bonus: balance after the bonus = RGS
+ok   bonus: no page error
+ok   bonus: retrigger: the shell is told the added spins
+ok   bonus: no page error
+ok   strike: Obsidian Strike: the disk is lit to ×10 before the reels stop
+ok   strike: Obsidian Strike: played in mode "strike", reel 1 all WILD on the board, the round pays the book
+ok   strike: no page error
+ok   serpent: Feathered Serpent: the bonus look (stage flag)
+ok   serpent: Feathered Serpent: one strike per serpent event (8, 10 cells), never on screen while a win is shown, gone at the end
+ok   serpent: Feathered Serpent: one bonus, the round total is the book's, back to the base look
+ok   serpent: no page error
+ok   gece: Night of the Jaguar: the flat pyramid (7 rows on every reel, blocks sunk)
+ok   gece: Night of the Jaguar: the board has 7 rows on every reel
+ok   gece: Night of the Jaguar: the 300x floor is played on stage (nightFloor, +74.6x), the round total is the book's (300x)
+FAIL gece: after the Night: the stepped pyramid again  {"got":[false,"piramit",{"duz":false,"blok":0}],"expected":[false,"piramit",{"duz":false,"blok":4}]}
+ok   gece: no page error
+ok   mystery: Mystery empty outcome: played in mode "mystery", no Mystery card, no bonus
+ok   mystery: Mystery empty outcome: the board shows the book's 2 BONUS and two of them slowed the remaining reels
+ok   mystery: Mystery → Fifth Sun: the shell's bonus card opens (no Mystery card before it)
+ok   mystery: Mystery → Fifth Sun: 3 BONUS on the board, the card says Fifth Sun, no Mystery card
+ok   mystery: Mystery → Fifth Sun: the round ends with the book's total
+ok   mystery: Mystery can give the hidden bonus: Night of the Jaguar plays from the Mystery
+ok   mystery: Mystery → Night: 5 BONUS on the opening spin, the round ends with the book's total, no Mystery card
+ok   mystery: no page error
+ok   alim: feature menu: the game's cards with prices = bet x cost
+ok   alim: feature menu: the hidden bonus is not for sale
+ok   alim: confirmation before anything is bought
+ok   alim: bought bonus: one play in mode "bonus" at the base bet, played on the stage
+ok   alim: bought bonus: balance = 1000 - 100 + payout
+ok   alim: no page error
+
+65 checks, 5 failed (88 s)  C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\checks\checks-kismi.json

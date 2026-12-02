@@ -1,0 +1,19 @@
+{
+ "ortam": "headless Edge (kits/tools/cdp.js), CDP_FLAGS=\"varsayilan (--disable-gpu, yazilim cizim)\"",
+ "boyut": "1280x720",
+ "bosta": {
+  "kare": 425,
+  "ort": 17.04,
+  "fps": 58.7,
+  "p95": 18.1,
+  "enKotu": 88.4
+ },
+ "buyukKazanc": {
+  "id": 81,
+  "kare": 600,
+  "ort": 16.69,
+  "fps": 59.9,
+  "p95": 18.2,
+  "enKotu": 29.5
+ }
+}

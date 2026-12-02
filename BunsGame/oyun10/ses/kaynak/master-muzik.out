@@ -1,0 +1,5 @@
+music_base           loop  28.26 s  loud  -18.8  tp  -2.21  12 bars of 4/4 at 101.9 BPM (28.3 s), start 0.04 s, similarity 0.767 (best 0.768); 2.8 dB under the goal (peak bound)
+music_bonus          loop  25.58 s  loud  -19.4  tp  -2.28  14 bars of 4/4 at 131.3 BPM (25.6 s), start 0.02 s, similarity 0.864 (best 0.864); 2.8 dB under the goal (peak bound)
+manifest: 39 events (38 with files or alias), 204 files, 2 music tracks
+no file yet: sym_pistol
+takes short: spin_start 3/4, reel_stop 4/9, anticipation_end 3/4, land_letter 5/7, land_clam 3/4, land_pistol 3/5, land_cash 2/6, dice_land 4/7, card_flip 3/6, mult_stamp 3/5, win_big 2/5, count_tick 3/6, count_end 4/6, sym_clam 2/6, sym_cash 1/6, retrigger 2/3, bonus_card 2/3

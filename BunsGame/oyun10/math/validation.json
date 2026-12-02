@@ -1,0 +1,310 @@
+{
+  "checkedAt": "2026-12-02T02:52:54.705Z",
+  "fullVerification": true,
+  "engineSha256": "97a8ea66c00bcb8fcff2babad7757a67e84249dc54dad5b3510f233787b4d9d9",
+  "targetRtp": 96.69,
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 386054,
+      "engineSamples": 27110,
+      "tailSearchSamples": 6400,
+      "honesty": {
+        "spinsWithAnAceByRule": 0.9299999999999999,
+        "spinsWithAnAce": 0.930186362,
+        "acesX10OrMoreByRule": 0.01606425702811245,
+        "acesX10OrMore": 0.015923516,
+        "aceShareByReel2to6": [
+          0.200049147,
+          0.198625019,
+          0.200608917,
+          0.199774251,
+          0.200942664
+        ]
+      },
+      "baseStd": 6.7817944811191975,
+      "mysteryTop": null,
+      "rtp": 96.689999,
+      "hitPct": 49.129847047,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 2174,
+      "maxWinOneIn": 5775135,
+      "pAtLeast5000x": 1.73156e-7,
+      "bonuses": {
+        "river": {
+          "meanX": 29.5807,
+          "oneIn": 420.07
+        },
+        "arms": {
+          "meanX": 140.4646,
+          "oneIn": 4700.2
+        },
+        "stacked": {
+          "meanX": 698.2802,
+          "oneIn": 100020.28
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 99.739672794,
+          "expectedPct": 99.7396727943573
+        },
+        {
+          "key": "river",
+          "pct": 0.238051723,
+          "expectedPct": 0.23805172311055317
+        },
+        {
+          "key": "arms",
+          "pct": 0.021275685,
+          "expectedPct": 0.021275685291022983
+        },
+        {
+          "key": "stacked",
+          "pct": 0.000999797,
+          "expectedPct": 0.0009997972411195009
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "river": 10000000,
+        "maxWin": 10003784,
+        "arms": 20000000,
+        "stacked": 30000000
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 385967,
+      "engineSamples": 27012,
+      "tailSearchSamples": 6400,
+      "honesty": {
+        "spinsWithAnAceByRule": 0.9299999999999999,
+        "spinsWithAnAce": 0.929839062,
+        "acesX10OrMoreByRule": 0.01606425702811245,
+        "acesX10OrMore": 0.016083615,
+        "aceShareByReel2to6": [
+          0.20050917,
+          0.201105997,
+          0.199030048,
+          0.200292886,
+          0.199061897
+        ]
+      },
+      "baseStd": null,
+      "mysteryTop": null,
+      "rtp": 96.689994,
+      "hitPct": 50.450267028,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 2161,
+      "maxWinOneIn": 559863,
+      "pAtLeast5000x": 0.00000178615,
+      "bonuses": {
+        "river": {
+          "meanX": 30.4186,
+          "oneIn": 43.25
+        },
+        "arms": {
+          "meanX": 143.6923,
+          "oneIn": 481.19
+        },
+        "stacked": {
+          "meanX": 708.4736,
+          "oneIn": 10535.56
+        }
+      },
+      "strata": [
+        {
+          "key": "none",
+          "pct": 97.470720703,
+          "expectedPct": 97.47072070721904
+        },
+        {
+          "key": "river",
+          "pct": 2.311970094,
+          "expectedPct": 2.311970090260751
+        },
+        {
+          "key": "arms",
+          "pct": 0.207817537,
+          "expectedPct": 0.20781753620321358
+        },
+        {
+          "key": "stacked",
+          "pct": 0.009491663,
+          "expectedPct": 0.009491666316973698
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "river": 10000000,
+        "maxWin": 10004154,
+        "arms": 20000000,
+        "stacked": 30000000
+      },
+      "errors": []
+    },
+    "aceup": {
+      "passed": true,
+      "books": 142810,
+      "engineSamples": 23133,
+      "tailSearchSamples": 4000,
+      "honesty": null,
+      "baseStd": null,
+      "mysteryTop": null,
+      "rtp": 96.689999,
+      "hitPct": 100,
+      "minWin": 20,
+      "maxWin": 5000,
+      "maxWinRounds": 992,
+      "maxWinOneIn": 4687,
+      "pAtLeast5000x": 0.000213338008,
+      "bonuses": {},
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "maxWin": 5033
+      },
+      "errors": []
+    },
+    "river": {
+      "passed": true,
+      "books": 108480,
+      "engineSamples": 28680,
+      "tailSearchSamples": 800,
+      "honesty": null,
+      "baseStd": null,
+      "mysteryTop": null,
+      "rtp": 96.690004,
+      "hitPct": 99.865372143,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 63,
+      "maxWinOneIn": 62137,
+      "pAtLeast5000x": 0.000016093429,
+      "bonuses": {
+        "river": {
+          "meanX": 30.2287,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "river": 1,
+        "loss": 1397,
+        "maxWin": 124095
+      },
+      "errors": []
+    },
+    "arms": {
+      "passed": true,
+      "books": 54436,
+      "engineSamples": 4571,
+      "tailSearchSamples": 800,
+      "honesty": null,
+      "baseStd": null,
+      "mysteryTop": null,
+      "rtp": 96.689996,
+      "hitPct": 100,
+      "minWin": 6.3,
+      "maxWin": 5000,
+      "maxWinRounds": 205,
+      "maxWinOneIn": 8366,
+      "pAtLeast5000x": 0.000119524007,
+      "bonuses": {
+        "arms": {
+          "meanX": 139.5139,
+          "oneIn": 1
+        }
+      },
+      "strata": [
+        {
+          "key": "buy",
+          "pct": 100,
+          "expectedPct": 100
+        }
+      ],
+      "examples": {
+        "arms": 1,
+        "maxWin": 491
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 87755,
+      "engineSamples": 13208,
+      "tailSearchSamples": 2400,
+      "honesty": null,
+      "baseStd": null,
+      "mysteryTop": {
+        "belowPricePct": 0,
+        "minX": 258,
+        "p10X": 331.6
+      },
+      "rtp": 96.689862,
+      "hitPct": 99.953882504,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinRounds": 2119,
+      "maxWinOneIn": 653,
+      "pAtLeast5000x": 0.001531210514,
+      "bonuses": {
+        "river": {
+          "meanX": 29.7077,
+          "oneIn": 1.99
+        },
+        "arms": {
+          "meanX": 141.2259,
+          "oneIn": 2.85
+        },
+        "stacked": {
+          "meanX": 694.8812,
+          "oneIn": 6.66
+        }
+      },
+      "strata": [
+        {
+          "key": "river",
+          "pct": 50.000002004,
+          "expectedPct": 50
+        },
+        {
+          "key": "arms",
+          "pct": 35.000001915,
+          "expectedPct": 35
+        },
+        {
+          "key": "stacked",
+          "pct": 14.999996079,
+          "expectedPct": 15
+        }
+      ],
+      "examples": {
+        "river": 1,
+        "loss": 877,
+        "maxWin": 33121,
+        "arms": 10000000,
+        "stacked": 20000000
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

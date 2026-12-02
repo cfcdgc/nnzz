@@ -1,0 +1,31 @@
+SES DENETIMI  ses: KIRMIZI   olay 40, dosya 182, kirmizi 9, sari 19, mp3 1910 KB, webm 1571 KB
+  [KIRMIZI] petrify: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] plinth_up: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] count_loop / count_loop.webm: seviye -29.2 dB, rol hedefi -17 (-12.2 dB)
+  [KIRMIZI] count_loop / count_loop.mp3: seviye -29.3 dB, rol hedefi -17 (-12.3 dB)
+  [KIRMIZI] fs_spin: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] ambience / ambience.webm: döngü dikişi bozuk: seviye basamağı dB 9.7 (eşik 7.6)
+  [KIRMIZI] ambience / ambience.webm: döngü dikişi bozuk: spektral fark 5.0 (eşik 2.5)
+  [KIRMIZI] ambience / ambience.mp3: döngü dikişi bozuk: seviye basamağı dB 9.7 (eşik 7.9)
+  [KIRMIZI] ambience / ambience.mp3: döngü dikişi bozuk: spektral fark 5.0 (eşik 2.5)
+  [SARI   ] reel_stop: çekim süreleri çok farklı: 0.15 - 0.56 sn (aynı olay gibi durmayabilir)
+  [SARI   ] reel_stop: çekimlerin vuruş sayısı farklı: 1/3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] eye_land_a / eye_land_a_3.webm: seviye -19.1 dB, rol hedefi -15 (-4.1 dB)
+  [SARI   ] eye_land_a: çekim süreleri çok farklı: 0.15 - 0.64 sn (aynı olay gibi durmayabilir)
+  [SARI   ] eye_land_a: çekimler arası seviye farkı 4.1 dB
+  [SARI   ] anticipation / anticipation.webm: seviye -21.2 dB, rol hedefi -17 (-4.2 dB)
+  [SARI   ] petrify: çekim süreleri çok farklı: 0.18 - 0.63 sn (aynı olay gibi durmayabilir)
+  [SARI   ] crumble: çekimlerin vuruş sayısı farklı: 3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] count_tick / count_tick_2.webm: seviye -22.8 dB, rol hedefi -18 (-4.8 dB)
+  [SARI   ] count_tick / count_tick_2.mp3: seviye -23.2 dB, rol hedefi -18 (-5.2 dB)
+  [SARI   ] count_tick / count_tick_3.webm: seviye -22.6 dB, rol hedefi -18 (-4.6 dB)
+  [SARI   ] count_tick / count_tick_3.mp3: seviye -22.7 dB, rol hedefi -18 (-4.7 dB)
+  [SARI   ] count_tick: çekimler arası seviye farkı 4.6 dB
+  [SARI   ] win_small: çekim süreleri çok farklı: 0.25 - 0.89 sn (aynı olay gibi durmayabilir)
+  [SARI   ] sym_helmet: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_helmet: çekim süreleri çok farklı: 0.20 - 0.78 sn (aynı olay gibi durmayabilir)
+  [SARI   ] sym_grapes: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_wild: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] fs_spin / fs_spin.webm: seviye -20.6 dB, rol hedefi -16 (-4.6 dB)
+  rapor: game/assets/ses\denetim\ses-denetim.md  kontrol sayfasi: game/assets/ses\denetim\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.

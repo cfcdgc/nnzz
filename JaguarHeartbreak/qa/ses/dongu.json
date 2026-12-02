@@ -1,0 +1,132 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and >4 kHz share > 0.20",
+ "kirmizi": 0,
+ "donguler": {
+  "spin_start / spin_start.mp3": {
+   "sn": 0.38,
+   "duzluk": 0.032,
+   "duzluk_p90": 0.066,
+   "ust4k": 0.038,
+   "merkez_hz": 739,
+   "rms_db": -18.7,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_2.mp3": {
+   "sn": 0.28,
+   "duzluk": 0.01,
+   "duzluk_p90": 0.082,
+   "ust4k": 0.004,
+   "merkez_hz": 834,
+   "rms_db": -20.0,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_3.mp3": {
+   "sn": 0.4,
+   "duzluk": 0.12,
+   "duzluk_p90": 0.446,
+   "ust4k": 0.027,
+   "merkez_hz": 375,
+   "rms_db": -18.7,
+   "kirmizi": false
+  },
+  "reel_spin / reel_spin.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.175,
+   "duzluk_p90": 0.253,
+   "ust4k": 0.234,
+   "merkez_hz": 3500,
+   "rms_db": -23.3,
+   "kirmizi": false
+  },
+  "reel_spin / reel_spin_2.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.278,
+   "duzluk_p90": 0.35,
+   "ust4k": 0.453,
+   "merkez_hz": 4441,
+   "rms_db": -24.3,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop.mp3": {
+   "sn": 0.33,
+   "duzluk": 0.012,
+   "duzluk_p90": 0.032,
+   "ust4k": 0.007,
+   "merkez_hz": 283,
+   "rms_db": -20.5,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_2.mp3": {
+   "sn": 0.26,
+   "duzluk": 0.002,
+   "duzluk_p90": 0.002,
+   "ust4k": 0.001,
+   "merkez_hz": 840,
+   "rms_db": -21.7,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_3.mp3": {
+   "sn": 0.4,
+   "duzluk": 0.013,
+   "duzluk_p90": 0.025,
+   "ust4k": 0.001,
+   "merkez_hz": 126,
+   "rms_db": -18.7,
+   "kirmizi": false
+  },
+  "reel_stop / reel_stop_4.mp3": {
+   "sn": 0.4,
+   "duzluk": 0.003,
+   "duzluk_p90": 0.006,
+   "ust4k": 0.0,
+   "merkez_hz": 314,
+   "rms_db": -21.1,
+   "kirmizi": false
+  },
+  "anticipation / anticipation.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.036,
+   "duzluk_p90": 0.099,
+   "ust4k": 0.003,
+   "merkez_hz": 176,
+   "rms_db": -18.5,
+   "kirmizi": false
+  },
+  "anticipation / anticipation_2.mp3": {
+   "sn": 3.11,
+   "duzluk": 0.035,
+   "duzluk_p90": 0.09,
+   "ust4k": 0.0,
+   "merkez_hz": 111,
+   "rms_db": -15.7,
+   "kirmizi": false
+  },
+  "amb_jungle / amb_jungle.mp3": {
+   "sn": 9.5,
+   "duzluk": 0.292,
+   "duzluk_p90": 0.351,
+   "ust4k": 0.073,
+   "merkez_hz": 673,
+   "rms_db": -22.2,
+   "kirmizi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 31.7,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.008,
+   "ust4k": 0.002,
+   "merkez_hz": 225,
+   "rms_db": -13.2,
+   "kirmizi": false
+  },
+  "music:bonus / music_bonus.mp3": {
+   "sn": 24.2,
+   "duzluk": 0.143,
+   "duzluk_p90": 0.301,
+   "ust4k": 0.017,
+   "merkez_hz": 519,
+   "rms_db": -15.6,
+   "kirmizi": false
+  }
+ }
+}

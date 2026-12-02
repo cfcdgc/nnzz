@@ -1,0 +1,7 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+mult_hit.mp3             REJECTED: too peaky: 5.4 dB under the level even after 4 dB of limiting (a spike with no body)
+mult_hit                  0.35  1  -14.5 -13.0  -2.07    0.9   4.4   7.2  body (thump) mixed in: 150-300 Hz 2.6% -> 6.3%; limited 4.0 dB; 1.3 dB under the goal (peak bound)
+mult_hit_2                0.41  2  -13.2 -13.0  -2.58   -7.5  10.9   7.4  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 7.6%
+254 files: mp3 1256 KB, webm 1037 KB; rejected so far 42
+manifest: 52 events (52 with files or alias), 254 files, 3 music tracks
+takes short: mult_hit 2/3

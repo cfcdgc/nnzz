@@ -1,0 +1,5 @@
+[sira] aw27-ses: running
+music_base           loop  31.30 s  loud  -17.4  tp  -2.19  24 bars of 3/4 at 138.0 BPM (31.3 s), start 0.02 s, similarity 0.963 (best 0.963); 1.4 dB under the goal (peak bound)
+music_bonus          loop  30.40 s  loud  -16.0  tp  -2.83  19 bars of 4/4 at 150.0 BPM (30.4 s), start 0.85 s, similarity 0.818 (best 0.844)
+manifest: 43 events (2 with files or alias), 0 files, 2 music tracks
+no file yet: reel_start, reel_stop, bonus_land_1, anticipation, claw_strike, claw_slash, moon_up, moon_mult, win_small, win_mid, win_big, sym_low, sym_bullet, sym_hood, sym_lamb, sym_torch, sym_wolfsbane, sym_wild, count_tick, count_loop, count_end, bigwin_big, bigwin_mega, bigwin_epic, max_win, bonus_trigger, bonus_intro, bonus_outro, bonus_card, total_card, mystery_card, fs_spin, retrigger, bell_toll, howl, growl, chuckle, huff, door_rip, splinter, sign_creak

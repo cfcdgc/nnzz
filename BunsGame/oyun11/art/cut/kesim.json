@@ -1,0 +1,756 @@
+{
+ "son_sembol_a/ring": {
+  "src": [
+   33,
+   13,
+   479,
+   495
+  ],
+  "size": [
+   439,
+   475
+  ],
+  "edge": false
+ },
+ "son_sembol_a/piggy": {
+  "src": [
+   518,
+   39,
+   1025,
+   478
+  ],
+  "size": [
+   502,
+   431
+  ],
+  "edge": false
+ },
+ "son_sembol_a/cheese": {
+  "src": [
+   1052,
+   16,
+   1516,
+   483
+  ],
+  "size": [
+   457,
+   459
+  ],
+  "edge": false
+ },
+ "son_sembol_a/sack": {
+  "src": [
+   13,
+   530,
+   499,
+   1018
+  ],
+  "size": [
+   478,
+   480
+  ],
+  "edge": false
+ },
+ "son_sembol_a/coin": {
+  "src": [
+   543,
+   527,
+   995,
+   1004
+  ],
+  "size": [
+   445,
+   470
+  ],
+  "edge": false
+ },
+ "son_sembol_a/sparkle": {
+  "src": [
+   1074,
+   535,
+   1485,
+   990
+  ],
+  "size": [
+   404,
+   447
+  ],
+  "edge": false
+ },
+ "son_sembol_b/wild_badge": {
+  "src": [
+   11,
+   26,
+   378,
+   398
+  ],
+  "size": [
+   359,
+   365
+  ],
+  "edge": false
+ },
+ "son_sembol_b/crown": {
+  "src": [
+   398,
+   36,
+   756,
+   383
+  ],
+  "size": [
+   351,
+   339
+  ],
+  "edge": false
+ },
+ "son_sembol_b/hole": {
+  "src": [
+   773,
+   22,
+   1142,
+   404
+  ],
+  "size": [
+   362,
+   375
+  ],
+  "edge": false
+ },
+ "son_sembol_b/lid": {
+  "src": [
+   1155,
+   44,
+   1528,
+   390
+  ],
+  "size": [
+   365,
+   338
+  ],
+  "edge": false
+ },
+ "son_sembol_b/eyes": {
+  "src": [
+   43,
+   541,
+   343,
+   668
+  ],
+  "size": [
+   292,
+   119
+  ],
+  "edge": false
+ },
+ "son_sembol_b/splash": {
+  "src": [
+   398,
+   482,
+   747,
+   724
+  ],
+  "size": [
+   342,
+   235
+  ],
+  "edge": false
+ },
+ "son_sembol_b/dust": {
+  "src": [
+   792,
+   466,
+   1116,
+   734
+  ],
+  "size": [
+   316,
+   260
+  ],
+  "edge": false
+ },
+ "son_sembol_b/coin_burst": {
+  "src": [
+   1155,
+   459,
+   1524,
+   721
+  ],
+  "size": [
+   361,
+   254
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/cape": {
+  "src": [
+   14,
+   89,
+   501,
+   561
+  ],
+  "size": [
+   479,
+   464
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/torso": {
+  "src": [
+   506,
+   73,
+   875,
+   551
+  ],
+  "size": [
+   362,
+   471
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/collar": {
+  "src": [
+   872,
+   154,
+   1246,
+   397
+  ],
+  "size": [
+   366,
+   235
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/chain": {
+  "src": [
+   1250,
+   180,
+   1523,
+   391
+  ],
+  "size": [
+   265,
+   203
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/armL_up": {
+  "src": [
+   17,
+   615,
+   184,
+   936
+  ],
+  "size": [
+   161,
+   313
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/armL_lo": {
+  "src": [
+   198,
+   637,
+   496,
+   936
+  ],
+  "size": [
+   290,
+   291
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/armR_up": {
+  "src": [
+   507,
+   615,
+   682,
+   937
+  ],
+  "size": [
+   167,
+   314
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/armR_lo": {
+  "src": [
+   700,
+   637,
+   998,
+   930
+  ],
+  "size": [
+   291,
+   285
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/legL": {
+  "src": [
+   963,
+   620,
+   1227,
+   960
+  ],
+  "size": [
+   258,
+   332
+  ],
+  "edge": false
+ },
+ "son_maskot_govde/legR": {
+  "src": [
+   1280,
+   621,
+   1523,
+   956
+  ],
+  "size": [
+   236,
+   327
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/head": {
+  "src": [
+   15,
+   70,
+   700,
+   510
+  ],
+  "size": [
+   677,
+   432
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/jaw": {
+  "src": [
+   731,
+   213,
+   1081,
+   513
+  ],
+  "size": [
+   343,
+   294
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/lidL": {
+  "src": [
+   1122,
+   239,
+   1306,
+   347
+  ],
+  "size": [
+   177,
+   102
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/lidR": {
+  "src": [
+   1322,
+   239,
+   1510,
+   346
+  ],
+  "size": [
+   180,
+   99
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/earL": {
+  "src": [
+   23,
+   564,
+   321,
+   950
+  ],
+  "size": [
+   291,
+   379
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/earR": {
+  "src": [
+   343,
+   556,
+   635,
+   948
+  ],
+  "size": [
+   286,
+   385
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/browL": {
+  "src": [
+   653,
+   653,
+   869,
+   797
+  ],
+  "size": [
+   209,
+   136
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/browR": {
+  "src": [
+   884,
+   648,
+   1126,
+   799
+  ],
+  "size": [
+   235,
+   143
+  ],
+  "edge": false
+ },
+ "son_maskot_bas/jaw_laugh": {
+  "src": [
+   1143,
+   557,
+   1508,
+   972
+  ],
+  "size": [
+   359,
+   408
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang1": {
+  "src": [
+   64,
+   4,
+   339,
+   343
+  ],
+  "size": [
+   267,
+   332
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang2": {
+  "src": [
+   465,
+   0,
+   699,
+   346
+  ],
+  "size": [
+   226,
+   339
+  ],
+  "edge": true
+ },
+ "son_maskot_cete/gang3": {
+  "src": [
+   773,
+   17,
+   1095,
+   345
+  ],
+  "size": [
+   314,
+   322
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang4": {
+  "src": [
+   1175,
+   18,
+   1464,
+   350
+  ],
+  "size": [
+   281,
+   324
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang5": {
+  "src": [
+   40,
+   386,
+   349,
+   642
+  ],
+  "size": [
+   302,
+   248
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang6": {
+  "src": [
+   437,
+   343,
+   698,
+   682
+  ],
+  "size": [
+   253,
+   332
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang7": {
+  "src": [
+   781,
+   352,
+   1050,
+   687
+  ],
+  "size": [
+   261,
+   327
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/gang8": {
+  "src": [
+   1157,
+   374,
+   1478,
+   688
+  ],
+  "size": [
+   314,
+   306
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/knot": {
+  "src": [
+   47,
+   689,
+   404,
+   1007
+  ],
+  "size": [
+   349,
+   312
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/tag": {
+  "src": [
+   438,
+   685,
+   698,
+   1004
+  ],
+  "size": [
+   252,
+   311
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/tail_seg": {
+  "src": [
+   748,
+   801,
+   1115,
+   918
+  ],
+  "size": [
+   360,
+   109
+  ],
+  "edge": false
+ },
+ "son_maskot_cete/tail_tip": {
+  "src": [
+   1188,
+   819,
+   1475,
+   901
+  ],
+  "size": [
+   279,
+   74
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/lamp": {
+  "src": [
+   186,
+   5,
+   375,
+   522
+  ],
+  "size": [
+   181,
+   509
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/pipe": {
+  "src": [
+   546,
+   82,
+   984,
+   482
+  ],
+  "size": [
+   431,
+   393
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/stream": {
+  "src": [
+   1161,
+   7,
+   1378,
+   523
+  ],
+  "size": [
+   209,
+   508
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/boat": {
+  "src": [
+   38,
+   587,
+   560,
+   1012
+  ],
+  "size": [
+   515,
+   417
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/bar": {
+  "src": [
+   743,
+   518,
+   797,
+   1010
+  ],
+  "size": [
+   46,
+   485
+  ],
+  "edge": false
+ },
+ "son_sahne_nesne/coins": {
+  "src": [
+   1016,
+   698,
+   1493,
+   947
+  ],
+  "size": [
+   469,
+   241
+  ],
+  "edge": false
+ },
+ "son_bonus_amblem/em_gutter_run": {
+  "src": [
+   6,
+   1,
+   499,
+   503
+  ],
+  "size": [
+   485,
+   494
+  ],
+  "edge": true
+ },
+ "son_bonus_amblem/em_big_squeak": {
+  "src": [
+   517,
+   1,
+   1011,
+   503
+  ],
+  "size": [
+   486,
+   494
+  ],
+  "edge": true
+ },
+ "son_bonus_amblem/em_rat_race": {
+  "src": [
+   1030,
+   1,
+   1526,
+   506
+  ],
+  "size": [
+   488,
+   498
+  ],
+  "edge": true
+ },
+ "son_bonus_amblem/em_sewer_court": {
+  "src": [
+   3,
+   516,
+   496,
+   1023
+  ],
+  "size": [
+   488,
+   499
+  ],
+  "edge": true
+ },
+ "son_bonus_amblem/em_mystery_grate": {
+  "src": [
+   512,
+   516,
+   1011,
+   1023
+  ],
+  "size": [
+   492,
+   500
+  ],
+  "edge": true
+ },
+ "son_bonus_amblem/em_king_drains": {
+  "src": [
+   1027,
+   516,
+   1526,
+   1023
+  ],
+  "size": [
+   491,
+   500
+  ],
+  "edge": true
+ },
+ "glif": [
+  "x",
+  "0",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9"
+ ]
+}

@@ -1,0 +1,33 @@
+{
+ "cell_px": 84,
+ "grid": "6x6",
+ "opening": [
+  388,
+  66,
+  892,
+  570
+ ],
+ "lamp_bbox": [
+  42,
+  0,
+  1090,
+  621
+ ],
+ "lamp_h_pct": 86.2,
+ "lamp_w_pct": 81.9,
+ "lamp_top_pct": 0.0,
+ "lamp_bottom_pct": 86.2,
+ "bar_top_px": 633,
+ "symbol_fill_mean": 88.1,
+ "symbol_fill_min": 88.1,
+ "finger": [
+  880,
+  234
+ ],
+ "genie_box": [
+  880,
+  20,
+  1279,
+  620
+ ]
+}

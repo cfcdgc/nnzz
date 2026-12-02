@@ -1,0 +1,371 @@
+{
+ "name": "H1",
+ "size": [
+  256,
+  256
+ ],
+ "base": [
+  0,
+  115
+ ],
+ "fill": 1,
+ "fade": 0.12,
+ "meta": {
+  "tex": "ring"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "x": 0,
+   "y": 115,
+   "size": [
+    256,
+    256
+   ],
+   "pivot": [
+    0.5,
+    0.9492
+   ],
+   "z": 2,
+   "tex": "ring",
+   "ph": {
+    "shape": "round",
+    "r": 40,
+    "color": "#e8203f",
+    "stroke": "#1a0f24",
+    "sw": 6,
+    "box": [
+     0.1,
+     0.1,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  {
+   "name": "shimmer",
+   "type": "shimmer",
+   "parent": "body",
+   "over": "body",
+   "x": 0,
+   "y": -115,
+   "rot": 24,
+   "size": [
+    42,
+    300
+   ],
+   "z": 3
+  },
+  {
+   "name": "spark",
+   "parent": "body",
+   "x": -30,
+   "y": -189,
+   "size": [
+    52,
+    55.9
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  },
+  {
+   "name": "spark2",
+   "parent": "body",
+   "x": 34,
+   "y": -155,
+   "size": [
+    34,
+    36.6
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  },
+  {
+   "name": "spark3",
+   "parent": "body",
+   "x": 54,
+   "y": -75,
+   "size": [
+    30,
+    32.3
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.36,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.36,
+      "amount": 0.12,
+      "stretch": 0.05,
+      "rebound": 0.55
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark2",
+      "at": 0.06,
+      "dur": 0.3,
+      "scale": 0.8,
+      "spin": 50
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 3.6,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       1.008
+      ],
+      [
+       3.6,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       0.9968
+      ],
+      [
+       3.6,
+       1
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 1.2,
+      "dur": 0.42,
+      "scale": 0.8,
+      "spin": 60
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark3",
+      "at": 2.8,
+      "dur": 0.34,
+      "scale": 0.7,
+      "spin": -40
+     }
+    ]
+   ]
+  },
+  "anticipate": {
+   "dur": 0.58,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.29,
+       1.04
+      ],
+      [
+       0.58,
+       1.0
+      ]
+     ],
+     "sx": [
+      [
+       0.0,
+       1.0
+      ],
+      [
+       0.29,
+       0.985
+      ],
+      [
+       0.58,
+       1.0
+      ]
+     ]
+    },
+    "spark": {
+     "alpha": [
+      [
+       0.0,
+       0.4
+      ],
+      [
+       0.29,
+       0.9
+      ],
+      [
+       0.58,
+       0.4
+      ]
+     ],
+     "sx": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.29,
+       0.8
+      ],
+      [
+       0.58,
+       0.5
+      ]
+     ],
+     "sy": [
+      [
+       0.0,
+       0.5
+      ],
+      [
+       0.29,
+       0.8
+      ],
+      [
+       0.58,
+       0.5
+      ]
+     ]
+    }
+   }
+  },
+  "win": {
+   "dur": 1.16,
+   "build": [
+    [
+     "hop",
+     {
+      "at": 0,
+      "dur": 0.56,
+      "height": 20,
+      "squash": 0.12,
+      "anticip": 0.32,
+      "land": 0.22
+     }
+    ],
+    [
+     "hop",
+     {
+      "at": 0.58,
+      "dur": 0.4,
+      "height": 9,
+      "squash": 0.07,
+      "anticip": 0.12,
+      "land": 0.32
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 0.22,
+      "dur": 0.46,
+      "scale": 1.7,
+      "spin": 90
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark2",
+      "at": 0.66,
+      "dur": 0.3,
+      "scale": 1.1,
+      "spin": -60
+     }
+    ],
+    [
+     "tintFlash",
+     {
+      "part": "body",
+      "at": 0.2,
+      "dur": 0.3,
+      "color": "#fff3d0"
+     }
+    ],
+    [
+     "shimmerSweep",
+     {
+      "at": 0.3,
+      "dur": 0.44
+     }
+    ]
+   ]
+  },
+  "dim": {
+   "dur": 0.18,
+   "build": [
+    [
+     "dim",
+     {
+      "dur": 0.18,
+      "scale": 0.95
+     }
+    ]
+   ]
+  },
+  "pop": {
+   "dur": 0.32,
+   "build": [
+    [
+     "pop",
+     {
+      "dur": 0.32,
+      "swell": 1.22
+     }
+    ]
+   ]
+  }
+ }
+}

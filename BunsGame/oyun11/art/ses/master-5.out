@@ -1,0 +1,6 @@
+file                       dur ch   loud  goal     tp   gain  <150  body  notes
+mult_hit                  0.29  1  -18.4 -15.0  -2.14    6.3  42.8  20.6  limited 4.0 dB; 3.4 dB under the goal (peak bound)
+mult_hit_2                0.35  1  -15.0 -15.0  -2.15   -2.0   3.7   6.4  body (thump) mixed in: 150-300 Hz 2.6% -> 6.3%; limited 0.8 dB
+mult_hit_3                0.41  2  -15.0 -15.0  -4.46   -9.4  11.3   7.7  end click dropped; body (thump) mixed in: 150-300 Hz 0.1% -> 7.6%
+256 files: mp3 1259 KB, webm 1040 KB; rejected so far 43
+manifest: 52 events (52 with files or alias), 256 files, 3 music tracks

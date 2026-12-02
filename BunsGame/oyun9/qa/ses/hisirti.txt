@@ -1,0 +1,32 @@
+BG28 Genie Loophole - ortam/dongu hisirti olcumu (2026-12-02T03:20Z)
+Araclar: tools/ses-dongu.py (Underdog kopyasi), tools/hisirti.py (MimicOverbite kopyasi, studio-kit yolu oyun9 icin duzeltildi)
+
+== python tools/ses-dongu.py ==
+spin_start / spin_start.mp3              flat 0.111 (p90 0.177)  >4k 0.032  centroid   989 Hz  ok
+spin_start / spin_start_2.mp3            flat 0.145 (p90 0.163)  >4k 0.126  centroid  2177 Hz  ok
+spin_start / spin_start_3.mp3            flat 0.225 (p90 0.306)  >4k 0.386  centroid  4570 Hz  ok
+smoke_ribbon / smoke_ribbon.mp3          flat 0.250 (p90 0.316)  >4k 0.330  centroid  3803 Hz  ok
+smoke_ribbon / smoke_ribbon_2.mp3        flat 0.011 (p90 0.022)  >4k 0.009  centroid   421 Hz  ok
+smoke_ribbon / smoke_ribbon_3.mp3        flat 0.218 (p90 0.248)  >4k 0.089  centroid  1497 Hz  ok
+smoke_ribbon / smoke_ribbon_4.mp3        flat 0.219 (p90 0.335)  >4k 0.141  centroid  1951 Hz  ok
+count_loop / count_loop.mp3              flat 0.000 (p90 0.003)  >4k 0.000  centroid   795 Hz  ok
+amb_lamp / amb_lamp.mp3                  flat 0.000 (p90 0.000)  >4k 0.000  centroid   541 Hz  ok
+music:base / music_base.mp3              flat 0.012 (p90 0.076)  >4k 0.011  centroid   416 Hz  ok
+music:bonus / music_bonus.mp3            flat 0.086 (p90 0.247)  >4k 0.021  centroid   453 Hz  ok
+music:hidden / music_hidden.mp3          flat 0.097 (p90 0.246)  >4k 0.027  centroid   526 Hz  ok
+loops measured: 12, red: 0
+exit 0
+
+== python tools/hisirti.py ==
+pack     loop                   role          sec    flat    >4k   lvlSD  verdict
+ses      count_loop             reel          4.2   0.000  0.000     9.0  ok
+ses      amb_lamp               ambience     15.5   0.000  0.000     1.3  ok
+ses      music:base             music        34.4   0.003  0.022     7.7  ok
+ses      music:bonus            music        24.1   0.023  0.071     3.5  ok
+ses      music:hidden           music        21.5   0.018  0.062     3.5  ok
+noise-bed loops: 0 (must not be played: check Ses.durum().ambience / the idle sound log)
+
+== amb_lamp bant paylari (tam dosya, mono) ==
+amb_lamp.mp3  <150 0.030  150-300 0.399  300-2k 0.554  2-4k 0.017  >4k 0.00000  (0.00% ustu 4 kHz)
+amb_lamp.webm  <150 0.030  150-300 0.397  300-2k 0.556  2-4k 0.017  >4k 0.00000  (0.00% ustu 4 kHz)
+Not: amb_lamp kodla sentezlendi (art/ses/amb_lamp_sentez.py): iki ElevenLabs cekimi kullanilamadi (90 Hz ugultu / sessiz). Kimse kulakla dinlemedi.

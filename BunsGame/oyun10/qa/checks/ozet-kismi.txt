@@ -1,0 +1,6 @@
+checks  2026-12-02T03:49:07.095Z  brand buns  groups: aceup mystery gizli replay social buyuk maks
+37 checks, 3 failed, 292 s
+
+FAIL mystery: Mystery river: dice on the board = the count shown on screen = the outcome = the bonus card  {"got":[3,3,0,3,"river","river"],"expected":[3,3,3,3,"river","river"]}
+FAIL mystery: Mystery arms: dice on the board = the count shown on screen = the outcome = the bonus card  {"got":[4,4,0,4,"arms","arms"],"expected":[4,4,4,4,"arms","arms"]}
+FAIL mystery: Mystery stacked: dice on the board = the count shown on screen = the outcome = the bonus card  {"got":[5,5,0,5,"stacked","stacked"],"expected":[5,5,5,5,"stacked","stacked"]}

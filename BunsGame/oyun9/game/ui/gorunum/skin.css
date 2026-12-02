@@ -1,0 +1,402 @@
+/* BunsGame UI kit v3 — "Hamur" (dough) skin for ui-core. Loaded after ui-core/arayuz.css; every rule sits under .ui-skin-buns.
+   Shape language: ROUND. Pill islands, a thick cream ink line, one hard comic shadow, ink-black plates, white text,
+   halftone dots only on accents. Motion: springy, like dough (squash on press, bounce back on release).
+   The kit is the same in every BunsGame title: a game sets --ui-accent / --ui-accent-ink and nothing else.            */
+
+/* ---------- fonts (OFL, files in fonts/). The metric overrides centre the capitals in the line and keep text inside its box ---------- */
+@font-face { font-family: "Lilita One"; src: url("fonts/lilita-one-400-latin.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: block;
+  ascent-override: 86%; descent-override: 18%; line-gap-override: 0%; }
+@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-var-latin.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: block;
+  ascent-override: 82%; descent-override: 22%; line-gap-override: 0%;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Baloo 2"; src: url("fonts/baloo-2-var-latin-ext.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: block;
+  ascent-override: 82%; descent-override: 22%; line-gap-override: 0%;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- tokens ---------- */
+.ui-skin-buns {
+  --b-ink: #17131c; --b-ink-2: #2b2535; --b-ink-3: #3d3549; --b-black: #08060a; --b-cream: #fff3d6; --b-paper: #fffaf0; --b-crust: #f0c56a; --b-butter: #ffe08a;
+  --ui-ink: #fffaf0; --ui-ink-dim: #cfc7d9; --ui-plate: #17131c; --ui-plate-2: #2b2535; --ui-edge: #fff3d6; --ui-scrim: rgba(10, 8, 13, .8);
+  --ui-good: #6fdc7a; --ui-warn: #ffd23e; --ui-bad: #ff5a4f;
+  --ui-font: "Baloo 2"; --ui-font-display: "Lilita One", "Baloo 2";
+  --b-line: max(2px, calc(var(--u) * .42));                                   /* the cream ink line: 3 px at 720 */
+  --b-drop: calc(var(--u) * .5) calc(var(--u) * .72) 0 var(--b-black);        /* the one hard shadow */
+  --b-drop-s: calc(var(--u) * .3) calc(var(--u) * .45) 0 var(--b-black);
+  --b-r: calc(var(--u) * 3.2);                                                /* card corner */
+  --b-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ui-t: .26s; --ui-ease: var(--b-spring);
+  font-weight: 600; font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+/* Lilita One has no Turkish capitals (G-breve, S-cedilla, dotted I): Turkish headings use the text face at its heaviest */
+.ui-skin-buns[lang="tr"] { --ui-font-display: "Baloo 2"; }
+.ui-skin-buns .ui-title, .ui-skin-buns [data-ui="bar-buy-label"], .ui-skin-buns [data-ui="buy-item-name"], .ui-skin-buns [data-ui="intro-panel-title"],
+.ui-skin-buns [data-ui="bonusintro-name"], .ui-skin-buns [data-ui="bonustotal-name"], .ui-skin-buns [data-ui="mystery-title"], .ui-skin-buns [data-ui="rules-h"] { font-family: var(--ui-font-display); font-weight: 400; letter-spacing: .01em; }
+.ui-skin-buns[lang="tr"] .ui-title, .ui-skin-buns[lang="tr"] [data-ui="bar-buy-label"], .ui-skin-buns[lang="tr"] [data-ui="buy-item-name"], .ui-skin-buns[lang="tr"] [data-ui="intro-panel-title"],
+.ui-skin-buns[lang="tr"] [data-ui="bonusintro-name"], .ui-skin-buns[lang="tr"] [data-ui="bonustotal-name"], .ui-skin-buns[lang="tr"] [data-ui="mystery-title"], .ui-skin-buns[lang="tr"] [data-ui="rules-h"],
+.ui-skin-buns[lang="tr"] [data-ui="bigwin-title"], .ui-skin-buns[lang="tr"] [data-ui="bonustotal-title"] { font-weight: 800; }
+.ui-skin-buns b, .ui-skin-buns .ui-value, .ui-skin-buns .ui-kv > :last-child { font-weight: 800; }
+
+/* layout tokens (ranges of SKIN-SOZLESMESI section 6; reference sizes BAR-OLCUM section 4a) */
+.ui-skin-buns.ui--land { --ui-buy-d: calc(var(--u) * 13.6); --ui-fs-label: max(9px, calc(var(--u) * 2.05)); --ui-fs-value: max(11px, calc(var(--u) * 3.25));
+  --ui-fs-moment: calc(var(--u) * 15); --ui-title-h: calc(var(--u) * 21); --b-aux: var(--ui-col-w); --b-cap: calc(var(--u) * .9); }
+.ui-skin-buns.ui--land:not(.ui--short) { --ui-bar-w: calc(var(--u) * 116.4); --ui-bar-h: calc(var(--u) * 11.1); --ui-spin-d: calc(var(--u) * 15.6); --ui-bar-bottom: calc(var(--u) * .8);
+  --ui-col-w: max(var(--ui-hit), calc(var(--u) * 6.15)); --b-aux: max(var(--ui-hit), calc(var(--u) * 6.4)); --ui-ico: calc(var(--u) * 3.9); --ui-ico-spin: calc(var(--u) * 11.4);
+  --ui-gap: calc(var(--u) * 1.2); --ui-gap-s: calc(var(--u) * .8); --ui-pad: calc(var(--u) * 2.2);
+  --ui-fs-title: clamp(14px, calc(var(--u) * 4.8), 52px); --ui-fs-body: clamp(10px, calc(var(--u) * 2.7), 30px); --ui-fs-small: clamp(9px, calc(var(--u) * 2.25), 24px);
+  --ui-fs-head: clamp(11px, calc(var(--u) * 3.1), 34px); --ui-btn-h: max(var(--ui-hit), calc(var(--u) * 7)); --ui-panel-w: calc(var(--u) * 76); --ui-panel-pad: calc(var(--u) * 2.8); }
+.ui-skin-buns.ui--land.ui--short { --ui-ico-spin: calc(var(--ui-spin-d) * .73); --ui-pad: calc(var(--u) * 1.6); --b-cap: 3px; }
+/* portrait: the bun is as big as the island row allows (v3.2): 111 px at 390 wide (28.5 % of the width; was 92, the core's),
+   105 at 375, 96 at 360; on the narrowest phones the BET island needs its room for "10,000.00 GC", so 72 at 320 and 66 at 305 */
+.ui-skin-buns.ui--port { --ui-spin-d: clamp(66px, calc(var(--u) * 60 - 120px), calc(var(--u) * 28.5)); --ui-buy-d: max(50px, calc(var(--u) * 15.4)); --ui-fs-label: max(9px, calc(var(--u) * 3.4)); --ui-fs-value: max(11px, calc(var(--u) * 5.5)); --ui-ico-spin: calc(var(--ui-spin-d) * .73);
+  --ui-fs-moment: calc(var(--u) * 19); --ui-title-h: calc(var(--u) * 27); --b-aux: calc(var(--ui-hit) - 4px); --b-cap: 2px; --ui-pad: max(4px, calc(var(--u) * 2.4)); }
+.ui-skin-buns.ui--mini { --ui-buy-d: 46px; --ui-ico-spin: calc(var(--ui-spin-d) * .73); --ui-gap-s: 2px; --ui-gap: 2px; --ui-pad: 2px; --b-aux: 20px; --b-cap: 1px;
+  --ui-fs-moment: calc(var(--u) * 17); --ui-title-h: calc(var(--u) * 22); --b-line: 2px; --b-drop: 2px 2px 0 var(--b-black); --b-drop-s: 1px 2px 0 var(--b-black); --b-r: 8px; }
+
+/* ---------- bar order: the core's layout variant "orta" (skin.js duzen: 'orta'; SPIN in the middle between auto and turbo).
+   The skin only sizes the two satellites (round discs tucked against the spin); it never touches order / display / grid areas.
+     land, short, mini:  BUY . [menu sound BALANCE WIN] . auto (SPIN) turbo . [BET - +]
+     portrait:           [menu sound BALANCE WIN] on top;  BUY . auto/turbo . (SPIN) . [BET - +] below                     */
+.ui-skin-buns:not(.ui--port) [data-ui="bar-auto"], .ui-skin-buns:not(.ui--port) [data-ui="bar-skip"] { margin-right: calc(1px - var(--ui-gap-s)); }
+.ui-skin-buns:not(.ui--port) [data-ui="bar-turbo"] { margin-left: calc(1px - var(--ui-gap-s)); }
+.ui-skin-buns:not(.ui--port) [data-ui="bar-aux"] > button { width: var(--b-aux); height: var(--b-aux); }
+
+/* ---------- bar: islands ---------- */
+.ui-skin-buns [data-ui="bar-plate-a"], .ui-skin-buns [data-ui="bar-plate-b"] { background: var(--ui-plate); border: var(--b-line) solid var(--b-cream); border-radius: 999px; box-shadow: var(--b-drop); }
+.ui-skin-buns [data-ui="bar-plate-a"] { padding-left: var(--b-cap); padding-right: var(--ui-pad); }
+.ui-skin-buns [data-ui="bar-plate-b"] { padding-left: var(--ui-pad); padding-right: 0; }
+.ui-skin-buns.ui--short [data-ui="bar-plate-b"] { padding-left: 0; }
+/* room for the review extremes (balance 1,000,000,000.00 GC, win 100,000,000.00 GC, bet 10,000.00 GC): every value stays at 14 px or more at 1280x720 */
+.ui-skin-buns.ui--land:not(.ui--short) [data-ui="bar-plate-a"] { flex-grow: 2.37; padding-left: calc(var(--u) * 1.15); padding-right: calc(var(--u) * 1.45); }
+.ui-skin-buns.ui--land:not(.ui--short) [data-ui="bar-plate-b"] { padding-left: calc(var(--u) * 1.6); }
+.ui-skin-buns.ui--land:not(.ui--short) [data-ui="bar-balance"] { flex-grow: 1.095; }
+/* portrait: the balance is the longest bar text (1,000,000,000.375 GC since every decimal shows, 26 Nov): a little more room than win/total */
+.ui-skin-buns.ui--port [data-ui="bar-balance"] { flex-grow: 1.12; }
+.ui-skin-buns.ui--mini [data-ui="bar-plate-a"], .ui-skin-buns.ui--mini [data-ui="bar-plate-b"] { border-radius: 14px; }
+.ui-skin-buns.ui--mini [data-ui="bar"] .ui-label { letter-spacing: 0; }
+.ui-skin-buns.ui--mini [data-ui="bar-bet"] { width: clamp(56px, calc(var(--u) * 25), 110px); }
+.ui-skin-buns [data-ui="bar-bet"] { margin-block: calc(var(--b-line) * -1); }
+.ui-skin-buns .ui-label { color: var(--ui-ink-dim); font-weight: 700; text-transform: uppercase; }
+.ui-skin-buns .ui-value { color: var(--ui-ink); }
+.ui-skin-buns:not(.ui--mini) [data-ui="bar-win"], .ui-skin-buns:not(.ui--mini) [data-ui="bar-total"] { padding-left: var(--ui-gap-s); border-left: var(--b-line) dotted rgba(255, 243, 214, .3); }
+.ui-skin-buns:not(.has-win) [data-ui="bar-win-label"] { opacity: .55; }
+.ui-skin-buns [data-ui="bar-win-value"], .ui-skin-buns [data-ui="bar-total-value"] { color: var(--b-butter); }
+.ui-skin-buns .ui-value.is-bump { animation: buns-bump .32s var(--b-spring); transform-origin: 0 60%; }
+/* icon controls inside the islands: bare, thick, white */
+.ui-skin-buns [data-ui="bar"] { color: var(--ui-ink); }
+.ui-skin-buns [data-ui="bar"] button { transition: transform var(--ui-t) var(--b-spring), opacity .15s linear; }
+.ui-skin-buns [data-ui="bar"] button:active:not(:disabled) { transform: scale(1.12, .86); transition-duration: .05s; }
+.ui-skin-buns [data-ui="bar"] button:disabled { opacity: .42; }
+.ui-skin-buns [data-ui-icon] { position: relative; }
+.ui-skin-buns [data-ui-icon] > svg { overflow: visible; }
+/* menu (the bun) and sound: drawn 31 px wide at 720 */
+.ui-skin-buns.ui--land:not(.ui--short) [data-ui="bar-sys"] { --ui-ico: calc(var(--u) * 4.9); }
+.ui-skin-buns.ui--land:not(.ui--short) [data-ui="bar-sys"] > button { padding: 0; }
+.ui-skin-buns.ui--port [data-ui="bar-sys"] { --ui-ico: max(24px, calc(var(--u) * 7.2)); }
+/* bet steps: the cream end cap of the bet island, split in two (plus over minus; minus and plus caps at the two ends in the short layout).
+   The cap is the icon holder: it covers the island's own line, so each half is a 49x39 px key at 720 with a 30 px ink glyph (4 px line). */
+.ui-skin-buns [data-ui="bar-steps"] { --b-sh: calc(var(--ui-bar-h) / 2 - 1px); --b-sw: calc(var(--ui-col-w) + var(--b-line)); --b-sr: calc(var(--ui-bar-h) / 2); }
+.ui-skin-buns [data-ui="bar-steps"] > .ui-up { align-items: flex-end; padding: 0 0 1px; }
+.ui-skin-buns [data-ui="bar-steps"] > .ui-dn { align-items: flex-start; padding: 1px 0 0; }
+.ui-skin-buns [data-ui="bar-steps"] [data-ui-icon] { width: var(--b-sw); height: var(--b-sh); left: calc(var(--b-line) / 2); background: var(--b-paper); color: var(--b-ink); }
+.ui-skin-buns [data-ui="bar-bet-plus"] [data-ui-icon] { border-radius: 0 var(--b-sr) 0 0; padding: calc(var(--b-sh) * .15) calc(var(--b-sh) * .28) calc(var(--b-sh) * .08) calc(var(--b-sh) * .21); }
+.ui-skin-buns [data-ui="bar-bet-minus"] [data-ui-icon] { border-radius: 0 0 var(--b-sr) 0; padding: calc(var(--b-sh) * .08) calc(var(--b-sh) * .28) calc(var(--b-sh) * .15) calc(var(--b-sh) * .21); }
+.ui-skin-buns.ui--short [data-ui="bar-steps"] { --b-sh: var(--ui-bar-h); }
+.ui-skin-buns.ui--short [data-ui="bar-bet-plus"] [data-ui-icon] { border-radius: 0 var(--b-sr) var(--b-sr) 0; padding: calc(var(--b-sh) * .26) calc(var(--b-sh) * .3) calc(var(--b-sh) * .26) calc(var(--b-sh) * .16); }
+.ui-skin-buns.ui--short [data-ui="bar-bet-minus"] [data-ui-icon] { border-radius: var(--b-sr) 0 0 var(--b-sr); left: calc(var(--b-line) / -2); padding: calc(var(--b-sh) * .26) calc(var(--b-sh) * .16) calc(var(--b-sh) * .26) calc(var(--b-sh) * .3); }
+.ui-skin-buns.ui--mini [data-ui="bar-steps"] { --b-sr: 14px; }
+
+/* ---------- bar: spin (the white bun) and its two satellites ---------- */
+.ui-skin-buns [data-ui="bar-spin"] { border-radius: 50%; background: var(--b-paper); color: var(--b-ink); isolation: isolate;
+  box-shadow: inset 0 0 0 calc(var(--ui-spin-d) * .02) var(--b-cream), inset 0 0 0 calc(var(--ui-spin-d) * .074) var(--b-ink), var(--b-drop-s); }
+.ui-skin-buns [data-ui="bar-spin"] > [data-ui-deco] { z-index: -1; transition: opacity .12s linear; }
+.ui-skin-buns .b-spin { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ui-skin-buns .b-sp-shade { fill: var(--b-crust); } .ui-skin-buns .b-sp-light { fill: var(--b-paper); } .ui-skin-buns .b-dot { fill: var(--b-ink); opacity: .26; }
+.ui-skin-buns.ui--mini .b-face { display: none; }                               /* mini: arrows only */
+.ui-skin-buns [data-ui="bar"] [data-ui="bar-spin"]:active:not(:disabled) { transform: scale(1.1, .86) translateY(4%); }
+.ui-skin-buns [data-ui="bar"] [data-ui="bar-spin"]:disabled { opacity: .5; }
+/* spinning, bonus, autoplay: the bun stays cream; only the mark changes to an ink stop square (the count sits under it in autoplay) */
+.ui-skin-buns.is-spinning [data-ui="bar-spin"], .ui-skin-buns.is-auto [data-ui="bar-spin"] { --ui-ico: calc(var(--ui-ico-spin) * .7); }
+.ui-skin-buns.is-auto [data-ui="bar-spin"] [data-ui-icon] { transform: translateY(-15%); }
+.ui-skin-buns [data-ui="bar-spin-count"] { color: var(--b-ink); font-size: max(9px, calc(var(--ui-spin-d) * .17)); font-weight: 800; bottom: 14%; font-variant-numeric: tabular-nums; }
+/* idle life: the bun breathes and blinks */
+.ui-skin-buns:not(.is-spinning):not(.is-auto):not(.is-locked) [data-ui="bar-spin"] { animation: buns-breathe 3.2s ease-in-out infinite; }
+.ui-skin-buns .b-eye { transform-box: fill-box; transform-origin: 50% 60%; animation: buns-blink 4.6s linear infinite; }
+.ui-skin-buns .b-arws { transform-box: view-box; transform-origin: 50% 50%; }
+.ui-skin-buns [data-ui="bar-spin"]:hover:not(:disabled) .b-arws { transition: rotate .5s var(--b-spring); rotate: 40deg; }
+/* satellites: auto (skip in a bonus) and turbo; the disc is the decoration, the button keeps its touch size */
+.ui-skin-buns [data-ui="bar-aux"] > button { isolation: isolate; }
+.ui-skin-buns [data-ui="bar-aux"] > button > [data-ui-deco] { z-index: -1; }
+.ui-skin-buns [data-ui="bar-aux"] > button > [data-ui-deco] > i { position: absolute; left: 50%; top: 50%; width: var(--b-aux); height: var(--b-aux); margin: calc(var(--b-aux) / -2) 0 0 calc(var(--b-aux) / -2);
+  border-radius: 50%; background: var(--ui-plate); border: var(--b-line) solid var(--b-cream); box-shadow: var(--b-drop-s); box-sizing: border-box; }
+.ui-skin-buns [data-ui="bar-aux"] > button { --ui-ico: calc(var(--b-aux) * .56); }
+.ui-skin-buns [data-ui="bar-aux"] > button.is-on { color: var(--b-ink); }
+.ui-skin-buns [data-ui="bar-aux"] > button.is-on > [data-ui-deco] > i { background: var(--b-paper); border-color: var(--b-ink); box-shadow: 0 0 0 calc(var(--b-line) * .6) var(--b-cream), var(--b-drop-s); }
+
+/* ---------- bar: BUY sticker and the free-spin bun ---------- */
+.ui-skin-buns [data-ui="bar-buy"] { color: var(--ui-accent-ink); isolation: isolate; rotate: -7deg; padding: calc(var(--ui-buy-d) * .15) calc(var(--ui-buy-d) * .145) calc(var(--ui-buy-d) * .17) calc(var(--ui-buy-d) * .115); }
+.ui-skin-buns [data-ui="bar-buy"] > [data-ui-deco], .ui-skin-buns [data-ui="bar-fs"] > [data-ui-deco] { z-index: -1; }
+.ui-skin-buns .b-sticker, .ui-skin-buns .b-fsdisc { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ui-skin-buns .b-sh { fill: var(--b-black); }
+.ui-skin-buns .b-st-ring { fill: var(--b-black); } .ui-skin-buns .b-st-line { fill: var(--b-cream); } .ui-skin-buns .b-st-fill { fill: var(--ui-accent); }
+.ui-skin-buns .b-st-peel { fill: none; stroke: var(--b-paper); stroke-width: 2.6; stroke-linecap: round; opacity: .7; }
+.ui-skin-buns [data-ui="bar-buy-label"] { line-height: .98; font-size: calc(var(--ui-buy-d) * .212); }
+.ui-skin-buns [data-ui="bar-buy-state"] { font-size: max(9px, calc(var(--ui-buy-d) * .13)); font-weight: 800; background: var(--b-ink); color: var(--b-paper); border-radius: 99px; padding: .16em .6em; margin-top: .3em; }
+.ui-skin-buns [data-ui="bar-buy"].is-on { rotate: 0deg; animation: buns-wobble 2.4s ease-in-out infinite; padding: calc(var(--ui-buy-d) * .13) calc(var(--ui-buy-d) * .165) calc(var(--ui-buy-d) * .14) calc(var(--ui-buy-d) * .14); }
+.ui-skin-buns [data-ui="bar-buy"].is-on [data-ui="bar-buy-label"] { font-size: max(9px, calc(var(--ui-buy-d) * .158)); }
+.ui-skin-buns.ui--port [data-ui="bar-buy"], .ui-skin-buns.ui--port [data-ui="bar-buy"].is-on { padding: calc(var(--ui-buy-d) * .12) calc(var(--ui-buy-d) * .13) calc(var(--ui-buy-d) * .14) calc(var(--ui-buy-d) * .1); }
+.ui-skin-buns [data-ui="bar"] [data-ui="bar-buy"]:disabled { opacity: 1; }
+.ui-skin-buns [data-ui="bar-buy"]:disabled > * { opacity: .5; }
+.ui-skin-buns.ui--mini [data-ui="bar-buy"], .ui-skin-buns.ui--mini [data-ui="bar-buy"].is-on { padding: 6px 6px 7px 5px; }
+.ui-skin-buns.ui--mini [data-ui="bar-buy"].is-on { padding: 5px 3px 6px 3px; }               /* "MYSTERY BONUS" fits the 48 px sticker */
+.ui-skin-buns.ui--mini [data-ui="bar-buy"].is-on [data-ui="bar-buy-label"] { letter-spacing: -.02em; }
+.ui-skin-buns.ui--mini [data-ui="bar-buy"]:not(.is-on) { rotate: -3deg; }
+.ui-skin-buns.ui--mini [data-ui="bar-buy-state"] { padding: 0 .4em; margin-top: 1px; }
+.ui-skin-buns [data-ui="bar-fs"] { color: var(--b-ink); isolation: isolate; padding: calc(var(--ui-buy-d) * .15) calc(var(--ui-buy-d) * .17) calc(var(--ui-buy-d) * .17) calc(var(--ui-buy-d) * .13); }
+.ui-skin-buns .b-fs-rim { fill: var(--b-ink); stroke: var(--b-cream); stroke-width: 2.4; } .ui-skin-buns .b-fs-fill { fill: var(--b-paper); }
+.ui-skin-buns [data-ui="bar-fs-label"] { color: var(--b-ink); font-weight: 800; font-size: max(9px, calc(var(--ui-buy-d) * .13)); }
+.ui-skin-buns [data-ui="bar-fs-value"] { font-family: var(--ui-font-display); font-weight: 400; font-size: calc(var(--ui-buy-d) * .4); }
+.ui-skin-buns[lang="tr"] [data-ui="bar-fs-value"] { font-weight: 800; }
+
+/* ---------- toast, jurisdiction strip ---------- */
+.ui-skin-buns [data-ui="toast-text"] { background: var(--ui-plate); border: var(--b-line) solid var(--b-cream); border-radius: 99px; box-shadow: var(--b-drop-s); padding: .55em 1.3em; animation: buns-pop .3s var(--b-spring); }
+.ui-skin-buns [data-ui="toast-text"][data-kind="warn"] { border-color: var(--ui-warn); color: var(--ui-warn); }
+.ui-skin-buns [data-ui="jur"] { color: var(--ui-ink); background: var(--ui-plate); border-radius: 99px; padding: .25em .8em; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* ---------- sheets: scrim, card, heads ---------- */
+.ui-skin-buns .ui-sheet { background: var(--ui-scrim); }
+.ui-skin-buns .ui-panel, .ui-skin-buns .ui-card { background: var(--ui-plate); border: var(--b-line) solid var(--b-cream); border-radius: var(--b-r); box-shadow: calc(var(--u) * .8) calc(var(--u) * 1.1) 0 var(--b-black); isolation: isolate; }
+.ui-skin-buns .ui-panel > [data-ui-deco], .ui-skin-buns .ui-card > [data-ui-deco] { z-index: -1; overflow: hidden; border-radius: inherit; }
+/* the card's mark: halftone dots in the game's accent colour running out of the top right corner (behind the head, never behind body text) */
+.ui-skin-buns .b-corner { position: absolute; right: 0; top: 0; width: min(44%, calc(var(--u) * 34)); height: auto; aspect-ratio: 1.2; fill: var(--ui-accent); opacity: .62; }
+.ui-skin-buns.ui--mini .b-corner { width: min(30%, 96px); }
+.ui-skin-buns .ui-sheet.is-open > .ui-panel, .ui-skin-buns .ui-moment.is-open > .ui-card { animation: buns-rise .34s var(--b-spring); }
+.ui-skin-buns .ui-title { color: var(--b-cream); }
+.ui-skin-buns .ui-small { color: var(--ui-ink-dim); }
+.ui-skin-buns p { font-weight: 500; }
+.ui-skin-buns p b { color: var(--b-cream); }
+
+/* buttons */
+.ui-skin-buns .ui-btn, .ui-skin-buns .ui-x, .ui-skin-buns .ui-stepper > button, .ui-skin-buns .ui-grid > button, .ui-skin-buns .ui-seg > button, .ui-skin-buns .ui-toggle,
+.ui-skin-buns [data-ui="rules-tab"], .ui-skin-buns [data-ui="intro-continue"] { background: var(--b-ink-2); color: var(--ui-ink); border: var(--b-line) solid var(--b-cream); border-radius: 999px; box-shadow: var(--b-drop-s);
+  font-family: var(--ui-font); font-weight: 800; transition: transform var(--ui-t) var(--b-spring), translate .1s, box-shadow .1s; }
+.ui-skin-buns .ui-sheet button:active:not(:disabled), .ui-skin-buns .ui-moment button:active:not(:disabled), .ui-skin-buns [data-ui="intro-continue"]:active { transform: scale(1.05, .9); translate: calc(var(--u) * .3) calc(var(--u) * .45); box-shadow: 0 0 0 var(--b-black); transition-duration: .05s; }
+.ui-skin-buns .ui-btn { letter-spacing: .02em; text-transform: uppercase; }
+.ui-skin-buns .ui-btn:disabled, .ui-skin-buns .ui-stepper > button:disabled, .ui-skin-buns .ui-seg > button:disabled { opacity: .45; box-shadow: none; }
+.ui-skin-buns [data-ui="confirm-ok"], .ui-skin-buns [data-ui="replay-start"], .ui-skin-buns [data-ui="auto-start"], .ui-skin-buns [data-ui="bonusintro-go"], .ui-skin-buns [data-ui="bonustotal-go"],
+.ui-skin-buns [data-ui="mystery-go"], .ui-skin-buns [data-ui="error-action"], .ui-skin-buns [data-ui="buy-item-action"], .ui-skin-buns [data-ui="intro-continue"] { background: var(--ui-accent); color: var(--ui-accent-ink); }
+.ui-skin-buns [data-ui="confirm-ok"], .ui-skin-buns [data-ui="replay-start"], .ui-skin-buns [data-ui="auto-start"], .ui-skin-buns [data-ui="bonusintro-go"], .ui-skin-buns [data-ui="bonustotal-go"],
+.ui-skin-buns [data-ui="mystery-go"], .ui-skin-buns [data-ui="error-action"], .ui-skin-buns [data-ui="buy-item-action"], .ui-skin-buns [data-ui="intro-continue"] {
+  --b-key: max(1.5px, calc(var(--b-line) * .5)); border-width: calc(var(--b-line) * 1.5); box-shadow: inset 0 0 0 var(--b-key) var(--b-ink), var(--b-drop-s);
+  font-family: var(--ui-font-display); font-weight: 400; letter-spacing: .04em; }
+.ui-skin-buns[lang="tr"] [data-ui="confirm-ok"], .ui-skin-buns[lang="tr"] [data-ui="replay-start"], .ui-skin-buns[lang="tr"] [data-ui="auto-start"], .ui-skin-buns[lang="tr"] [data-ui="bonusintro-go"], .ui-skin-buns[lang="tr"] [data-ui="bonustotal-go"],
+.ui-skin-buns[lang="tr"] [data-ui="mystery-go"], .ui-skin-buns[lang="tr"] [data-ui="error-action"], .ui-skin-buns[lang="tr"] [data-ui="buy-item-action"], .ui-skin-buns[lang="tr"] [data-ui="intro-continue"] { font-weight: 800; letter-spacing: .02em; }
+.ui-skin-buns .is-on > [data-ui="buy-item-action"] { background: var(--b-ink-2); color: var(--ui-ink); box-shadow: var(--b-drop-s); }
+/* the quiet button next to a primary one */
+.ui-skin-buns [data-ui="confirm-cancel"] { background: none; box-shadow: none; color: var(--ui-ink-dim); }
+.ui-skin-buns .ui-x { color: var(--ui-ink); }
+.ui-skin-buns .ui-grid > button.is-on, .ui-skin-buns .ui-seg > button.is-on, .ui-skin-buns .ui-toggle.is-on, .ui-skin-buns [data-ui="rules-tab"].is-on { background: var(--b-paper); color: var(--b-ink); border-color: var(--b-ink); box-shadow: 0 0 0 calc(var(--b-line) * .7) var(--b-cream), var(--b-drop-s); }
+.ui-skin-buns .ui-toggle:not(.is-on) { color: var(--ui-ink-dim); border-style: dashed; }
+.ui-skin-buns .ui-seg { gap: calc(var(--b-line) * 1.6); }
+.ui-skin-buns .ui-stepper .ui-value { color: var(--b-cream); }
+.ui-skin-buns :focus-visible { outline: var(--b-line) solid var(--ui-warn); outline-offset: 2px; }
+.ui-skin-buns .ui-panel:focus-visible { outline: none; }
+/* rows, key-value lines */
+.ui-skin-buns .ui-kv > :first-child { color: var(--ui-ink-dim); }
+.ui-skin-buns .ui-row + .ui-row { border-top: var(--b-line) dotted rgba(255, 243, 214, .16); }
+/* range: a dough ball on a rail */
+.ui-skin-buns input[type="range"] { -webkit-appearance: none; appearance: none; background: none; cursor: pointer; --b-thumb: min(var(--ui-btn-h), calc(var(--u) * 3.4 + 10px)); }
+.ui-skin-buns input[type="range"]::-webkit-slider-runnable-track { height: max(4px, calc(var(--u) * .9)); border-radius: 99px; background: var(--b-ink-3); border: 1px solid var(--b-cream); }
+.ui-skin-buns input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: var(--b-thumb); height: var(--b-thumb); margin-top: calc(var(--b-thumb) / -2 + max(2px, calc(var(--u) * .45)) - 1px); border-radius: 50%; background: var(--b-paper); border: var(--b-line) solid var(--b-ink); box-shadow: 0 0 0 1.5px var(--b-cream); }
+.ui-skin-buns input[type="range"]::-moz-range-track { height: max(4px, calc(var(--u) * .9)); border-radius: 99px; background: var(--b-ink-3); border: 1px solid var(--b-cream); }
+.ui-skin-buns input[type="range"]::-moz-range-thumb { width: var(--b-thumb); height: var(--b-thumb); border-radius: 50%; background: var(--b-paper); border: var(--b-line) solid var(--b-ink); box-sizing: border-box; }
+/* checkbox: a round box, the tick drawn in ink */
+.ui-skin-buns [data-ui="auto-stop"] > input { -webkit-appearance: none; appearance: none; border-radius: 32%; background: var(--b-ink-2); border: var(--b-line) solid var(--b-cream); cursor: pointer; }
+.ui-skin-buns [data-ui="auto-stop"] > input:checked { background: var(--b-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317131c' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.4 12.6 4.2 4.2L18.6 7.6'/%3E%3C/svg%3E") center / 86% no-repeat; }
+
+/* ---------- feature (buy) menu ---------- */
+.ui-skin-buns [data-ui="buy-item"], .ui-skin-buns [data-ui="rules-pay-item"], .ui-skin-buns [data-ui="intro-panel"], .ui-skin-buns [data-ui="mystery-card"] { background: var(--b-ink-2); border: var(--b-line) solid var(--b-ink-3); border-radius: calc(var(--b-r) * .7); }
+.ui-skin-buns [data-ui="buy-item"].is-on { border-color: var(--b-cream); background: var(--b-ink-3); }
+.ui-skin-buns [data-ui="buy-item"].is-low:not(.is-on) > :not(button), .ui-skin-buns [data-ui="buy-item"].is-disabled > :not(button) { opacity: .6; }
+.ui-skin-buns [data-ui="buy-item-name"] { color: var(--b-cream); }
+.ui-skin-buns [data-ui="buy-item-desc"] { color: var(--ui-ink-dim); font-weight: 500; }
+/* a price is a sticker tag: butter face, ink figures, cream die-cut edge with an ink keyline, hard shadow, a little askew */
+.ui-skin-buns [data-ui="buy-item-price"], .ui-skin-buns [data-ui="confirm-price-row"], .ui-skin-buns [data-ui="replay-row"][data-row="real"] { --b-key: max(1px, calc(var(--b-line) * .4));
+  background: var(--b-butter); color: var(--b-ink); border: max(1.5px, calc(var(--b-line) * .8)) solid var(--b-cream); border-radius: 99px; box-shadow: inset 0 0 0 var(--b-key) var(--b-ink), var(--b-drop-s); }
+.ui-skin-buns [data-ui="buy-item-price"] { align-self: center; min-width: 72%; padding: .1em .7em; rotate: -1.6deg; }
+.ui-skin-buns [data-ui="buy-list"] > :nth-child(even) [data-ui="buy-item-price"] { rotate: 1.4deg; }
+.ui-skin-buns.ui--port [data-ui="buy-item-price"], .ui-skin-buns.ui--mini [data-ui="buy-item-price"] { min-width: 0; align-self: auto; rotate: none; }
+.ui-skin-buns [data-ui="confirm-price-row"], .ui-skin-buns [data-ui="replay-row"][data-row="real"] { padding: .16em .9em; margin: .12em -.3em .2em; }
+.ui-skin-buns [data-ui="confirm-money"] [data-ui="confirm-price-row"] > *, .ui-skin-buns [data-ui="replay-rows"] [data-ui="replay-row"][data-row="real"].is-strong > [data-ui] { color: var(--b-ink); }
+.ui-skin-buns [data-ui="buy-item-vol"] > i { border-radius: 50%; background: var(--b-ink-3); box-shadow: inset 0 0 0 1px rgba(255, 243, 214, .35); }
+.ui-skin-buns [data-ui="buy-item-vol"] > i.is-on { background: var(--b-butter); box-shadow: none; }
+.ui-skin-buns.ui--land [data-ui="buy-list"] > :nth-child(odd) { rotate: -.6deg; } .ui-skin-buns.ui--land [data-ui="buy-list"] > :nth-child(even) { rotate: .5deg; }
+
+/* ---------- confirmation, replay ---------- */
+.ui-skin-buns [data-ui="confirm-question"] { color: var(--ui-ink); font-weight: 700; }
+.ui-skin-buns [data-ui="confirm-money"], .ui-skin-buns [data-ui="replay-rows"] { background: var(--b-ink-2); border-radius: calc(var(--b-r) * .6); padding: .6em .9em; }
+.ui-skin-buns [data-ui="confirm-note"] { color: var(--ui-warn); }
+.ui-skin-buns [data-ui="replay-row"].is-strong [data-ui="replay-row-value"] { color: var(--b-butter); }
+.ui-skin-buns [data-ui="replay-row"].is-strong > :first-child { color: var(--ui-ink); }
+.ui-skin-buns [data-ui="replay-note"] { color: var(--ui-ink-dim); }
+
+/* ---------- rules ---------- */
+/* v3.2: the card reads one step larger and airier (text x1.14, line height 1.45, wider gaps between blocks and sections) */
+.ui-skin-buns [data-ui="rules-body"] { scrollbar-color: var(--b-cream) var(--b-ink-2); font-weight: 500; --b-rb: calc(var(--ui-fs-body) * 1.14); --b-rs: calc(var(--ui-fs-small) * 1.14);
+  font-size: var(--b-rb); line-height: 1.45; letter-spacing: .01em; gap: calc(var(--ui-panel-gap) * 2.4); }
+.ui-skin-buns [data-ui="rules-section"] { gap: calc(var(--ui-panel-gap) * 1.35); }
+.ui-skin-buns [data-ui="rules-body"] [data-ui="rules-h"] { font-size: calc(var(--ui-fs-head) * 1.14); }
+.ui-skin-buns [data-ui="rules-p"] { line-height: 1.45; }
+.ui-skin-buns [data-ui="rules-pay"] { gap: calc(var(--ui-gap-s) * 1.5); }
+.ui-skin-buns :is([data-ui="rules-pay-rows"], [data-ui="rules-modes"]) { font-size: var(--b-rs); line-height: 1.35; }
+.ui-skin-buns [data-ui="rules-modes"] { row-gap: .35em; }
+.ui-skin-buns [data-ui="rules-h"] { color: var(--b-cream); padding-bottom: .25em; border-bottom: var(--b-line) dotted rgba(255, 243, 214, .3); }
+.ui-skin-buns [data-ui="rules-pay-name"], .ui-skin-buns [data-ui="rules-feature-name"] { color: var(--b-cream); font-weight: 800; }
+.ui-skin-buns [data-ui="rules-pay-n"] { color: var(--ui-ink-dim); }
+.ui-skin-buns [data-ui="rules-pay-row"] { gap: .5em; }
+.ui-skin-buns.ui--short [data-ui="rules-pay-item"] { border-width: 0; }
+.ui-skin-buns.ui--short [data-ui="rules-pay-img"] { width: 30px; height: 30px; }
+.ui-skin-buns [data-ui="rules-mode-name"] { font-weight: 700; }
+.ui-skin-buns [data-ui="rules-key"] [data-ui-icon] { color: var(--b-cream); }
+.ui-skin-buns [data-ui="rules-foot"], .ui-skin-buns [data-ui="rules-version"], .ui-skin-buns [data-ui="settings-version"] { color: var(--ui-ink-dim); }
+
+/* ---------- intro: brand opening, then the game's loader ---------- */
+.ui-skin-buns [data-ui="intro"] { background: var(--b-ink); }
+.ui-skin-buns [data-ui="intro-game"] { isolation: isolate; }
+.ui-skin-buns [data-ui="intro-game"] > [data-ui-deco] { z-index: -1; overflow: hidden; }
+.ui-skin-buns [data-ui="intro-game"] .b-corner { width: min(38%, calc(var(--u) * 46)); fill: var(--b-ink-2); }
+.ui-skin-buns [data-ui="intro-game"] .b-corner--bl { right: auto; top: auto; left: 0; bottom: 0; rotate: 180deg; }
+.ui-skin-buns [data-ui="intro-panel"] { border-color: var(--b-cream); box-shadow: var(--b-drop-s); }
+.ui-skin-buns [data-ui="intro-panel-title"] { color: var(--b-cream); }
+.ui-skin-buns [data-ui="intro-panel-text"] { color: var(--ui-ink-dim); font-weight: 500; }
+.ui-skin-buns [data-ui="intro-progress"] { background: var(--b-ink-2); border: var(--b-line) solid var(--b-cream); border-radius: 99px; height: max(10px, calc(var(--u) * 2.2)); }
+.ui-skin-buns [data-ui="intro-progress-fill"] { background: var(--b-paper); border-radius: 99px; }
+.ui-skin-buns [data-ui="intro-status"] { color: var(--ui-ink-dim); font-weight: 700; }
+.ui-skin-buns [data-ui="intro"].is-ready [data-ui="intro-continue"] { animation: buns-nudge 1.5s var(--b-spring) infinite; padding: 0 1.6em; text-transform: uppercase; }
+.ui-skin-buns .b-ac { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: var(--b-ink); overflow: hidden; }
+.ui-skin-buns .b-ac-logo { width: min(70%, calc(var(--u) * 96)); height: auto; overflow: visible; }
+.ui-skin-buns .b-ac-bun, .ui-skin-buns .b-ac-word { fill: var(--b-paper); }
+.ui-skin-buns .b-ac-shadow { fill: var(--b-black); }
+.ui-skin-buns .b-ac-bun { transform-box: fill-box; transform-origin: 50% 100%; animation: buns-ac-drop .9s cubic-bezier(.3, 1.6, .5, 1) both; }
+.ui-skin-buns .b-ac-shadow { transform-box: fill-box; transform-origin: 50% 50%; animation: buns-ac-shadow .9s ease-out both; }
+.ui-skin-buns .b-ac-word { animation: buns-ac-wipe .5s .78s steps(7) both; }
+.ui-skin-buns .b-ac-ring { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 34); height: calc(var(--u) * 34); margin: calc(var(--u) * -17) 0 0 calc(var(--u) * -17 - 20%); border: calc(var(--u) * .7) solid var(--b-cream); border-radius: 50%; opacity: 0;
+  animation: buns-ac-ring .7s .5s ease-out both; }
+.ui-skin-buns .b-ac-ring2 { animation-delay: .64s; border-style: dotted; }
+.ui-skin-buns .b-ac--still .b-ac-ring { display: none; }
+
+/* ---------- moments: big win, bonus cards, Mystery ---------- */
+.ui-skin-buns .ui-moment { background: rgba(10, 8, 13, .6); isolation: isolate; }
+.ui-skin-buns .ui-moment > [data-ui-deco] { z-index: -1; overflow: hidden; }
+.ui-skin-buns .b-rays, .ui-skin-buns .b-bands, .ui-skin-buns .b-burst { position: absolute; left: 50%; top: 50%; }
+.ui-skin-buns .b-rays { width: 220vmax; height: 220vmax; margin: -110vmax 0 0 -110vmax; fill: var(--ui-accent); opacity: 0; }
+.ui-skin-buns .b-bands { left: 0; top: 0; width: 100%; height: 100%; opacity: 0; }
+.ui-skin-buns .b-band { fill: var(--ui-accent); stroke: var(--b-cream); stroke-width: var(--b-line); vector-effect: non-scaling-stroke; } .ui-skin-buns .b-band2 { fill: var(--b-paper); stroke: var(--b-ink); }
+.ui-skin-buns .b-band-ink { fill: var(--b-black); }
+.ui-skin-buns .b-bands > * { vector-effect: non-scaling-stroke; }
+.ui-skin-buns .b-burst { --b-bw: calc(var(--u) * 84); width: var(--b-bw); height: var(--b-bw); margin: calc(var(--b-bw) / -2) 0 0 calc(var(--b-bw) / -2); overflow: visible; }
+.ui-skin-buns .b-burst-fill { fill: var(--ui-accent); } .ui-skin-buns .b-burst-line { fill: none; stroke: var(--b-cream); stroke-width: 2.6; stroke-linejoin: round; }
+.ui-skin-buns .b-burst-back { fill: var(--b-ink); stroke: var(--b-cream); stroke-width: 1.6; stroke-linejoin: round; opacity: 0; }
+.ui-skin-buns .ui-moment.is-open .b-burst { animation: buns-burst .5s var(--b-spring); }
+/* cards sit on a smaller burst that peeks out behind them */
+.ui-skin-buns [data-ui="bonusintro"] .b-burst, .ui-skin-buns [data-ui="bonustotal"] .b-burst, .ui-skin-buns [data-ui="mystery"] .b-burst { --b-bw: min(calc(var(--u) * 118), 150vmin); }
+.ui-skin-buns.ui--port .b-burst { --b-bw: calc(var(--u) * 104); }
+.ui-skin-buns.ui--port [data-ui="bonusintro"] .b-burst, .ui-skin-buns.ui--port [data-ui="bonustotal"] .b-burst, .ui-skin-buns.ui--port [data-ui="mystery"] .b-burst { --b-bw: calc(var(--u) * 150); }
+/* tiers: bigger burst, then the bands, then the rays */
+.ui-skin-buns [data-ui="bigwin"][data-tier="mega"] .b-burst { --b-bw: calc(var(--u) * 92); }
+.ui-skin-buns [data-ui="bigwin"][data-tier="epic"] .b-burst { --b-bw: calc(var(--u) * 98); }
+.ui-skin-buns [data-ui="bigwin"][data-tier="max"] .b-burst, .ui-skin-buns [data-ui="bonustotal"].is-max .b-burst { --b-bw: calc(var(--u) * 104); }
+.ui-skin-buns.ui--port [data-ui="bigwin"]:not([data-tier="big"]) .b-burst { --b-bw: calc(var(--u) * 116); }
+.ui-skin-buns [data-ui="bigwin"]:not([data-tier="big"]) .b-bands { opacity: 1; animation: buns-bands .4s ease-out; }
+.ui-skin-buns [data-ui="bigwin"][data-tier="epic"] .b-burst-back, .ui-skin-buns [data-ui="bigwin"][data-tier="max"] .b-burst-back, .ui-skin-buns [data-ui="bonustotal"].is-max .b-burst-back { opacity: 1; }
+.ui-skin-buns [data-ui="bigwin"][data-tier="epic"] .b-rays { opacity: .3; animation: buns-turn 40s linear infinite; }
+.ui-skin-buns [data-ui="bigwin"][data-tier="max"] .b-rays, .ui-skin-buns [data-ui="bonustotal"].is-max .b-rays { opacity: .55; animation: buns-turn 22s linear infinite; }
+/* lettering: live text gets the same ink line and hard shadow as the painted titles */
+.ui-skin-buns [data-ui="bigwin-title"], .ui-skin-buns [data-ui="bonustotal-title"], .ui-skin-buns [data-ui="bigwin-amount"], .ui-skin-buns [data-ui="bonustotal-amount"], .ui-skin-buns [data-ui="bigwin-mult"], .ui-skin-buns [data-ui="bonustotal-mult"],
+.ui-skin-buns [data-ui="bonusintro-spins-value"], .ui-skin-buns [data-ui="mystery-card-share"] { color: var(--b-cream); --b-o: max(1.5px, .055em); line-height: 1.12;
+  text-shadow: var(--b-o) 0 var(--b-ink), calc(var(--b-o) * -1) 0 var(--b-ink), 0 var(--b-o) var(--b-ink), 0 calc(var(--b-o) * -1) var(--b-ink), var(--b-o) var(--b-o) var(--b-ink), calc(var(--b-o) * -1) var(--b-o) var(--b-ink),
+    var(--b-o) calc(var(--b-o) * -1) var(--b-ink), calc(var(--b-o) * -1) calc(var(--b-o) * -1) var(--b-ink), calc(var(--b-o) * 1.6) calc(var(--b-o) * 2.4) 0 var(--b-ink), calc(var(--b-o) * 2) calc(var(--b-o) * 3) 0 var(--b-black); }
+.ui-skin-buns [data-ui="bigwin-amount"].is-painted, .ui-skin-buns [data-ui="bonustotal-amount"].is-painted, .ui-skin-buns [data-ui="bonusintro-spins-value"].is-painted { text-shadow: none; }
+/* nothing of a moment reaches the edge of the screen: title and amount stay inside 92 % of the width at every size.
+   The title picture takes the largest size that fits both the title height and that width (it keeps its ratio, never letterboxed);
+   a painted number carries its own side room, so the ink line of its first and last glyph is never cut by the fitted box. */
+.ui-skin-buns [data-ui="bigwin"] { gap: calc(var(--u) * 1.3); padding-inline: 4%; }
+.ui-skin-buns [data-ui="bigwin-title"] > img { margin: 0 auto; height: auto; max-height: var(--ui-title-h); }
+.ui-skin-buns [data-ui="bonustotal-title"] > img { margin: 0 auto; height: auto; max-height: calc(var(--ui-title-h) * .62); }
+.ui-skin-buns .is-painted > .ui-num { padding-inline: .09em; }
+.ui-skin-buns [data-ui="bigwin-mult"] { color: var(--b-butter); font-family: var(--ui-font-display); font-weight: 400; }
+.ui-skin-buns [data-ui="bonustotal-mult"] { color: var(--b-butter); font-family: var(--ui-font-display); font-weight: 400; }
+.ui-skin-buns [data-ui="bigwin-hint"] { color: var(--ui-ink); background: var(--ui-plate); border-radius: 99px; padding: .3em 1em; margin-top: calc(var(--u) * 1.6); font-weight: 700; }
+.ui-skin-buns [data-ui="bigwin"][data-tier="big"].is-open [data-ui="bigwin-title"] { animation: buns-slam-a .42s var(--b-spring); }
+.ui-skin-buns [data-ui="bigwin"][data-tier="mega"].is-open [data-ui="bigwin-title"] { animation: buns-slam-b .42s var(--b-spring); }
+.ui-skin-buns [data-ui="bigwin"][data-tier="epic"].is-open [data-ui="bigwin-title"] { animation: buns-slam-c .42s var(--b-spring); }
+.ui-skin-buns [data-ui="bigwin"][data-tier="max"].is-open [data-ui="bigwin-title"] { animation: buns-slam-d .5s var(--b-spring); }
+.ui-skin-buns .is-counting [data-ui="bigwin-amount"], .ui-skin-buns .is-counting [data-ui="bonustotal-amount"] { animation: buns-count .22s ease-in-out infinite; }
+/* bonus cards */
+.ui-skin-buns [data-ui="bonusintro-name"], .ui-skin-buns [data-ui="bonustotal-name"], .ui-skin-buns [data-ui="mystery-title"] { color: var(--b-cream); }
+.ui-skin-buns [data-ui="bonusintro-rule"] { color: var(--ui-ink); }
+.ui-skin-buns [data-ui="bonusintro-spins-label"] { font-family: var(--ui-font-display); font-weight: 400; color: var(--b-butter); }
+.ui-skin-buns[lang="tr"] [data-ui="bonusintro-spins-label"] { font-weight: 800; }
+.ui-skin-buns [data-ui="bonusintro-spins"] { align-items: center; }
+.ui-skin-buns [data-ui="bonusintro-spins-value"] { font-family: var(--ui-font-display); font-weight: 400; font-size: calc(var(--ui-fs-title) * 2.2); }
+/* v3.2.2: the shell counts the free spins up; when the number stops it bounces like dough */
+.ui-skin-buns [data-ui="bonusintro"].is-open:not(.is-counting) [data-ui="bonusintro-spins-value"] { animation: buns-bump .42s var(--b-spring); }
+/* Mystery cards. v3.2.2: the shell runs a light over the cards (.is-lit, card root .is-rolling): the lit bun hops up with a cream
+   line; it stops on the drawn card, which squashes into the accent colour with a cream ring popping off it. Top outcome
+   (.is-top-result): bigger squash, two rings, the rays turn behind the card. Blank (.is-blank-result): no hop, no ring. */
+.ui-skin-buns [data-ui="mystery-card"] { transition: translate .16s var(--b-spring), scale .16s var(--b-spring), background-color .08s linear, border-color .08s linear, opacity .1s linear; }
+.ui-skin-buns [data-ui="mystery-card"]::before, .ui-skin-buns [data-ui="mystery-card"]::after { content: ""; position: absolute; inset: calc(var(--b-line) * -1); border: var(--b-line) solid var(--b-cream); border-radius: inherit; opacity: 0; pointer-events: none; }
+.ui-skin-buns [data-ui="mystery-card-name"] { color: var(--ui-ink); }
+.ui-skin-buns [data-ui="mystery-card-share"] { font-family: var(--ui-font-display); font-weight: 400; }
+.ui-skin-buns [data-ui="mystery"].is-rolling [data-ui="mystery-card"]:not(.is-lit) { opacity: .66; }
+.ui-skin-buns [data-ui="mystery-card"].is-lit { background: var(--b-ink-3); border-color: var(--b-cream); box-shadow: var(--b-drop-s); translate: 0 -4%; scale: 1.05; }
+.ui-skin-buns [data-ui="mystery-card"].is-lit [data-ui="mystery-card-share"] { color: var(--b-butter); }
+.ui-skin-buns [data-ui="mystery"].is-rolling [data-ui="mystery-result"] { color: var(--b-butter); font-family: var(--ui-font-display); font-weight: 400; animation: buns-count .3s ease-in-out infinite; }
+.ui-skin-buns[lang="tr"] [data-ui="mystery"].is-rolling [data-ui="mystery-result"] { font-weight: 800; }
+.ui-skin-buns [data-ui="mystery-card"].is-picked { background: var(--ui-accent); border-color: var(--b-cream); box-shadow: var(--b-drop-s); translate: 0 -5%; }
+.ui-skin-buns [data-ui="mystery-card"].is-picked [data-ui="mystery-card-name"] { color: var(--ui-accent-ink); }
+.ui-skin-buns [data-ui="mystery"].is-open-result [data-ui="mystery-card"].is-picked { animation: buns-my-land .5s var(--b-spring); }
+.ui-skin-buns [data-ui="mystery"].is-open-result:not(.is-blank-result) [data-ui="mystery-card"].is-picked::after { animation: buns-my-ring .55s ease-out; }
+.ui-skin-buns [data-ui="mystery"].is-open-result:not(.is-blank-result) [data-ui="mystery-result"] b { display: inline-block; animation: buns-bump .42s var(--b-spring); }
+.ui-skin-buns [data-ui="mystery-card"].is-out { opacity: .45; transition: opacity .3s linear; }
+.ui-skin-buns [data-ui="mystery-card"].is-blank { border-style: dashed; }
+/* the blank lands calmly: cream dashed line on ink, no hop */
+.ui-skin-buns [data-ui="mystery"].is-blank-result [data-ui="mystery-card"].is-picked { background: var(--b-ink-3); translate: none; animation: none; }
+.ui-skin-buns [data-ui="mystery"].is-blank-result [data-ui="mystery-card"].is-picked [data-ui="mystery-card-name"] { color: var(--ui-ink); }
+/* the top outcome: a bigger squash, two rings, the rays turn behind */
+.ui-skin-buns [data-ui="mystery"].is-top-result [data-ui="mystery-card"].is-picked { animation: buns-my-land-top .6s var(--b-spring); }
+.ui-skin-buns [data-ui="mystery"].is-open-result.is-top-result [data-ui="mystery-card"].is-picked::after { animation: buns-my-ring .6s ease-out, buns-my-ring .6s ease-out .7s; }
+.ui-skin-buns [data-ui="mystery"].is-top-result [data-ui="mystery-card"].is-picked::before { animation: buns-my-ring .6s ease-out .16s; }
+.ui-skin-buns [data-ui="mystery"].is-top-result .b-rays { opacity: .35; animation: buns-turn 26s linear infinite; }
+.ui-skin-buns [data-ui="mystery"].is-top-result .b-burst-back { opacity: 1; }
+.ui-skin-buns [data-ui="mystery"].is-top-result .b-burst { animation: buns-burst .5s var(--b-spring); }
+.ui-skin-buns [data-ui="mystery"].is-top-result [data-ui="mystery-title"] { animation: buns-bump .46s var(--b-spring); }      /* starts at its size: the core fits the card in the same moment */
+.ui-skin-buns [data-ui="mystery-result"] { color: var(--ui-ink); font-weight: 700; }
+@keyframes buns-my-land { 0% { transform: scale(1.04); } 28% { transform: scale(1.18, .84); } 58% { transform: scale(.94, 1.08); } 80% { transform: scale(1.02, .98); } 100% { transform: none; } }
+@keyframes buns-my-land-top { 0% { transform: scale(1.04); } 24% { transform: scale(1.3, .78) rotate(-2deg); } 52% { transform: scale(.9, 1.14) rotate(1.5deg); } 76% { transform: scale(1.04, .97); } 100% { transform: none; } }
+@keyframes buns-my-ring { 0% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.32, 1.42); } }
+
+/* ---------- error ---------- */
+.ui-skin-buns [data-ui="error-panel"] { border-color: var(--ui-bad); }
+.ui-skin-buns [data-ui="error-title"] { color: var(--ui-bad); }
+
+/* ---------- motion ---------- */
+@keyframes buns-bump { 0% { transform: scale(1); } 35% { transform: scale(1.16, .8); } 70% { transform: scale(.94, 1.1); } }
+@keyframes buns-breathe { 0%, 100% { scale: 1; } 50% { scale: 1.035 .975; } }
+@keyframes buns-blink { 0%, 94%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+@keyframes buns-wobble { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes buns-pop { from { transform: scale(.6, .4); opacity: 0; } }
+@keyframes buns-rise { 0% { transform: translateY(12%) scale(.8, .62); opacity: 0; } 55% { transform: translateY(-1.5%) scale(1.04, .97); opacity: 1; } 78% { transform: scale(.985, 1.02); } }
+@keyframes buns-nudge { 0%, 70%, 100% { transform: none; } 80% { transform: scale(1.08, .9); } 90% { transform: scale(.96, 1.06); } }
+@keyframes buns-burst { 0% { transform: scale(.2) rotate(-30deg); opacity: 0; } 60% { transform: scale(1.1) rotate(4deg); opacity: 1; } }
+@keyframes buns-bands { from { transform: scaleX(0); } }
+@keyframes buns-turn { to { transform: rotate(360deg); } }
+@keyframes buns-slam-a { from { transform: scale(2.6); opacity: 0; } 60% { transform: scale(.9, 1.1); opacity: 1; } }
+@keyframes buns-slam-b { from { transform: scale(2.6); opacity: 0; } 60% { transform: scale(.9, 1.1); opacity: 1; } }
+@keyframes buns-slam-c { from { transform: scale(2.8); opacity: 0; } 60% { transform: scale(.88, 1.12); opacity: 1; } }
+@keyframes buns-slam-d { from { transform: scale(3.2) rotate(8deg); opacity: 0; } 55% { transform: scale(.86, 1.14); opacity: 1; } 80% { transform: scale(1.05, .96); } }
+@keyframes buns-count { 50% { transform: translateY(-2%); } }
+@keyframes buns-ac-drop { 0% { transform: translateY(-170%) scale(.7, 1.2); } 60% { transform: translateY(0) scale(1.25, .75); } 80% { transform: scale(.92, 1.08); } }
+@keyframes buns-ac-shadow { 0% { transform: scale(.2); opacity: 0; } 60% { transform: scale(1.3, 1); opacity: 1; } 80% { transform: scale(.94, 1); } }
+@keyframes buns-ac-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes buns-ac-ring { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.9); } }
+@media (prefers-reduced-motion: reduce) { .ui-skin-buns, .ui-skin-buns * { animation: none !important; transition: none !important; } }

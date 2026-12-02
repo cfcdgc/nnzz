@@ -1,0 +1,34 @@
+{
+  "oyun": "jaguar_heartbreak",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.15,
+  "sims": {
+    "varsayilan": 40000,
+    "capTut": 25,
+    "mod": {
+      "base":    { "dogal": 600000, "fifth": 40000, "serpent": 20000, "night": 15000 },
+      "ante":    { "dogal": 500000, "fifth": 40000, "serpent": 20000, "night": 15000 },
+      "strike":  { "strike": 200000 },
+      "fifth":   { "fifth": 60000 },
+      "serpent": { "serpent": 50000 },
+      "mystery": { "none": 30000, "fifth": 30000, "serpent": 30000, "night": 30000 }
+    },
+    "arama": {
+      "base":    { "dogal": 0, "fifth": 3000000, "serpent": 600000 },
+      "ante":    { "fifth": 2000000, "serpent": 300000 },
+      "strike":  { "strike": 1000000 },
+      "fifth":   { "fifth": 2000000 },
+      "serpent": { "serpent": 200000 },
+      "mystery": { "fifth": 1000000, "serpent": 200000 }
+    }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "ante": 6000 },
+  "tiltSiniri": 0.05,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 20,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

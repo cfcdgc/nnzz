@@ -1,0 +1,29 @@
+{
+ "tahta_hucre_px": 100,
+ "sembol_uzun_kenar_ort": 0.86,
+ "sembol_kaplama_ort": 0.474,
+ "tahta_zemin_rgb": [
+  2,
+  42,
+  37
+ ],
+ "dizilim": {
+  "hucre_px": 88,
+  "dis_kutu": [
+   319,
+   20,
+   960,
+   633
+  ],
+  "ic_kutu": [
+   381,
+   97,
+   909,
+   537
+  ],
+  "maskot_ust_y": -62,
+  "tahta_cerceve_Y_yuzde": 85.1,
+  "tahta_cerceve_G_yuzde": 50.1,
+  "alt_bar_bolgesi_ust_y": 634
+ }
+}

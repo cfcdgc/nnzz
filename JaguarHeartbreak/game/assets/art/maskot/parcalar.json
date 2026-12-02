@@ -1,0 +1,1369 @@
+{
+ "oyun": "Jaguar Heartbreak (AW29)",
+ "surum": 1,
+ "birim": "design px (1280x720 landscape). maskot: x,y = pivot relative to the parent pivot (parent at rot 0); root (govde) x,y = 0 at its pivot; rot degrees clockwise; texScale = stored px / design px. semboller: one cell 74x74, x,y = part centre relative to the cell centre.",
+ "kurallar": [
+  "rigid cut-out parts, no mesh bending; joints rotate under costume edges (arm roots in the armour arm holes, thigh roots under the skirt, forearm roots under the gold arm band, shin roots behind the thigh, neck under the head)",
+  "z order is fixed; nothing appears or disappears: kapak_* (eyelids) and kas_* (brows) are overlays, hide=true at rest, blink = eyelid scaleY 0 -> 1 -> 0; cene (jaw) rotation opens the mouth, no texture swap needed",
+  "kalp (ruby heart) is parented to the back forearm paw; to throw it, reparent to the stage keeping its world transform",
+  "on_* = screen-left limbs (in front), arka_* = screen-right limbs (behind the torso); the figure faces left"
+ ],
+ "maskot": {
+  "atlas": "maskot",
+  "parts": [
+   {
+    "name": "kuyruk3",
+    "tex": "maskot/kuyruk3",
+    "atlas": "maskot",
+    "frame": "kuyruk3",
+    "size": [
+     33.5,
+     74.3
+    ],
+    "pivot": [
+     0.566,
+     0.06
+    ],
+    "parent": "kuyruk2",
+    "x": -1.7,
+    "y": 61.1,
+    "rot": 0,
+    "z": -1,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kuyruk2",
+    "tex": "maskot/kuyruk2",
+    "atlas": "maskot",
+    "frame": "kuyruk2",
+    "size": [
+     19.8,
+     74.5
+    ],
+    "pivot": [
+     0.535,
+     0.08
+    ],
+    "parent": "kuyruk1",
+    "x": 0.1,
+    "y": 54.3,
+    "rot": 0,
+    "z": 0,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kuyruk1",
+    "tex": "maskot/kuyruk1",
+    "atlas": "maskot",
+    "frame": "kuyruk1",
+    "size": [
+     22.9,
+     66.2
+    ],
+    "pivot": [
+     0.472,
+     0.08
+    ],
+    "parent": "govde",
+    "x": 16.9,
+    "y": 17.7,
+    "rot": 0,
+    "z": 1,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "bacak_arka_alt",
+    "tex": "maskot/bacak_arka_alt",
+    "atlas": "maskot",
+    "frame": "bacak_arka_alt",
+    "size": [
+     59.2,
+     86.4
+    ],
+    "pivot": [
+     0.337,
+     0.09
+    ],
+    "parent": "bacak_arka_ust",
+    "x": 1.8,
+    "y": 51.4,
+    "rot": 0,
+    "z": 2,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "bacak_arka_ust",
+    "tex": "maskot/bacak_arka_ust",
+    "atlas": "maskot",
+    "frame": "bacak_arka_ust",
+    "size": [
+     45.7,
+     73.4
+    ],
+    "pivot": [
+     0.533,
+     0.14
+    ],
+    "parent": "govde",
+    "x": 18.6,
+    "y": 21.6,
+    "rot": 0,
+    "z": 3,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kol_arka_alt",
+    "tex": "maskot/kol_arka_alt",
+    "atlas": "maskot",
+    "frame": "kol_arka_alt",
+    "size": [
+     45.0,
+     78.5
+    ],
+    "pivot": [
+     0.287,
+     0.1
+    ],
+    "parent": "kol_arka_ust",
+    "x": 4.3,
+    "y": 49.4,
+    "rot": 0,
+    "z": 4,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kol_arka_ust",
+    "tex": "maskot/kol_arka_ust",
+    "atlas": "maskot",
+    "frame": "kol_arka_ust",
+    "size": [
+     34.7,
+     74.9
+    ],
+    "pivot": [
+     0.395,
+     0.14
+    ],
+    "parent": "govde",
+    "x": 35.0,
+    "y": -28.5,
+    "rot": 0,
+    "z": 5,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kalp",
+    "tex": "maskot/kalp",
+    "atlas": "maskot",
+    "frame": "kalp",
+    "size": [
+     35.6,
+     36.3
+    ],
+    "pivot": [
+     0.5,
+     0.62
+    ],
+    "parent": "kol_arka_alt",
+    "x": 9.4,
+    "y": 53.4,
+    "rot": 0,
+    "z": 6,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "bacak_on_alt",
+    "tex": "maskot/bacak_on_alt",
+    "atlas": "maskot",
+    "frame": "bacak_on_alt",
+    "size": [
+     59.0,
+     85.9
+    ],
+    "pivot": [
+     0.703,
+     0.09
+    ],
+    "parent": "bacak_on_ust",
+    "x": -4.2,
+    "y": 51.3,
+    "rot": 0,
+    "z": 7,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "bacak_on_ust",
+    "tex": "maskot/bacak_on_ust",
+    "atlas": "maskot",
+    "frame": "bacak_on_ust",
+    "size": [
+     46.4,
+     73.3
+    ],
+    "pivot": [
+     0.505,
+     0.14
+    ],
+    "parent": "govde",
+    "x": -16.9,
+    "y": 21.6,
+    "rot": 0,
+    "z": 8,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "govde",
+    "tex": "maskot/govde",
+    "atlas": "maskot",
+    "frame": "govde",
+    "size": [
+     84.4,
+     98.3
+    ],
+    "pivot": [
+     0.5,
+     0.62
+    ],
+    "parent": null,
+    "x": 0.0,
+    "y": 0.0,
+    "rot": 0,
+    "z": 10,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "pestamal",
+    "tex": "maskot/pestamal",
+    "atlas": "maskot",
+    "frame": "pestamal",
+    "size": [
+     38.6,
+     65.4
+    ],
+    "pivot": [
+     0.5,
+     0.05
+    ],
+    "parent": "govde",
+    "x": 0.0,
+    "y": 7.9,
+    "rot": 0,
+    "z": 12,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "tac_arka",
+    "tex": "maskot/tac_arka",
+    "atlas": "maskot",
+    "frame": "tac_arka",
+    "size": [
+     92.0,
+     83.6
+    ],
+    "pivot": [
+     0.5,
+     0.95
+    ],
+    "parent": "bas",
+    "x": 6.3,
+    "y": -64.6,
+    "rot": 0,
+    "z": 13,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "cene",
+    "tex": "maskot/cene",
+    "atlas": "maskot",
+    "frame": "cene",
+    "size": [
+     48.2,
+     35.8
+    ],
+    "pivot": [
+     0.5,
+     0.12
+    ],
+    "parent": "bas",
+    "x": 16.8,
+    "y": -20.5,
+    "rot": 0,
+    "z": 14,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "bas",
+    "tex": "maskot/bas",
+    "atlas": "maskot",
+    "frame": "bas",
+    "size": [
+     105.1,
+     78.8
+    ],
+    "pivot": [
+     0.44,
+     0.92
+    ],
+    "parent": "govde",
+    "x": -1.7,
+    "y": -49.1,
+    "rot": 0,
+    "z": 15,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kupe_sol",
+    "tex": "maskot/kupe_sol",
+    "atlas": "maskot",
+    "frame": "kupe_sol",
+    "size": [
+     13.8,
+     23.7
+    ],
+    "pivot": [
+     0.5,
+     0.12
+    ],
+    "parent": "bas",
+    "x": -35.7,
+    "y": -33.1,
+    "rot": 0,
+    "z": 16,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kupe_sag",
+    "tex": "maskot/kupe_sag",
+    "atlas": "maskot",
+    "frame": "kupe_sag",
+    "size": [
+     12.6,
+     21.5
+    ],
+    "pivot": [
+     0.5,
+     0.12
+    ],
+    "parent": "bas",
+    "x": 49.4,
+    "y": -37.1,
+    "rot": 0,
+    "z": 16,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "tac_on",
+    "tex": "maskot/tac_on",
+    "atlas": "maskot",
+    "frame": "tac_on",
+    "size": [
+     58.7,
+     45.0
+    ],
+    "pivot": [
+     0.5,
+     0.9
+    ],
+    "parent": "bas",
+    "x": 9.5,
+    "y": -66.2,
+    "rot": 0,
+    "z": 17,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kapak_sol",
+    "tex": "maskot/kapak_sol",
+    "atlas": "maskot",
+    "frame": "kapak_sol",
+    "size": [
+     15.7,
+     8.4
+    ],
+    "pivot": [
+     0.5,
+     0.15
+    ],
+    "parent": "bas",
+    "x": 6.3,
+    "y": -46.1,
+    "rot": 0,
+    "z": 18,
+    "texScale": 2.33,
+    "hide": true
+   },
+   {
+    "name": "kapak_sag",
+    "tex": "maskot/kapak_sag",
+    "atlas": "maskot",
+    "frame": "kapak_sag",
+    "size": [
+     13.5,
+     7.2
+    ],
+    "pivot": [
+     0.5,
+     0.15
+    ],
+    "parent": "bas",
+    "x": 35.7,
+    "y": -48.1,
+    "rot": 0,
+    "z": 18,
+    "texScale": 2.33,
+    "hide": true
+   },
+   {
+    "name": "kas_sol",
+    "tex": "maskot/kas_sol",
+    "atlas": "maskot",
+    "frame": "kas_sol",
+    "size": [
+     14.5,
+     8.4
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "bas",
+    "x": 4.2,
+    "y": -50.5,
+    "rot": 0,
+    "z": 19,
+    "texScale": 2.33,
+    "hide": true
+   },
+   {
+    "name": "kas_sag",
+    "tex": "maskot/kas_sag",
+    "atlas": "maskot",
+    "frame": "kas_sag",
+    "size": [
+     13.1,
+     6.9
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "parent": "bas",
+    "x": 35.7,
+    "y": -52.0,
+    "rot": 0,
+    "z": 19,
+    "texScale": 2.33,
+    "hide": true
+   },
+   {
+    "name": "kol_on_alt",
+    "tex": "maskot/kol_on_alt",
+    "atlas": "maskot",
+    "frame": "kol_on_alt",
+    "size": [
+     51.1,
+     85.9
+    ],
+    "pivot": [
+     0.349,
+     0.1
+    ],
+    "parent": "kol_on_ust",
+    "x": -5.3,
+    "y": 49.4,
+    "rot": 0,
+    "z": 20,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "kol_on_ust",
+    "tex": "maskot/kol_on_ust",
+    "atlas": "maskot",
+    "frame": "kol_on_ust",
+    "size": [
+     34.9,
+     74.9
+    ],
+    "pivot": [
+     0.615,
+     0.14
+    ],
+    "parent": "govde",
+    "x": -35.0,
+    "y": -28.5,
+    "rot": 0,
+    "z": 21,
+    "texScale": 2.33,
+    "hide": false
+   },
+   {
+    "name": "omuz_on",
+    "tex": "maskot/omuz_on",
+    "atlas": "maskot",
+    "frame": "omuz_on",
+    "size": [
+     14.8,
+     32.9
+    ],
+    "pivot": [
+     0.0,
+     0.0
+    ],
+    "parent": "govde",
+    "x": -40.8,
+    "y": -44.9,
+    "rot": 0,
+    "z": 22,
+    "texScale": 2.33,
+    "hide": false
+   }
+  ],
+  "pozlar": {
+   "durus": {},
+   "comelme": {
+    "_root": [
+     0,
+     0,
+     -12
+    ],
+    "bas": 10,
+    "bacak_on_ust": 95,
+    "bacak_on_alt": -150,
+    "bacak_arka_ust": 70,
+    "bacak_arka_alt": -135,
+    "kol_on_ust": 25,
+    "kol_on_alt": -15,
+    "kol_arka_ust": -150,
+    "kol_arka_alt": 20,
+    "kuyruk1": -55,
+    "kuyruk2": -35,
+    "kuyruk3": -30,
+    "pestamal": 14,
+    "tac_arka": -6,
+    "tac_on": -4
+   },
+   "tutunma": {
+    "_root": [
+     0,
+     0,
+     -18
+    ],
+    "bas": 10,
+    "bacak_on_ust": 55,
+    "bacak_on_alt": -70,
+    "bacak_arka_ust": -10,
+    "bacak_arka_alt": -20,
+    "kol_on_ust": 120,
+    "kol_on_alt": -10,
+    "kol_arka_ust": -165,
+    "kol_arka_alt": 10,
+    "kuyruk1": -70,
+    "kuyruk2": -25,
+    "kuyruk3": -20,
+    "pestamal": 20
+   },
+   "sicrama": {
+    "_root": [
+     0,
+     0,
+     -25
+    ],
+    "bas": 12,
+    "bacak_on_ust": 95,
+    "bacak_on_alt": -60,
+    "bacak_arka_ust": -35,
+    "bacak_arka_alt": 30,
+    "kol_on_ust": 75,
+    "kol_on_alt": -30,
+    "kol_arka_ust": -120,
+    "kol_arka_alt": -25,
+    "kuyruk1": -95,
+    "kuyruk2": -30,
+    "kuyruk3": -40,
+    "pestamal": 30,
+    "tac_arka": -18,
+    "tac_on": -12
+   },
+   "firlatma": {
+    "_root": [
+     0,
+     0,
+     8
+    ],
+    "bas": -10,
+    "cene": -14,
+    "bacak_on_ust": 30,
+    "bacak_on_alt": -40,
+    "bacak_arka_ust": -20,
+    "bacak_arka_alt": 10,
+    "kol_on_ust": 50,
+    "kol_on_alt": 40,
+    "kol_arka_ust": -175,
+    "kol_arka_alt": -35,
+    "kuyruk1": -40,
+    "kuyruk2": 30,
+    "kuyruk3": 30,
+    "tac_arka": 12,
+    "tac_on": 10
+   },
+   "kukreme": {
+    "_root": [
+     0,
+     0,
+     4
+    ],
+    "bas": -16,
+    "cene": -26,
+    "bacak_on_ust": 25,
+    "bacak_on_alt": -30,
+    "bacak_arka_ust": -15,
+    "bacak_arka_alt": 15,
+    "kol_on_ust": 25,
+    "kol_on_alt": 60,
+    "kol_arka_ust": -40,
+    "kol_arka_alt": -80,
+    "kuyruk1": -80,
+    "kuyruk2": -40,
+    "kuyruk3": -40,
+    "tac_arka": 16,
+    "tac_on": 12
+   }
+  },
+  "temas": {
+   "durus": {
+    "on_ayak": [
+     -41.9,
+     148.5
+    ],
+    "arka_ayak": [
+     38.9,
+     149.1
+    ],
+    "on_pence": [
+     -35.2,
+     79.3
+    ],
+    "kalp": [
+     48.7,
+     69.9
+    ]
+   },
+   "comelme": {
+    "on_ayak": [
+     -2.0,
+     75.4
+    ],
+    "arka_ayak": [
+     58.3,
+     45.1
+    ],
+    "on_pence": [
+     -49.3,
+     84.5
+    ],
+    "kalp": [
+     62.3,
+     -127.9
+    ]
+   },
+   "tutunma": {
+    "on_ayak": [
+     -19.9,
+     138.9
+    ],
+    "arka_ayak": [
+     119.0,
+     96.5
+    ],
+    "on_pence": [
+     -147.9,
+     -28.6
+    ],
+    "kalp": [
+     14.3,
+     -136.8
+    ]
+   },
+   "sicrama": {
+    "on_ayak": [
+     -89.4,
+     111.1
+    ],
+    "arka_ayak": [
+     125.5,
+     92.5
+    ],
+    "on_pence": [
+     -100.2,
+     73.3
+    ],
+    "kalp": [
+     43.8,
+     -133.5
+    ]
+   },
+   "firlatma": {
+    "on_ayak": [
+     -72.8,
+     133.1
+    ],
+    "arka_ayak": [
+     49.0,
+     149.2
+    ],
+    "on_pence": [
+     -134.0,
+     -14.4
+    ],
+    "kalp": [
+     18.6,
+     -114.4
+    ]
+   },
+   "kukreme": {
+    "on_ayak": [
+     -66.4,
+     139.1
+    ],
+    "arka_ayak": [
+     41.8,
+     150.1
+    ],
+    "on_pence": [
+     -119.8,
+     16.0
+    ],
+    "kalp": [
+     109.4,
+     -18.4
+    ]
+   }
+  },
+  "poz_notu": "pose presets are rotations (deg) per part, _root = [dx, dy, rot] of the torso; blend between them with ease, overshoot on landings; comelme = idle on the terrace step, tutunma = hangs on the column 6 rim, sicrama = mid-air leap between steps, firlatma = heart throw at the disc, kukreme = roar on a lit ring"
+ },
+ "semboller": {
+  "heart": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "heart",
+   "statikSize": [
+    62.6,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.496,
+   "parts": [
+    {
+     "name": "l",
+     "tex": "heart_l",
+     "atlas": "sym",
+     "size": [
+      33.7,
+      47.0
+     ],
+     "x": -15.5,
+     "y": 6.0,
+     "z": 2,
+     "pivot": [
+      0.95,
+      0.9
+     ],
+     "note": "cracks away to the left, rotates about the bottom tip"
+    },
+    {
+     "name": "r",
+     "tex": "heart_r",
+     "atlas": "sym",
+     "size": [
+      33.2,
+      47.0
+     ],
+     "x": 15.7,
+     "y": 6.0,
+     "z": 2,
+     "pivot": [
+      0.05,
+      0.9
+     ],
+     "note": "cracks away to the right"
+    },
+    {
+     "name": "cap",
+     "tex": "heart_cap",
+     "atlas": "sym",
+     "size": [
+      40.6,
+      28.1
+     ],
+     "x": 0.1,
+     "y": -15.4,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "pops up when the heart splits, falls back"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "mask": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "mask",
+   "statikSize": [
+    65.1,
+    62.0
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.559,
+   "parts": [
+    {
+     "name": "jaw",
+     "tex": "mask_jaw",
+     "atlas": "sym",
+     "size": [
+      47.0,
+      25.0
+     ],
+     "x": 0.0,
+     "y": 19.8,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.1
+     ],
+     "note": "chatters: drops 6-10 px and snaps back (behind the mask)"
+    },
+    {
+     "name": "top",
+     "tex": "mask_top",
+     "atlas": "sym",
+     "size": [
+      57.4,
+      46.6
+     ],
+     "x": 0.0,
+     "y": -9.1,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "body"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "skull": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "skull",
+   "statikSize": [
+    61.6,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.567,
+   "parts": [
+    {
+     "name": "jaw",
+     "tex": "skull_jaw",
+     "atlas": "sym",
+     "size": [
+      47.5,
+      24.6
+     ],
+     "x": 0.0,
+     "y": 20.0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.1
+     ],
+     "note": "laughs: jaw drops and clacks 3 times"
+    },
+    {
+     "name": "top",
+     "tex": "skull_top",
+     "atlas": "sym",
+     "size": [
+      48.9,
+      46.5
+     ],
+     "x": 0.0,
+     "y": -9.1,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "note": "body"
+    },
+    {
+     "name": "eyes",
+     "tex": "skull_eyes",
+     "atlas": "sym",
+     "size": [
+      39.2,
+      16.7
+     ],
+     "x": 0.2,
+     "y": -6.8,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "red eye glow: fades in and flares on the win, additive feel"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "plume": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "plume",
+   "statikSize": [
+    65.1,
+    60.4
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.48,
+   "parts": [
+    {
+     "name": "back",
+     "tex": "plume_back",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      51.8
+     ],
+     "x": 0.0,
+     "y": -2.9,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "note": "fans out: scaleX 1 -> 1.25 with a whip"
+    },
+    {
+     "name": "front",
+     "tex": "plume_front",
+     "atlas": "sym",
+     "size": [
+      51.2,
+      55.1
+     ],
+     "x": 0.0,
+     "y": 1.2,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "note": "sways about the gold band"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "cacao": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "cacao",
+   "statikSize": [
+    59.8,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.536,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "cacao_body",
+     "atlas": "sym",
+     "size": [
+      54.8,
+      63.7
+     ],
+     "x": -1.7,
+     "y": 0.5,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "pod with beans"
+    },
+    {
+     "name": "lid",
+     "tex": "cacao_lid",
+     "atlas": "sym",
+     "size": [
+      53.4,
+      62.8
+     ],
+     "x": 2.4,
+     "y": -0.9,
+     "z": 2,
+     "pivot": [
+      0.15,
+      0.85
+     ],
+     "note": "shell lid: rest = closed over the beans; win = pops open (rotate -40 deg) and falls back"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "10": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "10",
+   "statikSize": [
+    63.6,
+    56.0
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.538,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "10",
+     "atlas": "sym",
+     "size": [
+      63.6,
+      56.0
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "J": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "J",
+   "statikSize": [
+    59.2,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.466,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "J",
+     "atlas": "sym",
+     "size": [
+      59.2,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "Q": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "Q",
+   "statikSize": [
+    62.7,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.549,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "Q",
+     "atlas": "sym",
+     "size": [
+      62.7,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "K": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "K",
+   "statikSize": [
+    61.4,
+    63.6
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.565,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "K",
+     "atlas": "sym",
+     "size": [
+      61.4,
+      63.6
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "A": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "A",
+   "statikSize": [
+    63.6,
+    61.3
+   ],
+   "doluluk": 0.86,
+   "kaplama": 0.484,
+   "parts": [
+    {
+     "name": "body",
+     "tex": "A",
+     "atlas": "sym",
+     "size": [
+      63.6,
+      61.3
+     ],
+     "x": 0,
+     "y": 0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "single carved stone letter; win story in code: crouch (squash 0.9/1.1), hop + spin 360, land with overshoot"
+    }
+   ]
+  },
+  "wild": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "wild",
+   "statikSize": [
+    65.1,
+    64.8
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.633,
+   "parts": [
+    {
+     "name": "disc",
+     "tex": "wild_disc",
+     "atlas": "sym",
+     "size": [
+      57.9,
+      57.7
+     ],
+     "x": 0.0,
+     "y": -3.1,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "obsidian disc, turns a little / flashes"
+    },
+    {
+     "name": "jaw",
+     "tex": "wild_jaw",
+     "atlas": "sym",
+     "size": [
+      41.0,
+      30.0
+     ],
+     "x": 0.0,
+     "y": 15.1,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.15
+     ],
+     "note": "roar: jaw drops wide"
+    },
+    {
+     "name": "head",
+     "tex": "wild_head",
+     "atlas": "sym",
+     "size": [
+      57.1,
+      44.6
+     ],
+     "x": 0.0,
+     "y": -5.6,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.7
+     ],
+     "note": "roar: head lifts back"
+    },
+    {
+     "name": "ribbon",
+     "tex": "wild_ribbon",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      29.4
+     ],
+     "x": 0.0,
+     "y": 17.2,
+     "z": 4,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "WILD ribbon, stays readable"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  },
+  "bonus": {
+   "size": [
+    74,
+    74
+   ],
+   "statik": "bonus",
+   "statikSize": [
+    63.9,
+    65.1
+   ],
+   "doluluk": 0.88,
+   "kaplama": 0.626,
+   "parts": [
+    {
+     "name": "rays",
+     "tex": "bonus_rays",
+     "atlas": "sym",
+     "size": [
+      51.4,
+      51.2
+     ],
+     "x": 0.0,
+     "y": -3.0,
+     "z": 1,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "ray ring spins slowly, fast on land/win"
+    },
+    {
+     "name": "stone",
+     "tex": "bonus_stone",
+     "atlas": "sym",
+     "size": [
+      39.4,
+      38.5
+     ],
+     "x": 0.0,
+     "y": -3.0,
+     "z": 2,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "sun stone face, pulses"
+    },
+    {
+     "name": "ribbon",
+     "tex": "bonus_ribbon",
+     "atlas": "sym",
+     "size": [
+      64.7,
+      25.9
+     ],
+     "x": 0.0,
+     "y": 15.7,
+     "z": 3,
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "note": "BONUS ribbon, stays readable"
+    }
+   ],
+   "note": "in-game actor = parts (rest pose reproduces the static); statik = paytable / rules page"
+  }
+ },
+ "sembol_atlas": "sym",
+ "spark": {
+  "tex": "spark",
+  "size": [
+   40,
+   40
+  ],
+  "blend": "add"
+ }
+}

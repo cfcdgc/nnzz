@@ -1,0 +1,9 @@
+event                p takes sec/take  credits
+sym_low              1 2/4   0.7 s          14
+1 events, 2 generations, 1.4 s of audio; estimate 14 credits at 10 credits/s
+ledger: 2960 spent so far of the cap 4000 [tools\ses-harcama.jsonl]
+account: starter, 11925 of 40000 credits left
+this run may spend at most 1040 credits (cap 4000, ledger 2960, reserve 500)
+made sym_low.mp3                0.7s   7 cr 12 KB
+made sym_low_4.mp3              0.7s   7 cr 12 KB
+made 2 ; this run 14 credits; ledger total 2974 of 4000; the account shows 0 gone (other sessions share it) and 11925 left

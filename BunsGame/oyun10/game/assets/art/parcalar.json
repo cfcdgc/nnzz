@@ -1,0 +1,1511 @@
+{
+ "semboller": {
+  "clam": {
+   "dosya": "sym/clam.webp",
+   "rol": "high",
+   "doluluk_uzun_kenar_yuzde": 93.0,
+   "kaplama_yuzde": 65.9,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "chips": {
+   "dosya": "sym/chips.webp",
+   "rol": "high",
+   "doluluk_uzun_kenar_yuzde": 93.0,
+   "kaplama_yuzde": 57.0,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "pistol": {
+   "dosya": "sym/pistol.webp",
+   "rol": "high",
+   "doluluk_uzun_kenar_yuzde": 93.0,
+   "kaplama_yuzde": 40.7,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "cash": {
+   "dosya": "sym/cash.webp",
+   "rol": "high",
+   "doluluk_uzun_kenar_yuzde": 93.0,
+   "kaplama_yuzde": 58.8,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "A": {
+   "dosya": "sym/A.webp",
+   "rol": "low",
+   "doluluk_uzun_kenar_yuzde": 85.2,
+   "kaplama_yuzde": 49.4,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "K": {
+   "dosya": "sym/K.webp",
+   "rol": "low",
+   "doluluk_uzun_kenar_yuzde": 85.2,
+   "kaplama_yuzde": 57.7,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "Q": {
+   "dosya": "sym/Q.webp",
+   "rol": "low",
+   "doluluk_uzun_kenar_yuzde": 85.2,
+   "kaplama_yuzde": 51.5,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "J": {
+   "dosya": "sym/J.webp",
+   "rol": "low",
+   "doluluk_uzun_kenar_yuzde": 84.8,
+   "kaplama_yuzde": 42.0,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "10": {
+   "dosya": "sym/10.webp",
+   "rol": "low",
+   "doluluk_uzun_kenar_yuzde": 85.2,
+   "kaplama_yuzde": 53.1,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "WILD": {
+   "dosya": "sym/WILD.webp",
+   "rol": "wild",
+   "doluluk_uzun_kenar_yuzde": 94.9,
+   "kaplama_yuzde": 62.5,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "BONUS": {
+   "dosya": "sym/BONUS.webp",
+   "rol": "bonus",
+   "doluluk_uzun_kenar_yuzde": 94.9,
+   "kaplama_yuzde": 60.4,
+   "boyut": [
+    256,
+    256
+   ]
+  },
+  "back": {
+   "dosya": "sym/back.webp",
+   "rol": "card",
+   "doluluk_uzun_kenar_yuzde": 94.9,
+   "kaplama_yuzde": 60.4,
+   "boyut": [
+    256,
+    256
+   ]
+  }
+ },
+ "sembol_parcalari": {
+  "aciklama": "Sembol kazanç hikâyesi parçaları. Birim: sembol dokusu (256 px = 1 hücre = 100 tasarım px). clam / WILD / BONUS dinlenmede parçalardan kurulur (rig; x,y hücre merkezinden parça merkezine). WILD rozetinin ortası boş: ×N rakamını kod yazar. Diğer semboller K2 sprite + efekt parçası (fis: kuleden fırlayan fiş, namlu_alevi: derringer ateşi, banknot/para_klipsi: tomar açılır).",
+  "pivot_onerisi": {
+   "clam_kapak": [
+    0.5,
+    0.92
+   ],
+   "clam_alt": [
+    0.5,
+    0.15
+   ],
+   "inci": [
+    0.5,
+    0.5
+   ],
+   "wild_kart": [
+    0.5,
+    0.95
+   ],
+   "rozet": [
+    0.5,
+    0.5
+   ],
+   "zar1": [
+    0.5,
+    0.5
+   ],
+   "zar2": [
+    0.5,
+    0.5
+   ],
+   "bonus_serit": [
+    0.5,
+    0.5
+   ],
+   "fis": [
+    0.5,
+    0.5
+   ],
+   "namlu_alevi": [
+    0.15,
+    0.5
+   ],
+   "banknot": [
+    0.5,
+    0.5
+   ],
+   "para_klipsi": [
+    0.5,
+    0.1
+   ]
+  },
+  "parcalar": {
+   "clam_alt": {
+    "dosya": "sym/parca/clam_alt.webp",
+    "boyut": [
+     203,
+     93
+    ]
+   },
+   "clam_kapak": {
+    "dosya": "sym/parca/clam_kapak.webp",
+    "boyut": [
+     220,
+     165
+    ]
+   },
+   "inci": {
+    "dosya": "sym/parca/inci.webp",
+    "boyut": [
+     144,
+     146
+    ]
+   },
+   "fis": {
+    "dosya": "sym/parca/fis.webp",
+    "boyut": [
+     185,
+     112
+    ]
+   },
+   "namlu_alevi": {
+    "dosya": "sym/parca/namlu_alevi.webp",
+    "boyut": [
+     141,
+     99
+    ]
+   },
+   "banknot": {
+    "dosya": "sym/parca/banknot.webp",
+    "boyut": [
+     148,
+     106
+    ]
+   },
+   "zar1": {
+    "dosya": "sym/parca/zar1.webp",
+    "boyut": [
+     139,
+     156
+    ]
+   },
+   "zar2": {
+    "dosya": "sym/parca/zar2.webp",
+    "boyut": [
+     147,
+     153
+    ]
+   },
+   "wild_kart": {
+    "dosya": "sym/parca/wild_kart.webp",
+    "boyut": [
+     218,
+     236
+    ]
+   },
+   "rozet": {
+    "dosya": "sym/parca/rozet.webp",
+    "boyut": [
+     76,
+     78
+    ]
+   },
+   "bonus_serit": {
+    "dosya": "sym/parca/bonus_serit.webp",
+    "boyut": [
+     238,
+     94
+    ]
+   },
+   "para_klipsi": {
+    "dosya": "sym/parca/para_klipsi.webp",
+    "boyut": [
+     79,
+     130
+    ]
+   }
+  },
+  "rigler": {
+   "clam": {
+    "parcalar": [
+     {
+      "parca": "clam_kapak",
+      "dosya": "sym/parca/clam_kapak.webp",
+      "x": 0,
+      "y": -18.7,
+      "z": 0,
+      "boyut": [
+       220,
+       165
+      ]
+     },
+     {
+      "parca": "inci",
+      "dosya": "sym/parca/inci.webp",
+      "x": 0,
+      "y": 27.1,
+      "z": 1,
+      "boyut": [
+       144,
+       146
+      ]
+     },
+     {
+      "parca": "clam_alt",
+      "dosya": "sym/parca/clam_alt.webp",
+      "x": 0,
+      "y": 66.1,
+      "z": 2,
+      "boyut": [
+       203,
+       93
+      ]
+     }
+    ],
+    "dinlenme_onizleme": "sym/clam_rig.webp",
+    "doluluk_uzun_kenar_yuzde": 85.9,
+    "kaplama_yuzde": 54.7
+   },
+   "WILD": {
+    "parcalar": [
+     {
+      "parca": "wild_kart",
+      "dosya": "sym/parca/wild_kart.webp",
+      "x": -10.2,
+      "y": 5.1,
+      "z": 0,
+      "boyut": [
+       218,
+       236
+      ]
+     },
+     {
+      "parca": "rozet",
+      "dosya": "sym/parca/rozet.webp",
+      "x": 76.0,
+      "y": -89.5,
+      "z": 1,
+      "boyut": [
+       76,
+       78
+      ]
+     }
+    ],
+    "dinlenme_onizleme": "sym/WILD_rig.webp",
+    "doluluk_uzun_kenar_yuzde": 98.0,
+    "kaplama_yuzde": 64.3
+   },
+   "BONUS": {
+    "parcalar": [
+     {
+      "parca": "zar1",
+      "dosya": "sym/parca/zar1.webp",
+      "x": -43.5,
+      "y": -25.6,
+      "z": 0,
+      "boyut": [
+       139,
+       156
+      ]
+     },
+     {
+      "parca": "zar2",
+      "dosya": "sym/parca/zar2.webp",
+      "x": 43.5,
+      "y": -33.3,
+      "z": 1,
+      "boyut": [
+       147,
+       153
+      ]
+     },
+     {
+      "parca": "bonus_serit",
+      "dosya": "sym/parca/bonus_serit.webp",
+      "x": 0,
+      "y": 56.3,
+      "z": 2,
+      "boyut": [
+       238,
+       94
+      ]
+     }
+    ],
+    "dinlenme_onizleme": "sym/BONUS_rig.webp",
+    "doluluk_uzun_kenar_yuzde": 93.0,
+    "kaplama_yuzde": 61.0
+   }
+  },
+  "namlu_ucu_pistol": "pistol sembolünde namlu ağzı ~ (x=+0.44, y=-0.17) × hücre, hücre merkezinden (gözle; birleştirmede kontrol et)"
+ },
+ "maskot": {
+  "aciklama": "Ahtapot krupiye kesme kukla. Birim: maskot dokusu, 2.56 doku px = 1 tasarım px (1280x720). Kök: gövde merkezi (0,0), +y aşağı. x,y = parçanın MERKEZİNİN dinlenme yeri. Hiçbir parça bükülmez. Baş gövdenin ARKASINDA (z 3 < 4): çene yaka/papyonun altına girer. Kollar gövdenin arkasında (z 1), kökleri yelek eteğinin altında. Gizli parçalar (göz kapağı, açık göz, ağız halleri) aynı yerde, yalnız görünürlük/alpha ile açılır (göz kırpma/ağız: tex takası serbest).",
+  "doku_olcegi": 2.56,
+  "parcalar": {
+   "govde": {
+    "dosya": "maskot/govde.webp",
+    "boyut": [
+     363,
+     264
+    ],
+    "x": 0,
+    "y": 0,
+    "z": 4,
+    "gizli": false,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "bas": {
+    "dosya": "maskot/bas.webp",
+    "boyut": [
+     327,
+     374
+    ],
+    "x": 0,
+    "y": -284.7,
+    "z": 3,
+    "gizli": false,
+    "pivot": [
+     0.5,
+     0.92
+    ]
+   },
+   "siper": {
+    "dosya": "maskot/siper.webp",
+    "boyut": [
+     347,
+     119
+    ],
+    "x": 0.0,
+    "y": -359.5,
+    "z": 9,
+    "gizli": false,
+    "pivot": [
+     0.5,
+     0.75
+    ]
+   },
+   "goz_acik": {
+    "dosya": "maskot/goz_acik.webp",
+    "boyut": [
+     212,
+     115
+    ],
+    "x": -2.5,
+    "y": -237.4,
+    "z": 5,
+    "gizli": true,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "kapak_kapali_L": {
+    "dosya": "maskot/kapak_kapali_L.webp",
+    "boyut": [
+     75,
+     68
+    ],
+    "x": -66.0,
+    "y": -239.0,
+    "z": 6,
+    "gizli": true,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "kapak_kapali_R": {
+    "dosya": "maskot/kapak_kapali_R.webp",
+    "boyut": [
+     88,
+     77
+    ],
+    "x": 61.0,
+    "y": -241.4,
+    "z": 6,
+    "gizli": true,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "kas_L": {
+    "dosya": "maskot/kas_L.webp",
+    "boyut": [
+     154,
+     68
+    ],
+    "x": -66.0,
+    "y": -269.4,
+    "z": 7,
+    "gizli": false,
+    "pivot": [
+     0.7,
+     0.6
+    ]
+   },
+   "kas_R": {
+    "dosya": "maskot/kas_R.webp",
+    "boyut": [
+     160,
+     42
+    ],
+    "x": 61.0,
+    "y": -271.0,
+    "z": 7,
+    "gizli": false,
+    "pivot": [
+     0.3,
+     0.6
+    ]
+   },
+   "agiz_sikili": {
+    "dosya": "maskot/agiz_sikili.webp",
+    "boyut": [
+     137,
+     56
+    ],
+    "x": 17.5,
+    "y": -173.2,
+    "z": 5,
+    "gizli": true,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "agiz_o": {
+    "dosya": "maskot/agiz_o.webp",
+    "boyut": [
+     106,
+     103
+    ],
+    "x": 17.5,
+    "y": -169.3,
+    "z": 5,
+    "gizli": true,
+    "pivot": [
+     0.5,
+     0.5
+    ]
+   },
+   "monokl": {
+    "dosya": "maskot/monokl.webp",
+    "boyut": [
+     126,
+     269
+    ],
+    "x": -66.0,
+    "y": -150.1,
+    "z": 8,
+    "gizli": false,
+    "pivot": [
+     0.5,
+     0.12
+    ]
+   },
+   "puro": {
+    "dosya": "maskot/puro.webp",
+    "boyut": [
+     154,
+     58
+    ],
+    "x": 137.6,
+    "y": -171.2,
+    "z": 8,
+    "gizli": false,
+    "pivot": [
+     0.12,
+     0.5
+    ]
+   }
+  },
+  "kok_parcasi": {
+   "dosya": "maskot/kok.webp",
+   "boyut": [
+    295,
+    192
+   ],
+   "not": "kolun genişleyen kökü; yelek eteğinin ya da rayın altında, iki yana (aynalı) konur",
+   "yerler": [
+    [
+     -58.1,
+     87.2
+    ],
+    [
+     58.1,
+     87.2
+    ]
+   ]
+  },
+  "yuz": {
+   "goz_L": [
+    -66.0,
+    -236.2
+   ],
+   "goz_R": [
+    61.0,
+    -238.7
+   ],
+   "agiz": [
+    17.5,
+    -173.2
+   ],
+   "not": "mascot uzayında; bakış için göz bebeği ayrı değil: baş ±3° dönüş + kaş"
+  },
+  "kol_segmentleri": {
+   "kolT": [
+    {
+     "dosya": "maskot/kol/kolT_00.webp",
+     "boyut": [
+      173,
+      110
+     ],
+     "pivot_px": [
+      0.0,
+      54.2
+     ],
+     "pivot": [
+      0.0,
+      0.4927
+     ],
+     "sonraki_eklem_px": [
+      118.6,
+      54.6
+     ],
+     "kalinlik_bas": 105.3,
+     "kalinlik_son": 106.1,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolT_01.webp",
+     "boyut": [
+      173,
+      110
+     ],
+     "pivot_px": [
+      0.0,
+      54.6
+     ],
+     "pivot": [
+      0.0,
+      0.4964
+     ],
+     "sonraki_eklem_px": [
+      118.6,
+      54.1
+     ],
+     "kalinlik_bas": 106.1,
+     "kalinlik_son": 105.0,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolT_02.webp",
+     "boyut": [
+      172,
+      111
+     ],
+     "pivot_px": [
+      0.0,
+      54.1
+     ],
+     "pivot": [
+      0.0,
+      0.4872
+     ],
+     "sonraki_eklem_px": [
+      118.6,
+      53.0
+     ],
+     "kalinlik_bas": 105.0,
+     "kalinlik_son": 102.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolT_03.webp",
+     "boyut": [
+      173,
+      111
+     ],
+     "pivot_px": [
+      0.0,
+      53.0
+     ],
+     "pivot": [
+      0.0,
+      0.4773
+     ],
+     "sonraki_eklem_px": [
+      118.6,
+      54.2
+     ],
+     "kalinlik_bas": 102.8,
+     "kalinlik_son": 105.4,
+     "uc": false
+    }
+   ],
+   "kolA": [
+    {
+     "dosya": "maskot/kol/kolA_00.webp",
+     "boyut": [
+      167,
+      112
+     ],
+     "pivot_px": [
+      0.0,
+      55.9
+     ],
+     "pivot": [
+      0.0,
+      0.4991
+     ],
+     "sonraki_eklem_px": [
+      118.6,
+      57.9
+     ],
+     "kalinlik_bas": 87.8,
+     "kalinlik_son": 93.1,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_01.webp",
+     "boyut": [
+      168,
+      97
+     ],
+     "pivot_px": [
+      0.0,
+      47.0
+     ],
+     "pivot": [
+      0.0,
+      0.484
+     ],
+     "sonraki_eklem_px": [
+      125.6,
+      50.8
+     ],
+     "kalinlik_bas": 93.1,
+     "kalinlik_son": 80.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_02.webp",
+     "boyut": [
+      147,
+      85
+     ],
+     "pivot_px": [
+      0.0,
+      41.4
+     ],
+     "pivot": [
+      0.0,
+      0.4872
+     ],
+     "sonraki_eklem_px": [
+      108.4,
+      42.7
+     ],
+     "kalinlik_bas": 80.8,
+     "kalinlik_son": 74.6,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_03.webp",
+     "boyut": [
+      139,
+      80
+     ],
+     "pivot_px": [
+      0.0,
+      38.0
+     ],
+     "pivot": [
+      0.0,
+      0.4749
+     ],
+     "sonraki_eklem_px": [
+      100.6,
+      40.7
+     ],
+     "kalinlik_bas": 74.6,
+     "kalinlik_son": 72.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_04.webp",
+     "boyut": [
+      133,
+      75
+     ],
+     "pivot_px": [
+      0.0,
+      36.8
+     ],
+     "pivot": [
+      0.0,
+      0.4913
+     ],
+     "sonraki_eklem_px": [
+      98.3,
+      36.3
+     ],
+     "kalinlik_bas": 72.8,
+     "kalinlik_son": 66.5,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_05.webp",
+     "boyut": [
+      122,
+      72
+     ],
+     "pivot_px": [
+      0.0,
+      34.0
+     ],
+     "pivot": [
+      0.0,
+      0.4716
+     ],
+     "sonraki_eklem_px": [
+      89.7,
+      34.3
+     ],
+     "kalinlik_bas": 66.5,
+     "kalinlik_son": 62.2,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_06.webp",
+     "boyut": [
+      115,
+      68
+     ],
+     "pivot_px": [
+      0.0,
+      31.9
+     ],
+     "pivot": [
+      0.0,
+      0.4694
+     ],
+     "sonraki_eklem_px": [
+      83.5,
+      33.0
+     ],
+     "kalinlik_bas": 62.2,
+     "kalinlik_son": 60.1,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_07.webp",
+     "boyut": [
+      112,
+      65
+     ],
+     "pivot_px": [
+      0.0,
+      30.7
+     ],
+     "pivot": [
+      0.0,
+      0.4719
+     ],
+     "sonraki_eklem_px": [
+      80.3,
+      31.7
+     ],
+     "kalinlik_bas": 60.1,
+     "kalinlik_son": 58.7,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_08.webp",
+     "boyut": [
+      109,
+      62
+     ],
+     "pivot_px": [
+      0.0,
+      30.1
+     ],
+     "pivot": [
+      0.0,
+      0.4862
+     ],
+     "sonraki_eklem_px": [
+      78.8,
+      30.5
+     ],
+     "kalinlik_bas": 58.7,
+     "kalinlik_son": 56.3,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_09.webp",
+     "boyut": [
+      103,
+      59
+     ],
+     "pivot_px": [
+      0.0,
+      28.9
+     ],
+     "pivot": [
+      0.0,
+      0.49
+     ],
+     "sonraki_eklem_px": [
+      75.7,
+      28.0
+     ],
+     "kalinlik_bas": 56.3,
+     "kalinlik_son": 51.1,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_10.webp",
+     "boyut": [
+      94,
+      55
+     ],
+     "pivot_px": [
+      0.0,
+      25.7
+     ],
+     "pivot": [
+      0.0,
+      0.4664
+     ],
+     "sonraki_eklem_px": [
+      68.6,
+      25.0
+     ],
+     "kalinlik_bas": 51.1,
+     "kalinlik_son": 46.4,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_11.webp",
+     "boyut": [
+      84,
+      51
+     ],
+     "pivot_px": [
+      0.0,
+      24.3
+     ],
+     "pivot": [
+      0.0,
+      0.4756
+     ],
+     "sonraki_eklem_px": [
+      62.4,
+      23.1
+     ],
+     "kalinlik_bas": 46.4,
+     "kalinlik_son": 39.2,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolA_12.webp",
+     "boyut": [
+      35,
+      41
+     ],
+     "pivot_px": [
+      0.0,
+      20.8
+     ],
+     "pivot": [
+      0.0,
+      0.5072
+     ],
+     "sonraki_eklem_px": null,
+     "kalinlik_bas": 39.2,
+     "kalinlik_son": 11.5,
+     "uc": true
+    }
+   ],
+   "kolB": [
+    {
+     "dosya": "maskot/kol/kolB_00.webp",
+     "boyut": [
+      88,
+      62
+     ],
+     "pivot_px": [
+      0.0,
+      30.4
+     ],
+     "pivot": [
+      0.0,
+      0.4904
+     ],
+     "sonraki_eklem_px": [
+      59.3,
+      30.5
+     ],
+     "kalinlik_bas": 44.0,
+     "kalinlik_son": 53.3,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_01.webp",
+     "boyut": [
+      98,
+      56
+     ],
+     "pivot_px": [
+      0.0,
+      27.4
+     ],
+     "pivot": [
+      0.0,
+      0.4888
+     ],
+     "sonraki_eklem_px": [
+      71.8,
+      27.6
+     ],
+     "kalinlik_bas": 53.3,
+     "kalinlik_son": 47.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_02.webp",
+     "boyut": [
+      88,
+      51
+     ],
+     "pivot_px": [
+      0.0,
+      24.5
+     ],
+     "pivot": [
+      0.0,
+      0.4805
+     ],
+     "sonraki_eklem_px": [
+      64.0,
+      25.0
+     ],
+     "kalinlik_bas": 47.8,
+     "kalinlik_son": 44.2,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_03.webp",
+     "boyut": [
+      82,
+      48
+     ],
+     "pivot_px": [
+      0.0,
+      22.7
+     ],
+     "pivot": [
+      0.0,
+      0.4731
+     ],
+     "sonraki_eklem_px": [
+      59.3,
+      23.0
+     ],
+     "kalinlik_bas": 44.2,
+     "kalinlik_son": 40.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_04.webp",
+     "boyut": [
+      76,
+      44
+     ],
+     "pivot_px": [
+      0.0,
+      21.4
+     ],
+     "pivot": [
+      0.0,
+      0.4866
+     ],
+     "sonraki_eklem_px": [
+      54.6,
+      21.7
+     ],
+     "kalinlik_bas": 40.8,
+     "kalinlik_son": 37.8,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_05.webp",
+     "boyut": [
+      70,
+      41
+     ],
+     "pivot_px": [
+      0.0,
+      19.4
+     ],
+     "pivot": [
+      0.0,
+      0.4732
+     ],
+     "sonraki_eklem_px": [
+      50.7,
+      19.9
+     ],
+     "kalinlik_bas": 37.8,
+     "kalinlik_son": 34.9,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_06.webp",
+     "boyut": [
+      65,
+      38
+     ],
+     "pivot_px": [
+      0.0,
+      18.3
+     ],
+     "pivot": [
+      0.0,
+      0.4827
+     ],
+     "sonraki_eklem_px": [
+      46.8,
+      18.6
+     ],
+     "kalinlik_bas": 34.9,
+     "kalinlik_son": 32.0,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_07.webp",
+     "boyut": [
+      59,
+      35
+     ],
+     "pivot_px": [
+      0.0,
+      17.1
+     ],
+     "pivot": [
+      0.0,
+      0.4874
+     ],
+     "sonraki_eklem_px": [
+      42.9,
+      16.9
+     ],
+     "kalinlik_bas": 32.0,
+     "kalinlik_son": 28.6,
+     "uc": false
+    },
+    {
+     "dosya": "maskot/kol/kolB_08.webp",
+     "boyut": [
+      39,
+      32
+     ],
+     "pivot_px": [
+      0.0,
+      15.3
+     ],
+     "pivot": [
+      0.0,
+      0.4792
+     ],
+     "sonraki_eklem_px": null,
+     "kalinlik_bas": 28.6,
+     "kalinlik_son": 9.0,
+     "uc": true
+    }
+   ]
+  },
+  "kol_uclari": {
+   "uc_sarmal": {
+    "dosya": "maskot/uc_sarmal.webp",
+    "boyut": [
+     303,
+     190
+    ],
+    "pivot_px": [
+     5.0,
+     123.0
+    ],
+    "pivot": [
+     0.0165,
+     0.6474
+    ],
+    "kok_kalinligi": 90.0
+   },
+   "uc_kart": {
+    "dosya": "maskot/uc_kart.webp",
+    "boyut": [
+     323,
+     251
+    ],
+    "pivot_px": [
+     4.0,
+     195.0
+    ],
+    "pivot": [
+     0.0124,
+     0.7769
+    ],
+    "kok_kalinligi": 82.0
+   },
+   "uc_fis": {
+    "dosya": "maskot/uc_fis.webp",
+    "boyut": [
+     290,
+     237
+    ],
+    "pivot_px": [
+     4.0,
+     181.5
+    ],
+    "pivot": [
+     0.0138,
+     0.7658
+    ],
+    "kok_kalinligi": 81.0
+   },
+   "uc_yen": {
+    "dosya": "maskot/uc_yen.webp",
+    "boyut": [
+     347,
+     132
+    ],
+    "pivot_px": [
+     5.0,
+     67.0
+    ],
+    "pivot": [
+     0.0144,
+     0.5076
+    ],
+    "kok_kalinligi": 92.0
+   },
+   "uc_kanca": {
+    "dosya": "maskot/uc_kanca.webp",
+    "boyut": [
+     295,
+     173
+    ],
+    "pivot_px": [
+     5.0,
+     50.0
+    ],
+    "pivot": [
+     0.0169,
+     0.289
+    ],
+    "kok_kalinligi": 84.0
+   }
+  },
+  "kol_kurali": [
+   "Kol = segment zinciri (kolA: uzun/kalın, kolB: kısa/ince). Segment i pivotunda (başlangıç eklemi) döner; sonraki segmentin pivotu bu segmentin sonraki_eklem_px noktasına oturur (dönüşle birlikte taşınır).",
+   "Çizim sırası: kökteki segment EN ÜSTTE, uca doğru her segment bir öncekinin altında. Her segmentin sonundaki konturlu yuvarlak başlık, sonraki segmentin düz kesik ucunu örter; eklem açısı ±18° içinde boşluk görünmez.",
+   "Ölçek: her segment, başlangıç kalınlığı (kalinlik_bas) bir öncekinin bitiş kalınlığına (kalinlik_son × ölçek) eşit olacak şekilde eş oranlı (sx = sy) ölçeklenir. Uzun kol (hat kolu, ~750 tasarım px) için kolA orta segmentleri (3-8) tekrar kullanılabilir; her tekrar ~%3-5 incelir, kol doğal sivrilir. Ön izlemede bu yöntemle kuruldu (build_chain).",
+   "Uç parçası (uc_*) son segmentin sonraki_eklem_px noktasına pivotuyla oturur, son segmentin altında çizilir, kok_kalinligi = önceki bitiş kalınlığı olacak şekilde ölçeklenir. Son segment (uc: true) kendi sivri ucunu taşır; uç parçası kullanılacaksa son segment atlanır.",
+   "Hat kolu: uc_yen (gömlek yeni) ucunda; as kartı yenin ağzından kayar (wild_kart / sym back maskesiyle). Ray sarmalayan kollar: uc_kanca (vantuzlar raya bastırır)."
+  ]
+ },
+ "sahne": {
+  "aciklama": "Katmanlar (arkadan öne): nehir (lombozların arkasında, yavaş kayar; vapur/yayın balığı/martı 5-12 sn arayla geçer) -> duvar (lomboz camları şeffaf delik; deniz yeşili, az ayrıntı, alt %14 koyu güverte = bar zemini) -> perde (sağ kenar, sallanır) -> avize (sol üst, zincirinden sarkaç gibi salınır, ampuller ışık) -> tahta. Doku 2x (2 doku px = 1 tasarım px), duvar 1536x864 tam ekran.",
+  "duvar": {
+   "dosya": "sahne/duvar.webp",
+   "boyut": [
+    1536,
+    864
+   ],
+   "lomboz_delikleri_doku_px": [
+    [
+     66,
+     106,
+     239,
+     281
+    ],
+    [
+     66,
+     386,
+     239,
+     561
+    ]
+   ],
+   "lomboz_delikleri_tasarim_px": [
+    [
+     55.0,
+     88.3,
+     199.2,
+     234.2
+    ],
+    [
+     55.0,
+     321.7,
+     199.2,
+     467.5
+    ]
+   ],
+   "not": "hafif bulanık (1,6 px); tahtadan parlak"
+  },
+  "nehir": {
+   "dosya": "sahne/nehir.webp",
+   "boyut": [
+    920,
+    640
+   ],
+   "not": "her lombozun arkasında; deliğin 1,3 katı genişlikte, 20-30 sn periyotla ±%10 kayar"
+  },
+  "nesneler": {
+   "avize": {
+    "dosya": "sahne/avize.webp",
+    "boyut": [
+     280,
+     500
+    ],
+    "tasarim_yuksekligi": 250
+   },
+   "perde": {
+    "dosya": "sahne/perde.webp",
+    "boyut": [
+     574,
+     1280
+    ],
+    "tasarim_yuksekligi": 640
+   },
+   "vapur": {
+    "dosya": "sahne/vapur.webp",
+    "boyut": [
+     141,
+     88
+    ],
+    "tasarim_yuksekligi": 44
+   },
+   "yayin_baligi": {
+    "dosya": "sahne/yayin_baligi.webp",
+    "boyut": [
+     126,
+     92
+    ],
+    "tasarim_yuksekligi": 46
+   },
+   "marti": {
+    "dosya": "sahne/marti.webp",
+    "boyut": [
+     161,
+     68
+    ],
+    "tasarim_yuksekligi": 34
+   }
+  },
+  "pivot_onerisi": {
+   "avize": [
+    0.5,
+    0.0
+   ],
+   "perde": [
+    0.5,
+    0.0
+   ],
+   "vapur": [
+    0.5,
+    0.9
+   ],
+   "yayin_baligi": [
+    0.5,
+    0.5
+   ],
+   "marti": [
+    0.5,
+    0.5
+   ]
+  },
+  "yerlesim_onerisi_tasarim_px": {
+   "avize_ust_orta": [
+    120,
+    -8
+   ],
+   "perde_sol_ust": [
+    1150,
+    -10
+   ],
+   "not": "perde sağ kenarda maskotun arkasında; avize logonun arkasına girmesin (logo 20..276 x 8..150)"
+  }
+ },
+ "cerceve": {
+  "aciklama": "Masa: deri ray (çerçeve, ortası boş) + çuha (koyu düz oyun zemini, ayrı katman). Doku 2x.",
+  "ray": {
+   "dosya": "cerceve/ray.webp",
+   "boyut": [
+    1560,
+    1220
+   ],
+   "tasarim_kutu": [
+    250,
+    18,
+    1030,
+    628
+   ],
+   "raylar_tasarim_px": {
+    "ust": 46,
+    "sol": 40,
+    "sag": 40,
+    "alt": 36,
+    "onluk": 28
+   }
+  },
+  "cuha": {
+   "dosya": "cerceve/cuha.webp",
+   "boyut": [
+    1400,
+    1000
+   ],
+   "tasarim_kutu": [
+    290,
+    64,
+    990,
+    564
+   ],
+   "renk_ortalama_V": 35.3
+  },
+  "hucre": 100,
+  "izgara": [
+   7,
+   5
+  ],
+  "olcum": {
+   "tahta_cerceve_Y_yuzde_onluksuz": 80.8,
+   "onlukla_Y_yuzde": 84.7,
+   "G_yuzde": 60.9
+  },
+  "makara_ayirici": "kodla: ince soluk altın çizgi (214,168,74, alpha ~0.27), 2 px; hücre kutusu yok"
+ },
+ "logo": {
+  "dosya": "logo/logo.webp",
+  "boyut": [
+   512,
+   337
+  ],
+  "tasarim_genislik": 256,
+  "yer_onerisi_tasarim_px": [
+   20,
+   8
+  ],
+  "not": "OCTOPUS UNDERHAND (K2 logo, yazım kontrol edildi); içindeki espri: arkadan çıkan as kartı + O harfine dolanan dokunaç"
+ },
+ "bonus": {
+  "aciklama": "Her bonusun giriş amblemi (yuvarlak, yazısız; başlığı kit kartı yazar). isik_rengi: amblemin arkasındaki dönen ışın/ışık. Mystery Deck sonucu hangi bonussa onun amblemi. Riverboat Night bonusunda duvar/nehir gece tonuna (mavi, ×0.55 parlaklık) çekilebilir.",
+  "amblemler": {
+   "ace_up": {
+    "dosya": "bonus/ace_up.webp",
+    "boyut": [
+     513,
+     520
+    ],
+    "ad": "Ace Up (tek spinlik)",
+    "isik_rengi": "#FFC21A"
+   },
+   "riverboat_night": {
+    "dosya": "bonus/riverboat_night.webp",
+    "boyut": [
+     517,
+     520
+    ],
+    "ad": "Riverboat Night (3 BONUS)",
+    "isik_rengi": "#2F4BBF"
+   },
+   "all_eight_arms": {
+    "dosya": "bonus/all_eight_arms.webp",
+    "boyut": [
+     508,
+     520
+    ],
+    "ad": "All Eight Arms (4 BONUS)",
+    "isik_rengi": "#FF7A4D"
+   },
+   "stacked_deck": {
+    "dosya": "bonus/stacked_deck.webp",
+    "boyut": [
+     509,
+     520
+    ],
+    "ad": "Stacked Deck (5 BONUS, gizli)",
+    "isik_rengi": "#C0182E"
+   }
+  }
+ },
+ "kapak": {
+  "bg-3x4": [
+   1224,
+   1632
+  ],
+  "bg-16x9": [
+   1920,
+   1080
+  ],
+  "fg-3x4": [
+   1224,
+   1632
+  ],
+  "fg-16x9": [
+   1920,
+   1080
+  ],
+  "fg34_ust_bosluk_yuzde": 3.6
+ },
+ "onizleme": {
+  "sahne": "art/sahne-onizleme.png",
+  "maskot": "art/maskot-birlesik.png",
+  "hat_kolu_ucu": "uc_yen",
+  "maskot_gosterim_olcegi": 1.2,
+  "maskot_govde_merkezi_tasarim_px": [
+   1135,
+   222
+  ],
+  "katman_sirasi": "arka kollar < tahta (cuha+semboller) < hat kolu < ray < ön kollar (rayı saran 3 kol, kart yelpazeli kol) < gövde+baş"
+ }
+}

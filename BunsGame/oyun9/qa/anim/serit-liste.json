@@ -1,0 +1,16 @@
+[
+ {"tanim": "../../game/assets/semboller/L1.json", "klip": "win,land", "cikti": "serit/L1.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/L2.json", "klip": "win,land", "cikti": "serit/L2.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/L3.json", "klip": "win,land", "cikti": "serit/L3.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/L4.json", "klip": "win,land", "cikti": "serit/L4.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/L5.json", "klip": "win,land", "cikti": "serit/L5.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/H5.json", "klip": "win,land", "cikti": "serit/H5.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/H4.json", "klip": "win,land", "cikti": "serit/H4.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/H3.json", "klip": "win,land", "cikti": "serit/H3.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/H2.json", "klip": "win,land", "cikti": "serit/H2.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/H1.json", "klip": "win,land", "cikti": "serit/H1.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/WILD.json", "klip": "win,land,anticipate", "cikti": "serit/WILD.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/semboller/BONUS.json", "klip": "win,land,anticipate", "cikti": "serit/BONUS.png", "doku": "doku", "n": 10, "cell": 120},
+ {"tanim": "../../game/assets/maskot.json", "klip": "idle,spin,anticipate,react_small,react_big,sad,bonus,carpan,cikis", "cikti": "serit/maskot.png", "doku": "doku", "n": 8, "cell": 150},
+ {"tanim": "../../game/assets/maskot.json", "klip": "react_big,bonus,carpan,spin", "cikti": "serit/maskot-buyuk.png", "doku": "doku", "n": 4, "cell": 470}
+]

@@ -1,0 +1,10 @@
+{
+ "track": "hidden",
+ "source": "derived",
+ "from": "music_bonus.mp3",
+ "bpm": 148.2,
+ "beats": 4,
+ "maxLoop": 22.5,
+ "made": "2026-12-02T03:00:00.000Z",
+ "note": "King of the Drains (Ses.muzik('gizli') -> hidden): the raw bonus track re-pitched +2 semitones (x1.122462: 12 % faster, 132 -> 148.2 BPM) with a little more bass and top (ffmpeg asetrate + bass + treble). No generation, 0 credits. Method copied from Roll Model (BG7)."
+}

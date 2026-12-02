@@ -1,0 +1,67 @@
+# BG28 Genie Loophole: şef notları
+
+## 2 Aralık 2026, K2 ajanı
+- Klasör şablondan kuruldu (`publish/ release/ qa/` hariç), `tools/ayar.json` buns / genie-loophole / 8830. Kit-kur yapılmadı.
+- K2 teslimi `art/k2/` altında; denetim `art/k2/K2-DENETIM.md`, kontrol sayfası `orkestra/kanit02/BG28-k2.jpg`. Harcama 0,2886 $ (tavan 0,45).
+- karar: ajan (cinin görünüşü: karamel ten, macenta at kuyruğu, okuma gözlüğü + tüy kalem = avukat; mavi ten yok, Aladdin çağrışımı olmasın).
+- karar: ajan (düşük harfler düğmeli kadife yastık; Eye Owe You'nun mineli kolye harflerinden ayrışsın, "lambanın içi kadife salon" malzemesi).
+- karar: ajan (kulp solda + 3 mühür dikey, ağız sağda + cin sağda; oyunda ağız sağ alta taşınır, kuyruk oradan çıkar).
+- karar: ajan (ölçüm `k2-dizilim.png` üstünde: model karesinde sembol aralıkları eşit değil; gorsel-kurallar §6 madde 8).
+- karar: ajan (logo K2 dizilimde Lilita One ile kodla yazıldı, yalnız yer tutucu; oyun logosu boyanmış üretilecek. Model karesindeki logo stil hedefi).
+- **Açık konu (şef kararı gerek):** sıcak ton payı %43–49 (hedef ≤ %40), sebep pirinç lamba. Öneri `K2-DENETIM.md` (b) madde 4 notunda.
+- Lamba sayfası (`lamba_v1`) dik gövdeli çıktı, tek başına bakınca **çaydanlığa benziyor**; cin ağızdan çıkınca "cin lambası" okunuyor ama
+  oyunda gövdeyi daha basık/uzun kesmek ya da kapak topuzunu alevli fitil yuvasına çevirmek düşünülmeli.
+
+## Şef K2 kabulü (2 Aralık 2026; sahip "kararlar sizde", karar: şef)
+**Şartlı kabul.** `orkestra/kanit02/BG28-k2.jpg` gözle görüldü: tahta = lamba nesnesi, cin tahtaya değip duman şeridiyle yolu bağlıyor,
+dilek mühürleri (×2/×5/×10) okunuyor, kapak tutan kümeye yakın (çekici, göz kırpan, sözleşmeli cin). Ad kalıyor.
+**Yeniden yapılacak (sanat aşaması, kapı):** yüksek semboller (parşömen, kum saati, kese, tüy-mürekkep) soluk, bej-kahve, küçük; harflerin
+gölgesinde kalıyor = "net semboller" kuralını tutmuyor. Yeni yüksek set: 4–5 tek nesne, her biri **ayrı doygun ana renk** ve ayrı siluet
+(ör. yakut/zümrüt taşlı mühür yüzüğü, uçan halı, mor iksir şişesi, altın sözleşme mühürü — sen seç), harflerden **daha büyük ve parlak**,
+hücrenin %86–90'ı. Şef sanat kontrol sayfasında tekrar bakar; geçmezse birleştirmeye geçilmez.
+Diğer: lamba gövdesine turkuaz mine + macenta taş kakma (sıcak ton payı ≤ %40; çaydanlık değil cin lambası: basık gövde, uzun ağız, fitil
+yuvası). Duman şeridi kazanç yolunu çizen ana animasyon; cin kesme kukla, eklemler bilezik/yelek/duman kuyruğu altında.
+
+## 2 Aralık 2026, sanat ajanı (şartlı kabulün maddeleri)
+- Yeni yüksek set (kontrol `orkestra/kanit02/BG28-semboller2.jpg`): H1 yakut yüzük (kırmızı), H2 uçan halı (macenta), H3 iksir (mor),
+  H4 avukat çantası (zümrüt), H5 kum saati (turkuaz cam + pembe kum). Eski tomar/kum saati/kese/mürekkep atıldı.
+- karar: ajan (yüksekler hücrenin %90'ı, harfler %82, WILD/BONUS %93: şefin "harflerden büyük, %86–90" şartı ile gorsel-kurallar §3'ün
+  düşük harf bandı %65–85 birlikte tutsun diye; sahne ölçüm betiğinin medyanı harf sayısı yüzünden %81 çıkar, yüksekler tek tek %88–90).
+- karar: ajan (K2 kadife yastık harfler korundu: aynı stil, ayrı doygun renk; kimlik `math/OLAYLAR.md`'ye göre L1=10 … L5=A).
+- karar: ajan (lamba yeniden üretildi, `lamba_v3`: basık gövde, uzun alçak emzik, turkuaz mine + macenta kakma, mühür yuvaları boş;
+  sıcak ton payı %43–49 → %35. `lamba_v2` emziği yüksekte kaldığı için cinin kuyruğu ona inemiyordu, kullanılmadı).
+- karar: ajan (mühürler boş; değer kodla yazılır, OLAYLAR.md'nin "resme ×2/×5/×10 basılmamalı" notu).
+- karar: ajan (lambanın ayağı ön katman yastık şeridinin arkasında kalır: çerçeve görünen alt kenarı y 627, bar zemini y ≥ 623 koyu düz).
+- karar: ajan (geçen tema canlısı: uyuyan kedili uçan halı; tek uçan halı H2 sembolüyle aynı nesne ailesi ama sahnede küçük ve kedili).
+
+## Şef sanat bakışı (2 Aralık 2026) — sembol kapısı GEÇTİ
+`orkestra/kanit02/BG28-sanat.jpg` görüldü: yeni yüksek set (yakut yüzük, uçan halı, iksir, avukat çantası, kum saati) ayrı renk + siluet,
+harflerden büyük; lamba cin lambası olarak okunuyor; cin parmağıyla hücreye değiyor. Birleştirmeye not: cin her kazançta duman şeridini
+parmağından kazanan yola çizer (ana animasyon); WILD'daki sivri kulak kuklayla tutarsız sayılmaz, bırak. Alt mor zemin bar için koyu sakin
+zemin olarak kalsın, tahta tabanı barın üstünde bitsin.
+
+## 2 Aralık 2026, matematik ajanı (durum `math/DURUM.md`, olaylar `math/OLAYLAR.md`)
+- karar: ajan (taban mühürleri ×2·×3·×5, en çok ×30; K1'in ×2·×5·×10'u tabanda ×100'ü 1/40 spinde bir verip taban std'yi 9'un üstüne
+  çıkarıyordu. ×100 Three Wishes'ta, ×250 Master Wish'te, ×500 One Wish'te, ×3200'e kadar Unbottled'da. **Mühür değerleri olaydan
+  yazılmalı** (`seals[].v`); sanat kulp mühürlerine sabit ×2/×5/×10 basmasın).
+- karar: ajan ("kazanan yol" = bir sembolün bütün yolları; her biri sıradaki sönük mührü yakar, en büyük yol önce).
+- karar: ajan (Master Wish ×5·×5·×10 = ×250, 12 spin; Three Wishes ×2·×5·×10, 10 spin; bonusta yanan mühür söner değil).
+- karar: ajan (Three/Master'da 3+ BONUS: +3 spin ve bütün mühürler ×2; 5.000×'in her alım modunda doğal ulaşılabilir olması için).
+- karar: ajan (Unbottled: K1 "6×6 → 6×7" = 6 makara × 7 satır, 117.649 yol; 5 spin; mühürler yanık başlar, her spinden önce sırayla
+  biri ×2 (en çok ×20): ×200 → ×3200; "cinin sözleşmesi" en az 450× (= 1,5 × Mystery fiyatı) öder, eksik kalırsa `contractFloor`
+  olayıyla tamamlanır: Mystery en üst sonucunda fiyat altı %0, p10 494×).
+- karar: ajan (WILD makara başına en çok 1, kümelenme yok: büyük yol sayılı uç kazançlar taban std'yi şişiriyordu).
+- karar: ajan (mod kimlikleri `base` · `rubthelamp` · `onewish` · `threewishes` · `masterwish` · `mysterylamp`; adlar Rub the Lamp ·
+  One Wish · Three Wishes · Master Wish · Mystery Lamp; fiyatlar 2× · 100× · 100× · 300× · 300×; Mystery payları %60/%32/%8).
+- karar: ajan (ses: gizli müzik `hidden` = bonus parçasının ffmpeg ile +2 yarım ton / %12 hızlı türevi, 0 kredi; sahne `Ses.muzik('gizli')` çağırır, motor `hidden`'a eşler. `amb_lamp` ElevenLabs'ten iki kez kullanılamaz geldi (90 Hz uğultu, sonra sessiz) → kodla sentezlendi (`art/ses/amb_lamp_sentez.py`, 4 kHz üstü %0). `anticipation` rolü big, `carpet_pass` rolü voice: yükselen/uzaktan gelen sesler, denetimin geç-vuruş kuralı basışa cevap veren seslere göre)
+- karar: ajan (birleştirme: duman kurdelesi cinin parmağından (kukla `finger` yuvası) başlar, yolun makaralarından sağdan sola geçer ve
+  yaktığı mührün üstünde biter; yol mühür yakmıyorsa tahtanın solunda dağılır. Yolların toplamı tahta ortasında boyalı rakamla,
+  çarpım "×N" damgası kulptan uçup sayımı çarpar; büyüklüğü log2(çarpım) ile büyür).
+- karar: ajan (birleştirme: Unbottled için ikinci bir 6×7 tahta yalnız bonus sürerken kurulur, lamba dikeyde 7/6 uzar; lambanın üst
+  topuzu bu sırada ekranın üstünde kalır).
+- karar: ajan (birleştirme: telefonda cin lambanın sağ omzunun üstünde süzülür (%78 boy), lamba emziğinin ucu ekran dışında kalır;
+  logo görünür alanın sol üstünde).
+- karar: ajan (birleştirme: kabuk büyük kazanç eşikleri 20× / 50× / 100×; kutlama kartın arkasında ışınlar + emzikten altın çeşmesi).
+- karar: ajan (birleştirme: cin her an süzülür (±7 px, kod), şef notu "yalnız yüz değişmesin" üzerine; ölçüm `qa/kanit/maskot-hareket.txt`).
+
+- karar: ajan (birleştirme: logonun üstünde ve solunda pencere yüksekliğinin %2'si kadar pay var, en az 8 tasarım px; şef "GENIE kesik görünüyor" dedi; ölçüm qa/kanit/olcum.md).

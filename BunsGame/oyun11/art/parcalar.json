@@ -1,0 +1,1309 @@
+{
+ "meta": {
+  "game": "Rat Knotwork (BG32, BunsGame oyun11)",
+  "date": "2026-12-02",
+  "style": "Buns cel: thick black ink outline, flat saturated fills, one hard shadow, one hard highlight (K2 locked)",
+  "schema": "parts follow studio-kit/kits/sahne/API-kukla.md (x, y = pivot in parent frame; rot clockwise deg; size design units; pivot 0..1); clips are added by the scene"
+ },
+ "semboller": {
+  "H1": {
+   "label": "RUBY RING",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H1.webp",
+   "measured_fill": 0.891,
+   "bbox": [
+    23,
+    14,
+    234,
+    242
+   ],
+   "parts": [
+    {
+     "name": "ring",
+     "x": 0.0,
+     "y": 96.6,
+     "rot": 0,
+     "size": [
+      213,
+      230
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/H1_ring"
+    },
+    {
+     "name": "sparkle",
+     "x": -9.2,
+     "y": -71.3,
+     "rot": 0,
+     "size": [
+      67,
+      74
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H1_sparkle"
+    }
+   ]
+  },
+  "H2": {
+   "label": "PIGGY BANK",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H2.webp",
+   "measured_fill": 0.887,
+   "bbox": [
+    14,
+    30,
+    241,
+    226
+   ],
+   "parts": [
+    {
+     "name": "coin",
+     "x": 51.4,
+     "y": -80.8,
+     "rot": 0,
+     "size": [
+      67,
+      71
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 0,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H2_coin"
+    },
+    {
+     "name": "piggy",
+     "x": 0.0,
+     "y": 87.1,
+     "rot": 0,
+     "size": [
+      230,
+      198
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 1,
+     "tex": "semboller/parca/H2_piggy"
+    }
+   ]
+  },
+  "H3": {
+   "label": "CHEESE",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H3.webp",
+   "measured_fill": 0.891,
+   "bbox": [
+    15,
+    14,
+    242,
+    242
+   ],
+   "parts": [
+    {
+     "name": "cheese",
+     "x": 0.0,
+     "y": 101.2,
+     "rot": 0,
+     "size": [
+      229,
+      230
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 1,
+     "tex": "semboller/parca/H3_cheese"
+    },
+    {
+     "name": "coin",
+     "x": 4.0,
+     "y": 30.6,
+     "rot": 0,
+     "size": [
+      67,
+      71
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H3_coin"
+    }
+   ]
+  },
+  "H4": {
+   "label": "LOOT SACK",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H4.webp",
+   "measured_fill": 0.891,
+   "bbox": [
+    15,
+    14,
+    242,
+    242
+   ],
+   "parts": [
+    {
+     "name": "sack",
+     "x": 0.0,
+     "y": 101.2,
+     "rot": 0,
+     "size": [
+      229,
+      230
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 1,
+     "tex": "semboller/parca/H4_sack"
+    },
+    {
+     "name": "coins",
+     "x": -37.9,
+     "y": 28.4,
+     "rot": 0,
+     "size": [
+      107,
+      76
+     ],
+     "pivot": [
+      0.5,
+      1.0
+     ],
+     "z": 2,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H4_coins"
+    }
+   ]
+  },
+  "W": {
+   "label": "WILD",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/W.webp",
+   "measured_fill": 0.922,
+   "bbox": [
+    28,
+    10,
+    228,
+    246
+   ],
+   "parts": [
+    {
+     "name": "badge",
+     "x": 0.0,
+     "y": 16.5,
+     "rot": 0,
+     "size": [
+      202,
+      205
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 1,
+     "tex": "semboller/parca/W_badge"
+    },
+    {
+     "name": "crown",
+     "x": 0.0,
+     "y": -6.9,
+     "rot": 0,
+     "size": [
+      122,
+      118
+     ],
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "z": 2,
+     "tex": "semboller/parca/W_crown"
+    }
+   ]
+  },
+  "S": {
+   "label": "BONUS",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/S.webp",
+   "measured_fill": 0.883,
+   "bbox": [
+    29,
+    10,
+    219,
+    236
+   ],
+   "parts": [
+    {
+     "name": "hole",
+     "x": -8.1,
+     "y": -24.0,
+     "rot": 0,
+     "size": [
+      183,
+      190
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 1,
+     "tex": "semboller/parca/S_hole"
+    },
+    {
+     "name": "eyes",
+     "x": -8.1,
+     "y": -65.6,
+     "rot": 0,
+     "size": [
+      89,
+      36
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tex": "semboller/parca/S_eyes"
+    },
+    {
+     "name": "lid",
+     "x": -9.2,
+     "y": 99.7,
+     "rot": 7,
+     "size": [
+      181,
+      168
+     ],
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "z": 3,
+     "tex": "semboller/parca/S_lid"
+    }
+   ]
+  },
+  "L10": {
+   "label": "10",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L10.webp",
+   "measured_fill": 0.852,
+   "bbox": [
+    19,
+    39,
+    237,
+    217
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 74.8,
+     "rot": 0,
+     "size": [
+      218,
+      178
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L10_glyph"
+    }
+   ]
+  },
+  "LJ": {
+   "label": "J",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/LJ.webp",
+   "measured_fill": 0.852,
+   "bbox": [
+    24,
+    19,
+    231,
+    237
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 91.6,
+     "rot": 0,
+     "size": [
+      207,
+      218
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/LJ_glyph"
+    }
+   ]
+  },
+  "LQ": {
+   "label": "Q",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/LQ.webp",
+   "measured_fill": 0.852,
+   "bbox": [
+    23,
+    19,
+    233,
+    237
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 91.6,
+     "rot": 0,
+     "size": [
+      210,
+      218
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/LQ_glyph"
+    }
+   ]
+  },
+  "LK": {
+   "label": "K",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/LK.webp",
+   "measured_fill": 0.852,
+   "bbox": [
+    19,
+    28,
+    237,
+    229
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 84.4,
+     "rot": 0,
+     "size": [
+      218,
+      201
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/LK_glyph"
+    }
+   ]
+  },
+  "LA": {
+   "label": "A",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/LA.webp",
+   "measured_fill": 0.852,
+   "bbox": [
+    19,
+    24,
+    237,
+    231
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 86.9,
+     "rot": 0,
+     "size": [
+      218,
+      207
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/LA_glyph"
+    }
+   ]
+  }
+ },
+ "maskot": {
+  "size": [
+   973,
+   1112
+  ],
+  "base": [
+   0,
+   556
+  ],
+  "units": "design unit = torso px",
+  "preview": "art/maskot-birlesik.png",
+  "parts": [
+   {
+    "name": "torso",
+    "x": 123.3,
+    "y": 281.2,
+    "rot": 0,
+    "size": [
+     362,
+     471
+    ],
+    "pivot": [
+     0.5,
+     0.9342
+    ],
+    "z": 3,
+    "tex": "maskot/torso"
+   },
+   {
+    "name": "capeL",
+    "parent": "torso",
+    "x": 4.0,
+    "y": -412.0,
+    "rot": 4,
+    "size": [
+     302,
+     534
+    ],
+    "pivot": [
+     0.9087,
+     0.0302
+    ],
+    "z": 1,
+    "tex": "maskot/capeL"
+   },
+   {
+    "name": "capeR",
+    "parent": "torso",
+    "x": 4.0,
+    "y": -412.0,
+    "rot": -4,
+    "size": [
+     304,
+     534
+    ],
+    "pivot": [
+     0.0909,
+     0.0302
+    ],
+    "z": 1,
+    "tex": "maskot/capeR"
+   },
+   {
+    "name": "legL",
+    "parent": "torso",
+    "x": -79.0,
+    "y": -48.0,
+    "rot": 4,
+    "size": [
+     258,
+     332
+    ],
+    "pivot": [
+     0.7519,
+     0.0994
+    ],
+    "z": 2,
+    "tex": "maskot/legL"
+   },
+   {
+    "name": "legR",
+    "parent": "torso",
+    "x": 71.0,
+    "y": -48.0,
+    "rot": -3,
+    "size": [
+     236,
+     327
+    ],
+    "pivot": [
+     0.2542,
+     0.0917
+    ],
+    "z": 2,
+    "tex": "maskot/legR"
+   },
+   {
+    "name": "armR_up",
+    "parent": "torso",
+    "x": 125.0,
+    "y": -328.0,
+    "rot": -18,
+    "size": [
+     144,
+     270
+    ],
+    "pivot": [
+     0.4311,
+     0.0764
+    ],
+    "z": 4,
+    "tex": "maskot/armR_up"
+   },
+   {
+    "name": "armR_lo",
+    "parent": "armR_up",
+    "x": 15.5,
+    "y": 228.8,
+    "rot": -44,
+    "size": [
+     250,
+     245
+    ],
+    "pivot": [
+     0.1031,
+     0.8737
+    ],
+    "z": 6.5,
+    "tex": "maskot/armR_lo"
+   },
+   {
+    "name": "armL_up",
+    "parent": "torso",
+    "x": -147.0,
+    "y": -328.0,
+    "rot": -38,
+    "size": [
+     155,
+     301
+    ],
+    "pivot": [
+     0.5217,
+     0.9233
+    ],
+    "z": 4,
+    "tex": "maskot/armL_up"
+   },
+   {
+    "name": "armL_lo",
+    "parent": "armL_up",
+    "x": 18.3,
+    "y": -255.2,
+    "rot": 4,
+    "size": [
+     249,
+     250
+    ],
+    "pivot": [
+     0.8552,
+     0.8797
+    ],
+    "z": 7.8,
+    "tex": "maskot/armL_lo"
+   },
+   {
+    "name": "chain",
+    "parent": "torso",
+    "x": 5.0,
+    "y": -348.0,
+    "rot": 0,
+    "size": [
+     260,
+     199
+    ],
+    "pivot": [
+     0.4981,
+     0.069
+    ],
+    "z": 5,
+    "tex": "maskot/chain"
+   },
+   {
+    "name": "collar",
+    "parent": "torso",
+    "x": 5.0,
+    "y": -414.0,
+    "rot": 0,
+    "size": [
+     366,
+     235
+    ],
+    "pivot": [
+     0.5,
+     0.0511
+    ],
+    "z": 6,
+    "tex": "maskot/collar"
+   },
+   {
+    "name": "head",
+    "parent": "torso",
+    "x": 8.0,
+    "y": -394.0,
+    "rot": -6,
+    "size": [
+     420,
+     268
+    ],
+    "pivot": [
+     0.8715,
+     0.8796
+    ],
+    "z": 8,
+    "tex": "maskot/head"
+   },
+   {
+    "name": "earL",
+    "parent": "head",
+    "x": -89.9,
+    "y": -197.2,
+    "rot": -16,
+    "size": [
+     180,
+     235
+    ],
+    "pivot": [
+     0.5052,
+     0.9314
+    ],
+    "z": 7,
+    "tex": "maskot/earL"
+   },
+   {
+    "name": "earR",
+    "parent": "head",
+    "x": -18.6,
+    "y": -178.6,
+    "rot": 20,
+    "size": [
+     177,
+     239
+    ],
+    "pivot": [
+     0.3636,
+     0.9247
+    ],
+    "z": 7,
+    "tex": "maskot/earR"
+   },
+   {
+    "name": "jaw",
+    "parent": "head",
+    "x": -138.9,
+    "y": -29.8,
+    "rot": -20,
+    "size": [
+     234,
+     201
+    ],
+    "pivot": [
+     0.4606,
+     0.3401
+    ],
+    "z": 7.5,
+    "tex": "maskot/jaw"
+   },
+   {
+    "name": "jaw_laugh",
+    "parent": "head",
+    "x": -122.8,
+    "y": 12.4,
+    "rot": -14,
+    "size": [
+     267,
+     304
+    ],
+    "pivot": [
+     0.4039,
+     0.4559
+    ],
+    "z": 7.5,
+    "tex": "maskot/jaw_laugh",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "browN",
+    "parent": "head",
+    "x": -203.4,
+    "y": -148.8,
+    "rot": -4,
+    "size": [
+     65,
+     42
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "z": 9,
+    "tex": "maskot/browN"
+   },
+   {
+    "name": "browF",
+    "parent": "head",
+    "x": -122.8,
+    "y": -163.7,
+    "rot": 4,
+    "size": [
+     80,
+     49
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "z": 9,
+    "tex": "maskot/browF"
+   },
+   {
+    "name": "lidN",
+    "parent": "head",
+    "x": -203.4,
+    "y": -129.0,
+    "rot": 0,
+    "size": [
+     27,
+     16
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "z": 9,
+    "tex": "maskot/lidN",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "lidF",
+    "parent": "head",
+    "x": -124.6,
+    "y": -138.9,
+    "rot": 0,
+    "size": [
+     47,
+     26
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "z": 9,
+    "tex": "maskot/lidF",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "crown",
+    "parent": "head",
+    "x": -74.4,
+    "y": -210.8,
+    "rot": -12,
+    "size": [
+     186,
+     180
+    ],
+    "pivot": [
+     0.4986,
+     0.9499
+    ],
+    "z": 9,
+    "tex": "maskot/crown"
+   },
+   {
+    "name": "coinSlot",
+    "parent": "armR_lo",
+    "slot": true,
+    "x": 199.5,
+    "y": -179.7,
+    "z": 6.6
+   },
+   {
+    "name": "clawTip",
+    "parent": "armL_lo",
+    "slot": true,
+    "x": -178.9,
+    "y": -138.5,
+    "z": 7.8999999999999995
+   },
+   {
+    "name": "tailRoot",
+    "parent": "torso",
+    "slot": true,
+    "x": 119.0,
+    "y": -45.0,
+    "z": 3.1
+   },
+   {
+    "name": "mouth",
+    "parent": "head",
+    "slot": true,
+    "x": -161.2,
+    "y": -49.6,
+    "z": 8.1
+   }
+  ],
+  "notes": [
+   "mesh bending none: every joint root sits under the collar (shoulders), the torso (hips) or the head (ears, jaw)",
+   "z order: tail rope 0 < cape 1 < legs 2 < torso 3 < arms 4 < chain 5 < collar 6 < right forearm 6.5 < ears 7 < jaw 7.5 < raised forearm 7.8 < head 8 < brows/lids/crown 9",
+   "board frame between body and the rest: k.araya(cerceve, 3) puts cape, legs, torso behind the right post; the raised forearm and claws come in front of the frame",
+   "jaw <-> jaw_laugh is the only mouth swap (tex/visible); lidN/lidF only for blinks; everything else moves by transform",
+   "raised arm: armL_up is hidden behind the head and the collar; clawTip slot = the hook point to put over the frame corner",
+   "coinSlot: gold coin (efekt/coin) flicked by the right thumb; tailRoot: start of the tail rope to the knot (dugum)"
+  ]
+ },
+ "dugum": {
+  "units": "knot texture px, origin = knot centroid",
+  "knot_size": [
+   349,
+   312
+  ],
+  "knot_centroid": [
+   170.2,
+   140.9
+  ],
+  "rat_scale": 0.72,
+  "tag_scale": 0.62,
+  "slots": {
+   "king": [
+    124.5,
+    -124.5
+   ],
+   "gang1": [
+    175.3,
+    30.9
+   ],
+   "gang2": [
+    -165.4,
+    29.2
+   ],
+   "gang3": [
+    -102.8,
+    -122.6
+   ],
+   "tag": [
+    -45.0,
+    168.1
+   ],
+   "gang4": [
+    160.7,
+    191.5
+   ],
+   "gang5": [
+    -191.5,
+    160.7
+   ],
+   "gang6": [
+    21.8,
+    -249.0
+   ],
+   "gang7": [
+    241.5,
+    -64.7
+   ],
+   "gang8": [
+    -234.9,
+    -85.5
+   ]
+  },
+  "stub_angles": {
+   "king": 315,
+   "gang1": 10,
+   "gang2": 170,
+   "gang3": 230,
+   "tag": 105
+  },
+  "extra_angles": {
+   "gang4": 50,
+   "gang5": 140,
+   "gang6": 275,
+   "gang7": 345,
+   "gang8": 200
+  },
+  "z": {
+   "tail_rope": 0,
+   "knot": 2,
+   "gang": 3,
+   "tag": 4
+  },
+  "notes": [
+   "each knot tail end is cut plain: it is always covered (king = the King's tail rope, gang1-3 = a rat's rump over the end, tag = the brass tag loop over the end)",
+   "gang4-8 sit further out: a tail_seg rope from under the knot to under the rat, tail_ring over any seam",
+   "tag numerals: glif/x.webp + glif/0-9.webp (cream, black outline), painted on the brass tag face, never a font",
+   "multiplier = number of rats on the knot (K1); the knot texture can scale up a step per new rat (squash & stretch)"
+  ],
+  "files": [
+   "dugum/gang1.webp",
+   "dugum/gang2.webp",
+   "dugum/gang3.webp",
+   "dugum/gang4.webp",
+   "dugum/gang5.webp",
+   "dugum/gang6.webp",
+   "dugum/gang7.webp",
+   "dugum/gang8.webp",
+   "dugum/knot.webp",
+   "dugum/tag.webp",
+   "dugum/tail_seg.webp",
+   "dugum/tail_tip.webp",
+   "dugum/tail_ring.webp"
+  ]
+ },
+ "sahne": {
+  "far": "sahne/arka_uzak.jpg",
+  "near": "sahne/arka_yakin.webp",
+  "size": [
+   1536,
+   864
+  ],
+  "walkway_top_px": 740,
+  "walkway_top_pct": 85.6,
+  "near_pad_px": 48,
+  "brightness_V": {
+   "far": 120.1,
+   "walkway": 76.9,
+   "board_floor": 51.0
+  },
+  "bonus_variants": {
+   "rat_race": "sahne/arka_rat_race.jpg",
+   "sewer_court": "sahne/arka_sewer_court.jpg",
+   "king_drains": "sahne/arka_king_drains.jpg",
+   "big_squeak": "sahne/arka_big_squeak.jpg",
+   "mystery_grate": "sahne/arka_mystery_grate.jpg"
+  },
+  "props": {
+   "lamp": "sahne/lamp.webp (pivot top of chain [0.5, 0.0]; swings 4-6 s, two lamps at x ~10% and ~90%, upper third)",
+   "pipe": "sahne/pipe.webp (rusty outlet low on the left wall)",
+   "stream": "sahne/stream.webp (falls from the pipe mouth; scroll the texture vertically)",
+   "boat": "sahne/boat.webp (gang rat rowing a sardine tin along the water strip every 6-12 s, 8-10 s crossing)",
+   "coins": "sahne/coins.webp (walkway corners)",
+   "light": "efekt/isik_huzmesi.webp (additive shaft under each lamp, slow sway with the lamp)"
+  },
+  "layers": [
+   "far: arka_uzak (slow parallax 0.2)",
+   "mid: lamps + light shafts + pipe/stream (parallax 0.5)",
+   "near: arka_yakin walkway + water (parallax 1.0, sits under the bet bar; bottom ~14% calm mid-dark)"
+  ]
+ },
+ "tahta": {
+  "file": "tahta/cerceve.webp",
+  "texture_px": [
+   1376,
+   1236
+  ],
+  "design_px_at_1280": [
+   688,
+   618
+  ],
+  "scale": 0.5,
+  "hole_px": [
+   68,
+   108,
+   1321,
+   1156
+  ],
+  "hole_design": [
+   34.0,
+   54.0,
+   660.5,
+   578.0
+  ],
+  "floor_colour": "#262a33",
+  "cell_design": 88,
+  "grid": [
+   7,
+   6
+  ],
+  "k2_position_1280": [
+   296,
+   8
+  ],
+  "bar": "tahta/izgara_cubuk.webp (thin cast-iron bar between columns, height = hole height)",
+  "note": "one frame for 7x6 and the hidden King of the Drains 8x7: the hole stays, cells shrink (88 -> 77 px); the frame never enters the bet bar"
+ },
+ "logo": {
+  "file": "logo.webp",
+  "size": [
+   1015,
+   762
+  ],
+  "place": "top-left, ~20% of the width (262 px at 1280)",
+  "text": "RAT KNOTWORK",
+  "joke": "crown of bent spoons on the A, pink tail knotted through the O"
+ },
+ "bonus_emblems": {
+  "gutter_run": "bonus/gutter_run.webp",
+  "big_squeak": "bonus/big_squeak.webp",
+  "rat_race": "bonus/rat_race.webp",
+  "sewer_court": "bonus/sewer_court.webp",
+  "mystery_grate": "bonus/mystery_grate.webp",
+  "king_drains": "bonus/king_drains.webp"
+ },
+ "bonus_names": {
+  "gutter_run": "Gutter Run (ante)",
+  "big_squeak": "Big Squeak (single spin)",
+  "rat_race": "Rat Race (3 BONUS)",
+  "sewer_court": "Sewer Court (4 BONUS)",
+  "mystery_grate": "Mystery Grate",
+  "king_drains": "King of the Drains (5 BONUS, hidden)"
+ },
+ "glyphs": {
+  "files": "glif/<c>.webp",
+  "chars": {
+   "x": [
+    148,
+    162
+   ],
+   "0": [
+    144,
+    182
+   ],
+   "1": [
+    110,
+    178
+   ],
+   "2": [
+    136,
+    181
+   ],
+   "3": [
+    138,
+    184
+   ],
+   "4": [
+    146,
+    180
+   ],
+   "5": [
+    135,
+    183
+   ],
+   "6": [
+    142,
+    184
+   ],
+   "7": [
+    128,
+    180
+   ],
+   "8": [
+    141,
+    187
+   ],
+   "9": [
+    139,
+    185
+   ]
+  }
+ },
+ "fx": {
+  "coin": "efekt/coin.webp",
+  "sparkle": "efekt/sparkle.webp",
+  "splash": "efekt/splash.webp",
+  "dust": "efekt/dust.webp",
+  "coin_burst": "efekt/coin_burst.webp"
+ },
+ "store": {
+  "3x4": {
+   "size": [
+    1224,
+    1632
+   ],
+   "fg_box_pct": [
+    2.9,
+    5.2,
+    97.1,
+    99.2
+   ],
+   "bg_edge_V": 74.3,
+   "bg_mean_V": 77.5
+  },
+  "16x9": {
+   "size": [
+    1920,
+    1080
+   ],
+   "fg_box_pct": [
+    0.1,
+    0.0,
+    99.9,
+    99.9
+   ],
+   "bg_edge_V": 80.8,
+   "bg_mean_V": 83.5
+  },
+  "gradient_auto": "#39660F",
+  "gradient": "#0F5B5C"
+ },
+ "files": [
+  "game/assets/art/bonus/big_squeak.webp",
+  "game/assets/art/bonus/gutter_run.webp",
+  "game/assets/art/bonus/king_drains.webp",
+  "game/assets/art/bonus/mystery_grate.webp",
+  "game/assets/art/bonus/rat_race.webp",
+  "game/assets/art/bonus/sewer_court.webp",
+  "game/assets/art/dugum/gang1.webp",
+  "game/assets/art/dugum/gang2.webp",
+  "game/assets/art/dugum/gang3.webp",
+  "game/assets/art/dugum/gang4.webp",
+  "game/assets/art/dugum/gang5.webp",
+  "game/assets/art/dugum/gang6.webp",
+  "game/assets/art/dugum/gang7.webp",
+  "game/assets/art/dugum/gang8.webp",
+  "game/assets/art/dugum/knot.webp",
+  "game/assets/art/dugum/tag.webp",
+  "game/assets/art/dugum/tail_ring.webp",
+  "game/assets/art/dugum/tail_seg.webp",
+  "game/assets/art/dugum/tail_tip.webp",
+  "game/assets/art/efekt/coin.webp",
+  "game/assets/art/efekt/coin_burst.webp",
+  "game/assets/art/efekt/dust.webp",
+  "game/assets/art/efekt/isik_huzmesi.webp",
+  "game/assets/art/efekt/sparkle.webp",
+  "game/assets/art/efekt/splash.webp",
+  "game/assets/art/glif/0.webp",
+  "game/assets/art/glif/1.webp",
+  "game/assets/art/glif/2.webp",
+  "game/assets/art/glif/3.webp",
+  "game/assets/art/glif/4.webp",
+  "game/assets/art/glif/5.webp",
+  "game/assets/art/glif/6.webp",
+  "game/assets/art/glif/7.webp",
+  "game/assets/art/glif/8.webp",
+  "game/assets/art/glif/9.webp",
+  "game/assets/art/glif/x.webp",
+  "game/assets/art/logo.webp",
+  "game/assets/art/maskot/armL_lo.webp",
+  "game/assets/art/maskot/armL_up.webp",
+  "game/assets/art/maskot/armR_lo.webp",
+  "game/assets/art/maskot/armR_up.webp",
+  "game/assets/art/maskot/browF.webp",
+  "game/assets/art/maskot/browN.webp",
+  "game/assets/art/maskot/capeL.webp",
+  "game/assets/art/maskot/capeR.webp",
+  "game/assets/art/maskot/chain.webp",
+  "game/assets/art/maskot/collar.webp",
+  "game/assets/art/maskot/crown.webp",
+  "game/assets/art/maskot/earL.webp",
+  "game/assets/art/maskot/earR.webp",
+  "game/assets/art/maskot/head.webp",
+  "game/assets/art/maskot/jaw.webp",
+  "game/assets/art/maskot/jaw_laugh.webp",
+  "game/assets/art/maskot/legL.webp",
+  "game/assets/art/maskot/legR.webp",
+  "game/assets/art/maskot/lidF.webp",
+  "game/assets/art/maskot/lidN.webp",
+  "game/assets/art/maskot/torso.webp",
+  "game/assets/art/sahne/arka_big_squeak.jpg",
+  "game/assets/art/sahne/arka_king_drains.jpg",
+  "game/assets/art/sahne/arka_mystery_grate.jpg",
+  "game/assets/art/sahne/arka_rat_race.jpg",
+  "game/assets/art/sahne/arka_sewer_court.jpg",
+  "game/assets/art/sahne/arka_uzak.jpg",
+  "game/assets/art/sahne/arka_yakin.webp",
+  "game/assets/art/sahne/boat.webp",
+  "game/assets/art/sahne/coins.webp",
+  "game/assets/art/sahne/lamp.webp",
+  "game/assets/art/sahne/pipe.webp",
+  "game/assets/art/sahne/stream.webp",
+  "game/assets/art/semboller/H1.webp",
+  "game/assets/art/semboller/H2.webp",
+  "game/assets/art/semboller/H3.webp",
+  "game/assets/art/semboller/H4.webp",
+  "game/assets/art/semboller/L10.webp",
+  "game/assets/art/semboller/LA.webp",
+  "game/assets/art/semboller/LJ.webp",
+  "game/assets/art/semboller/LK.webp",
+  "game/assets/art/semboller/LQ.webp",
+  "game/assets/art/semboller/S.webp",
+  "game/assets/art/semboller/W.webp",
+  "game/assets/art/semboller/parca/H1_ring.webp",
+  "game/assets/art/semboller/parca/H1_sparkle.webp",
+  "game/assets/art/semboller/parca/H2_coin.webp",
+  "game/assets/art/semboller/parca/H2_piggy.webp",
+  "game/assets/art/semboller/parca/H3_cheese.webp",
+  "game/assets/art/semboller/parca/H3_coin.webp",
+  "game/assets/art/semboller/parca/H4_coins.webp",
+  "game/assets/art/semboller/parca/H4_sack.webp",
+  "game/assets/art/semboller/parca/L10_glyph.webp",
+  "game/assets/art/semboller/parca/LA_glyph.webp",
+  "game/assets/art/semboller/parca/LJ_glyph.webp",
+  "game/assets/art/semboller/parca/LK_glyph.webp",
+  "game/assets/art/semboller/parca/LQ_glyph.webp",
+  "game/assets/art/semboller/parca/S_eyes.webp",
+  "game/assets/art/semboller/parca/S_hole.webp",
+  "game/assets/art/semboller/parca/S_lid.webp",
+  "game/assets/art/semboller/parca/W_badge.webp",
+  "game/assets/art/semboller/parca/W_crown.webp",
+  "game/assets/art/tahta/cerceve.webp",
+  "game/assets/art/tahta/izgara_cubuk.webp",
+  "store/bg-16x9.png",
+  "store/bg-3x4.png",
+  "store/fg-16x9.png",
+  "store/fg-3x4.png"
+ ]
+}

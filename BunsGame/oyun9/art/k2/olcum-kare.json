@@ -1,0 +1,31 @@
+{
+ "tahta_gen": 45.6,
+ "tahta_yuk": 87.1,
+ "tahta_ust": 0.0,
+ "tahta_alt": 87.1,
+ "tahta_merkez_x": 50.1,
+ "tahta_alan": 39.7,
+ "hucre_px": [
+  85,
+  88
+ ],
+ "S_ort": 80.2,
+ "V_ort": 62.7,
+ "canli_pct": 56.8,
+ "zemin_V": 70.4,
+ "zemin_S": 78.4,
+ "tahta_V": 55.5,
+ "sicak_10_50_pay": 43,
+ "ton_kutusu_5pct": 4,
+ "en_buyuk_ton_pay": 34,
+ "koyu_V10_pct": 15.4,
+ "bos_siyah_tahta_disi_pct": 0.1,
+ "alt16_bos_siyah_pct": 0.0,
+ "zemin_ayrinti_orani": 0.72,
+ "sembol_kaplama_pct": 59,
+ "hucre_kaplama_25alti": "0/36",
+ "kutle_kalinlik_hucre_pct": 22,
+ "sembol_uzun_kenar_pct": 89,
+ "sembol_S": 80,
+ "sembol_zemin_parlaklik_farki": 114
+}

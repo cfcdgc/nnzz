@@ -1,0 +1,509 @@
+{
+ "design": [
+  1280,
+  720
+ ],
+ "scale": 0.3,
+ "units": "at = design px of the pivot at rest; piv = normalised; s = design px per texture px; rot = deg cw",
+ "bbox_rest": [
+  894,
+  6,
+  1271,
+  416
+ ],
+ "reach_tip": [
+  906.6,
+  66.0
+ ],
+ "parts": {
+  "torso": {
+   "tex": "maskot/torso.webp",
+   "parent": null,
+   "z": 0,
+   "s": 0.5,
+   "piv": [
+    0.7552,
+    0.0513
+   ],
+   "at": [
+    1122.1,
+    216.0
+   ],
+   "rot": 0,
+   "note": "breastplate + chiton + visible tail; drawn in front of the frame, above both arms"
+  },
+  "head": {
+   "tex": "maskot/head.webp",
+   "parent": "torso",
+   "z": 20,
+   "s": 0.5,
+   "piv": [
+    0.5079,
+    0.9185
+   ],
+   "at": [
+    1122.1,
+    204.6
+   ],
+   "rot": 0,
+   "note": "expression swap = whole head texture (only mouth/brows differ; eyes aligned)",
+   "alt": [
+    "maskot/head_laugh.webp",
+    "maskot/head_hiss.webp"
+   ]
+  },
+  "armL": {
+   "tex": "maskot/armL.webp",
+   "parent": "torso",
+   "z": -5,
+   "s": 0.5,
+   "piv": [
+    0.9563,
+    0.5079
+   ],
+   "at": [
+    1048.6,
+    237.6
+   ],
+   "rot": 48.41,
+   "note": "reach arm; shoulder stump under the left drape"
+  },
+  "armR": {
+   "tex": "maskot/armR.webp",
+   "parent": "torso",
+   "z": -5,
+   "s": 0.5,
+   "piv": [
+    0.1583,
+    0.0307
+   ],
+   "at": [
+    1184.2,
+    238.5
+   ],
+   "rot": 14,
+   "note": "hand on hip; shoulder stump under the right drape"
+  },
+  "snake00": {
+   "tex": "maskot/snake00.webp",
+   "parent": "head",
+   "z": 10,
+   "s": 0.5,
+   "piv": [
+    0.7474,
+    0.8283
+   ],
+   "at": [
+    1068.8,
+    106.3
+   ],
+   "rot": -62,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "reach toward the board ; root hidden behind the head",
+   "src": 8
+  },
+  "snake01": {
+   "tex": "maskot/snake01.webp",
+   "parent": "head",
+   "z": 11,
+   "s": 0.5,
+   "piv": [
+    0.7466,
+    0.8284
+   ],
+   "at": [
+    1075.1,
+    86.3
+   ],
+   "rot": -40,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "reach toward the board ; root hidden behind the head",
+   "src": 9
+  },
+  "snake02": {
+   "tex": "maskot/snake02.webp",
+   "parent": "head",
+   "z": 12,
+   "s": 0.5,
+   "piv": [
+    0.5773,
+    0.8258
+   ],
+   "at": [
+    1085.4,
+    71.5
+   ],
+   "rot": -22,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 4
+  },
+  "snake03": {
+   "tex": "maskot/snake03.webp",
+   "parent": "head",
+   "z": 13,
+   "s": 0.5,
+   "piv": [
+    0.5732,
+    0.8239
+   ],
+   "at": [
+    1104.7,
+    60.7
+   ],
+   "rot": -8,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 0
+  },
+  "snake04": {
+   "tex": "maskot/snake04.webp",
+   "parent": "head",
+   "z": 14,
+   "s": 0.5,
+   "piv": [
+    0.422,
+    0.8242
+   ],
+   "at": [
+    1131.5,
+    59.5
+   ],
+   "rot": 8,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 1
+  },
+  "snake05": {
+   "tex": "maskot/snake05.webp",
+   "parent": "head",
+   "z": 15,
+   "s": 0.5,
+   "piv": [
+    0.4502,
+    0.8266
+   ],
+   "at": [
+    1151.5,
+    70.4
+   ],
+   "rot": 24,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 6
+  },
+  "snake06": {
+   "tex": "maskot/snake06.webp",
+   "parent": "head",
+   "z": 16,
+   "s": 0.5,
+   "piv": [
+    0.2546,
+    0.8284
+   ],
+   "at": [
+    1165.7,
+    89.2
+   ],
+   "rot": 34,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 10
+  },
+  "snake07": {
+   "tex": "maskot/snake07.webp",
+   "parent": "head",
+   "z": 17,
+   "s": 0.5,
+   "piv": [
+    0.2438,
+    0.8283
+   ],
+   "at": [
+    1170.9,
+    108.0
+   ],
+   "rot": 54,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 11
+  },
+  "snake08": {
+   "tex": "maskot/snake08.webp",
+   "parent": "head",
+   "z": 18,
+   "s": 0.5,
+   "piv": [
+    0.5377,
+    0.8258
+   ],
+   "at": [
+    1064.3,
+    126.2
+   ],
+   "rot": -84,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 5
+  },
+  "snake09": {
+   "tex": "maskot/snake09.webp",
+   "parent": "head",
+   "z": 19,
+   "s": 0.5,
+   "piv": [
+    0.4565,
+    0.8257
+   ],
+   "at": [
+    1175.4,
+    126.2
+   ],
+   "rot": 82,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden behind the head",
+   "src": 7
+  },
+  "snake10": {
+   "tex": "maskot/snake10.webp",
+   "parent": "head",
+   "z": 50,
+   "s": 0.5,
+   "piv": [
+    0.4397,
+    0.8269
+   ],
+   "at": [
+    1091.6,
+    74.9
+   ],
+   "rot": -14,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden in the cap of the head",
+   "src": 2
+  },
+  "snake11": {
+   "tex": "maskot/snake11.webp",
+   "parent": "head",
+   "z": 51,
+   "s": 0.5,
+   "piv": [
+    0.5254,
+    0.8253
+   ],
+   "at": [
+    1144.1,
+    74.4
+   ],
+   "rot": 14,
+   "arc": [
+    -14,
+    14
+   ],
+   "note": "hair snake ; root hidden in the cap of the head",
+   "src": 3
+  },
+  "lidL": {
+   "tex": "maskot/lidL.webp",
+   "parent": "head",
+   "z": 31,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.0
+   ],
+   "at": [
+    1100.6,
+    121.1
+   ],
+   "rot": 0,
+   "sy": 0.48,
+   "note": "upper lid, pivot top; rest scaleY 0.48 = half-closed smug look; 1 = closed (blink); 0 = wide (petrify)"
+  },
+  "pupilL": {
+   "tex": "maskot/pupilL.webp",
+   "parent": "head",
+   "z": 30,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1100.0,
+    128.3
+   ],
+   "rot": 0,
+   "range": [
+    24.9,
+    4.7
+   ],
+   "note": "slit pupil; clip with eyeMask; look = translate inside range"
+  },
+  "eyeMaskL": {
+   "tex": "maskot/eyeMaskL.webp",
+   "parent": "head",
+   "z": 29,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1100.0,
+    128.3
+   ],
+   "rot": 0,
+   "aux": true,
+   "note": "mask sprite for the pupil; invisible"
+  },
+  "glowL": {
+   "tex": "maskot/glowL.webp",
+   "parent": "head",
+   "z": 32,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1100.0,
+    128.3
+   ],
+   "rot": 0,
+   "aux": true,
+   "hide": true,
+   "note": "petrify: eyes glow gold (additive), hidden at rest"
+  },
+  "lidR": {
+   "tex": "maskot/lidR.webp",
+   "parent": "head",
+   "z": 31,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.0
+   ],
+   "at": [
+    1152.9,
+    114.3
+   ],
+   "rot": 0,
+   "sy": 0.48,
+   "note": "upper lid, pivot top; rest scaleY 0.48 = half-closed smug look; 1 = closed (blink); 0 = wide (petrify)"
+  },
+  "pupilR": {
+   "tex": "maskot/pupilR.webp",
+   "parent": "head",
+   "z": 30,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1153.7,
+    122.8
+   ],
+   "rot": 0,
+   "range": [
+    21.3,
+    5.9
+   ],
+   "note": "slit pupil; clip with eyeMask; look = translate inside range"
+  },
+  "eyeMaskR": {
+   "tex": "maskot/eyeMaskR.webp",
+   "parent": "head",
+   "z": 29,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1153.7,
+    122.8
+   ],
+   "rot": 0,
+   "aux": true,
+   "note": "mask sprite for the pupil; invisible"
+  },
+  "glowR": {
+   "tex": "maskot/glowR.webp",
+   "parent": "head",
+   "z": 32,
+   "s": 0.5,
+   "piv": [
+    0.5,
+    0.5
+   ],
+   "at": [
+    1153.7,
+    122.8
+   ],
+   "rot": 0,
+   "aux": true,
+   "hide": true,
+   "note": "petrify: eyes glow gold (additive), hidden at rest"
+  },
+  "tail": {
+   "tex": "maskot/tail.webp",
+   "parent": "torso",
+   "z": -20,
+   "s": 0.5,
+   "piv": [
+    0.7552,
+    0.0513
+   ],
+   "at": [
+    1122.1,
+    216.0
+   ],
+   "rot": 0,
+   "note": "tail end behind the board frame (z -20); same pivot as torso, follows it"
+  }
+ },
+ "zNote": "draw order: tail (-20, BEHIND the board frame) | frame | arms (-5) < torso (0) < hair snakes back (10..) < head (20) < eye mask/pupils/lids (29-31) < front snakes (40..). Arms and everything above the torso are in FRONT of the frame (the reach arm lies on the header).",
+ "reactions": {
+  "idle": "breath torso y 1-2 px (3.5 s); snakes sway in separate phases inside arc; blink = lids scaleY 0.48 -> 1 -> 0.48 every 4-7 s; pupils wander",
+  "spin": "head leans 3 deg toward the board, pupils follow the reels, reach snakes lunge 10 deg",
+  "petrify": "lids 0.48 -> 0 (wide), glowL/R fade in, pupils narrow (scaleX 0.6), snakes 08/09 lunge toward the target cell, head_hiss",
+  "bigWin": "head_laugh, head tilts back 6 deg, all snakes open outward (+10 deg away from the head centre), torso bounces",
+  "bonus": "reach arm lifts 20-30 deg (beckon), snakes hang toward the board",
+  "loss": "small shrug: torso 2 px, lids 0.48 -> 0.62, pupils roll up"
+ }
+}

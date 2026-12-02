@@ -1,0 +1,44 @@
+{
+  "formula": "sqrt(sum(w * p^2) / sum(w) - mean^2), p = payout / 100 (x bet), from lookUpTable_<mode>_0.csv",
+  "modes": {
+    "base": {
+      "cost": 1,
+      "meanX": 0.9622,
+      "stdDevX": 16.101,
+      "stdDevPerCost": 16.101
+    },
+    "ante": {
+      "cost": 3,
+      "meanX": 2.8866,
+      "stdDevX": 34.081,
+      "stdDevPerCost": 11.36
+    },
+    "night": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 243.785,
+      "stdDevPerCost": 2.438
+    },
+    "bell": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 100.132,
+      "stdDevPerCost": 1.001
+    },
+    "full": {
+      "cost": 300,
+      "meanX": 288.66,
+      "stdDevX": 659.217,
+      "stdDevPerCost": 2.197
+    },
+    "mystery": {
+      "cost": 300,
+      "meanX": 288.66,
+      "stdDevX": 752.705,
+      "stdDevPerCost": 2.509
+    }
+  },
+  "checkedAt": "2026-12-02T02:58:11.056Z",
+  "base": 16.101,
+  "note": "AsteraWorks has no volatility target (reported only). BunsGame target: base std <= 7.5 (Studio Low seen up to 7.70)."
+}

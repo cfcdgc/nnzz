@@ -1,0 +1,329 @@
+{
+ "name": "G",
+ "size": [
+  200,
+  200
+ ],
+ "parts": [
+  {
+   "name": "g",
+   "x": 0,
+   "y": 98,
+   "size": [
+    200,
+    200
+   ],
+   "pivot": [
+    0.5,
+    1
+   ],
+   "z": 2,
+   "tex": "pistol"
+  },
+  {
+   "name": "isik",
+   "type": "shimmer",
+   "parent": "g",
+   "over": "g",
+   "x": 0,
+   "y": -100,
+   "rot": 20,
+   "size": [
+    56,
+    320
+   ],
+   "z": 5
+  },
+  {
+   "name": "alev",
+   "parent": "g",
+   "x": 84,
+   "y": -132,
+   "size": [
+    110.2,
+    77.3
+   ],
+   "pivot": [
+    0.12,
+    0.5
+   ],
+   "z": 4,
+   "aux": true,
+   "hide": true,
+   "tex": "namlu_alevi",
+   "blend": "add"
+  },
+  {
+   "name": "duman",
+   "parent": "g",
+   "x": 96,
+   "y": -140,
+   "size": [
+    44,
+    34
+   ],
+   "z": 3,
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#e9ddd0",
+    "stroke": "#6b5a4c",
+    "sw": 2
+   }
+  },
+  {
+   "name": "y1",
+   "parent": "g",
+   "x": -30,
+   "y": -116,
+   "size": [
+    26,
+    26
+   ],
+   "z": 6,
+   "aux": true,
+   "hide": true,
+   "blend": "add",
+   "ph": {
+    "shape": "star",
+    "color": "#fff4c4",
+    "points": 4,
+    "inner": 0.32
+   }
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.36,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.32,
+      "amount": 0.1,
+      "rebound": 0.35
+     }
+    ]
+   ],
+   "tracks": {
+    "g": {
+     "rot": [
+      [
+       0.02,
+       0
+      ],
+      [
+       0.1,
+       -2,
+       "out"
+      ],
+      [
+       0.22,
+       1,
+       "sine"
+      ],
+      [
+       0.34,
+       0,
+       "sine"
+      ]
+     ]
+    }
+   }
+  },
+  "idle": {
+   "dur": 3.4,
+   "loop": true,
+   "build": [
+    [
+     "shimmerSweep",
+     {
+      "part": "isik",
+      "at": 2,
+      "dur": 0.45,
+      "peak": 0.6
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "y1",
+      "at": 2.3,
+      "dur": 0.36,
+      "scale": 1
+     }
+    ]
+   ]
+  },
+  "win": {
+   "dur": 1.15,
+   "tracks": {
+    "g": {
+     "rot": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       -3,
+       "sine"
+      ],
+      [
+       0.32,
+       4,
+       "out"
+      ],
+      [
+       0.5,
+       -1.5,
+       "sine"
+      ],
+      [
+       0.72,
+       0.6,
+       "sine"
+      ],
+      [
+       0.95,
+       0,
+       "sine"
+      ]
+     ],
+     "x": [
+      [
+       0,
+       0
+      ],
+      [
+       0.22,
+       3,
+       "sine"
+      ],
+      [
+       0.32,
+       -8,
+       "out"
+      ],
+      [
+       0.55,
+       1.5,
+       "sine"
+      ],
+      [
+       0.8,
+       0,
+       "sine"
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       0.22,
+       0.95,
+       "sine"
+      ],
+      [
+       0.34,
+       1.05,
+       "out"
+      ],
+      [
+       0.6,
+       1,
+       "sine"
+      ]
+     ]
+    },
+    "alev": {
+     "alpha": [
+      [
+       0.3,
+       0
+      ],
+      [
+       0.32,
+       1,
+       "out"
+      ],
+      [
+       0.46,
+       0.8
+      ],
+      [
+       0.6,
+       0,
+       "quadIn"
+      ]
+     ],
+     "sx": [
+      [
+       0.3,
+       0.3
+      ],
+      [
+       0.38,
+       1.3,
+       "out"
+      ],
+      [
+       0.6,
+       0.8,
+       "sine"
+      ]
+     ],
+     "sy": [
+      [
+       0.3,
+       0.4
+      ],
+      [
+       0.38,
+       1.2,
+       "out"
+      ],
+      [
+       0.6,
+       0.6,
+       "sine"
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "puff",
+     {
+      "part": "duman",
+      "at": 0.4,
+      "dur": 0.6,
+      "rise": 40,
+      "drift": 20,
+      "from": 0.5,
+      "to": 1.6,
+      "peak": 0.85
+     }
+    ],
+    [
+     "shimmerSweep",
+     {
+      "part": "isik",
+      "at": 0.5,
+      "dur": 0.36
+     }
+    ]
+   ],
+   "events": [
+    [
+     0.32,
+     "sfx",
+     "sym_pistol"
+    ]
+   ]
+  }
+ }
+}

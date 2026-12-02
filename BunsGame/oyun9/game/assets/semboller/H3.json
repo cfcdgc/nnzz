@@ -1,0 +1,454 @@
+{
+ "name": "H3",
+ "size": [
+  256,
+  256
+ ],
+ "base": [
+  0,
+  115
+ ],
+ "fill": 1,
+ "fade": 0.12,
+ "meta": {
+  "tex": "potion"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "x": 0,
+   "y": 115,
+   "size": [
+    256,
+    256
+   ],
+   "pivot": [
+    0.5,
+    0.9492
+   ],
+   "z": 2,
+   "tex": "potion",
+   "ph": {
+    "shape": "round",
+    "r": 40,
+    "color": "#9b4dff",
+    "stroke": "#1a0f24",
+    "sw": 6,
+    "box": [
+     0.1,
+     0.1,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  {
+   "name": "shimmer",
+   "type": "shimmer",
+   "parent": "body",
+   "over": "body",
+   "x": 0,
+   "y": -115,
+   "rot": -22,
+   "size": [
+    40,
+    300
+   ],
+   "z": 3
+  },
+  {
+   "name": "p1",
+   "parent": "body",
+   "x": 0,
+   "y": -227,
+   "size": [
+    46,
+    41.9
+   ],
+   "z": 4,
+   "tex": "puff",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#d8e6ff",
+    "alpha": 0.8
+   }
+  },
+  {
+   "name": "p2",
+   "parent": "body",
+   "x": 0,
+   "y": -227,
+   "size": [
+    40,
+    36.4
+   ],
+   "z": 4,
+   "tex": "puff",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#d8e6ff",
+    "alpha": 0.8
+   }
+  },
+  {
+   "name": "p3",
+   "parent": "body",
+   "x": 0,
+   "y": -227,
+   "size": [
+    34,
+    30.9
+   ],
+   "z": 4,
+   "tex": "puff",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "ellipse",
+    "color": "#d8e6ff",
+    "alpha": 0.8
+   }
+  },
+  {
+   "name": "spark",
+   "parent": "body",
+   "x": 52,
+   "y": -137,
+   "size": [
+    40,
+    43.0
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.46,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.36,
+      "amount": 0.13,
+      "stretch": 0.05,
+      "rebound": 0.5
+     }
+    ],
+    [
+     "jiggle",
+     {
+      "part": "body",
+      "at": 0.2,
+      "dur": 0.26,
+      "amount": 0.03,
+      "waves": 2
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "p1",
+      "at": 0.08,
+      "dur": 0.36,
+      "rise": 18,
+      "from": 0.3,
+      "to": 0.9,
+      "peak": 0.6
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 3.6,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       1.012
+      ],
+      [
+       3.6,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       0.9952
+      ],
+      [
+       3.6,
+       1
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "puff",
+     {
+      "part": "p1",
+      "at": 0.9,
+      "dur": 0.8,
+      "rise": 26,
+      "drift": 6,
+      "from": 0.3,
+      "to": 0.9,
+      "peak": 0.55
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "p2",
+      "at": 2.4,
+      "dur": 0.7,
+      "rise": 22,
+      "drift": -5,
+      "from": 0.3,
+      "to": 0.8,
+      "peak": 0.5
+     }
+    ]
+   ]
+  },
+  "anticipate": {
+   "dur": 0.54,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sx": [
+      [
+       0.0,
+       1.02
+      ],
+      [
+       0.27,
+       1.05
+      ],
+      [
+       0.54,
+       1.02
+      ]
+     ],
+     "sy": [
+      [
+       0.0,
+       1.01
+      ],
+      [
+       0.27,
+       0.985
+      ],
+      [
+       0.54,
+       1.01
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "puff",
+     {
+      "part": "p3",
+      "at": 0.0,
+      "dur": 0.5,
+      "rise": 16,
+      "from": 0.3,
+      "to": 0.7,
+      "peak": 0.5
+     }
+    ]
+   ]
+  },
+  "win": {
+   "dur": 1.3,
+   "tracks": {
+    "body": {
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.93
+      ],
+      [
+       0.42,
+       1.13,
+       [
+        0.32,
+        0,
+        0.25,
+        1.35
+       ]
+      ],
+      [
+       0.8,
+       1.1
+      ],
+      [
+       1.02,
+       0.98
+      ],
+      [
+       1.16,
+       1.01
+      ],
+      [
+       1.3,
+       1
+      ]
+     ],
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.9
+      ],
+      [
+       0.42,
+       1.09,
+       [
+        0.32,
+        0,
+        0.25,
+        1.35
+       ]
+      ],
+      [
+       0.8,
+       1.07
+      ],
+      [
+       1.02,
+       0.97
+      ],
+      [
+       1.16,
+       1.006
+      ],
+      [
+       1.3,
+       1
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "shake",
+     {
+      "part": "body",
+      "at": 0.42,
+      "dur": 0.42,
+      "amp": 3,
+      "freq": 22,
+      "axis": "y"
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "p1",
+      "at": 0.4,
+      "dur": 0.55,
+      "rise": 40,
+      "drift": 8,
+      "from": 0.4,
+      "to": 1.3,
+      "peak": 0.85
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "p2",
+      "at": 0.56,
+      "dur": 0.5,
+      "rise": 44,
+      "drift": -10,
+      "from": 0.4,
+      "to": 1.2,
+      "peak": 0.8
+     }
+    ],
+    [
+     "puff",
+     {
+      "part": "p3",
+      "at": 0.72,
+      "dur": 0.48,
+      "rise": 46,
+      "drift": 4,
+      "from": 0.4,
+      "to": 1.1,
+      "peak": 0.75
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 0.5,
+      "dur": 0.34,
+      "scale": 1.2,
+      "spin": 50
+     }
+    ]
+   ]
+  },
+  "dim": {
+   "dur": 0.18,
+   "build": [
+    [
+     "dim",
+     {
+      "dur": 0.18,
+      "scale": 0.95
+     }
+    ]
+   ]
+  },
+  "pop": {
+   "dur": 0.32,
+   "build": [
+    [
+     "pop",
+     {
+      "dur": 0.32,
+      "swell": 1.22
+     }
+    ]
+   ]
+  }
+ }
+}

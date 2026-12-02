@@ -1,0 +1,18 @@
+
+== PUPPETS (genie)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+genie.idle              4.4   0.488   0       2.135   20.156  0.646   93     0.353  yes yes -   0     ponytail,tail1,armL,tail2,handR,handL,tail3,contract
+genie.fix_glasses       0.9   0       0       0       5.999   0.193   100    1.095  yes -   -   0.129 head,ponytail,armL,handL
+genie.contract_wave     1     0       0       0       17.951  0.473   100    2.91   yes yes yes 0.045 armR,handR,contract
+genie.spin              0.82  1.467   0       4.673   32.065  1.017   100    6.349  yes yes yes 0.376 torso,head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
+genie.anticipate        0.72  1.499   0       6.598   26.715  0.23    99     0.892  -   yes -   0     tail2,handL,tail3
+genie.react_small       0.94  0.867   0       2.4     23.357  0.64    100    5.734  yes yes yes 0.157 torso,head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
+genie.react_big         1.6   1.478   0       7.314   34.837  2.9     62     5.072  yes yes yes 0.311 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
+genie.sad               1.5   1.165   0       6.088   23.645  0.689   100    1.95   -   yes yes 0.072 head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
+genie.bonus             2.2   1.27    0       6.486   54.615  2.335   83     3.04   -   yes yes 0.301 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
+genie.carpan            1.4   2.131   0       6.374   35.879  1.065   100    3.581  yes yes yes 0.195 head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
+genie.cikis             2.4   0.949   0       5.485   27.136  2.179   58     1.588  yes yes yes 0.114 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+states of genie: idle (base) p0, spin p1, anticipate (held) p1, react_small p1, react_big p2, sad p1, bonus p3, carpan p2, cikis p3

@@ -1,0 +1,23 @@
+A clean game-asset sprite sheet of 12 slot machine symbols for the slot game "Werewolf Curfew", on a fully TRANSPARENT background. The attached image is only a style reference cropped from the game board: match its painting style, materials, colours and letter design exactly, but paint every symbol fresh, complete and bigger.
+
+LAYOUT: a strict invisible grid of 4 columns x 3 rows of equal square cells. Exactly one symbol per cell, centred, filling about 86% of its cell, with clear empty transparent space between neighbouring symbols so each one can be cut out on its own. No symbol touches or overlaps another. No grid lines, no tiles, no boxes, no backgrounds, no frames behind the symbols, no drop shadow on the ground, no labels or captions.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: fat rounded toy-like forms, big simple shapes, saturated colour, glossy highlights, soft but crisp shading, cool moonlit rim light, a thin dark outline around each symbol. Not photorealistic. Each symbol must read instantly at 60 pixels: one single object, one dominant colour, a silhouette different from every other symbol.
+
+ROW 1 (left to right):
+1. "10": fat chunky "10" carved from thick lacquered oak like a tavern-sign letter, royal blue paint, a few round iron nail heads, bevelled edges.
+2. "J": same letter style, emerald green.
+3. "Q": same letter style, violet.
+4. "K": same letter style, scarlet red.
+ROW 2:
+5. "A": same letter style, sunflower gold.
+6. HOOD: a small crimson-red hooded cloak, empty, hood up, with three ragged claw rips across it.
+7. WOLFSBANE: a fat bunch of bright violet wolfsbane flowers with green leaves, tied with straw twine.
+8. TORCH: a thick villager's torch tilted slightly, wooden handle wrapped in cloth, blazing with a huge round orange-yellow flame.
+ROW 3:
+9. BULLET: ONE whole oversized silver bullet standing upright, shown complete from its pointed tip to its flat base: gleaming polished silver tip and a brass casing, strong icy-cyan glow and glints around it, a tiny crescent moon engraved on it.
+10. LAMB: the head of a terrified fluffy white lamb, huge round blue eyes, wobbly open mouth, pink ears.
+11. WILD: a big blue-grey furry werewolf paw with four long ivory claws bursting out of a round glowing amber-gold medallion, and a dark ribbon across the bottom with the word "WILD" in bold pale letters.
+12. BONUS: a round deep-blue medallion with silver rays, a big glowing silver-white full moon in it with a black howling wolf silhouette, and a red ribbon across the bottom with the word "BONUS".
+
+TEXT RULES: the only text anywhere is 10, J, Q, K, A, "WILD" and "BONUS". No other letters, numbers, watermarks or signatures.

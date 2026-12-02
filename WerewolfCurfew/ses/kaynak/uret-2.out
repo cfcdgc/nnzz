@@ -1,0 +1,49 @@
+event                p takes sec/take  credits
+sym_low              1 3/3   0.5 s          15
+reel_start           1 1/3   0.5 s           5
+reel_stop            1 3/5   0.5 s          15
+claw_strike          1 2/4   0.6 s          12
+moon_mult            1 1/3   1 s            10
+sym_bullet           2 3/3   0.6 s          18
+sym_hood             2 3/3   0.6 s          18
+sym_wolfsbane        2 3/3   0.7 s          21
+growl                2 1/3   1 s            10
+splinter             2 2/3   0.6 s          12
+count_end            2 1/3   0.8 s           8
+fs_spin              2 1/3   0.5 s           5
+mystery_card         3 1/1   1.5 s          15
+bonus_trigger        3 1/2   2 s            20
+sign_creak           3 2/3   1.2 s          24
+15 events, 28 generations, 20.8 s of audio; estimate 208 credits at 10 credits/s
+ledger: 2670 spent so far of the cap 4000 [tools\ses-harcama.jsonl]
+account: starter, 12878 of 40000 credits left
+this run may spend at most 1330 credits (cap 4000, ledger 2670, reserve 500)
+made sym_low.mp3                0.5s   5 cr 9 KB
+made reel_start_2.mp3           0.5s   5 cr 9 KB
+made reel_stop_2.mp3            0.5s   5 cr 9 KB
+made claw_strike_2.mp3          0.6s   6 cr 10 KB
+made sym_low_2.mp3              0.5s   5 cr 9 KB
+made reel_stop_3.mp3            0.5s   5 cr 9 KB
+made moon_mult_3.mp3            1s     10 cr 17 KB
+made sym_low_3.mp3              0.5s   5 cr 9 KB
+made claw_strike_4.mp3          0.6s   6 cr 10 KB
+made reel_stop_5.mp3            0.5s   5 cr 9 KB
+made sym_bullet.mp3             0.6s   6 cr 10 KB
+made sym_hood.mp3               0.6s   6 cr 10 KB
+made sym_wolfsbane.mp3          0.7s   7 cr 12 KB
+made growl.mp3                  1s     10 cr 17 KB
+made splinter.mp3               0.6s   6 cr 10 KB
+made sym_bullet_2.mp3           0.6s   6 cr 10 KB
+made sym_hood_2.mp3             0.6s   6 cr 10 KB
+made sym_wolfsbane_2.mp3        0.7s   7 cr 12 KB
+made sym_bullet_3.mp3           0.6s   6 cr 10 KB
+made sym_hood_3.mp3             0.6s   6 cr 10 KB
+made sym_wolfsbane_3.mp3        0.7s   7 cr 12 KB
+made count_end_3.mp3            0.8s   8 cr 14 KB
+made fs_spin_3.mp3              0.5s   5 cr 9 KB
+made splinter_3.mp3             0.6s   6 cr 10 KB
+made mystery_card.mp3           1.5s   15 cr 24 KB
+made bonus_trigger_2.mp3        2s     20 cr 32 KB
+made sign_creak_2.mp3           1.2s   12 cr 20 KB
+made sign_creak_3.mp3           1.2s   12 cr 20 KB
+made 28 ; this run 208 credits; ledger total 2878 of 4000; the account shows 205 gone (other sessions share it) and 12673 left

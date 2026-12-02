@@ -1,0 +1,479 @@
+{
+ "cell": 200,
+ "fill": 0.86,
+ "texPerUnit": 2.0,
+ "symbols": {
+  "ten": {
+   "tex": "sym/ten.webp",
+   "size": [
+    172.0,
+    145.4
+   ],
+   "x": 14.0,
+   "y": 27.3,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "j": {
+   "tex": "sym/j.webp",
+   "size": [
+    152.2,
+    172.0
+   ],
+   "x": 23.9,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "q": {
+   "tex": "sym/q.webp",
+   "size": [
+    170.8,
+    172.0
+   ],
+   "x": 14.6,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "k": {
+   "tex": "sym/k.webp",
+   "size": [
+    171.4,
+    172.0
+   ],
+   "x": 14.3,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "a": {
+   "tex": "sym/a.webp",
+   "size": [
+    172.0,
+    159.7
+   ],
+   "x": 14.0,
+   "y": 20.2,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "helmet": {
+   "tex": "sym/helmet.webp",
+   "size": [
+    131.0,
+    172.0
+   ],
+   "x": 34.5,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "grapes": {
+   "tex": "sym/grapes.webp",
+   "size": [
+    168.2,
+    172.0
+   ],
+   "x": 15.9,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "mirror": {
+   "tex": "sym/mirror.webp",
+   "size": [
+    147.1,
+    172.0
+   ],
+   "x": 26.5,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "lyre": {
+   "tex": "sym/lyre.webp",
+   "size": [
+    154.9,
+    172.0
+   ],
+   "x": 22.5,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "wild": {
+   "tex": "sym/wild.webp",
+   "size": [
+    150.0,
+    172.0
+   ],
+   "x": 25.0,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "bonus": {
+   "tex": "sym/bonus.webp",
+   "size": [
+    172.0,
+    164.5
+   ],
+   "x": 14.0,
+   "y": 17.7,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  }
+ },
+ "stone": {
+  "ten": {
+   "tex": "sym/ten_stone.webp",
+   "size": [
+    171.7,
+    145.4
+   ],
+   "x": 14.2,
+   "y": 27.3,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": -0.002
+  },
+  "j": {
+   "tex": "sym/j_stone.webp",
+   "size": [
+    152.2,
+    170.4
+   ],
+   "x": 23.9,
+   "y": 15.6,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.01
+  },
+  "q": {
+   "tex": "sym/q_stone.webp",
+   "size": [
+    170.8,
+    168.0
+   ],
+   "x": 14.6,
+   "y": 18.0,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.024
+  },
+  "k": {
+   "tex": "sym/k_stone.webp",
+   "size": [
+    171.4,
+    169.1
+   ],
+   "x": 14.3,
+   "y": 16.9,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.017
+  },
+  "a": {
+   "tex": "sym/a_stone.webp",
+   "size": [
+    172.0,
+    157.1
+   ],
+   "x": 14.0,
+   "y": 22.8,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.017
+  },
+  "helmet": {
+   "tex": "sym/helmet_stone.webp",
+   "size": [
+    131.0,
+    145.1
+   ],
+   "x": 34.5,
+   "y": 40.9,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.185
+  },
+  "grapes": {
+   "tex": "sym/grapes_stone.webp",
+   "size": [
+    167.8,
+    172.0
+   ],
+   "x": 16.1,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": -0.003
+  },
+  "mirror": {
+   "tex": "sym/mirror_stone.webp",
+   "size": [
+    146.7,
+    172.0
+   ],
+   "x": 26.6,
+   "y": 14.0,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": -0.002
+  },
+  "lyre": {
+   "tex": "sym/lyre_stone.webp",
+   "size": [
+    154.9,
+    169.3
+   ],
+   "x": 22.5,
+   "y": 16.7,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.016
+  },
+  "wild": {
+   "tex": "sym/wild_stone.webp",
+   "size": [
+    150.0,
+    155.1
+   ],
+   "x": 25.0,
+   "y": 30.9,
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "aspectDrift": 0.109
+  }
+ },
+ "parts": {
+  "wild": {
+   "body": {
+    "tex": "sym/wild_body.webp",
+    "z": 0,
+    "size": [
+     150.0,
+     148.5
+    ],
+    "x": 25.0,
+    "y": 37.4,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "note": "coil + WILD banner; neck top is covered by the head"
+   },
+   "head": {
+    "tex": "sym/wild_head.webp",
+    "z": 1,
+    "size": [
+     74.8,
+     77.9
+    ],
+    "x": 67.6,
+    "y": 14.0,
+    "pivot": [
+     0.47,
+     0.92
+    ],
+    "note": "neck stump hides under nothing: head is in front; strike = rotate/translate from neck pivot"
+   }
+  },
+  "bonus": {
+   "body": {
+    "tex": "sym/bonus_body.webp",
+    "z": 0,
+    "size": [
+     172.0,
+     164.5
+    ],
+    "x": 14.0,
+    "y": 17.7,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "note": "medallion with empty violet socket"
+   },
+   "eye": {
+    "tex": "sym/bonus_eye.webp",
+    "z": 1,
+    "size": [
+     77.1,
+     77.9
+    ],
+    "x": 60.1,
+    "y": 57.3,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "note": "fills the socket (4 % larger); look = translate <= 6 % of eye, blink = scaleY"
+   }
+  },
+  "helmet": {
+   "body": {
+    "tex": "sym/helmet_body.webp",
+    "z": 0,
+    "size": [
+     105.9,
+     135.5
+    ],
+    "x": 34.5,
+    "y": 50.4,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "note": "dome without crest"
+   },
+   "crest": {
+    "tex": "sym/helmet_crest.webp",
+    "z": 1,
+    "size": [
+     89.9,
+     91.9
+    ],
+    "x": 75.5,
+    "y": 14.0,
+    "pivot": [
+     0.5,
+     0.95
+    ],
+    "note": "clip sits on the dome top; swish = rotate around the clip (pivot bottom)"
+   }
+  }
+ },
+ "statue": {
+  "plinth": {
+   "tex": "sym/plinth.webp",
+   "size": [
+    124.0,
+    104.3
+   ],
+   "x": 38.0,
+   "y": 92.7,
+   "pivot": [
+    0.5,
+    1.0
+   ]
+  },
+  "text": {
+   "box": [
+    50.4,
+    113.2,
+    99.2,
+    62.9
+   ],
+   "colour": "#ffd257",
+   "stroke": "#5a3a10",
+   "note": "gold glowing digits \"x5\" written by code inside this box"
+  },
+  "symbol": {
+   "scale": 0.74,
+   "bottom": 111.4,
+   "note": "stone twin scaled 0.74 around its bottom centre, bottom edge sits on the plinth top"
+  }
+ },
+ "aux": {
+  "chip0": {
+   "tex": "sym/chip0.webp",
+   "size": [
+    40.6,
+    35.6
+   ]
+  },
+  "chip1": {
+   "tex": "sym/chip1.webp",
+   "size": [
+    35.0,
+    27.8
+   ]
+  },
+  "chip2": {
+   "tex": "sym/chip2.webp",
+   "size": [
+    23.8,
+    17.5
+   ]
+  },
+  "chip3": {
+   "tex": "sym/chip3.webp",
+   "size": [
+    19.4,
+    16.9
+   ]
+  },
+  "chip4": {
+   "tex": "sym/chip4.webp",
+   "size": [
+    16.6,
+    16.6
+   ]
+  },
+  "chip5": {
+   "tex": "sym/chip5.webp",
+   "size": [
+    21.6,
+    11.9
+   ]
+  },
+  "chip6": {
+   "tex": "sym/chip6.webp",
+   "size": [
+    14.4,
+    10.9
+   ]
+  },
+  "chip7": {
+   "tex": "sym/chip7.webp",
+   "size": [
+    11.6,
+    11.6
+   ]
+  }
+ }
+}

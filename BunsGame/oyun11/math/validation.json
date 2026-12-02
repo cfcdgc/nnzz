@@ -1,0 +1,253 @@
+{
+  "checkedAt": "2026-12-02T02:26:05.721Z",
+  "fullVerification": true,
+  "engineSha256": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c",
+  "rtpBand": [
+    96.68,
+    96.7
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 362000,
+      "engineSamples": 2363,
+      "rtp": 96.689999,
+      "std": 6.52,
+      "hitPct": 76.759074,
+      "maxWin": 5000,
+      "maxWinOneIn": 5623672,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.925986,
+          "want": 99.925987
+        },
+        {
+          "ad": "race",
+          "pct": 0.071386,
+          "want": 0.071386
+        },
+        {
+          "ad": "court",
+          "pct": 0.002498,
+          "want": 0.002498
+        },
+        {
+          "ad": "king",
+          "pct": 0.000129,
+          "want": 0.000129
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "meanWinX": 94.3899,
+          "oneIn": 1400.83
+        },
+        "court": {
+          "meanWinX": 286.6321,
+          "oneIn": 40029.62
+        },
+        "king": {
+          "meanWinX": 3039.0032,
+          "oneIn": 774476.58
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 5,
+        "race": 10000001,
+        "court": 20000001,
+        "maxWin": 20015563,
+        "king": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 250000,
+      "engineSamples": 1976,
+      "rtp": 96.689999,
+      "std": 20.953,
+      "hitPct": 76.680895,
+      "maxWin": 5000,
+      "maxWinOneIn": 906104,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 98.970735,
+          "want": 98.970735
+        },
+        {
+          "ad": "race",
+          "pct": 1.002644,
+          "want": 1.002645
+        },
+        {
+          "ad": "court",
+          "pct": 0.025874,
+          "want": 0.025875
+        },
+        {
+          "ad": "king",
+          "pct": 0.000745,
+          "want": 0.000745
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "meanWinX": 96.0694,
+          "oneIn": 99.73
+        },
+        "court": {
+          "meanWinX": 288.4911,
+          "oneIn": 3864.77
+        },
+        "king": {
+          "meanWinX": 3040.2329,
+          "oneIn": 134193.75
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "race": 10000001,
+        "court": 20000001,
+        "king": 30000001,
+        "maxWin": 30000007
+      },
+      "errors": []
+    },
+    "squeak": {
+      "passed": true,
+      "books": 151344,
+      "engineSamples": 346,
+      "rtp": 96.69,
+      "std": 220.42,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 10465,
+      "layers": [
+        {
+          "ad": "squeak",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 5256
+      },
+      "errors": []
+    },
+    "race": {
+      "passed": true,
+      "books": 71702,
+      "engineSamples": 154,
+      "rtp": 96.69,
+      "std": 144.495,
+      "hitPct": 99.446162,
+      "maxWin": 5000,
+      "maxWinOneIn": 299999,
+      "layers": [
+        {
+          "ad": "race",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "meanWinX": 96.1232,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "race": 1,
+        "loss": 224,
+        "maxWin": 72563
+      },
+      "errors": []
+    },
+    "court": {
+      "passed": true,
+      "books": 43936,
+      "engineSamples": 110,
+      "rtp": 96.69,
+      "std": 335.17,
+      "hitPct": 99.327845,
+      "maxWin": 5000,
+      "maxWinOneIn": 18181,
+      "layers": [
+        {
+          "ad": "court",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "court": {
+          "meanWinX": 289.5913,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "court": 1,
+        "loss": 536,
+        "maxWin": 19175
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 62000,
+      "engineSamples": 1864,
+      "rtp": 96.689972,
+      "std": 715.649,
+      "hitPct": 99.44284,
+      "maxWin": 5000,
+      "maxWinOneIn": 143,
+      "layers": [
+        {
+          "ad": "race",
+          "pct": 68.400001,
+          "want": 68.4
+        },
+        {
+          "ad": "court",
+          "pct": 26.8,
+          "want": 26.8
+        },
+        {
+          "ad": "king",
+          "pct": 4.799998,
+          "want": 4.8
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "meanWinX": 96.9269,
+          "oneIn": 1.46
+        },
+        "court": {
+          "meanWinX": 290.308,
+          "oneIn": 3.73
+        },
+        "king": {
+          "meanWinX": 3029.8748,
+          "oneIn": 20.83
+        }
+      },
+      "examples": {
+        "race": 1,
+        "loss": 192,
+        "court": 10000001,
+        "maxWin": 10010717,
+        "king": 20000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

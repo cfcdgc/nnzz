@@ -1,0 +1,971 @@
+{
+ "symbols": {
+  "canvas": 256,
+  "cell_game_px": 88,
+  "sprite_scale_land": 0.3438,
+  "ids": {
+   "L1": {
+    "name": "10",
+    "tex": "sym/L1.webp",
+    "parts": {},
+    "fill_long": 0.871,
+    "coverage": 0.553
+   },
+   "L2": {
+    "name": "J",
+    "tex": "sym/L2.webp",
+    "parts": {},
+    "fill_long": 0.871,
+    "coverage": 0.493
+   },
+   "L3": {
+    "name": "Q",
+    "tex": "sym/L3.webp",
+    "parts": {},
+    "fill_long": 0.871,
+    "coverage": 0.553
+   },
+   "L4": {
+    "name": "K",
+    "tex": "sym/L4.webp",
+    "parts": {},
+    "fill_long": 0.871,
+    "coverage": 0.572
+   },
+   "L5": {
+    "name": "A",
+    "tex": "sym/L5.webp",
+    "parts": {},
+    "fill_long": 0.871,
+    "coverage": 0.453
+   },
+   "H2": {
+    "name": "hood",
+    "tex": "sym/H2.webp",
+    "parts": {
+     "gouge": {
+      "tex": "sym/H2_gouge.webp",
+      "aux": true
+     }
+    },
+    "fill_long": 0.871,
+    "coverage": 0.557
+   },
+   "H5": {
+    "name": "wolfsbane",
+    "tex": "sym/H5.webp",
+    "parts": {
+     "blossom": {
+      "tex": "sym/H5_blossom.webp",
+      "aux": true
+     }
+    },
+    "fill_long": 0.871,
+    "coverage": 0.494
+   },
+   "H4": {
+    "name": "torch",
+    "tex": "sym/H4.webp",
+    "parts": {
+     "handle": {
+      "tex": "sym/H4_handle.webp",
+      "box256": [
+       66,
+       118,
+       108,
+       121
+      ],
+      "z": 1
+     },
+     "flame": {
+      "tex": "sym/H4_flame.webp",
+      "box256": [
+       60,
+       17,
+       135,
+       121
+      ],
+      "z": 2,
+      "pivot256": [
+       127.5,
+       138
+      ]
+     }
+    },
+    "fill_long": 0.867,
+    "coverage": 0.273
+   },
+   "H1": {
+    "name": "bullet",
+    "tex": "sym/H1.webp",
+    "parts": {
+     "casing": {
+      "tex": "sym/H1_casing.webp",
+      "box256": [
+       75,
+       110,
+       106,
+       130
+      ],
+      "z": 1
+     },
+     "tip": {
+      "tex": "sym/H1_tip.webp",
+      "box256": [
+       77,
+       17,
+       103,
+       110
+      ],
+      "z": 2,
+      "pivot256": [
+       128.5,
+       127
+      ]
+     }
+    },
+    "fill_long": 0.871,
+    "coverage": 0.303
+   },
+   "H3": {
+    "name": "lamb",
+    "tex": "sym/H3.webp",
+    "parts": {
+     "earL": {
+      "tex": "sym/H3_earL.webp",
+      "box256": [
+       17,
+       81,
+       83,
+       87
+      ],
+      "z": 0,
+      "pivot256": [
+       91.7,
+       107.1
+      ]
+     },
+     "earR": {
+      "tex": "sym/H3_earR.webp",
+      "box256": [
+       156,
+       81,
+       83,
+       87
+      ],
+      "z": 0,
+      "pivot256": [
+       164.3,
+       107.1
+      ]
+     },
+     "head": {
+      "tex": "sym/H3_head.webp",
+      "box256": [
+       49,
+       49,
+       162,
+       158
+      ],
+      "z": 2
+     }
+    },
+    "fill_long": 0.867,
+    "coverage": 0.352
+   },
+   "W": {
+    "name": "wild",
+    "tex": "sym/W.webp",
+    "parts": {
+     "medallion": {
+      "tex": "sym/W_medallion.webp",
+      "box256": [
+       41,
+       64,
+       174,
+       175
+      ],
+      "z": 1
+     },
+     "paw": {
+      "tex": "sym/W_paw.webp",
+      "box256": [
+       71,
+       17,
+       115,
+       99
+      ],
+      "z": 2,
+      "pivot256": [
+       128.5,
+       116
+      ]
+     }
+    },
+    "fill_long": 0.863,
+    "coverage": 0.394
+   },
+   "S": {
+    "name": "bonus",
+    "tex": "sym/S.webp",
+    "parts": {
+     "medallion": {
+      "tex": "sym/S_medallion.webp",
+      "box256": [
+       18,
+       17,
+       220,
+       223
+      ],
+      "z": 1
+     },
+     "moon": {
+      "tex": "sym/S_moon.webp",
+      "box256": [
+       69,
+       40,
+       119,
+       118
+      ],
+      "z": 2,
+      "pivot256": [
+       128.5,
+       99.0
+      ]
+     }
+    },
+    "fill_long": 0.863,
+    "coverage": 0.512
+   }
+  }
+ },
+ "frame": {
+  "tex": "board/frame.webp",
+  "x": 308.76,
+  "y": 0,
+  "w": 664.0,
+  "h": 622.67,
+  "note": "front layer over symbols; the opening is transparent. Smashed top-right corner and post hole are painted.",
+  "moon_window": {
+   "cx": 640.9,
+   "cy": 65.1,
+   "r": 37.7
+  },
+  "post_hole": {
+   "cx": 936.0,
+   "cy": 291.3
+  },
+  "corner_gap": [
+   866.7,
+   0,
+   973.0,
+   140.5
+  ],
+  "height_pct_Y": 86.5,
+  "width_pct_G": 51.9
+ },
+ "grid": {
+  "x": 376,
+  "y": 133.23,
+  "cols": 6,
+  "rows": 5,
+  "cell": 88,
+  "w": 528,
+  "h": 440
+ },
+ "planks": {
+  "tex": "board/planks.webp",
+  "x": 368,
+  "y": 125.23,
+  "w": 544,
+  "h": 456,
+  "mean_V": 24.3,
+  "note": "behind symbols; seams on column lines"
+ },
+ "background": {
+  "far_land": "bg/far_land.webp",
+  "far_port": "bg/far_port.webp",
+  "z_order": [
+   "far",
+   "beam (fx)",
+   "cloud_a",
+   "cloud_b",
+   "bat (fx)",
+   "bracket",
+   "inn_sign",
+   "lantern",
+   "barricade",
+   "fog",
+   "mascot back parts (z < frame_z: shoulders, earL)",
+   "planks",
+   "symbols",
+   "moon phase",
+   "frame",
+   "mascot front parts",
+   "logo",
+   "bar (kit)"
+  ],
+  "props": {
+   "barricade": {
+    "tex": "bg/barricade.webp",
+    "size_px": [
+     728,
+     408
+    ],
+    "x": 150,
+    "y": 640,
+    "w": 300,
+    "h": 168.1,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "motion": "static; under the bar left of the plate"
+   },
+   "fog": {
+    "tex": "bg/fog.webp",
+    "size_px": [
+     1480,
+     155
+    ],
+    "x": 640,
+    "y": 690,
+    "w": 1500,
+    "h": 157.1,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "motion": "slow horizontal sway +-40 px over 14 s, alpha 0.55-0.8; runs under the bar"
+   },
+   "inn_sign": {
+    "tex": "bg/inn_sign.webp",
+    "size_px": [
+     494,
+     459
+    ],
+    "x": 70,
+    "y": 168,
+    "w": 170,
+    "h": 158.0,
+    "pivot": [
+     0.5,
+     0.03
+    ],
+    "motion": "swing about the top rings, +-6 deg, period 4.5-6 s, lag on wind gusts"
+   },
+   "lantern": {
+    "tex": "bg/lantern.webp",
+    "size_px": [
+     317,
+     818
+    ],
+    "x": 1205,
+    "y": 655,
+    "w": 112,
+    "h": 289.0,
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "motion": "glass glow breathes (add-blend glow sprite), no tex swap"
+   },
+   "cloud_a": {
+    "tex": "bg/cloud_a.webp",
+    "size_px": [
+     612,
+     216
+    ],
+    "x": 300,
+    "y": 70,
+    "w": 420,
+    "h": 148.2,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "motion": "drift right 6-8 px/s, wraps, parallax far"
+   },
+   "cloud_b": {
+    "tex": "bg/cloud_b.webp",
+    "size_px": [
+     532,
+     189
+    ],
+    "x": 980,
+    "y": 140,
+    "w": 360,
+    "h": 127.9,
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "motion": "drift right 4-6 px/s, wraps, parallax far"
+   },
+   "bracket": {
+    "tex": "bg/bracket.webp",
+    "size_px": [
+     502,
+     352
+    ],
+    "x": 0,
+    "y": 150,
+    "w": 120,
+    "h": 84.1,
+    "pivot": [
+     0.0,
+     0.3
+    ]
+   }
+  }
+ },
+ "fx": {
+  "moon_disc": {
+   "tex": "fx/moon_disc.webp",
+   "size_px": [
+    333,
+    328
+   ]
+  },
+  "bat_body": {
+   "tex": "fx/bat_body.webp",
+   "size_px": [
+    300,
+    341
+   ]
+  },
+  "bat_wingL": {
+   "tex": "fx/bat_wingL.webp",
+   "size_px": [
+    348,
+    245
+   ],
+   "pivot": [
+    0.96,
+    0.35
+   ]
+  },
+  "bat_wingR": {
+   "tex": "fx/bat_wingR.webp",
+   "size_px": [
+    340,
+    245
+   ],
+   "pivot": [
+    0.04,
+    0.35
+   ]
+  },
+  "hole_rim": {
+   "tex": "fx/hole_rim.webp",
+   "size_px": [
+    366,
+    355
+   ],
+   "note": "front of the forearm root at frame.post_hole; centre is transparent"
+  },
+  "splinter_a": {
+   "tex": "fx/splinter_a.webp",
+   "size_px": [
+    324,
+    301
+   ]
+  },
+  "splinter_b": {
+   "tex": "fx/splinter_b.webp",
+   "size_px": [
+    206,
+    168
+   ]
+  },
+  "splinter_c": {
+   "tex": "fx/splinter_c.webp",
+   "size_px": [
+    118,
+    96
+   ]
+  },
+  "bell": {
+   "tex": "fx/bell.webp",
+   "size_px": [
+    332,
+    361
+   ]
+  },
+  "nail": {
+   "tex": "fx/nail.webp",
+   "size_px": [
+    258,
+    264
+   ]
+  },
+  "slash_light": {
+   "tex": "fx/slash_light.webp",
+   "size_px": [
+    347,
+    311
+   ]
+  },
+  "spark": {
+   "tex": "fx/spark.webp",
+   "size_px": [
+    265,
+    268
+   ]
+  },
+  "moon_phases": {
+   "p0_new": "fx/moon_p0_new.webp",
+   "p1_crescent": "fx/moon_p1_crescent.webp",
+   "p2_half": "fx/moon_p2_half.webp",
+   "p3_gibbous": "fx/moon_p3_gibbous.webp",
+   "p4_full": "fx/moon_p4_full.webp",
+   "p5_blood": "fx/moon_p5_blood.webp",
+   "note": "behind frame.moon_window, diameter = 2.15*r; multiplier x1/x2/x5/x10/x25 = p0..p4; p5 blood moon x100 (Unhinged). Cross-fade 0.25 s + glow."
+  },
+  "glow_silver": {
+   "tex": "fx/glow_silver.webp",
+   "blend": "add"
+  },
+  "glow_amber": {
+   "tex": "fx/glow_amber.webp",
+   "blend": "add"
+  },
+  "glow_red": {
+   "tex": "fx/glow_red.webp",
+   "blend": "add"
+  },
+  "beam": {
+   "tex": "fx/beam.webp",
+   "blend": "add",
+   "motion": "two beams from the top centre sweep +-8 deg over 9-12 s, alpha breathes"
+  }
+ },
+ "logo": {
+  "tex": "logo/logo.webp",
+  "x": 18,
+  "y": 16,
+  "w": 256.0,
+  "h": 141.8,
+  "port": {
+   "cx": 360,
+   "y": 24,
+   "w": 400
+  },
+  "spelling": "WEREWOLF / CURFEW (checked by eye)"
+ },
+ "bonus": {
+  "howl": "bonus/howl.webp",
+  "onebadnight": "bonus/onebadnight.webp",
+  "curfewbell": "bonus/curfewbell.webp",
+  "fullmoon": "bonus/fullmoon.webp",
+  "mysterymoon": "bonus/mysterymoon.webp",
+  "unhinged": "bonus/unhinged.webp",
+  "note": "round emblems without text, one per mode: howl=Ante (Howl), onebadnight=One Bad Night, curfewbell=Curfew Bell, fullmoon=Full Moon, mysterymoon=Mystery Moon card, unhinged=hidden Unhinged intro"
+ },
+ "mascot": {
+  "units": "design px (1280x720); size = drawn size; textures are 1.5x",
+  "frame_z": 3.5,
+  "parts": {
+   "head": {
+    "tex": "maskot/head.webp",
+    "size": [
+     188.0,
+     220.0
+    ],
+    "pivot": [
+     0.56,
+     0.86
+    ],
+    "world": [
+     1002,
+     214
+    ],
+    "rot": 8,
+    "z": 5,
+    "parent": "shoulders",
+    "x": 4.0,
+    "y": 4.0,
+    "rot_rel": 8
+   },
+   "mane": {
+    "tex": "maskot/mane.webp",
+    "size": [
+     202.0,
+     106.0
+    ],
+    "pivot": [
+     0.5,
+     0.4
+    ],
+    "world": [
+     998,
+     208
+    ],
+    "rot": 0,
+    "z": 9,
+    "parent": "shoulders",
+    "x": 0.0,
+    "y": -2.0,
+    "rot_rel": 0
+   },
+   "cap": {
+    "tex": "maskot/cap.webp",
+    "size": [
+     112.7,
+     76.0
+    ],
+    "pivot": [
+     0.22,
+     0.62
+    ],
+    "world": [
+     1036,
+     36
+    ],
+    "rot": 12,
+    "z": 10,
+    "parent": "earR",
+    "x": -0.3,
+    "y": -8.2,
+    "rot_rel": -4
+   },
+   "jaw": {
+    "tex": "maskot/jaw.webp",
+    "size": [
+     81.3,
+     106.0
+    ],
+    "pivot": [
+     0.78,
+     0.12
+    ],
+    "world": [
+     1026,
+     140
+    ],
+    "rot": -4,
+    "z": 6,
+    "parent": "head",
+    "x": 13.5,
+    "y": -76.6,
+    "rot_rel": -12
+   },
+   "earL": {
+    "tex": "maskot/earL.webp",
+    "size": [
+     55.3,
+     72.7
+    ],
+    "pivot": [
+     0.5,
+     0.92
+    ],
+    "world": [
+     942,
+     50
+    ],
+    "rot": -14,
+    "z": 1,
+    "parent": "head",
+    "x": -82.2,
+    "y": -154.1,
+    "rot_rel": -22
+   },
+   "earR": {
+    "tex": "maskot/earR.webp",
+    "size": [
+     51.3,
+     74.0
+    ],
+    "pivot": [
+     0.5,
+     0.92
+    ],
+    "world": [
+     1034,
+     44
+    ],
+    "rot": 16,
+    "z": 2,
+    "parent": "head",
+    "x": 8.0,
+    "y": -172.8,
+    "rot_rel": 8
+   },
+   "pompom": {
+    "tex": "maskot/pompom.webp",
+    "size": [
+     40.0,
+     36.7
+    ],
+    "pivot": [
+     0.5,
+     0.1
+    ],
+    "world": [
+     1092,
+     60
+    ],
+    "rot": 0,
+    "z": 11,
+    "parent": "cap",
+    "x": 59.8,
+    "y": 11.8,
+    "rot_rel": -12
+   },
+   "lid": {
+    "tex": "maskot/lid.webp",
+    "size": [
+     48.7,
+     31.3
+    ],
+    "pivot": [
+     0.5,
+     0.15
+    ],
+    "world": [
+     1008.2,
+     63.8
+    ],
+    "rot": 8,
+    "z": 8,
+    "parent": "head",
+    "x": -14.8,
+    "y": -149.6,
+    "rot_rel": 0,
+    "hide": true
+   },
+   "pupil": {
+    "tex": "maskot/pupil.webp",
+    "size": [
+     5.3,
+     16.0
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "world": [
+     1006.9,
+     73.2
+    ],
+    "rot": 8,
+    "z": 7,
+    "parent": "head",
+    "x": -14.7,
+    "y": -140.1,
+    "rot_rel": 0
+   },
+   "shoulders": {
+    "tex": "maskot/shoulders.webp",
+    "size": [
+     305.3,
+     115.3
+    ],
+    "pivot": [
+     0.5,
+     1.0
+    ],
+    "world": [
+     998,
+     210
+    ],
+    "rot": 0,
+    "z": 0,
+    "parent": null,
+    "x": 998,
+    "y": 210,
+    "rot_rel": 0
+   },
+   "forearm": {
+    "tex": "maskot/forearm.webp",
+    "size": [
+     147.3,
+     86.7
+    ],
+    "pivot": [
+     0.93,
+     0.5
+    ],
+    "world": [
+     936,
+     296
+    ],
+    "rot": -96,
+    "z": 12,
+    "parent": null,
+    "x": 936,
+    "y": 296,
+    "rot_rel": -96
+   },
+   "hand_open": {
+    "tex": "maskot/hand_open.webp",
+    "size": [
+     122.0,
+     127.3
+    ],
+    "pivot": [
+     0.5,
+     0.9
+    ],
+    "world": [
+     946,
+     440
+    ],
+    "rot": 180,
+    "z": 13,
+    "parent": "forearm",
+    "x": -144.3,
+    "y": -5.1,
+    "rot_rel": 276,
+    "hide": true,
+    "note": "slash pose for the claw-wild lunge; cross-fade with hand over >= 4 frames while the arm moves"
+   },
+   "hand": {
+    "tex": "maskot/hand.webp",
+    "size": [
+     114.0,
+     102.0
+    ],
+    "pivot": [
+     0.5,
+     0.08
+    ],
+    "world": [
+     946,
+     440
+    ],
+    "rot": 0,
+    "z": 13,
+    "parent": "forearm",
+    "x": -144.3,
+    "y": -5.1,
+    "rot_rel": 96
+   },
+   "hole_rim": {
+    "tex": "maskot/hole_rim.webp",
+    "size": [
+     58.7,
+     56.7
+    ],
+    "pivot": [
+     0.5,
+     0.5
+    ],
+    "world": [
+     936,
+     296
+    ],
+    "rot": 0,
+    "z": 14,
+    "parent": null,
+    "x": 936,
+    "y": 296,
+    "rot_rel": 0
+   }
+  }
+ },
+ "store": {
+  "bg-3x4.png": [
+   1224,
+   1632
+  ],
+  "bg-16x9.png": [
+   1920,
+   1080
+  ],
+  "fg-3x4.png": [
+   1224,
+   1632
+  ],
+  "fg-16x9.png": [
+   1920,
+   1080
+  ],
+  "fg-3x4 box": [
+   0,
+   14,
+   1221,
+   1624
+  ],
+  "bg-3x4.png V mean/edge": [
+   169.4,
+   155.4
+  ],
+  "bg-16x9.png V mean/edge": [
+   162.2,
+   143.9
+  ]
+ },
+ "olcum": {
+  "frame_box": [
+   308.76,
+   0,
+   972.8,
+   622.67
+  ],
+  "frame_height_pct_Y": 86.5,
+  "frame_width_pct_G": 51.9,
+  "frame_bottom_px": 622.67,
+  "bar_top_px": 628,
+  "frame_enters_bar": false,
+  "grid": {
+   "x": 376,
+   "y": 133.23,
+   "cols": 6,
+   "rows": 5,
+   "cell": 88,
+   "w": 528,
+   "h": 440
+  },
+  "symbol_fill_long": {
+   "L1": 0.871,
+   "L2": 0.871,
+   "L3": 0.871,
+   "L4": 0.871,
+   "L5": 0.871,
+   "H2": 0.871,
+   "H5": 0.871,
+   "H4": 0.867,
+   "H1": 0.871,
+   "H3": 0.867,
+   "W": 0.863,
+   "S": 0.863
+  },
+  "symbol_fill_median": 0.871,
+  "bg_V": 171.8,
+  "plank_V": 37.0,
+  "bg_over_board": 4.65
+ },
+ "port": {
+  "design": [
+   720,
+   1280
+  ],
+  "group_box_land": [
+   309.5,
+   0.0,
+   1121.5,
+   622.5
+  ],
+  "group_scale": 0.867,
+  "group_xy": [
+   8,
+   330
+  ],
+  "cell": 76.3,
+  "logo": {
+   "x": 160,
+   "y": 40,
+   "w": 400
+  },
+  "bar_zone": [
+   20,
+   1080,
+   700,
+   1250
+  ],
+  "bg": "bg/far_port.webp",
+  "note": "proposal: the landscape board group (planks, symbols, moon, frame, werewolf) uniformly scaled; integration decides"
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "tarih": "2026-12-02T04:24:56.670Z",
+ "paketler": {
+  "oyun": {
+   "durum": "sari",
+   "dosya": 113,
+   "kod": 0,
+   "rapor": "qa/ses/oyun/ses-denetim.md"
+  },
+  "ui": {
+   "durum": "sari",
+   "dosya": 37,
+   "kod": 0,
+   "rapor": "qa/ses/ui/ses-denetim.md"
+  }
+ }
+}

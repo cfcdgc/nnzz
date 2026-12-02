@@ -1,0 +1,35 @@
+ses-denetim: oyun: 128 files ...
+SES DENETIMI  ses: SARI   olay 52, dosya 262, kirmizi 0, sari 19, mp3 2159 KB, webm 1728 KB
+  [SARI   ] spin_start: çekimlerin vuruş sayısı farklı: 1/4/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] col_stop: çekim süreleri çok farklı: 0.11 - 0.38 sn (aynı olay gibi durmayabilir)
+  [SARI   ] cluster_mark / cluster_mark.webm: saf ton: enerjinin %99'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] cluster_mark / cluster_mark.mp3: saf ton: enerjinin %99'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] pop: çekimlerin vuruş sayısı farklı: 1/3/2 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] count_tick / count_tick_3.mp3: seviye -22.1 dB, rol hedefi -18 (-4.1 dB)
+  [SARI   ] win_ring: çekim süreleri çok farklı: 0.27 - 0.83 sn (aynı olay gibi durmayabilir)
+  [SARI   ] win_ring: çekimler arası seviye farkı 3.0 dB
+  [SARI   ] win_cheese: çekimler arası seviye farkı 3.1 dB
+  [SARI   ] mult_hit: çekimler arası seviye farkı 3.4 dB
+  [SARI   ] squeak_tie: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] antic_loop / antic_loop.webm: seviye -20.5 dB, rol hedefi -16 (-4.5 dB)
+  [SARI   ] antic_loop / antic_loop.mp3: seviye -21.0 dB, rol hedefi -16 (-5.0 dB)
+  [SARI   ] antic_miss: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] slam_stop / slam_stop.webm: saf ton: enerjinin %98'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] slam_stop / slam_stop.mp3: saf ton: enerjinin %98'i tek frekansta (kayıt değil bip gibi)
+  [SARI   ] boat_paddle: çekimlerin vuruş sayısı farklı: 1/2/4 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] retrigger: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] floor_up: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\BunsGame\oyun11\qa\ses\oyun\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\BunsGame\oyun11\qa\ses\oyun\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+ses-denetim: ui: 37 files ...
+SES DENETIMI  ses: SARI   olay 11, dosya 74, kirmizi 0, sari 7, mp3 109 KB, webm 102 KB
+  [SARI   ] ui_stop / ui_stop_3.webm: seviye -22.3 dB, rol hedefi -18 (-4.3 dB)
+  [SARI   ] ui_stop: çekimlerin vuruş sayısı farklı: 3/1/2 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] ui_stop: çekimler arası seviye farkı 4.3 dB
+  [SARI   ] ui_menu_close: çekim süreleri çok farklı: 0.10 - 0.39 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_error: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] ui_stamp: çekimlerin vuruş sayısı farklı: 3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] ui_stamp: çekimler arası seviye farkı 3.4 dB
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\BunsGame\oyun11\qa\ses\ui\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\BunsGame\oyun11\qa\ses\ui\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+{"oyun":{"durum":"sari","dosya":128,"kod":0,"rapor":"qa/ses/oyun/ses-denetim.md"},"ui":{"durum":"sari","dosya":37,"kod":0,"rapor":"qa/ses/ui/ses-denetim.md"}}

@@ -1,0 +1,114 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and >4 kHz share > 0.20",
+ "kirmizi": 0,
+ "donguler": {
+  "spin_start / spin_start.mp3": {
+   "sn": 0.36,
+   "duzluk": 0.111,
+   "duzluk_p90": 0.177,
+   "ust4k": 0.032,
+   "merkez_hz": 989,
+   "rms_db": -20.5,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_2.mp3": {
+   "sn": 0.67,
+   "duzluk": 0.145,
+   "duzluk_p90": 0.163,
+   "ust4k": 0.126,
+   "merkez_hz": 2177,
+   "rms_db": -22.9,
+   "kirmizi": false
+  },
+  "spin_start / spin_start_3.mp3": {
+   "sn": 0.46,
+   "duzluk": 0.225,
+   "duzluk_p90": 0.306,
+   "ust4k": 0.386,
+   "merkez_hz": 4570,
+   "rms_db": -22.2,
+   "kirmizi": false
+  },
+  "smoke_ribbon / smoke_ribbon.mp3": {
+   "sn": 0.86,
+   "duzluk": 0.25,
+   "duzluk_p90": 0.316,
+   "ust4k": 0.33,
+   "merkez_hz": 3803,
+   "rms_db": -26.2,
+   "kirmizi": false
+  },
+  "smoke_ribbon / smoke_ribbon_2.mp3": {
+   "sn": 0.28,
+   "duzluk": 0.011,
+   "duzluk_p90": 0.022,
+   "ust4k": 0.009,
+   "merkez_hz": 421,
+   "rms_db": -20.7,
+   "kirmizi": false
+  },
+  "smoke_ribbon / smoke_ribbon_3.mp3": {
+   "sn": 0.42,
+   "duzluk": 0.218,
+   "duzluk_p90": 0.248,
+   "ust4k": 0.089,
+   "merkez_hz": 1497,
+   "rms_db": -24.4,
+   "kirmizi": false
+  },
+  "smoke_ribbon / smoke_ribbon_4.mp3": {
+   "sn": 0.73,
+   "duzluk": 0.219,
+   "duzluk_p90": 0.335,
+   "ust4k": 0.141,
+   "merkez_hz": 1951,
+   "rms_db": -25.8,
+   "kirmizi": false
+  },
+  "count_loop / count_loop.mp3": {
+   "sn": 4.25,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.003,
+   "ust4k": 0.0,
+   "merkez_hz": 795,
+   "rms_db": -20.6,
+   "kirmizi": false
+  },
+  "amb_lamp / amb_lamp.mp3": {
+   "sn": 15.5,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.0,
+   "ust4k": 0.0,
+   "merkez_hz": 541,
+   "rms_db": -24.4,
+   "kirmizi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 34.41,
+   "duzluk": 0.012,
+   "duzluk_p90": 0.076,
+   "ust4k": 0.011,
+   "merkez_hz": 416,
+   "rms_db": -15.1,
+   "kirmizi": false
+  },
+  "music:bonus / music_bonus.mp3": {
+   "sn": 24.07,
+   "duzluk": 0.086,
+   "duzluk_p90": 0.247,
+   "ust4k": 0.021,
+   "merkez_hz": 453,
+   "rms_db": -15.5,
+   "kirmizi": false
+  },
+  "music:hidden / music_hidden.mp3": {
+   "sn": 21.5,
+   "duzluk": 0.097,
+   "duzluk_p90": 0.246,
+   "ust4k": 0.027,
+   "merkez_hz": 526,
+   "rms_db": -15.7,
+   "kirmizi": false
+  }
+ }
+}

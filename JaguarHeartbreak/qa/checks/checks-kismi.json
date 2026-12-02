@@ -1,0 +1,71 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-12-02T04:59:37.752Z",
+  "sure": 40,
+  "tam": false,
+  "gruplar": [
+   "boyut"
+  ],
+  "sayi": 14,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the frame ends above the bar; board + frame <= 88 % of the height; cell 71.1 design px": {
+  "pass": true,
+  "note": "{\"cerceveAlt\":681,\"barUst\":683,\"pay\":41.6,\"hucreCss\":38.5}"
+ },
+ "boyut: 390x844: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"port\",\"hucre\":38,\"kutu\":[1,352,388,329],\"free\":[0,0,390,683]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the frame ends above the bar; board + frame <= 88 % of the height; cell 65.7 design px": {
+  "pass": true,
+  "note": "{\"cerceveAlt\":176,\"barUst\":177,\"pay\":78,\"hucreCss\":20.5}"
+ },
+ "boyut: 400x225: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":21,\"kutu\":[135,0,207,176],\"free\":[0,0,400,180]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.5 design px": {
+  "pass": true,
+  "note": "{\"cerceveAlt\":904,\"barUst\":905,\"pay\":83.7,\"hucreCss\":105.7}"
+ },
+ "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":106,\"kutu\":[623,0,1066,904],\"free\":[0,0,1920,905]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.4 design px": {
+  "pass": true,
+  "note": "{\"cerceveAlt\":602,\"barUst\":603,\"pay\":83.6,\"hucreCss\":70.4}"
+ },
+ "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":70,\"kutu\":[415,0,710,602],\"free\":[0,0,1280,603]}"
+ },
+ "boyut: a spin still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

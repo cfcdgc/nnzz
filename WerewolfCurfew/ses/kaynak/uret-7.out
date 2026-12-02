@@ -1,0 +1,8 @@
+event                p takes sec/take  credits
+sign_creak           3 1/3   1.2 s          12
+1 events, 1 generations, 1.2 s of audio; estimate 12 credits at 10 credits/s
+ledger: 2974 spent so far of the cap 4000 [tools\ses-harcama.jsonl]
+account: starter, 11610 of 40000 credits left
+this run may spend at most 1026 credits (cap 4000, ledger 2974, reserve 500)
+made sign_creak_3.mp3           1.2s   12 cr 20 KB
+made 1 ; this run 12 credits; ledger total 2986 of 4000; the account shows 0 gone (other sessions share it) and 11610 left

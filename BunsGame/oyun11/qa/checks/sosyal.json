@@ -1,0 +1,27 @@
+{
+ "tarih": "2026-12-02T05:23:37.456Z",
+ "kit": "0.3.0",
+ "say": {
+  "oyun": 63,
+  "ekran": 700,
+  "kit": {
+   "dom": 15,
+   "ekran": 500,
+   "sozluk": 183,
+   "oyun": 63
+  }
+ },
+ "alan": {
+  "oyun": 63,
+  "idle": 15,
+  "buy": 47,
+  "confirm": 283,
+  "rules": 248,
+  "kart": 42,
+  "round": 47,
+  "replay": 18
+ },
+ "bulunan": [],
+ "dolar": [],
+ "metinler": 763
+}

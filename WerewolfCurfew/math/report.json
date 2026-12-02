@@ -1,0 +1,740 @@
+{
+  "game": "werewolf_curfew",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-02T02:50:38.503Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.3855,
+      "hitOneIn": 2.594,
+      "winBelowCostPct": 31.5,
+      "maxWin": 10000,
+      "maxWinOneIn": 5692923,
+      "maxWinNatural": {
+        "found": 1586,
+        "searched": 2100000
+      },
+      "tilt": -0.00804,
+      "naturalRtp": 97.73,
+      "books": 348446,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9965118435,
+          "oneIn": 1.0035,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.6005,
+          "tableShare": 0.9965118435,
+          "meanWinX": 0.5878
+        },
+        {
+          "ad": "bell",
+          "firstId": 10000001,
+          "probability": 0.003350177912,
+          "oneIn": 298.492,
+          "sims": 20000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 920,
+          "published": 20920,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 94.6681,
+          "tableShare": 0.003350177912,
+          "meanWinX": 94.1467
+        },
+        {
+          "ad": "full",
+          "firstId": 20000001,
+          "probability": 0.0001249837565,
+          "oneIn": 8001.04,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3552,
+          "published": 15552,
+          "maxWinRoundsFound": 519,
+          "naturalMeanX": 291.5387,
+          "tableShare": 0.0001249837564,
+          "meanWinX": 286.6649
+        },
+        {
+          "ad": "unh",
+          "firstId": 30000001,
+          "probability": 0.00001299480646,
+          "oneIn": 76953.8,
+          "sims": 8000,
+          "search": 200000,
+          "keepX": 6000,
+          "keptFromSearch": 3974,
+          "published": 11974,
+          "maxWinRoundsFound": 1066,
+          "naturalMeanX": 1949.2496,
+          "tableShare": 0.00001299480604,
+          "meanWinX": 1943.3925
+        }
+      ],
+      "bonuses": {
+        "bell": {
+          "name": "Curfew Bell",
+          "oneIn": 298.492,
+          "meanWinX": 93.8207,
+          "meanSpins": 12.426,
+          "retriggerPct": 7.9,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 99.11,
+          "pAtLeast5000xPct": 0.0007,
+          "maxWinPct": 0.0001
+        },
+        "full": {
+          "name": "Full Moon",
+          "oneIn": 8001.04,
+          "meanWinX": 286.3868,
+          "meanSpins": 12.43,
+          "retriggerPct": 8,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 4.876,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 0.3898,
+          "maxWinPct": 0.0834
+        },
+        "unh": {
+          "name": "Unhinged",
+          "oneIn": 76953.8,
+          "meanWinX": 1943.1313,
+          "meanSpins": 15.535,
+          "retriggerPct": 10.22,
+          "floorSpinsPct": 0.364,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 3.4811,
+          "maxWinPct": 0.5253
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 655.278,
+        "withLineMultAtLeast250Pct": 61.88,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 121.548,
+        "atLeast100xOneIn": 655.278,
+        "atLeast1000xOneIn": 41969.9
+      },
+      "risk": {
+        "stdDevBet": 16.101,
+        "stdDevPerCost": 16.101,
+        "pAtLeast5000x": 9.622e-7,
+        "pAtLeast10000x": 1.757e-7,
+        "etlOver40xCost": 0.5211,
+        "cvar1pctBet": 65.4,
+        "cvar1pctPerCost": 65.39
+      },
+      "seconds": 67.1,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.588,
+            "belowPricePct": 99.9965
+          },
+          "bell": {
+            "minX": 0,
+            "p10X": 22.02,
+            "medianX": 69.9,
+            "meanX": 94.147,
+            "belowPricePct": 96.9981
+          },
+          "full": {
+            "minX": 0,
+            "p10X": 14.6,
+            "medianX": 91.5,
+            "meanX": 286.665,
+            "belowPricePct": 76.7766
+          },
+          "unh": {
+            "minX": 300,
+            "p10X": 778,
+            "medianX": 1602,
+            "meanX": 1943.393,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "ante": {
+      "cost": 3,
+      "label": "Howl",
+      "rtp": 96.22,
+      "hitRate": 0.395,
+      "hitOneIn": 2.532,
+      "winBelowCostPct": 34.13,
+      "maxWin": 10000,
+      "maxWinOneIn": 957183,
+      "maxWinNatural": {
+        "found": 1570,
+        "searched": 2100000
+      },
+      "tilt": 0.00677,
+      "naturalRtp": 95.6,
+      "books": 348440,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.978268438,
+          "oneIn": 1.02221,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5542,
+          "tableShare": 0.978268438,
+          "meanWinX": 0.5606
+        },
+        {
+          "ad": "bell",
+          "firstId": 10000001,
+          "probability": 0.02090169623,
+          "oneIn": 47.843,
+          "sims": 20000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 941,
+          "published": 20941,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 94.9527,
+          "tableShare": 0.02090169623,
+          "meanWinX": 95.3807
+        },
+        {
+          "ad": "full",
+          "firstId": 20000001,
+          "probability": 0.0007698269277,
+          "oneIn": 1298.99,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3512,
+          "published": 15512,
+          "maxWinRoundsFound": 536,
+          "naturalMeanX": 290.9554,
+          "tableShare": 0.0007698269275,
+          "meanWinX": 295.03
+        },
+        {
+          "ad": "unh",
+          "firstId": 30000001,
+          "probability": 0.00006003882767,
+          "oneIn": 16655.9,
+          "sims": 8000,
+          "search": 200000,
+          "keepX": 6000,
+          "keptFromSearch": 3987,
+          "published": 11987,
+          "maxWinRoundsFound": 1033,
+          "naturalMeanX": 1951.0202,
+          "tableShare": 0.00006003882809,
+          "meanWinX": 1955.9373
+        }
+      ],
+      "bonuses": {
+        "bell": {
+          "name": "Curfew Bell",
+          "oneIn": 47.843,
+          "meanWinX": 95.0208,
+          "meanSpins": 12.409,
+          "retriggerPct": 7.69,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 99.16,
+          "pAtLeast5000xPct": 0.0007,
+          "maxWinPct": 0.0001
+        },
+        "full": {
+          "name": "Full Moon",
+          "oneIn": 1298.99,
+          "meanWinX": 294.7149,
+          "meanSpins": 12.402,
+          "retriggerPct": 7.51,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 4.873,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 0.4123,
+          "maxWinPct": 0.0921
+        },
+        "unh": {
+          "name": "Unhinged",
+          "oneIn": 16655.9,
+          "meanWinX": 1955.6476,
+          "meanSpins": 15.519,
+          "retriggerPct": 9.76,
+          "floorSpinsPct": 0.222,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 3.5483,
+          "maxWinPct": 0.5229
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 1121.71,
+        "withLineMultAtLeast250Pct": 89.69,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 40.119,
+        "atLeast100xOneIn": 131.144,
+        "atLeast1000xOneIn": 8605.61
+      },
+      "risk": {
+        "stdDevBet": 34.081,
+        "stdDevPerCost": 11.36,
+        "pAtLeast5000x": 0.000005455,
+        "pAtLeast10000x": 0.000001045,
+        "etlOver40xCost": 0.4837,
+        "cvar1pctBet": 186.7,
+        "cvar1pctPerCost": 62.22
+      },
+      "seconds": 67,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.561,
+            "belowPricePct": 99.999
+          },
+          "bell": {
+            "minX": 0.08,
+            "p10X": 22.2,
+            "medianX": 70.6,
+            "meanX": 95.381,
+            "belowPricePct": 96.9538
+          },
+          "full": {
+            "minX": 0,
+            "p10X": 15,
+            "medianX": 94,
+            "meanX": 295.03,
+            "belowPricePct": 76.0132
+          },
+          "unh": {
+            "minX": 300,
+            "p10X": 781,
+            "medianX": 1608,
+            "meanX": 1955.937,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "night": {
+      "cost": 100,
+      "label": "One Bad Night",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 76.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 271991,
+      "maxWinNatural": {
+        "found": 39,
+        "searched": 9900000
+      },
+      "tilt": -0.01662,
+      "naturalRtp": 97.991,
+      "books": 211499,
+      "layers": [
+        {
+          "ad": "night",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 200000,
+          "search": 9900000,
+          "keepX": 3000,
+          "keptFromSearch": 11499,
+          "published": 211499,
+          "maxWinRoundsFound": 39,
+          "naturalMeanX": 97.9912,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xCostOneIn": 271991,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.69453,
+        "atLeast100xOneIn": 4.1763,
+        "atLeast1000xOneIn": 90.8341
+      },
+      "risk": {
+        "stdDevBet": 243.785,
+        "stdDevPerCost": 2.438,
+        "pAtLeast5000x": 0.0001767,
+        "pAtLeast10000x": 0.000003677,
+        "etlOver40xCost": 0.0198,
+        "cvar1pctBet": 1910.2,
+        "cvar1pctPerCost": 19.1
+      },
+      "seconds": 35.7,
+      "nightZeroPayPct": 0
+    },
+    "bell": {
+      "cost": 100,
+      "label": "Curfew Bell",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 66.61,
+      "maxWin": 10000,
+      "maxWinOneIn": 965792,
+      "maxWinNatural": {
+        "found": 7,
+        "searched": 8000000
+      },
+      "tilt": 0.04189,
+      "naturalRtp": 94.884,
+      "books": 47498,
+      "layers": [
+        {
+          "ad": "bell",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 40000,
+          "search": 8000000,
+          "keepX": 1000,
+          "keptFromSearch": 7498,
+          "published": 47498,
+          "maxWinRoundsFound": 7,
+          "naturalMeanX": 94.8839,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "bell": {
+          "name": "Curfew Bell",
+          "oneIn": 1,
+          "meanWinX": 95.8227,
+          "meanSpins": 12.448,
+          "retriggerPct": 8.31,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 99.18,
+          "pAtLeast5000xPct": 0.0006,
+          "maxWinPct": 0.0001
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 965792,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.08897,
+        "atLeast100xOneIn": 2.99487,
+        "atLeast1000xOneIn": 971.401
+      },
+      "risk": {
+        "stdDevBet": 100.132,
+        "stdDevPerCost": 1.001,
+        "pAtLeast5000x": 0.000005661,
+        "pAtLeast10000x": 0.000001035,
+        "etlOver40xCost": 0.0006,
+        "cvar1pctBet": 691,
+        "cvar1pctPerCost": 6.91
+      },
+      "seconds": 198.2
+    },
+    "full": {
+      "cost": 300,
+      "label": "Full Moon",
+      "rtp": 96.22,
+      "hitRate": 0.9992,
+      "hitOneIn": 1.001,
+      "winBelowCostPct": 76.52,
+      "maxWin": 10000,
+      "maxWinOneIn": 1147,
+      "maxWinNatural": {
+        "found": 898,
+        "searched": 1000000
+      },
+      "tilt": -0.00953,
+      "naturalRtp": 97.153,
+      "books": 35821,
+      "layers": [
+        {
+          "ad": "full",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 30000,
+          "search": 1000000,
+          "keepX": 4000,
+          "keptFromSearch": 5821,
+          "published": 35821,
+          "maxWinRoundsFound": 898,
+          "naturalMeanX": 291.4599,
+          "tableShare": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "full": {
+          "name": "Full Moon",
+          "oneIn": 1,
+          "meanWinX": 288.378,
+          "meanSpins": 12.429,
+          "retriggerPct": 8.03,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 4.9,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 0.3821,
+          "maxWinPct": 0.0872
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.1638,
+        "atLeast100xOneIn": 2.07749,
+        "atLeast1000xOneIn": 16.8679
+      },
+      "risk": {
+        "stdDevBet": 659.217,
+        "stdDevPerCost": 2.197,
+        "pAtLeast5000x": 0.003821,
+        "pAtLeast10000x": 0.0008722,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 5188.3,
+        "cvar1pctPerCost": 17.29
+      },
+      "seconds": 33
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Moon",
+      "rtp": 96.22,
+      "hitRate": 0.8464,
+      "hitOneIn": 1.181,
+      "winBelowCostPct": 67.55,
+      "maxWin": 10000,
+      "maxWinOneIn": 1292,
+      "maxWinNatural": {
+        "found": 1633,
+        "searched": 1420000
+      },
+      "tilt": 0.01361,
+      "naturalRtp": 95.5,
+      "books": 70079,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.25,
+          "oneIn": 4,
+          "sims": 20000,
+          "search": 20000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 20000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5883,
+          "tableShare": 0.25,
+          "meanWinX": 0.5893
+        },
+        {
+          "ad": "bell",
+          "firstId": 10000001,
+          "probability": 0.33,
+          "oneIn": 3.0303,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 1000,
+          "keptFromSearch": 548,
+          "published": 15548,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 94.8657,
+          "tableShare": 0.33,
+          "meanWinX": 95.1037
+        },
+        {
+          "ad": "full",
+          "firstId": 20000001,
+          "probability": 0.34,
+          "oneIn": 2.94118,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3646,
+          "published": 18646,
+          "maxWinRoundsFound": 582,
+          "naturalMeanX": 291.942,
+          "tableShare": 0.34,
+          "meanWinX": 296.0547
+        },
+        {
+          "ad": "unh",
+          "firstId": 30000001,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "sims": 12000,
+          "search": 200000,
+          "keepX": 6000,
+          "keptFromSearch": 3885,
+          "published": 15885,
+          "maxWinRoundsFound": 1050,
+          "naturalMeanX": 1947.3522,
+          "tableShare": 0.08,
+          "meanWinX": 1955.8732
+        }
+      ],
+      "bonuses": {
+        "bell": {
+          "name": "Curfew Bell",
+          "oneIn": 3.0303,
+          "meanWinX": 94.7113,
+          "meanSpins": 12.432,
+          "retriggerPct": 8.01,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 99.18,
+          "pAtLeast5000xPct": 0.0005,
+          "maxWinPct": 0.0002
+        },
+        "full": {
+          "name": "Full Moon",
+          "oneIn": 2.94118,
+          "meanWinX": 295.7159,
+          "meanSpins": 12.436,
+          "retriggerPct": 8.18,
+          "floorSpinsPct": 0,
+          "meanStickyClaws": 4.91,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 0.4267,
+          "maxWinPct": 0.1011
+        },
+        "unh": {
+          "name": "Unhinged",
+          "oneIn": 12.5,
+          "meanWinX": 1955.6487,
+          "meanSpins": 15.511,
+          "retriggerPct": 9.76,
+          "floorSpinsPct": 0.359,
+          "meanStickyClaws": 0,
+          "endsAtFullMoonOrMorePct": 100,
+          "pAtLeast5000xPct": 3.547,
+          "maxWinPct": 0.537
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "line multiplier = claws on the line x the moon of that spin"
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.47923,
+        "atLeast100xOneIn": 2.82836,
+        "atLeast1000xOneIn": 11.74
+      },
+      "risk": {
+        "stdDevBet": 752.705,
+        "stdDevPerCost": 2.509,
+        "pAtLeast5000x": 0.00429,
+        "pAtLeast10000x": 0.000774,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 5437.7,
+        "cvar1pctPerCost": 18.13
+      },
+      "seconds": 51.1,
+      "mysteryShares": {
+        "none": 0.25,
+        "bell": 0.33,
+        "full": 0.34,
+        "unh": 0.08
+      },
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.589,
+            "belowPricePct": 99.9949
+          },
+          "bell": {
+            "minX": 0.06,
+            "p10X": 22.26,
+            "medianX": 70.15,
+            "meanX": 95.104,
+            "belowPricePct": 96.9514
+          },
+          "full": {
+            "minX": 0,
+            "p10X": 15,
+            "medianX": 93.5,
+            "meanX": 296.055,
+            "belowPricePct": 76.217
+          },
+          "unh": {
+            "minX": 300,
+            "p10X": 778,
+            "medianX": 1604,
+            "meanX": 1955.873,
+            "belowPricePct": 0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "mysterySharesExact": true,
+    "nightAlwaysPays": true,
+    "mysteryTopFloor": true
+  }
+}

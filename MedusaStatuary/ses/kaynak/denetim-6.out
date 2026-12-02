@@ -1,0 +1,39 @@
+ses-denetim: oyun: 90 files ...
+SES DENETIMI  ses: KIRMIZI   olay 40, dosya 184, kirmizi 2, sari 21, mp3 1917 KB, webm 1587 KB
+  [KIRMIZI] plinth_up: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [KIRMIZI] fs_spin: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] reel_stop: çekim süreleri çok farklı: 0.15 - 0.56 sn (aynı olay gibi durmayabilir)
+  [SARI   ] reel_stop: çekimlerin vuruş sayısı farklı: 1/3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] eye_land_a / eye_land_a_3.webm: seviye -19.1 dB, rol hedefi -15 (-4.1 dB)
+  [SARI   ] eye_land_a: çekim süreleri çok farklı: 0.15 - 0.64 sn (aynı olay gibi durmayabilir)
+  [SARI   ] eye_land_a: çekimler arası seviye farkı 4.1 dB
+  [SARI   ] anticipation / anticipation.webm: seviye -21.2 dB, rol hedefi -17 (-4.2 dB)
+  [SARI   ] petrify / petrify_2.webm: seviye -17.2 dB, rol hedefi -13 (-4.2 dB)
+  [SARI   ] petrify: çekim süreleri çok farklı: 0.18 - 0.63 sn (aynı olay gibi durmayabilir)
+  [SARI   ] petrify: çekimler arası seviye farkı 3.9 dB
+  [SARI   ] crumble: çekimlerin vuruş sayısı farklı: 3/1/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] count_tick / count_tick_2.webm: seviye -22.8 dB, rol hedefi -18 (-4.8 dB)
+  [SARI   ] count_tick / count_tick_2.mp3: seviye -23.2 dB, rol hedefi -18 (-5.2 dB)
+  [SARI   ] count_tick / count_tick_3.webm: seviye -22.6 dB, rol hedefi -18 (-4.6 dB)
+  [SARI   ] count_tick / count_tick_3.mp3: seviye -22.7 dB, rol hedefi -18 (-4.7 dB)
+  [SARI   ] count_tick: çekimler arası seviye farkı 4.6 dB
+  [SARI   ] win_small: çekim süreleri çok farklı: 0.25 - 0.89 sn (aynı olay gibi durmayabilir)
+  [SARI   ] sym_helmet: 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_helmet: çekim süreleri çok farklı: 0.20 - 0.78 sn (aynı olay gibi durmayabilir)
+  [SARI   ] sym_grapes: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] sym_wild: 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
+  [SARI   ] fs_spin / fs_spin.webm: seviye -20.6 dB, rol hedefi -16 (-4.6 dB)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\MedusaStatuary\qa\ses\oyun\ses-denetim.md
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+ses-denetim: ui: 35 files ...
+SES DENETIMI  ses: SARI   olay 11, dosya 70, kirmizi 0, sari 7, mp3 95 KB, webm 81 KB
+  [SARI   ] ui_click / ui_click.webm: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click / ui_click.mp3: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click: çekim süreleri çok farklı: 0.09 - 0.39 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_bet_up: çekim süreleri çok farklı: 0.13 - 0.42 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_spin / ui_spin_3.webm: vuruş dosyanın 46. ms'sinde
+  [SARI   ] ui_spin / ui_spin_3.mp3: vuruş dosyanın 48. ms'sinde
+  [SARI   ] ui_menu_open: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\MedusaStatuary\qa\ses\ui\ses-denetim.md
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+{"oyun":{"durum":"kirmizi","dosya":90,"kod":1,"rapor":"qa/ses/oyun/ses-denetim.md"},"ui":{"durum":"sari","dosya":35,"kod":0,"rapor":"qa/ses/ui/ses-denetim.md"}}

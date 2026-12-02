@@ -1,0 +1,686 @@
+{
+ "meta": {
+  "note": "Jaguar Heartbreak (AW29) game sound pack. World: a jungle step pyramid of the Aztec/Maya kind at dusk; carved stone, obsidian, jade masks, a ruby heart, a stone sun disk whose rings light up with fire, a jaguar warrior who throws the heart and roars, a feathered serpent. UI events are NOT here (the AsteraWorks ui_* set comes from the kit). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = one prompt per take, s = seconds, n = takes.",
+  "note2": "Wording rules from kits/ses/README.md section 7: no deep / dull / muffled / low / boom / dark (comes back as sub rumble), no soft / gentle / quiet (comes back faint), no coin / clink / metal for mid sounds; objects described close-up and clear. Depth comes from the engine (body layer + the long AW room).",
+  "pack": "jaguar-heartbreak",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Clear, close-up, short game sound effect, no speech, no background noise.",
+   "multiplier": "Clear, close-up, short game sound effect, no speech, no background noise.",
+   "voice": "Animal vocal, close microphone, clear, dry, no reverb, no music, no human speech, no background noise.",
+   "big": "Clear, full, punchy game sound effect, no speech, no words.",
+   "loop": "Seamless steady loop, constant level, no melody, no speech."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     150,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   },
+   "voice": {
+    "centroid": [
+     150,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.7
+   },
+   "big": {
+    "centroid": [
+     120,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.7
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  },
+  "note3": "Round 2 (2 Dec): rejected takes reworded: no hiss / shatter / crack-of-glass wording (came back above 8 kHz), clay and wood objects for body, louder single hits for the faint ones; skull_clack got lim 9 (a clack is a bare transient).",
+  "note4": "Round 3 (2 Dec, karar: ajan): peaky events got lim 9 (like Underdog) and their least-peaky rejected raws were moved back from ham/ret as takes (marked \"restored from ham/ret\"); the rest reworded once more.",
+  "note5": "Audit 1 (2 Dec): amb_jungle take 1 had 87 % of its energy above 4 kHz (crickets) and anticipation_2 98 %; both moved to ham/ret by hand (__m1) and asked again without insects / with wooden drums.",
+  "note6": "amb_jungle take 2 came back as broadband leaf hiss (flatness 0.36, 87 % above 4 kHz: tools/ses-dongu.py red); a 3.2 kHz low-pass of it was too faint (master rejected). Take 3 asks for fire + river (mid-range body)."
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy carved stone wheel pushed into motion with one short gritty scrape.",
+    "A stone lever pulled down hard, one solid clack and a short grind.",
+    "A wooden beam shoved against a stone slab, one quick heavy knock and scrape."
+   ]
+  },
+  "reel_spin": {
+   "role": "reel",
+   "s": 2.5,
+   "n": 2,
+   "p": 1,
+   "loop": true,
+   "vol": 0.7,
+   "t": [
+    "A large stone wheel turning steadily on a stone floor, continuous gritty grinding of stone on stone.",
+    "Carved stone blocks sliding steadily past each other, continuous even gritty rumble and clatter."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "cap": 5,
+   "gap": 0.02,
+   "t": [
+    "A heavy carved stone block set down on a stone step, one short solid knock.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A heavy wooden crate dropped on a stone floor, one loud solid knock.",
+    "A heavy wooden chest lid dropped shut on a stone floor, one loud chunky knock.",
+    "A heavy stone lid dropped onto a stone box, one short chunky knock."
+   ],
+   "lim": 9
+  },
+  "land_bonus_1": {
+   "role": "win",
+   "s": 0.7,
+   "n": 4,
+   "p": 2,
+   "body": 0.4,
+   "t": [
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A heavy stone bowl set down hard on a wooden table, a loud knock, a short rattle and one bright ringing marimba note.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A big wooden drum struck once with a stone, a full knock and one ringing stone chime after it."
+   ],
+   "lim": 9
+  },
+  "land_bonus_2": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.5,
+   "t": [
+    "A carved sun stone landing on stone followed by two rising bright marimba notes and a flame whoosh.",
+    "A stone disc dropped on an altar with a rising bright bell chime and a short fire flare.",
+    "A heavy stone disc landing on a wooden drum, a loud knock, then two rising ringing marimba notes."
+   ]
+  },
+  "land_bonus_3": {
+   "role": "win",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "body": 0.7,
+   "t": [
+    "A carved sun stone slammed on a stone altar with a bright rising three-note chime and a roaring fire burst.",
+    "A heavy stone disc landing with a big drum hit, a bright rising bell chord and a flame whoosh.",
+    "A stone medallion strike with a triumphant rising marimba run and a burst of fire."
+   ]
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 2.5,
+   "n": 2,
+   "p": 2,
+   "loop": true,
+   "duck": [
+    1,
+    0.6
+   ],
+   "t": [
+    "Tense fast tribal frame drum roll with shaking seed rattles and a rising flute trill, suspense building.",
+    "Tense fast tribal frame drum roll with wooden log drums and a rising marimba tremolo, suspense building."
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.6,
+   "n": 4,
+   "p": 2,
+   "t": [
+    "A heavy wooden crate dropped on a stone floor with a seed rattle, one loud solid knock.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A loud clap of two wooden boards together with a seed shaker rattle, close-up.",
+    "A wooden stick hitting a big hollow log drum twice, loud woody knocks with a short rattle."
+   ],
+   "lim": 9
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "tonal": true,
+   "body": 0.25,
+   "t": [
+    "Two quick rising marimba notes with a small wooden shaker, cheerful.",
+    "A short bright clay ocarina phrase of two rising notes with a hand drum tap.",
+    "Two quick rising wooden xylophone notes and a light rattle, bright.",
+    "A short pan flute rising pair of notes with a wooden block hit."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.45,
+   "t": [
+    "A rising four-note marimba run with a tribal drum hit at the end, bright.",
+    "A bright ocarina and pan flute flourish with two hand drum hits, rising.",
+    "A rising wooden xylophone run ending on a ringing stone chime and a drum hit."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.5,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.7,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A bold rising conch shell horn call with tribal drums and a marimba run, triumphant.",
+    "A heroic short flourish of pan flutes and war drums ending on a big drum hit.",
+    "A grand rising marimba and horn fanfare with pounding tribal drums, triumphant."
+   ]
+  },
+  "heart_throw": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 2,
+   "t": [
+    "A quick whoosh of a small stone thrown hard through the air, close-up.",
+    "A fast swish of a rope sling throwing a stone, one sharp whoosh.",
+    "A quick airy whoosh of an object thrown past the microphone.",
+    "A short fast whoosh with a fire crackle trailing, a flaming stone thrown."
+   ]
+  },
+  "heart_hit": {
+   "role": "win",
+   "s": 0.6,
+   "n": 5,
+   "p": 2,
+   "body": 0.35,
+   "t": [
+    "A clay pot thrown onto a stone floor, a loud thud and a crunchy break with rolling pieces.",
+    "A clay jar thrown against a stone wall, a loud thud and crunchy shattering with rolling shards.",
+    "A ceramic vase dropped and breaking on stone, a full crash and a rattle of pieces, close-up.",
+    "A heavy clay jug dropped on stone steps, a loud thud and crunchy shattering, close-up.",
+    "A clay brick smashed with a wooden club, a loud crunchy thud with falling pieces."
+   ],
+   "lim": 9
+  },
+  "ring_up": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 4,
+   "p": 2,
+   "tonal": true,
+   "body": 0.3,
+   "t": [
+    "A bright stone chime struck once with a quick flame whoosh, clear ringing.",
+    "One marimba note and a torch igniting with a short fire flare.",
+    "A ringing stone bell struck once and a burst of fire catching, bright.",
+    "A clear temple chime with a quick rush of flame lighting up."
+   ]
+  },
+  "core_up": {
+   "role": "multiplier",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "body": 0.6,
+   "duck": [
+    1,
+    0.7
+   ],
+   "t": [
+    "A large stone gong struck once with a roaring fire ignition, powerful and ringing.",
+    "A big temple gong struck hard with a burst of roaring bonfire flames, bright ringing shimmer.",
+    "A ringing temple gong and a roaring bonfire catching fire at once, bright and full."
+   ]
+  },
+  "ring_reset": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 2,
+   "vol": 0.7,
+   "t": [
+    "A heavy stone ring rotating back into place, a short grinding scrape and a knock.",
+    "A heavy stone lid slid back onto a stone box, a short grinding scrape and a solid knock.",
+    "A carved stone wheel rolled back a little on stone, a gritty scrape ending in one knock.",
+    "A stone mortar turned once on a stone slab, a short grinding scrape and a knock, close-up.",
+    "A heavy stone door sliding shut a short way, a gritty scrape and a solid thud."
+   ],
+   "lim": 9
+  },
+  "mult_show": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 4,
+   "p": 2,
+   "body": 0.35,
+   "t": [
+    "A heavy stone stamp pressed down on stone, one solid knock with a bright glint chime.",
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "A heavy stone stamp slammed onto a wooden table, one solid knock with a bright ringing chime.",
+    "A big stone weight dropped on a wooden plank, a loud knock and a short bright marimba note."
+   ],
+   "lim": 9
+  },
+  "jaguar_roar": {
+   "role": "voice",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "cool": 0.2,
+   "t": [
+    "One short powerful roar of a jaguar, close-up.",
+    "A big cat roaring once, a short fierce jaguar roar.",
+    "A jaguar's sharp aggressive roar, one burst, short."
+   ]
+  },
+  "jaguar_leap": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big cat pouncing, a quick whoosh and heavy paws landing on stone.",
+    "A fast leap whoosh followed by a solid thump of paws on a stone step.",
+    "A quick whoosh of a big cat jumping, then padded paws landing on a wooden floor with a scrape."
+   ]
+  },
+  "wild_roar": {
+   "role": "voice",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "cool": 0.15,
+   "t": [
+    "A short jaguar growl, one snarl.",
+    "A big cat snarling once, short and fierce.",
+    "One quick rough growl of a jaguar."
+   ]
+  },
+  "skull_clack": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 2,
+   "cap": 3,
+   "gap": 0.05,
+   "t": [
+    "Dry bones shaken once in a wooden box, a hollow rattling clatter, close-up.",
+    "Dry bones shaken twice in a wooden box, a hollow rattling clatter, close-up.",
+    "A handful of dry bones dropped into a wooden bowl, a hollow clatter and rattle.",
+    "A bone rattle shaken once, a dry woody clatter, close-up.",
+    "A wooden rattle full of bones shaken once, a dry hollow clatter, close-up."
+   ],
+   "lim": 9
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "body": 0,
+   "cap": 4,
+   "gap": 0.03,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   },
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "restored from ham/ret (peaky take, kept with the higher limiter allowance)",
+    "One small slit log drum struck once, a short hollow wooden tock.",
+    "One wooden xylophone bar struck once, a short bright tick."
+   ],
+   "lim": 9
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.5,
+   "character": {
+    "centroid": [
+     150,
+     9000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A final ringing stone chime with a tribal drum hit and a seed rattle.",
+    "A bright closing marimba chord with one big hand drum hit.",
+    "A full ringing temple chime with a firm drum strike at the end."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "A triumphant short fanfare of bright conch horns and a rising marimba run, energetic, ending on a cymbal crash.",
+    "A bold bright pan flute and horn fanfare with shakers and hand drums, short and joyful."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A bigger triumphant fanfare of conch horns, war drums and a chanting crowd shout, rising.",
+    "A bigger triumphant fanfare of bright horns, marimba runs and a cheering crowd shout, rising."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "An epic huge fanfare of conch horns and massive war drums with a temple gong and a roaring jaguar, triumphant."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4,
+    0.6
+   ],
+   "t": [
+    "The grandest triumphant finale: thunderous war drums, conch horns, a temple gong crash and a crowd cheer, rising and huge."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A rising marimba run and a bright conch horn call ending on a big drum hit and a gong.",
+    "A rising chime run, a temple gong strike and a roaring flame burst, exciting and bright."
+   ]
+  },
+  "bonus_fifth": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A sunrise fanfare: a rising pan flute melody over war drums, ending on a bright ringing gong and a fire whoosh."
+   ]
+  },
+  "bonus_serpent": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A fast rush of flapping wings, a rising pan flute call and a marimba run ending on a hand drum hit."
+   ]
+  },
+  "bonus_night": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A night jungle sting: a jaguar roar over pounding war drums and a ringing gong, wild and powerful."
+   ]
+  },
+  "bonus_strike": {
+   "role": "big",
+   "s": 2,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "An obsidian blade striking stone: a sharp crack, a thunder clap and a war drum hit."
+   ]
+  },
+  "bonus_total": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A triumphant closing fanfare of marimba, pan flutes and war drums ending on a big ringing gong.",
+    "A bold victorious tribal drum finale with conch horns and a final gong strike."
+   ]
+  },
+  "bonus_out": {
+   "role": "win",
+   "s": 1,
+   "n": 3,
+   "p": 3,
+   "body": 0.4,
+   "t": [
+    "A calm descending marimba phrase ending with one hand drum hit.",
+    "A descending pan flute phrase and a stone chime fading, closing.",
+    "A calm descending wooden xylophone phrase ending on a hand drum hit."
+   ]
+  },
+  "serpent_in": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "Large wings flapping hard several times close-up, feathers whooshing past.",
+    "A big bird taking off with heavy wing beats and a rushing whoosh, close-up.",
+    "A big bird beating its large wings hard three times, feathers rushing past, close-up."
+   ]
+  },
+  "serpent_strike": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 3,
+   "body": 0.35,
+   "t": [
+    "A quick whoosh and a wooden club smashing a clay pot on stone, a loud crunchy hit.",
+    "A fast lunge whoosh and a heavy stone block cracking with a thud, close-up.",
+    "A quick hiss and a sharp snap of jaws on stone with a crack."
+   ]
+  },
+  "add_spins": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "body": 0.4,
+   "t": [
+    "A bright rising three-note marimba run with a shaker, cheerful.",
+    "A rising ocarina phrase and a quick drum roll ending on a chime.",
+    "A bright rising marimba run of four notes with a hand drum tap at the end."
+   ]
+  },
+  "night_floor": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "A huge war drum strike followed by a ringing temple gong and a roaring fire, powerful.",
+    "Three huge war drum hits with a ringing temple gong and a crowd shout, triumphant and powerful."
+   ]
+  },
+  "step_sink": {
+   "role": "land",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "Heavy stone blocks grinding and sliding down into the ground, a long gritty scrape ending in a knock.",
+    "A large stone slab sinking down with a rough grinding scrape and a final thud.",
+    "A heavy stone block sliding down a stone ramp, a long gritty grinding scrape ending in one solid knock."
+   ]
+  },
+  "bird_call": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 3,
+   "vol": 0.6,
+   "tonal": true,
+   "t": [
+    "One call of a tropical toucan in the jungle, short and clear.",
+    "A quetzal bird calling once, a short clear whistle.",
+    "A parrot squawking once in the rainforest, short."
+   ]
+  },
+  "transform": {
+   "role": "win",
+   "alias": {
+    "of": "serpent_strike",
+    "semis": 2
+   },
+   "p": 3
+  },
+  "amb_jungle": {
+   "role": "ambience",
+   "s": 9,
+   "n": 1,
+   "p": 2,
+   "loop": true,
+   "t": [
+    "A steady wood campfire crackling close-up beside a slow flowing jungle river, a few distant bird calls and drums far away, calm and even."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Adventurous jungle temple music for a slot game, 100 BPM, 4/4, A minor. Tribal hand drums and shakers keep a steady groove, a warm marimba plays an ostinato, a clay ocarina and pan flute carry a mysterious melody, low plucked strings underneath. Exotic, curious and confident, steady level with no big dynamic changes, no intro, no ending, loopable, instrumental.",
+   "ms": 36000,
+   "bpm": 100,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Fast intense jungle chase music for a slot bonus round, 124 BPM, 4/4, A minor. Driving war drums and log drums, punchy conch horn stabs, quick marimba runs, a soaring pan flute melody, shakers. Exciting, heroic and wild, steady high energy with no breaks, no intro, no ending, loopable, instrumental.",
+   "ms": 28000,
+   "bpm": 124,
+   "beats": 4,
+   "maxLoop": 27
+  },
+  "hidden": {
+   "alias": "bonus"
+  }
+ }
+}

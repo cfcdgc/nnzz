@@ -1,0 +1,949 @@
+{
+  "game": "rat_knotwork",
+  "studio": "BunsGame",
+  "builtAt": "2026-12-02T02:18:29.420Z",
+  "targetRtp": 96.69,
+  "rtpBand": [
+    96.68,
+    96.7
+  ],
+  "wincap": 5000,
+  "simsScale": 1,
+  "engineSha256": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c",
+  "tuning": {
+    "wincap": 500000,
+    "weight": {
+      "base": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H4": 90,
+        "H3": 80,
+        "H2": 70,
+        "H1": 50,
+        "W": 40
+      },
+      "squeak": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H4": 90,
+        "H3": 80,
+        "H2": 70,
+        "H1": 50,
+        "W": 30
+      },
+      "race": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H4": 90,
+        "H3": 80,
+        "H2": 70,
+        "H1": 50,
+        "W": 30
+      },
+      "court": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H4": 90,
+        "H3": 80,
+        "H2": 70,
+        "H1": 50,
+        "W": 20
+      },
+      "king": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H4": 90,
+        "H3": 80,
+        "H2": 70,
+        "H1": 50,
+        "W": 20
+      }
+    },
+    "clump": {
+      "base": 0.287,
+      "squeak": 0.3,
+      "race": 0.072,
+      "court": 0.057,
+      "king": 0.345
+    },
+    "pay": {
+      "L1": [
+        10,
+        15,
+        20,
+        25,
+        50,
+        150,
+        500
+      ],
+      "L2": [
+        10,
+        15,
+        20,
+        30,
+        60,
+        200,
+        600
+      ],
+      "L3": [
+        10,
+        20,
+        25,
+        40,
+        80,
+        250,
+        800
+      ],
+      "L4": [
+        15,
+        20,
+        30,
+        50,
+        100,
+        300,
+        1000
+      ],
+      "L5": [
+        15,
+        25,
+        40,
+        65,
+        120,
+        400,
+        1200
+      ],
+      "H4": [
+        25,
+        40,
+        65,
+        100,
+        200,
+        600,
+        2000
+      ],
+      "H3": [
+        30,
+        50,
+        80,
+        120,
+        250,
+        800,
+        2500
+      ],
+      "H2": [
+        40,
+        65,
+        100,
+        160,
+        320,
+        1000,
+        3000
+      ],
+      "H1": [
+        80,
+        120,
+        200,
+        320,
+        650,
+        2000,
+        5000
+      ]
+    },
+    "sizeFrom": [
+      5,
+      6,
+      7,
+      8,
+      10,
+      13,
+      17
+    ],
+    "ladder": [
+      1,
+      2,
+      3,
+      5,
+      8,
+      12,
+      20,
+      30,
+      45,
+      65,
+      100,
+      150,
+      250,
+      350,
+      500,
+      750,
+      1000
+    ],
+    "scat": {
+      "base": [
+        1000000,
+        330000,
+        46000,
+        983,
+        34.4,
+        1.6,
+        0.16,
+        0.018
+      ],
+      "ante": [
+        1000000,
+        420000,
+        110000,
+        15500,
+        400,
+        10.4,
+        1,
+        0.12
+      ],
+      "fs": [
+        4000,
+        1500,
+        300,
+        60,
+        3,
+        0,
+        0,
+        0
+      ]
+    },
+    "need": [
+      3,
+      4,
+      5
+    ],
+    "fs": {
+      "race": {
+        "spins": 8,
+        "add": 3,
+        "rats": 8,
+        "per": 1
+      },
+      "court": {
+        "spins": 10,
+        "add": 3,
+        "rats": 4,
+        "per": 1,
+        "grow": 1
+      },
+      "king": {
+        "spins": 6,
+        "add": 2,
+        "rats": 8,
+        "per": 2,
+        "sure": true,
+        "floor": 30000
+      }
+    },
+    "squeak": {
+      "rats": [
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        17
+      ],
+      "w": [
+        26,
+        26,
+        18,
+        12,
+        8,
+        5,
+        3,
+        2
+      ]
+    },
+    "maxSpins": 30,
+    "maxSteps": 60,
+    "mystery": {
+      "race": 0.684,
+      "court": 0.268,
+      "king": 0.048
+    },
+    "cost": {
+      "base": 1,
+      "ante": 2,
+      "squeak": 100,
+      "race": 100,
+      "court": 300,
+      "mystery": 300
+    }
+  },
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.69,
+      "hitRate": 0.7676,
+      "hitOneIn": 1.303,
+      "maxWin": 5000,
+      "maxWinOneIn": 5623673,
+      "maxWinRounds": 1642,
+      "tilt": -0.0081,
+      "naturalRtp": 97.378,
+      "books": 362000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 300000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 300000,
+          "probability": 0.9992598665,
+          "oneIn": 1,
+          "naturalMeanX": 0.8948,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.9992598665
+        },
+        {
+          "ad": "race",
+          "firstId": 10000001,
+          "sims": 30000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 30000,
+          "probability": 0.0007138607913,
+          "oneIn": 1400.83,
+          "naturalMeanX": 95.9048,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.0007138607915
+        },
+        {
+          "ad": "court",
+          "firstId": 20000001,
+          "sims": 20000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 20000,
+          "probability": 0.00002498149666,
+          "oneIn": 40029.63,
+          "naturalMeanX": 290.1084,
+          "maxWinRounds": 1,
+          "maxWinNaturalP": 0.00005,
+          "tableShare": 0.00002498149674
+        },
+        {
+          "ad": "king",
+          "firstId": 30000001,
+          "sims": 12000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 12000,
+          "probability": 0.000001291194798,
+          "oneIn": 774476.48,
+          "naturalMeanX": 3042.6936,
+          "maxWinRounds": 1641,
+          "maxWinNaturalP": 0.13675,
+          "tableShare": 0.000001291194613
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "oneIn": 1400.83,
+          "meanWinX": 94.3899,
+          "meanSpins": 8.2538,
+          "floorShare": 0
+        },
+        "court": {
+          "oneIn": 40029.63,
+          "meanWinX": 286.6321,
+          "meanSpins": 10.3356,
+          "floorShare": 0
+        },
+        "king": {
+          "oneIn": 774476.59,
+          "meanWinX": 3039.0033,
+          "meanSpins": 6.0374,
+          "floorShare": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4344,
+        "knotShareOfWin": 0.9908
+      },
+      "knotSeen": {
+        "x100OneIn": 2289.74,
+        "x250OneIn": 6091.29,
+        "x500OneIn": 20874.45,
+        "x1000OneIn": 63573.03
+      },
+      "zeroPayShare": 0.23240925,
+      "percentiles": {
+        "p50": 0.4,
+        "p90": 2.2,
+        "p99": 7.65,
+        "p999": 28.25
+      },
+      "mysteryFloor": {
+        "race": {
+          "share": 0.00071386079,
+          "meanX": 94.95,
+          "minX": 0,
+          "p10X": 10.5,
+          "medianX": 52.6,
+          "belowMysteryPricePct": 94.4484,
+          "mysteryPrice": 300
+        },
+        "court": {
+          "share": 0.000024981497,
+          "meanX": 287.1,
+          "minX": 0,
+          "p10X": 15.85,
+          "medianX": 174.6,
+          "belowMysteryPricePct": 66.4655,
+          "mysteryPrice": 300
+        },
+        "king": {
+          "share": 0.0000012911946,
+          "meanX": 3039.39,
+          "minX": 323.6,
+          "p10X": 1396,
+          "medianX": 2910.15,
+          "belowMysteryPricePct": 0,
+          "mysteryPrice": 300
+        }
+      },
+      "risk": {
+        "stdDevBet": 6.52,
+        "stdDevPerCost": 6.52,
+        "pAtLeast5000x": 1.778e-7,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0847,
+        "cvar1pctBet": 20.4,
+        "cvar1pctPerCost": 20.45
+      },
+      "seconds": 42.2,
+      "booksMB": 61
+    },
+    "ante": {
+      "cost": 2,
+      "label": "Gutter Run",
+      "rtp": 96.69,
+      "hitRate": 0.7668,
+      "hitOneIn": 1.304,
+      "maxWin": 5000,
+      "maxWinOneIn": 906104,
+      "maxWinRounds": 1481,
+      "tilt": -0.0032,
+      "naturalRtp": 96.976,
+      "books": 250000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 200000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 200000,
+          "probability": 0.989707354,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.8781,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.989707354
+        },
+        {
+          "ad": "race",
+          "firstId": 10000001,
+          "sims": 25000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 25000,
+          "probability": 0.01002644705,
+          "oneIn": 99.74,
+          "naturalMeanX": 97.0156,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.01002644705
+        },
+        {
+          "ad": "court",
+          "firstId": 20000001,
+          "sims": 15000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 15000,
+          "probability": 0.0002587470207,
+          "oneIn": 3864.78,
+          "naturalMeanX": 290.1149,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.0002587470202
+        },
+        {
+          "ad": "king",
+          "firstId": 30000001,
+          "sims": 10000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 10000,
+          "probability": 0.000007451914195,
+          "oneIn": 134193.71,
+          "naturalMeanX": 3041.945,
+          "maxWinRounds": 1481,
+          "maxWinNaturalP": 0.1481,
+          "tableShare": 0.000007451911455
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "oneIn": 99.74,
+          "meanWinX": 96.0694,
+          "meanSpins": 8.2659,
+          "floorShare": 0
+        },
+        "court": {
+          "oneIn": 3864.78,
+          "meanWinX": 288.4912,
+          "meanSpins": 10.3238,
+          "floorShare": 0
+        },
+        "king": {
+          "oneIn": 134193.76,
+          "meanWinX": 3040.2329,
+          "meanSpins": 6.0233,
+          "floorShare": 0.000101
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 332,
+        "knotShareOfWin": 0.9911
+      },
+      "knotSeen": {
+        "x100OneIn": 171.03,
+        "x250OneIn": 457.26,
+        "x500OneIn": 1611.99,
+        "x1000OneIn": 5477.23
+      },
+      "zeroPayShare": 0.23319105,
+      "percentiles": {
+        "p50": 0.4,
+        "p90": 2.3,
+        "p99": 17.25,
+        "p999": 235.5
+      },
+      "mysteryFloor": {
+        "race": {
+          "share": 0.010026447,
+          "meanX": 96.64,
+          "minX": 0,
+          "p10X": 11.25,
+          "medianX": 53.65,
+          "belowMysteryPricePct": 94.2163,
+          "mysteryPrice": 300
+        },
+        "court": {
+          "share": 0.00025874702,
+          "meanX": 288.97,
+          "minX": 0,
+          "p10X": 15.8,
+          "medianX": 180.7,
+          "belowMysteryPricePct": 65.7184,
+          "mysteryPrice": 300
+        },
+        "king": {
+          "share": 0.0000074519115,
+          "meanX": 3040.62,
+          "minX": 300,
+          "p10X": 1354.25,
+          "medianX": 2918,
+          "belowMysteryPricePct": 0,
+          "mysteryPrice": 300
+        }
+      },
+      "risk": {
+        "stdDevBet": 20.953,
+        "stdDevPerCost": 10.477,
+        "pAtLeast5000x": 0.000001104,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.4205,
+        "cvar1pctBet": 109.2,
+        "cvar1pctPerCost": 54.59
+      },
+      "seconds": 42.1,
+      "booksMB": 45.9
+    },
+    "squeak": {
+      "cost": 100,
+      "label": "Big Squeak",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 10465,
+      "maxWinRounds": 43,
+      "tilt": 0.0173,
+      "naturalRtp": 95.091,
+      "books": 151344,
+      "layers": [
+        {
+          "ad": "squeak",
+          "firstId": 1,
+          "sims": 150000,
+          "search": 450000,
+          "keepX": 1500,
+          "tailRounds": 2084,
+          "published": 151344,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 95.0905,
+          "maxWinRounds": 43,
+          "maxWinNaturalP": 0.0000955556,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "knotShareOfWin": 0.9953
+      },
+      "knotSeen": {
+        "x100OneIn": 2.27,
+        "x250OneIn": 5.68,
+        "x500OneIn": 14.46,
+        "x1000OneIn": 36.45
+      },
+      "zeroPayShare": 0,
+      "percentiles": {
+        "p50": 35.75,
+        "p90": 210,
+        "p99": 1050,
+        "p999": 2690
+      },
+      "mysteryFloor": null,
+      "risk": {
+        "stdDevBet": 220.42,
+        "stdDevPerCost": 2.204,
+        "pAtLeast5000x": 0.00009556,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0104,
+        "cvar1pctBet": 1716.1,
+        "cvar1pctPerCost": 17.16
+      },
+      "seconds": 18.2,
+      "booksMB": 14.4
+    },
+    "race": {
+      "cost": 100,
+      "label": "Rat Race",
+      "rtp": 96.69,
+      "hitRate": 0.9945,
+      "hitOneIn": 1.006,
+      "maxWin": 5000,
+      "maxWinOneIn": 299999,
+      "maxWinRounds": 10,
+      "tilt": -0.0131,
+      "naturalRtp": 97.458,
+      "books": 71702,
+      "layers": [
+        {
+          "ad": "race",
+          "firstId": 1,
+          "sims": 60000,
+          "search": 3000000,
+          "keepX": 1000,
+          "tailRounds": 11927,
+          "published": 71702,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 97.4579,
+          "maxWinRounds": 10,
+          "maxWinNaturalP": 0.00000333333,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "oneIn": 1,
+          "meanWinX": 96.1233,
+          "meanSpins": 8.2679,
+          "floorShare": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "knotShareOfWin": 0.9904
+      },
+      "knotSeen": {
+        "x100OneIn": 1.8,
+        "x250OneIn": 5.09,
+        "x500OneIn": 22.41,
+        "x1000OneIn": 132.01
+      },
+      "zeroPayShare": 0.00553837,
+      "percentiles": {
+        "p50": 52.95,
+        "p90": 219.2,
+        "p99": 704.5,
+        "p999": 1517.45
+      },
+      "mysteryFloor": null,
+      "risk": {
+        "stdDevBet": 144.495,
+        "stdDevPerCost": 1.445,
+        "pAtLeast5000x": 0.000003333,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0005,
+        "cvar1pctBet": 1046.2,
+        "cvar1pctPerCost": 10.46
+      },
+      "seconds": 276.5,
+      "booksMB": 42.9
+    },
+    "court": {
+      "cost": 300,
+      "label": "Sewer Court",
+      "rtp": 96.69,
+      "hitRate": 0.9933,
+      "hitOneIn": 1.007,
+      "maxWin": 5000,
+      "maxWinOneIn": 18182,
+      "maxWinRounds": 22,
+      "tilt": 0.0078,
+      "naturalRtp": 96.32,
+      "books": 43936,
+      "layers": [
+        {
+          "ad": "court",
+          "firstId": 1,
+          "sims": 40000,
+          "search": 400000,
+          "keepX": 1500,
+          "tailRounds": 4381,
+          "published": 43936,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 288.9602,
+          "maxWinRounds": 22,
+          "maxWinNaturalP": 0.000055,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "court": {
+          "oneIn": 1,
+          "meanWinX": 289.5913,
+          "meanSpins": 10.338,
+          "floorShare": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 2,
+        "knotShareOfWin": 0.9963
+      },
+      "knotSeen": {
+        "x100OneIn": 1.13,
+        "x250OneIn": 1.26,
+        "x500OneIn": 1.58,
+        "x1000OneIn": 2.6
+      },
+      "zeroPayShare": 0.00672154,
+      "percentiles": {
+        "p50": 180.1,
+        "p90": 699.55,
+        "p99": 1540.4,
+        "p999": 2592.4
+      },
+      "mysteryFloor": null,
+      "risk": {
+        "stdDevBet": 335.17,
+        "stdDevPerCost": 1.117,
+        "pAtLeast5000x": 0.000055,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 1999.6,
+        "cvar1pctPerCost": 6.67
+      },
+      "seconds": 53.4,
+      "booksMB": 29.1
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Grate",
+      "rtp": 96.69,
+      "hitRate": 0.9944,
+      "hitOneIn": 1.006,
+      "maxWin": 5000,
+      "maxWinOneIn": 143,
+      "maxWinRounds": 1743,
+      "tilt": -0.0065,
+      "naturalRtp": 96.863,
+      "books": 62000,
+      "layers": [
+        {
+          "ad": "race",
+          "firstId": 1,
+          "sims": 30000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 30000,
+          "probability": 0.684,
+          "oneIn": 1.46,
+          "naturalMeanX": 97.7195,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.6840000147
+        },
+        {
+          "ad": "court",
+          "firstId": 10000001,
+          "sims": 20000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 20000,
+          "probability": 0.268,
+          "oneIn": 3.73,
+          "naturalMeanX": 291.7254,
+          "maxWinRounds": 1,
+          "maxWinNaturalP": 0.00005,
+          "tableShare": 0.2680000018
+        },
+        {
+          "ad": "king",
+          "firstId": 20000001,
+          "sims": 12000,
+          "search": null,
+          "keepX": null,
+          "tailRounds": null,
+          "published": 12000,
+          "probability": 0.048,
+          "oneIn": 20.83,
+          "naturalMeanX": 3032.614,
+          "maxWinRounds": 1742,
+          "maxWinNaturalP": 0.145167,
+          "tableShare": 0.04799998351
+        }
+      ],
+      "bonuses": {
+        "race": {
+          "oneIn": 1.46,
+          "meanWinX": 96.9269,
+          "meanSpins": 8.2606,
+          "floorShare": 0
+        },
+        "court": {
+          "oneIn": 3.73,
+          "meanWinX": 290.308,
+          "meanSpins": 10.3291,
+          "floorShare": 0
+        },
+        "king": {
+          "oneIn": 20.83,
+          "meanWinX": 3029.8748,
+          "meanSpins": 6.0221,
+          "floorShare": 0.000084
+        }
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 2,
+        "knotShareOfWin": 0.9964
+      },
+      "knotSeen": {
+        "x100OneIn": 1.5,
+        "x250OneIn": 2.51,
+        "x500OneIn": 4.02,
+        "x1000OneIn": 6.43
+      },
+      "zeroPayShare": 0.0055716,
+      "percentiles": {
+        "p50": 74.6,
+        "p90": 561.7,
+        "p99": 4428.5,
+        "p999": 5000
+      },
+      "mysteryFloor": {
+        "race": {
+          "share": 0.68400001,
+          "meanX": 97.49,
+          "minX": 0,
+          "p10X": 11.25,
+          "medianX": 53.65,
+          "belowMysteryPricePct": 94.1181,
+          "mysteryPrice": 300
+        },
+        "court": {
+          "share": 0.268,
+          "meanX": 290.79,
+          "minX": 0,
+          "p10X": 16.75,
+          "medianX": 178.45,
+          "belowMysteryPricePct": 65.8001,
+          "mysteryPrice": 300
+        },
+        "king": {
+          "share": 0.047999984,
+          "meanX": 3030.28,
+          "minX": 300,
+          "p10X": 1369.15,
+          "medianX": 2904.05,
+          "belowMysteryPricePct": 0,
+          "mysteryPrice": 300
+        }
+      },
+      "risk": {
+        "stdDevBet": 715.649,
+        "stdDevPerCost": 2.385,
+        "pAtLeast5000x": 0.006981,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 4910.8,
+        "cvar1pctPerCost": 16.37
+      },
+      "seconds": 23.7,
+      "booksMB": 37.4
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdDevLow": true,
+    "mysteryTopNeverBelowPrice": true,
+    "mysteryTopP10": true,
+    "hiddenFloorInBaseToo": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

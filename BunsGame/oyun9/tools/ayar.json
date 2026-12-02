@@ -1,0 +1,11 @@
+{
+  "ad": "Genie Loophole",
+  "slug": "genie-loophole",
+  "surum": "0.1.0",
+  "marka": "buns",
+  "port": 8830,
+  "pakete": [
+    "assets/art/sym",
+    "assets/art/bonus"
+  ]
+}

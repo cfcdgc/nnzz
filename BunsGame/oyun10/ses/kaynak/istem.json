@@ -1,0 +1,711 @@
+{
+ "meta": {
+  "note": "Octopus Underhand (BG30, BunsGame) game sound pack. World: the gambling saloon of a paddle-wheel riverboat at sunset; an octopus card dealer with a monocle and a cigar slips aces out of his shirt sleeve. Felt table, playing cards, clay poker chips, red dice, brass, wood, river water. Money and dark humour, cartoon. UI sounds are NOT here (brand set ui_* comes from kits/bunsgame-ui/ses). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = prompt per take, s = seconds, n = takes. Event names are the contract with game/sahne-oyun.js (SESLER list) and the symbol clips.",
+  "pack": "octopus-underhand",
+  "brand": "buns",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  },
+  "suffix": {
+   "reel": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "land": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Real foley recording, close microphone, clear and full, short, dry, no reverb, no music, no voice, no background noise.",
+   "multiplier": "Real foley recording, close microphone, clear and full, starts instantly on the hit, dry, no reverb, no voice, no background noise.",
+   "big": "Punchy comedy film sound design, clear and full, starts instantly, no voice, no speech, no singing, no crowd.",
+   "voice": "One single cartoon character voice, close microphone, clear, dry, no words, no speech, no music, no background noise.",
+   "ambience": "Seamless loop, steady and even, soft and low, no music, no voice, no sudden events, no hiss, no wind."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     150,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   },
+   "land": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     7000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.5
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6
+   },
+   "voice": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.6
+   },
+   "big": {
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   }
+  }
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "t": [
+    "A deck of playing cards riffled fast with the thumb once: a short crisp flutter, close-up.",
+    "A dealer bridges a deck of playing cards quickly: one short papery riffle and a soft tap, close-up.",
+    "Playing cards shuffled once with a quick riffle on a felt table: a short brisk flutter, close-up.",
+    "A deck of playing cards riffled once on a felt table with a soft full papery whoosh and a light tap at the end, close-up."
+   ],
+   "p": 1,
+   "cap": 1,
+   "gap": 0.08
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.6,
+   "n": 9,
+   "t": [
+    "One playing card slapped face down on a green felt table: a firm soft papery thump, close-up.",
+    "A stiff playing card snapped down on a wooden card table: one dry flat tap, close-up.",
+    "A small stack of clay poker chips set down on felt: one muffled clack, close-up.",
+    "One playing card flicked onto a felt table: a quick flap and a soft thud, close-up.",
+    "A wooden card shoe tapped on a felt table: one dull woody knock, close-up.",
+    "A heavy wooden card shoe set down on a felt table: one soft deep woody thud with a short warm body, close-up.",
+    "A thick leather card wallet dropped flat on a felt table: one warm muffled thump, close-up.",
+    "A small wooden box closed firmly on felt: one dull warm thock with a little body, close-up.",
+    "A stack of heavy clay poker chips set down on thick felt: one muffled round thud, warm and low, close-up."
+   ],
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4,
+   "n": 2,
+   "t": [
+    "Tense cartoon suspense: a fast trembling pizzicato double bass ostinato and a quiet snare roll building slowly, steady loop.",
+    "Tense cartoon suspense: low tremolo strings and a ticking pocket watch, building nervous energy, steady loop."
+   ],
+   "p": 2,
+   "loop": true,
+   "cap": 1,
+   "db": -25,
+   "duck": [
+    3,
+    0.7
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.7,
+   "n": 4,
+   "t": [
+    "A heavy brass dice cup slammed upside down on a wooden table: one firm hollow thunk, close-up.",
+    "A heavy wooden gavel struck once on a wooden block: one firm thock, close-up.",
+    "A heavy brass bell lid closed hard: one firm clank, close-up.",
+    "A heavy wooden dice cup slammed upside down on felt: one firm warm thump with a short hollow body, close-up."
+   ],
+   "p": 2,
+   "cap": 1
+  },
+  "land_letter": {
+   "role": "land",
+   "s": 0.6,
+   "n": 7,
+   "t": [
+    "A single clay poker chip dropped flat on green felt: one soft round clack, close-up.",
+    "Two clay poker chips tapped together once: one short click, close-up.",
+    "A ceramic poker chip set down on a wooden table edge: one small dry tock, close-up.",
+    "A clay poker chip flipped and caught on felt: one short soft clack, close-up.",
+    "A heavy clay poker chip set down on thick green felt: one soft warm muffled tock, close-up.",
+    "A small wooden block set down on a felt table: one soft dull warm knock, close-up.",
+    "A clay poker chip dropped on a leather table: one soft round muffled thud, close-up."
+   ],
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "db": -18
+  },
+  "land_clam": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "t": [
+    "A big seashell set down hard on a wooden table: one hollow shelly clack, close-up.",
+    "Two halves of a clam shell snapping shut: one sharp shelly click, close-up.",
+    "A porcelain dish set down on wood: one bright hollow clack, close-up.",
+    "A big seashell set down on a felt table: one hollow warm clack with a short body, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -17
+  },
+  "land_chips": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "t": [
+    "A tall stack of clay poker chips plonked down on felt: a quick rattling clatter settling, close-up.",
+    "A handful of poker chips dropped into a neat stack: a short rattle and click, close-up.",
+    "A stack of heavy casino chips set on a wooden table: one firm clacky thump, close-up.",
+    "A stack of clay poker chips plonked on thick felt: one muffled warm clatter and thump, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -17
+  },
+  "land_pistol": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "t": [
+    "A small antique pocket pistol hammer cocked: one crisp metallic click-clack, close-up.",
+    "A small metal revolver cylinder spun and clicked into place, close-up.",
+    "A small brass pistol set down on a wooden table: one hard metallic clunk, close-up.",
+    "A heavy small iron pistol set down on a felt table: one dull warm metallic thunk, close-up.",
+    "A brass object set down hard on a wooden table covered with felt: one muffled metallic clunk with body, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -18
+  },
+  "land_cash": {
+   "role": "land",
+   "s": 0.6,
+   "n": 9,
+   "t": [
+    "A thick bundle of paper banknotes slapped down on a wooden table: one firm papery thwack, close-up.",
+    "A fat roll of paper money dropped on felt: one soft heavy papery thud, close-up.",
+    "A wad of banknotes snapped with a rubber band: one short papery slap, close-up.",
+    "A thick heavy bundle of paper banknotes slapped down loudly on a wooden table: one loud full papery thwack, close-up.",
+    "A big brick of paper money dropped on a wooden desk: one loud heavy papery slap, close-up.",
+    "A ledger book full of banknotes dropped flat on a table: one loud full papery whump, close-up.",
+    "A heavy leather wallet stuffed with banknotes dropped on a felt card table: a short full soft thump with a papery rustle, close-up.",
+    "A stack of banknotes and a small coin pouch landing on a felt table: a short warm thud with a light rustle, close-up.",
+    "A thick paper envelope full of money tossed onto a padded table: one round soft whump, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -17
+  },
+  "dice_land": {
+   "role": "land",
+   "s": 0.6,
+   "n": 7,
+   "t": [
+    "Two red plastic dice thrown onto a wooden table: a short bright rattle and stop, close-up.",
+    "Two dice tumbling across green felt and knocking together: a quick soft clatter, close-up.",
+    "Two dice dropped into a wooden tray: a short clicky bounce and stop, close-up.",
+    "Two bone dice clicking together in a closed hand and dropped on wood: a short rattle, close-up.",
+    "Two big dice shaken in a leather cup and slammed on a felt table: a full warm rattle ending in a thump, close-up.",
+    "Two wooden dice rolled across a felt table: a soft rolling rumble and a warm knock as they stop, close-up.",
+    "Two heavy dice thrown on a wooden backgammon board: a warm clattering roll and stop, close-up."
+   ],
+   "p": 1,
+   "cap": 2,
+   "gap": 0.06
+  },
+  "sleeve_slide": {
+   "role": "land",
+   "s": 0.6,
+   "n": 4,
+   "t": [
+    "A playing card sliding out of a cotton shirt sleeve: a quick soft fabric swish and papery slip, close-up.",
+    "A card slid fast across a felt table: a short smooth swish ending in a soft tap, close-up.",
+    "A magician pulling a playing card from his cuff: a quick cloth whisk and paper flick, close-up.",
+    "A playing card pushed across green felt by a finger: a short soft sliding whoosh, close-up."
+   ],
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05
+  },
+  "card_flip": {
+   "role": "land",
+   "s": 0.5,
+   "n": 6,
+   "t": [
+    "A stiff playing card flipped face up with a snap: one crisp papery flick, close-up.",
+    "A playing card turned over quickly on felt: one short snappy flap, close-up.",
+    "A new playing card snapped between two fingers and flipped: one crisp pop, close-up.",
+    "A playing card flicked over with the thumb: one bright paper snap, close-up.",
+    "A large playing card flipped over on felt: one soft full papery flap with a light thump, close-up.",
+    "A stiff card turned face up on a felt table: one warm papery whap, close-up."
+   ],
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04
+  },
+  "arm_stretch": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "t": [
+    "A wet rubbery octopus tentacle stretching and sliding over a wooden table: a short squelchy slither, close-up.",
+    "A slimy rubber hose dragged quickly across a wooden table: a short wet squeak and slither, close-up.",
+    "A long wet rubber band stretched slowly: a short squeaky gooey stretch, close-up."
+   ],
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08,
+   "db": -19
+  },
+  "arm_suck": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "t": [
+    "A rubber suction cup pulled off a wooden table: one wet pop, close-up.",
+    "A small suction cup pressed onto glass and released: one squelchy smack, close-up.",
+    "A wet plunger popped off a smooth surface: one short juicy pop, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -19
+  },
+  "mult_stamp": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 5,
+   "t": [
+    "A heavy gold coin slammed down on a wooden table with a bright ring: one punchy clink, close-up.",
+    "A brass casino token struck on a brass plate: one bright punchy ding, close-up.",
+    "A heavy brass seal stamped onto a wooden table: one full thump with a bright metallic ring, close-up.",
+    "A heavy brass stamp pressed down hard on a wooden desk: one full loud thump with a warm metallic ring, close-up.",
+    "A big gold coin slammed down flat on a felt table: one loud full thud with a warm ringing clink, close-up."
+   ],
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.35
+  },
+  "mult_big": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "t": [
+    "A punchy orchestral brass hit with a bright gong shimmer: full, triumphant, close-up.",
+    "A big brass band stab with a cymbal crash: full and bright, close-up.",
+    "A heavy steamboat bell struck once with a punchy orchestral hit: full, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.6
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.7,
+   "n": 4,
+   "t": [
+    "A few clay poker chips pushed across felt and stacked: a short pleasant clatter, close-up.",
+    "A handful of poker chips dropped into a wooden tray: a short bright rattle, close-up.",
+    "A small pile of casino chips slid together on felt: a short clacky rattle, close-up.",
+    "A few heavy clay poker chips stacked on felt: a short warm muffled clatter, close-up."
+   ],
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "t": [
+    "An old brass cash register rings once and the drawer slides open with coins rattling: ka-ching, close-up.",
+    "A big handful of poker chips poured into a wooden tray with a little bell ding, close-up.",
+    "A croupier rake pulling a pile of chips across felt, ending with a bright bell ding, close-up."
+   ],
+   "p": 2,
+   "cap": 2,
+   "gap": 0.1,
+   "body": 0.45
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.4,
+   "n": 5,
+   "t": [
+    "A cascade of heavy poker chips and coins pouring into a wooden tray with a bright cash register bell, close-up.",
+    "A big pile of casino chips knocked over and spilling across a table with a bell ding, close-up.",
+    "Gold coins pouring out of a sack onto a wooden table with a cheerful bell, close-up.",
+    "A big pile of heavy clay poker chips pushed into a wooden tray with a warm low bell ding: full and mellow, close-up.",
+    "A heavy sack of coins dumped on a wooden table with a warm brass bell: full, mellow, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "body": 0.7
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 6,
+   "t": [
+    "One single clay poker chip clicked onto a stack: one tiny bright click, close-up.",
+    "One brass coin dropped onto a stack of coins: one tiny clink, close-up.",
+    "A single casino chip tapped on another: one tiny clack, close-up.",
+    "One heavy clay poker chip set on a stack: one soft warm tock, close-up.",
+    "One wooden bead clicked on an abacus: one soft warm tick, close-up.",
+    "One brass coin set on a felt pad: one soft muted clink, close-up."
+   ],
+   "p": 1,
+   "body": 0,
+   "db": -18,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   }
+  },
+  "count_end": {
+   "role": "win",
+   "s": 1.0,
+   "n": 6,
+   "t": [
+    "A brass cash register drawer slammed shut with one bright bell ding, close-up.",
+    "A tall stack of poker chips squared up with a firm clack and one bright bell ding, close-up.",
+    "A heavy coin purse dropped on a table with a firm thump and one bright ding, close-up.",
+    "A brass cash register drawer closed with a warm low bell ding: mellow and full, close-up.",
+    "A heavy stack of chips squared up with a warm thump and one low mellow bell, close-up.",
+    "A big old brass hotel desk bell struck once softly with a warm low ring and a thump, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "body": 0.4,
+   "db": -14
+  },
+  "sym_clam": {
+   "role": "win",
+   "s": 0.8,
+   "n": 6,
+   "t": [
+    "A big seashell creaking open and a pearl rolling out with a bright glassy chime, close-up.",
+    "A clam shell opening with a wet crack and a sparkly little chime, close-up.",
+    "A wooden jewel box lid flipping open with a soft creak and a bright tinkle, close-up.",
+    "A big seashell opening slowly with a creak, then a warm glassy chime that rings out for a moment, close-up.",
+    "An oyster shell cracked open with a full wet crunch and a soft warm music-box tinkle that sustains, close-up.",
+    "A wooden jewellery box opening with a warm creak and a sustained soft celesta chime, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3
+  },
+  "sym_chips": {
+   "role": "win",
+   "s": 0.8,
+   "n": 4,
+   "t": [
+    "A stack of poker chips knocked over and tumbling across felt: a quick bright clattering cascade, close-up.",
+    "Casino chips tossed into the air and landing in a pile: a short bright clatter, close-up.",
+    "A tall chip stack toppling over onto a wooden table: a quick rattly spill, close-up.",
+    "A stack of heavy poker chips toppled onto thick felt: a warm full clattering spill, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3
+  },
+  "sym_pistol": {
+   "role": "win",
+   "s": 1.0,
+   "n": 9,
+   "t": [
+    "A tiny toy cap gun firing once: one sharp small pop and a little puff, close-up.",
+    "A small cork popgun shot: one bright pop, close-up.",
+    "A tiny antique derringer cap firing: one snappy pop with a short ricochet ping, close-up.",
+    "A small antique pistol fired with a full warm muffled pop and a short smoky whoosh, close-up.",
+    "A cork shot out of a toy popgun with a full round pop and a short airy whoosh after it, close-up.",
+    "A tiny cannon firing a confetti puff: a round warm boom-pop with a short tail, close-up.",
+    "A comic cartoon pop-gun shot: a round full pop followed by a soft sustained whistling ricochet and a puff of air, one second, close-up.",
+    "A cork popping out of a big bottle with a full round pop and a fizzy foamy hiss that fades, close-up.",
+    "A small toy cannon going off: a warm round boom with a short rumbling tail, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.25
+  },
+  "sym_cash": {
+   "role": "win",
+   "s": 0.8,
+   "n": 6,
+   "t": [
+    "A fat wad of banknotes fanned out quickly with the thumb: a crisp papery flutter, close-up.",
+    "Paper money counted fast through a hand: a short crisp riffle of bills, close-up.",
+    "A rubber band snapped off a roll of banknotes and the bills fanned out: a crisp flutter, close-up.",
+    "A thick wad of banknotes fanned out with the thumb: a full warm papery flutter with body, close-up.",
+    "A bundle of paper money slapped into an open hand twice and fanned: a full papery whap and flutter, close-up.",
+    "Paper money counted through a hand, warm and close: a soft full riffle of bills, close-up."
+   ],
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.25
+  },
+  "octo_laugh": {
+   "role": "voice",
+   "s": 0.9,
+   "n": 3,
+   "t": [
+    "A sly cartoon gangster chuckle through a cigar: a short low heh-heh-heh, no words.",
+    "A cartoon villain's smug low snicker: a short nasal heh-heh, no words.",
+    "A cheeky cartoon card sharp laughs a short bubbly gurgling chuckle, no words."
+   ],
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "group": "voice"
+  },
+  "octo_gasp": {
+   "role": "voice",
+   "s": 0.7,
+   "n": 3,
+   "t": [
+    "A cartoon character gasps in delighted surprise: a short sharp ooh, no words.",
+    "A cartoon character's quick excited whoop of surprise, no words.",
+    "A cartoon character's short greedy gasp of delight, no words."
+   ],
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "group": "voice"
+  },
+  "octo_grumble": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 2,
+   "t": [
+    "A cartoon character grumbles in disappointment: a short low hmph, no words.",
+    "A cartoon character sighs with annoyance: a short low tsk and huff, no words."
+   ],
+   "p": 3,
+   "cool": 3,
+   "turbo": false,
+   "group": "voice"
+  },
+  "retrigger": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "t": [
+    "Two dice rattled hard in a leather cup and slammed down with a bright bell ding, close-up.",
+    "A rattle of dice and a bright brass bell ring twice, close-up.",
+    "Two dice rattled in a leather cup and slammed down on felt, then a warm brass bell rings twice, full, close-up."
+   ],
+   "p": 3,
+   "cap": 1,
+   "body": 0.4
+  },
+  "riverboat_horn": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "t": [
+    "A paddle steamer's deep steam whistle blowing once with a puff of steam, short and full.",
+    "An old riverboat steam horn sounding one cheerful long hoot over splashing paddle wheel water."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2,
+    0.6
+   ],
+   "body": 0.4
+  },
+  "bonus_enter": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "t": [
+    "A deck of cards fanned out fast with a whoosh, then a big brass and banjo fanfare sting with a cymbal crash: full, punchy.",
+    "A riverboat bell rings twice, then a big brassy ragtime fanfare hit with a cymbal crash: full, punchy."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.45
+   ]
+  },
+  "bonus_exit": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "t": [
+    "A deck of cards squared up with a tap and a short brass sting descending: full, punchy.",
+    "A steam whistle short hoot and a brass band closing chord: full, punchy."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2,
+    0.6
+   ],
+   "body": 0.4
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.0,
+   "n": 3,
+   "t": [
+    "A quick whoosh and a bright brass sting as a card flips into view: full, punchy.",
+    "A card flicked onto a table with a swish and a bright banjo-and-brass sting: full, punchy.",
+    "A card flipped onto a felt table with a full whoosh and a warm brass and banjo sting: full, punchy."
+   ],
+   "p": 3,
+   "cap": 1,
+   "body": 0.3,
+   "duck": [
+    1,
+    0.7
+   ],
+   "db": -14
+  },
+  "total_card": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "t": [
+    "A cash register ka-ching with a heavy drawer slam and a short brass sting: full, punchy.",
+    "A croupier rake sweeping a big pile of chips and a short triumphant brass sting: full, punchy."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "body": 0.5,
+   "db": -13
+  },
+  "bigwin_1": {
+   "role": "big",
+   "s": 3.0,
+   "n": 3,
+   "t": [
+    "A cash register ka-ching, a cascade of poker chips into a tray and a cheerful ragtime brass sting: full and bright.",
+    "A slot of coins pouring, a riverboat bell ringing and a quick brass band flourish: full and bright.",
+    "A cash register ka-ching, a warm cascade of chips into a wooden tray and a cheerful low brass sting: full and warm."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    3,
+    0.45
+   ]
+  },
+  "bigwin_2": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "t": [
+    "A cartoon ragtime big band with banjo, honky-tonk piano and brass playing a rising swinging fanfare over pouring coins and chips: full, bright, triumphant."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    4,
+    0.4
+   ],
+   "body": 1.0
+  },
+  "bigwin_3": {
+   "role": "big",
+   "s": 5.0,
+   "n": 1,
+   "t": [
+    "A huge riverboat steam whistle, a full brass band fanfare with timpani rolls and a waterfall of coins and chips: massive, bright, triumphant."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5,
+    0.35
+   ],
+   "body": 1.2
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 5.5,
+   "n": 1,
+   "t": [
+    "The biggest jackpot: a giant brass band with banjo and piano in a triumphant ragtime finale, a roaring cascade of gold coins and chips, bells ringing and a steam whistle: massive, bright."
+   ],
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5.5,
+    0.3
+   ],
+   "body": 1.4
+  },
+  "amb_river": {
+   "role": "ambience",
+   "s": 14,
+   "n": 1,
+   "t": [
+    "Inside the wooden saloon of an old paddle steamer: a soft steady low rumble of the steam engine and a slow gentle creak of wooden beams, warm and low, no water hiss."
+   ],
+   "p": 2,
+   "loop": true,
+   "db": -30
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Sly cartoon ragtime-swing instrumental in the gambling saloon of a paddle-wheel riverboat at sunset, an octopus card dealer cheating with a grin: honky-tonk upright piano, banjo, tuba bass line, brushed drums, a sneaky muted trumpet and a clarinet melody, finger snaps. Sneaky, humorous, relaxed groove. 104 BPM, 4/4, F major with bluesy notes. Steady energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 38000,
+   "bpm": 104,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Up-tempo cartoon ragtime-swing instrumental, cheeky and exciting, a riverboat casino at night when the octopus deals every ace: driving tuba and banjo, stride piano, punchy brass stabs, clarinet runs, swinging drums with ride cymbal, glockenspiel accents. Bold and playful. 132 BPM, 4/4, B flat major. Full energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop.",
+   "ms": 32000,
+   "bpm": 132,
+   "beats": 4,
+   "maxLoop": 29
+  }
+ }
+}

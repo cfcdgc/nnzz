@@ -1,0 +1,10 @@
+{
+ "track": "hidden",
+ "source": "derived",
+ "from": "music_bonus.mp3",
+ "bpm": 125.72,
+ "beats": 4,
+ "maxLoop": 24.5,
+ "made": "2026-12-02T03:30:00.000Z",
+ "note": "Unbottled (gizli): the raw bonus track re-pitched +2 semitones (x1.122462: 12 % faster, 112 -> 125.7 BPM), a little more top and bottom (ffmpeg asetrate + bass + highshelf). No generation, 0 credits."
+}

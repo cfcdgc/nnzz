@@ -1,0 +1,279 @@
+{
+  "checkedAt": "2026-12-02T02:48:11.329Z",
+  "fullVerification": true,
+  "engineSha256": "3aa2fec9a1608c91e82e5ae53b9a59442c7c7b54db7c146c3fbca582c36bf444",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 278351,
+      "engineSamples": 928,
+      "rtp": 96.22,
+      "hitPct": 48.114642,
+      "maxWin": 10000,
+      "maxWinOneIn": 2587224,
+      "layers": [
+        {
+          "key": "none",
+          "pct": 99.658375,
+          "want": 99.658375
+        },
+        {
+          "key": "garden",
+          "pct": 0.326187,
+          "want": 0.326187
+        },
+        {
+          "key": "glare",
+          "pct": 0.015062,
+          "want": 0.015063
+        },
+        {
+          "key": "unveiled",
+          "pct": 0.000374,
+          "want": 0.000375
+        }
+      ],
+      "bonuses": {
+        "garden": {
+          "meanWinX": 97.8523,
+          "oneIn": 306.57
+        },
+        "glare": {
+          "meanWinX": 287.0281,
+          "oneIn": 6638.88
+        },
+        "unveiled": {
+          "meanWinX": 1996.8426,
+          "oneIn": 266823.4
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "garden": 10000001,
+        "maxWin": 10004631,
+        "glare": 20000001,
+        "unveiled": 30000001
+      },
+      "errors": []
+    },
+    "hiss": {
+      "passed": true,
+      "books": 278438,
+      "engineSamples": 941,
+      "rtp": 96.22,
+      "hitPct": 48.027917,
+      "maxWin": 10000,
+      "maxWinOneIn": 368035,
+      "layers": [
+        {
+          "key": "none",
+          "pct": 98.041487,
+          "want": 98.041487
+        },
+        {
+          "key": "garden",
+          "pct": 1.788116,
+          "want": 1.788117
+        },
+        {
+          "key": "glare",
+          "pct": 0.162373,
+          "want": 0.162374
+        },
+        {
+          "key": "unveiled",
+          "pct": 0.008022,
+          "want": 0.008023
+        }
+      ],
+      "bonuses": {
+        "garden": {
+          "meanWinX": 96.706,
+          "oneIn": 55.92
+        },
+        "glare": {
+          "meanWinX": 287.7748,
+          "oneIn": 615.86
+        },
+        "unveiled": {
+          "meanWinX": 1987.4613,
+          "oneIn": 12464.89
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "garden": 10000001,
+        "maxWin": 10008486,
+        "glare": 20000001,
+        "unveiled": 30000001
+      },
+      "errors": []
+    },
+    "glance": {
+      "passed": true,
+      "books": 51367,
+      "engineSamples": 220,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 5389,
+      "layers": [
+        {
+          "key": "all",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 1845
+      },
+      "errors": []
+    },
+    "garden": {
+      "passed": true,
+      "books": 31390,
+      "engineSamples": 165,
+      "rtp": 96.219999,
+      "hitPct": 99.60464,
+      "maxWin": 10000,
+      "maxWinOneIn": 14684,
+      "layers": [
+        {
+          "key": "all",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "garden": {
+          "meanWinX": 96.0203,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "garden": 1,
+        "loss": 100,
+        "maxWin": 18635
+      },
+      "errors": []
+    },
+    "glare": {
+      "passed": true,
+      "books": 26540,
+      "engineSamples": 280,
+      "rtp": 96.22,
+      "hitPct": 99.887019,
+      "maxWin": 10000,
+      "maxWinOneIn": 1261,
+      "layers": [
+        {
+          "key": "all",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "glare": {
+          "meanWinX": 288.5292,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "glare": 1,
+        "loss": 2451,
+        "maxWin": 3476
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 77998,
+      "engineSamples": 511,
+      "rtp": 96.22,
+      "hitPct": 86.925795,
+      "maxWin": 10000,
+      "maxWinOneIn": 2791,
+      "layers": [
+        {
+          "key": "none",
+          "pct": 24.999999,
+          "want": 25
+        },
+        {
+          "key": "garden",
+          "pct": 33,
+          "want": 33
+        },
+        {
+          "key": "glare",
+          "pct": 34,
+          "want": 34
+        },
+        {
+          "key": "unveiled",
+          "pct": 8,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "garden": {
+          "meanWinX": 96.2455,
+          "oneIn": 3.03
+        },
+        "glare": {
+          "meanWinX": 286.047,
+          "oneIn": 2.94
+        },
+        "unveiled": {
+          "meanWinX": 1992.0814,
+          "oneIn": 12.49
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 4,
+        "garden": 10000001,
+        "maxWin": 10008060,
+        "glare": 20000001,
+        "unveiled": 30000001
+      },
+      "errors": [],
+      "outcomes": {
+        "none": {
+          "minX": 0,
+          "p10X": 0,
+          "medianX": 0,
+          "belowPricePct": 99.989883
+        },
+        "garden": {
+          "minX": 0,
+          "p10X": 11.2,
+          "medianX": 51.6,
+          "belowPricePct": 95.136602
+        },
+        "glare": {
+          "minX": 0,
+          "p10X": 34.45,
+          "medianX": 148.6,
+          "belowPricePct": 73.811043
+        },
+        "unveiled": {
+          "minX": 300,
+          "p10X": 960.35,
+          "medianX": 1782.7,
+          "belowPricePct": 0
+        }
+      }
+    }
+  },
+  "errors": [],
+  "passed": true
+}

@@ -1,0 +1,453 @@
+/* AsteraWorks UI kit v3 — the "Muhur" (Seal) skin for kits/ui-core. Paint only: the DOM, the layout and every word are the
+   core's (ui-core/SKIN-SOZLESMESI.md). The same in every AsteraWorks game; a game sets --ui-accent (+ --ui-accent-ink) and
+   nothing else. Shape language: chamfered (cut-corner) plates, a thin brass hairline, matte warm charcoal, cream paper,
+   sepia ink. No gradients, no blur, no glow, no system font, no emoji. Sizes are in --u (1/100 of the stage height).      */
+
+@font-face { font-family: "AW Archivo"; src: url(fonts/archivo-var-latin.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: block;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "AW Archivo"; src: url(fonts/archivo-var-latin-ext.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-style: normal; font-display: block;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---------- tokens ---------- */
+.ui-skin-aw {
+  --aw-ink: #070605; --aw-coal: #15120f; --aw-coal-2: #2b241b; --aw-coal-3: #0b0908;
+  --aw-cream: #f4e9cf; --aw-cream-2: #d9cba8; --aw-dim: #b7a988; --aw-brass: #cba45c; --aw-brass-hi: #e3c88c; --aw-brass-dim: #5f4e2f; --aw-ochre: #b85f2a; --aw-gold: #f4c44e;
+  --ui-ink: var(--aw-cream); --ui-ink-dim: var(--aw-dim); --ui-plate: var(--aw-coal); --ui-plate-2: var(--aw-coal-2); --ui-edge: var(--aw-ink);
+  --ui-scrim: rgba(7, 6, 5, .8); --ui-good: #9cc26a; --ui-warn: var(--aw-gold); --ui-bad: #e9604a;
+  --ui-font: "AW Archivo", sans-serif; --ui-font-display: "AW Archivo", sans-serif;
+  --ui-t: .12s; --ui-ease: cubic-bezier(.2, .9, .3, 1);
+  /* plate construction: ink contour, hard lip below, brass hairline, chamfer */
+  --aw-k: max(2px, calc(var(--u) * .4)); --aw-lip: max(2px, calc(var(--u) * .5)); --aw-h: max(1px, calc(var(--u) * .2));
+  --pl-k: var(--aw-k); --pl-lip: var(--aw-lip); --pl-h: var(--aw-h); --pl-c: calc(var(--u) * 1.5); --pl-fill: var(--aw-coal); --pl-hair: var(--aw-brass); --pl-ink: var(--aw-ink);
+  --aw-key: #3a2f22; --aw-key-hi: #4a3c2b; --aw-key-lip: max(2px, calc(var(--u) * .4)); --aw-band: #231c14;
+  font-weight: 500; font-stretch: 100%; font-synthesis: none; -webkit-font-smoothing: antialiased;
+}
+.ui-skin-aw.ui--mini { --aw-k: 1.5px; --aw-lip: 1.5px; --aw-h: 1px; --aw-key-lip: 1px; }
+.ui-skin-aw.ui--land:not(.ui--short) { --ui-bar-w: calc(var(--u) * 116); --ui-ico: calc(var(--u) * 4.1); }
+.ui-skin-aw.ui--land { --ui-buy-d: calc(var(--u) * 13.3); --ui-fs-value: max(11px, calc(var(--u) * 2.9)); --ui-ico-spin: calc(var(--u) * 10.2); --ui-pad: calc(var(--u) * 1.3);
+  --ui-panel-pad: calc(var(--u) * 3); --ui-title-h: calc(var(--u) * 15); --ui-fs-moment: calc(var(--u) * 10.5); }
+.ui-skin-aw.ui--port { --ui-title-h: calc(var(--u) * 15); --ui-panel-pad: max(8px, calc(var(--u) * 3.4)); --ui-ico-spin: calc(var(--ui-spin-d) * .64); }
+.ui-skin-aw.ui--mini { --ui-title-h: calc(var(--u) * 15); --ui-panel-pad: 6px; --ui-ico-spin: calc(var(--ui-spin-d) * .68); }
+
+/* ---------- the plate: ink contour + lip, brass hairline, flat fill; chamfered. Used through <i class="aw-pl"> in a deco ---------- */
+.ui-skin-aw [data-ui-deco] { z-index: -1; }
+.ui-skin-aw :is(button, .ui-panel, .ui-card, .ui-toggle, [data-ui="buy-item"], [data-ui="mystery-card"], [data-ui="intro-panel"], [data-ui="bar-fs"], [data-ui="bar-aux"], [data-ui="toast-text"]) { isolation: isolate; }
+.ui-skin-aw .aw-pl, .ui-skin-aw .aw-pl::before, .ui-skin-aw .aw-pl::after,
+.ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"]), .ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::before, .ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::after {
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.ui-skin-aw .aw-pl { position: absolute; inset: 0; background: var(--pl-ink); --c: var(--pl-c); }
+.ui-skin-aw .aw-pl::before, .ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::before { content: ""; position: absolute; inset: var(--pl-k) var(--pl-k) calc(var(--pl-k) + var(--pl-lip)) var(--pl-k);
+  background: var(--pl-hair); --c: calc(var(--pl-c) - var(--pl-k) * .59); }
+.ui-skin-aw .aw-pl::after, .ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::after { content: ""; position: absolute;
+  inset: calc(var(--pl-k) + var(--pl-h)) calc(var(--pl-k) + var(--pl-h)) calc(var(--pl-k) + var(--pl-lip) + var(--pl-h)) calc(var(--pl-k) + var(--pl-h));
+  background: var(--pl-fill); --c: calc(var(--pl-c) - (var(--pl-k) + var(--pl-h)) * .59); transition: background-color var(--ui-t); }
+/* elements whose content the core rewrites carry the plate themselves */
+.ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"]) { background: var(--pl-ink); --c: var(--pl-c); }
+.ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::before, .ui-skin-aw :is(.ui-toggle, [data-ui="toast-text"])::after { z-index: -1; }
+/* press ring: appears small at press, lets go outwards on release (no animation at load) */
+.ui-skin-aw .aw-ring { position: absolute; inset: 0; border: max(2px, calc(var(--u) * .35)) solid var(--aw-ring, var(--aw-ink)); opacity: 0; transition: transform .26s ease-out, opacity .26s ease-out; }
+.ui-skin-aw button:active:not(:disabled) .aw-ring { opacity: .9; transform: scale(.88); transition: none; }
+
+/* ---------- text ---------- */
+.ui-skin-aw .ui-label { color: var(--aw-brass-hi); font-weight: 700; font-stretch: 82%; letter-spacing: .09em; text-transform: uppercase; }
+.ui-skin-aw .ui-value { color: var(--aw-cream); font-weight: 800; font-feature-settings: "tnum" 1; letter-spacing: .005em; }
+.ui-skin-aw b { font-weight: 800; }
+.ui-skin-aw.ui--mini .ui-label { letter-spacing: .03em; font-stretch: 75%; }
+.ui-skin-aw.ui--port .ui-label, .ui-skin-aw.ui--short .ui-label { letter-spacing: .06em; font-stretch: 78%; }
+.ui-skin-aw.ui--port [data-ui="bar"] .ui-value { font-stretch: 80%; letter-spacing: 0; }
+.ui-skin-aw.ui--port [data-ui="bar-bet-value"] { font-stretch: 68%; }
+.ui-skin-aw.ui--mini [data-ui="bar"] .ui-value { font-stretch: 66%; letter-spacing: 0; }
+.ui-skin-aw .ui-value.is-bump { animation: aw-bump .3s var(--ui-ease); }
+/* a bar amount wider than its field (1,000,000,000.375 GC: every decimal shows since 26 Nov) first narrows its letters (core class is-tight),
+   then shrinks: 13 px at 1280x720 instead of 11 */
+.ui-skin-aw [data-ui="bar"] .ui-value.is-tight { font-stretch: 72%; letter-spacing: 0; }
+.ui-skin-aw.ui--port [data-ui="bar"] .ui-value.is-tight { font-stretch: 68%; }
+.ui-skin-aw.ui--mini [data-ui="bar"] .ui-value.is-tight { font-stretch: 62%; }
+@keyframes aw-bump { 0% { color: #fff; transform: translateY(-2px); } 100% { transform: none; } }
+
+/* ---------- bar: one long chamfered plate, the accent shield on the left, the cream spin disc riding the plate ---------- */
+.ui-skin-aw [data-ui="bar"] > [data-ui-deco] > .aw-pl { --pl-c: calc(var(--u) * 1.6); inset: auto; display: none; }
+.ui-skin-aw [data-ui="bar"] > [data-ui-deco] > .aw-b1 { display: block; left: calc(var(--ui-buy-d) + var(--ui-gap) - var(--pl-k)); right: calc(var(--pl-k) * -1);
+  top: calc((var(--ui-row-h) - var(--ui-bar-h)) / 2 - var(--pl-k)); height: calc(var(--ui-bar-h) + 2 * var(--pl-k) + var(--pl-lip)); }
+.ui-skin-aw.ui--mini [data-ui="bar"] > [data-ui-deco] > .aw-pl { --pl-c: 4px; }
+.ui-skin-aw.ui--port [data-ui="bar"] > [data-ui-deco] > .aw-pl { --pl-c: max(5px, calc(var(--u) * 2)); }
+.ui-skin-aw.ui--port [data-ui="bar"] > [data-ui-deco] > .aw-b1 { left: calc(var(--pl-k) * -1); top: calc(var(--pl-k) * -1); }
+.ui-skin-aw.ui--port [data-ui="bar"] > [data-ui-deco] > .aw-b2 { display: block; left: calc(var(--ui-buy-d) + var(--ui-gap-s) - var(--pl-k)); right: calc(var(--ui-col-w) + var(--ui-gap-s) + var(--ui-spin-d) * .5);
+  top: calc(var(--ui-bar-h) + var(--ui-gap-s) + (var(--ui-row-h) - var(--ui-bar-h)) / 2 - var(--pl-k)); height: calc(var(--ui-bar-h) + 2 * var(--pl-k) + var(--pl-lip)); }
+.ui-skin-aw.ui--port.is-replay [data-ui="bar"] > [data-ui-deco] > .aw-b2 { display: none; }
+/* replay: only menu, sound and the win stay, so the plate ends after the money part */
+.ui-skin-aw.ui--land:not(.ui--short).is-replay [data-ui="bar"] > [data-ui-deco] > .aw-b1 { right: calc(var(--ui-spin-d) + var(--ui-col-w) + var(--ui-gap-s) * 2.5
+  + (100% - var(--ui-buy-d) - var(--ui-gap) - var(--ui-spin-d) - var(--ui-col-w) - var(--ui-gap-s) * 3) / 2.9); }
+.ui-skin-aw.ui--port [data-ui="bar-aux"] { --pl-c: max(5px, calc(var(--u) * 2)); }
+.ui-skin-aw:not(.ui--port) [data-ui="bar-aux"] > [data-ui-deco], .ui-skin-aw.is-replay [data-ui="bar-aux"] > [data-ui-deco] { display: none; }
+
+/* the accent shield (BUY BONUS; in a bonus the free-spin counter) */
+.ui-skin-aw [data-ui="bar-buy"], .ui-skin-aw [data-ui="bar-fs"] { color: var(--ui-accent-ink); padding: calc(var(--ui-buy-d) * .1) calc(var(--ui-buy-d) * .09) calc(var(--ui-buy-d) * .31); }
+.ui-skin-aw .aw-sh, .ui-skin-aw .aw-sh::before, .ui-skin-aw .aw-sh > i { position: absolute; clip-path: polygon(15% 0, 85% 0, 100% 15%, 100% 61%, 50% 100%, 0 61%, 0 15%); }
+.ui-skin-aw .aw-sh { inset: 0; background: var(--aw-ink); }
+.ui-skin-aw .aw-sh::before { content: ""; inset: var(--aw-k) var(--aw-k) calc(var(--aw-k) + var(--aw-lip)) var(--aw-k); background: var(--ui-accent); }
+.ui-skin-aw .aw-sh > i:nth-child(1) { inset: calc(var(--aw-k) + var(--u) * .55) calc(var(--aw-k) + var(--u) * .55) calc(var(--aw-k) + var(--aw-lip) + var(--u) * .75); background: rgba(7, 6, 5, .34); }
+.ui-skin-aw .aw-sh > i:nth-child(2) { inset: calc(var(--aw-k) + var(--u) * .55 + var(--aw-h)) calc(var(--aw-k) + var(--u) * .55 + var(--aw-h)) calc(var(--aw-k) + var(--aw-lip) + var(--u) * .75 + var(--aw-h) * 1.3); background: var(--ui-accent); }
+.ui-skin-aw .aw-sh::after { content: ""; position: absolute; inset: var(--aw-k) var(--aw-k) auto var(--aw-k); height: 30%; background: rgba(255, 255, 255, .14); clip-path: polygon(15% 0, 85% 0, 100% 46%, 100% 100%, 0 100%, 0 46%); }
+.ui-skin-aw .aw-sh-star { position: absolute; left: 50%; bottom: 13%; width: 18%; height: 18%; margin-left: -9%; fill: var(--ui-accent-ink); }
+.ui-skin-aw [data-ui="bar-buy-label"] { font-weight: 900; font-stretch: 88%; letter-spacing: .03em; line-height: 1; text-transform: uppercase; font-size: calc(var(--ui-buy-d) * .2); }
+.ui-skin-aw [data-ui="bar-buy-state"] { font-weight: 900; font-stretch: 88%; letter-spacing: .08em; background: var(--ui-accent-ink); color: var(--ui-accent); padding: .12em .5em .08em; }
+.ui-skin-aw.is-feature [data-ui="bar-buy"] { padding-bottom: calc(var(--ui-buy-d) * .2); }
+.ui-skin-aw.is-feature [data-ui="bar-buy"] .aw-sh-star, .ui-skin-aw [data-ui="bar-fs"] .aw-sh-star { display: none; }
+.ui-skin-aw.is-feature [data-ui="bar-buy"] .aw-sh > i:nth-child(1) { background: var(--ui-accent-ink); }
+.ui-skin-aw [data-ui="bar-fs"] { padding: calc(var(--ui-buy-d) * .12) calc(var(--ui-buy-d) * .09) calc(var(--ui-buy-d) * .24); }
+.ui-skin-aw [data-ui="bar-fs-label"] { color: var(--ui-accent-ink); font-weight: 800; }
+.ui-skin-aw [data-ui="bar-fs-value"] { font-weight: 900; font-stretch: 100%; font-feature-settings: "tnum" 1; line-height: 1.14; }
+.ui-skin-aw [data-ui="bar-buy"] { transition: transform .06s; }
+.ui-skin-aw [data-ui="bar-buy"]:hover:not(:disabled) .aw-sh::after { background: rgba(255, 255, 255, .26); }
+.ui-skin-aw [data-ui="bar-buy"]:active:not(:disabled) { transform: translateY(2px); }
+.ui-skin-aw [data-ui="bar-buy"]:active:not(:disabled) .aw-sh::after { background: rgba(7, 6, 5, .18); }
+.ui-skin-aw [data-ui="bar-buy"]:disabled { opacity: .62; }
+.ui-skin-aw.ui--mini [data-ui="bar-buy"], .ui-skin-aw.ui--mini [data-ui="bar-fs"] { padding: 4px 3px calc(var(--ui-buy-d) * .26); }
+.ui-skin-aw.ui--mini .aw-sh-star, .ui-skin-aw.ui--mini .aw-sh > i { display: none; }
+.ui-skin-aw.ui--mini [data-ui="bar-buy-label"] { font-stretch: 62%; font-weight: 800; letter-spacing: 0; }
+.ui-skin-aw.ui--mini [data-ui="bar-buy"], .ui-skin-aw.ui--mini [data-ui="bar-fs"] { padding-left: 2px; padding-right: 2px; }
+.ui-skin-aw.ui--port [data-ui="bar-buy"], .ui-skin-aw.ui--port [data-ui="bar-fs"] { padding: calc(var(--ui-buy-d) * .09) calc(var(--ui-buy-d) * .06) calc(var(--ui-buy-d) * .27); }
+.ui-skin-aw.ui--port [data-ui="bar-buy-label"] { font-stretch: 78%; letter-spacing: .01em; }
+.ui-skin-aw.ui--port [data-ui="bar-fs"], .ui-skin-aw.ui--mini [data-ui="bar-fs"] { padding-bottom: calc(var(--ui-buy-d) * .2); }
+.ui-skin-aw.ui--port [data-ui="bar-fs-value"], .ui-skin-aw.ui--mini [data-ui="bar-fs-value"] { font-size: calc(var(--ui-buy-d) * .36); line-height: 1.1; }
+
+/* inside the plate */
+.ui-skin-aw [data-ui="bar"] .ui-col > button { color: var(--aw-cream); transition: color var(--ui-t), transform .06s; }
+.ui-skin-aw [data-ui="bar"] .ui-col > button:hover:not(:disabled) { color: #fff; }
+.ui-skin-aw [data-ui="bar"] .ui-col > button:active:not(:disabled) { transform: translateY(2px); }
+.ui-skin-aw [data-ui="bar"] button:disabled { opacity: .42; }
+.ui-skin-aw [data-ui="bar-money"]::before, .ui-skin-aw [data-ui="bar-plate-b"]::before { content: ""; position: absolute; left: calc(var(--ui-gap-s) * -.5); top: 26%; bottom: 26%; width: var(--aw-h); background: var(--aw-brass-dim); }
+.ui-skin-aw.ui--port [data-ui="bar-plate-b"]::before, .ui-skin-aw.ui--port [data-ui="bar-money"]::before { display: none; }
+.ui-skin-aw.ui--land:not(.ui--short) [data-ui="bar-balance"] { padding-left: calc(var(--u) * .7); }
+.ui-skin-aw [data-ui="bar-win-value"], .ui-skin-aw [data-ui="bar-total-value"] { color: var(--aw-gold); }
+.ui-skin-aw:not(.has-win) [data-ui="bar-win-label"] { color: #97845c; }
+/* BET is a plain field behind the same thin divider as BALANCE | WIN (no inner frame: the bar reads as shield, plate, spin, helpers) */
+.ui-skin-aw [data-ui="bar-bet"] { padding: 0 0 0 calc(var(--u) * .7); }
+.ui-skin-aw [data-ui="bar-bet"] .ui-value { transition: color var(--ui-t); }
+.ui-skin-aw [data-ui="bar-bet"]:hover:not(:disabled) .ui-value { color: #fff; }
+.ui-skin-aw [data-ui="bar-bet"]:disabled { opacity: 1 !important; }
+.ui-skin-aw.ui--mini [data-ui="bar-bet"] { padding: 0 2px; }
+.ui-skin-aw.ui--port [data-ui="bar-bet"], .ui-skin-aw.ui--short [data-ui="bar-bet"] { padding: 0; }
+/* menu and sound: heavy icons, 30 px and more on screen */
+.ui-skin-aw.ui--land:not(.ui--short) [data-ui="bar-sys"] { --ui-ico: calc(var(--u) * 4.8); }
+.ui-skin-aw.ui--short [data-ui="bar-sys"] { --ui-ico: max(24px, calc(var(--u) * 5.6)); }
+.ui-skin-aw.ui--port [data-ui="bar-sys"] { --ui-ico: max(24px, calc(var(--u) * 7.4)); }
+/* menu and sound side by side on the wide bar: the core's layout variant "yan" (skin.js duzen: 'yan'); this skin moves no core box */
+/* bet steps: two raised keys (34 px and more on the wide bar), a heavy cream sign; pressed = cream key, locked = sunk key */
+.ui-skin-aw :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]) > [data-ui-icon] { width: calc(var(--u) * 5.3); height: calc(var(--u) * 4.8); padding: calc(var(--u) * .72) 0 calc(var(--u) * .72 + var(--aw-key-lip));
+  background: var(--aw-key); box-shadow: inset 0 calc(var(--aw-key-lip) * -1) 0 #1e1811; --c: calc(var(--u) * .9);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); transition: background-color var(--ui-t); }
+.ui-skin-aw.ui--land:not(.ui--short) [data-ui="bar-steps"] > .ui-up { padding-bottom: calc(var(--u) * .25); }
+.ui-skin-aw.ui--land:not(.ui--short) [data-ui="bar-steps"] > .ui-dn { padding-top: calc(var(--u) * .25); }
+.ui-skin-aw :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]):hover:not(:disabled) > [data-ui-icon] { background: var(--aw-key-hi); }
+.ui-skin-aw :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]):active:not(:disabled) > [data-ui-icon] { background: var(--aw-cream); color: var(--aw-ink); box-shadow: none; }
+.ui-skin-aw [data-ui="bar"] :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]):disabled { opacity: 1; }
+.ui-skin-aw :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]):disabled > [data-ui-icon] { background: var(--aw-coal-3); box-shadow: none; color: #6d5e44; }
+.ui-skin-aw.ui--short :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]) > [data-ui-icon] { width: 36px; height: 34px; padding: 6px 0 8px; --c: 5px; }
+.ui-skin-aw.ui--port :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]) > [data-ui-icon] { width: max(30px, calc(var(--u) * 8.6)); height: max(18px, calc(var(--u) * 5.8)); padding: max(2px, calc(var(--u) * .6)) 0 max(4px, calc(var(--u) * .6 + 2px)); --c: max(3px, calc(var(--u) * 1)); }
+.ui-skin-aw.ui--mini :is([data-ui="bar-bet-plus"], [data-ui="bar-bet-minus"]) > [data-ui-icon] { width: 20px; height: 15px; padding: 2px 0 3px; --c: 3px; }
+/* the helpers (autoplay, turbo, skip): round seal badges, 36 px at 720 (3-star bars: round 34-40 px badges). Cream face = an
+   action (the spin disc's rule), ink ring and a hard ink lip; the icon is ink. On (autoplay running, turbo 1/2): the face turns
+   ink and the icon and ring gold. The badge is decoration behind the icon; the button keeps its 44 px touch box */
+.ui-skin-aw [data-ui="bar-aux"] { --aw-bd: clamp(26px, calc(var(--u) * 5), 40px); }
+.ui-skin-aw.ui--port [data-ui="bar-aux"] { --aw-bd: clamp(30px, calc(var(--u) * 9.4), 38px); }
+.ui-skin-aw.ui--mini [data-ui="bar-aux"] { --aw-bd: clamp(17px, calc(var(--ui-col-w) - 3px), 26px); }
+.ui-skin-aw [data-ui="bar"] [data-ui="bar-aux"] > button { color: var(--aw-ink); isolation: isolate; --ui-ico: calc(var(--aw-bd) * .6); }
+.ui-skin-aw [data-ui="bar"] [data-ui="bar-aux"] > button:hover:not(:disabled) { color: var(--aw-ink); }
+.ui-skin-aw [data-ui="bar-aux"] > button > [data-ui-deco] { z-index: -1; }
+.ui-skin-aw .aw-bd { position: absolute; left: 50%; top: 50%; width: var(--aw-bd); height: var(--aw-bd); margin: calc(var(--aw-bd) / -2) 0 0 calc(var(--aw-bd) / -2); box-sizing: border-box;
+  border-radius: 50%; background: var(--aw-cream); border: max(2px, calc(var(--aw-bd) * .07)) solid var(--aw-ink); box-shadow: 0 max(2px, calc(var(--aw-bd) * .07)) 0 var(--aw-ink); transition: background-color var(--ui-t), border-color var(--ui-t); }
+/* wide bar and portrait: the two badges stand one above the other around the column's middle, a small gap apart (the core puts
+   the upper icon at the bottom of its half and the lower at the top; the padding moves both icons to their badge's centre) */
+.ui-skin-aw:is(.ui--land:not(.ui--short), .ui--port) [data-ui="bar-aux"] { --aw-bd-g: max(3px, calc(var(--u) * .6)); }
+.ui-skin-aw:is(.ui--land:not(.ui--short), .ui--port) [data-ui="bar"] [data-ui="bar-aux"] > .ui-up { padding: 0 0 calc((var(--aw-bd-g) + var(--aw-bd) - var(--ui-ico)) / 2); }
+.ui-skin-aw:is(.ui--land:not(.ui--short), .ui--port) [data-ui="bar"] [data-ui="bar-aux"] > .ui-dn { padding: calc((var(--aw-bd-g) + var(--aw-bd) - var(--ui-ico)) / 2) 0 0; }
+.ui-skin-aw:is(.ui--land:not(.ui--short), .ui--port) [data-ui="bar-aux"] > .ui-up .aw-bd { top: auto; bottom: calc(var(--aw-bd-g) / 2); margin-top: 0; }
+.ui-skin-aw:is(.ui--land:not(.ui--short), .ui--port) [data-ui="bar-aux"] > .ui-dn .aw-bd { top: calc(var(--aw-bd-g) / 2); margin-top: 0; }
+.ui-skin-aw [data-ui="bar-aux"] > button:hover:not(:disabled) .aw-bd { background: #fff7e2; }
+.ui-skin-aw [data-ui="bar-aux"] > button:active:not(:disabled) .aw-bd { background: var(--aw-cream-2); box-shadow: none; }
+.ui-skin-aw [data-ui="bar"] [data-ui="bar-aux"] > button.is-on, .ui-skin-aw.is-turbo1 [data-ui="bar"] [data-ui="bar-turbo"], .ui-skin-aw.is-turbo2 [data-ui="bar"] [data-ui="bar-turbo"] { color: var(--aw-gold); }
+.ui-skin-aw [data-ui="bar-aux"] > button.is-on .aw-bd, .ui-skin-aw.is-turbo1 [data-ui="bar-turbo"] .aw-bd, .ui-skin-aw.is-turbo2 [data-ui="bar-turbo"] .aw-bd { background: var(--aw-coal-3); border-color: var(--aw-gold); }
+.ui-skin-aw.ui--mini [data-ui="bar"] [data-ui="bar-sys"], .ui-skin-aw.ui--mini [data-ui="bar"] [data-ui="bar-steps"] { --ui-ico: 13px; }
+.ui-skin-aw.ui--mini [data-ui="bar"] [data-ui="bar-sys"] { --ui-ico: 15px; }
+
+/* spin: a plain cream paper disc in an ink ring; one heavy turning arrow around the star is the studio's sign. v3.2: the mark's
+   ring is ~68 % of the disc (the icon box 81 % of it; 3-star bars ~70 %); the notched seal ring is gone (at 1280 it read as fine
+   detail and crowded the bigger arrow). The stop square and the autoplay count keep the old box */
+.ui-skin-aw [data-ui="bar-spin"] { color: var(--aw-ink); padding-bottom: calc(var(--ui-spin-d) * .045); }
+.ui-skin-aw [data-ui="bar-spin"] > [data-ui-icon] { transition: transform .06s; }
+.ui-skin-aw .aw-sp { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ui-skin-aw .aw-sp-ink { fill: var(--aw-ink); }
+.ui-skin-aw .aw-sp-face { fill: var(--aw-cream); transition: fill var(--ui-t); }
+.ui-skin-aw .aw-sp-rim { fill: none; stroke: var(--aw-cream-2); stroke-width: 3; }
+.ui-skin-aw [data-ui="bar-spin"] > [data-ui-icon="spin"] { --ui-ico: calc(var(--ui-spin-d) * .81); }
+.ui-skin-aw .aw-sp-g { transition: transform .06s; }
+.ui-skin-aw [data-ui="bar-spin"] > [data-ui-deco] > .aw-ring { border-radius: 50%; }
+.ui-skin-aw [data-ui="bar-spin"]:hover:not(:disabled) .aw-sp-face { fill: #fff7e2; }
+.ui-skin-aw [data-ui="bar-spin"]:active:not(:disabled) .aw-sp-g { transform: translateY(2.2px); }
+.ui-skin-aw [data-ui="bar-spin"]:active:not(:disabled) > [data-ui-icon] { transform: translateY(2px); }
+.ui-skin-aw [data-ui="bar-spin"]:active:not(:disabled) .aw-sp-face { fill: var(--aw-cream-2); }
+.ui-skin-aw [data-ui="bar"] [data-ui="bar-spin"]:disabled { opacity: 1; }
+.ui-skin-aw [data-ui="bar-spin"]:disabled .aw-sp-face { fill: #988f7b; }
+.ui-skin-aw [data-ui="bar-spin"]:disabled .aw-sp-rim { stroke: #857c6a; }
+.ui-skin-aw.is-auto [data-ui="bar-spin"] > [data-ui-icon] { transform: translateY(-14%) scale(.74); }
+.ui-skin-aw [data-ui="bar-spin-count"] { color: var(--aw-ink); font-weight: 900; font-feature-settings: "tnum" 1; bottom: 17%; font-size: max(var(--ui-fs-min), calc(var(--ui-spin-d) * .15)); }
+@keyframes aw-rot { to { transform: rotate(360deg); } }
+
+/* ---------- toast, jurisdiction strip ---------- */
+.ui-skin-aw [data-ui="toast-text"] { --pl-c: calc(var(--u) * 1.2); --pl-fill: var(--aw-coal); --pl-hair: var(--aw-brass); color: var(--aw-cream); font-weight: 600; padding: .65em 1.3em calc(.65em + var(--pl-lip)); }
+.ui-skin-aw [data-ui="toast-text"][data-kind="warn"] { --pl-hair: var(--aw-gold); }
+.ui-skin-aw [data-ui="jur"] { color: var(--aw-cream); font-weight: 700; font-feature-settings: "tnum" 1; background: var(--aw-coal); padding: 3px 7px; }
+
+/* ---------- sheets: scrim, panel, head, buttons ---------- */
+.ui-skin-aw .ui-sheet { background: var(--ui-scrim); }
+.ui-skin-aw .ui-panel, .ui-skin-aw .ui-card { color: var(--aw-cream); --pl-k: var(--aw-k); --pl-lip: var(--aw-lip); --pl-h: var(--aw-h); --pl-c: calc(var(--u) * 3.3); --pl-fill: var(--aw-coal); --pl-hair: var(--aw-brass);
+  padding-bottom: calc(var(--ui-panel-pad) + var(--aw-lip)); }
+.ui-skin-aw.ui--port .ui-panel, .ui-skin-aw.ui--port .ui-card { --pl-c: max(10px, calc(var(--u) * 3.6)); }
+.ui-skin-aw.ui--mini .ui-panel, .ui-skin-aw.ui--mini .ui-card { --pl-c: 7px; }
+.ui-skin-aw .ui-sheet.is-open > .ui-panel { animation: aw-drop .16s var(--ui-ease); }
+.ui-skin-aw .ui-sheet.is-open { animation: aw-fade .14s linear; }
+@keyframes aw-drop { 0% { transform: translateY(-14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes aw-fade { 0% { opacity: 0; } 100% { opacity: 1; } }
+/* the title band: a slightly lighter strip from the top of the card to under the title, closed by a double brass hairline;
+   its top corners follow the card's chamfer. Cards without a head row (replay, error) band their title; the confirmation
+   sets the feature name on a chamfered name plate under its emblem (the name is a fitted text box, so the plate stays inside it) */
+.ui-skin-aw .ui-head { padding-bottom: calc(var(--ui-panel-gap) * .6); }
+.ui-skin-aw :is([data-ui="replay-title"], [data-ui="error-title"]) { padding-bottom: .36em; }
+.ui-skin-aw [data-ui="confirm-name"] { padding: .26em 0 .3em; }
+.ui-skin-aw.ui--mini :is([data-ui="replay-title"], [data-ui="error-title"]) { padding-bottom: 3px; }
+.ui-skin-aw.ui--mini [data-ui="confirm-name"] { padding: 2px 0 3px; }
+.ui-skin-aw :is(.ui-head, [data-ui="replay-title"], [data-ui="error-title"])::before { content: ""; position: absolute; z-index: -1;
+  left: calc(var(--aw-k) + var(--aw-h) - var(--ui-panel-pad)); right: calc(var(--aw-k) + var(--aw-h) - var(--ui-panel-pad)); top: calc(var(--aw-k) + var(--aw-h) - var(--ui-panel-pad)); bottom: 0;
+  background: var(--aw-band); box-shadow: inset 0 calc(var(--aw-h) * -1) 0 var(--aw-brass), inset 0 calc(var(--aw-h) * -3) 0 var(--aw-band), inset 0 calc(var(--aw-h) * -4) 0 var(--aw-brass-dim);
+  --c: calc(var(--pl-c) - (var(--aw-k) + var(--aw-h)) * .59); clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%, 0 var(--c)); }
+.ui-skin-aw [data-ui="confirm-name"]::before, .ui-skin-aw [data-ui="confirm-name"]::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--aw-brass); --c: .4em;
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.ui-skin-aw [data-ui="confirm-name"]::after { inset: var(--aw-h); background: var(--aw-band); --c: calc(.4em - var(--aw-h) * .59); }
+.ui-skin-aw [data-ui="error-title"]::before { box-shadow: inset 0 calc(var(--aw-h) * -1) 0 var(--ui-bad); }
+.ui-skin-aw .ui-title { font-weight: 900; font-stretch: 110%; text-transform: uppercase; letter-spacing: .02em; color: var(--aw-cream); }
+.ui-skin-aw .ui-head > .ui-title::before { content: ""; display: inline-block; width: .62em; height: .62em; margin-right: .42em; vertical-align: .02em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 15 9 24 12 15 15 12 24 9 15 0 12 9 9Z' fill='%23cba45c'/%3E%3C/svg%3E") center / contain no-repeat; }
+.ui-skin-aw .ui-small { color: var(--aw-dim); }
+/* keys: close, steppers, grid choices, segments, tabs */
+.ui-skin-aw :is(.ui-x, .ui-stepper > button, .ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]) { --pl-k: 0px; --pl-lip: 0px; --pl-h: var(--aw-h); --pl-c: calc(var(--u) * .9); --pl-fill: var(--aw-coal-2); --pl-hair: var(--aw-brass-dim);
+  color: var(--aw-cream); font-weight: 800; font-stretch: 92%; font-feature-settings: "tnum" 1; transition: transform .06s, color var(--ui-t); }
+.ui-skin-aw.ui--port :is(.ui-x, .ui-stepper > button, .ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]) { --pl-c: max(4px, calc(var(--u) * 1.5)); }
+.ui-skin-aw.ui--mini :is(.ui-x, .ui-stepper > button, .ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]) { --pl-c: 3px; }
+.ui-skin-aw :is(.ui-x, .ui-stepper > button, .ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]):hover:not(:disabled) { --pl-fill: #3b3125; --pl-hair: var(--aw-brass); }
+.ui-skin-aw :is(.ui-x, .ui-stepper > button, .ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]):active:not(:disabled) { transform: translateY(2px); }
+.ui-skin-aw :is(.ui-grid > button, .ui-seg > button, [data-ui="rules-tab"]).is-on { --pl-fill: var(--aw-cream); --pl-hair: var(--aw-cream); color: var(--aw-ink); }
+.ui-skin-aw [data-ui="rules-tab"] { text-transform: uppercase; letter-spacing: .05em; font-stretch: 84%; }
+.ui-skin-aw button:disabled { opacity: .45; }
+.ui-skin-aw button:focus-visible, .ui-skin-aw input:focus-visible, .ui-skin-aw [data-ui="rules-body"]:focus-visible { outline: 2px solid var(--aw-cream); outline-offset: 2px; }
+/* buttons: secondary = raised charcoal, primary = cream paper with ink lettering (the same family as the spin disc) */
+.ui-skin-aw .ui-btn, .ui-skin-aw [data-ui="intro-continue"] { --pl-k: var(--aw-k); --pl-lip: var(--aw-lip); --pl-h: var(--aw-h); --pl-c: calc(var(--u) * 1.1); --pl-fill: var(--aw-coal-2); --pl-hair: var(--aw-brass-dim);
+  color: var(--aw-cream); font-weight: 900; font-stretch: 96%; letter-spacing: .06em; text-transform: uppercase; padding-bottom: var(--aw-lip); transition: transform .06s; }
+.ui-skin-aw.ui--port :is(.ui-btn, [data-ui="intro-continue"]) { --pl-c: max(5px, calc(var(--u) * 1.8)); }
+.ui-skin-aw.ui--mini :is(.ui-btn, [data-ui="intro-continue"]) { --pl-c: 3px; letter-spacing: .02em; padding-bottom: 1px; }
+.ui-skin-aw :is([data-ui="confirm-ok"], [data-ui="replay-start"], [data-ui="auto-start"], [data-ui="bonusintro-go"], [data-ui="bonustotal-go"], [data-ui="mystery-go"], [data-ui="error-action"], [data-ui="buy-item-action"], [data-ui="intro-continue"]) {
+  --pl-ink: var(--aw-brass); --pl-k: var(--aw-h); --pl-hair: var(--aw-ink); --pl-h: max(1.5px, calc(var(--u) * .36)); --pl-lip: max(1.5px, calc(var(--u) * .34)); --pl-fill: var(--aw-cream); color: var(--aw-ink); }
+.ui-skin-aw :is([data-ui="confirm-cancel"], [data-ui="settings-rules"]) { --aw-ring: var(--aw-cream); }
+.ui-skin-aw .ui-btn:hover:not(:disabled) { --pl-fill: #3b3125; }
+.ui-skin-aw :is([data-ui="confirm-ok"], [data-ui="replay-start"], [data-ui="auto-start"], [data-ui="bonusintro-go"], [data-ui="bonustotal-go"], [data-ui="mystery-go"], [data-ui="error-action"], [data-ui="buy-item-action"], [data-ui="intro-continue"]):hover:not(:disabled) { --pl-fill: #fff7e2; }
+.ui-skin-aw :is(.ui-btn, [data-ui="intro-continue"]):active:not(:disabled) { transform: translateY(2px); --pl-hair: var(--aw-brass); }
+.ui-skin-aw :is([data-ui="confirm-ok"], [data-ui="replay-start"], [data-ui="auto-start"], [data-ui="bonusintro-go"], [data-ui="bonustotal-go"], [data-ui="mystery-go"], [data-ui="error-action"], [data-ui="buy-item-action"], [data-ui="intro-continue"]):active:not(:disabled) { --pl-hair: var(--aw-ink); --pl-fill: var(--aw-cream-2); }
+.ui-skin-aw [data-ui="buy-item-action"] { font-stretch: 80%; letter-spacing: .04em; }
+.ui-skin-aw.ui--port [data-ui="buy-item-action"], .ui-skin-aw.ui--mini [data-ui="buy-item-action"] { font-stretch: 68%; letter-spacing: 0; font-weight: 800; }
+.ui-skin-aw [data-ui="buy-item"].is-on [data-ui="buy-item-action"] { --pl-ink: var(--aw-ink); --pl-k: var(--aw-k); --pl-h: var(--aw-h); --pl-lip: var(--aw-lip); --pl-fill: var(--aw-coal-2); --pl-hair: var(--aw-brass); color: var(--aw-cream); }
+/* toggle (rewritten by the core, so it paints itself) */
+.ui-skin-aw .ui-toggle { --pl-k: 0px; --pl-lip: 0px; --pl-h: var(--aw-h); --pl-c: calc(var(--u) * .9); --pl-fill: var(--aw-coal-3); --pl-hair: var(--aw-brass-dim); color: var(--aw-dim); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; }
+.ui-skin-aw .ui-toggle.is-on { --pl-fill: var(--aw-cream); --pl-hair: var(--aw-cream); color: var(--aw-ink); }
+.ui-skin-aw.ui--port .ui-toggle { --pl-c: max(4px, calc(var(--u) * 1.5)); }
+.ui-skin-aw.ui--mini .ui-toggle { --pl-c: 3px; }
+/* range */
+.ui-skin-aw input[type="range"] { -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; --th: max(14px, calc(var(--ui-btn-h) * .5)); }
+.ui-skin-aw input[type="range"]::-webkit-slider-runnable-track { height: max(4px, calc(var(--u) * .7)); background: var(--aw-brass-dim); }
+.ui-skin-aw input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: calc(var(--th) * .8); height: var(--th); margin-top: calc((max(4px, calc(var(--u) * .7)) - var(--th)) / 2); background: var(--aw-cream); border: 0;
+  clip-path: polygon(28% 0, 72% 0, 100% 22%, 100% 78%, 72% 100%, 28% 100%, 0 78%, 0 22%); }
+.ui-skin-aw input[type="range"]::-moz-range-track { height: max(4px, calc(var(--u) * .7)); background: var(--aw-brass-dim); }
+.ui-skin-aw input[type="range"]::-moz-range-progress { height: max(4px, calc(var(--u) * .7)); background: var(--aw-brass); }
+.ui-skin-aw input[type="range"]::-moz-range-thumb { width: calc(var(--th) * .8); height: var(--th); background: var(--aw-cream); border: 0; border-radius: 0; clip-path: polygon(28% 0, 72% 0, 100% 22%, 100% 78%, 72% 100%, 28% 100%, 0 78%, 0 22%); }
+/* checkbox */
+.ui-skin-aw input[type="checkbox"] { -webkit-appearance: none; appearance: none; background: var(--aw-coal-3); box-shadow: inset 0 0 0 var(--aw-h) var(--aw-brass); cursor: pointer; }
+.ui-skin-aw input[type="checkbox"]:checked { box-shadow: none; background: var(--aw-cream) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4.5 12.5 10 18 19.5 6.5' fill='none' stroke='%23070605' stroke-width='3.6' stroke-linecap='square' stroke-linejoin='miter'/%3E%3C/svg%3E") center / 86% no-repeat; }
+.ui-skin-aw [data-ui="auto-stop-label"] { font-weight: 600; }
+/* rows and key-value lines */
+.ui-skin-aw .ui-row, .ui-skin-aw [data-ui="replay-row"] { box-shadow: 0 1px 0 rgba(95, 78, 47, .55); }
+.ui-skin-aw .ui-row-label { font-weight: 700; }
+.ui-skin-aw .ui-kv > :first-child { color: var(--aw-dim); font-weight: 600; }
+.ui-skin-aw .ui-kv > :last-child { font-feature-settings: "tnum" 1; }
+.ui-skin-aw .ui-stepper .ui-label { color: var(--aw-brass-hi); }
+
+/* ---------- feature (buy) menu ---------- */
+.ui-skin-aw :is([data-ui="buy-item"], [data-ui="mystery-card"], [data-ui="intro-panel"]) { --pl-k: 0px; --pl-lip: 0px; --pl-h: var(--aw-h); --pl-c: calc(var(--u) * 2); --pl-fill: var(--aw-coal-3); --pl-hair: var(--aw-brass-dim); }
+.ui-skin-aw.ui--port :is([data-ui="buy-item"], [data-ui="mystery-card"], [data-ui="intro-panel"]) { --pl-c: max(6px, calc(var(--u) * 2.2)); }
+.ui-skin-aw.ui--mini :is([data-ui="buy-item"], [data-ui="mystery-card"], [data-ui="intro-panel"]) { --pl-c: 4px; }
+.ui-skin-aw [data-ui="buy-item"].is-on { --pl-hair: var(--aw-gold); --pl-fill: #1c1710; }
+.ui-skin-aw [data-ui="buy-item"].is-disabled { opacity: .5; }
+.ui-skin-aw [data-ui="buy-item-name"] { font-weight: 900; font-stretch: 96%; text-transform: uppercase; letter-spacing: .03em; color: var(--aw-cream); }
+.ui-skin-aw.ui--short [data-ui="buy-item-name"] { font-stretch: 72%; letter-spacing: 0; }
+.ui-skin-aw.ui--mini [data-ui="buy-item-name"] { font-stretch: 66%; letter-spacing: 0; text-transform: none; font-weight: 800; }
+.ui-skin-aw [data-ui="buy-item-vol"] > i { background: #3d3326; clip-path: polygon(50% 0, 66% 34%, 100% 50%, 66% 66%, 50% 100%, 34% 66%, 0 50%, 34% 34%); }
+.ui-skin-aw [data-ui="buy-item-vol"] > i.is-on { background: var(--aw-gold); }
+.ui-skin-aw [data-ui="buy-item-desc"] { color: var(--aw-dim); font-weight: 500; }
+.ui-skin-aw [data-ui="buy-item-price"] { color: var(--aw-gold); font-weight: 900; font-feature-settings: "tnum" 1; }
+.ui-skin-aw:not(.ui--mini) [data-ui="buy-item-price"] { align-self: center; min-width: 76%; padding: .3em .8em .64em; isolation: isolate; background: var(--aw-brass); --tc: .36em; --ty: 62%;
+  clip-path: polygon(var(--tc) 0, calc(100% - var(--tc)) 0, 100% var(--tc), 100% var(--ty), 50% 100%, 0 var(--ty), 0 var(--tc)); }
+.ui-skin-aw:not(.ui--mini) [data-ui="buy-item-price"]::before { content: ""; position: absolute; inset: var(--aw-h); z-index: -1; background: #1e1811; --tc: calc(.36em - var(--aw-h) * .59); --ty: calc(62% - var(--aw-h) * .55);
+  clip-path: polygon(var(--tc) 0, calc(100% - var(--tc)) 0, 100% var(--tc), 100% var(--ty), 50% 100%, 0 var(--ty), 0 var(--tc)); }
+.ui-skin-aw.ui--port [data-ui="buy-item-price"] { min-width: 0; padding: .2em .4em .5em; }
+.ui-skin-aw:not(.ui--mini) [data-ui="buy-item"].is-low [data-ui="buy-item-price"] { background: var(--ui-bad); }
+.ui-skin-aw [data-ui="buy-item"].is-low [data-ui="buy-item-price"] { color: var(--ui-bad); }
+.ui-skin-aw [data-ui="buy-sub"] { color: var(--aw-dim); }
+
+/* ---------- confirmation, replay, settings ---------- */
+.ui-skin-aw [data-ui="confirm-question"] { font-weight: 700; }
+.ui-skin-aw [data-ui="confirm-note"] { color: var(--aw-brass); }
+.ui-skin-aw [data-ui="confirm-money"] { background: var(--aw-coal-3); padding: .65em .95em; --c: calc(var(--u) * 1.1);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.ui-skin-aw [data-ui="confirm-price"] { color: var(--aw-gold); font-weight: 900; }
+.ui-skin-aw [data-ui="replay-row"] { padding-bottom: .3em; }
+.ui-skin-aw [data-ui="replay-row"].is-strong [data-ui="replay-row-value"] { color: var(--aw-gold); font-weight: 900; }
+.ui-skin-aw [data-ui="replay-note"], .ui-skin-aw [data-ui="settings-version"] { color: var(--aw-dim); }
+
+/* ---------- game info ---------- */
+.ui-skin-aw [data-ui="rules-body"] { scrollbar-color: var(--aw-brass-dim) transparent; }
+.ui-skin-aw [data-ui="rules-body"]::-webkit-scrollbar { width: 6px; }
+.ui-skin-aw [data-ui="rules-body"]::-webkit-scrollbar-thumb { background: var(--aw-brass-dim); }
+.ui-skin-aw [data-ui="rules-h"] { color: var(--aw-brass); font-weight: 800; font-stretch: 86%; letter-spacing: .1em; text-transform: uppercase; box-shadow: 0 var(--aw-h) 0 var(--aw-brass-dim); padding-bottom: .3em; }
+.ui-skin-aw [data-ui="rules-p"] { color: #e7dcc0; }
+.ui-skin-aw [data-ui="rules-p"] b { color: var(--aw-cream); }
+.ui-skin-aw [data-ui="rules-pay-item"] { background: var(--aw-coal-3); --c: calc(var(--u) * 1);
+  clip-path: polygon(var(--c) 0, calc(100% - var(--c)) 0, 100% var(--c), 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, var(--c) 100%, 0 calc(100% - var(--c)), 0 var(--c)); }
+.ui-skin-aw.ui--port [data-ui="rules-pay-item"] { --c: 5px; }
+.ui-skin-aw [data-ui="rules-pay-name"] { color: var(--aw-brass); text-transform: uppercase; letter-spacing: .06em; font-stretch: 84%; font-weight: 800; }
+.ui-skin-aw [data-ui="rules-feature-name"] { font-weight: 900; text-transform: uppercase; letter-spacing: .03em; }
+.ui-skin-aw [data-ui="rules-modes"] > [data-col="name"] { font-weight: 700; }
+.ui-skin-aw [data-ui="rules-modes"] > [data-col="rtp"], .ui-skin-aw [data-ui="rules-modes"] > [data-col="cost"], .ui-skin-aw [data-ui="rules-modes"] > [data-col="max"] { font-feature-settings: "tnum" 1; }
+.ui-skin-aw [data-ui="rules-key"] { color: var(--aw-cream); }
+.ui-skin-aw [data-ui="rules-foot"], .ui-skin-aw [data-ui="rules-version"] { color: var(--aw-dim); }
+
+/* ---------- intro: the game phase (the brand opening is skin.js acilis + the .awi rules below) ---------- */
+.ui-skin-aw [data-ui="intro"] { background: #0f0c0a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 0 14.6 9.4 24 12 14.6 14.6 12 24 9.4 14.6 0 12 9.4 9.4Z' fill='%2316120e'/%3E%3C/svg%3E") center / auto 150% no-repeat; color: var(--aw-cream); }
+.ui-skin-aw [data-ui="intro-panel"] { --pl-fill: var(--aw-coal); }
+.ui-skin-aw [data-ui="intro-panel-title"] { font-weight: 900; font-stretch: 100%; text-transform: uppercase; letter-spacing: .03em; color: var(--aw-cream); }
+.ui-skin-aw [data-ui="intro-panel-text"] { color: var(--aw-dim); }
+.ui-skin-aw [data-ui="intro-progress"] { background: var(--aw-coal-2); }
+.ui-skin-aw [data-ui="intro-progress-fill"] { background: var(--aw-cream); transition: width .2s linear; }
+.ui-skin-aw [data-ui="intro-status"] { color: var(--aw-brass); font-weight: 700; font-stretch: 84%; letter-spacing: .1em; text-transform: uppercase; }
+.ui-skin-aw [data-ui="intro-continue"] { padding: 0 1.6em var(--aw-lip); min-height: max(var(--ui-hit), calc(var(--u) * 7.4)); }
+
+/* ---------- moments: dark pennant, carved brass letters, the star-seal burst behind, chamfered corner brackets ---------- */
+.ui-skin-aw .ui-moment { background: rgba(7, 6, 5, .64); }
+.ui-skin-aw [data-ui="bigwin"] { background: rgba(7, 6, 5, .5); }
+.ui-skin-aw .aw-burst { position: absolute; left: 50%; top: 50%; width: calc(var(--u) * 66); height: calc(var(--u) * 66); margin: calc(var(--u) * -43) 0 0 calc(var(--u) * -33); background: url(boya/patlama.webp) center / contain no-repeat; }
+.ui-skin-aw [data-ui="bigwin"] .aw-burst { animation: aw-rot 48s linear infinite; }
+.ui-skin-aw [data-ui="bigwin"][data-tier="big"] .aw-burst { width: calc(var(--u) * 56); height: calc(var(--u) * 56); margin: calc(var(--u) * -38) 0 0 calc(var(--u) * -28); }
+.ui-skin-aw [data-ui="bigwin"][data-tier="epic"] .aw-burst { width: calc(var(--u) * 74); height: calc(var(--u) * 74); margin: calc(var(--u) * -47) 0 0 calc(var(--u) * -37); }
+.ui-skin-aw [data-ui="bigwin"][data-tier="max"] .aw-burst { width: calc(var(--u) * 84); height: calc(var(--u) * 84); margin: calc(var(--u) * -52) 0 0 calc(var(--u) * -42); animation-duration: 30s; }
+.ui-skin-aw.ui--port .aw-burst { margin-top: calc(var(--u) * -50); }
+.ui-skin-aw :is([data-ui="bonusintro"], [data-ui="bonustotal"], [data-ui="mystery"]) .aw-burst { width: calc(var(--u) * 96); height: calc(var(--u) * 96); margin: calc(var(--u) * -48) 0 0 calc(var(--u) * -48); }
+.ui-skin-aw .aw-cor { position: absolute; width: calc(var(--u) * 9); height: calc(var(--u) * 9); background: url(boya/kose.webp) center / contain no-repeat; }
+.ui-skin-aw .aw-cor1 { left: calc(var(--u) * 2); bottom: calc(var(--u) * 2); }
+.ui-skin-aw .aw-cor2 { right: calc(var(--u) * 2); bottom: calc(var(--u) * 2); transform: scaleX(-1); }
+.ui-skin-aw .aw-cor3 { left: calc(var(--u) * 2); top: calc(var(--u) * 2); transform: scaleY(-1); }
+.ui-skin-aw .aw-cor4 { right: calc(var(--u) * 2); top: calc(var(--u) * 2); transform: scale(-1, -1); }
+.ui-skin-aw [data-ui="bigwin"][data-tier="big"] .aw-cor { display: none; }
+.ui-skin-aw.ui--mini .aw-cor { display: none; }
+/* the title rides the painted pennant (nine-slice: the star end caps keep their shape) */
+.ui-skin-aw [data-ui="bigwin-title"] { border-style: solid; border-color: transparent; border-width: calc(var(--ui-title-h) * .2) calc(var(--ui-title-h) * .52) calc(var(--ui-title-h) * .24);
+  border-image: url(boya/flama.webp) 34 152 34 152 fill / calc(var(--ui-title-h) * .28) calc(var(--ui-title-h) * 1.25) stretch;
+  color: var(--aw-gold); font-weight: 900; font-stretch: 118%; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 calc(var(--u) * .5) 0 var(--aw-ink); }
+.ui-skin-aw [data-ui="bigwin"].is-open [data-ui="bigwin-title"] { animation: aw-drop .2s var(--ui-ease); }
+.ui-skin-aw [data-ui="bigwin"].is-open [data-ui="bigwin-title"] > img { animation: aw-stamp .26s cubic-bezier(.3, 1.5, .5, 1); }
+@keyframes aw-stamp { 0% { transform: scale(1.5); opacity: 0; } 55% { opacity: 1; } 100% { transform: none; } }
+/* amounts: painted numerals on their own small chamfered plate (three backgrounds: caps keep their shape); live text when the atlas cannot paint */
+.ui-skin-aw :is([data-ui="bigwin-amount"], [data-ui="bonustotal-amount"]) { color: var(--aw-gold); font-weight: 900; font-stretch: 100%; font-feature-settings: "tnum" 1; text-shadow: 0 calc(var(--u) * .45) 0 var(--aw-ink); }
+.ui-skin-aw [data-ui="bigwin-amount"] .ui-num { padding: .13em .42em .17em; background:
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100'%3E%3Cpath d='M22 0H30V100H22L0 78V22Z' fill='%23070605'/%3E%3Cpath d='M24 5H30V91H24L5 73.6V23Z' fill='%23cba45c'/%3E%3Cpath d='M25 7.4H30V88.6H25L7.4 72.6V24Z' fill='%2315120f'/%3E%3C/svg%3E") left center / auto 100% no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 100'%3E%3Cpath d='M8 0H0V100H8L30 78V22Z' fill='%23070605'/%3E%3Cpath d='M6 5H0V91H6L25 73.6V23Z' fill='%23cba45c'/%3E%3Cpath d='M5 7.4H0V88.6H5L22.6 72.6V24Z' fill='%2315120f'/%3E%3C/svg%3E") right center / auto 100% no-repeat,
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10V100H0Z' fill='%23070605'/%3E%3Cpath d='M0 5H10V91H0Z' fill='%23cba45c'/%3E%3Cpath d='M0 7.4H10V88.6H0Z' fill='%2315120f'/%3E%3C/svg%3E") center / calc(100% - .74em) 100% no-repeat; }
+.ui-skin-aw [data-ui="bigwin-mult"], .ui-skin-aw [data-ui="bonustotal-mult"] { color: var(--aw-cream); font-weight: 900; font-stretch: 110%; font-feature-settings: "tnum" 1; text-shadow: 0 calc(var(--u) * .3) 0 var(--aw-ink); line-height: 1.16; }
+.ui-skin-aw [data-ui="bigwin-hint"] { color: var(--aw-cream); font-weight: 700; font-stretch: 84%; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 2px 0 var(--aw-ink); }
+.ui-skin-aw [data-ui="bigwin"].is-counting [data-ui="bigwin-hint"] { opacity: .55; }
+/* bonus cards */
+.ui-skin-aw .ui-moment.is-open > .ui-card { animation: aw-drop .18s var(--ui-ease); }
+.ui-skin-aw :is([data-ui="bonusintro-name"], [data-ui="bonustotal-name"], [data-ui="mystery-title"]) { color: var(--aw-gold); font-weight: 900; font-stretch: 114%; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 calc(var(--u) * .35) 0 var(--aw-ink); }
+.ui-skin-aw [data-ui="bonusintro-name"] { box-shadow: 0 var(--aw-h) 0 var(--aw-brass-dim); padding-bottom: .35em; }
+.ui-skin-aw [data-ui="bonustotal-name"] { color: var(--aw-brass); font-size: var(--ui-fs-head); font-stretch: 86%; letter-spacing: .12em; text-shadow: none; }
+.ui-skin-aw [data-ui="bonusintro-rule"] { color: #e7dcc0; }
+.ui-skin-aw [data-ui="bonusintro-spins-value"] { color: var(--aw-gold); font-weight: 900; font-feature-settings: "tnum" 1; line-height: 1.14; }
+/* v3.2.2: the shell counts the free spins up; when the number stops it is stamped like the win titles */
+.ui-skin-aw [data-ui="bonusintro"].is-open:not(.is-counting) [data-ui="bonusintro-spins-value"] { animation: aw-my-pop .3s cubic-bezier(.3, 1.5, .5, 1); }
+.ui-skin-aw [data-ui="bonusintro-spins-label"] { color: var(--aw-brass); font-weight: 800; font-stretch: 86%; letter-spacing: .1em; }
+.ui-skin-aw [data-ui="bonustotal-title"] { color: var(--aw-gold); font-weight: 900; font-stretch: 118%; text-transform: uppercase; }
+.ui-skin-aw [data-ui="bonustotal"].is-max { --pl-hair: var(--aw-gold); }
+.ui-skin-aw :is([data-ui="bonusintro-go"], [data-ui="bonustotal-go"], [data-ui="mystery-go"]) { min-width: 46%; }
+/* mystery cards. v3.2.2: the shell runs a roulette light over the cards (.is-lit, card root .is-rolling) and stops on the drawn
+   one; it is stamped (cream plate, star-seal flash behind it), the rest step back. Top outcome (.is-top-result): gold hairline,
+   the seal turns behind the card and behind the whole card set. Blank (.is-blank-result): no stamp, no flash. No glow, no blur. */
+.ui-skin-aw [data-ui="mystery-card"] { transition: opacity .09s linear, transform .07s var(--ui-ease); }
+/* the seal behind a card: the box is the card itself and the picture is drawn outside it with border-image-outset (ink overflow:
+   it never makes the card set overflow, so the core's fitting never drops the card art because of it) */
+.ui-skin-aw [data-ui="mystery-card"]::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: 0;
+  border: 0 solid transparent; border-image: url(boya/patlama.webp) 0 fill / 0 / calc(var(--u) * 6) stretch; }
+.ui-skin-aw [data-ui="mystery-card-name"] { font-weight: 800; text-transform: uppercase; letter-spacing: .03em; font-stretch: 90%; }
+.ui-skin-aw [data-ui="mystery-card-share"] { color: var(--aw-brass); font-weight: 900; font-feature-settings: "tnum" 1; }
+.ui-skin-aw [data-ui="mystery"].is-rolling [data-ui="mystery-card"]:not(.is-lit) { opacity: .62; }
+.ui-skin-aw [data-ui="mystery-card"].is-lit { --pl-hair: var(--aw-gold); --pl-fill: var(--aw-coal-2); transform: translateY(calc(var(--u) * -.8)) scale(1.04); }
+.ui-skin-aw [data-ui="mystery-card"].is-lit :is([data-ui="mystery-card-share"], [data-ui="mystery-card-name"]) { color: var(--aw-gold); }
+.ui-skin-aw [data-ui="mystery"].is-rolling [data-ui="mystery-result"] { color: var(--aw-brass-hi); letter-spacing: .08em; text-transform: uppercase; font-weight: 800; font-stretch: 90%; }
+.ui-skin-aw [data-ui="mystery-card"].is-picked { --pl-fill: var(--aw-cream); --pl-hair: var(--aw-cream); color: var(--aw-ink); }
+.ui-skin-aw [data-ui="mystery-card"].is-picked [data-ui="mystery-card-share"] { color: var(--aw-ochre); }
+.ui-skin-aw [data-ui="mystery-card"].is-out { opacity: .42; transition: opacity .3s linear; }
+.ui-skin-aw [data-ui="mystery"].is-open-result [data-ui="mystery-card"].is-picked { animation: aw-my-stamp .34s cubic-bezier(.3, 1.5, .5, 1); }
+.ui-skin-aw [data-ui="mystery"].is-open-result:not(.is-blank-result) [data-ui="mystery-card"].is-picked::before { animation: aw-my-flash .62s ease-out; }
+.ui-skin-aw [data-ui="mystery"].is-open-result:not(.is-blank-result) [data-ui="mystery-result"] b { display: inline-block; animation: aw-my-pop .3s cubic-bezier(.3, 1.5, .5, 1); }
+/* the blank lands calmly: the plate just turns over */
+.ui-skin-aw [data-ui="mystery"].is-blank-result [data-ui="mystery-card"].is-picked { animation: aw-my-calm .3s ease-out; }
+/* the top outcome: heavier stamp, gold hairline, the seal keeps turning behind the card and behind the card set */
+.ui-skin-aw [data-ui="mystery"].is-top-result [data-ui="mystery-card"].is-picked { --pl-hair: var(--aw-gold); animation: aw-my-stamp-top .46s cubic-bezier(.3, 1.6, .5, 1); }
+.ui-skin-aw [data-ui="mystery"].is-open-result.is-top-result [data-ui="mystery-card"].is-picked::before { border-image-outset: calc(var(--u) * 4.2); opacity: 1; animation: aw-my-flash-in .5s ease-out; }
+.ui-skin-aw [data-ui="mystery"].is-top-result .aw-burst { animation: aw-my-grow .5s cubic-bezier(.3, 1.5, .5, 1), aw-rot 36s linear infinite; }
+.ui-skin-aw [data-ui="mystery"].is-top-result [data-ui="mystery-title"] { animation: aw-my-pop .34s cubic-bezier(.3, 1.5, .5, 1); }
+.ui-skin-aw [data-ui="mystery-card"].is-blank [data-ui="mystery-card-name"] { color: var(--aw-dim); }
+.ui-skin-aw [data-ui="mystery-card"].is-blank.is-picked [data-ui="mystery-card-name"] { color: var(--aw-ink); }
+.ui-skin-aw [data-ui="mystery-result"] { font-weight: 600; }
+.ui-skin-aw [data-ui="mystery-result"] b { color: var(--aw-gold); font-weight: 900; }
+@keyframes aw-my-stamp { 0% { transform: translateY(calc(var(--u) * -.8)) scale(1.04); } 35% { transform: scale(1.15); } 70% { transform: scale(.97); } 100% { transform: none; } }
+@keyframes aw-my-stamp-top { 0% { transform: translateY(calc(var(--u) * -.8)) scale(1.04); } 30% { transform: scale(1.24) rotate(-2deg); } 62% { transform: scale(.95) rotate(1deg); } 100% { transform: none; } }
+@keyframes aw-my-flash { 0% { opacity: 0; transform: scale(.45) rotate(-24deg); } 28% { opacity: 1; } 100% { opacity: 0; transform: scale(1.18) rotate(14deg); } }
+@keyframes aw-my-flash-in { 0% { opacity: 0; transform: scale(.4) rotate(-40deg); } 100% { opacity: 1; transform: none; } }
+@keyframes aw-my-grow { 0% { transform: scale(.55); } 100% { transform: none; } }
+/* everything inside the card starts at or under its size: the core fits the card in the same moment and must not see an overflow */
+@keyframes aw-my-pop { 0% { transform: scale(.72); opacity: .25; } 60% { transform: scale(1.1); opacity: 1; } 100% { transform: none; } }
+@keyframes aw-my-calm { 0% { opacity: .55; } 100% { opacity: 1; } }
+
+/* ---------- error ---------- */
+.ui-skin-aw [data-ui="error-panel"] { --pl-hair: var(--ui-bad); }
+.ui-skin-aw [data-ui="error-title"] { color: var(--ui-bad); }
+
+/* ---------- brand opening: the star seal is stamped on cream paper, ink splashes, then the wordmark (skin.js acilis) ---------- */
+.ui-skin-aw .awi { position: absolute; inset: 0; overflow: hidden; background: #f4e8d0; display: flex; align-items: center; justify-content: center; --a: min(1vw, 1.6vh); }
+.ui-skin-aw .awi-shake { position: relative; display: flex; flex-direction: column; align-items: center; gap: calc(var(--a) * 3); animation: awiShake .32s linear .45s 1, awiShake2 .22s linear .98s 1; }
+.ui-skin-aw .awi-stage { position: relative; width: calc(var(--a) * 44); aspect-ratio: 969 / 726; }
+.ui-skin-aw .awi-star { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; transform-origin: 50% 60%; animation: awiDrop .45s cubic-bezier(.55, 0, 1, .45) both, awiSquash .4s ease-out .45s 1; }
+.ui-skin-aw .awi-shadow { position: absolute; left: 30%; right: 30%; bottom: 6%; height: 7%; border-radius: 50%; background: #3a1a2a; opacity: .18; animation: awiShadow .45s cubic-bezier(.55, 0, 1, .45) both; }
+.ui-skin-aw .awi-ink { position: absolute; inset: 0; }
+.ui-skin-aw .awi-ring { position: absolute; left: 50%; top: 56%; width: 62%; aspect-ratio: 1; margin: -31% 0 0 -31%; border-radius: 50%; border: calc(var(--a) * .5) solid #1c1320; opacity: 0; animation: awiRing .5s ease-out .45s both; }
+.ui-skin-aw .awi-splash { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 100%); max-width: none; transform: translate(-50%, -50%) scale(0); animation: awiSplat .38s cubic-bezier(.2, 1.6, .4, 1) both; }
+.ui-skin-aw .awi-word { width: calc(var(--a) * 58); max-width: none; animation: awiWord .3s cubic-bezier(.55, 0, 1, .45) .9s both; }
+.ui-skin-aw .awi-still *, .ui-skin-aw .awi-done * { animation-duration: 0s !important; animation-delay: 0s !important; }
+.ui-skin-aw .awi-still .awi-ring, .ui-skin-aw .awi-done .awi-ring { display: none; }
+@keyframes awiDrop { 0% { transform: translateY(-30%) scale(2.3) rotate(-8deg); opacity: 0; } 25% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes awiSquash { 0% { transform: scale(1.14, .84); } 45% { transform: scale(.95, 1.06); } 100% { transform: none; } }
+@keyframes awiShadow { 0% { transform: scale(2.4); opacity: 0; } 100% { transform: none; opacity: .18; } }
+@keyframes awiSplat { 0% { transform: translate(-50%, -50%) translate(0, 0) scale(0) rotate(0); } 100% { transform: translate(-50%, -50%) translate(calc(var(--x) * var(--a) * 44), calc(var(--y) * var(--a) * 44)) scale(1) rotate(var(--r)); } }
+@keyframes awiRing { 0% { transform: scale(.6); opacity: .55; } 100% { transform: scale(1.9); opacity: 0; } }
+@keyframes awiWord { 0% { transform: scale(1.7); opacity: 0; } 70% { transform: scale(.96); opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes awiShake { 0%, 100% { transform: none; } 20% { transform: translate(-1.2%, 1.4%); } 45% { transform: translate(1%, -1%); } 70% { transform: translate(-.5%, .6%); } }
+@keyframes awiShake2 { 0%, 100% { transform: none; } 35% { transform: translate(.6%, .8%); } 70% { transform: translate(-.4%, -.3%); } }
+
+@media (prefers-reduced-motion: reduce) { .ui-skin-aw *, .ui-skin-aw *::before, .ui-skin-aw *::after { animation: none !important; transition: none !important; } }

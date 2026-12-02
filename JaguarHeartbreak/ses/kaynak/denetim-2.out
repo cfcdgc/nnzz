@@ -1,0 +1,31 @@
+ses-denetim: oyun: 113 files ...
+SES DENETIMI  ses: SARI   olay 42, dosya 230, kirmizi 0, sari 15, mp3 1857 KB, webm 1557 KB
+  [SARI   ] reel_spin / reel_spin.webm: seviye -21.2 dB, rol hedefi -16 (-5.2 dB)
+  [SARI   ] reel_spin / reel_spin.mp3: seviye -20.6 dB, rol hedefi -16 (-4.6 dB)
+  [SARI   ] reel_spin / reel_spin_2.webm: seviye -21.2 dB, rol hedefi -16 (-5.2 dB)
+  [SARI   ] reel_spin / reel_spin_2.mp3: seviye -21.0 dB, rol hedefi -16 (-5.0 dB)
+  [SARI   ] reel_stop: çekimler arası seviye farkı 3.7 dB
+  [SARI   ] land_bonus_2: çekimler arası seviye farkı 3.2 dB
+  [SARI   ] anticipation_end / anticipation_end_2.webm: seviye -20.2 dB, rol hedefi -15 (-5.2 dB)
+  [SARI   ] anticipation_end: çekimler arası seviye farkı 4.4 dB
+  [SARI   ] heart_throw: çekimler arası seviye farkı 3.3 dB
+  [SARI   ] core_up: core_up_2 ve core_up_3 çok benzer (benzerlik 0.951)
+  [SARI   ] skull_clack: çekimlerin vuruş sayısı farklı: 2/2/1/2/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] skull_clack: çekimler arası seviye farkı 3.5 dB
+  [SARI   ] step_sink: çekimlerin vuruş sayısı farklı: 4/2/5 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] bird_call: çekimlerin vuruş sayısı farklı: 3/4/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  [SARI   ] music:bonus / music_bonus.mp3: döngü dikişi şüpheli: spektral fark 1.6 (eşik 1.5)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\ses\oyun\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\ses\oyun\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+ses-denetim: ui: 35 files ...
+SES DENETIMI  ses: SARI   olay 11, dosya 70, kirmizi 0, sari 7, mp3 95 KB, webm 81 KB
+  [SARI   ] ui_click / ui_click.webm: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click / ui_click.mp3: alçak ağırlıklı: enerjinin %81'i 150 Hz altında (telefonda zayıf kalır)
+  [SARI   ] ui_click: çekim süreleri çok farklı: 0.09 - 0.39 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_bet_up: çekim süreleri çok farklı: 0.13 - 0.42 sn (aynı olay gibi durmayabilir)
+  [SARI   ] ui_spin / ui_spin_3.webm: vuruş dosyanın 46. ms'sinde
+  [SARI   ] ui_spin / ui_spin_3.mp3: vuruş dosyanın 48. ms'sinde
+  [SARI   ] ui_menu_open: çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
+  rapor: C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\ses\ui\ses-denetim.md  kontrol sayfasi: C:\Users\cifci\Desktop\fizzlab\asteraworks\JaguarHeartbreak\qa\ses\ui\ses-denetim-1.png
+  NOT: yalnizca olcum; bu dosyalari kimse kulakla dinlemedi.
+{"oyun":{"durum":"sari","dosya":113,"kod":0,"rapor":"qa/ses/oyun/ses-denetim.md"},"ui":{"durum":"sari","dosya":35,"kod":0,"rapor":"qa/ses/ui/ses-denetim.md"}}

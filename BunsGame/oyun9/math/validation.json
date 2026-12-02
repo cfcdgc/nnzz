@@ -1,0 +1,284 @@
+{
+  "checkedAt": "2026-12-02T02:46:04.218Z",
+  "fullVerification": true,
+  "engineSha256": "472f5c1b857854f113a84c51bfc5d7c8cda3ce6b647b366a329fea581960843c",
+  "rtpBand": [
+    96.685,
+    96.695
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 366456,
+      "engineSamples": 1735,
+      "rtp": 96.690001,
+      "hitPct": 77.68987,
+      "sdX": 5.858,
+      "maxWin": 5000,
+      "maxWinOneIn": 7683923,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.919694,
+          "want": 99.919694
+        },
+        {
+          "ad": "three",
+          "pct": 0.077715,
+          "want": 0.077715
+        },
+        {
+          "ad": "master",
+          "pct": 0.002368,
+          "want": 0.002368
+        },
+        {
+          "ad": "unbottled",
+          "pct": 0.000222,
+          "want": 0.000222
+        }
+      ],
+      "bonuses": {
+        "three": {
+          "meanWinX": 96.649,
+          "oneIn": 1286.74,
+          "minRoundX": 0.68
+        },
+        "master": {
+          "meanWinX": 287.7452,
+          "oneIn": 42221.4,
+          "minRoundX": 23.29
+        },
+        "unbottled": {
+          "meanWinX": 1770.8949,
+          "oneIn": 450361.07,
+          "minRoundX": 450
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 6,
+        "three": 10000001,
+        "maxWin": 10151382,
+        "master": 20000001,
+        "unbottled": 30000001,
+        "floor": 30000024
+      },
+      "errors": []
+    },
+    "rubthelamp": {
+      "passed": true,
+      "books": 366288,
+      "engineSamples": 1743,
+      "rtp": 96.690006,
+      "hitPct": 77.497408,
+      "sdX": 17.073,
+      "maxWin": 5000,
+      "maxWinOneIn": 880998,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 98.983196,
+          "want": 98.983197
+        },
+        {
+          "ad": "three",
+          "pct": 0.989831,
+          "want": 0.989832
+        },
+        {
+          "ad": "master",
+          "pct": 0.024978,
+          "want": 0.024978
+        },
+        {
+          "ad": "unbottled",
+          "pct": 0.001992,
+          "want": 0.001993
+        }
+      ],
+      "bonuses": {
+        "three": {
+          "meanWinX": 96.8388,
+          "oneIn": 101.02,
+          "minRoundX": 0.78
+        },
+        "master": {
+          "meanWinX": 289.1053,
+          "oneIn": 4003.47,
+          "minRoundX": 10.39
+        },
+        "unbottled": {
+          "meanWinX": 1785.4232,
+          "oneIn": 50176.78,
+          "minRoundX": 450
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "three": 10000001,
+        "master": 20000001,
+        "maxWin": 20004148,
+        "unbottled": 30000001,
+        "floor": 30000009
+      },
+      "errors": []
+    },
+    "onewish": {
+      "passed": true,
+      "books": 162146,
+      "engineSamples": 483,
+      "rtp": 96.690007,
+      "hitPct": 100,
+      "sdX": 158.262,
+      "maxWin": 5000,
+      "maxWinOneIn": 35808,
+      "layers": [
+        {
+          "ad": "wish",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 49557
+      },
+      "errors": []
+    },
+    "threewishes": {
+      "passed": true,
+      "books": 61197,
+      "engineSamples": 164,
+      "rtp": 96.689998,
+      "hitPct": 100,
+      "sdX": 79.748,
+      "maxWin": 5000,
+      "maxWinOneIn": 149792,
+      "layers": [
+        {
+          "ad": "three",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "three": {
+          "meanWinX": 96.207,
+          "oneIn": 1,
+          "minRoundX": 2.48
+        }
+      },
+      "examples": {
+        "three": 1,
+        "maxWin": 66920
+      },
+      "errors": []
+    },
+    "masterwish": {
+      "passed": true,
+      "books": 50920,
+      "engineSamples": 208,
+      "rtp": 96.690006,
+      "hitPct": 100,
+      "sdX": 217.034,
+      "maxWin": 5000,
+      "maxWinOneIn": 6159,
+      "layers": [
+        {
+          "ad": "master",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "master": {
+          "meanWinX": 289.6772,
+          "oneIn": 1,
+          "minRoundX": 16.77
+        }
+      },
+      "examples": {
+        "master": 1,
+        "maxWin": 2263
+      },
+      "errors": []
+    },
+    "mysterylamp": {
+      "passed": true,
+      "books": 85764,
+      "engineSamples": 1293,
+      "rtp": 96.68999,
+      "hitPct": 100,
+      "sdX": 578.796,
+      "maxWin": 5000,
+      "maxWinOneIn": 240,
+      "layers": [
+        {
+          "ad": "three",
+          "pct": 59.999994,
+          "want": 60
+        },
+        {
+          "ad": "master",
+          "pct": 31.999998,
+          "want": 32
+        },
+        {
+          "ad": "unbottled",
+          "pct": 8.000007,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "three": {
+          "meanWinX": 96.1498,
+          "oneIn": 1.66,
+          "minRoundX": 0.32
+        },
+        "master": {
+          "meanWinX": 289.394,
+          "oneIn": 3.12,
+          "minRoundX": 17.75
+        },
+        "unbottled": {
+          "meanWinX": 1741.4646,
+          "oneIn": 12.49,
+          "minRoundX": 450
+        }
+      },
+      "mystery": {
+        "three": {
+          "minX": 0.32,
+          "q10X": 37.44,
+          "medianX": 80.06,
+          "belowPricePct": 98.298
+        },
+        "master": {
+          "minX": 17.75,
+          "q10X": 123.85,
+          "medianX": 244.09,
+          "belowPricePct": 65.236
+        },
+        "unbottled": {
+          "minX": 450,
+          "q10X": 494.3,
+          "medianX": 1354.48,
+          "belowPricePct": 0
+        }
+      },
+      "examples": {
+        "three": 1,
+        "maxWin": 49302,
+        "master": 10000001,
+        "unbottled": 20000001,
+        "floor": 20000008
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

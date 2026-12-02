@@ -1,0 +1,151 @@
+{
+ "design": [
+  1280,
+  720
+ ],
+ "barTop": 634,
+ "bg": {
+  "far": {
+   "tex": "bg/far.jpg",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "parallax": 0.15,
+   "note": "sun glow at about (180, 375): light beams pivot there"
+  },
+  "farNight": {
+   "tex": "bg/far_night.jpg",
+   "note": "cross-fade for Gorgon Glare / Unveiled bonus"
+  },
+  "mid": {
+   "tex": "bg/mid.webp",
+   "box": [
+    0,
+    0,
+    1280,
+    720
+   ],
+   "parallax": 0.45,
+   "note": "colonnade left, balustrade right, dark slate terrace across the bottom 14 % (bar sits on it)"
+  },
+  "sun": [
+   180,
+   375
+  ]
+ },
+ "board": {
+  "cell": 88,
+  "cols": 6,
+  "rows": 5,
+  "reel": [
+   381,
+   122,
+   909,
+   562
+  ],
+  "floor": "#01312d",
+  "note": "reel opening, dark verdigris floor; symbols sit on it directly"
+ },
+ "frame": {
+  "tex": "frame.webp",
+  "box": [
+   328,
+   34,
+   951,
+   634
+  ],
+  "border": [
+   53,
+   88,
+   42,
+   72
+  ],
+  "note": "9-slice already applied: opening = 6x5 x 88 px; bottom edge = bar top (frame never enters the bar)"
+ },
+ "logo": {
+  "tex": "logo.webp",
+  "box": [
+   14,
+   8,
+   289,
+   178
+  ],
+  "note": "top-left, about 21 % of the width, touches the frame corner"
+ },
+ "bonus": {
+  "one_glance": {
+   "tex": "bonus/one_glance.webp",
+   "size": [
+    479,
+    468
+   ]
+  },
+  "stone_garden": {
+   "tex": "bonus/stone_garden.webp",
+   "size": [
+    502,
+    473
+   ]
+  },
+  "gorgon_glare": {
+   "tex": "bonus/gorgon_glare.webp",
+   "size": [
+    492,
+    391
+   ]
+  },
+  "unveiled": {
+   "tex": "bonus/unveiled.webp",
+   "size": [
+    486,
+    462
+   ]
+  },
+  "mystery_stare": {
+   "tex": "bonus/mystery_stare.webp",
+   "size": [
+    454,
+    474
+   ]
+  },
+  "petrify_burst": {
+   "tex": "bonus/petrify_burst.webp",
+   "size": [
+    502,
+    495
+   ]
+  }
+ },
+ "props": {
+  "cypress0": {
+   "tex": "bg/cypress0.webp"
+  },
+  "cypress1": {
+   "tex": "bg/cypress1.webp"
+  },
+  "cypress2": {
+   "tex": "bg/cypress2.webp"
+  },
+  "cloud0": {
+   "tex": "bg/cloud0.webp"
+  },
+  "cloud1": {
+   "tex": "bg/cloud1.webp"
+  },
+  "cloud2": {
+   "tex": "bg/cloud2.webp"
+  },
+  "pegasus_body": {
+   "tex": "bg/pegasus_body.webp"
+  },
+  "pegasus_wing": {
+   "tex": "bg/pegasus_wing.webp"
+  },
+  "tail_tip": {
+   "tex": "bg/tail_tip.webp"
+  }
+ }
+}

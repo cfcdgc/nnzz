@@ -1,0 +1,10 @@
+event                p takes sec/take  credits
+anticipation         2 1/1   4 s loop       40
+count_loop           2 1/1   3 s loop       30
+2 events, 2 generations, 7.0 s of audio; estimate 70 credits at 10 credits/s
+ledger: 3496 spent so far of the cap 4000 [tools\ses-harcama.jsonl]
+account: starter, 11002 of 40000 credits left
+this run may spend at most 504 credits (cap 4000, ledger 3496, reserve 500)
+made anticipation.mp3           4s     40 cr 64 KB
+made count_loop.mp3             3s     30 cr 48 KB
+made 2 ; this run 70 credits; ledger total 3566 of 4000; the account shows 0 gone (other sessions share it) and 11002 left

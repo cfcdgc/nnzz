@@ -1,0 +1,149 @@
+== SYMBOLS (BONUS, H1, H2, H3, H4, H5, L1, L2, L3, L4, L5, WILD)
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+BONUS.land              0.46  0       0       0       0       0.272   0      10.418 yes yes yes 0     
+BONUS.idle              3.4   0       0       0       0       0.008   100    0.015  -   -   -   0     
+BONUS.anticipate        0.6   0       0       0       0       0.12    100    1.685  yes yes -   0     body
+BONUS.win               1.4   0       0       0       0       0.538   0      9.143  yes yes yes 0     
+BONUS.dim               0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
+BONUS.pop               0.32  0       0       0       0       0.561   0      8.347  yes yes -   51.136
+H1.land                 0.36  0       0       0       0       0.219   0      8.759  yes yes yes 0     
+H1.idle                 3.6   0       0       0       0       0.007   100    0.011  -   -   -   0     
+H1.anticipate           0.58  0       0       0       0       0.033   100    0.349  -   yes -   0     body
+H1.win                  1.16  0       0       0       0       0.64    0      11.713 yes yes yes 0     
+H1.dim                  0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
+H1.pop                  0.32  0       0       0       0       0.665   0      9.431  yes yes -   50.706
+H2.land                 0.44  0       0       0       0       0.193   100    4.695  -   yes yes 0.018 body
+H2.idle                 3.2   0       0       0       0       0.037   100    0.068  yes yes -   0     body
+H2.anticipate           0.7   0       0       0       0       0.067   100    0.478  -   yes -   0     body
+H2.win                  1.36  1.83    0       2.498   2.498   0.511   100    3.608  yes yes yes 0     body
+H2.dim                  0.18  0       0       0       0       0.027   0      1.296  -   yes yes 4.049 
+H2.pop                  0.32  0       0       0       0       0.648   0      9.009  yes yes -   49.01 
+H3.land                 0.46  0       0       0       0       0.26    19     9.278  yes yes yes 0     body
+H3.idle                 3.6   0       0       0       0       0.01    100    0.017  -   -   -   0     
+H3.anticipate           0.54  0       0       0       0       0.03    100    0.272  -   yes -   0     body
+H3.win                  1.3   0       0       0       0       0.317   100    4.543  yes yes yes 0     body
+H3.dim                  0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
+H3.pop                  0.32  0       0       0       0       0.665   0      9.431  yes yes -   50.706
+H4.land                 0.42  0       0       0       0       0.133   0      5.543  yes yes yes 0     
+H4.idle                 4     0       0       0       0       0.026   100    0.833  -   yes yes 0     body
+H4.anticipate           0.6   0       0       0       0       0.07    100    0.936  -   yes -   0     body
+H4.win                  1.22  0       0       0       0       0.361   100    7.156  yes yes yes 0     body
+H4.dim                  0.18  0       0       0       0       0.027   0      1.326  -   yes yes 4.117 
+H4.pop                  0.32  0       0       0       0       0.656   0      9.22   yes yes -   49.839
+H5.land                 0.44  0       0       0       0       0.179   0      6.855  yes yes yes 0     
+H5.idle                 4.2   0       0       0       0       0.007   100    0.01   -   -   -   0     
+H5.anticipate           0.66  0       0       0       0       0.05    100    0.328  -   yes -   0     body
+H5.win                  1.3   0       0       0       0       1.016   60     10.288 yes yes yes 0     body
+H5.dim                  0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
+H5.pop                  0.32  0       0       0       0       0.665   0      9.431  yes yes -   50.706
+L1.land                 0.38  0       0       0       0       0.302   0      11.137 yes yes yes 0     
+L1.idle                 3.4   0       0       0       0       0.01    100    0.016  -   -   -   0     
+L1.anticipate           0.6   0       0       0       0       0.05    100    0.536  -   yes -   0     body
+L1.win                  1.08  0       0       0       0       0.46    100    7.851  yes yes yes 0     body
+L1.dim                  0.18  0       0       0       0       0.027   0      1.244  -   yes yes 3.94  
+L1.pop                  0.32  0       0       0       0       0.636   0      8.652  yes yes -   47.694
+L2.land                 0.42  0       0       0       0       0.275   0      7.94   yes yes yes 0.011 
+L2.idle                 3.8   0       0       0       0       0.011   100    0.018  -   -   -   0     
+L2.anticipate           0.56  0       0       0       0       0.064   100    0.631  yes yes -   0     body
+L2.win                  1.16  0       0       0       0       0.561   100    8.481  yes yes yes 0     body
+L2.dim                  0.18  0       0       0       0       0.027   0      1.313  -   yes yes 4.087 
+L2.pop                  0.32  0       0       0       0       0.652   0      9.129  yes yes -   49.48 
+L3.land                 0.4   0       0       0       0       0.31    0      11.437 yes yes yes 0     
+L3.idle                 3     0       0       0       0       0.013   100    0.026  -   -   -   0     
+L3.anticipate           0.64  0       0       0       0       0.056   100    0.467  -   yes -   0     body
+L3.win                  1.26  0       0       0       0       0.579   100    8.124  yes yes yes 0     body
+L3.dim                  0.18  0       0       0       0       0.027   0      1.313  -   yes yes 4.087 
+L3.pop                  0.32  0       0       0       0       0.652   0      9.129  yes yes -   49.48 
+L4.land                 0.36  1.268   0       1.251   1.251   0.239   19     11.393 yes yes yes 0     body
+L4.idle                 4     0       0       0       0       0.008   100    0.012  -   -   -   0     
+L4.anticipate           0.52  1.168   0       1.6     1.6     0.065   100    0.756  -   yes -   0     body
+L4.win                  1.1   3.739   0       5       5       0.435   100    8.583  yes yes yes 0     body
+L4.dim                  0.18  0       0       0       0       0.027   0      1.313  -   yes yes 4.087 
+L4.pop                  0.32  0       0       0       0       0.652   0      9.129  yes yes -   49.48 
+L5.land                 0.34  0       0       0       0       0.289   0      12.913 yes yes yes 0.049 
+L5.idle                 2.8   0       0       0       0       0.011   100    0.023  -   -   -   0     
+L5.anticipate           0.5   0       0       0       0       0.057   100    0.734  yes yes -   0     body
+L5.win                  1.3   0       0       0       0       0.84    0      14.282 yes yes yes 0     
+L5.dim                  0.18  0       0       0       0       0.027   0      1.313  -   yes yes 4.087 
+L5.pop                  0.32  0       0       0       0       0.652   0      9.129  yes yes -   49.48 
+WILD.land               0.48  0       0       0       0       0.32    100    11.429 yes yes yes 0     body
+WILD.idle               4     0       0       0       0       0.039   100    2.421  -   yes yes 0     body
+WILD.anticipate         0.62  0       0       0       0       0.05    100    0.417  -   yes -   0     body
+WILD.win                1.36  0       0       0       0       0.436   100    8.93   yes yes yes 0     body
+WILD.dim                0.18  0       0       0       0       0.028   0      1.374  -   yes -   4.231 
+WILD.pop                0.32  0       0       0       0       0.565   0      8.455  yes yes -   51.653
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+similarity of "win" clips (1 = same motion; limit 0.85)
+            BONUS     H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        WILD      
+BONUS       1.00      0.78      0.01      0.01      0.00      0.21      0.01      0.01      0.01      0.01      0.74      0.00      
+H1          0.78      1.00      0.01      0.01      0.01      0.20      0.01      0.01      0.01      0.02      0.79      0.01      
+H2          0.01      0.01      1.00      0.32      0.14      0.19      0.33      0.39      0.18      0.29      0.01      0.41      
+H3          0.01      0.01      0.32      1.00      0.27      0.00      0.39      0.31      0.23      0.46      0.01      0.30      
+H4          0.00      0.01      0.14      0.27      1.00      0.07      0.58      0.74      0.68      0.58      0.01      0.61      
+H5          0.21      0.20      0.19      0.00      0.07      1.00      0.25      0.29      0.26      0.07      0.24      0.10      
+L1          0.01      0.01      0.33      0.39      0.58      0.25      1.00      0.76      0.52      0.56      0.00      0.51      
+L2          0.01      0.01      0.39      0.31      0.74      0.28      0.76      1.00      0.77      0.75      0.01      0.52      
+L3          0.01      0.01      0.17      0.23      0.68      0.25      0.52      0.76      1.00      0.38      0.01      0.27      
+L4          0.01      0.02      0.29      0.46      0.58      0.07      0.56      0.75      0.38      1.00      0.01      0.46      
+L5          0.74      0.79      0.01      0.01      0.01      0.24      0.00      0.01      0.01      0.01      1.00      0.00      
+WILD        0.00      0.01      0.41      0.30      0.61      0.10      0.51      0.52      0.28      0.46      0.00      1.00      
+
+similarity of "land" clips (1 = same motion; limit 0.85)
+            BONUS     H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        WILD      
+BONUS       1.00      0.94      0.01      0.96      0.95      0.95      0.94      0.91      0.93      0.93      0.92      0.01      
+H1          0.97      1.00      0.01      0.88      0.99      0.99      1.00      0.99      0.99      0.98      0.99      0.01      
+H2          0.01      0.01      1.00      0.00      0.01      0.01      0.01      0.01      0.01      0.00      0.01      0.66      
+H3          0.94      0.85      0.00      1.00      0.86      0.86      0.85      0.82      0.84      0.83      0.82      0.03      
+H4          0.97      0.99      0.01      0.89      1.00      1.00      0.99      0.96      0.99      0.98      0.98      0.01      
+H5          0.98      0.99      0.01      0.89      1.00      1.00      1.00      0.97      0.99      0.98      0.99      0.01      
+L1          0.96      1.00      0.01      0.87      0.99      1.00      1.00      0.99      1.00      0.98      0.99      0.01      
+L2          0.93      0.99      0.01      0.83      0.96      0.97      0.99      1.00      0.98      0.95      0.97      0.01      
+L3          0.95      0.99      0.01      0.86      0.99      0.99      1.00      0.98      1.00      0.98      0.99      0.01      
+L4          0.95      0.98      0.00      0.87      0.98      0.98      0.98      0.95      0.98      1.00      0.98      0.00      
+L5          0.96      1.00      0.01      0.86      1.00      1.00      1.00      0.98      1.00      0.98      1.00      0.02      
+WILD        0.01      0.01      0.69      0.03      0.01      0.01      0.01      0.01      0.01      0.00      0.02      1.00      
+
+PASS: no violations
+
+warnings (40):
+  - land: BONUS and H1 move alike (0.942 > 0.85)
+  - land: BONUS and H3 move alike (0.962 > 0.85)
+  - land: BONUS and H4 move alike (0.947 > 0.85)
+  - land: BONUS and H5 move alike (0.948 > 0.85)
+  - land: BONUS and L1 move alike (0.937 > 0.85)
+  - land: BONUS and L2 move alike (0.91 > 0.85)
+  - land: BONUS and L3 move alike (0.929 > 0.85)
+  - land: BONUS and L4 move alike (0.925 > 0.85)
+  - land: BONUS and L5 move alike (0.915 > 0.85)
+  - land: H1 and H3 move alike (0.88 > 0.85)
+  - land: H1 and H4 move alike (0.986 > 0.85)
+  - land: H1 and H5 move alike (0.995 > 0.85)
+  - land: H1 and L1 move alike (0.999 > 0.85)
+  - land: H1 and L2 move alike (0.989 > 0.85)
+  - land: H1 and L3 move alike (0.991 > 0.85)
+  - land: H1 and L4 move alike (0.976 > 0.85)
+  - land: H1 and L5 move alike (0.987 > 0.85)
+  - land: H3 and H4 move alike (0.856 > 0.85)
+  - land: H3 and H5 move alike (0.856 > 0.85)
+  - land: H4 and H5 move alike (0.997 > 0.85)
+  - land: H4 and L1 move alike (0.99 > 0.85)
+  - land: H4 and L2 move alike (0.958 > 0.85)
+  - land: H4 and L3 move alike (0.993 > 0.85)
+  - land: H4 and L4 move alike (0.984 > 0.85)
+  - land: H4 and L5 move alike (0.985 > 0.85)
+  - land: H5 and L1 move alike (0.997 > 0.85)
+  - land: H5 and L2 move alike (0.974 > 0.85)
+  - land: H5 and L3 move alike (0.995 > 0.85)
+  - land: H5 and L4 move alike (0.983 > 0.85)
+  - land: H5 and L5 move alike (0.988 > 0.85)
+  - land: L1 and L2 move alike (0.987 > 0.85)
+  - land: L1 and L3 move alike (0.996 > 0.85)
+  - land: L1 and L4 move alike (0.98 > 0.85)
+  - land: L1 and L5 move alike (0.993 > 0.85)
+  - land: L2 and L3 move alike (0.978 > 0.85)
+  - land: L2 and L4 move alike (0.952 > 0.85)
+  - land: L2 and L5 move alike (0.971 > 0.85)
+  - land: L3 and L4 move alike (0.982 > 0.85)
+  - land: L3 and L5 move alike (0.993 > 0.85)
+  - land: L4 and L5 move alike (0.98 > 0.85)
