@@ -1,7 +1,7 @@
 {
   "game": "mimic_overbite",
   "studio": "AsteraWorks",
-  "builtAt": "2026-11-28T04:08:20.269Z",
+  "builtAt": "2026-12-02T11:57:25.999Z",
   "targetRtp": 96.22,
   "rtpBand": [
     96.15,
@@ -467,18 +467,18 @@
       "cost": 300,
       "label": "Mystery Chest",
       "rtp": 96.22,
-      "hitRate": 0.899,
-      "hitOneIn": 1.112,
-      "winBelowCostPct": 69.43,
+      "hitRate": 0.8862,
+      "hitOneIn": 1.128,
+      "winBelowCostPct": 68.06,
       "maxWin": 10000,
-      "maxWinOneIn": 1559,
+      "maxWinOneIn": 1563,
       "maxWinNatural": {
-        "found": 162,
+        "found": 151,
         "searched": 930000
       },
-      "tilt": -0.00031,
-      "naturalRtp": 96.238,
-      "books": 61035,
+      "tilt": -0.02227,
+      "naturalRtp": 97.462,
+      "books": 61043,
       "layers": [
         {
           "ad": "none",
@@ -491,9 +491,9 @@
           "keptFromSearch": 0,
           "published": 20000,
           "maxWinRoundsFound": 0,
-          "naturalMeanX": 0.5691,
+          "naturalMeanX": 0.4946,
           "tableShare": 0.25,
-          "meanWinX": 0.5691
+          "meanWinX": 0.4945
         },
         {
           "ad": "feed",
@@ -503,12 +503,12 @@
           "sims": 15000,
           "search": 600000,
           "keepX": 3000,
-          "keptFromSearch": 451,
-          "published": 15451,
-          "maxWinRoundsFound": 27,
-          "naturalMeanX": 94.9142,
+          "keptFromSearch": 457,
+          "published": 15457,
+          "maxWinRoundsFound": 22,
+          "naturalMeanX": 95.6993,
           "tableShare": 0.33,
-          "meanWinX": 94.8922
+          "meanWinX": 94.1258
         },
         {
           "ad": "gold",
@@ -518,12 +518,12 @@
           "sims": 15000,
           "search": 300000,
           "keepX": 4000,
-          "keptFromSearch": 584,
-          "published": 15584,
-          "maxWinRoundsFound": 66,
-          "naturalMeanX": 292.4139,
+          "keptFromSearch": 586,
+          "published": 15586,
+          "maxWinRoundsFound": 55,
+          "naturalMeanX": 293.2317,
           "tableShare": 0.34,
-          "meanWinX": 292.3438
+          "meanWinX": 288.2583
         },
         {
           "ad": "open",
@@ -535,45 +535,45 @@
           "keepX": 0,
           "keptFromSearch": 0,
           "published": 10000,
-          "maxWinRoundsFound": 69,
-          "naturalMeanX": 1972.8535,
+          "maxWinRoundsFound": 74,
+          "naturalMeanX": 2012.274,
           "tableShare": 0.08,
-          "meanWinX": 1972.5802
+          "meanWinX": 1993.338
         }
       ],
       "bonuses": {
         "feed": {
           "name": "Feeding Time",
           "oneIn": 3.0303,
-          "meanWinX": 94.5115,
-          "meanSpins": 10.411,
-          "retriggerPct": 7.54,
+          "meanWinX": 93.721,
+          "meanSpins": 10.405,
+          "retriggerPct": 7.48,
           "jawAt8RowsPct": 0,
-          "toothAt500Pct": 19.6,
-          "pAtLeast5000xPct": 0.0191,
-          "maxWinPct": 0.0045
+          "toothAt500Pct": 19.36,
+          "pAtLeast5000xPct": 0.0184,
+          "maxWinPct": 0.0034
         },
         "gold": {
           "name": "Gold Fillings",
           "oneIn": 2.94118,
-          "meanWinX": 292.0163,
-          "meanSpins": 6.248,
-          "retriggerPct": 4.59,
+          "meanWinX": 287.9162,
+          "meanSpins": 6.247,
+          "retriggerPct": 4.68,
           "jawAt8RowsPct": 0,
-          "toothAt500Pct": 77.74,
-          "pAtLeast5000xPct": 0.1232,
-          "maxWinPct": 0.022
+          "toothAt500Pct": 77.6,
+          "pAtLeast5000xPct": 0.1112,
+          "maxWinPct": 0.0171
         },
         "open": {
           "name": "Open Wide",
           "oneIn": 12.5,
-          "meanWinX": 1972.322,
-          "meanSpins": 10.374,
-          "retriggerPct": 7.23,
-          "jawAt8RowsPct": 7.23,
-          "toothAt500Pct": 99.69,
-          "pAtLeast5000xPct": 4.898,
-          "maxWinPct": 0.6896
+          "meanWinX": 1993.0521,
+          "meanSpins": 10.49,
+          "retriggerPct": 7.8,
+          "jawAt8RowsPct": 7.8,
+          "toothAt500Pct": 99.98,
+          "pAtLeast5000xPct": 5.1861,
+          "maxWinPct": 0.7129
         }
       },
       "bigWins": {
@@ -581,20 +581,20 @@
         "withClusterMultAtLeast250Pct": null
       },
       "winTiers": {
-        "atLeast20xOneIn": 1.88005,
-        "atLeast100xOneIn": 3.09548,
-        "atLeast1000xOneIn": 11.8947
+        "atLeast20xOneIn": 1.88287,
+        "atLeast100xOneIn": 3.10964,
+        "atLeast1000xOneIn": 11.9362
       },
       "risk": {
-        "stdDevBet": 746.435,
-        "stdDevPerCost": 2.488,
-        "pAtLeast5000x": 0.004401,
-        "pAtLeast10000x": 0.0006413,
+        "stdDevBet": 751.046,
+        "stdDevPerCost": 2.503,
+        "pAtLeast5000x": 0.004588,
+        "pAtLeast10000x": 0.0006398,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 5378.5,
-        "cvar1pctPerCost": 17.93
+        "cvar1pctBet": 5453.3,
+        "cvar1pctPerCost": 18.18
       },
-      "seconds": 92.6,
+      "seconds": 98.3,
       "mysteryShares": {
         "none": 0.25,
         "feed": 0.33,
@@ -604,7 +604,7 @@
     }
   },
   "mergedFrom": {
-    "builtAt": "2026-11-26T21:59:46.315Z",
+    "builtAt": "2026-12-02T11:07:48.736Z",
     "rebuilt": [
       "mystery"
     ]

@@ -2,57 +2,61 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-12-01T08:06:47.742Z",
-  "sure": 44,
+  "tarih": "2026-12-02T11:27:23.235Z",
+  "sure": 482,
   "tam": false,
   "gruplar": [
-   "social"
+   "kurulum"
   ],
-  "sayi": 11,
+  "sayi": 12,
   "kalan": 0,
   "hiz": 6
  },
- "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 72 rows and amounts, every picture loaded": {
+ "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "{\"normal\":[\"how:0/0/0\",\"pay:9/9/72\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:9/9/72\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+  "note": "b4af93c6486afa475a436e28e99e9afca7adb72159bf1ecdb3544d9e3ff8a67e"
  },
- "social: social: the game's own texts (47: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
-  "note": "[]"
+  "note": "[\"aw\",\"aw\"]"
  },
- "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
-  "pass": true,
-  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":532,\"sozluk\":155,\"oyun\":63},\"not\":[]}"
- },
- "social: social: no warning from the shell (restricted words in any game text)": {
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
   "pass": true,
   "note": "[]"
  },
- "social: social XGC: balance and play amount in GC, no \"$\"": {
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
   "pass": true,
-  "note": "[\"1,000.36 GC\",\"1.00 GC\"]"
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
  },
- "social: social: the game's social mode names are used (Extra Bait)": {
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
   "pass": true,
-  "note": "Extra Bait"
+  "note": "[]"
  },
- "social: social: a bonus round showed its intro and total cards (read for the scan)": {
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
   "pass": true,
   "note": ""
  },
- "social: no page error": {
+ "kurulum: test ids found by the engine": {
   "pass": true,
-  "note": "0 errors"
+  "note": "{\"kayip\":1,\"kazanc\":9,\"kurus\":17,\"sayim\":8767,\"buyuk\":1119,\"bonus\":10000001,\"bonusBuyuk\":10000002,\"uzun\":10000003,\"maks\":1334,\"altin\":212,\"acik\":30000023,\"uzatma\":30000057,\"bos\":65,\"myAltin\":20000001,\"tac\":3}"
  },
- "social: social scan control: in the normal mode the same scan finds restricted words (38, e.g. buy, bet, paytable, pay, pays)": {
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
   "pass": true,
   "note": ""
  },
- "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1644 texts) has no restricted phrase": {
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - H1.land: reaches 15.276 % into the neighbour cell |   - H1.win: reaches 14.286 % into the neighbour cell |   - H3.land: reaches 13.444 % into the neighbour cell |   - H3.win: bounding box leans 10.651 % to one side (a part reaches out)"
+ },
+ "kurulum: every engine symbol has a definition": {
   "pass": true,
   "note": "[]"
  },
- "social: social: no restricted phrase in hidden DOM texts either": {
+ "kurulum: every sound the handlers play is in a pack with files (49 names)": {
   "pass": true,
   "note": "[]"
  }

@@ -73,7 +73,8 @@ const ID = {   // Mimic Overbite events (math/OLAYLAR.md)
   maks: kimlikBul('gold', b => b.payoutMultiplier === E.WINCAP, 60000),
   altin: kimlikBul('base', b => sade(b) && b.events.some(e => e.type === 'bite' && e.teeth.some(v => v >= 10)) && b.payoutMultiplier < 3000),       // a tooth turns gold
   acik: kimlikBul('mystery', b => b.events[0].kind === 'open' && b.events.some(e => e.type === 'jawOpen' && e.reason === 'retrigger')),           // Open Wide, the jaw opens to 8
-  bos: kimlikBul('mystery', b => b.events[0].kind === 'none' && b.events[1].locks.length === 2 && b.events[1].locks[1][0] <= 4),   // blank Mystery: 2 natural padlocks, columns still turning after the 2nd
+  uzatma: kimlikBul('mystery', b => b.events[0].kind === 'open' && b.events.some(e => e.type === 'overtime') && !b.events.some(e => e.type === 'retrigger')),   // v0.5.0: Mystery Open Wide under 300x gets extra spins
+  bos: kimlikBul('mystery', b => b.events[0].kind === 'none' && b.events[1].locks.length === 2 && b.events[1].locks[1][0] <= 4),   // blank Mystery: the 2 padlocks of columns 1-2, columns 3-7 still turning after the 2nd
   myAltin: kimlikBul('mystery', b => b.events[0].kind === 'gold' && b.payoutMultiplier < 60000 && !b.events.some(e => e.type === 'retrigger')),   // Mystery -> Gold Fillings
   tac: kimlikBul('crown', b => b.payoutMultiplier < 5000 && b.events[0].teeth.some(v => v >= 100)),
 };
@@ -183,7 +184,9 @@ const GRUPLAR = {
     yeni(); await ac();
     const k = (await sahne()).oyun.kutu, bar = await J(`(() => { const r = document.querySelector('[data-ui="bar"]').getBoundingClientRect(); return { x: r.left, y: r.top, r: r.right, b: r.bottom }; })()`);
     ok('16:9: board + frame take at least 74 % of the height (' + (k.h / 720 * 100).toFixed(1) + ' %)', k.h / 720 >= 0.74, k);
-    ok('16:9: the cell is at least 76 px (' + k.hucre.toFixed(1) + ')', k.hucre >= 76 - 0.01, k.hucre);
+    // v0.5.0 (visual audit b, 2 Dec): 70 design px of headroom over the lid (its lift in the bonus and big poses cut the eyes
+    // at the screen's top), so at 1280x720 the cell went from 76 to 68 px
+    ok('16:9: the cell is at least 68 px (' + k.hucre.toFixed(1) + ')', k.hucre >= 68 - 0.01, k.hucre);
     ok('16:9: the chest ends above the bar with room to breathe (' + (bar.y - (k.y + k.h)).toFixed(1) + ' px)', bar.y - (k.y + k.h) >= 5, { alt: k.y + k.h, bar: bar.y });
     ok('16:9: the board is centred', Math.abs(k.x + k.w / 2 - 640) < 2, k.x + k.w / 2);
     ok('16:9: the logo sits top left, about 20 % of the width', k.logo.x < 40 && k.logo.y < 40 && Math.abs(k.logo.w / 1280 - 0.2) <= 0.02, k.logo);
@@ -192,8 +195,9 @@ const GRUPLAR = {
         if (x < bar.right && x + w > bar.left && y < bar.bottom && y + h > bar.top) out.push(ad); };
       Sahne.katman.arka.children.forEach((c, i) => (c.children || []).forEach((o, j) => yokla('arka' + i + '.' + j, o))); yokla('sandik', SahneOyun.sandik); return out; })()`);
     t('nothing of the scene touches the bar (chest, gold piles, chains)', dokunan.filter(a => a !== 'arka0.0' && a !== 'arka0.1'), []);
-    const tongue = await J(`(() => { const m = SahneOyun.maskot, p = m.parca('tongueA'); return [p ? (p.visible && p.alpha > 0.01) : null, m.durum]; })()`);
-    ok('the tongue rests inside the mouth (hidden) while the chest idles', tongue[0] === false && tongue[1] === 'idle', tongue);
+    // v0.5.0 (audit 3): the tongue is never faded out; at rest its tip lies under the board's foot (6 rows: y 228), clipped by the mouth
+    const tongue = await J(`(() => { const m = SahneOyun.maskot, u = SahneOyun.dilUc; return [u == null || u >= -228 + 6 * 76 - 0.5, m.durum, u]; })()`);
+    ok('the tongue rests inside the mouth (hidden under the foot) while the chest idles', tongue[0] === true && tongue[1] === 'idle', tongue);
     await p.size(720, 1280, false); await kadar('innerWidth === 720', 4000); await sleep(400);
     const kp = (await sahne()).oyun.kutu, fp = (await oyun()).bolge.free;
     ok('9:16: the chest (hinges included) stays on the screen and above the bar', kp.x >= 0 && kp.x + kp.w <= 720 && kp.y + kp.h <= fp.y + fp.h + 1, { kutu: kp, free: fp });
@@ -320,10 +324,25 @@ const GRUPLAR = {
       [false, 'open', 5, b.events.find(e => e.type === 'fsEnd').win, b.payoutMultiplier, 6, true]);
     t('balance after Open Wide = RGS', (await durum()).balance, 100000 * S - 300 * S + b.payoutMultiplier * S / 100);
     hataYok();
+    // v0.5.0 (the owner, 29 Nov): Open Wide from the Mystery Chest never pays under 300x: below it, one extra spin at a time
+    const u = kitap('mystery', ID.uzatma), ot = u.events.filter(e => e.type === 'overtime'), fe = u.events.find(e => e.type === 'fsEnd');
+    ok('Mystery Open Wide with extra spins found by the engine', !!ID.uzatma && ot.length > 0, { id: ID.uzatma, extra: ot.length });
+    yeni({ force: { mystery: ID.uzatma }, balance: 100000 * S }); await ac();
+    await p.eval(`${K}.ozellik('mystery')`); await kadar(`${K}.ui.isOpen('confirm')`, 4000); await tikla('confirm-ok'); await sleep(150);
+    await p.eval(`${K}.ui.closeAll()`);
+    await p.eval(`${K}.spin()`); await bosta(240000);
+    const o3 = await oyun(), s3 = (await sahne()).oyun;
+    t('Mystery Open Wide under 300x: every extra spin is shown (stage overtime count, the kit counts +1 spin), the round pays at least 300x and the RGS amount',
+      [s3.sayac.uzatma, o3.kanca.filter(k => k === 'retrigger').length, fe.extra, u.payoutMultiplier >= 30000, o3.son.final.win, o3.son.bonusEnd.win],
+      [ot.length, ot.length, ot.length, true, u.payoutMultiplier, fe.win]);
+    t('balance after Open Wide with extra spins = RGS', (await durum()).balance, 100000 * S - 300 * S + u.payoutMultiplier * S / 100);
+    hataYok();
   },
 
   // v0.2.0 (the owner, 28 Nov): no card row in Mystery. The buy spin shows the result: padlocks land, 2 on screen slow the
-  // columns still turning, 3/4/5+ start a bonus and the kit's bonus card names it. A blank result shows its natural 0-2 padlocks.
+  // columns still turning, 3/4/5+ start a bonus and the kit's bonus card names it.
+  // v0.5.0 (the owner, 2 Dec): every Mystery buy spin lands a padlock in columns 1 AND 2 (blank = exactly those 2); the
+  // dimming under tension is never darker than ~35%.
   async mystery() {
     const izle = `window.__myKart = 0; clearInterval(window.__myIz); window.__myIz = setInterval(() => { if (${K}.ui.isOpen('mystery') || document.querySelector('[data-ui="mystery-card"]')) window.__myKart++; }, 20)`;
     const b = kitap('mystery', ID.bos), r0 = b.events.find(e => e.type === 'reveal');
@@ -333,8 +352,12 @@ const GRUPLAR = {
     await spin();
     const o = await oyun(), s = (await sahne()).oyun, ses = await J('SahneOyun.sesGunluk');
     t('blank Mystery: the Mystery card never opens, hooks.mystery is never called, no bonus follows', [await J('window.__myKart'), o.kanca.includes('mystery'), o.kanca.includes('bonusStart')], [0, false, false]);
-    t('blank Mystery: padlocks counted on the board = the book\'s (a natural 2, not forced)', [s.sayac.kilit, r0.locks.length, r0.board.flat().filter(x => x === 'S').length], [[2], 2, 2]);
+    t('blank Mystery: padlocks counted on the board = the book\'s: 2, in columns 1 and 2', [s.sayac.kilit, r0.locks.length, r0.board.flat().filter(x => x === 'S').length, r0.locks.map(l => l[0])], [[2], 2, 2, [0, 1]]);
     ok('blank Mystery: with 2 padlocks on screen the columns still turning slow down (anticipation)', (ses.anticipation || 0) > 0, ses.anticipation || 0);
+    { const k = await J('SahneOyun.karartRenk'), l = (0.2126 * (k >> 16 & 255) + 0.7152 * (k >> 8 & 255) + 0.0722 * (k & 255)) / 255;
+      ok('the board\'s dimming (tension and wins) is not darker than ~35%', l >= 0.64, 'tint 0x' + (k >>> 0).toString(16) + ', ' + Math.round((1 - l) * 100) + '% darker'); }
+    { let az = 0; for (const L of E.katmanlar('mystery')) for (let i = 1; i <= 500; i++) { const r = E.playRound('mystery', L.taban + i).events.find(e => e.type === 'reveal'); if (r.board[0].concat(r.board[1]).filter(x => x === 'S').length < 2) az++; }
+      t('every Mystery buy spin (2000 books, every result) shows 2 padlocks in columns 1-2', az, 0); }
     t('balance after a blank Mystery = RGS', (await durum()).balance, 1000 * S - 300 * S + b.payoutMultiplier * S / 100);
     // Mystery -> Gold Fillings: 4 padlocks land, the kit's bonus card says which bonus
     const g = kitap('mystery', ID.myAltin), g0 = g.events.find(e => e.type === 'reveal');
@@ -343,7 +366,7 @@ const GRUPLAR = {
     await p.eval(izle);
     await spin();
     const o2 = await oyun(), s2 = (await sahne()).oyun;
-    t('Mystery -> Gold Fillings: no Mystery card; 4 padlocks land; the bonus card names Gold Fillings', [await J('window.__myKart'), o2.kanca.includes('mystery'), s2.sayac.kilit[0], g0.locks.length, o2.son.bonusStart && o2.son.bonusStart.kind], [0, false, 4, 4, 'gold']);
+    t('Mystery -> Gold Fillings: no Mystery card; 4 padlocks land, 2 of them in columns 1-2; the bonus card names Gold Fillings', [await J('window.__myKart'), o2.kanca.includes('mystery'), s2.sayac.kilit[0], g0.locks.length, g0.locks.filter(l => l[0] <= 1).length, o2.son.bonusStart && o2.son.bonusStart.kind], [0, false, 4, 4, 2, 'gold']);
     t('balance after Mystery -> Gold Fillings = RGS', (await durum()).balance, 10000 * S - 300 * S + g.payoutMultiplier * S / 100);
     hataYok();
   },

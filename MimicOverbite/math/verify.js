@@ -28,15 +28,19 @@ const BANT = build.rtpBand || AYAR.bant;
 const result = { checkedAt: new Date().toISOString(), fullVerification: !only, engineSha256: sha(path.join(ROOT, 'engine.js')), rtpBand: BANT, modes: {}, errors: [] };
 if (sha(path.join(ROOT, 'engine.js')) !== sha(path.join(ROOT, 'game/engine.js'))) result.errors.push('engine.js and game/engine.js differ');
 if (build.simsScale !== 1) result.errors.push('the build used --scale ' + build.simsScale + ': a reduced build is a pipeline test, not a release');
-// Mystery 'none' (v0.2.0): the opening drop shows 0-2 padlocks with the base game's natural odds (never forced to 2)
-const NONE_LOCKS = [0, 0, 0];
+// v0.5.0 (the owner, 2 Dec): every Mystery buy spin shows a padlock in BOTH of the first two columns; nothing = exactly 2
+// (replaces the v0.2.0 rule "nothing shows 0-2 padlocks with the base game's natural odds")
+const ILK_IKI = { books: 0, ok: 0, none: 0, noneTwo: 0 };
 const pct = (n, d) => Number(n * 100000000n / d) / 1000000;
 
 // ---------------- game-specific: the rules written again, without the engine's code ----------------
 const COLS = 7, CAP = 1000000, MINC = 5, LADDER = [1, 2, 3, 5, 10, 25, 50, 100, 250, 500];
 const PAYING = ['L1', 'L2', 'L3', 'L4', 'L5', 'H4', 'H3', 'H2', 'H1'], SIZE_FROM = [5, 6, 7, 8, 10, 13, 17, 21];
 const PAY = E.T.pay, FS = E.T.fs, RETRIGGER = 5, MAX_SPINS = 30, CROWNS = E.T.crown.v;
-const TYPES = new Set(['reveal', 'clusterWin', 'bite', 'tumble', 'spinEnd', 'fsTrigger', 'jawOpen', 'fsSpin', 'retrigger', 'fsEnd', 'mystery', 'crown', 'wincap', 'finalWin']);
+const TYPES = new Set(['reveal', 'clusterWin', 'bite', 'tumble', 'spinEnd', 'fsTrigger', 'jawOpen', 'fsSpin', 'retrigger', 'fsEnd', 'mystery', 'crown', 'wincap', 'finalWin', 'overtime', 'floorTopUp']);
+// v0.5.0: Open Wide from the Mystery Chest never ends under 300x the bet (round total): one extra spin at a time
+const MYSTERY_FLOOR = 30000, FLOOR_SPINS = 100;
+const OVERTIME = { books: 0, withExtra: 0, extraSpins: 0, maxExtra: 0, topUps: 0, minTotal: Infinity };
 const payFor = (sym, n) => { let k = SIZE_FROM.length - 1; while (n < SIZE_FROM[k]) k--; return PAY[sym][k]; };
 const climb = (v, k, top) => { if (v >= top) return v; let i = LADDER.indexOf(v); let j = Math.min(i + k, LADDER.length - 1); while (LADDER[j] > top) j--; return LADDER[j]; };
 // clusters of the board g[c][r]: 4-neighbour flood fill per paying symbol, Wild joins, at least one paying symbol
@@ -107,15 +111,25 @@ function replay(b, mode, layer, check) {
       g = g.map((col, c) => { const keep = col.filter((_, r) => !removed.has(c * 16 + r)); const d = tu.drop[c]; check(d.length === st.rows - keep.length && d.every(s => PAYING.includes(s) || s === 'W'), 'tumble drop ' + id); return d.concat(keep); });
     }
     if (spinWin > 0) { const se = want('spinEnd'); if (se && se.type === 'spinEnd') { check(se.win === Math.min(spinWin, CAP - st.before) && se.steps === steps, 'spin end ' + id); i++; } }
-    return { win: cap ? CAP - st.before : spinWin, locks: locks.length, capped: cap };
+    return { win: cap ? CAP - st.before : spinWin, locks: locks.length, ilkIki: g[0].filter(s => s === 'S').length + g[1].filter(s => s === 'S').length, capped: cap };
   }
-  function free(kind, before) {
+  function free(kind, before, floor) {
     const K = FS[kind], e = want('fsTrigger'); if (!e || e.type !== 'fsTrigger') return null; i++;
     const st = { gameType: 'freegame', rows: 6, teeth: new Array(COLS).fill(K.start), step: K.step, top: K.top, before };
     check(e.kind === kind && e.spins === K.spins && e.step === K.step && JSON.stringify(e.teeth) === JSON.stringify(st.teeth), 'bonus entry ' + id);
     if (K.rows > 6) { const j = want('jawOpen'); if (j && j.type === 'jawOpen') { check(j.from === 6 && j.to === K.rows, 'jaw at entry ' + id); i++; } st.rows = K.rows; }
-    let left = K.spins, n = 0, win = 0, cap = false;
-    while (left > 0) {
+    let left = K.spins, n = 0, win = 0, cap = false, extra = 0;
+    for (;;) {
+      if (left <= 0) {
+        if (!floor || before + win >= floor) break;
+        if (extra >= FLOOR_SPINS) {
+          const t = want('floorTopUp'); if (!t || t.type !== 'floorTopUp') return null; i++;
+          check(t.add === floor - before - win && t.total === floor, 'floor top-up ' + id); win += t.add; OVERTIME.topUps++; break;
+        }
+        extra++; left = 1;
+        const o = want('overtime'); if (!o || o.type !== 'overtime') return null; i++;
+        check(o.total === before + win && o.floor === floor && o.extra === extra, 'overtime ' + id);
+      }
       left--; n++;
       const s = want('fsSpin'); if (!s || s.type !== 'fsSpin') return null; i++;
       check(s.n === n && s.left === left && s.rows === st.rows, 'free spin counter ' + id);
@@ -129,7 +143,8 @@ function replay(b, mode, layer, check) {
       }
     }
     if (cap) { const w = want('wincap'); if (w && w.type === 'wincap') { check(w.win === CAP, 'wincap ' + id); i++; } capped = true; }
-    const f = want('fsEnd'); if (f && f.type === 'fsEnd') { check(f.kind === kind && f.spins === n && f.win === win && f.rows === st.rows && JSON.stringify(f.teeth) === JSON.stringify(st.teeth), 'bonus end ' + id); i++; }
+    const f = want('fsEnd'); if (f && f.type === 'fsEnd') { check(f.kind === kind && f.spins === n && f.win === win && f.rows === st.rows && JSON.stringify(f.teeth) === JSON.stringify(st.teeth) && (floor ? f.extra === extra : !('extra' in f)), 'bonus end ' + id); i++; }
+    if (floor) { OVERTIME.books++; if (extra) OVERTIME.withExtra++; OVERTIME.extraSpins += extra; if (extra > OVERTIME.maxExtra) OVERTIME.maxExtra = extra; check(cap || before + win >= floor, 'Mystery Open Wide under its floor ' + id); if (before + win < OVERTIME.minTotal) OVERTIME.minTotal = before + win; }
     return { win, spins: n };
   }
   let kind = null, bonusWin = 0;
@@ -144,10 +159,10 @@ function replay(b, mode, layer, check) {
     const r = spin({ gameType: 'basegame', rows: 6, teeth: new Array(COLS).fill(1), step: 1, top: 500, before: 0 }); if (!r) return {};
     total = r.win;
     if (E.isSpin(mode)) { kind = r.locks >= 5 ? 'open' : r.locks === 4 ? 'gold' : r.locks === 3 ? 'feed' : null; check(kind === layer.kind && r.locks >= layer.lo && r.locks <= layer.hi, 'round is in the wrong layer ' + id); }
-    else if (mode === 'mystery') { kind = layer.kind; check(kind ? r.locks === E.LOCKS_OF[kind] : r.locks >= 0 && r.locks <= 2, 'Mystery padlocks ' + id); if (!kind && r.locks <= 2) NONE_LOCKS[r.locks]++; }
+    else if (mode === 'mystery') { kind = layer.kind; check(r.locks === (kind ? E.LOCKS_OF[kind] : 2), 'Mystery padlocks ' + id); ILK_IKI.books++; if (r.ilkIki >= 2) ILK_IKI.ok++; else check(false, 'Mystery buy spin without 2 padlocks in columns 1-2 ' + id); if (!kind) { ILK_IKI.none++; if (r.locks === 2) ILK_IKI.noneTwo++; } }
     else { kind = mode; check(r.locks === E.LOCKS_OF[kind], 'bought bonus padlocks ' + id); }
     if (r.capped) { const w = want('wincap'); if (w && w.type === 'wincap') i++; capped = true; kind = null; }
-    else if (kind) { const f = free(kind, total); if (!f) return {}; bonusWin = f.win; total += f.win; }
+    else if (kind) { const f = free(kind, total, mode === 'mystery' && kind === 'open' ? MYSTERY_FLOOR : 0); if (!f) return {}; bonusWin = f.win; total += f.win; }
   }
   const fw = want('finalWin');
   check(fw && fw.type === 'finalWin' && i === ev.length - 1 && fw.win === Math.min(total, CAP) && (capped ? fw.win === CAP : fw.win < CAP || total >= CAP), 'round total / trailing events ' + id);
@@ -214,14 +229,15 @@ function replay(b, mode, layer, check) {
       const expected = build.modes[m.name].bonuses[kind];
       check(!!expected && Math.abs(expected.meanWinX - meanWinX) < 0.002, 'bonus report mismatch ' + kind);
     }
-    let noneLocks;
+    let firstTwoColumns;
     if (m.name === 'mystery') {
-      const tot = NONE_LOCKS[0] + NONE_LOCKS[1] + NONE_LOCKS[2], bw = E.T.locks.base, bs = bw[0] + bw[1] + bw[2];
-      noneLocks = { books: tot, counts: NONE_LOCKS.slice(), sharePct: NONE_LOCKS.map(c => +(c / tot * 100).toFixed(2)), naturalPct: [0, 1, 2].map(k => +(bw[k] / bs * 100).toFixed(2)) };
-      for (let k = 0; k < 3; k++) { const p = bw[k] / bs, sd = Math.sqrt(p * (1 - p) / tot); check(tot > 1000 && Math.abs(NONE_LOCKS[k] / tot - p) < 5 * sd, 'Mystery none padlocks are not the natural 0-2 distribution (' + k + ')'); }
+      firstTwoColumns = { books: ILK_IKI.books, atLeastTwo: ILK_IKI.ok, pct: ILK_IKI.books ? +(ILK_IKI.ok / ILK_IKI.books * 100).toFixed(4) : 0, noneBooks: ILK_IKI.none, noneExactlyTwo: ILK_IKI.noneTwo };
+      check(ILK_IKI.books === n && ILK_IKI.ok === n && ILK_IKI.noneTwo === ILK_IKI.none, 'Mystery first two columns: not every book shows 2 padlocks');
     }
-    result.modes[m.name] = { passed: !errors.length, books: n, noneLocks, engineSamples, rtp, hitPct: pct(hitW, W), stdDevX: +sd.toFixed(3), maxWin: E.WINCAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, examples, errors };
-    console.log(m.name.padEnd(8) + ' books ' + n + '  rtp ' + rtp.toFixed(6) + '%  sd ' + sd.toFixed(3) + 'x  engine samples ' + engineSamples + '  ' + (errors.length ? 'FAIL ' + errors.join('; ') : 'ok'));
+    let overtime;
+    if (m.name === 'mystery') { overtime = { openBooks: OVERTIME.books, withExtraSpins: OVERTIME.withExtra, extraSpins: OVERTIME.extraSpins, maxExtra: OVERTIME.maxExtra, topUps: OVERTIME.topUps, minRoundTotalX: OVERTIME.minTotal / 100 }; check(OVERTIME.books > 0 && OVERTIME.minTotal >= MYSTERY_FLOOR, 'Mystery Open Wide floor not met'); }
+    result.modes[m.name] = { passed: !errors.length, books: n, firstTwoColumns, overtime, engineSamples, rtp, hitPct: pct(hitW, W), stdDevX: +sd.toFixed(3), maxWin: E.WINCAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, examples, errors };
+    console.log(m.name.padEnd(8) + ' books ' + n + '  rtp ' + rtp.toFixed(6) + '%  sd ' + sd.toFixed(3) + 'x  engine samples ' + engineSamples + '  ' + (firstTwoColumns ? 'first-two-columns ' + firstTwoColumns.atLeastTwo + '/' + firstTwoColumns.books + '  ' : '') + (errors.length ? 'FAIL ' + errors.join('; ') : 'ok'));
   }
   if (!only && index.modes.length !== Object.keys(E.MODES).length) result.errors.push('not all modes published');
   for (const [k, v] of Object.entries(build.checks || {})) if (!v) result.errors.push('report check failed: ' + k);

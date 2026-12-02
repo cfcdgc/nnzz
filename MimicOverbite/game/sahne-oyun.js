@@ -17,7 +17,9 @@
   const SEMBOLLER = ['L1', 'L2', 'L3', 'L4', 'L5', 'H4', 'H3', 'H2', 'H1', 'W', 'S'];
   const DOLGU = ['L1', 'L2', 'L3', 'L4', 'L5', 'H4', 'H3', 'H2', 'H1'];     // the rushing strip never shows a padlock or a Wild
   const C = 76, COLS = 7, GT = -3 * C, LIDB = GT - 29, WALL = 36, BASE_H = 21;       // chest-local design px (origin: board centre)
-  const LID_TOP = LIDB - 100, KUTU = { w: 1280, h: 603, ust: -10 };                   // 16:9: frame 0..596 + 7 px to the bar
+  // 16:9: frame 0..666 + 7 px to the bar. v0.5.0 (chief's audit, 2 Dec): 70 px of headroom over the lid (ust 60, was -10): the
+  // gape / react_big poses lift the lid and the eyes ~55 design px over its rest line, they stayed cut at the top edge
+  const LID_TOP = LIDB - 100, KUTU = { w: 1280, h: 673, ust: 60 };
   const IZ = { L1: 0x2fe0d0, L2: 0xb8e02a, L3: 0xff3fa8, L4: 0xff6a2a, L5: 0xffc52a, H4: 0xff3048, H3: 0x2fd36b, H2: 0x4a7dff, H1: 0xdff4ff, W: 0xffd24a, S: 0x2ef0d8 };
   const BONUS = {   // each bonus: its own light, emblem and music
     feed: { renk: 0xff5a8a, perde: 0x3a0e2a, ton: [0x8a2050, 0.22, 0.42], amblem: 'bonus/feeding', muzik: 'bonus' },
@@ -31,13 +33,17 @@
     clusterWin: ['cluster_win', 'sum_flow', 'sum_stamp', 'count_tick', 'win_small', 'win_mid', 'win_big', 'sym_low', 'sym_goblet', 'sym_potion', 'sym_gem', 'sym_skull', 'sym_wild'],
     bite: ['bite_lift', 'bite_chomp', 'tooth_up', 'tooth_gold', 'crown_drop', 'tongue_lick'], tumble: ['pop', 'tumble_fall'],
     fsTrigger: ['bonus_trigger', 'sym_lock', 'bonus_intro', 'music:bonus', 'music:hidden'], jawOpen: ['jaw_open'], retrigger: ['retrigger'],
+    overtime: ['chest_growl', 'retrigger'], floorTopUp: ['tier_up'],
     fsEnd: ['bonus_outro', 'music:base'], wincap: ['max_win'], finalWin: ['bigwin_big', 'bigwin_mega', 'bigwin_epic', 'count_loop', 'count_end', 'chest_burp'],
     bosta: ['chain_creak', 'chest_gulp'],
   };
 
-  const SO = { hazir: false, para: v => String(v), esikler: { big: 20, mega: 50, epic: 200 }, OLAY_SES, C, GT, LIDB,
+  // v0.5.0 (the owner, 2 Dec): the dimming under tension and under a win is never darker than ~35% (tint 0xaba5b6 = 66% light)
+  const KARART = 0xaba5b6;
+  const SO = { karartRenk: KARART, hazir: false, para: v => String(v), esikler: { big: 20, mega: 50, epic: 200 }, OLAY_SES, C, GT, LIDB,
     sayac: { tur: 0, olay: {}, kutlama: 0, gecis: 0, isirik: 0, dis: 0, akis: 0, cene: 0, yalama: 0, zincir: 0, kilit: [] }, sesGunluk: {} };
   let Y = null, tahta = null, mimik = null, sandik = null, govde = null, cene = null, zemin = null, tahtaKap = null, logo = null, bolge = null;
+  let dilGolge = null;
   let rakam = null, arka = null, disler = [], kilit = null, durum = { bonus: null, turbo: 0, hizli: false, mesgul: false, satir: 6, port: false, k: 1, muzik: 'base' };
   let st = null, kutlama = null;
   const disDeger = [1, 1, 1, 1, 1, 1, 1];
@@ -53,9 +59,9 @@
   // 1. loading and building
   // =====================================================================================================================
   const DOSYALAR = ['bg/plate_land', 'bg/plate_port', 'bg/chain1', 'bg/chain2', 'bg/coins1', 'bg/coins2', 'bg/lantern', 'bg/bat_body', 'bg/bat_wingL', 'bg/bat_wingR', 'logo/logo',
-    'fx/beam', 'fx/bubble', 'fx/coin', 'fx/drop_wine', 'fx/dust', 'fx/glint', 'fx/glow_gold', 'fx/glow_teal',
-    'chest/lid', 'chest/eye', 'chest/eyelid', 'chest/pupil', 'chest/hinge', 'chest/lock', 'chest/lock_glow', 'chest/crown',
-    'chest/tongue_A', 'chest/tongue_B', 'chest/tongue_C', 'chest/teeth_low', 'chest/wall', 'chest/cap', 'chest/beam', 'chest/floor',
+    'fx/beam', 'fx/beam_soft', 'fx/bubble', 'fx/coin', 'fx/drop_wine', 'fx/dust', 'fx/glint', 'fx/glow_gold', 'fx/glow_teal',
+    'chest/lid', 'chest/lid_mask', 'chest/lid_socket', 'chest/eye', 'chest/eyelid', 'chest/pupil', 'chest/hinge', 'chest/lock', 'chest/lock_glow', 'chest/crown',
+    'chest/tongue_A', 'chest/tongue_B', 'chest/tongue_C', 'chest/tongue_rope', 'chest/teeth_low', 'chest/wall', 'chest/cap', 'chest/beam', 'chest/floor',
     'bonus/feeding', 'bonus/fillings', 'bonus/openwide', 'bonus/crown', 'bonus/mystery',
     'sym/10', 'sym/J', 'sym/Q', 'sym/K', 'sym/A', 'sym/goblet', 'sym/gem', 'sym/potion_body', 'sym/potion_cork', 'sym/skull_head', 'sym/skull_jaw',
     'sym/wild_base', 'sym/wild_top', 'sym/bonus_body', 'sym/bonus_shackle']
@@ -112,15 +118,17 @@
     arka.bg.anchor.set(0.5); K.addChild(arka.kap); arka.kap.addChild(arka.bg);
     // the cloud shadow: a big soft dark blot that slides over the vault (multiply), slow
     arka.bulut = new P.Sprite(S.Efekt.doku('yumusak')); arka.bulut.anchor.set(0.5); arka.bulut.blendMode = 'multiply'; arka.bulut.tint = 0x4a4466; arka.bulut.alpha = 0; arka.kap.addChild(arka.bulut);
-    arka.isik = spr('fx/beam', 300, { ax: 0.5, ay: 0 }); arka.isik.blendMode = 'add'; arka.isik.alpha = 0.3; arka.isik.rotation = 0.42; arka.kap.addChild(arka.isik);
-    arka.isik2 = spr('fx/beam', 300, { ax: 0.5, ay: 0 }); arka.isik2.blendMode = 'add'; arka.isik2.alpha = 0.12; arka.kap.addChild(arka.isik2);
+    arka.isik = spr('fx/beam_soft', 300, { ax: 0.5, ay: 0 }); arka.isik.blendMode = 'add'; arka.isik.alpha = 0.3; arka.isik.rotation = 0.42; arka.kap.addChild(arka.isik);
+    arka.isik2 = spr('fx/beam_soft', 300, { ax: 0.5, ay: 0 }); arka.isik2.blendMode = 'add'; arka.isik2.alpha = 0.12; arka.kap.addChild(arka.isik2);
     // the floor band: the lower part of the vault (the bar's strip and the floor under the chest) is calm dark stone, so the
     // bottom never reads as a pale band when a card dims the stage (v0.2.0, the owner: "altlar beyaz")
     // It lives in arka.on, which hayatKur puts on top of the background layer, with the gold piles on it.
     arka.on = new P.Container(); arka.on.label = 'arkaOn';
     arka.zemin = new P.Sprite(zeminDoku()); arka.zemin.label = 'zeminKoyu'; arka.zemin.tint = ZEMIN.renk;
-    arka.zeminAlt = new P.Sprite(P.Texture.WHITE); arka.zeminAlt.label = 'zeminKoyuAlt'; arka.zeminAlt.tint = ZEMIN.renk; arka.zeminAlt.alpha = ZEMIN.alfa;
-    arka.on.addChild(arka.zemin, arka.zeminAlt);
+    arka.zeminAlt = new P.Sprite(P.Texture.WHITE); arka.zeminAlt.label = 'zeminKoyuAlt'; arka.zeminAlt.tint = ZEMIN.renk;
+    // v0.5.0 (audit 4): both strips are drawn opaque and faded together (AlphaFilter): where they overlap by half a pixel the
+    // two alphas stacked into a dark 1 px line across the whole screen
+    { const k = new P.Container(); k.label = 'zeminKap'; k.filters = [new P.AlphaFilter({ alpha: ZEMIN.alfa })]; k.addChild(arka.zemin, arka.zeminAlt); arka.on.addChild(k); }
     // chains (+ their shadows, drawn first): the right one carries the lantern
     arka.golge = ['bg/chain1', 'bg/chain2'].map((k, i) => zincirKur(k, i, true));
     arka.zincir = ['bg/chain1', 'bg/chain2'].map((k, i) => zincirKur(k, i, false));
@@ -152,7 +160,7 @@
   const ZEMIN = { renk: 0x17111d, alfa: 0.68 };
   function zeminDoku() {
     const c = document.createElement('canvas'); c.width = 4; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 256);
-    for (let i = 0; i <= 16; i++) { const u = i / 16, e = u * u * (3 - 2 * u); gr.addColorStop(u, 'rgba(255,255,255,' + (e * ZEMIN.alfa).toFixed(3) + ')'); }
+    for (let i = 0; i <= 16; i++) { const u = i / 16, e = u * u * (3 - 2 * u); gr.addColorStop(u, 'rgba(255,255,255,' + e.toFixed(3) + ')'); }
     g.fillStyle = gr; g.fillRect(0, 0, 4, 256); return PX().Texture.from(c);
   }
 
@@ -185,7 +193,9 @@
       kap.addChild(f); ust.addChild(kap); z.parcalar.push(kap); z.aci.push(0); z.hiz.push(0); z.yay.push(FENER.yay); z.sonum.push(FENER.sonum);
       if (!golge) arka.fener = { kap, sprite: f, isik };
     }
-    if (golge) { view.alpha = 0.36; z.golge = true; }
+    // v0.5.0 (audit): the shadow fades as ONE picture (a filter): with the container's alpha every link faded on its own and
+    // the 3 px overlaps of the slices showed as dark lines across the shadow
+    if (golge) { view.filters = [new P.AlphaFilter({ alpha: 0.36 })]; z.golge = true; }
     z.boy = H; z.w = W; return z;
   }
   // the shadow: dark, the same angles a little exaggerated (the wall is behind and below the light)
@@ -231,8 +241,17 @@
     arka.isik2.position.set(g.x + g.w * (port ? 0.8 : 0.79), g.y - 20); arka.isik2.scale.set((port ? 1.9 : 1.7) * Math.max(0.6, s));
     arka.bulut.scale.set(Math.max(g.w, g.h) * 0.9 / arka.bulut.texture.width, Math.max(g.w, g.h) * 0.55 / arka.bulut.texture.height);
     arka.bulutYol = { x0: g.x + g.w * 1.1, x1: g.x - g.w * 0.1, y: g.y + g.h * 0.25 };
+    // (audit 6: on a phone both chains, swinging hardest at a bonus start, and their shadows stay inside the screen, the same
+    // margin on both sides; measured over the swing)
     // 9:16: the chest's top is high, so the chains hang from higher up (the lantern swings in the band beside the logo, above the chest)
-    arka.zincir[0].taban = [port ? g.x + 40 : f.x + f.w * 0.085, port ? g.y - 110 : g.y - 30]; arka.zincir[1].taban = [port ? g.x + g.w - 60 : f.x + f.w * 0.885, port ? g.y - 190 : g.y - 30];
+    arka.zincir[0].taban = [port ? g.x + 120 : f.x + f.w * 0.085, port ? g.y - 150 : g.y - 30]; arka.zincir[1].taban = [f.x + f.w * 0.885, g.y - 30];
+    // audit 8 (K5): on a phone the right chain is the left one's mirror image on screen (same height, same distance from its
+    // edge); the backdrop layer has its own transform, so the mirror is taken in the root's (screen's) coordinates
+    if (port) { const kok = S.kok, kap = arka.kap, z0 = arka.zincir[0].taban;
+      const sx = kok.toLocal(kap.toGlobal({ x: z0[0], y: z0[1] })).x, ayna = kap.toLocal(kok.toGlobal({ x: g.x + g.w - (sx - g.x), y: 0 })).x;
+      arka.zincir[1].taban = [ayna, z0[1]]; }
+    // v0.5.0 (audit): on a phone the lantern hung half off the right edge: in 9:16 the right chain carries no lantern
+    for (const z of [arka.zincir[ZINCIR.fener], arka.golge[ZINCIR.fener]]) if (z) z.parcalar[z.parcalar.length - 1].visible = !port;
     for (const z of arka.zincir.concat(arka.golge)) { z.view.scale.set((port ? 0.9 : 1) * 40 / z.w * 1.6 * Math.max(0.7, s)); if (!z.golge) z.view.position.set(z.taban[0], z.taban[1]); }
     // the floor band: from a little above the chest's foot (transparent) to the bottom of the screen (dark stone)
     const ayak = sandik ? sandik.y + (GT + durum.satir * C + BASE_H) * sandik.scale.y : g.y + g.h * 0.8, bk = SO.barKutu;
@@ -335,9 +354,19 @@
     mimik = S.Kukla.olustur(tanim, { tohum: 21 }); mimik.boyut(700, 720); mimik.on('fx', e => fx(e, mimik)); sandik.addChild(mimik.view);
     S.every(bedenUygula, { ambient: true });
     zemin = new P.Sprite(S.doku.al('chest/floor')); zemin.label = 'zemin'; mimik.araya(zemin, -10, { uzay: 'tanim' });
-    // the tongue lives above the mouth (behind the lid) and slides down out of it: each link is clipped to the mouth, so it
-    // never shows over the background and never pops in (masks follow the row count, cerceveCiz)
-    SO.dilMaske = ['tongueA', 'tongueB', 'tongueC'].map(n => { const m = new P.Graphics(); m.label = 'dilMaske'; mimik.view.children[0].addChild(m); const d = mimik.parca(n); if (d) d.mask = m; return m; });
+    // v0.5.0 (audit, 2 Dec): the tongue lives BELOW the mouth, behind the lower jaw, and comes up out of it (it hung from the
+    // lid before, from behind the upper teeth). Each link is clipped to the mouth, so its root never shows under the lower
+    // teeth and it never pops in; its rest line follows the row count (cerceveCiz). A soft shadow sits on its root.
+    // The mouth's back (gizli: dark throat) fills the band between the lid and the walls, so a lifted lid never shows the
+    // background wall through the mouth.
+    { const g = new P.Graphics(); g.label = 'girtlak'; g.rect(-266, LIDB - 74, 532, GT - LIDB + 78).fill(0x170b12); g.rect(-266, LIDB - 74, 532, 22).fill({ color: 0x000000, alpha: 0.45 }); mimik.araya(g, -11, { uzay: 'tanim' }); }
+    dilGolge = new P.Sprite(S.Efekt.doku('yumusak')); dilGolge.label = 'dilGolge'; dilGolge.anchor.set(0.5); dilGolge.tint = 0x000000; dilGolge.alpha = 0;
+    dilGolge.width = 190; dilGolge.height = 70; mimik.araya(dilGolge, 3.5, { uzay: 'tanim' });
+    // (audit 3: the tongue is never faded out, it always slides back down under the foot; the shadow follows its tip's height)
+    S.every(() => { const u = SO.dilUc, GB = GT + durum.satir * C; dilGolge.alpha = u == null ? 0 : 0.6 * Math.max(0, Math.min(1, (GB - u) / 50)); }, { ambient: true });
+    // (a white sprite, not a Graphics rectangle: Pixi's rectangle shortcut cut the rising tongue far above the board's foot)
+    SO.dilMaske = ['tongueA', 'tongueB', 'tongueC'].map(n => { const m = new P.Sprite(P.Texture.WHITE); m.label = 'dilMaske'; mimik.view.children[0].addChild(m); const d = mimik.parca(n); if (d) d.mask = m; return m; });
+    dilKur(P); gozMaske(P);
     tahtaKap = new P.Container(); tahtaKap.label = 'tahtaKap'; mimik.araya(tahtaKap, 0, { uzay: 'tanim' });
     govde = new P.Container(); govde.label = 'govde'; mimik.araya(govde, 4, { uzay: 'tanim' });
     // the body: two walls cut to height (the long painted plank), copper caps on top, the beam (lower jaw) with teeth and lock
@@ -362,7 +391,8 @@
       for (const s of [fil, altin]) s.scale.set(1 / 1.5);
       const h = fil.texture.height / 1.5, maske = new P.Graphics(); altin.mask = maske; kap.addChild(fil, altin, maske);
       const parilti = spr('fx/glint', 70); parilti.blendMode = 'add'; parilti.alpha = 0; kap.addChild(parilti);
-      const sy = 54, n = disRakam(); n.view.position.set(0, sy); kap.addChild(n.view);
+      // v0.5.0 (audit): the number smaller and higher, inside the part of the tooth under the lid (it hung past the tip)
+      const sy = 50, n = disRakam(); n.view.position.set(0, sy); kap.addChild(n.view);
       parilti.position.set(0, sy);
       const tac = spr('chest/crown', 46, { ax: 0.5, ay: 1 }); tac.visible = false;
       const tacKap = new P.Container(); tacKap.addChild(tac);
@@ -383,7 +413,7 @@
   /* a tooth's multiplier (v0.2.0, the owner: "x'ler bi karanlık"): the kit's painted gold numerals untinted, wrapped in a thick
      dark outline (eight dark copies around it) and a drop shadow, as large as the visible tooth allows; a long value ("x500")
      is scaled down to the tooth's width. Same API as a number view (kur, say, metin). */
-  const DIS_RAKAM = { yuk: 29, gen: 50, kontur: 2.6, renk: 0x140605, golge: [1.8, 2.6, 0.6] };
+  const DIS_RAKAM = { yuk: 25, gen: 46, kontur: 2.6, renk: 0x140605, golge: [1.8, 2.6, 0.6] };
   function disRakam() {
     const P = PX(), view = new P.Container(), bicim = v => 'x' + Math.round(v);
     const yap = () => sayi(DIS_RAKAM.yuk, { bicim, aralik: -0.12 });
@@ -400,13 +430,79 @@
       say(a, b, q) { sigdir(a, b); const q2 = Object.assign({}, q || {}); delete q2.ses; return Promise.all(hepsi.map(k => k.say(a, b, k === on ? q : q2))).then(() => sigdir(b)); } };
     return r;
   }
+  /* v0.5.0 (audit 6, 2 Dec: "the eyeballs and the eyelid strips stick out over the lid's top line"): the eyes, pupils and
+     eyelids are clipped by the lid's own silhouette (a white copy of the lid painting that follows the lid's transform every
+     frame), so no pixel of an eye is ever drawn outside the lid, in any pose. One mask per part (Pixi masks are not shared). */
+  function gozMaske(P) {
+    const kapak = mimik.parca('lid'), tex = S.doku.al('chest/lid_mask'); if (!kapak || !tex) return;
+    const fig = mimik.view.children[0], cift = [];
+    for (const n of ['eyeL', 'pupilL', 'blinkL', 'eyeR', 'pupilR', 'blinkR']) {
+      const d = mimik.parca(n); if (!d) continue;
+      const m = new P.Sprite(tex); m.label = 'gozMaske'; fig.addChild(m); d.mask = m; cift.push(m);
+    }
+    /* audit 7 (N1/N2): the mask is the lid silhouette with its eye holes filled (holes kept the eyes from showing at all);
+       a dark socket of the same hole shape sits under the eyes, so no wall or throat edge ever shows through a hole. */
+    const gozL = mimik.parca('eyeL'), yuvaTex = S.doku.al('chest/lid_socket');
+    if (gozL && yuvaTex) { const y = new P.Sprite(yuvaTex); y.label = 'gozYuva'; fig.addChildAt(y, fig.getChildIndex(gozL)); cift.push(y); }
+    SO.gozMaske = cift;
+    S.every(() => { for (const m of cift) { m.anchor.copyFrom(kapak.anchor); m.position.copyFrom(kapak.position); m.scale.copyFrom(kapak.scale); m.rotation = kapak.rotation; m.skew.copyFrom(kapak.skew); m.pivot.copyFrom(kapak.pivot); } }, { ambient: true });
+  }
+  /* v0.5.0 (audit 2, 2 Dec: "the tongue reads as three sausages, the joints show"): the three linked parts still carry the
+     motion (the clips move tongueA, B and C hang on it), but they are never drawn; one rope mesh with a single painted
+     tongue (wide root, tapering to a round tip, one groove) runs through their joints, so the tongue is one piece and bends
+     smoothly. Same mouth clip, same alpha and visibility as tongueA. The rope works at 2x (texture 600 x 168). */
+  function dilKur(P) {
+    const parca = ['tongueA', 'tongueB', 'tongueC'].map(n => mimik.parca(n)); if (parca.some(d => !d) || !P.MeshRope) return;
+    const N = 18, nok = []; for (let i = 0; i < N; i++) nok.push(new P.Point(0, 0));
+    const ip = new P.MeshRope({ texture: S.doku.al('chest/tongue_rope'), points: nok, textureScale: 0 }); ip.label = 'dilIp'; ip.scale.set(0.5);
+    mimik.araya(ip, 3, { uzay: 'tanim' });
+    const m = new P.Sprite(P.Texture.WHITE); m.label = 'dilMaske'; mimik.view.children[0].addChild(m); ip.mask = m; SO.dilMaske.push(m);
+    SO.dilIp = ip;
+    // the joints in the parts' own units: tongueA's root (just past its flat cut), A->B, B->C, C's round tip
+    const eklem = [['tongueA', 0, 12], ['tongueA', 0, -88], ['tongueB', 0, -88], ['tongueC', 0, -112]], f = () => mimik.fit || 1;
+    const cr = (a, b, c, d, t) => { const t2 = t * t, t3 = t2 * t; return 0.5 * (2 * b + (-a + c) * t + (2 * a - 5 * b + 4 * c - d) * t2 + (-a + 3 * b - 3 * c + d) * t3); };
+    S.every(() => {
+      for (const d of parca) d.renderable = false;
+      const a = parca[0]; ip.visible = a.visible; ip.alpha = a.alpha; if (!a.visible) { SO.dilUc = null; return; }
+      const k = f(), q = eklem.map(([n, x, y]) => { const p = mimik.nokta(n, x, y); return { x: p.x / k, y: p.y / k }; });
+      const ext = [{ x: 2 * q[0].x - q[1].x, y: 2 * q[0].y - q[1].y }, ...q, { x: 2 * q[3].x - q[2].x, y: 2 * q[3].y - q[2].y }];
+      for (let i = 0; i < N; i++) {
+        const u = i / (N - 1) * 3, s = Math.min(2, Math.floor(u)), t = u - s, P0 = ext[s], P1 = ext[s + 1], P2 = ext[s + 2], P3 = ext[s + 3];
+        nok[i].x = 2 * cr(P0.x, P1.x, P2.x, P3.x, t); nok[i].y = 2 * cr(P0.y, P1.y, P2.y, P3.y, t);
+      }
+      SO.dilUc = nok[N - 1].y / 2;
+      // audit 5 ("a stiff pink column"): a lifted tongue is never straight, a slow wave runs up it toward the tip (none at rest)
+      const GB = GT + durum.satir * C, kalk = Math.max(0, Math.min(1, (GB - SO.dilUc) / 80));
+      if (kalk > 0) {
+        let dx = nok[N - 1].x - nok[0].x, dy = nok[N - 1].y - nok[0].y; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+        const t = S.saat.ambient / 260;
+        for (let i = 1; i < N; i++) { const s = i / (N - 1), o = 2 * 15 * kalk * Math.pow(s, 1.6) * Math.sin(t - s * 4.2); nok[i].x += -dy * o; nok[i].y += dx * o; }
+      }
+    }, { ambient: true });
+  }
+  // the scene's lettering for short lines over the board (cream, thick dark outline, the studio's heavy face)
+  function yaziYap(metin, boy) { return new (PX().Text)({ text: metin, style: { fontFamily: 'AW Archivo, Arial Black, sans-serif', fontWeight: '900', fontSize: boy, fill: 0xffe7a3, stroke: { color: 0x2a1406, width: Math.round(boy / 5) }, letterSpacing: Math.round(boy / 9) } }); }
+  // v0.5.0 (audit 2): the kit's black "+N free spins" toast box read as a foreign card; the scene writes it instead
+  function kitToastKapat() { const k = root.Kabuk && root.Kabuk.son; if (k && k.ui && k.ui.toast) k.ui.toast(null); }
+  function ekSpinYazi(n) {
+    if (!sandik || !tahta) return; const m = tahtaMerkez(), o = sandik.scale.x, y = yaziYap('+' + n + (n === 1 ? ' SPIN' : ' SPINS'), 64);
+    y.anchor.set(0.5); y.position.set(m.x, m.y - durum.satir * C * 0.28 * o); y.scale.set(0.3 * o); S.katman.ust.addChild(y); SO.sayac.ekSpinYazi = (SO.sayac.ekSpinYazi || 0) + 1;
+    S.tween(T(0.28), e => y.scale.set((0.3 + 0.75 * e) * o), S.ease.out).then(() => S.wait(T(0.9))).then(() => S.tween(T(0.3), e => { y.alpha = 1 - e; y.position.y -= 0.6 * o; }))
+      .then(() => { y.parent && y.parent.removeChild(y); y.destroy(); });
+  }
   // the gold copy shows from the root down to k (0..1) of the tooth's height
   function disMaske(d, k) { d.altinK = k; d.maske.clear(); if (k > 0) d.maske.rect(-60, -2, 120, d.h * k + 2).fill(0xffffff); d.altin.visible = k > 0; }
   // the body for n rows: floor, walls, beam (lower jaw) at the board's foot
   function cerceveCiz(n) {
     const GB = GT + n * C, ust = LIDB - 18, P = PX();
-    zemin.position.set(-266, ust); zemin.width = 532; zemin.height = GB - ust;
-    for (const m of SO.dilMaske || []) m.clear().rect(-266, LIDB - 12, 532, GB - LIDB + 12).fill(0xffffff);
+    // (audit 6: the floor starts at the board's top; above it the dark throat. Its painted planks showed in the band over the
+    // board when the lid lifted)
+    zemin.position.set(-266, GT - 4); zemin.width = 532; zemin.height = GB - GT + 4;
+    for (const m of SO.dilMaske || []) { m.position.set(-266, LIDB - 12); m.width = 532; m.height = GB - LIDB + 12; }
+    // the tongue's rest line: its tip just under the board's foot (the clips raise it by up to 300); the root shadow on the foot
+    { const R = mimik.rig, i = R && R.index && R.index.tongueA, base = (SO.maskotTanim && SO.maskotTanim.base) || [0, 0]; if (i != null) R.parts[i].y = GB + 310 - base[1]; }
+    if (dilGolge) dilGolge.position.set(0, GB - 6);
+    { const R = mimik.rig, i = R && R.index && R.index.lock; if (i != null) { if (SO.kilit0 == null) SO.kilit0 = R.parts[i].y; R.parts[i].y = SO.kilit0 + (n - 6) * C; } }
     const tex = S.doku.al('chest/wall'), boy = Math.min(tex.height / 1.5, GB + BASE_H - 8 - ust);
     govde.duvar.forEach((d, i) => {
       d.texture = new P.Texture({ source: tex.source, frame: new P.Rectangle(tex.frame.x, tex.frame.y, tex.frame.width, Math.round(boy * 1.5)) });
@@ -425,8 +521,8 @@
     spin: [[0, 0, 1], [0.1, 0, 0.984], [0.26, -5, 1.012], [0.42, 0, 0.995], [0.62, 0, 1]],
     chomp: [[0, 0, 1], [0.05, 0, 0.972], [0.16, 0, 1.012], [0.28, 0, 0.996], [0.42, 0, 1]],
     small: [[0, 0, 1], [0.12, 0, 0.978], [0.3, -9, 1.016], [0.48, 0, 0.984], [0.64, 0, 1.005], [0.82, 0, 1]],
-    big: [[0, 0, 1], [0.18, 0, 0.962], [0.42, -18, 1.022], [1.2, -13, 1.01], [1.36, 0, 0.965], [1.5, 0, 1.008], [1.62, 0, 0.98], [1.8, 0, 1.004], [2.1, 0, 1]],
-    bonus: [[0, 0, 1], [0.22, 0, 0.962], [0.5, -20, 1.025], [1.7, -15, 1.01], [1.94, 0, 0.965], [2.1, 0, 1.008], [2.4, 0, 1]],
+    big: [[0, 0, 1], [0.18, 0, 0.962], [0.42, -5, 1.022], [1.2, -3, 1.01], [1.36, 0, 0.965], [1.5, 0, 1.008], [1.62, 0, 0.98], [1.8, 0, 1.004], [2.1, 0, 1]],
+    bonus: [[0, 0, 1], [0.22, 0, 0.962], [0.5, -5, 1.025], [1.7, -3, 1.01], [1.94, 0, 0.965], [2.1, 0, 1.008], [2.4, 0, 1]],
     sad: [[0, 0, 1], [0.3, 0, 0.986], [1.1, 0, 0.987], [1.6, 0, 1]],
     yawn: [[0, 0, 1], [0.55, -3, 1.012], [1.45, -3, 1.013], [1.72, 0, 0.984], [1.9, 0, 1.004], [2.3, 0, 1]] };
   function beden(tur) {
@@ -450,7 +546,10 @@
   }
   // a tooth turned gold / got its crown: a pleased squint on top of whatever plays, the eyes go to that tooth for a moment
   function gurur(c) {
-    if (!mimik) return; mimik.oyna('gleam', { ek: true });
+    // (the owner, 2 Dec: "why are the eyes black"): the squint is an additive overlay that MULTIPLIES the eye and pupil scale;
+    // when several teeth grow at once (Open Wide's start) up to 7 overlays stacked, the pupils grew 6x and covered the
+    // yellow eye. Only one squint plays at a time; the eyes still go to each new tooth.
+    if (!mimik) return; if (!(mimik.overs || []).some(o => o.clip && o.clip.name === 'gleam')) mimik.oyna('gleam', { ek: true });
     const x = (c - 3) * C, y = LIDB + 20; mimik.bak(x, y);
     S.wait(T(0.7)).then(() => { if (!st || !st.spinAcik) mimik.bak(null); });
   }
@@ -473,7 +572,7 @@
     if (tahta) { tahta.view.parent && tahta.view.parent.removeChild(tahta.view); tahta.yokEt ? tahta.yokEt() : tahta.view.destroy({ children: true }); }
     tahta = S.Tahta.olustur({ cols: COLS, rows: n, cell: [C, C], gap: 0, mod: 'makara', dolgu: DOLGU,
       sembolYap: id => { const a = S.Sembol.olustur(id); if (a.on) a.on('fx', e => fx(e, a)); return a; },
-      etiketYap: (metin, k) => sayi(Math.round(k.ch * 0.36)).kur(metin).view, vurguRenk: 0x2ef0d8, karartRenk: 0x2a2236 });
+      etiketYap: (metin, k) => sayi(Math.round(k.ch * 0.36)).kur(metin).view, vurguRenk: 0x2ef0d8, karartRenk: KARART });
     tahta.view.position.set(0, GT + n * C / 2); tahtaKap.addChild(tahta.view);
     tahta.koy(board || ilkTahta(n));
     tahta.dinle('makaraDurdu', m => kilitSay(m.c));
@@ -509,16 +608,18 @@
     if (!port) {
       const s = Math.min(f.w / KUTU.w, f.h / KUTU.h), cx = f.x + f.w / 2;
       sandik.scale.set(s * kk); sandik.position.set(cx, f.y + (KUTU.ust - LID_TOP * kk) * s);
-      const lw = Math.min(256 * s, Math.max(120, (sandik.x - 305 * s * kk) - f.x - 30 * s));
+      // (the logo keeps its size from before the lid's headroom: 603 = the frame's height without it)
+      const sl = Math.min(f.w / KUTU.w, f.h / 603), lw = Math.min(256 * sl, Math.max(120, (sandik.x - 305 * s * kk) - f.x - 30 * s));
       L.scale.set(lw / L.texture.width); L.position.set(f.x + 18 * s, f.y + 14 * s);
       durum.k = s;
     } else {
       // 9:16: the logo on top in the middle, the chest under it; the group stands low in the free area (near the bar)
       const lw = Math.min(f.w * 0.62, 400), lh = lw * L.texture.height / L.texture.width, gap = lh * 0.05;
-      const chestH = 616, chestW = 646, s = Math.min(f.w * 0.985 / chestW, (f.h - lh - gap) / chestH);     // kk keeps the frame's height (more rows: a narrower chest)
-      const grupH = lh + gap + chestH * s, y0 = f.y + Math.max(0, f.h - grupH) * 0.62;
+      const chestH = 616, chestW = 646, PAY = 52, s = Math.min(f.w * 0.985 / chestW, (f.h - lh - gap) / (chestH + PAY));     // kk keeps the frame's height (more rows: a narrower chest)
+      // v0.5.0 (audit 2): PAY = room over the lid for its lift in the bonus and big poses (the logo covered the lid and eyes)
+      const grupH = lh + gap + (chestH + PAY) * s, y0 = f.y + Math.max(0, f.h - grupH) * 0.62;
       L.scale.set(lw / L.texture.width); L.position.set(f.x + f.w / 2 - lw / 2, y0);
-      sandik.scale.set(s * kk); sandik.position.set(f.x + f.w / 2, y0 + lh + gap + (-LID_TOP + 6) * s * kk);
+      sandik.scale.set(s * kk); sandik.position.set(f.x + f.w / 2, y0 + lh + gap + PAY * s + (-LID_TOP + 6) * s * kk);
       durum.k = s;
     }
     if (SO.hayat) { const h = SO.hayat.toz, g = Y.gorunen; h.x = g.x + g.w * (port ? 0.76 : 0.79); h.y = g.y + g.h * 0.33; }
@@ -718,9 +819,10 @@
 
   const OLAY = {
     // Mystery Chest (first event of a Mystery round), v0.2.0, the owner: no card row. The kit's Mystery card is NOT shown
-    // (hooks.mystery is never called) and the stage never looks at e.kind: the result is told by the buy spin itself. The
-    // padlocks land column by column; with 2 on screen the columns still turning slow down (the board's anticipation, from
-    // what has stopped only); 3 / 4 / 5+ start Feeding Time / Gold Fillings / Open Wide and the kit's bonus card names it.
+    // (hooks.mystery is never called) and the stage never looks at e.kind: the result is told by the buy spin itself.
+    // v0.5.0 (the owner, 2 Dec): the engine always lands a padlock in columns 1 AND 2, so from the 3rd column on every column
+    // still turning slows down under tension (the board's anticipation, from what has stopped only, dimming <= ~35%);
+    // nothing = it stays at 2; 3 / 4 / 5 start Feeding Time / Gold Fillings / Open Wide and the kit's bonus card names it.
     async mystery() {
       st.mystery = true; SO.sayac.mystery = (SO.sayac.mystery || 0) + 1;
       mimik.tepki('react_small'); sesCal('chest_chuckle', { delay: 0.1 });
@@ -736,6 +838,9 @@
     async reveal(e, sonraki, hooks) {
       const free = e.gameType === 'freegame';
       if (!free) hooks.spinStart({ first: st.ilk, free: false });
+      // v0.5.0 (audit): the shell's "Mystery Chest on: $300 per spin" note (shown when the mode is switched on) covered the
+      // bottom row under the tension: it goes away when the Mystery buy spin starts
+      if (!free && st.mystery) kitToastKapat();
       st.ilk = false; st.son = e; st.tahta = e.board; st.kilit = 0; st.spinAcik = true; st.kazandi = false;
       S.saat.slam(false); st.slam = false;
       if (e.rows !== durum.satir) await ceneAc(durum.satir, e.rows, true);
@@ -799,10 +904,36 @@
     async jawOpen(e) { await ceneAc(e.from, e.to, false); },
     fsSpin(e, sonraki, hooks) { hooks.fsSpin({ left: e.left }); hooks.spinStart({ first: false, free: true }); sesCal('fs_spin'); },
     async retrigger(e, sonraki, hooks) {
-      if (e.add > 0) { sesCal('retrigger'); hooks.retrigger({ added: e.add, left: e.left }); }
+      if (e.add > 0) { sesCal('retrigger'); hooks.retrigger({ added: e.add, left: e.left }); kitToastKapat(); ekSpinYazi(e.add); }
       mimik.tepki('react_small');
       if (e.locks && e.locks.length) await tahta.kazanc({ hucreler: e.locks, tur: 'kume', renk: 0x2ef0d8, izYap: () => null }, { turbo: turboMu() });
     },
+    // v0.5.0 (the owner, 29 Nov: the top Mystery result never pays under its price). Open Wide from the Mystery Chest
+    // whose spins run out under 300x: the chest is still hungry, one more spin. It growls and chomps, its lock glows, the
+    // teeth flash; the kit counts the spin (hooks.retrigger), its black toast is closed and "+1 SPIN" is written over the
+    // top rows in the scene's own lettering.
+    // The rule is written on the rules page and in the Mystery line.
+    async overtime(e, sonraki, hooks) {
+      SO.sayac.uzatma = (SO.sayac.uzatma || 0) + 1;
+      sesCal('chest_growl'); sesCal('retrigger', { delay: 0.35 });
+      hooks.retrigger({ added: 1, left: 1 }); kitToastKapat();
+      mimik.tepki('react_big'); kilit.hedef = 1; zincirSars(1.4);
+      const m = tahtaMerkez(), B = BONUS.open, o = sandik.scale.x;
+      // (audit 3: no light halo over the board any more, it washed the symbols out; the sign stands over the top rows)
+      const ey = m.y - durum.satir * C * 0.24 * o;
+      // (the owner, 2 Dec: "remove the AT LEAST 300x lettering"): only "+1 SPIN" is written; the 300x floor is in the rules
+      const et = { view: new (PX().Container)() }; { const a = yaziYap('+1 SPIN', 56); a.anchor.set(0.5); et.view.addChild(a); }
+      et.view.position.set(m.x, ey); et.view.scale.set(0.3 * o); S.katman.ust.addChild(et.view);
+      S.Efekt.patlat('isilti', m.x, ey, { adet: 14, alan: [300 * o, 120 * o], renk: [0xffffff, B.renk], katman: S.katman.ust });
+      for (let c = 0; c < COLS; c++) S.wait(c * T(0.04)).then(() => disParilti(c, 1));
+      await S.tween(T(0.3), e2 => et.view.scale.set((0.3 + 0.8 * e2) * o), S.ease.out);
+      await S.wait(T(0.6));
+      await S.tween(T(0.3), e2 => { et.view.alpha = 1 - e2; et.view.scale.set((1.1 - 0.2 * e2) * o); });
+      et.view.parent && et.view.parent.removeChild(et.view); et.view.destroy({ children: true });
+      kilit.hedef = 0;
+    },
+    // after 100 extra spins still under the floor (never seen in the published books): the difference is added
+    floorTopUp(e, sonraki, hooks) { st.toplam += e.add; hooks.win({ total: st.toplam }); sesCal('tier_up'); },
     wincap(e, sonraki, hooks) { st.tavan = true; st.toplam = e.win; hooks.wincap({ win: e.win }); S.Efekt.sarsinti(12 * durum.k, 0.5, { hedef: sandik }); zincirSars(3); sesCal('max_win'); },
     async fsEnd(e, sonraki, hooks) {
       if (st.gec) { S.saat.skip(false); tahta.kazancTemizle(true); if (st.tahta) tahta.koy(st.tahta); dislerKur(e.teeth, false); }
@@ -844,6 +975,7 @@
         // a skipped bonus is NOT played faster: what is left is only added up (the board and the teeth follow), then the total card
         if (st.gec && st.bonus && e.type !== 'fsEnd') {
           if (e.type === 'clusterWin') st.toplam += e.stepWin;
+          else if (e.type === 'floorTopUp') st.toplam += e.add;
           else if (e.type === 'wincap') { st.tavan = true; st.toplam = e.win; }
           else if (e.type === 'reveal') { st.tahta = e.board; if (e.rows !== durum.satir) { tahtaKur(e.rows, e.board); cerceveCiz(e.rows); yerlesimUygula(e.rows, 1); } }
           else if (e.type === 'tumble' && st.tahta) st.tahta = E().tumbleBoard(st.tahta, e.removed, e.drop);

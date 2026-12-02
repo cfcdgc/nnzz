@@ -104,4 +104,37 @@ gösteriyordu (doğal değil). Şimdi `engine.js` `playRound`: boş sonuçta kil
 - `node math/verify.js` → **All checks passed.** (6 mod, bütün kitaplar). Diğer 5 modun `books_*.jsonl.zst` ve `lookUpTable_*_0.csv`
   dosyaları ve `publish/index.json` SHA-256 ile değişmedi (`qa/v020/sha-once.txt` / `sha-sonra.txt`). `game/engine.js` == `engine.js`.
 
+## v0.5.0 (2 Aralık 2026): Mystery'den gelen Open Wide en az 300× (sahibin 29 Kasım kuralı)
+Sahibin kuralı: gizli / en üst Mystery sonucu hiçbir turda Mystery fiyatının altında ödemez. Ölçüm (2 Ara, şef,
+`studio-kit/orkestra/araclar/mystery-taban.js publish 300`): `open` %8,0 pay, ortalama 1.972,6×, en düşük 4,16×, **%3,9'u 300× altında**.
+- **Kural (motor, yalnız Mystery yolu):** Mystery Chest Open Wide açarsa bedava spinler bittiğinde tur toplamı (satın alma spini dahil)
+  `T.mystery.floor` = 300×'in altındaysa **bir ek spin** (`overtime` olayı); toplam 300×'e varana dek tekrar eder. 100 ek spinden
+  (`floorSpins`) sonra hâlâ altındaysa fark eklenir (`floorTopUp`; yayındaki kitaplarda hiç yok). Ek spinler normal bedava spin
+  (dişler kalır, 2 basamak, 3+ kilit +5 spin / çene +1 satır). Tabandan ya da Extra Bait'ten doğal gelen Open Wide'da taban YOK
+  (kuralda yazılı). Werewolf Curfew'ün Unhinged çözümüyle aynı yöntem.
+- Yeniden derleme yalnız Mystery: `node math/run.js --modes mystery --merge` (`math/build-v050.log`). Diğer modların
+  `books_*.jsonl.zst`, `lookUpTable_*_0.csv` ve `publish/index.json` SHA-256 ile **aynı** (`qa/v050/sha-once.txt` / `sha-sonra.txt`);
+  `report.json`'da diğer beş modun bütün sayıları aynı. Mystery'nin `none` / `feed` / `gold` kitapları da motor değişmediği için aynı
+  kimliklerle aynı turları üretir.
+- Mystery: RTP **%96,22**, doğal %96,806, eğme λ **−0,01066** (sınır 0,05), isabet 1/1,112, maks. 10.000× 1/1.551 (164 doğal tur),
+  std 745,0, P(≥5.000×) %0,437, P(≥10.000×) %0,064; paylar birebir %25/33/34/8. Open Wide ortalaması 1.985,1×.
+- `mystery-taban.js publish 300` → `open` pay %8,0, ort. 1.985,4×, **en düşük 300,00×**, p10 589,6×, medyan 1.599,0×, **fiyat altı %0,0**.
+  10.000 Open Wide turunun 393'ü (%3,9) ek spin aldı, en çok 9 ek spin.
+- `verify.js` ek spinleri bağımsız kodla yeniden oynar (`overtime` / `floorTopUp` / `fsEnd.extra`) ve her Mystery Open Wide'ın tur
+  toplamının ≥ 300× olduğunu denetler (`validation.json` `modes.mystery.overtime`).
+
+### v0.5.0 ek (2 Aralık 2026, aynı derleme): Mystery spininde ilk iki sütunda 2 padlock (sahip, `studio-kit` kurallar §6, 221d6d4)
+Sahibin sözü: "mysterylerde ilk 2ye en az 2 scatter gelsin ki heyecan olsun, tamamen boş geçince düz spin mi attın mystery mi attın anlaşılmıyor."
+- **Motor (yalnız Mystery satın alma spini):** padlocklar her zaman 1. ve 2. sütuna (`pickColsMystery`), kalanlar 3–7. sütunlardan.
+  Boş sonuç tam 2'de kalır (eski "doğal 0–2" kuralı kalktı); Feeding Time 3, Gold Fillings 4, Open Wide 5. Bedava spinler ve diğer
+  modlar değişmedi: diğer beş modda 2.000 tur eski motorla birebir aynı, yayın dosyaları SHA-256 ile aynı (`qa/v050/sha-sonra2.txt`).
+- **Sahne:** kilitler 1–2. sütuna inince 3–7. sütunlar kitin öngerilimiyle yavaş döner (önceden de 2 kilitle açılıyordu). Karartma rengi
+  `0x2a2236` (≈%84) → `0xaba5b6` (≈%34); kazançta kazanmayan semboller de aynı oranla kararır.
+- Yeniden derleme `math/build-v050b.log`: RTP **%96,22**, doğal %97,462, eğme λ **−0,02227** (sınır 0,05), isabet 1/1,128,
+  maks. 10.000× 1/1.563 (151 doğal tur), std 751,0, P(≥5.000×) %0,459, P(≥10.000×) %0,064; paylar birebir %25/33/34/8.
+- `verify`: All checks passed; **ilk iki sütunda ≥2 padlock: 61.043 / 61.043 kitap (%100)**, boş sonucun 20.000 kitabının hepsinde tam 2
+  (`validation.json` `modes.mystery.firstTwoColumns`). Open Wide tabanı: 10.000 kitabın 378'i ek spin aldı (785 ek spin, en çok 8), en düşük tur 300×.
+- `mystery-taban.js publish 300` → `open` pay %8,0, ort. 1.993,3×, **en düşük 300,00×**, p10 579,5×, medyan 1.585,8×, **fiyat altı %0,0**;
+  feed 33,0 / 94,1×, gold 34,0 / 288,3×, none 25,0 / 0,5×.
+
 DURUM: bitti

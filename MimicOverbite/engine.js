@@ -23,8 +23,14 @@
    3+ padlocks in a free spin give 5 more spins (30 free spins per bonus at most).
    Gold Crown (bought, 100x): ONE spin, no padlocks; every tooth starts as a gold crown x5 ... x500 (T.crown); the opening
    drop always holds a paying cluster (drops without one are not dealt, so no purchase pays 0); bites climb as usual.
-   Mystery Chest (bought, 300x): nothing (one ordinary spin, 0-2 padlocks as in the base game) / Feeding Time / Gold Fillings / Open Wide,
-   with the published shares T.mystery. Max win 10,000x: the round ends there. Every round is a natural round.
+   Mystery Chest (bought, 300x): nothing / Feeding Time / Gold Fillings / Open Wide, with the published shares T.mystery.
+   Every Mystery buy spin lands a padlock in BOTH of the first two columns (v0.5.0, the owner 2 Dec: "an empty Mystery looked like a
+   plain spin"); the rest of the columns turn under tension and the result is how many more land there (nothing = it stays at 2;
+   Feeding Time 3, Gold Fillings 4, Open Wide 5). Board set-up only: the shares and the RTP do not change. Open Wide from the Mystery Chest always pays at least T.mystery.floor (300x) in
+   total: when its spins run out below that, extra spins follow one at a time ('overtime') until the round total reaches it
+   (after T.mystery.floorSpins extra spins the difference would be added: 'floorTopUp'). Only the Mystery Chest has this
+   floor; Open Wide from padlocks in the base game or Extra Bait is unchanged.
+   Max win 10,000x: the round ends there. Every round is a natural round.
 
    Layered ids ("katmanli kimlikler"): id = layer * KATMAN_BOYU + n. katmanlar(mode) gives every layer its EXACT natural
    probability; math/run.js writes it into the lookup table. Layers: base/ante by padlocks on the opening drop
@@ -73,7 +79,7 @@
     retrigger: 5, maxSpins: 30, maxSteps: 60,
     // Gold Crown: every tooth starts as one of these crowns (relative weights)
     crown: { v: [5, 10, 25, 50, 100, 250, 500], w: [25, 45, 60, 80, 100, 45, 20] },
-    mystery: { kinds: ['none', 'feed', 'gold', 'open'], p: [0.25, 0.33, 0.34, 0.08] },
+    mystery: { kinds: ['none', 'feed', 'gold', 'open'], p: [0.25, 0.33, 0.34, 0.08], floor: 30000, floorSpins: 100 },
     cost: { base: 1, ante: 3, crown: 100, feed: 100, gold: 300, mystery: 300 },
   };
 
@@ -167,6 +173,12 @@
     for (let n = lo; n <= hi; n++) if (p[n] > 0) { last = n; x -= p[n]; if (x < 0) return n; }
     return last;
   }
+  // Mystery buy spin: columns 1 and 2 always, the other k - 2 padlocks among columns 3..7
+  function pickColsMystery(rng, k) {
+    const a = [2, 3, 4, 5, 6], m = k - 2;
+    for (let i = 0; i < m; i++) { const j = i + Math.floor(rng() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+    return [0, 1].concat(a.slice(0, m).sort((x, y) => x - y));
+  }
   function pickCols(rng, k) {
     const a = [0, 1, 2, 3, 4, 5, 6];
     for (let i = 0; i < k; i++) { const j = i + Math.floor(rng() * (COLS - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
@@ -231,7 +243,7 @@
   }
 
   // ---------------- one spin (opening drop + tumbles) ----------------
-  // S: { phase, nLocks, sure, before, gameType }
+  // S: { phase, nLocks, sure, before, gameType, ilkIki (Mystery buy spin: padlocks in columns 1 and 2) }
   function playSpin(ctx, ev, S) {
     const rng = ctx.rng, R = ctx.rows, N = COLS * R, b = ctx.b, hit = ctx.hit, teeth = ctx.teeth, step = ctx.step, top = ctx.top;
     const P = pool(S.phase), clump = T.clump[S.phase];
@@ -239,7 +251,7 @@
     for (;;) {
       for (let i = 0; i < N; i++) b[i] = EMPTY;
       locks = [];
-      for (const c of pickCols(rng, S.nLocks || 0)) { const r = Math.floor(rng() * R); b[c * R + r] = LOCK; locks.push([c, r]); }
+      for (const c of (S.ilkIki ? pickColsMystery(rng, S.nLocks) : pickCols(rng, S.nLocks || 0))) { const r = Math.floor(rng() * R); b[c * R + r] = LOCK; locks.push([c, r]); }
       for (let c = 0; c < COLS; c++) fillCol(rng, b, R, c, P, clump);
       wins = evaluate(b, R, hit);
       if (!S.sure || wins.length) break;
@@ -285,13 +297,25 @@
   }
 
   // ---------------- free spins ----------------
-  function playFree(ctx, ev, kind, locks, total) {
+  // floor (Mystery Open Wide only): the round total this bonus never ends under
+  function playFree(ctx, ev, kind, locks, total, floor) {
     const K = T.fs[kind];
     ctx.teeth = new Array(COLS).fill(K.start); ctx.step = K.step; ctx.top = K.top;
     if (ev) ev.push({ type: 'fsTrigger', kind, name: KINDS[kind], spins: K.spins, locks, teeth: ctx.teeth.slice(), step: K.step, rows: ctx.rows });
     if (K.rows > ctx.rows) { if (ev) ev.push({ type: 'jawOpen', from: ctx.rows, to: K.rows, reason: 'start' }); ctx.rows = K.rows; }
-    let left = K.spins, n = 0, fsWin = 0, capped = false;
-    while (left > 0) {
+    let left = K.spins, n = 0, fsWin = 0, capped = false, extra = 0;
+    for (;;) {
+      if (left <= 0) {
+        // the Mystery Chest's Open Wide never ends under its floor: one more spin while the round total is below it
+        if (!floor || total.v + fsWin >= floor) break;
+        if (extra >= T.mystery.floorSpins) {
+          const add = floor - total.v - fsWin;
+          if (ev) ev.push({ type: 'floorTopUp', add, total: floor });
+          fsWin += add; break;
+        }
+        extra++; left = 1;
+        if (ev) ev.push({ type: 'overtime', total: total.v + fsWin, floor, extra });
+      }
       left--; n++;
       if (ev) ev.push({ type: 'fsSpin', n, left, rows: ctx.rows });
       const nl = drawLocks(ctx.rng, 'fs', 0, COLS);
@@ -307,8 +331,8 @@
       }
     }
     if (capped) { total.capped = true; if (ev) ev.push({ type: 'wincap', win: WINCAP }); }
-    if (ev) ev.push({ type: 'fsEnd', kind, spins: n, win: fsWin, teeth: ctx.teeth.slice(), rows: ctx.rows });
-    if (ctx.stat) { ctx.stat.kind = kind; ctx.stat.fsWin = fsWin; ctx.stat.spins = n; ctx.stat.endTeeth = ctx.teeth.reduce((a, x) => a + x, 0); }
+    if (ev) { const fe = { type: 'fsEnd', kind, spins: n, win: fsWin, teeth: ctx.teeth.slice(), rows: ctx.rows }; if (floor) fe.extra = extra; ev.push(fe); }
+    if (ctx.stat) { if (floor) ctx.stat.extra = extra; ctx.stat.kind = kind; ctx.stat.fsWin = fsWin; ctx.stat.spins = n; ctx.stat.endTeeth = ctx.teeth.reduce((a, x) => a + x, 0); }
     total.v += fsWin;
   }
 
@@ -328,12 +352,12 @@
     } else {
       let nLocks, kind;
       if (isSpin(mode)) { nLocks = drawLocks(rng, mode, L.lo, L.hi); kind = L.kind; }
-      else if (mode === 'mystery') { kind = L.kind; nLocks = kind ? LOCKS_OF[kind] : drawLocks(rng, 'base', 0, 2); if (ev) ev.push({ type: 'mystery', kind: L.ad, index: T.mystery.kinds.indexOf(L.ad), shares: T.mystery.p.slice() }); }
+      else if (mode === 'mystery') { kind = L.kind; nLocks = kind ? LOCKS_OF[kind] : 2; if (ev) ev.push({ type: 'mystery', kind: L.ad, index: T.mystery.kinds.indexOf(L.ad), shares: T.mystery.p.slice() }); }
       else { kind = mode; nLocks = LOCKS_OF[kind]; }
-      const r = playSpin(ctx, ev, { phase: 'base', nLocks, before: 0, gameType: 'basegame' });
+      const r = playSpin(ctx, ev, { phase: 'base', nLocks, before: 0, gameType: 'basegame', ilkIki: mode === 'mystery' });
       total.v = r.win; if (ctx.stat) ctx.stat.baseWin = r.win;
       if (r.capped) capNow();
-      else if (kind) playFree(ctx, ev, kind, r.locks, total);
+      else if (kind) playFree(ctx, ev, kind, r.locks, total, mode === 'mystery' && kind === 'open' ? T.mystery.floor : 0);
     }
     const pm = Math.min(WINCAP, total.v);
     if (lite) return { id, payoutMultiplier: pm, stat: ctx.stat };

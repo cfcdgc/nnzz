@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-28T04:09:53.135Z",
+  "checkedAt": "2026-12-02T12:00:09.202Z",
   "fullVerification": true,
-  "engineSha256": "e96df5abcd19e4634de161f3bed7d93331ea2c024035bafbe6bd9c6141a8c575",
+  "engineSha256": "8cd1d2b9384ffb09e2aa5f9e4e5ef7eb875ef15dfa643e9865911ebbbccc1a52",
   "rtpBand": [
     96.15,
     96.3
@@ -200,72 +200,69 @@
     },
     "mystery": {
       "passed": true,
-      "books": 61035,
-      "noneLocks": {
-        "books": 20000,
-        "counts": [
-          15000,
-          4400,
-          600
-        ],
-        "sharePct": [
-          75,
-          22,
-          3
-        ],
-        "naturalPct": [
-          74.63,
-          22.39,
-          2.99
-        ]
+      "books": 61043,
+      "firstTwoColumns": {
+        "books": 61043,
+        "atLeastTwo": 61043,
+        "pct": 100,
+        "noneBooks": 20000,
+        "noneExactlyTwo": 20000
       },
-      "engineSamples": 284,
-      "rtp": 96.22,
-      "hitPct": 89.895808,
-      "stdDevX": 746.435,
+      "overtime": {
+        "openBooks": 10000,
+        "withExtraSpins": 378,
+        "extraSpins": 785,
+        "maxExtra": 8,
+        "topUps": 0,
+        "minRoundTotalX": 300
+      },
+      "engineSamples": 274,
+      "rtp": 96.219999,
+      "hitPct": 88.620804,
+      "stdDevX": 751.046,
       "maxWin": 10000,
-      "maxWinOneIn": 1559,
+      "maxWinOneIn": 1563,
       "layers": [
         {
           "ad": "none",
-          "pct": 24.999999,
+          "pct": 25,
           "want": 25
         },
         {
           "ad": "feed",
-          "pct": 33,
+          "pct": 32.999999,
           "want": 33
         },
         {
           "ad": "gold",
-          "pct": 34,
+          "pct": 33.999999,
           "want": 34
         },
         {
           "ad": "open",
-          "pct": 8,
+          "pct": 7.999999,
           "want": 8
         }
       ],
       "bonuses": {
         "feed": {
-          "meanWinX": 94.5115,
+          "meanWinX": 93.721,
           "oneIn": 3.03
         },
         "gold": {
-          "meanWinX": 292.0162,
+          "meanWinX": 287.9161,
           "oneIn": 2.94
         },
         "open": {
-          "meanWinX": 1972.322,
-          "oneIn": 12.49
+          "meanWinX": 1993.052,
+          "oneIn": 12.5
         }
       },
       "examples": {
         "win": 1,
         "loss": 2,
         "feed": 10000001,
-        "maxWin": 10006658,
+        "maxWin": 10027490,
         "gold": 20000001,
         "open": 30000001
       },

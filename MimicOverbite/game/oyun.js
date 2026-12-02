@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.4.0';
+  const SLUG = 'mimic-overbite', AD = 'Mimic Overbite', SURUM = '0.5.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, fmtX = v => Number(v).toLocaleString('en-US');
@@ -19,6 +19,7 @@
   const AD_SYM = { L1: '10', L2: 'J', L3: 'Q', L4: 'K', L5: 'A', H4: 'Ruby Goblet', H3: 'Emerald Potion', H2: 'Sapphire', H1: 'Crystal Skull' };
   const MY = (PK && PK.report && PK.report.mystery) || { kinds: E.T.mystery.kinds, shares: E.T.mystery.p };
   const pay = k => Math.round(MY.shares[MY.kinds.indexOf(k)] * 100);
+  const FLOOR = E.T.mystery.floor / 100, FLOOR_SPINS = E.T.mystery.floorSpins;   // v0.5.0: Open Wide from the Mystery Chest, at least 300x
   const FS = E.T.fs, LAD = E.LADDER.map(v => '×' + v).join(', ');
   const tacOran = (() => { const w = E.T.crown.w, s = w.reduce((a, b) => a + b, 0); return E.T.crown.v.map((v, i) => '×' + v + ' ' + (Math.round(w[i] / s * 1000) / 10) + '%').join(' · '); })();
   const kayit = root.__oyun = { rounds: [], kanca: [], son: {}, slam: 0, skip: 0, hiz: [], bosta: [], bolge: null, basla: false, ses: null, hata: null };
@@ -40,9 +41,9 @@
         { tip: 'ozellik', gorsel: SYM + 'bonus.webp', ad: 'Padlocks', html: 'Padlocks land on the opening drop of a spin, one per column at most, and fall with the tumbles. <b>3</b> padlocks start Feeding Time, <b>4</b> start Gold Fillings, <b>5 or more</b> start the hidden Open Wide. In free spins 3 or more padlocks add <b>' + E.T.retrigger + ' spins</b> (' + E.T.maxSpins + ' free spins per bonus at most).' },
         { tip: 'ozellik', gorsel: BON + 'feeding.webp', ad: 'Feeding Time', html: '<b>' + FS.feed.spins + ' free spins</b>. The teeth start at ×' + FS.feed.start + ' and <b>never reset</b>: every bite of every free spin keeps them climbing one rung.' },
         { tip: 'ozellik', gorsel: BON + 'fillings.webp', ad: 'Gold Fillings', html: '<b>' + FS.gold.spins + ' free spins</b>. Every tooth starts gold at <b>×' + FS.gold.start + '</b>, the teeth never reset and every bite climbs <b>two rungs</b>.' },
-        { tip: 'ozellik', gorsel: BON + 'openwide.webp', ad: 'Open Wide', html: 'A hidden bonus, ' + w('never for sale', 'never in the feature menu') + ': <b>5 or more padlocks</b> or the Mystery Chest. The jaw opens a <b>7th row</b>. <b>' + FS.open.spins + ' free spins</b>, the teeth start at <b>×' + FS.open.start + '</b>, never reset and climb <b>two rungs</b> per bite. Every retrigger opens the jaw one more row (8 rows at most); the board only grows between spins.' },
+        { tip: 'ozellik', gorsel: BON + 'openwide.webp', ad: 'Open Wide', html: 'A hidden bonus, ' + w('never for sale', 'never in the feature menu') + ': <b>5 or more padlocks</b> or the Mystery Chest. The jaw opens a <b>7th row</b>. <b>' + FS.open.spins + ' free spins</b>, the teeth start at <b>×' + FS.open.start + '</b>, never reset and climb <b>two rungs</b> per bite. Every retrigger opens the jaw one more row (8 rows at most); the board only grows between spins. <b>Open Wide from the Mystery Chest always ' + w('pays', 'wins') + ' at least ' + fmtX(FLOOR) + '× the ' + w('bet', 'play amount') + '</b> (the whole round): if its free spins run out below that, the chest is still hungry and extra spins follow one at a time until the round reaches ' + fmtX(FLOOR) + '× (if it were still below after ' + FLOOR_SPINS + ' extra spins, the difference would be added). Open Wide from padlocks in the base game or Extra Bait has no such minimum.' },
         { tip: 'ozellik', gorsel: BON + 'crown.webp', ad: 'Gold Crown', html: 'One spin. Before it, each of the seven teeth gets a gold crown on its own: ' + tacOran + '. The opening drop always has at least one cluster, so this spin always ' + w('pays', 'wins') + '. Bites climb one rung. Stays on until switched off.' },
-        { tip: 'ozellik', gorsel: BON + 'mystery.webp', ad: 'Mystery Chest', html: 'One spin that shows the result on the board: the padlocks land column by column, and <b>3, 4 or 5</b> padlocks start Feeding Time, Gold Fillings or Open Wide. The shares: <b>no bonus ' + pay('none') + '%</b> (a base game spin; 0 to 2 padlocks land as often as in the base game) · Feeding Time ' + pay('feed') + '% · Gold Fillings ' + pay('gold') + '% · <b>Open Wide ' + pay('open') + '%</b>. The spin ' + w('pays its own wins', 'keeps its own wins') + '. Stays on until switched off.' },
+        { tip: 'ozellik', gorsel: BON + 'mystery.webp', ad: 'Mystery Chest', html: 'One spin that shows the result on the board: <b>a padlock always lands in each of the first two columns</b>, the other columns turn slowly under tension, and <b>3, 4 or 5</b> padlocks start Feeding Time, Gold Fillings or Open Wide. The shares: <b>no bonus ' + pay('none') + '%</b> (a base game spin) · Feeding Time ' + pay('feed') + '% · Gold Fillings ' + pay('gold') + '% · <b>Open Wide ' + pay('open') + '%</b>. The spin ' + w('pays its own wins', 'keeps its own wins') + '. <b>Open Wide from the Mystery Chest always ' + w('pays', 'wins') + ' at least ' + fmtX(FLOOR) + '× the ' + w('bet', 'play amount') + '</b> in the whole round: below that, extra spins follow until it is reached. Stays on until switched off.' },
         { tip: 'ozellik', gorsel: BON + 'bait.webp', ad: 'Extra Bait', html: w('Costs 3× the bet per spin', 'Can be played for 3× the play amount per spin') + ': padlocks land more often and the bonus starts about <b>6 times as often</b>. Nothing else changes. Stays on until switched off.' },
         { tip: 'ozellik', gorsel: BON + 'ladder.webp', ad: w('Bought bonuses', 'Bonus features'), html: w('A bought Feeding Time or Gold Fillings', 'A Feeding Time or Gold Fillings from the feature menu') + ' opens with a regular base game spin that shows its padlocks (that spin ' + w('pays', 'keeps') + ' its own wins). The maximum win is <b>' + fmtX(maks) + '×</b> the ' + w('bet', 'play amount') + ' in every mode; the round ends when it is reached.' },
       ],
@@ -60,13 +61,13 @@
         { id: 'crown', tur: 'acKapa', ad: 'Gold Crown', cumle: 'One spin: every tooth starts as a gold crown x5 to x500 and a cluster always lands.', oynaklik: 4, amblem: BON + 'crown.webp', rtp: rtp('crown'), maks },
         { id: 'feed', tur: 'al', ad: 'Feeding Time', cumle: FS.feed.spins + ' free spins; the teeth never reset.', oynaklik: 3, amblem: BON + 'feeding.webp', rtp: rtp('feed'), maks },
         { id: 'gold', tur: 'al', ad: 'Gold Fillings', cumle: FS.gold.spins + ' free spins; the teeth start at x' + FS.gold.start + ' and climb two rungs per bite.', oynaklik: 4, amblem: BON + 'fillings.webp', rtp: rtp('gold'), maks },
-        { id: 'mystery', tur: 'acKapa', ad: 'Mystery Chest', cumle: 'One spin, its padlocks decide: no bonus ' + pay('none') + '%, Feeding Time ' + pay('feed') + '%, Gold Fillings ' + pay('gold') + '%, the hidden Open Wide ' + pay('open') + '%.', oynaklik: 5, amblem: BON + 'mystery.webp', rtp: rtp('mystery'), maks },
+        { id: 'mystery', tur: 'acKapa', ad: 'Mystery Chest', cumle: 'One spin, 2 padlocks always land first, the rest decide: no bonus ' + pay('none') + '%, Feeding Time ' + pay('feed') + '%, Gold Fillings ' + pay('gold') + '%, the hidden Open Wide ' + pay('open') + '%, always at least ' + fmtX(FLOOR) + 'x.', oynaklik: 5, amblem: BON + 'mystery.webp', rtp: rtp('mystery'), maks },
         { id: 'open', tur: 'gizli', ad: 'Open Wide' },
       ],
       bonuslar: {
         feed: { ad: 'Feeding Time', kural: 'The teeth never reset: every bite keeps them climbing.', gorsel: BON + 'feeding.webp', kart: BON + 'feeding.webp' },
         gold: { ad: 'Gold Fillings', kural: 'The teeth start at x' + FS.gold.start + ' and climb two rungs per bite.', gorsel: BON + 'fillings.webp', kart: BON + 'fillings.webp' },
-        open: { ad: 'Open Wide', kural: 'The jaw opens a 7th row, the teeth start at x' + FS.open.start + ' and climb two rungs per bite.', gorsel: BON + 'openwide.webp', kart: BON + 'openwide.webp' },
+        open: { ad: 'Open Wide', kural: 'The jaw opens a 7th row, the teeth start at x' + FS.open.start + ' and climb two rungs per bite. From the Mystery Chest: always at least ' + fmtX(FLOOR) + 'x.', gorsel: BON + 'openwide.webp', kart: BON + 'openwide.webp' },
         blank: { ad: 'No bonus', gorsel: BON + 'blank.webp', kart: BON + 'blank.webp' },
       },
       mystery: { mod: 'mystery', sonuclar: MY.kinds.map(k => (k === 'none' ? { id: 'blank', bos: true, pay: pay('none'), gorsel: BON + 'blank.webp' } : { id: k, pay: pay(k), ust: k === 'open' })) },
