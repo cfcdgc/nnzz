@@ -1,0 +1,42 @@
+{
+ "oyun": "SeanceScrawl",
+ "tarih": "2026-12-04T14:48:57.331Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "madame",
+   "capa": {
+    "body": null,
+    "arm": "body",
+    "head": "arm"
+   },
+   "gomulu": {
+    "arm": 0.153
+   },
+   "cerceve": [
+    464,
+    584
+   ],
+   "olcek": 0.6756,
+   "ms": 2136,
+   "anSayisi": 49,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 0,
+   "bulgular": []
+  }
+ ]
+}

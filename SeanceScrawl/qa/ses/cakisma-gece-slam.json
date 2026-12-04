@@ -1,0 +1,460 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T13:30:01.250Z",
+ "oyun": "http://127.0.0.1:8955/index.html?sessionID=test999217&rgs_url=127.0.0.1%3A8955&currency=USD&lang=en&giris=0",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "url": {
+   "sureMs": 5795,
+   "kaynakBaslangic": 30,
+   "cagri": 23,
+   "tepeAyniAnda": 9,
+   "tepeAni": 4497.2,
+   "enCokAyniSes": {
+    "ui_menu_open": 1,
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "midnight": 2,
+    "ask": 1,
+    "slide": 3,
+    "land": 2,
+    "chalk": 1,
+    "tremble": 1,
+    "ui_stop": 1,
+    "yes": 1,
+    "goodbye": 1,
+    "stamp": 1
+   },
+   "tekrar100": {
+    "~buf30.50": 1,
+    "ui_menu_open": 1,
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "midnight": 1,
+    "ask": 1,
+    "slide": 1,
+    "land": 2,
+    "chalk": 1,
+    "tremble": 1,
+    "ui_stop": 1,
+    "yes": 1,
+    "goodbye": 1,
+    "stamp": 1
+   },
+   "cagriSayim": {
+    "cal:ui_menu_open": 1,
+    "cal:ui_click": 1,
+    "cal:ui_buy_confirm": 1,
+    "cal:midnight": 2,
+    "cal:ask": 1,
+    "cal:slide": 5,
+    "cal:land": 4,
+    "cal:chalk": 2,
+    "cal:tremble": 1,
+    "cal:ui_stop": 1,
+    "dur:tremble": 1,
+    "cal:yes": 1,
+    "cal:goodbye": 1,
+    "cal:stamp": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 7,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 279.5,
+     "ad": "~buf30.50",
+     "tur": "muzik",
+     "dongu": true,
+     "bitis": null,
+     "sureMs": null
+    },
+    {
+     "t": 700.3,
+     "ad": "ui_menu_open",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1071.2,
+     "sureMs": 371
+    },
+    {
+     "t": 1148.1,
+     "ad": "ui_click",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1351.1,
+     "sureMs": 203
+    },
+    {
+     "t": 1486.5,
+     "ad": "ui_buy_confirm",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1721.3,
+     "sureMs": 235
+    },
+    {
+     "t": 1492.7,
+     "ad": "ui_buy_confirm#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1648.1,
+     "sureMs": 155
+    },
+    {
+     "t": 1617.8,
+     "ad": "midnight",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2484.1,
+     "sureMs": 866
+    },
+    {
+     "t": 1618.1,
+     "ad": "~buf2.60",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1783.8,
+     "sureMs": 166
+    },
+    {
+     "t": 2459.3,
+     "ad": "midnight",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4533.8,
+     "sureMs": 2075
+    },
+    {
+     "t": 2459.6,
+     "ad": "midnight#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2604.7,
+     "sureMs": 145
+    },
+    {
+     "t": 2459.8,
+     "ad": "ask",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2726.6,
+     "sureMs": 267
+    },
+    {
+     "t": 2763.4,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2969.6,
+     "sureMs": 206
+    },
+    {
+     "t": 3133.5,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3354.1,
+     "sureMs": 221
+    },
+    {
+     "t": 3148.9,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3530.4,
+     "sureMs": 382
+    },
+    {
+     "t": 3221.2,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3722.9,
+     "sureMs": 502
+    },
+    {
+     "t": 3223.6,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4388.1,
+     "sureMs": 1165
+    },
+    {
+     "t": 3891.7,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4521.3,
+     "sureMs": 630
+    },
+    {
+     "t": 4346.3,
+     "ad": "ui_stop",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4549.1,
+     "sureMs": 203
+    },
+    {
+     "t": 4346.6,
+     "ad": "ui_stop#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4495.4,
+     "sureMs": 149
+    },
+    {
+     "t": 4353,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5005.9,
+     "sureMs": 653
+    },
+    {
+     "t": 4355,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4556.3,
+     "sureMs": 201
+    },
+    {
+     "t": 4355.8,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4734.4,
+     "sureMs": 379
+    },
+    {
+     "t": 4448.5,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4654.6,
+     "sureMs": 206
+    },
+    {
+     "t": 4448.7,
+     "ad": "yes",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5171,
+     "sureMs": 722
+    },
+    {
+     "t": 4449,
+     "ad": "yes#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4621.6,
+     "sureMs": 173
+    },
+    {
+     "t": 4497.2,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4689.1,
+     "sureMs": 192
+    },
+    {
+     "t": 4559.4,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4777.2,
+     "sureMs": 218
+    },
+    {
+     "t": 4559.6,
+     "ad": "goodbye",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5019.2,
+     "sureMs": 460
+    },
+    {
+     "t": 4559.8,
+     "ad": "goodbye#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4744.1,
+     "sureMs": 184
+    },
+    {
+     "t": 4633.5,
+     "ad": "stamp",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4876.4,
+     "sureMs": 243
+    },
+    {
+     "t": 4633.7,
+     "ad": "stamp#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4827.2,
+     "sureMs": 194
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 698.6,
+     "fn": "cal",
+     "ad": "ui_menu_open",
+     "take": 1
+    },
+    {
+     "t": 1147.8,
+     "fn": "cal",
+     "ad": "ui_click",
+     "take": 3
+    },
+    {
+     "t": 1486.3,
+     "fn": "cal",
+     "ad": "ui_buy_confirm",
+     "take": 1
+    },
+    {
+     "t": 1565,
+     "fn": "cal",
+     "ad": "midnight",
+     "take": 1
+    },
+    {
+     "t": 2458.6,
+     "fn": "cal",
+     "ad": "midnight",
+     "take": 1
+    },
+    {
+     "t": 2459.7,
+     "fn": "cal",
+     "ad": "ask",
+     "take": 2
+    },
+    {
+     "t": 2763.1,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 3133.1,
+     "fn": "cal",
+     "ad": "land",
+     "take": 1
+    },
+    {
+     "t": 3148.6,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 4
+    },
+    {
+     "t": 3220.9,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 1
+    },
+    {
+     "t": 3222.2,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 3
+    },
+    {
+     "t": 3891.5,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 4
+    },
+    {
+     "t": 4346.2,
+     "fn": "cal",
+     "ad": "ui_stop",
+     "take": 4
+    },
+    {
+     "t": 4346.7,
+     "fn": "dur",
+     "ad": "tremble"
+    },
+    {
+     "t": 4352.7,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 2
+    },
+    {
+     "t": 4354.5,
+     "fn": "cal",
+     "ad": "land",
+     "take": 3
+    },
+    {
+     "t": 4355.7,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 1
+    },
+    {
+     "t": 4448.2,
+     "fn": "cal",
+     "ad": "land",
+     "take": 2
+    },
+    {
+     "t": 4448.5,
+     "fn": "cal",
+     "ad": "yes",
+     "take": 2
+    },
+    {
+     "t": 4496.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 4559.2,
+     "fn": "cal",
+     "ad": "land",
+     "take": 3
+    },
+    {
+     "t": 4559.4,
+     "fn": "cal",
+     "ad": "goodbye",
+     "take": 3
+    },
+    {
+     "t": 4633.3,
+     "fn": "cal",
+     "ad": "stamp",
+     "take": 3
+    }
+   ],
+   "ihlal": [],
+   "hatalar": []
+  }
+ },
+ "ihlalVar": false
+}

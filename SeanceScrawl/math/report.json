@@ -1,0 +1,297 @@
+{
+  "game": "seance-scrawl",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T10:40:39.194Z",
+  "targetRtp": 96.25,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "method": "enumerated exact distribution (no simulation, no tilt)",
+  "modes": {
+    "granny": {
+      "cost": 1,
+      "label": "Granny",
+      "rtp": 96.25,
+      "books": 32836,
+      "hitRate": 0.47838068,
+      "hitOneIn": 2.09,
+      "winAtLeast02xCostPct": 45.445341,
+      "winAtLeastCostPct": 20.525341,
+      "atLeast100xOneIn": 3697.77,
+      "atLeast1000xOneIn": 239234.45,
+      "maxWin": 10000,
+      "maxWinOneIn": 47619048,
+      "layers": {
+        "silent": {
+          "pct": 52.161931,
+          "want": 52.161932
+        },
+        "whisper": {
+          "pct": 28,
+          "want": 28
+        },
+        "one": {
+          "pct": 19.163818,
+          "want": 19.163818
+        },
+        "two": {
+          "pct": 0.649999,
+          "want": 0.65
+        },
+        "three": {
+          "pct": 0.02,
+          "want": 0.02
+        },
+        "four": {
+          "pct": 0.00025,
+          "want": 0.00025
+        },
+        "seal": {
+          "pct": 0.004,
+          "want": 0.004
+        }
+      },
+      "drama": {
+        "nearMissPct": 50.2008,
+        "rubbedOutPct": 7.077012
+      },
+      "risk": {
+        "stdDevBet": 8.912,
+        "stdDevPerCost": 8.912,
+        "pAtLeast5000x": 4.003e-7,
+        "pAtLeast10000x": 2.1e-8,
+        "etlOver40xCost": 0.1743,
+        "cvar1pctBet": 31.9,
+        "cvar1pctPerCost": 31.91
+      },
+      "examples": {
+        "rubbedOut": 1,
+        "silent": 2,
+        "whisper": 4001,
+        "yes": 4061,
+        "small": 4541,
+        "twoDigit": 6053,
+        "x100": 9644,
+        "x1000": 13442,
+        "maxWin": 22442,
+        "seal": 32441
+      },
+      "seconds": 0.6
+    },
+    "twins": {
+      "cost": 1,
+      "label": "The Twins",
+      "rtp": 96.25,
+      "books": 32836,
+      "hitRate": 0.49725561999999995,
+      "hitOneIn": 2.01,
+      "winAtLeast02xCostPct": 47.104653,
+      "winAtLeastCostPct": 19.613289,
+      "atLeast100xOneIn": 2368.36,
+      "atLeast1000xOneIn": 118623.96,
+      "maxWin": 10000,
+      "maxWinOneIn": 20408163,
+      "layers": {
+        "silent": {
+          "pct": 50.274437,
+          "want": 50.274438
+        },
+        "whisper": {
+          "pct": 31,
+          "want": 31
+        },
+        "one": {
+          "pct": 18.136062,
+          "want": 18.136062
+        },
+        "two": {
+          "pct": 0.55,
+          "want": 0.55
+        },
+        "three": {
+          "pct": 0.035,
+          "want": 0.035
+        },
+        "four": {
+          "pct": 0.0005,
+          "want": 0.0005
+        },
+        "seal": {
+          "pct": 0.004,
+          "want": 0.004
+        }
+      },
+      "drama": {
+        "nearMissPct": 60.285578,
+        "rubbedOutPct": 6.067418
+      },
+      "risk": {
+        "stdDevBet": 11.734,
+        "stdDevPerCost": 11.734,
+        "pAtLeast5000x": 8.12e-7,
+        "pAtLeast10000x": 4.9e-8,
+        "etlOver40xCost": 0.2162,
+        "cvar1pctBet": 35.1,
+        "cvar1pctPerCost": 35.1
+      },
+      "examples": {
+        "silent": 1,
+        "rubbedOut": 9,
+        "whisper": 4001,
+        "yes": 4061,
+        "small": 4541,
+        "twoDigit": 6053,
+        "x100": 9644,
+        "x1000": 13442,
+        "maxWin": 22442,
+        "seal": 32441
+      },
+      "seconds": 0.9
+    },
+    "poltergeist": {
+      "cost": 1,
+      "label": "Poltergeist",
+      "rtp": 96.25,
+      "books": 32836,
+      "hitRate": 0.43318161000000005,
+      "hitOneIn": 2.31,
+      "winAtLeast02xCostPct": 42.451494,
+      "winAtLeastCostPct": 24.261018,
+      "atLeast100xOneIn": 2584.87,
+      "atLeast1000xOneIn": 33068.78,
+      "maxWin": 10000,
+      "maxWinOneIn": 3429353,
+      "layers": {
+        "silent": {
+          "pct": 56.681838,
+          "want": 56.681839
+        },
+        "whisper": {
+          "pct": 19.999999,
+          "want": 20
+        },
+        "one": {
+          "pct": 22.880461,
+          "want": 22.880461
+        },
+        "two": {
+          "pct": 0.399999,
+          "want": 0.4
+        },
+        "three": {
+          "pct": 0.029999,
+          "want": 0.03
+        },
+        "four": {
+          "pct": 0.0027,
+          "want": 0.0027
+        },
+        "seal": {
+          "pct": 0.004999,
+          "want": 0.005
+        }
+      },
+      "drama": {
+        "nearMissPct": 55.195906,
+        "rubbedOutPct": 12.108033
+      },
+      "risk": {
+        "stdDevBet": 19.159,
+        "stdDevPerCost": 19.159,
+        "pAtLeast5000x": 0.000003773,
+        "pAtLeast10000x": 2.916e-7,
+        "etlOver40xCost": 0.2121,
+        "cvar1pctBet": 33.5,
+        "cvar1pctPerCost": 33.52
+      },
+      "examples": {
+        "silent": 1,
+        "rubbedOut": 3,
+        "whisper": 4001,
+        "yes": 4061,
+        "small": 4541,
+        "twoDigit": 6053,
+        "x100": 9644,
+        "x1000": 13442,
+        "maxWin": 22442,
+        "seal": 32441
+      },
+      "seconds": 0.7
+    },
+    "midnight": {
+      "cost": 80,
+      "label": "Midnight Sitting",
+      "rtp": 96.25,
+      "books": 25560,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winAtLeast02xCostPct": 84.594148,
+      "winAtLeastCostPct": 17.908819,
+      "atLeast100xOneIn": 8.96,
+      "atLeast1000xOneIn": 249.1,
+      "maxWin": 10000,
+      "maxWinOneIn": 20032,
+      "layers": {
+        "two": {
+          "pct": 91.701497,
+          "want": 91.701497
+        },
+        "three": {
+          "pct": 7.738502,
+          "want": 7.738503
+        },
+        "four": {
+          "pct": 0.16,
+          "want": 0.16
+        },
+        "seal": {
+          "pct": 0.399999,
+          "want": 0.4
+        }
+      },
+      "drama": {
+        "nearMissPct": 70.040443,
+        "rubbedOutPct": 0
+      },
+      "risk": {
+        "stdDevBet": 229.269,
+        "stdDevPerCost": 2.866,
+        "pAtLeast5000x": 0.0004795,
+        "pAtLeast10000x": 0.00004992,
+        "etlOver40xCost": 0.0602,
+        "cvar1pctBet": 1507.4,
+        "cvar1pctPerCost": 18.84
+      },
+      "examples": {
+        "twoDigit": 1,
+        "yes": 4,
+        "x100": 2404,
+        "x1000": 6202,
+        "maxWin": 15202,
+        "seal": 25201
+      },
+      "seconds": 0.8
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "spiritsEqualCost": true,
+    "baseStdInBand": true,
+    "baseWinAtLeast02x": true,
+    "baseWinAboveCost": true,
+    "specialAlwaysWins": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "publishSize": true
+  },
+  "publishMB": 4.79
+}

@@ -1,0 +1,7 @@
+# ses-cakisma.js (--url), 2026-12-04T14:12:07.194Z
+taban     en çok aynı anda 5, süre 4570 ms, ihlal yok
+turbo     en çok aynı anda 12, süre 4656 ms, İHLAL: "slide" aynı anda 4 kopya > 3
+slam      en çok aynı anda 13, süre 2733 ms, İHLAL: aynı anda 13 ses (t=985 ms) > 12 | "slide" aynı anda 4 kopya > 3 | "land" aynı anda 4 kopya > 3 | "chalk" aynı anda 4 kopya > 3
+seal      en çok aynı anda 4, süre 6293 ms, ihlal yok
+gece      en çok aynı anda 6, süre 13975 ms, ihlal yok
+gece-slam en çok aynı anda 9, süre 5795 ms, ihlal yok

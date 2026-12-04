@@ -1,0 +1,737 @@
+{
+  "url": "file:///C:/Users/cifci/Desktop/fizzlab/asteraworks/SeanceScrawl/game/proto.html",
+  "rounds": {
+    "granny": [
+      {
+        "mode": "granny",
+        "id": 2120,
+        "win": 0,
+        "planned": 1.582,
+        "wall": 1.559,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4276,
+        "win": 30,
+        "planned": 3.806,
+        "wall": 3.812,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 5147,
+        "win": 240,
+        "planned": 3.908,
+        "wall": 3.914,
+        "approach": 0.625,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 2123,
+        "win": 0,
+        "planned": 1.646,
+        "wall": 1.648,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4268,
+        "win": 30,
+        "planned": 3.796,
+        "wall": 3.797,
+        "approach": 0.587,
+        "near": [
+          "yes"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 3375,
+        "win": 0,
+        "planned": 1.658,
+        "wall": 1.665,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 2681,
+        "win": 0,
+        "planned": 1.709,
+        "wall": 1.714,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4370,
+        "win": 40,
+        "planned": 3.111,
+        "wall": 3.115,
+        "approach": 0.55,
+        "near": [
+          "seal"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 1105,
+        "win": 0,
+        "planned": 1.72,
+        "wall": 1.731,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 1508,
+        "win": 0,
+        "planned": 1.727,
+        "wall": 1.73,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4128,
+        "win": 20,
+        "planned": 3.225,
+        "wall": 3.231,
+        "approach": 0.599,
+        "near": [
+          "yes"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4215,
+        "win": 40,
+        "planned": 5.055,
+        "wall": 5.064,
+        "approach": 0.625,
+        "near": [
+          "goodbye",
+          "no"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 3378,
+        "win": 0,
+        "planned": 1.894,
+        "wall": 1.898,
+        "approach": 0.55,
+        "near": [
+          "digit"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 5090,
+        "win": 100,
+        "planned": 2.12,
+        "wall": 2.13,
+        "approach": 0.579,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 2493,
+        "win": 0,
+        "planned": 1.618,
+        "wall": 1.618,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 225,
+        "win": 0,
+        "planned": 1.704,
+        "wall": 1.716,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4659,
+        "win": 60,
+        "planned": 2.405,
+        "wall": 2.413,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 587,
+        "win": 0,
+        "planned": 1.933,
+        "wall": 1.93,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4621,
+        "win": 60,
+        "planned": 2.405,
+        "wall": 2.413,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "granny",
+        "id": 4155,
+        "win": 20,
+        "planned": 2.513,
+        "wall": 2.514,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      }
+    ],
+    "twins": [
+      {
+        "mode": "twins",
+        "id": 5082,
+        "win": 100,
+        "planned": 2.053,
+        "wall": 2.057,
+        "approach": 0.579,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 5090,
+        "win": 100,
+        "planned": 3.139,
+        "wall": 3.147,
+        "approach": 0.579,
+        "near": [
+          "goodbye"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 102,
+        "win": 0,
+        "planned": 1.794,
+        "wall": 1.798,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 3366,
+        "win": 0,
+        "planned": 1.75,
+        "wall": 1.765,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 2105,
+        "win": 0,
+        "planned": 3.019,
+        "wall": 3.031,
+        "approach": 0.625,
+        "near": [
+          "rub"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 2009,
+        "win": 0,
+        "planned": 1.966,
+        "wall": 1.964,
+        "approach": 0.55,
+        "near": [
+          "digit"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 4606,
+        "win": 60,
+        "planned": 3.829,
+        "wall": 3.815,
+        "approach": 0.55,
+        "near": [
+          "goodbye",
+          "yes"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 4363,
+        "win": 40,
+        "planned": 2.463,
+        "wall": 2.452,
+        "approach": 0.55,
+        "near": [
+          "digit"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 2540,
+        "win": 0,
+        "planned": 1.637,
+        "wall": 1.646,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 6526,
+        "win": 700,
+        "planned": 3.869,
+        "wall": 3.88,
+        "approach": 0.55,
+        "near": [
+          "goodbye"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 1412,
+        "win": 0,
+        "planned": 1.626,
+        "wall": 1.632,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 2934,
+        "win": 0,
+        "planned": 1.727,
+        "wall": 1.73,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 3038,
+        "win": 0,
+        "planned": 1.658,
+        "wall": 1.663,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 2220,
+        "win": 0,
+        "planned": 1.664,
+        "wall": 1.663,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 3370,
+        "win": 0,
+        "planned": 1.975,
+        "wall": 1.981,
+        "approach": 0.55,
+        "near": [
+          "digit"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 475,
+        "win": 0,
+        "planned": 1.716,
+        "wall": 1.714,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 4278,
+        "win": 30,
+        "planned": 3.26,
+        "wall": 3.265,
+        "approach": 0.55,
+        "near": [
+          "goodbye"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 1477,
+        "win": 0,
+        "planned": 1.948,
+        "wall": 1.949,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 3750,
+        "win": 0,
+        "planned": 1.798,
+        "wall": 1.799,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "twins",
+        "id": 5100,
+        "win": 200,
+        "planned": 3.983,
+        "wall": 3.981,
+        "approach": 0.55,
+        "near": [
+          "digit"
+        ],
+        "speed": 1,
+        "skipped": false
+      }
+    ],
+    "poltergeist": [
+      {
+        "mode": "poltergeist",
+        "id": 3676,
+        "win": 0,
+        "planned": 1.984,
+        "wall": 1.985,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4147,
+        "win": 20,
+        "planned": 3.289,
+        "wall": 3.298,
+        "approach": 0.55,
+        "near": [
+          "goodbye"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 2059,
+        "win": 0,
+        "planned": 1.984,
+        "wall": 1.999,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 3523,
+        "win": 0,
+        "planned": 1.599,
+        "wall": 1.598,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 1633,
+        "win": 0,
+        "planned": 1.715,
+        "wall": 1.715,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 320,
+        "win": 0,
+        "planned": 1.66,
+        "wall": 1.664,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4873,
+        "win": 80,
+        "planned": 3.004,
+        "wall": 3.014,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 414,
+        "win": 0,
+        "planned": 1.586,
+        "wall": 1.598,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 2489,
+        "win": 0,
+        "planned": 1.736,
+        "wall": 1.746,
+        "approach": 0.595,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 5236,
+        "win": 160,
+        "planned": 3.832,
+        "wall": 3.831,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4157,
+        "win": 20,
+        "planned": 3.793,
+        "wall": 3.798,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4030,
+        "win": 10,
+        "planned": 3.753,
+        "wall": 3.764,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 2607,
+        "win": 0,
+        "planned": 1.707,
+        "wall": 1.714,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4420,
+        "win": 40,
+        "planned": 3.025,
+        "wall": 3.03,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 4729,
+        "win": 70,
+        "planned": 3.14,
+        "wall": 3.137,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 2588,
+        "win": 0,
+        "planned": 1.675,
+        "wall": 1.682,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 6045,
+        "win": 500,
+        "planned": 2.509,
+        "wall": 2.517,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 5397,
+        "win": 230,
+        "planned": 3.2,
+        "wall": 3.197,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 5000,
+        "win": 90,
+        "planned": 4.067,
+        "wall": 4.065,
+        "approach": 0.627,
+        "near": [
+          "yes"
+        ],
+        "speed": 1,
+        "skipped": false
+      },
+      {
+        "mode": "poltergeist",
+        "id": 1147,
+        "win": 0,
+        "planned": 1.629,
+        "wall": 1.631,
+        "approach": 0.55,
+        "near": [],
+        "speed": 1,
+        "skipped": false
+      }
+    ]
+  },
+  "errors": [],
+  "summary": {
+    "granny": {
+      "n": 20,
+      "wallMedian": 2.13,
+      "wallMax": 5.064,
+      "meanLag": 0.004,
+      "wins": 10,
+      "nearMiss": 5
+    },
+    "twins": {
+      "n": 20,
+      "wallMedian": 1.964,
+      "wallMax": 3.981,
+      "meanLag": 0.003,
+      "wins": 7,
+      "nearMiss": 9
+    },
+    "poltergeist": {
+      "n": 20,
+      "wallMedian": 2.517,
+      "wallMax": 4.065,
+      "meanLag": 0.005,
+      "wins": 10,
+      "nearMiss": 2
+    }
+  },
+  "strip": {
+    "granny7290": 24,
+    "twins5086": 7,
+    "poltergeist12642": 13
+  }
+}

@@ -1,0 +1,473 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "burst-aw",
+  "tarih": "2026-12-04T15:20:56.625Z",
+  "sure": 498,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "kurallar",
+   "tur",
+   "secim",
+   "isaretler",
+   "alim",
+   "maks",
+   "otomatik",
+   "turbo",
+   "slam",
+   "replay",
+   "social",
+   "buyuk",
+   "boyut",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 108,
+  "kalan": 0,
+  "hiz": 6,
+  "olcum": {
+   "tur": {
+    "normal": 4241,
+    "turbo": 1326,
+    "adim": 4
+   },
+   "slam": {
+    "kisa": 2060
+   }
+  }
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "960c8d36595bc13ed0b335bc3e85531ed63dd45c459d95ac9903d48756f9d0a9"
+ },
+ "kurulum: one brand: tools/ayar.json, game/ui/SURUM.json (the kit core), Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"burst-aw\",\"burst-aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current AW Burst kit (core + skin + UI sounds)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: no second brand folder, no template leftovers": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: only the known event types (ask, step, wincap, finalWin)": {
+  "pass": true,
+  "note": "[\"ask\",\"step\",\"finalWin\"]"
+ },
+ "kurulum: modes and prices": {
+  "pass": true,
+  "note": "[\"granny:1\",\"midnight:80\",\"poltergeist:1\",\"twins:1\"]"
+ },
+ "kurulum: test ids found (demo pack examples + engine search)": {
+  "pass": true,
+  "note": "{\"kayip\":2,\"kazanc\":6053,\"maks\":22442,\"evet\":4061,\"muhur\":32441,\"sil\":1,\"x100\":9644,\"kurus\":4530,\"buyuk\":10242,\"orta\":6142,\"ikiz\":5580,\"polter\":7663,\"gece\":2404}"
+ },
+ "kurulum: demo pack: every mode has ids and every id has a book": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: every texture art.json lists is in game/assets/art (63)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the forbidden trademark word is nowhere in game/, math/, publish/ (names and text)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: ready on the mock RGS: playable": {
+  "pass": true,
+  "note": "oyun"
+ },
+ "acilis: balance and the bet come from the RGS (BET $1.00)": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the action word is ASK; the choice is SPIRIT: GRANNY / TWINS / POLTERGEIST, granny first": {
+  "pass": true,
+  "note": "[\"ASK\",\"SPIRIT\",[\"GRANNY\",\"TWINS\",\"POLTERGEIST\"],\"granny\"]"
+ },
+ "acilis: the board and its answer slate are inside the free area": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":276.44,\"y\":41.657916666666665,\"w\":727.1199999999999,\"h\":484.74666666666667},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":608.0625}}"
+ },
+ "acilis: Madame stands inside the free area (her centre) and the three portraits are on screen": {
+  "pass": true,
+  "note": "{\"madam\":{\"x\":981.1144304687499,\"y\":127.42271571543682,\"w\":309.51074652340196,\"h\":440.62331996578536},\"portre\":[{\"x\":116.64743239065307,\"y\":117.6950366361927,\"w\":99.93430188536043,\"h\":135.74409339428126},{\"x\":117.82393916155414,\"y\":261.30875000000003,\"w\":97.5812883435583,\"h\":132.54791666666665},{\"x\":117.82393916155414,\"y\":403.32437500000003,\"w\":97.5812883435583,\"h\":132.54791666666665}]}"
+ },
+ "acilis: 40 px of air between the stage pieces and the bar (board, Madame, plaque)": {
+  "pass": true,
+  "note": "{\"barUst\":608.0625,\"tahta\":526.4045833333333,\"plaka\":226.18882565936707}"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,true,30]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (6 img)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the numbers come from the report (RTP, max win) and every feature is named": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: no slot words (reel, scatter, free spins, payline, symbol)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: \"talking board\" is named, the trademark word is not": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: silent sitting: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: silent sitting: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
+ },
+ "tur: winning sitting: hooks in order (spinStart, win..., spinEnd, final)": {
+  "pass": true,
+  "note": "[\"spinStart\",[\"spinEnd\",\"final\"],true,1000]"
+ },
+ "tur: winning sitting: end-round once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,1008000000,\"$10.00\"]"
+ },
+ "tur: the slate's total ends on the book's total; the live TOTAL x strip too": {
+  "pass": true,
+  "note": "[1000,\"10.00×\"]"
+ },
+ "tur: a win at or over the bet is stamped by Madame": {
+  "pass": true,
+  "note": "true"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.005)": {
+  "pass": true,
+  "note": "$0.005"
+ },
+ "tur: balance and bet in 2 decimals, cut ($999.99)": {
+  "pass": true,
+  "note": "[\"$999.99\",\"$0.01\"]"
+ },
+ "secim: POLTERGEIST: mode poltergeist, BET stays $1.00, the stage changes the board": {
+  "pass": true,
+  "note": "[\"poltergeist\",\"$1.00\",[2,\"poltergeist\"],\"poltergeist\"]"
+ },
+ "secim: POLTERGEIST: one play in mode poltergeist for the base bet; total = book": {
+  "pass": true,
+  "note": "[[\"poltergeist:1000000\"],1700]"
+ },
+ "secim: a tap on the Twins portrait picks TWINS on the bar": {
+  "pass": true,
+  "note": "[\"twins\",\"twins\"]"
+ },
+ "secim: TWINS: two planchettes write; the bigger answer is paid": {
+  "pass": true,
+  "note": "[\"twins\",600,600]"
+ },
+ "secim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "isaretler: two digits: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":3,\"probe\":1,\"rub\":0,\"yes\":1,\"seal\":0,\"goodbye\":1,\"write\":1}"
+ },
+ "isaretler: two digits: the slate ends on the book's total": {
+  "pass": true,
+  "note": "1000"
+ },
+ "isaretler: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "isaretler: YES: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":4,\"probe\":2,\"rub\":0,\"yes\":1,\"seal\":0,\"goodbye\":1,\"write\":2}"
+ },
+ "isaretler: YES: the slate ends on the book's total": {
+  "pass": true,
+  "note": "20"
+ },
+ "isaretler: SEAL: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":3,\"probe\":3,\"rub\":0,\"yes\":0,\"seal\":1,\"goodbye\":1,\"write\":1}"
+ },
+ "isaretler: SEAL: the slate ends on the book's total": {
+  "pass": true,
+  "note": "1000"
+ },
+ "isaretler: NO rubs out: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":3,\"probe\":0,\"rub\":1,\"yes\":0,\"seal\":0,\"goodbye\":1,\"write\":1}"
+ },
+ "isaretler: NO rubs out: the slate ends on the book's total": {
+  "pass": true,
+  "note": "0"
+ },
+ "isaretler: moon (decimal): every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":3,\"probe\":2,\"rub\":0,\"yes\":0,\"seal\":0,\"goodbye\":1,\"write\":2}"
+ },
+ "isaretler: moon (decimal): the slate ends on the book's total": {
+  "pass": true,
+  "note": "10"
+ },
+ "isaretler: twins: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":6,\"probe\":3,\"rub\":0,\"yes\":1,\"seal\":0,\"goodbye\":2,\"write\":3}"
+ },
+ "isaretler: twins: the slate ends on the book's total": {
+  "pass": true,
+  "note": "600"
+ },
+ "isaretler: drift and tremble: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":4,\"probe\":1,\"rub\":0,\"yes\":0,\"seal\":0,\"goodbye\":1,\"write\":3}"
+ },
+ "isaretler: drift and tremble: the slate ends on the book's total": {
+  "pass": true,
+  "note": "540"
+ },
+ "alim: FEATURES menu: the Midnight Sitting is listed (midnight)": {
+  "pass": true,
+  "note": "[\"midnight\"]"
+ },
+ "alim: Midnight Sitting: confirmation before anything is played; price = 80 x bet": {
+  "pass": true,
+  "note": "[true,\"$80.00\",0]"
+ },
+ "alim: Midnight Sitting: one play in mode midnight at the base bet; the clock struck midnight once": {
+  "pass": true,
+  "note": "[[\"midnight:1000000\"],1,1,1]"
+ },
+ "alim: Midnight Sitting: total = book; balance = 1000 - 80 + payout (x100); the bar shows it": {
+  "pass": true,
+  "note": "[10000,1020000000,\"$100.00\"]"
+ },
+ "alim: Midnight Sitting: every mark staged as the book says": {
+  "pass": true,
+  "note": "{\"land\":4,\"probe\":1,\"rub\":0,\"yes\":1,\"seal\":0,\"goodbye\":1,\"write\":2}"
+ },
+ "alim: Midnight Sitting: after the sitting the room is back (not midnight)": {
+  "pass": true,
+  "note": "false"
+ },
+ "alim: a tap on the MIDNIGHT plaque opens the Midnight Sitting": {
+  "pass": true,
+  "note": ""
+ },
+ "alim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maks: max win: a natural sitting reaches it; the stage tells the shell (wincap), the total is the cap": {
+  "pass": true,
+  "note": "[true,true,1000000,109999000000]"
+ },
+ "maks: max win: the shell's MAX WIN moment ran": {
+  "pass": true,
+  "note": "[[\"eylem\",\"continue\"],[\"kademe\",\"mega\"],[\"kademe\",\"epic\"],[\"kademe\",\"max\"],[\"bigwin\",\"max\",\"$10,000.00\"],[\"eylem\",\"continue\"]]"
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three sittings, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: normal speed: an average sitting takes 1.5-10 s (4241 ms)": {
+  "pass": true,
+  "note": "4241"
+ },
+ "turbo: super turbo: the stage is told the speed; the same sitting is at least twice as fast and <= 3.5 s (1326 ms)": {
+  "pass": true,
+  "note": "{\"hizli\":1326,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: a long sitting ends fast (2060 ms) and pays the book": {
+  "pass": true,
+  "note": "{\"kisa\":2060,\"slam\":1}"
+ },
+ "slam: slam stop: the anticipation sound (tremble) is stopped": {
+  "pass": true,
+  "note": "[\"tremble\"]"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays; six rows": {
+  "pass": true,
+  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+ },
+ "replay: replay: amounts not rounded (bet $2, win $20)": {
+  "pass": true,
+  "note": "[\"ModeGranny\",\"Base Bet$2.00\",\"Cost Multiplier1×\",\"Total Bet Cost$2.00\",\"Payout Multiplier10×\",\"Total Win$20.00\"]"
+ },
+ "replay: replay: the recorded sitting is played on the stage, no wallet call": {
+  "pass": true,
+  "note": "[[1000],0,0,1000]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social mode: buy names clean and the shell finds no restricted word in any game text": {
+  "pass": true,
+  "note": "[[\"Midnight Sitting\"],[]]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":20,\"ekran\":261,\"sozluk\":186,\"oyun\":43},\"not\":[]}"
+ },
+ "social: social rules: no bet / buy / price / cost / pay wording": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "buyuk: big win: the celebration opens for a 60x sitting": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: the amount is the RGS's; the bar shows it like the stage": {
+  "pass": true,
+  "note": "[1059000000,\"$60.00\",true]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":20.155749999999955,\"y\":231.96464062500004,\"w\":349.6885000000001,\"h\":233.12566666666677},\"free\":[0,0,390,636]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":114.88,\"y\":9.75333333333333,\"w\":170.24,\"h\":113.49333333333334},\"free\":[0,0,400,173]}"
+ },
+ "boyut: 640x360: the window size took effect": {
+  "pass": true,
+  "note": "[640,360]"
+ },
+ "boyut: 640x360: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":155.89999999999998,\"y\":18.803124999999994,\"w\":328.20000000000005,\"h\":218.8},\"free\":[0,0,640,296]}"
+ },
+ "boyut: 800x450: the window size took effect": {
+  "pass": true,
+  "note": "[800,450]"
+ },
+ "boyut: 800x450: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":199.53000000000003,\"y\":22.970520833333325,\"w\":400.94,\"h\":267.2933333333333},\"free\":[0,0,800,353]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":401.8699999999999,\"y\":63.952395833333355,\"w\":1116.2600000000002,\"h\":744.1733333333334},\"free\":[0,0,1920,912]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the board (with its slate) is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"tahta\":{\"x\":276.44,\"y\":41.657916666666665,\"w\":727.1199999999999,\"h\":484.74666666666667},\"free\":[0,0,1280,608]}"
+ },
+ "boyut: a sitting still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0,false]"
+ },
+ "temizlik: after six sittings: the stage does not grow (layer children 6), few particles left (0)": {
+  "pass": true,
+  "note": "{\"parcacik\":0,\"n\":6}"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":328,\"ort\":30,\"fps\":33.3,\"p95\":45.5,\"enKotu\":231.4}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

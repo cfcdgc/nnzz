@@ -1,0 +1,12 @@
+{
+  "ad": "Seance Scrawl",
+  "slug": "seance-scrawl",
+  "surum": "1.0.0",
+  "marka": "burst-aw",
+  "port": 8950,
+  "magaza": "store-art",
+  "tanimlar": [
+    "game/sahne-oyun.js",
+    "game/zaman.js"
+  ]
+}

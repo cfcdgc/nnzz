@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Seance Scrawl</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #1b0f26; overflow: hidden; }
+  #wrap { position: fixed; inset: 0; overflow: hidden; }          /* the shell (bar, menus, cards) is built in here */
+  #sahne { position: absolute; inset: 0; }                         /* the one PixiJS canvas, under the shell */
+</style>
+</head>
+<body>
+<!-- Launch parameters are Engine's own (sessionID, rgs_url, currency, lang, social, replay ...); no sessionID = preview on engine.js.
+     Development switches: hizli=1 (the shell's own waits take no time)  giris=0 (the intro closes by itself)  hareket=0  mute=1
+     clock=manual  sahneHiz=<n> (game clock x n)  id=<simulation id>&mod=<mode> (preview: that round every time)  -->
+<div id="wrap"><div id="sahne"></div></div>
+
+<!-- LOAD ORDER. 1: stage core (kits/sahne)  2: sound engine (kits/ses)  3: RGS layer (kits/rgs)  4: rules and sampled ids
+     5: the board timeline, the game's stage and the game object (they only DEFINE things)  6: UI core + brand skin + shell, then Oyun.baslat() -->
+<script src="sahne/lib/pixi.min.js"></script>
+<script src="sahne/saat.js"></script>
+<script src="sahne/cekirdek.js"></script>
+<script src="sahne/kukla.js"></script>
+<script src="sahne/efekt.js"></script>
+<script src="ses/ses.js"></script>
+<script src="rgs/launch.js"></script>
+<script src="rgs/money.js"></script>
+<script src="rgs/client.js"></script>
+<script src="engine.js"></script>
+<script src="demo-pack.js"></script>
+<script src="zaman.js"></script>
+<script src="sahne-oyun.js"></script>
+<script src="oyun.js"></script>
+<script>
+(function () {
+  'use strict';
+  var UI = 'ui/';
+  var ekle = function (tag, attrs) { return new Promise(function (res, rej) { var e = document.createElement(tag); Object.assign(e, attrs); e.onload = res; e.onerror = function () { rej(new Error('not found: ' + (attrs.src || attrs.href))); }; document.head.append(e); }); };
+  window.__UI = UI;
+  ekle('link', { rel: 'stylesheet', href: UI + 'arayuz.css' })
+    .then(function () { return ekle('link', { rel: 'stylesheet', href: UI + 'gorunum/skin.css' }); })
+    .then(function () { return ekle('script', { src: UI + 'metin.js' }); })
+    .then(function () { return ekle('script', { src: UI + 'arayuz.js' }); })
+    .then(function () { return ekle('script', { src: UI + 'gorunum/skin.js' }); })
+    .then(function () { return ekle('script', { src: UI + 'kabuk.js' }); })
+    .then(function () { return Oyun.baslat({ host: document.getElementById('wrap'), sahne: document.getElementById('sahne'), ui: UI }); })
+    .then(function (k) { window.__k = k; window.__hazir = true; })
+    .catch(function (e) { window.__hata = String(e && e.stack || e); console.error(e); });
+})();
+</script>
+</body>
+</html>

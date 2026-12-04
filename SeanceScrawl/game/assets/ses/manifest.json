@@ -1,0 +1,32 @@
+{
+ "format":2,
+ "pack":"seance-scrawl",
+ "brand":"burst",
+ "built":"2026-12-04T10:36:42Z",
+ "formats":["webm","mp3"],
+ "sampleRate":48000,
+ "room":{"secs":1.0,"dark":6000,"lowcut":160,"level":0.7,"sendScale":0.6,"musicSend":0.04,"low":[200,2],"high":[9000,-1]},
+ "events":{
+  "ask":{"role":"reel","files":["ask","ask_2","ask_3"],"dur":[0.26,0.275,0.74],"vol":1,"p":1,"db":-16.0},
+  "slide":{"cap":2,"gap":0.1,"role":"reel","files":["slide","slide_2","slide_3","slide_4"],"dur":[0.515,0.65,0.2,1.13],"vol":1,"p":1,"db":-16.0},
+  "land":{"cap":2,"gap":0.06,"role":"land","files":["land","land_2","land_3"],"dur":[0.23,0.21,0.21],"vol":1,"p":1,"db":-15.0},
+  "moon":{"cap":2,"gap":0.06,"role":"land","files":["moon","moon_2","moon_3"],"dur":[0.2,0.225,0.51],"vol":1,"p":1,"db":-15.0},
+  "chalk":{"cap":2,"gap":0.06,"role":"land","files":["chalk","chalk_2","chalk_3","chalk_4"],"dur":[0.41,0.36,0.33,0.4],"vol":1,"p":1,"db":-15.0},
+  "tremble":{"role":"reel","files":["tremble","tremble_2","tremble_3"],"dur":[0.95,0.75,1.14],"vol":1,"p":1,"db":-16.0},
+  "rub":{"cap":2,"gap":0.08,"role":"land","files":["rub","rub_2","rub_3"],"dur":[0.685,0.2,0.74],"vol":1,"p":2,"db":-15.0},
+  "yes":{"role":"multiplier","files":["yes","yes_2","yes_3"],"dur":[0.415,0.72,0.665],"vol":1,"p":2,"db":-13.0,"body":0.21},
+  "seal":{"role":"multiplier","files":["seal","seal_2"],"dur":[0.225,0.295],"vol":1,"p":2,"db":-13.0},
+  "goodbye":{"role":"win","files":["goodbye","goodbye_2","goodbye_3"],"dur":[0.75,0.31,0.45],"vol":1,"p":2,"db":-13.0,"body":0.18},
+  "stamp":{"role":"multiplier","files":["stamp","stamp_2","stamp_3"],"dur":[0.22,0.3,0.25],"vol":1,"p":2,"db":-13.0},
+  "stamp_gold":{"role":"big","files":["stamp_gold"],"dur":[1.36],"vol":1,"p":2,"db":-11.0},
+  "return_small":{"role":"win","files":["return_small","return_small_2","return_small_3"],"dur":[0.29,0.637,0.289],"vol":1,"p":2,"db":-13.0,"body":0.18},
+  "select":{"role":"win","files":["select","select_2","select_3"],"dur":[0.6,0.32,0.54],"vol":1,"p":2,"db":-13.0,"body":0.18},
+  "midnight":{"role":"big","files":["midnight"],"dur":[2.075],"vol":1,"p":2,"db":-11.0,"body":0.51},
+  "count_loop":{"role":"win","files":["count_loop"],"dur":[2.25],"vol":1,"p":2,"db":-13.0,"loop":[0.25,2.5]},
+  "count_end":{"role":"win","files":["count_end"],"dur":[0.73],"vol":1,"p":2,"db":-13.0,"alias":{"of":"yes","semis":-3,"vol":0.9},"body":0.18},
+  "tier_up":{"role":"big","files":["tier_up","tier_up_2"],"dur":[0.585,0.58],"vol":1,"p":2,"db":-11.0,"body":0.51},
+  "max_win":{"role":"big","files":["max_win"],"dur":[1.975],"vol":1,"p":3,"db":-11.0,"body":0.51}
+ },
+ "music":{"base":{"file":"music_base","loop":[0.25,30.25],"dur":30.0,"gain":1.0,"bpm":84,"beats":3}},
+ "missing":{"events":[],"takes":{"land":"3/4","seal":"2/3","stamp_gold":"1/2","midnight":"1/2"}}
+}

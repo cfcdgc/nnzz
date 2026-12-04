@@ -1,0 +1,161 @@
+{
+  "checkedAt": "2026-12-04T12:15:53.052Z",
+  "engineSha256": "960c8d36595bc13ed0b335bc3e85531ed63dd45c459d95ac9903d48756f9d0a9",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "granny": {
+      "passed": true,
+      "books": 32836,
+      "engineSamples": 5083,
+      "rtp": 96.25,
+      "maxWinOneIn": 47619047,
+      "layers": {
+        "silent": {
+          "pct": 52.161931642,
+          "want": 52.161931642899184
+        },
+        "whisper": {
+          "pct": 28,
+          "want": 28.000000000000004
+        },
+        "one": {
+          "pct": 19.163818357,
+          "want": 19.163818357100812
+        },
+        "two": {
+          "pct": 0.649999999,
+          "want": 0.65
+        },
+        "three": {
+          "pct": 0.02,
+          "want": 0.02
+        },
+        "four": {
+          "pct": 0.00025,
+          "want": 0.00025
+        },
+        "seal": {
+          "pct": 0.004,
+          "want": 0.004
+        }
+      },
+      "sealBooks": 396,
+      "yesBooks": 14220,
+      "errors": []
+    },
+    "twins": {
+      "passed": true,
+      "books": 32836,
+      "engineSamples": 5083,
+      "rtp": 96.25,
+      "maxWinOneIn": 20408163,
+      "layers": {
+        "silent": {
+          "pct": 50.274437592,
+          "want": 50.274437592877355
+        },
+        "whisper": {
+          "pct": 31,
+          "want": 31
+        },
+        "one": {
+          "pct": 18.136062407,
+          "want": 18.13606240712264
+        },
+        "two": {
+          "pct": 0.55,
+          "want": 0.5499999999999999
+        },
+        "three": {
+          "pct": 0.035,
+          "want": 0.034999999999999996
+        },
+        "four": {
+          "pct": 0.0005,
+          "want": 0.0005
+        },
+        "seal": {
+          "pct": 0.004,
+          "want": 0.004
+        }
+      },
+      "sealBooks": 396,
+      "yesBooks": 14220,
+      "errors": []
+    },
+    "poltergeist": {
+      "passed": true,
+      "books": 32836,
+      "engineSamples": 5083,
+      "rtp": 96.25,
+      "maxWinOneIn": 3429352,
+      "layers": {
+        "silent": {
+          "pct": 56.681838618,
+          "want": 56.681838618460375
+        },
+        "whisper": {
+          "pct": 19.999999999,
+          "want": 20
+        },
+        "one": {
+          "pct": 22.880461381,
+          "want": 22.880461381539618
+        },
+        "two": {
+          "pct": 0.399999999,
+          "want": 0.4
+        },
+        "three": {
+          "pct": 0.029999999,
+          "want": 0.03
+        },
+        "four": {
+          "pct": 0.0027,
+          "want": 0.0026999999999999997
+        },
+        "seal": {
+          "pct": 0.004999999,
+          "want": 0.005
+        }
+      },
+      "sealBooks": 396,
+      "yesBooks": 14220,
+      "errors": []
+    },
+    "midnight": {
+      "passed": true,
+      "books": 25560,
+      "engineSamples": 5064,
+      "rtp": 96.25,
+      "maxWinOneIn": 20032,
+      "layers": {
+        "two": {
+          "pct": 91.701497499,
+          "want": 91.70149749945406
+        },
+        "three": {
+          "pct": 7.7385025,
+          "want": 7.738502500545931
+        },
+        "four": {
+          "pct": 0.16,
+          "want": 0.16
+        },
+        "seal": {
+          "pct": 0.399999999,
+          "want": 0.4
+        }
+      },
+      "sealBooks": 360,
+      "yesBooks": 12600,
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true,
+  "fullVerification": true
+}

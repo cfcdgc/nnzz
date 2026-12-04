@@ -1,0 +1,16 @@
+{
+  "oyun": "seance-scrawl",
+  "studyo": "AsteraWorks",
+  "takim": "AWB40 (AW team Burst)",
+  "bant": [96.15, 96.30],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.01,
+  "paket": { "varsayilan": 4000 },
+  "maksKazanc": { "zorunlu": true, "deger": 10000, "enSeyrek": 100000000 },
+  "tabanModlar": ["granny", "twins", "poltergeist"],
+  "tabanStd": [8, 20],
+  "tabanIsabet02": 0.35,
+  "tabanBedelUstu": 0.18,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000 },
+  "yayinTavanMB": 300
+}

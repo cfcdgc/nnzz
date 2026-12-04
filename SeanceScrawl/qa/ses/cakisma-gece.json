@@ -1,0 +1,526 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T12:53:39.750Z",
+ "oyun": "http://127.0.0.1:8955/index.html?sessionID=test819198&rgs_url=127.0.0.1%3A8955&currency=USD&lang=en&giris=0",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "url": {
+   "sureMs": 13975,
+   "kaynakBaslangic": 35,
+   "cagri": 28,
+   "tepeAyniAnda": 6,
+   "tepeAni": 7618.8,
+   "enCokAyniSes": {
+    "ui_menu_open": 1,
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "midnight": 2,
+    "ask": 1,
+    "slide": 2,
+    "land": 1,
+    "chalk": 1,
+    "tremble": 1,
+    "yes": 1,
+    "goodbye": 1,
+    "stamp_gold": 1
+   },
+   "tekrar100": {
+    "ui_menu_open": 1,
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "midnight": 1,
+    "ask": 1,
+    "slide": 1,
+    "land": 1,
+    "chalk": 1,
+    "tremble": 1,
+    "yes": 1,
+    "goodbye": 1,
+    "stamp_gold": 1
+   },
+   "cagriSayim": {
+    "cal:ui_menu_open": 1,
+    "cal:ui_click": 1,
+    "cal:ui_buy_confirm": 1,
+    "cal:midnight": 2,
+    "cal:ask": 1,
+    "cal:slide": 8,
+    "cal:land": 5,
+    "cal:chalk": 3,
+    "cal:tremble": 3,
+    "cal:yes": 1,
+    "cal:goodbye": 1,
+    "cal:stamp_gold": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 7,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 4966.8,
+     "ad": "ui_menu_open",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5328.3,
+     "sureMs": 361
+    },
+    {
+     "t": 5518.2,
+     "ad": "ui_click",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5919.7,
+     "sureMs": 401
+    },
+    {
+     "t": 5844.2,
+     "ad": "ui_buy_confirm#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 6072.4,
+     "sureMs": 228
+    },
+    {
+     "t": 5852.5,
+     "ad": "ui_buy_confirm",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 6048.1,
+     "sureMs": 196
+    },
+    {
+     "t": 6040.9,
+     "ad": "midnight",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 6913.4,
+     "sureMs": 873
+    },
+    {
+     "t": 6041.2,
+     "ad": "midnight#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 6189.9,
+     "sureMs": 149
+    },
+    {
+     "t": 6888.7,
+     "ad": "midnight",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 8963.2,
+     "sureMs": 2075
+    },
+    {
+     "t": 6889.1,
+     "ad": "midnight#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7045.4,
+     "sureMs": 156
+    },
+    {
+     "t": 6889.4,
+     "ad": "ask",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7156.2,
+     "sureMs": 267
+    },
+    {
+     "t": 7162.4,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7833.5,
+     "sureMs": 671
+    },
+    {
+     "t": 7530.4,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7714.2,
+     "sureMs": 184
+    },
+    {
+     "t": 7572.1,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7961.4,
+     "sureMs": 389
+    },
+    {
+     "t": 7617.6,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 8145.8,
+     "sureMs": 528
+    },
+    {
+     "t": 7618.8,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 8604.4,
+     "sureMs": 986
+    },
+    {
+     "t": 8320.5,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9470.7,
+     "sureMs": 1150
+    },
+    {
+     "t": 8891.3,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9110.3,
+     "sureMs": 219
+    },
+    {
+     "t": 8892,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9205.9,
+     "sureMs": 314
+    },
+    {
+     "t": 8978.4,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9173.9,
+     "sureMs": 196
+    },
+    {
+     "t": 9285.7,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9627.6,
+     "sureMs": 342
+    },
+    {
+     "t": 9292.3,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 9526.9,
+     "sureMs": 235
+    },
+    {
+     "t": 9381.3,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 10530.5,
+     "sureMs": 1149
+    },
+    {
+     "t": 9382.6,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 10142.8,
+     "sureMs": 760
+    },
+    {
+     "t": 10264.5,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 10464.7,
+     "sureMs": 200
+    },
+    {
+     "t": 10644.6,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 10856.5,
+     "sureMs": 212
+    },
+    {
+     "t": 10644.8,
+     "ad": "yes",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 11314.6,
+     "sureMs": 670
+    },
+    {
+     "t": 10645.1,
+     "ad": "yes#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 10846.6,
+     "sureMs": 202
+    },
+    {
+     "t": 10960.2,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 12134.5,
+     "sureMs": 1174
+    },
+    {
+     "t": 10961.9,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 11472.9,
+     "sureMs": 511
+    },
+    {
+     "t": 11796.7,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 12423.9,
+     "sureMs": 627
+    },
+    {
+     "t": 12317.8,
+     "ad": "goodbye#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 12493.9,
+     "sureMs": 176
+    },
+    {
+     "t": 12322.4,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 12559.3,
+     "sureMs": 237
+    },
+    {
+     "t": 12322.7,
+     "ad": "goodbye",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 13064.2,
+     "sureMs": 742
+    },
+    {
+     "t": 12920,
+     "ad": "stamp_gold",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 14276.8,
+     "sureMs": 1357
+    },
+    {
+     "t": 12920.3,
+     "ad": "stamp_gold#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 13116.6,
+     "sureMs": 196
+    },
+    {
+     "t": 12920.5,
+     "ad": "stamp_gold#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 14818,
+     "sureMs": 1898
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 4966,
+     "fn": "cal",
+     "ad": "ui_menu_open",
+     "take": 2
+    },
+    {
+     "t": 5517.9,
+     "fn": "cal",
+     "ad": "ui_click",
+     "take": 1
+    },
+    {
+     "t": 5852.2,
+     "fn": "cal",
+     "ad": "ui_buy_confirm",
+     "take": 3
+    },
+    {
+     "t": 6040.4,
+     "fn": "cal",
+     "ad": "midnight",
+     "take": 1
+    },
+    {
+     "t": 6888.1,
+     "fn": "cal",
+     "ad": "midnight",
+     "take": 1
+    },
+    {
+     "t": 6889.2,
+     "fn": "cal",
+     "ad": "ask",
+     "take": 1
+    },
+    {
+     "t": 7162,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 2
+    },
+    {
+     "t": 7531.9,
+     "fn": "cal",
+     "ad": "land",
+     "take": 3
+    },
+    {
+     "t": 7571.9,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 4
+    },
+    {
+     "t": 7617.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 1
+    },
+    {
+     "t": 7618.6,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 1
+    },
+    {
+     "t": 8320.3,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 4
+    },
+    {
+     "t": 8891,
+     "fn": "cal",
+     "ad": "land",
+     "take": 2
+    },
+    {
+     "t": 8891.8,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 2
+    },
+    {
+     "t": 8978.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 9291.9,
+     "fn": "cal",
+     "ad": "land",
+     "take": 1
+    },
+    {
+     "t": 9293.3,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 1
+    },
+    {
+     "t": 9381,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 4
+    },
+    {
+     "t": 9382.3,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 2
+    },
+    {
+     "t": 10264.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 10644.4,
+     "fn": "cal",
+     "ad": "land",
+     "take": 2
+    },
+    {
+     "t": 10644.7,
+     "fn": "cal",
+     "ad": "yes",
+     "take": 3
+    },
+    {
+     "t": 10961.5,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 1
+    },
+    {
+     "t": 10962.7,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 3
+    },
+    {
+     "t": 11796.5,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 2
+    },
+    {
+     "t": 12322.2,
+     "fn": "cal",
+     "ad": "land",
+     "take": 1
+    },
+    {
+     "t": 12322.5,
+     "fn": "cal",
+     "ad": "goodbye",
+     "take": 1
+    },
+    {
+     "t": 12919.8,
+     "fn": "cal",
+     "ad": "stamp_gold",
+     "take": 1
+    }
+   ],
+   "ihlal": [],
+   "hatalar": []
+  }
+ },
+ "ihlalVar": false
+}

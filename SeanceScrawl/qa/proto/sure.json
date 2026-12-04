@@ -1,0 +1,96 @@
+{
+  "granny": {
+    "rounds": 20000,
+    "median": 2.41,
+    "p90": 4.08,
+    "p99": 5.74,
+    "max": 8.43,
+    "share6s": 99.3,
+    "turboMedian": 1.09,
+    "turboP90": 1.86,
+    "approachAtLeast05": 100,
+    "approachMedian": 0.55,
+    "nearMissPct": 33.6,
+    "nearKindsPct": {
+      "no": 1.4,
+      "digit": 9,
+      "rub": 7.1,
+      "yes": 5,
+      "goodbye": 12.2,
+      "seal": 1.2
+    },
+    "winPct": 48.4,
+    "driftToGoodbyeEndsPct": 57.2,
+    "driftToMarkLandsPct": 50.8
+  },
+  "twins": {
+    "rounds": 20000,
+    "median": 2.46,
+    "p90": 3.91,
+    "p99": 5.44,
+    "max": 7.46,
+    "share6s": 99.6,
+    "turboMedian": 1.12,
+    "turboP90": 1.78,
+    "approachAtLeast05": 100,
+    "approachMedian": 0.55,
+    "nearMissPct": 45.5,
+    "nearKindsPct": {
+      "goodbye": 14.4,
+      "seal": 1.5,
+      "digit": 22.4,
+      "yes": 6.4,
+      "rub": 5.8,
+      "no": 1.5
+    },
+    "winPct": 49.5,
+    "driftToGoodbyeEndsPct": 52.5,
+    "driftToMarkLandsPct": 39.3
+  },
+  "poltergeist": {
+    "rounds": 20000,
+    "median": 2.37,
+    "p90": 4.32,
+    "p99": 6.09,
+    "max": 9.89,
+    "share6s": 98.9,
+    "turboMedian": 1.08,
+    "turboP90": 1.96,
+    "approachAtLeast05": 100,
+    "approachMedian": 0.55,
+    "nearMissPct": 39.1,
+    "nearKindsPct": {
+      "digit": 12.1,
+      "goodbye": 11.4,
+      "rub": 11.9,
+      "yes": 3.8,
+      "no": 1.8,
+      "seal": 1
+    },
+    "winPct": 43.1,
+    "driftToGoodbyeEndsPct": 63.7,
+    "driftToMarkLandsPct": 49.1
+  },
+  "midnight": {
+    "rounds": 20000,
+    "median": 3.48,
+    "p90": 4.99,
+    "p99": 6.31,
+    "max": 8.11,
+    "share6s": 98.2,
+    "turboMedian": 1.58,
+    "turboP90": 2.27,
+    "approachAtLeast05": 100,
+    "approachMedian": 0.55,
+    "nearMissPct": 39.7,
+    "nearKindsPct": {
+      "goodbye": 27.2,
+      "yes": 3.1,
+      "digit": 14.1,
+      "seal": 0.5
+    },
+    "winPct": 100,
+    "driftToGoodbyeEndsPct": 49.3,
+    "driftToMarkLandsPct": 56.1
+  }
+}

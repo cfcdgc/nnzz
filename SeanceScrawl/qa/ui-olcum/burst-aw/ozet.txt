@@ -1,0 +1,18 @@
+hap olcum  burst-aw  2026-12-04T14:13:44.689Z
+780 checks at 13 sizes: 0 failed, 0 distinct problems
+
+
+pill per size (usd, bar state): layout | pill W x H (% W / % H) | bottom gap | breathing band | verb | smallest control | fonts verb/bet/top/label
+305x560    port        293x119 (96.1% / 21.3%) | 8 | 65.1 | 149x48 | 44 bar-menu | 18.8/13/11/9 px
+320x568    port        308x119 (96.3% / 21%) | 8 | 65.1 | 164x48 | 44 bar-menu | 19.7/13.1/11/9 px
+360x640    port        336x122 (93.3% / 19.1%) | 8.6 | 66.3 | 188x51 | 44 bar-menu | 22.1/14.8/11.2/9.4 px
+375x667    port        351x124.5 (93.6% / 18.7%) | 9 | 68.2 | 203x53.5 | 44 bar-menu | 23.1/15.4/11.6/9.8 px
+390x844    port        366x128.8 (93.8% / 15.3%) | 9.4 | 70.1 | 218x56 | 44 bar-menu | 24/16/12.1/10.1 px
+400x225    mini        392x32 (98% / 14.2%) | 4 | 16 | 163x28 | 20 bar-bet-plus | 13/10/9/9 px
+480x270    mini        392x32 (81.7% / 11.9%) | 4 | 16 | 163x28 | 20 bar-bet-plus | 13/10/9/9 px
+640x360    mini        396.8x39.6 (62% / 11%) | 4 | 20 | 137x32 | 23.8 bar-bet-plus | 15.1/13/10/9 px
+800x450    land-short  597.1x52 (74.6% / 11.6%) | 8.8 | 36 | 125.1x44 | 44 bar-menu | 14/13/12/9 px
+844x390    land-short  580.4x52 (68.8% / 13.3%) | 7.6 | 36 | 118x44 | 44 bar-menu | 14/13/12/9 px
+1024x576   land        632.1x52 (61.7% / 9%) | 11.2 | 36 | 160.1x44 | 44 bar-menu | 17.6/13/12/9 px
+1280x720   land        676.8x57.6 (52.9% / 8%) | 14 | 40.3 | 200.2x46.1 | 44 bar-menu | 22/16/14/10 px
+1920x1080  land        1015.2x86.4 (52.9% / 8%) | 21 | 60.5 | 300.2x69.1 | 49.3 bar-secim-opt | 32.9/24/21.1/15 px

@@ -1,0 +1,361 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T12:34:27.137Z",
+ "oyun": "http://127.0.0.1:8955/index.html?sessionID=test666633&rgs_url=127.0.0.1%3A8955&currency=USD&lang=en&giris=0",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "url": {
+   "sureMs": 6293,
+   "kaynakBaslangic": 23,
+   "cagri": 18,
+   "tepeAyniAnda": 4,
+   "tepeAni": 411.9,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "ask": 1,
+    "slide": 1,
+    "tremble": 1,
+    "land": 1,
+    "chalk": 1,
+    "seal": 1,
+    "goodbye": 1,
+    "stamp_gold": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "ask": 1,
+    "slide": 1,
+    "tremble": 1,
+    "land": 1,
+    "chalk": 1,
+    "seal": 1,
+    "goodbye": 1,
+    "stamp_gold": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:ask": 1,
+    "cal:slide": 6,
+    "cal:tremble": 3,
+    "cal:land": 3,
+    "cal:chalk": 1,
+    "cal:seal": 1,
+    "cal:goodbye": 1,
+    "cal:stamp_gold": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 5,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 64.1,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 476.9,
+     "sureMs": 413
+    },
+    {
+     "t": 69.1,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 589.6,
+     "sureMs": 521
+    },
+    {
+     "t": 150.5,
+     "ad": "ask",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 421.3,
+     "sureMs": 271
+    },
+    {
+     "t": 409.5,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 943.3,
+     "sureMs": 534
+    },
+    {
+     "t": 411.9,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1370.6,
+     "sureMs": 959
+    },
+    {
+     "t": 1070.1,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1267,
+     "sureMs": 197
+    },
+    {
+     "t": 1616.2,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1853,
+     "sureMs": 237
+    },
+    {
+     "t": 1627.8,
+     "ad": "chalk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1958.5,
+     "sureMs": 331
+    },
+    {
+     "t": 1720,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2386.7,
+     "sureMs": 667
+    },
+    {
+     "t": 1721.1,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2855.3,
+     "sureMs": 1134
+    },
+    {
+     "t": 2466.2,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3589.2,
+     "sureMs": 1123
+    },
+    {
+     "t": 2841.4,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3045.5,
+     "sureMs": 204
+    },
+    {
+     "t": 2841.7,
+     "ad": "seal",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3067.8,
+     "sureMs": 226
+    },
+    {
+     "t": 2842,
+     "ad": "seal#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2989.1,
+     "sureMs": 147
+    },
+    {
+     "t": 3630.4,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3825.4,
+     "sureMs": 195
+    },
+    {
+     "t": 3631.7,
+     "ad": "tremble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4373.4,
+     "sureMs": 742
+    },
+    {
+     "t": 4282,
+     "ad": "slide",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5426.3,
+     "sureMs": 1144
+    },
+    {
+     "t": 4851.4,
+     "ad": "land",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5052.2,
+     "sureMs": 201
+    },
+    {
+     "t": 4851.5,
+     "ad": "goodbye",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5158.6,
+     "sureMs": 307
+    },
+    {
+     "t": 4851.7,
+     "ad": "goodbye#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4987.8,
+     "sureMs": 136
+    },
+    {
+     "t": 5449.3,
+     "ad": "stamp_gold",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 6808.8,
+     "sureMs": 1360
+    },
+    {
+     "t": 5449.5,
+     "ad": "stamp_gold#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5585.8,
+     "sureMs": 136
+    },
+    {
+     "t": 5449.6,
+     "ad": "stamp_gold#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 7347.4,
+     "sureMs": 1898
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 63.4,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 1
+    },
+    {
+     "t": 150.2,
+     "fn": "cal",
+     "ad": "ask",
+     "take": 2
+    },
+    {
+     "t": 409.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 1
+    },
+    {
+     "t": 411.4,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 1
+    },
+    {
+     "t": 1069.8,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 1615.9,
+     "fn": "cal",
+     "ad": "land",
+     "take": 1
+    },
+    {
+     "t": 1627.1,
+     "fn": "cal",
+     "ad": "chalk",
+     "take": 2
+    },
+    {
+     "t": 1719.8,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 2
+    },
+    {
+     "t": 1720.9,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 3
+    },
+    {
+     "t": 2466,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 4
+    },
+    {
+     "t": 2841.1,
+     "fn": "cal",
+     "ad": "land",
+     "take": 3
+    },
+    {
+     "t": 2841.4,
+     "fn": "cal",
+     "ad": "seal",
+     "take": 1
+    },
+    {
+     "t": 3630.2,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 3
+    },
+    {
+     "t": 3631.5,
+     "fn": "cal",
+     "ad": "tremble",
+     "take": 2
+    },
+    {
+     "t": 4281.8,
+     "fn": "cal",
+     "ad": "slide",
+     "take": 4
+    },
+    {
+     "t": 4851.1,
+     "fn": "cal",
+     "ad": "land",
+     "take": 2
+    },
+    {
+     "t": 4851.4,
+     "fn": "cal",
+     "ad": "goodbye",
+     "take": 2
+    },
+    {
+     "t": 5448.9,
+     "fn": "cal",
+     "ad": "stamp_gold",
+     "take": 1
+    }
+   ],
+   "ihlal": [],
+   "hatalar": []
+  }
+ },
+ "ihlalVar": false
+}

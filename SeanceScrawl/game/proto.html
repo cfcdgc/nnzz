@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Seance Scrawl - grey box prototype</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0d0c0b; overflow: hidden; touch-action: manipulation; }
+  canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="engine.js"></script>
+<script src="proto-timeline.js"></script>
+<script>
+/* Grey-box prototype (stage A). Flat shapes only: no art, no sound. Real flow, real spirit choice, real bar placement
+   (BURST-BAR-SPEC, AW pill), real distribution (the engine's exact lookup weights). Test hooks: window.__proto. */
+(function () {
+  'use strict';
+  const E = window.Motor, P = window.ProtoTimeline, cv = document.getElementById('c'), g = cv.getContext('2d');
+  const Q = new URLSearchParams(location.search), MANUAL = Q.get('clock') === 'manual';
+  const SPIRITS = ['granny', 'twins', 'poltergeist'];
+  const S = { mode: Q.get('mode') || 'granny', balance: 1000, bet: 1, win: 0, best: 0, turbo: false, round: null, t: 0, speed: 1, card: null, log: [], seed: +(Q.get('seed') || 7), skip: false, face: 'calm', faceT: 0, flip: 0 };
+  // ---------- sampling ids with the published weights ----------
+  let rs = S.seed >>> 0;
+  const rnd = () => { rs = (rs + 0x6D2B79F5) | 0; let t = Math.imul(rs ^ (rs >>> 15), 1 | rs); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  const CUM = {};
+  function pickId(mode) {
+    const B = E.design(mode).books;
+    if (!CUM[mode]) { let s = 0; CUM[mode] = B.map(b => (s += b.w * b.k)); }
+    const C = CUM[mode], x = rnd() * C[C.length - 1]; let lo = 0, hi = C.length - 1;
+    while (lo < hi) { const m = (lo + hi) >> 1; if (C[m] < x) lo = m + 1; else hi = m; }
+    return B[lo].first + Math.floor(rnd() * B[lo].k);
+  }
+  // ---------- layout ----------
+  const PILL = { x: 320, y: 648, w: 640, h: 58 };
+  const VERB = { x: PILL.x + PILL.w - 214, y: PILL.y + 6, w: 200, h: 46 };
+  const SEL = { x: PILL.x + 132, y: PILL.y + 10, w: 150, h: 30 };
+  const MINUS = { x: PILL.x + 296, y: PILL.y + 14, r: 15 }, PLUS = { x: PILL.x + 384, y: PILL.y + 14, r: 15 };
+  const TURBO = { x: PILL.x + 84, y: PILL.y + 15, w: 28, h: 28 };
+  const PORTRAITS = SPIRITS.map((m, i) => ({ mode: m, x: 40, y: 128 + i * 160, w: 180, h: 148 }));
+  const CLOCK = { x: 1078, y: 40, w: 170, h: 104 };
+  const MADAME = { x: 1062, y: 196, w: 196, h: 380 };
+  const BLURB = { granny: 'small answers, many decimals', twins: 'two answers, bigger pays', poltergeist: 'answers less, writes long' };
+  const COL = { granny: '#8fa7c9', twins: '#c7a3d8', poltergeist: '#d68a6a', midnight: '#7fc29b' };
+  const fmt = v => (v / 100).toFixed(2).replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
+  const money = v => '$' + v.toFixed(2);
+
+  // ---------- drawing helpers ----------
+  function rr(x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function cham(x, y, w, h, c) { g.beginPath(); g.moveTo(x + c, y); g.lineTo(x + w - c, y); g.lineTo(x + w, y + c); g.lineTo(x + w, y + h - c); g.lineTo(x + w - c, y + h); g.lineTo(x + c, y + h); g.lineTo(x, y + h - c); g.lineTo(x, y + c); g.closePath(); }
+  function text(s, x, y, size, col, align, weight) { g.font = (weight || 700) + ' ' + size + 'px system-ui, Segoe UI, Arial'; g.fillStyle = col; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+
+  // ---------- state of the board at time t ----------
+  function boardState() {
+    const R = S.round || S.shown; if (!R) return null;
+    const tl = R.tl, t = S.round ? S.t : R.tl.total, st = { texts: {}, yes: {}, seal: false, bye: false, stamp: 0, flash: null, rub: null };
+    for (const f of tl.fx) {
+      if (f.t > t) break;
+      if (f.kind === 'write' || f.kind === 'goodbye') st.texts[f.at] = f.text;
+      if (f.kind === 'rub') { st.texts[f.at] = f.text; st.rub = { at: f.at, t: f.t, was: f.was }; }
+      if (f.kind === 'yes') st.yes[f.at] = f.t;
+      if (f.kind === 'seal') st.seal = f.t;
+      if (f.kind === 'goodbye' && f.at === 0) st.bye = f.t;
+      if (f.kind === 'stamp') st.stamp = f.t;
+      if (f.kind === 'land') st.flash = f;
+    }
+    return st;
+  }
+  function draw() {
+    const shown = S.round || (S.shown && S.shown.mode === S.mode ? S.shown : null), mode = shown ? shown.mode : S.mode, M = P.marks(mode), st = S.round || shown ? boardState() : null, t = S.round ? S.t : shown ? shown.tl.total : 0;
+    g.fillStyle = '#1b1917'; g.fillRect(0, 0, 1280, 720);
+    // room: table edge, wall
+    g.fillStyle = '#25221f'; g.fillRect(0, 0, 1280, 300);
+    // logo block (top left)
+    g.fillStyle = '#3a3631'; rr(24, 18, 212, 92, 12); g.fill(); text('SEANCE', 130, 48, 26, '#f4e9cf', 'center', 900); text('SCRAWL', 130, 80, 26, '#f4e9cf', 'center', 900);
+    // portraits (the spirit choice lives in the scene)
+    for (const p of PORTRAITS) {
+      const on = S.mode === p.mode, idle = !S.round;
+      g.fillStyle = on ? COL[p.mode] : '#3a3631'; rr(p.x, p.y, p.w, p.h, 10); g.fill();
+      g.lineWidth = on ? 5 : 2; g.strokeStyle = on ? '#f4e9cf' : '#6b645b'; g.stroke();
+      text(p.mode === 'twins' ? 'THE TWINS' : p.mode.toUpperCase(), p.x + p.w / 2, p.y + 50, 20, on ? '#15120f' : '#c9c0b2', 'center', 800);
+      text(BLURB[p.mode], p.x + p.w / 2, p.y + 82, 12, on ? '#15120f' : '#9a9184', 'center', 600);
+      if (on) text('CALLED', p.x + p.w / 2, p.y + 116, 13, '#15120f', 'center', 800);
+      else if (idle) text('tap to call', p.x + p.w / 2, p.y + 116, 12, '#8a8277', 'center', 600);
+    }
+    // clock + special round label (in the scene, next to the object)
+    g.fillStyle = S.round && S.round.mode === 'midnight' ? COL.midnight : '#3a3631'; rr(CLOCK.x, CLOCK.y, CLOCK.w, CLOCK.h, 12); g.fill();
+    g.strokeStyle = '#6b645b'; g.lineWidth = 2; g.stroke();
+    text('CLOCK', CLOCK.x + CLOCK.w / 2, CLOCK.y + 28, 14, '#c9c0b2', 'center', 700);
+    text('MIDNIGHT 80x', CLOCK.x + CLOCK.w / 2, CLOCK.y + 64, 20, '#f4e9cf', 'center', 800);
+    // Madame (the medium): her face reacts
+    g.fillStyle = '#3a3631'; rr(MADAME.x, MADAME.y, MADAME.w, MADAME.h, 14); g.fill();
+    g.fillStyle = '#5a534a'; g.beginPath(); g.arc(MADAME.x + MADAME.w / 2, MADAME.y + 90, 62, 0, 7); g.fill();
+    text('MADAME', MADAME.x + MADAME.w / 2, MADAME.y + 190, 18, '#c9c0b2', 'center', 800);
+    text(S.face, MADAME.x + MADAME.w / 2, MADAME.y + 90, 15, '#f4e9cf', 'center', 700);
+    text('(medium)', MADAME.x + MADAME.w / 2, MADAME.y + 216, 12, '#8a8277', 'center', 600);
+    // the board (the object: ~61% W x 75% H)
+    const B = P.BOARD, flipping = st && st.seal && t - st.seal < 0.8;
+    g.save();
+    if (flipping) { const u = (t - st.seal) / 0.8; g.translate(640, B.y + B.h / 2); g.scale(Math.abs(Math.cos(u * Math.PI)), 1); g.translate(-640, -(B.y + B.h / 2)); }
+    g.fillStyle = st && st.seal && t - st.seal >= 0.4 ? '#5d4a6b' : '#cdbf9f'; rr(B.x, B.y, B.w, B.h, 26); g.fill();
+    g.lineWidth = 6; g.strokeStyle = '#7a6a4c'; g.stroke();
+    // answer slate
+    const SL = P.SLATE; g.fillStyle = '#2b2824'; rr(SL.x, SL.y, SL.w, SL.h, 10); g.fill();
+    text('ANSWER = x BET', SL.x + 8, SL.y + 10, 10, '#8a8277', 'left', 700);
+    const tracks = mode === 'twins' ? [0, 1] : [0];
+    tracks.forEach(k => {
+      const cx = mode === 'twins' ? SL.x + SL.w * (k ? 0.75 : 0.25) : SL.x + SL.w / 2;
+      let s = st && st.texts[k] !== undefined ? st.texts[k] : '';
+      const mult = (st && st.yes[k] !== undefined ? 2 : 1) * (st && st.seal && k === 0 ? 10 : 1);
+      if (!s && !S.round) s = '';
+      const pays = st && st.bye && shown && shown.win > 0 && mode === 'twins' && E.valueOf(s) * mult === shown.win;
+      text(s || (S.round ? '' : 'ASK'), cx, SL.y + SL.h / 2 + 2, s ? 72 : 30, s ? (pays ? '#ffd76a' : '#f4e9cf') : '#6b645b', 'center', 800);
+      if (mult > 1) text('x' + mult, cx + Math.max(60, s.length * 22), SL.y + 26, 26, '#ffd76a', 'center', 800);
+      if (st && st.rub && st.rub.at === k && t - st.rub.t < 0.35) text(st.rub.was, cx, SL.y + SL.h / 2, 72, 'rgba(220,80,60,' + (1 - (t - st.rub.t) / 0.35) + ')', 'center', 800);
+    });
+    // printed marks: the face of the board changes with the spirit
+    const Mo = E.MODES[mode], fw = Mo.first, nw = Mo.next, wmax = Math.max(...fw, ...nw.map(x => x * 4));
+    for (const d of '1234567890') {
+      const p = M[d], w = d === '0' ? nw[0] * 4 : fw[+d - 1];
+      const size = 26 + 34 * Math.sqrt(w / wmax), glow = mode === 'poltergeist' && d === '0';
+      if (glow) { g.fillStyle = 'rgba(214,138,106,0.55)'; g.beginPath(); g.arc(p.x, p.y, 34, 0, 7); g.fill(); }
+      text(d, p.x, p.y, size, '#2a2117', 'center', 800);
+    }
+    for (const m of M.moons) { g.fillStyle = '#2a2117'; g.beginPath(); g.arc(m.x, m.y, 15, 0, 7); g.fill(); g.fillStyle = '#cdbf9f'; g.beginPath(); g.arc(m.x + 7, m.y - 4, 13, 0, 7); g.fill(); text('MOON', m.x, m.y + 28, 11, '#5d5040', 'center', 700); }
+    text('YES', M.yes.x, M.yes.y, 30, '#2a2117', 'center', 800); text('x2', M.yes.x, M.yes.y + 26, 13, '#5d5040', 'center', 700);
+    text(Mo.noNo ? 'NO (nailed)' : 'NO', M.no.x, M.no.y, Mo.noNo ? 20 : 30, Mo.noNo ? '#8a7a64' : '#2a2117', 'center', 800); text('rubs out', M.no.x, M.no.y + 26, 13, '#5d5040', 'center', 700);
+    g.fillStyle = '#b8862e'; g.beginPath(); g.arc(M.seal.x, M.seal.y, 26, 0, 7); g.fill(); text('SEAL', M.seal.x, M.seal.y, 13, '#2a2117', 'center', 800); text('flips x10', M.seal.x, M.seal.y + 38, 12, '#5d5040', 'center', 700);
+    for (const b of M.goodbyes) text('GOODBYE', b.x, b.y, 30, '#2a2117', 'center', 800);
+    // candles at the board corners
+    const lit = !(st && st.bye && t - st.bye > 0.1);
+    for (const cx of [B.x + 40, B.x + B.w - 40]) { g.fillStyle = '#8b2f2a'; g.fillRect(cx - 9, B.y + B.h - 70, 18, 46); if (lit) { g.fillStyle = '#ffcf6a'; g.beginPath(); g.ellipse(cx, B.y + B.h - 82, 7, 12, 0, 0, 7); g.fill(); } }
+    // planchettes
+    tracks.forEach(k => {
+      const q = shown ? P.at(shown.tl, k, t) : { x: M.rest[k].x, y: M.rest[k].y };
+      g.fillStyle = k ? '#9c7a3c' : '#b8862e'; g.beginPath(); g.moveTo(q.x, q.y - 52); g.lineTo(q.x + 44, q.y + 30); g.lineTo(q.x - 44, q.y + 30); g.closePath(); g.fill();
+      g.lineWidth = 3; g.strokeStyle = '#4b3a1c'; g.stroke();
+      g.fillStyle = 'rgba(255,250,230,0.35)'; g.beginPath(); g.arc(q.x, q.y, 22, 0, 7); g.fill(); g.lineWidth = 4; g.strokeStyle = '#4b3a1c'; g.stroke();
+      // the medium's hands rest on the planchette (one piece), sleeves fade off the top of the board
+      if (k === 0 && mode !== 'midnight') { g.fillStyle = '#d9c3a5'; g.fillRect(q.x - 40, q.y + 8, 26, 30); g.fillRect(q.x + 14, q.y + 8, 26, 30); }
+    });
+    g.restore();
+    // landing flash
+    if (st && st.flash && t - st.flash.t < 0.25 && st.flash.mark !== 'goodbye') { const p = st.flash.mark === '.' ? M.moons[0] : M[st.flash.mark]; if (p) { g.strokeStyle = 'rgba(255,215,106,' + (1 - (t - st.flash.t) / 0.25) + ')'; g.lineWidth = 5; g.beginPath(); g.arc(p.x, p.y, 34 + (t - st.flash.t) * 80, 0, 7); g.stroke(); } }
+    // the stamp: the AW seal presses the win onto the board edge
+    const cost = shown ? E.MODES[shown.mode].cost * 100 : 1;
+    if (st && st.stamp && shown.win < cost) {
+      // under the price: no stamp, no fanfare; the slate quietly says what comes back
+      text(cost > 100 ? 'returns ' + money(shown.win / 100 * S.bet) + ' of the ' + money(cost / 100 * S.bet) + ' paid' : 'returns x' + fmt(shown.win), 640, P.SLATE.y + P.SLATE.h + 16, 16, '#6b645b', 'center', 700);
+    } else if (st && st.stamp) {
+      const u = Math.min(1, (t - st.stamp) / 0.2), big = shown.win >= 10 * cost, s = (1.8 - 0.8 * u) * (big ? 1.35 : 1);
+      g.save(); g.translate(930, 500); g.rotate(-0.18); g.scale(s, s);
+      g.fillStyle = big ? '#b8862e' : '#9b2b25'; cham(-92, -46, 184, 92, 16); g.fill(); g.lineWidth = 4; g.strokeStyle = '#f4e9cf'; g.stroke();
+      text('x' + fmt(shown.win), 0, 2, 40, '#f4e9cf', 'center', 900); g.restore();
+    }
+    drawBar();
+    if (S.card) drawCard();
+  }
+  function drawBar() {
+    const busy = !!S.round;
+    // balance / win / best above the pill (small)
+    text('BALANCE', PILL.x + 10, PILL.y - 26, 10, '#e3c88c', 'left', 700); text(money(S.balance), PILL.x + 10, PILL.y - 12, 14, '#f4e9cf', 'left', 800);
+    text('WIN', PILL.x + PILL.w - 120, PILL.y - 26, 10, '#e3c88c', 'left', 700); text(money(S.win), PILL.x + PILL.w - 120, PILL.y - 12, 14, '#ffd76a', 'left', 800);
+    text('BEST', PILL.x + PILL.w - 46, PILL.y - 26, 10, '#e3c88c', 'left', 700); text(S.best ? 'x' + fmt(S.best * 100) : '-', PILL.x + PILL.w - 46, PILL.y - 12, 14, '#f4e9cf', 'left', 800);
+    g.fillStyle = '#15120f'; cham(PILL.x, PILL.y, PILL.w, PILL.h, 16); g.fill(); g.lineWidth = 1.5; g.strokeStyle = '#b8862e'; g.stroke();
+    // icons: menu, auto, turbo
+    ['=', 'A', 'T'].forEach((s, i) => { const x = PILL.x + 22 + i * 36, on = i === 2 && S.turbo; g.strokeStyle = on ? '#ffd76a' : '#8a7a64'; g.lineWidth = 2; g.strokeRect(x - 2, PILL.y + 15, 28, 28); text(s, x + 12, PILL.y + 29, 14, on ? '#ffd76a' : '#c9c0b2', 'center', 800); });
+    // selector: the called spirit's name
+    g.globalAlpha = busy ? 0.45 : 1;
+    g.fillStyle = '#f4e9cf'; cham(SEL.x, SEL.y, SEL.w, SEL.h, 6); g.fill();
+    text((S.mode === 'twins' ? 'THE TWINS' : S.mode.toUpperCase()) + ' v', SEL.x + SEL.w / 2, SEL.y + SEL.h / 2 + 1, 14, '#15120f', 'center', 800);
+    // bet
+    for (const b of [MINUS, PLUS]) { g.strokeStyle = '#e3c88c'; g.lineWidth = 2; g.beginPath(); g.arc(b.x + b.r, b.y + b.r, b.r, 0, 7); g.stroke(); text(b === MINUS ? '-' : '+', b.x + b.r, b.y + b.r + 1, 18, '#f4e9cf', 'center', 800); }
+    text(money(S.bet), (MINUS.x + PLUS.x + 2 * MINUS.r) / 2, PILL.y + 29, 16, '#f4e9cf', 'center', 700);
+    g.globalAlpha = 1;
+    // the verb: the biggest control
+    g.fillStyle = busy ? 'rgba(244,233,207,0.7)' : '#f4e9cf'; cham(VERB.x, VERB.y + (S.pressT && performance.now() - S.pressT < 80 ? 3 : 0), VERB.w, VERB.h, 12); g.fill();
+    g.lineWidth = 2.5; g.strokeStyle = '#15120f'; g.stroke();
+    text(busy ? 'SKIP' : 'ASK', VERB.x + VERB.w / 2, VERB.y + VERB.h / 2 + 1, 22, '#15120f', 'center', 900);
+  }
+  function drawCard() {
+    g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, 1280, 720);
+    g.fillStyle = '#2b2824'; cham(440, 220, 400, 220, 18); g.fill(); g.strokeStyle = '#b8862e'; g.lineWidth = 2; g.stroke();
+    text('MIDNIGHT SITTING', 640, 262, 24, '#f4e9cf', 'center', 900);
+    text('NO is nailed shut; at least two digits.', 640, 300, 14, '#c9c0b2', 'center', 600);
+    text('Play for ' + money(80 * S.bet) + ' (80x)?', 640, 330, 16, '#e3c88c', 'center', 700);
+    g.fillStyle = '#f4e9cf'; cham(470, 370, 150, 44, 10); g.fill(); text('PLAY', 545, 392, 18, '#15120f', 'center', 900);
+    g.strokeStyle = '#8a7a64'; cham(660, 370, 150, 44, 10); g.stroke(); text('CANCEL', 735, 392, 16, '#c9c0b2', 'center', 800);
+  }
+  // ---------- flow ----------
+  function ask(mode, forceId) {
+    if (S.round) { S.skip = true; return null; }
+    mode = mode || S.mode;
+    const cost = E.MODES[mode].cost * S.bet;
+    if (S.balance < cost) return null;
+    S.balance -= cost; S.win = 0; S.pressT = performance.now(); S.face = mode === 'midnight' ? 'the clock strikes' : 'eyes closed';
+    const id = forceId || pickId(mode), book = E.playRound(mode, id);
+    const speed = S.turbo ? 2.2 : 1, tl = P.build(book, mode, speed);
+    S.round = { mode, id, book, tl, win: book.payoutMultiplier, startWall: performance.now(), speed };
+    S.t = 0; S.skip = false;
+    return { mode, id, win: book.payoutMultiplier };
+  }
+  function finish() {
+    const R = S.round;
+    S.win = R.win / 100 * S.bet; S.balance += S.win; if (R.win / 100 > S.best) S.best = R.win / 100;
+    S.log.push({ mode: R.mode, id: R.id, win: R.win, planned: +R.tl.total.toFixed(3), wall: +((performance.now() - R.startWall) / 1000).toFixed(3), approach: +R.tl.approach.toFixed(3), near: R.tl.near, speed: R.speed, skipped: S.skip });
+    S.face = R.win >= 1000 ? 'wide-eyed' : R.win > 0 ? 'smiles' : 'sighs';
+    S.shown = R; S.round = null;
+  }
+  function tick(dt) {
+    if (S.round) {
+      const R = S.round;
+      S.t += dt * (S.skip ? 4 : 1);
+      // face follows the drama
+      const tl = R.tl, cur = tl.moves.find(m => m.t === 0 && S.t >= m.t0 && S.t < m.t1);
+      if (cur && (cur.kind === 'probe' || cur.kind === 'wobble')) S.face = cur.near === 'goodbye' ? 'afraid' : 'startled';
+      else if (cur) S.face = R.mode === 'midnight' ? 'entranced' : 'eyes closed';
+      if (S.t >= tl.total) finish();
+    }
+    draw();
+  }
+  // ---------- input ----------
+  function hit(r, x, y) { return x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h; }
+  function onTap(x, y) {
+    if (S.card) { if (hit({ x: 470, y: 370, w: 150, h: 44 }, x, y)) { S.card = null; ask('midnight'); } else if (hit({ x: 660, y: 370, w: 150, h: 44 }, x, y)) S.card = null; return; }
+    if (hit(VERB, x, y)) { ask(); return; }
+    if (S.round) return;
+    for (const p of PORTRAITS) if (hit(p, x, y)) { S.mode = p.mode; return; }
+    if (hit(SEL, x, y)) { S.mode = SPIRITS[(SPIRITS.indexOf(S.mode) + 1) % 3]; return; }
+    if (hit(CLOCK, x, y)) { S.card = 'midnight'; return; }
+    if (hit({ x: MINUS.x, y: MINUS.y, w: 30, h: 30 }, x, y)) S.bet = Math.max(0.2, +(S.bet - 0.2).toFixed(2));
+    if (hit({ x: PLUS.x, y: PLUS.y, w: 30, h: 30 }, x, y)) S.bet = Math.min(100, +(S.bet + 0.2).toFixed(2));
+    if (hit(TURBO, x, y)) S.turbo = !S.turbo;
+  }
+  cv.addEventListener('pointerdown', e => { const r = cv.getBoundingClientRect(); onTap((e.clientX - r.left) * 1280 / r.width, (e.clientY - r.top) * 720 / r.height); });
+  addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); ask(); } });
+  function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); cv.style.width = 1280 * s + 'px'; cv.style.height = 720 * s + 'px'; }
+  addEventListener('resize', fit); fit();
+  let last = performance.now();
+  function loop(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; tick(dt); requestAnimationFrame(loop); }
+  if (!MANUAL) requestAnimationFrame(loop); else draw();
+  window.__proto = { S, ask, tick, onTap, draw, setMode: m => { S.mode = m; }, setTurbo: v => { S.turbo = !!v; }, busy: () => !!S.round, log: () => S.log };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+{
+  "granny": {
+    "openingDriftPct": 14.2,
+    "openingLandsPct": 42.7,
+    "laterDigitLandsPct": 81.3,
+    "zeroRoundPct": 0.9,
+    "zeroIn10Pct": 8.2,
+    "zeroPer10": 0.09
+  },
+  "twins": {
+    "openingDriftPct": 11.2,
+    "openingLandsPct": 42.2,
+    "laterDigitLandsPct": 87.6,
+    "zeroRoundPct": 0.5,
+    "zeroIn10Pct": 5.2,
+    "zeroPer10": 0.05
+  },
+  "poltergeist": {
+    "openingDriftPct": 18.8,
+    "openingLandsPct": 45.4,
+    "laterDigitLandsPct": 64.4,
+    "zeroRoundPct": 22.7,
+    "zeroIn10Pct": 92.4,
+    "zeroPer10": 2.27
+  },
+  "midnight": {
+    "openingDriftPct": 8.4,
+    "openingLandsPct": 100,
+    "laterDigitLandsPct": 37.8,
+    "zeroRoundPct": 20.5,
+    "zeroIn10Pct": 89.9,
+    "zeroPer10": 2.05
+  }
+}

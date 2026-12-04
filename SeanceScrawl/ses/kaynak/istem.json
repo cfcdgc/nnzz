@@ -1,0 +1,320 @@
+{
+ "meta": {
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise.",
+   "ambience": "Steady, even, no music, no voice, no sudden events, loopable."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     80,
+     4200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6200
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     5200
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5600
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.8
+   },
+   "voice": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.0,
+   "dark": 6000,
+   "lowcut": 160,
+   "level": 0.7,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "pack": "seance-scrawl",
+  "note": "Seance Scrawl (AsteraWorks Burst): a medium at a candle-lit talking board; a wooden pointer glides to digits, chalk writes the answer on a slate, a brass bell stamp seals the win. UI sounds come from the AW Burst kit (ui_*). Nobody has listened to these by ear.",
+  "note2": "4 Dec 2026: the old shared key fell under its reserve after run 1 (464 + 900 music credits). Rejected frequent takes were replaced by derived takes (ses_turev.py, this game only). Rule 30 (same day): a new key, cap 2,700 per game, no borrowing between games: stamp, count_end, count_loop regenerated with the new key. No ambience bed: the music and the stage carry the room."
+ },
+ "events": {
+  "ask": {
+   "role": "reel",
+   "s": 0.9,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy wooden pointer set down on a thick wooden board with a firm knock, followed by a rising breathy swell of air that lasts half a second, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A wooden table creaking under two hands and a soft rising whoosh of air, close and full. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A wooden board knocked once, then a warm rising swell of air and a low creak, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "slide": {
+   "role": "reel",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A wooden pointer on felt feet gliding across a big wooden table: a smooth warm rubbing glide with body, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A wooden heart-shaped pointer gliding across lacquered wood: a dry smooth rubbing slide with body, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A small wooden block pushed across a varnished table: a short smooth rubbing glide, close and clear. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A wooden box slid across a wooden floor: a smooth rumbling glide, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ],
+   "cap": 2,
+   "gap": 0.1
+  },
+  "land": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A wooden pointer stopping firmly on a thick wooden board: a round woody knock that resonates through the table, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A small wooden block set down hard on a lacquered table: a single clear wooden tock, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A wooden game piece landing on a hollow wooden board: a round resonant wooden knock, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A knuckle knocking once on a hollow wooden cabinet: a round resonant knock, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ],
+   "cap": 2,
+   "gap": 0.06
+  },
+  "moon": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A wooden pointer stopping on a board, a single clear wooden knock with a short airy breath after it, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A small wooden block set down on a table with a short airy sigh, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A hollow wooden knock on a board followed by a warm breathy swish of air, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ],
+   "cap": 2,
+   "gap": 0.06
+  },
+  "chalk": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A thick stick of chalk tapped firmly on a wooden-framed slate board: a woody tap with a short soft scrape, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "Chalk knocking twice on a wooden blackboard: two firm woody taps, close and clear. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A chalk stick pressed onto a wooden slate: one firm tap and a short low scrape, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "Chalk drawn quickly across a small slate tablet: one crisp scratch, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ],
+   "cap": 2,
+   "gap": 0.06
+  },
+  "tremble": {
+   "role": "reel",
+   "s": 1.2,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A wooden pointer trembling and rattling rapidly on a wooden board: a fast nervous wooden chatter, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A small wooden block shaking rapidly against a table top: a quick shivering wooden rattle, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A wooden piece vibrating on a board: a tense fast rattling chatter that rises, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "rub": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A felt board eraser thumped onto a wooden blackboard and wiped once: a padded thump and a short wipe, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A cloth-wrapped wooden block rubbed back and forth on a wooden table twice: two warm rubbing strokes, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A felt eraser pressed and pushed across a wooden board: a warm padded rub with body, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ],
+   "cap": 2,
+   "gap": 0.08
+  },
+  "yes": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A large brass hand bell rung once: a warm ringing tone with a full round body, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A brass desk bell struck once: a warm clear ring, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A brass desk bell struck once: a warm clear ring, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "seal": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy wax seal stamp pressed hard onto paper on a wooden desk: a firm thud, then a warm brass bell chime, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A heavy wooden stamp thumped onto a wooden desk followed by a loud warm ringing brass bell, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A heavy wooden stamp thumped onto a wooden desk followed by a loud warm ringing brass bell, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "goodbye": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "Two candles blown out one after another: two short puffs of breath and a soft flame flutter, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A candle snuffed with a brass snuffer: a short puff and a small metallic lid tap, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "Candle flames blown out with one breath: a short airy puff and a fading flutter, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "stamp": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy brass seal stamp with a wooden handle slammed onto a thick leather ledger on a wooden desk: a loud punchy thud with a short brass ring, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied, rounded, not a click, not a single spike.",
+    "A big wooden rubber stamp pressed down hard on a pile of paper on a wooden desk: a loud round thump, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied, rounded, not a click, not a single spike.",
+    "A heavy brass stamp struck onto a wooden desk: a firm loud thud with a little metallic ring, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied, rounded, not a click, not a single spike."
+   ]
+  },
+  "stamp_gold": {
+   "role": "big",
+   "s": 1.4,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A heavy stamp slammed onto a wooden desk followed by a large warm church bell ringing once, full and resonant. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A loud wooden thump followed by a bright warm brass bell chord ringing out for a second, full and resonant. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "return_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A small brass bell rung once softly: a short warm ringing tone, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A wooden knock followed by a short warm bell tone, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A wooden tap followed by a short warm bell tone, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "select": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A breathy swirl of air with a long wooden creak, like a spirit passing by, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A quick soft whoosh with a short hollow wooden creak, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "A short airy swirl and a small creak of an old wooden chair, close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "midnight": {
+   "role": "big",
+   "s": 2.2,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A grandfather clock striking: rich resonant bell chimes ringing out over a ticking clock mechanism, full and resonant. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike.",
+    "An old pendulum clock chiming midnight: rich warm bell strokes ringing out, full and resonant. Full-bodied and sustained, rounded, rings out for a moment, not a click, not a single spike."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 2.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A steady continuous rattle of many small wooden beads shaken evenly in a wooden box, constant loudness, no pauses, no accents, loud and close, warm mid-range, loopable."
+   ],
+   "loop": [
+    0.2,
+    1.8
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "yes",
+    "semis": -3,
+    "vol": 0.9
+   },
+   "was": "ElevenLabs takes too faint twice (4 Dec 2026); the YES bell a little lower ends the count"
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 0.7,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A brass bell struck once with a rising warm shimmer, full and resonant. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A warm bell chord rising one step, bright and full. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A grand celebration of many brass bells ringing together with a warm rising organ-like swell, full and resonant, ends cleanly. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Slow mysterious waltz for a candle-lit Victorian seance parlour: music box celesta melody, soft pizzicato strings, warm low cello, light harp, playful and a little spooky, steady, loopable, no vocals.",
+   "ms": 60000,
+   "bpm": 84,
+   "beats": 3,
+   "maxLoop": 48
+  }
+ }
+}
