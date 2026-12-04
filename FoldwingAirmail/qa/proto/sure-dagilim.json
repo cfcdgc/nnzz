@@ -1,0 +1,85 @@
+{
+ "rounds": 4000,
+ "modes": {
+  "dart": {
+   "median": 2.8,
+   "p90": 2.8,
+   "max": 3.87,
+   "turboMedian": 1.27,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 57.5
+  },
+  "dart3": {
+   "median": 3.6,
+   "p90": 3.6,
+   "max": 3.6,
+   "turboMedian": 1.64,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 91.7
+  },
+  "dart5": {
+   "median": 4.4,
+   "p90": 4.4,
+   "max": 4.4,
+   "turboMedian": 2,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 98.2
+  },
+  "glider": {
+   "median": 3.1,
+   "p90": 3.1,
+   "max": 3.1,
+   "turboMedian": 1.41,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 48
+  },
+  "glider3": {
+   "median": 3.9,
+   "p90": 3.9,
+   "max": 3.9,
+   "turboMedian": 1.77,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 85.4
+  },
+  "glider5": {
+   "median": 4.7,
+   "p90": 4.7,
+   "max": 5.31,
+   "turboMedian": 2.14,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 96.4
+  },
+  "stunt": {
+   "median": 3.25,
+   "p90": 3.4,
+   "max": 3.4,
+   "turboMedian": 1.48,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 47.8
+  },
+  "stunt3": {
+   "median": 4,
+   "p90": 4.2,
+   "max": 4.2,
+   "turboMedian": 1.82,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 85
+  },
+  "stunt5": {
+   "median": 4.8,
+   "p90": 5,
+   "max": 5,
+   "turboMedian": 2.18,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 96
+  },
+  "express": {
+   "median": 3.27,
+   "p90": 3.47,
+   "max": 4.47,
+   "turboMedian": 1.49,
+   "approachAtLeast05sPct": 100,
+   "nearMissPct": 99.1
+  }
+ }
+}

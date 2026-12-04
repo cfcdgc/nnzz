@@ -1,0 +1,1309 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T14:53:48.545Z",
+ "oyun": "FoldwingAirmail",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "taban": {
+   "sureMs": 2908,
+   "kaynakBaslangic": 12,
+   "cagri": 11,
+   "tepeAyniAnda": 3,
+   "tepeAni": 975.8,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "gust": 1,
+    "chandelier_tink": 1,
+    "ricochet": 1,
+    "wobble": 1,
+    "quill_hop": 1,
+    "bonk": 1,
+    "miss_floor": 1,
+    "raven_huff": 1,
+    "wing_flap": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "gust": 1,
+    "chandelier_tink": 1,
+    "ricochet": 1,
+    "wobble": 1,
+    "quill_hop": 1,
+    "bonk": 1,
+    "miss_floor": 1,
+    "raven_huff": 1,
+    "wing_flap": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:takeoff": 1,
+    "cal:gust": 1,
+    "cal:chandelier_tink": 1,
+    "cal:ricochet": 1,
+    "cal:wobble": 1,
+    "cal:quill_hop": 1,
+    "cal:bonk": 1,
+    "cal:miss_floor": 1,
+    "cal:raven_huff": 1,
+    "cal:wing_flap": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 1,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 0.3,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 395.9,
+     "sureMs": 396
+    },
+    {
+     "t": 11.8,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 155.2,
+     "sureMs": 143
+    },
+    {
+     "t": 39.5,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 332.9,
+     "sureMs": 293
+    },
+    {
+     "t": 676,
+     "ad": "gust",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1199.7,
+     "sureMs": 524
+    },
+    {
+     "t": 975.6,
+     "ad": "chandelier_tink",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1369.2,
+     "sureMs": 394
+    },
+    {
+     "t": 975.8,
+     "ad": "ricochet",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1249.9,
+     "sureMs": 274
+    },
+    {
+     "t": 1760.3,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2233.8,
+     "sureMs": 474
+    },
+    {
+     "t": 1760.7,
+     "ad": "quill_hop",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1963.2,
+     "sureMs": 203
+    },
+    {
+     "t": 2117,
+     "ad": "bonk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2390.2,
+     "sureMs": 273
+    },
+    {
+     "t": 2678.2,
+     "ad": "miss_floor",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2974.9,
+     "sureMs": 297
+    },
+    {
+     "t": 2678.8,
+     "ad": "raven_huff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3319.3,
+     "sureMs": 641
+    },
+    {
+     "t": 2678.9,
+     "ad": "wing_flap",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3263.2,
+     "sureMs": 584
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 4.6,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 3
+    },
+    {
+     "t": 44.7,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 4
+    },
+    {
+     "t": 675.8,
+     "fn": "cal",
+     "ad": "gust",
+     "take": 3
+    },
+    {
+     "t": 975.3,
+     "fn": "cal",
+     "ad": "chandelier_tink",
+     "take": 3
+    },
+    {
+     "t": 975.6,
+     "fn": "cal",
+     "ad": "ricochet",
+     "take": 1
+    },
+    {
+     "t": 1759.8,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 3
+    },
+    {
+     "t": 1760.6,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 2
+    },
+    {
+     "t": 2115.9,
+     "fn": "cal",
+     "ad": "bonk",
+     "take": 1
+    },
+    {
+     "t": 2677.6,
+     "fn": "cal",
+     "ad": "miss_floor",
+     "take": 2
+    },
+    {
+     "t": 2678.7,
+     "fn": "cal",
+     "ad": "raven_huff",
+     "take": 1
+    },
+    {
+     "t": 2678.9,
+     "fn": "cal",
+     "ad": "wing_flap",
+     "take": 1
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 1,
+   "turbo": 0
+  },
+  "spin": {
+   "sureMs": 3210,
+   "kaynakBaslangic": 10,
+   "cagri": 7,
+   "tepeAyniAnda": 3,
+   "tepeAni": 2689.1,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "wobble": 1,
+    "quill_hop": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_small": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "wobble": 1,
+    "quill_hop": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_small": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:takeoff": 1,
+    "cal:wobble": 1,
+    "cal:quill_hop": 1,
+    "cal:slide_in": 1,
+    "cal:stamp_red": 1,
+    "cal:win_small": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 3,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": -2.2,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 166.4,
+     "sureMs": 169
+    },
+    {
+     "t": 1.7,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 412.6,
+     "sureMs": 411
+    },
+    {
+     "t": 47,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 328.2,
+     "sureMs": 281
+    },
+    {
+     "t": 1754.5,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2092.3,
+     "sureMs": 338
+    },
+    {
+     "t": 1754.9,
+     "ad": "quill_hop",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1959.1,
+     "sureMs": 204
+    },
+    {
+     "t": 2319.9,
+     "ad": "slide_in",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2735.7,
+     "sureMs": 416
+    },
+    {
+     "t": 2605,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2855.3,
+     "sureMs": 250
+    },
+    {
+     "t": 2605.4,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2761.1,
+     "sureMs": 156
+    },
+    {
+     "t": 2689.1,
+     "ad": "win_small",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3607.4,
+     "sureMs": 918
+    },
+    {
+     "t": 2689.4,
+     "ad": "win_small#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2835.4,
+     "sureMs": 146
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 1.4,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 1
+    },
+    {
+     "t": 46.8,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 4
+    },
+    {
+     "t": 1754.1,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 2
+    },
+    {
+     "t": 1754.8,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 2
+    },
+    {
+     "t": 2319.6,
+     "fn": "cal",
+     "ad": "slide_in",
+     "take": 3
+    },
+    {
+     "t": 2604.6,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 1
+    },
+    {
+     "t": 2688.7,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 2
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 20000001,
+   "turbo": 0
+  },
+  "buyuk": {
+   "sureMs": 5785,
+   "kaynakBaslangic": 15,
+   "cagri": 12,
+   "tepeAyniAnda": 3,
+   "tepeAni": 3171.3,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "wind_moment": 1,
+    "takeoff": 1,
+    "wobble": 1,
+    "wing_flap": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_big": 1,
+    "count_end": 1,
+    "bigwin": 1,
+    "raven_caw": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "wind_moment": 1,
+    "takeoff": 1,
+    "wobble": 1,
+    "wing_flap": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_big": 1,
+    "count_end": 1,
+    "bigwin": 1,
+    "raven_caw": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:wind_moment": 1,
+    "cal:takeoff": 1,
+    "cal:wobble": 1,
+    "cal:wing_flap": 1,
+    "cal:slide_in": 1,
+    "cal:stamp_red": 1,
+    "cal:win_big": 1,
+    "cal:count_end": 1,
+    "cal:bigwin": 1,
+    "cal:raven_caw": 2
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 4,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 5.5,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 398.8,
+     "sureMs": 393
+    },
+    {
+     "t": 9.7,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 157,
+     "sureMs": 147
+    },
+    {
+     "t": 52.7,
+     "ad": "wind_moment",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1901.4,
+     "sureMs": 1849
+    },
+    {
+     "t": 517.8,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 891.3,
+     "sureMs": 373
+    },
+    {
+     "t": 2228.4,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2559.7,
+     "sureMs": 331
+    },
+    {
+     "t": 2231.8,
+     "ad": "wing_flap",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2677,
+     "sureMs": 445
+    },
+    {
+     "t": 2792.3,
+     "ad": "slide_in",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3208.7,
+     "sureMs": 416
+    },
+    {
+     "t": 3082.3,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3286.7,
+     "sureMs": 204
+    },
+    {
+     "t": 3082.8,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3227.3,
+     "sureMs": 145
+    },
+    {
+     "t": 3171.3,
+     "ad": "win_big",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4744.1,
+     "sureMs": 1573
+    },
+    {
+     "t": 3171.5,
+     "ad": "win_big#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3310.4,
+     "sureMs": 139
+    },
+    {
+     "t": 3398.4,
+     "ad": "count_end",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3770.6,
+     "sureMs": 372
+    },
+    {
+     "t": 3401.3,
+     "ad": "count_end#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3545.6,
+     "sureMs": 144
+    },
+    {
+     "t": 3420,
+     "ad": "bigwin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5359.5,
+     "sureMs": 1940
+    },
+    {
+     "t": 3962.8,
+     "ad": "raven_caw",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4455.9,
+     "sureMs": 493
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 10.5,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 3
+    },
+    {
+     "t": 31.9,
+     "fn": "cal",
+     "ad": "wind_moment",
+     "take": 1
+    },
+    {
+     "t": 517.6,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 3
+    },
+    {
+     "t": 2230.8,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 2
+    },
+    {
+     "t": 2231.7,
+     "fn": "cal",
+     "ad": "wing_flap",
+     "take": 3
+    },
+    {
+     "t": 2791.9,
+     "fn": "cal",
+     "ad": "slide_in",
+     "take": 3
+    },
+    {
+     "t": 3081.9,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 2
+    },
+    {
+     "t": 3171.2,
+     "fn": "cal",
+     "ad": "win_big",
+     "take": 2
+    },
+    {
+     "t": 3401,
+     "fn": "cal",
+     "ad": "count_end",
+     "take": 1
+    },
+    {
+     "t": 3410.1,
+     "fn": "cal",
+     "ad": "bigwin",
+     "take": 2
+    },
+    {
+     "t": 3962.4,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 3
+    },
+    {
+     "t": 5387,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 0
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 40000005,
+   "turbo": 0
+  },
+  "bonus": {
+   "sureMs": 5785,
+   "kaynakBaslangic": 18,
+   "cagri": 14,
+   "tepeAyniAnda": 4,
+   "tepeAni": 2220.1,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "skylight_climb": 1,
+    "wing_flap": 1,
+    "pigeon_wings": 1,
+    "pigeon_coo": 1,
+    "bonk": 1,
+    "stamp_red": 1,
+    "win_big": 1,
+    "parcel_stamp": 1,
+    "count_end": 1,
+    "bigwin": 1,
+    "raven_caw": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "skylight_climb": 1,
+    "wing_flap": 1,
+    "pigeon_wings": 1,
+    "pigeon_coo": 1,
+    "bonk": 1,
+    "stamp_red": 1,
+    "win_big": 1,
+    "parcel_stamp": 1,
+    "count_end": 1,
+    "bigwin": 1,
+    "raven_caw": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:takeoff": 1,
+    "cal:skylight_climb": 1,
+    "cal:pigeon_wings": 1,
+    "cal:pigeon_coo": 1,
+    "cal:wing_flap": 1,
+    "cal:bonk": 1,
+    "cal:stamp_red": 1,
+    "cal:parcel_stamp": 1,
+    "cal:win_big": 1,
+    "cal:count_end": 1,
+    "cal:bigwin": 1,
+    "cal:raven_caw": 2
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 5,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 20.1,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 173.1,
+     "sureMs": 153
+    },
+    {
+     "t": 21.1,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 443.6,
+     "sureMs": 422
+    },
+    {
+     "t": 48.5,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 369.9,
+     "sureMs": 321
+    },
+    {
+     "t": 1462.9,
+     "ad": "skylight_climb",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2499.1,
+     "sureMs": 1036
+    },
+    {
+     "t": 1463.3,
+     "ad": "~buf2.60",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1616.2,
+     "sureMs": 153
+    },
+    {
+     "t": 2207.9,
+     "ad": "wing_flap",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2400,
+     "sureMs": 192
+    },
+    {
+     "t": 2219.8,
+     "ad": "pigeon_wings",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2456.1,
+     "sureMs": 236
+    },
+    {
+     "t": 2220.1,
+     "ad": "pigeon_coo",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3199.6,
+     "sureMs": 979
+    },
+    {
+     "t": 3336.7,
+     "ad": "bonk",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3667.7,
+     "sureMs": 331
+    },
+    {
+     "t": 3470.3,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3667.5,
+     "sureMs": 197
+    },
+    {
+     "t": 3470.5,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3626.4,
+     "sureMs": 156
+    },
+    {
+     "t": 3570.2,
+     "ad": "win_big",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5217.4,
+     "sureMs": 1647
+    },
+    {
+     "t": 3570.4,
+     "ad": "win_big#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3715.1,
+     "sureMs": 145
+    },
+    {
+     "t": 3584.2,
+     "ad": "parcel_stamp",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3933.7,
+     "sureMs": 350
+    },
+    {
+     "t": 3800.2,
+     "ad": "count_end#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3965.3,
+     "sureMs": 165
+    },
+    {
+     "t": 3805.2,
+     "ad": "count_end",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4386.1,
+     "sureMs": 581
+    },
+    {
+     "t": 3833.2,
+     "ad": "bigwin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 5317.7,
+     "sureMs": 1485
+    },
+    {
+     "t": 4386.5,
+     "ad": "raven_caw",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 4752,
+     "sureMs": 365
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 20.5,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 1
+    },
+    {
+     "t": 48.2,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 1
+    },
+    {
+     "t": 1452.5,
+     "fn": "cal",
+     "ad": "skylight_climb",
+     "take": 1
+    },
+    {
+     "t": 2206.7,
+     "fn": "cal",
+     "ad": "pigeon_wings",
+     "take": 2
+    },
+    {
+     "t": 2207.1,
+     "fn": "cal",
+     "ad": "pigeon_coo",
+     "take": 2
+    },
+    {
+     "t": 2207.8,
+     "fn": "cal",
+     "ad": "wing_flap",
+     "take": 2
+    },
+    {
+     "t": 3336.6,
+     "fn": "cal",
+     "ad": "bonk",
+     "take": 2
+    },
+    {
+     "t": 3470.1,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 3
+    },
+    {
+     "t": 3568.9,
+     "fn": "cal",
+     "ad": "parcel_stamp",
+     "take": 1
+    },
+    {
+     "t": 3570,
+     "fn": "cal",
+     "ad": "win_big",
+     "take": 1
+    },
+    {
+     "t": 3805,
+     "fn": "cal",
+     "ad": "count_end",
+     "take": 2
+    },
+    {
+     "t": 3819.6,
+     "fn": "cal",
+     "ad": "bigwin",
+     "take": 1
+    },
+    {
+     "t": 4386.3,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 2
+    },
+    {
+     "t": 5786.7,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 0
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 60000001,
+   "turbo": 0
+  },
+  "ruzgar": {
+   "sureMs": 3295,
+   "kaynakBaslangic": 11,
+   "cagri": 8,
+   "tepeAyniAnda": 2,
+   "tepeAni": 89.4,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "chandelier_tink": 1,
+    "ricochet": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_small": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "chandelier_tink": 1,
+    "ricochet": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_small": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:takeoff": 1,
+    "cal:chandelier_tink": 1,
+    "cal:ricochet": 1,
+    "cal:wobble": 1,
+    "cal:slide_in": 1,
+    "cal:stamp_red": 1,
+    "cal:win_small": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 3,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 18.5,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 183.3,
+     "sureMs": 165
+    },
+    {
+     "t": 24.2,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 392.1,
+     "sureMs": 368
+    },
+    {
+     "t": 89.4,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 291.3,
+     "sureMs": 202
+    },
+    {
+     "t": 1028.3,
+     "ad": "chandelier_tink",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1417.3,
+     "sureMs": 389
+    },
+    {
+     "t": 1028.7,
+     "ad": "ricochet",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1246.5,
+     "sureMs": 218
+    },
+    {
+     "t": 1797.8,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2127.9,
+     "sureMs": 330
+    },
+    {
+     "t": 2349.7,
+     "ad": "slide_in",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2702.1,
+     "sureMs": 352
+    },
+    {
+     "t": 2679.3,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2940.3,
+     "sureMs": 261
+    },
+    {
+     "t": 2679.5,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2841.6,
+     "sureMs": 162
+    },
+    {
+     "t": 2774.7,
+     "ad": "win_small",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3798.6,
+     "sureMs": 1024
+    },
+    {
+     "t": 2774.9,
+     "ad": "win_small#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2915.6,
+     "sureMs": 141
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 23.8,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 2
+    },
+    {
+     "t": 88.6,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 2
+    },
+    {
+     "t": 1028.1,
+     "fn": "cal",
+     "ad": "chandelier_tink",
+     "take": 3
+    },
+    {
+     "t": 1028.5,
+     "fn": "cal",
+     "ad": "ricochet",
+     "take": 3
+    },
+    {
+     "t": 1797.4,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 2
+    },
+    {
+     "t": 2349.5,
+     "fn": "cal",
+     "ad": "slide_in",
+     "take": 2
+    },
+    {
+     "t": 2678.5,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 1
+    },
+    {
+     "t": 2774.5,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 1
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 30000100,
+   "turbo": 0
+  },
+  "spin-slam": {
+   "sureMs": 1135,
+   "kaynakBaslangic": 9,
+   "cagri": 8,
+   "tepeAyniAnda": 3,
+   "tepeAni": 811.5,
+   "enCokAyniSes": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "ui_stop": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 1
+   },
+   "tekrar100": {
+    "ui_spin": 1,
+    "takeoff": 1,
+    "ui_stop": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 1
+   },
+   "cagriSayim": {
+    "cal:ui_spin": 1,
+    "cal:takeoff": 1,
+    "cal:ui_stop": 1,
+    "cal:wobble": 1,
+    "cal:quill_hop": 1,
+    "cal:slide_in": 1,
+    "cal:stamp_red": 1,
+    "cal:win_small": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 3,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 1.4,
+     "ad": "ui_spin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 391.5,
+     "sureMs": 390
+    },
+    {
+     "t": 4.4,
+     "ad": "ui_spin#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 155.1,
+     "sureMs": 151
+    },
+    {
+     "t": 33.4,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 308,
+     "sureMs": 275
+    },
+    {
+     "t": 535.1,
+     "ad": "ui_stop",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 736.2,
+     "sureMs": 201
+    },
+    {
+     "t": 535.3,
+     "ad": "ui_stop#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 685.4,
+     "sureMs": 150
+    },
+    {
+     "t": 677.7,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1008,
+     "sureMs": 330
+    },
+    {
+     "t": 762.9,
+     "ad": "slide_in",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1181.9,
+     "sureMs": 419
+    },
+    {
+     "t": 811.5,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1012.2,
+     "sureMs": 201
+    },
+    {
+     "t": 811.9,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 952.2,
+     "sureMs": 140
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 1.1,
+     "fn": "cal",
+     "ad": "ui_spin",
+     "take": 3
+    },
+    {
+     "t": 33.2,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 4
+    },
+    {
+     "t": 537.5,
+     "fn": "cal",
+     "ad": "ui_stop",
+     "take": 4
+    },
+    {
+     "t": 677.2,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 1
+    },
+    {
+     "t": 678,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 0
+    },
+    {
+     "t": 762.9,
+     "fn": "cal",
+     "ad": "slide_in",
+     "take": 3
+    },
+    {
+     "t": 811.1,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 2
+    },
+    {
+     "t": 828.3,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 0
+    }
+   ],
+   "ihlal": [],
+   "hatalar": [],
+   "kimlik": 20000001,
+   "turbo": 0
+  }
+ },
+ "ihlalVar": false
+}

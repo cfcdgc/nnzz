@@ -1,0 +1,682 @@
+{
+  "checkedAt": "2026-12-04T09:10:47.036Z",
+  "fullVerification": true,
+  "engineSha256": "60f83f0ad7150923d154e5f360f5a54f4c321a255d7122a411bc5cf96fa26d51",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "dart": {
+      "passed": true,
+      "books": 25300,
+      "engineSamples": 350,
+      "rtp": 96.220001,
+      "hitPct": 82.931144,
+      "maxWin": 10000,
+      "maxWinOneIn": 2999999,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 17.068855,
+          "want": 17.068856
+        },
+        {
+          "ad": "low",
+          "pct": 21.999999,
+          "want": 22
+        },
+        {
+          "ad": "mid",
+          "pct": 28.029999,
+          "want": 28.03
+        },
+        {
+          "ad": "high",
+          "pct": 25.999999,
+          "want": 26
+        },
+        {
+          "ad": "top",
+          "pct": 6,
+          "want": 6
+        },
+        {
+          "ad": "gold",
+          "pct": 0.9,
+          "want": 0.9
+        },
+        {
+          "ad": "air",
+          "pct": 0.001111,
+          "want": 0.001111
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000033,
+          "want": 0.000033
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1682.9748,
+          "oneIn": 89999.89
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 2999999.99
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "dart3": {
+      "passed": true,
+      "books": 67800,
+      "engineSamples": 934,
+      "rtp": 96.219999,
+      "hitPct": 99.502706,
+      "maxWin": 10000,
+      "maxWinOneIn": 1000000,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 0.497293,
+          "want": 0.497294
+        },
+        {
+          "ad": "low",
+          "pct": 5.46608,
+          "want": 5.46608
+        },
+        {
+          "ad": "mid",
+          "pct": 24.246251,
+          "want": 24.246251
+        },
+        {
+          "ad": "high",
+          "pct": 50.482847,
+          "want": 50.482848
+        },
+        {
+          "ad": "top",
+          "pct": 16.628382,
+          "want": 16.628382
+        },
+        {
+          "ad": "gold",
+          "pct": 2.675711,
+          "want": 2.675711
+        },
+        {
+          "ad": "air",
+          "pct": 0.003333,
+          "want": 0.003333
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000099,
+          "want": 0.0001
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1711.3987,
+          "oneIn": 30000.35
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 1000000.33
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "dart5": {
+      "passed": true,
+      "books": 86000,
+      "engineSamples": 1170,
+      "rtp": 96.22,
+      "hitPct": 99.985511,
+      "maxWin": 10000,
+      "maxWinOneIn": 600000,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 0.014488,
+          "want": 0.014488
+        },
+        {
+          "ad": "low",
+          "pct": 0.895746,
+          "want": 0.895746
+        },
+        {
+          "ad": "mid",
+          "pct": 12.690913,
+          "want": 12.690913
+        },
+        {
+          "ad": "high",
+          "pct": 56.338221,
+          "want": 56.338221
+        },
+        {
+          "ad": "top",
+          "pct": 25.635386,
+          "want": 25.635386
+        },
+        {
+          "ad": "gold",
+          "pct": 4.419522,
+          "want": 4.419522
+        },
+        {
+          "ad": "air",
+          "pct": 0.005555,
+          "want": 0.005555
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000166,
+          "want": 0.000167
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1731.757,
+          "oneIn": 18000.42
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 600000.39
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "glider": {
+      "passed": true,
+      "books": 25300,
+      "engineSamples": 350,
+      "rtp": 96.219998,
+      "hitPct": 57.702539,
+      "maxWin": 10000,
+      "maxWinOneIn": 2499999,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 42.29746,
+          "want": 42.29746
+        },
+        {
+          "ad": "low",
+          "pct": 15,
+          "want": 15
+        },
+        {
+          "ad": "mid",
+          "pct": 32.95,
+          "want": 32.95
+        },
+        {
+          "ad": "high",
+          "pct": 7.999999,
+          "want": 8
+        },
+        {
+          "ad": "top",
+          "pct": 1.599999,
+          "want": 1.6
+        },
+        {
+          "ad": "gold",
+          "pct": 0.15,
+          "want": 0.15
+        },
+        {
+          "ad": "air",
+          "pct": 0.002499,
+          "want": 0.0025
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.00004,
+          "want": 0.00004
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1690.3751,
+          "oneIn": 40000.01
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 2499999.99
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "glider3": {
+      "passed": true,
+      "books": 67800,
+      "engineSamples": 934,
+      "rtp": 96.22,
+      "hitPct": 92.432666,
+      "maxWin": 10000,
+      "maxWinOneIn": 833333,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 7.567333,
+          "want": 7.567333
+        },
+        {
+          "ad": "low",
+          "pct": 11.243416,
+          "want": 11.243417
+        },
+        {
+          "ad": "mid",
+          "pct": 54.692232,
+          "want": 54.692233
+        },
+        {
+          "ad": "high",
+          "pct": 21.331,
+          "want": 21.331001
+        },
+        {
+          "ad": "top",
+          "pct": 4.709094,
+          "want": 4.709094
+        },
+        {
+          "ad": "gold",
+          "pct": 0.449302,
+          "want": 0.449302
+        },
+        {
+          "ad": "air",
+          "pct": 0.007499,
+          "want": 0.0075
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000119,
+          "want": 0.00012
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1696.4618,
+          "oneIn": 13333.67
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 833333.66
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "glider5": {
+      "passed": true,
+      "books": 86000,
+      "engineSamples": 1170,
+      "rtp": 96.22,
+      "hitPct": 98.646147,
+      "maxWin": 10000,
+      "maxWinOneIn": 500000,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 1.353852,
+          "want": 1.353853
+        },
+        {
+          "ad": "low",
+          "pct": 4.821714,
+          "want": 4.821714
+        },
+        {
+          "ad": "mid",
+          "pct": 53.689701,
+          "want": 53.689702
+        },
+        {
+          "ad": "high",
+          "pct": 31.673834,
+          "want": 31.673835
+        },
+        {
+          "ad": "top",
+          "pct": 7.700519,
+          "want": 7.700519
+        },
+        {
+          "ad": "gold",
+          "pct": 0.747677,
+          "want": 0.747677
+        },
+        {
+          "ad": "air",
+          "pct": 0.012499,
+          "want": 0.012499
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000199,
+          "want": 0.0002
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1695.1466,
+          "oneIn": 8000.41
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 500000.39
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "stunt": {
+      "passed": true,
+      "books": 25300,
+      "engineSamples": 350,
+      "rtp": 96.219998,
+      "hitPct": 35.34005,
+      "maxWin": 10000,
+      "maxWinOneIn": 2000000,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 64.659949,
+          "want": 64.65995
+        },
+        {
+          "ad": "low",
+          "pct": 24.5,
+          "want": 24.5
+        },
+        {
+          "ad": "mid",
+          "pct": 6.63,
+          "want": 6.63
+        },
+        {
+          "ad": "high",
+          "pct": 3.5,
+          "want": 3.5
+        },
+        {
+          "ad": "top",
+          "pct": 0.599999,
+          "want": 0.6
+        },
+        {
+          "ad": "gold",
+          "pct": 0.104999,
+          "want": 0.105
+        },
+        {
+          "ad": "air",
+          "pct": 0.004999,
+          "want": 0.005
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000049,
+          "want": 0.00005
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1727.8709,
+          "oneIn": 20000
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 2000000
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "stunt3": {
+      "passed": true,
+      "books": 67800,
+      "engineSamples": 934,
+      "rtp": 96.219999,
+      "hitPct": 72.966262,
+      "maxWin": 10000,
+      "maxWinOneIn": 666667,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 27.033737,
+          "want": 27.033738
+        },
+        {
+          "ad": "low",
+          "pct": 43.843935,
+          "want": 43.843935
+        },
+        {
+          "ad": "mid",
+          "pct": 17.01645,
+          "want": 17.016451
+        },
+        {
+          "ad": "high",
+          "pct": 9.990815,
+          "want": 9.990816
+        },
+        {
+          "ad": "top",
+          "pct": 1.785273,
+          "want": 1.785274
+        },
+        {
+          "ad": "gold",
+          "pct": 0.314637,
+          "want": 0.314638
+        },
+        {
+          "ad": "air",
+          "pct": 0.014999,
+          "want": 0.014999
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000149,
+          "want": 0.00015
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1706.991,
+          "oneIn": 6667
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 666667
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "stunt5": {
+      "passed": true,
+      "books": 86000,
+      "engineSamples": 1170,
+      "rtp": 96.22,
+      "hitPct": 88.697439,
+      "maxWin": 10000,
+      "maxWinOneIn": 400000,
+      "layers": [
+        {
+          "ad": "miss",
+          "pct": 11.30256,
+          "want": 11.30256
+        },
+        {
+          "ad": "low",
+          "pct": 45.041622,
+          "want": 45.041622
+        },
+        {
+          "ad": "mid",
+          "pct": 24.304956,
+          "want": 24.304956
+        },
+        {
+          "ad": "high",
+          "pct": 15.850671,
+          "want": 15.850672
+        },
+        {
+          "ad": "top",
+          "pct": 2.951149,
+          "want": 2.951149
+        },
+        {
+          "ad": "gold",
+          "pct": 0.523792,
+          "want": 0.523793
+        },
+        {
+          "ad": "air",
+          "pct": 0.024997,
+          "want": 0.024997
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.000249,
+          "want": 0.00025
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1714.9863,
+          "oneIn": 4000.4
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 400000.4
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 10000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    },
+    "express": {
+      "passed": true,
+      "books": 74000,
+      "engineSamples": 1146,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 7161,
+      "layers": [
+        {
+          "ad": "top",
+          "pct": 87.005277,
+          "want": 87.005277
+        },
+        {
+          "ad": "gold",
+          "pct": 12.534279,
+          "want": 12.534279
+        },
+        {
+          "ad": "air",
+          "pct": 0.446479,
+          "want": 0.44648
+        },
+        {
+          "ad": "airmax",
+          "pct": 0.013964,
+          "want": 0.013964
+        }
+      ],
+      "bonuses": {
+        "air": {
+          "meanWinX": 1718.9012,
+          "oneIn": 223.97
+        },
+        "airmax": {
+          "meanWinX": 10000,
+          "oneIn": 7161.26
+        }
+      },
+      "examples": {
+        "win": 40000001,
+        "air": 60000001,
+        "airmax": 70000001,
+        "maxWin": 70000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

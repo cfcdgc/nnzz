@@ -1,0 +1,1343 @@
+{
+  "game": "foldwing-airmail",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T09:10:32.416Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "modes": {
+    "dart": {
+      "cost": 1,
+      "label": "Dart",
+      "rtp": 96.22,
+      "hitRate": 0.8293,
+      "hitOneIn": 1.21,
+      "maxWin": 10000,
+      "maxWinOneIn": 3000000,
+      "maxWinNaturalRounds": 300,
+      "tilt": 0.0104,
+      "naturalRtp": 96.17,
+      "books": 25300,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.1706885556,
+          "oneIn": 5.86,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.1706885556
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 4000,
+          "probability": 0.22,
+          "oneIn": 4.55,
+          "naturalMeanX": 0.3022,
+          "maxWinRounds": 0,
+          "tableShare": 0.22
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 4000,
+          "probability": 0.2803,
+          "oneIn": 3.57,
+          "naturalMeanX": 0.8384,
+          "maxWinRounds": 0,
+          "tableShare": 0.2803
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 0.26,
+          "oneIn": 3.85,
+          "naturalMeanX": 1.4527,
+          "maxWinRounds": 0,
+          "tableShare": 0.26
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.06,
+          "oneIn": 16.67,
+          "naturalMeanX": 2.8452,
+          "maxWinRounds": 0,
+          "tableShare": 0.06
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 4000,
+          "probability": 0.009,
+          "oneIn": 111.11,
+          "naturalMeanX": 9.9863,
+          "maxWinRounds": 0,
+          "tableShare": 0.009000000002
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 3000,
+          "probability": 0.00001111111111,
+          "oneIn": 90000,
+          "naturalMeanX": 1677,
+          "maxWinRounds": 0,
+          "tableShare": 0.0000111111238
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 300,
+          "probability": 3.333333334e-7,
+          "oneIn": 3000000,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 300,
+          "tableShare": 3.333333334e-7
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 5.86,
+          "low": 4.55,
+          "mid": 3.57,
+          "high": 3.85,
+          "top": 16.67,
+          "gold": 111.11,
+          "air": 89999.9,
+          "airmax": 3000000
+        },
+        "nearMissPct": 56.63,
+        "topEventOneIn": {
+          "air": 90000,
+          "airmax": 3000000
+        }
+      },
+      "topEventShareOfRtp": 0.0229,
+      "bigWins": {
+        "atLeast100xOneIn": 87379,
+        "topEventShare": 1
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.8,
+        "mean": 0.96,
+        "belowPricePct": 59.3658,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 9.03,
+        "stdDevPerCost": 9.03,
+        "pAtLeast5000x": 0.000001403,
+        "pAtLeast10000x": 3.333e-7,
+        "etlOver40xCost": 0.022,
+        "cvar1pctBet": 11.7,
+        "cvar1pctPerCost": 11.7
+      },
+      "seconds": 0.3
+    },
+    "dart3": {
+      "cost": 3,
+      "label": "Dart x3",
+      "rtp": 96.22,
+      "hitRate": 0.995,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 1000000,
+      "maxWinNaturalRounds": 800,
+      "tilt": -0.0088,
+      "naturalRtp": 96.27,
+      "books": 67800,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.004972939889,
+          "oneIn": 201.09,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.004972939893
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 10000,
+          "probability": 0.05466080305,
+          "oneIn": 18.29,
+          "naturalMeanX": 0.5546,
+          "maxWinRounds": 0,
+          "tableShare": 0.05466080305
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 15000,
+          "probability": 0.2424625101,
+          "oneIn": 4.12,
+          "naturalMeanX": 1.5442,
+          "maxWinRounds": 0,
+          "tableShare": 0.2424625101
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 15000,
+          "probability": 0.5048284796,
+          "oneIn": 1.98,
+          "naturalMeanX": 2.6986,
+          "maxWinRounds": 0,
+          "tableShare": 0.5048284796
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 12000,
+          "probability": 0.1662838207,
+          "oneIn": 6.01,
+          "naturalMeanX": 4.4541,
+          "maxWinRounds": 0,
+          "tableShare": 0.1662838207
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 8000,
+          "probability": 0.02675711378,
+          "oneIn": 37.37,
+          "naturalMeanX": 11.7024,
+          "maxWinRounds": 0,
+          "tableShare": 0.02675711378
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 5000,
+          "probability": 0.00003333294074,
+          "oneIn": 30000.35,
+          "naturalMeanX": 1716.6622,
+          "maxWinRounds": 0,
+          "tableShare": 0.00003333294038
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 800,
+          "probability": 9.999996669e-7,
+          "oneIn": 1000000.33,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 800,
+          "tableShare": 9.999996668e-7
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 201.09,
+          "low": 18.29,
+          "mid": 4.12,
+          "high": 1.98,
+          "top": 6.01,
+          "gold": 37.37,
+          "air": 30000.35,
+          "airmax": 1000000.33
+        },
+        "nearMissPct": 92.06,
+        "topEventOneIn": {
+          "air": 30000,
+          "airmax": 1000000
+        }
+      },
+      "topEventShareOfRtp": 0.0232,
+      "bigWins": {
+        "atLeast100xOneIn": 29127,
+        "topEventShare": 1
+      },
+      "dist": {
+        "min": 0,
+        "p10": 1,
+        "median": 2.4,
+        "mean": 2.89,
+        "belowPricePct": 63.9694,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 15.784,
+        "stdDevPerCost": 5.261,
+        "pAtLeast5000x": 0.00000437,
+        "pAtLeast10000x": 0.000001,
+        "etlOver40xCost": 0.0223,
+        "cvar1pctBet": 23,
+        "cvar1pctPerCost": 7.68
+      },
+      "seconds": 1
+    },
+    "dart5": {
+      "cost": 5,
+      "label": "Dart x5",
+      "rtp": 96.22,
+      "hitRate": 0.9999,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 600000,
+      "maxWinNaturalRounds": 1000,
+      "tilt": 0.0217,
+      "naturalRtp": 96.12,
+      "books": 86000,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.0001448845299,
+          "oneIn": 6902.05,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.0001448845368
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 12000,
+          "probability": 0.008957463736,
+          "oneIn": 111.64,
+          "naturalMeanX": 0.86,
+          "maxWinRounds": 0,
+          "tableShare": 0.008957463746
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 20000,
+          "probability": 0.1269091311,
+          "oneIn": 7.88,
+          "naturalMeanX": 2.3482,
+          "maxWinRounds": 0,
+          "tableShare": 0.1269091311
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 20000,
+          "probability": 0.5633822137,
+          "oneIn": 1.77,
+          "naturalMeanX": 3.972,
+          "maxWinRounds": 0,
+          "tableShare": 0.5633822137
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 15000,
+          "probability": 0.2563538611,
+          "oneIn": 3.9,
+          "naturalMeanX": 6.0496,
+          "maxWinRounds": 0,
+          "tableShare": 0.2563538611
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 10000,
+          "probability": 0.04419522493,
+          "oneIn": 22.63,
+          "naturalMeanX": 13.5644,
+          "maxWinRounds": 0,
+          "tableShare": 0.04419522492
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 6000,
+          "probability": 0.00005555424693,
+          "oneIn": 18000.42,
+          "naturalMeanX": 1718.6262,
+          "maxWinRounds": 0,
+          "tableShare": 0.00005555424655
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 1000,
+          "probability": 0.000001666665556,
+          "oneIn": 600000.4,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 1000,
+          "tableShare": 0.000001666665556
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 6902.05,
+          "low": 111.64,
+          "mid": 7.88,
+          "high": 1.77,
+          "top": 3.9,
+          "gold": 22.63,
+          "air": 18000.42,
+          "airmax": 600000.4
+        },
+        "nearMissPct": 98.49,
+        "topEventOneIn": {
+          "air": 18000,
+          "airmax": 600000
+        }
+      },
+      "topEventShareOfRtp": 0.0235,
+      "bigWins": {
+        "atLeast100xOneIn": 17476,
+        "topEventShare": 1
+      },
+      "dist": {
+        "min": 0,
+        "p10": 2.3,
+        "median": 4.2,
+        "mean": 4.81,
+        "belowPricePct": 65.8184,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 20.52,
+        "stdDevPerCost": 4.104,
+        "pAtLeast5000x": 0.000007515,
+        "pAtLeast10000x": 0.000001667,
+        "etlOver40xCost": 0.0226,
+        "cvar1pctBet": 32.3,
+        "cvar1pctPerCost": 6.47
+      },
+      "seconds": 2
+    },
+    "glider": {
+      "cost": 1,
+      "label": "Glider",
+      "rtp": 96.22,
+      "hitRate": 0.577,
+      "hitOneIn": 1.73,
+      "maxWin": 10000,
+      "maxWinOneIn": 2500000,
+      "maxWinNaturalRounds": 300,
+      "tilt": 0.0146,
+      "naturalRtp": 96.12,
+      "books": 25300,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.4229746,
+          "oneIn": 2.36,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.4229746
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 4000,
+          "probability": 0.15,
+          "oneIn": 6.67,
+          "naturalMeanX": 0.3837,
+          "maxWinRounds": 0,
+          "tableShare": 0.15
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 4000,
+          "probability": 0.3295,
+          "oneIn": 3.03,
+          "naturalMeanX": 1.27,
+          "maxWinRounds": 0,
+          "tableShare": 0.3295
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "naturalMeanX": 2.6086,
+          "maxWinRounds": 0,
+          "tableShare": 0.08
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.016,
+          "oneIn": 62.5,
+          "naturalMeanX": 8.4705,
+          "maxWinRounds": 0,
+          "tableShare": 0.01599999999
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 4000,
+          "probability": 0.0015,
+          "oneIn": 666.67,
+          "naturalMeanX": 63.295,
+          "maxWinRounds": 0,
+          "tableShare": 0.001500000012
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 3000,
+          "probability": 0.000025,
+          "oneIn": 40000,
+          "naturalMeanX": 1682,
+          "maxWinRounds": 0,
+          "tableShare": 0.00002499999024
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 300,
+          "probability": 4e-7,
+          "oneIn": 2500000,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 300,
+          "tableShare": 4e-7
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 2.36,
+          "low": 6.67,
+          "mid": 3.03,
+          "high": 12.5,
+          "top": 62.5,
+          "gold": 666.67,
+          "air": 40000.02,
+          "airmax": 2500000
+        },
+        "nearMissPct": 47.3,
+        "topEventOneIn": {
+          "air": 40000,
+          "airmax": 2500000
+        }
+      },
+      "topEventShareOfRtp": 0.0481,
+      "bigWins": {
+        "atLeast100xOneIn": 3887,
+        "topEventShare": 0.6232
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.4,
+        "mean": 0.96,
+        "belowPricePct": 57.2975,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 12.425,
+        "stdDevPerCost": 12.425,
+        "pAtLeast5000x": 0.000002793,
+        "pAtLeast10000x": 4e-7,
+        "etlOver40xCost": 0.1232,
+        "cvar1pctBet": 22.9,
+        "cvar1pctPerCost": 22.93
+      },
+      "seconds": 0.4
+    },
+    "glider3": {
+      "cost": 3,
+      "label": "Glider x3",
+      "rtp": 96.22,
+      "hitRate": 0.9243,
+      "hitOneIn": 1.08,
+      "maxWin": 10000,
+      "maxWinOneIn": 833334,
+      "maxWinNaturalRounds": 800,
+      "tilt": -0.0119,
+      "naturalRtp": 96.32,
+      "books": 67800,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.07567333343,
+          "oneIn": 13.21,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.07567333341
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 10000,
+          "probability": 0.112434166,
+          "oneIn": 8.89,
+          "naturalMeanX": 0.5018,
+          "maxWinRounds": 0,
+          "tableShare": 0.112434166
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 15000,
+          "probability": 0.5469223276,
+          "oneIn": 1.83,
+          "naturalMeanX": 2.0125,
+          "maxWinRounds": 0,
+          "tableShare": 0.5469223276
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 15000,
+          "probability": 0.2133100092,
+          "oneIn": 4.69,
+          "naturalMeanX": 3.8774,
+          "maxWinRounds": 0,
+          "tableShare": 0.2133100092
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 12000,
+          "probability": 0.0470909408,
+          "oneIn": 21.24,
+          "naturalMeanX": 10.0405,
+          "maxWinRounds": 0,
+          "tableShare": 0.04709094079
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 8000,
+          "probability": 0.004493024949,
+          "oneIn": 222.57,
+          "naturalMeanX": 65.1855,
+          "maxWinRounds": 0,
+          "tableShare": 0.004493024948
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 5000,
+          "probability": 0.00007499806502,
+          "oneIn": 13333.68,
+          "naturalMeanX": 1703.441,
+          "maxWinRounds": 0,
+          "tableShare": 0.00007499807028
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 800,
+          "probability": 0.00000119999952,
+          "oneIn": 833333.67,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 800,
+          "tableShare": 0.00000119999952
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 13.21,
+          "low": 8.89,
+          "mid": 1.83,
+          "high": 4.69,
+          "top": 21.24,
+          "gold": 222.57,
+          "air": 13333.68,
+          "airmax": 833333.67
+        },
+        "nearMissPct": 86.31,
+        "topEventOneIn": {
+          "air": 13334,
+          "airmax": 833334
+        }
+      },
+      "topEventShareOfRtp": 0.0482,
+      "bigWins": {
+        "atLeast100xOneIn": 1297,
+        "topEventShare": 0.6235
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0.3,
+        "median": 2,
+        "mean": 2.89,
+        "belowPricePct": 71.4542,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 21.584,
+        "stdDevPerCost": 7.195,
+        "pAtLeast5000x": 0.000008546,
+        "pAtLeast10000x": 0.0000012,
+        "etlOver40xCost": 0.06,
+        "cvar1pctBet": 53.3,
+        "cvar1pctPerCost": 17.76
+      },
+      "seconds": 1.4
+    },
+    "glider5": {
+      "cost": 5,
+      "label": "Glider x5",
+      "rtp": 96.22,
+      "hitRate": 0.9865,
+      "hitOneIn": 1.01,
+      "maxWin": 10000,
+      "maxWinOneIn": 500000,
+      "maxWinNaturalRounds": 1000,
+      "tilt": 0.0119,
+      "naturalRtp": 96.13,
+      "books": 86000,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.01353852783,
+          "oneIn": 73.86,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.01353852781
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 12000,
+          "probability": 0.04821714397,
+          "oneIn": 20.74,
+          "naturalMeanX": 0.6403,
+          "maxWinRounds": 0,
+          "tableShare": 0.04821714395
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 20000,
+          "probability": 0.5368970178,
+          "oneIn": 1.86,
+          "naturalMeanX": 2.8673,
+          "maxWinRounds": 0,
+          "tableShare": 0.5368970178
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 20000,
+          "probability": 0.3167383494,
+          "oneIn": 3.16,
+          "naturalMeanX": 5.1146,
+          "maxWinRounds": 0,
+          "tableShare": 0.3167383494
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 15000,
+          "probability": 0.07700519396,
+          "oneIn": 12.99,
+          "naturalMeanX": 11.549,
+          "maxWinRounds": 0,
+          "tableShare": 0.07700519398
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 10000,
+          "probability": 0.007476773466,
+          "oneIn": 133.75,
+          "naturalMeanX": 66.2908,
+          "maxWinRounds": 0,
+          "tableShare": 0.007476773468
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 6000,
+          "probability": 0.0001249935502,
+          "oneIn": 8000.41,
+          "naturalMeanX": 1688.2897,
+          "maxWinRounds": 0,
+          "tableShare": 0.000124993551
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 1000,
+          "probability": 0.0000019999984,
+          "oneIn": 500000.4,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 1000,
+          "tableShare": 0.0000019999984
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 73.86,
+          "low": 20.74,
+          "mid": 1.86,
+          "high": 3.16,
+          "top": 12.99,
+          "gold": 133.75,
+          "air": 8000.41,
+          "airmax": 500000.4
+        },
+        "nearMissPct": 96.38,
+        "topEventOneIn": {
+          "air": 8000,
+          "airmax": 500000
+        }
+      },
+      "topEventShareOfRtp": 0.0482,
+      "bigWins": {
+        "atLeast100xOneIn": 799,
+        "topEventShare": 0.6262
+      },
+      "dist": {
+        "min": 0,
+        "p10": 1.3,
+        "median": 3.5,
+        "mean": 4.81,
+        "belowPricePct": 73.051,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 27.815,
+        "stdDevPerCost": 5.563,
+        "pAtLeast5000x": 0.00001416,
+        "pAtLeast10000x": 0.000002,
+        "etlOver40xCost": 0.0464,
+        "cvar1pctBet": 78.9,
+        "cvar1pctPerCost": 15.78
+      },
+      "seconds": 2.5
+    },
+    "stunt": {
+      "cost": 1,
+      "label": "Stunt",
+      "rtp": 96.22,
+      "hitRate": 0.3534,
+      "hitOneIn": 2.83,
+      "maxWin": 10000,
+      "maxWinOneIn": 2000000,
+      "maxWinNaturalRounds": 300,
+      "tilt": 0.0064,
+      "naturalRtp": 96.14,
+      "books": 25300,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.6465995,
+          "oneIn": 1.55,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.6465995
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 4000,
+          "probability": 0.245,
+          "oneIn": 4.08,
+          "naturalMeanX": 0.3469,
+          "maxWinRounds": 0,
+          "tableShare": 0.245
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 4000,
+          "probability": 0.0663,
+          "oneIn": 15.08,
+          "naturalMeanX": 1.8994,
+          "maxWinRounds": 0,
+          "tableShare": 0.06630000001
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 0.035,
+          "oneIn": 28.57,
+          "naturalMeanX": 6.1335,
+          "maxWinRounds": 0,
+          "tableShare": 0.03500000001
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.006,
+          "oneIn": 166.67,
+          "naturalMeanX": 31.85,
+          "maxWinRounds": 0,
+          "tableShare": 0.005999999997
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 4000,
+          "probability": 0.00105,
+          "oneIn": 952.38,
+          "naturalMeanX": 241.3875,
+          "maxWinRounds": 0,
+          "tableShare": 0.001049999998
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 3000,
+          "probability": 0.00005,
+          "oneIn": 20000,
+          "naturalMeanX": 1724,
+          "maxWinRounds": 0,
+          "tableShare": 0.00004999999424
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 300,
+          "probability": 5e-7,
+          "oneIn": 2000000,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 300,
+          "tableShare": 4.999999999e-7
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 1.55,
+          "low": 4.08,
+          "mid": 15.08,
+          "high": 28.57,
+          "top": 166.67,
+          "gold": 952.38,
+          "air": 20000,
+          "airmax": 2000000
+        },
+        "nearMissPct": 46.19,
+        "topEventOneIn": {
+          "air": 20000,
+          "airmax": 2000000
+        }
+      },
+      "topEventShareOfRtp": 0.095,
+      "bigWins": {
+        "atLeast100xOneIn": 909,
+        "topEventShare": 0.2649
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 0.96,
+        "belowPricePct": 89.1599,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 18.728,
+        "stdDevPerCost": 18.728,
+        "pAtLeast5000x": 0.000005691,
+        "pAtLeast10000x": 5e-7,
+        "etlOver40xCost": 0.4016,
+        "cvar1pctBet": 57,
+        "cvar1pctPerCost": 56.96
+      },
+      "seconds": 0.3
+    },
+    "stunt3": {
+      "cost": 3,
+      "label": "Stunt x3",
+      "rtp": 96.22,
+      "hitRate": 0.7297,
+      "hitOneIn": 1.37,
+      "maxWin": 10000,
+      "maxWinOneIn": 666667,
+      "maxWinNaturalRounds": 800,
+      "tilt": -0.0069,
+      "naturalRtp": 96.31,
+      "books": 67800,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.2703373756,
+          "oneIn": 3.7,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.2703373755
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 10000,
+          "probability": 0.4384393513,
+          "oneIn": 2.28,
+          "naturalMeanX": 0.4596,
+          "maxWinRounds": 0,
+          "tableShare": 0.4384393513
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 15000,
+          "probability": 0.1701645083,
+          "oneIn": 5.88,
+          "naturalMeanX": 2.2357,
+          "maxWinRounds": 0,
+          "tableShare": 0.1701645083
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 15000,
+          "probability": 0.09990815813,
+          "oneIn": 10.01,
+          "naturalMeanX": 6.7764,
+          "maxWinRounds": 0,
+          "tableShare": 0.09990815815
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 12000,
+          "probability": 0.01785273865,
+          "oneIn": 56.01,
+          "naturalMeanX": 33.1748,
+          "maxWinRounds": 0,
+          "tableShare": 0.01785273864
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 8000,
+          "probability": 0.003146375683,
+          "oneIn": 317.83,
+          "naturalMeanX": 243.5913,
+          "maxWinRounds": 0,
+          "tableShare": 0.003146375668
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 5000,
+          "probability": 0.0001499923501,
+          "oneIn": 6667.01,
+          "naturalMeanX": 1711.1192,
+          "maxWinRounds": 0,
+          "tableShare": 0.0001499923489
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 800,
+          "probability": 0.00000149999925,
+          "oneIn": 666667,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 800,
+          "tableShare": 0.00000149999925
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 3.7,
+          "low": 2.28,
+          "mid": 5.88,
+          "high": 10.01,
+          "top": 56.01,
+          "gold": 317.83,
+          "air": 6667.01,
+          "airmax": 666667
+        },
+        "nearMissPct": 85.13,
+        "topEventOneIn": {
+          "air": 6667,
+          "airmax": 666667
+        }
+      },
+      "topEventShareOfRtp": 0.0939,
+      "bigWins": {
+        "atLeast100xOneIn": 302,
+        "topEventShare": 0.2612
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.4,
+        "mean": 2.89,
+        "belowPricePct": 84.3022,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 32.236,
+        "stdDevPerCost": 10.745,
+        "pAtLeast5000x": 0.00001673,
+        "pAtLeast10000x": 0.0000015,
+        "etlOver40xCost": 0.3456,
+        "cvar1pctBet": 136,
+        "cvar1pctPerCost": 45.32
+      },
+      "seconds": 1.4
+    },
+    "stunt5": {
+      "cost": 5,
+      "label": "Stunt x5",
+      "rtp": 96.22,
+      "hitRate": 0.887,
+      "hitOneIn": 1.13,
+      "maxWin": 10000,
+      "maxWinOneIn": 400000,
+      "maxWinNaturalRounds": 1000,
+      "tilt": 0.0036,
+      "naturalRtp": 96.18,
+      "books": 86000,
+      "layers": [
+        {
+          "ad": "miss",
+          "firstId": 1,
+          "sims": 2000,
+          "probability": 0.1130256003,
+          "oneIn": 8.85,
+          "naturalMeanX": 0,
+          "maxWinRounds": 0,
+          "tableShare": 0.1130256003
+        },
+        {
+          "ad": "low",
+          "firstId": 10000001,
+          "sims": 12000,
+          "probability": 0.4504162237,
+          "oneIn": 2.22,
+          "naturalMeanX": 0.588,
+          "maxWinRounds": 0,
+          "tableShare": 0.4504162237
+        },
+        {
+          "ad": "mid",
+          "firstId": 20000001,
+          "sims": 20000,
+          "probability": 0.2430495615,
+          "oneIn": 4.11,
+          "naturalMeanX": 2.5504,
+          "maxWinRounds": 0,
+          "tableShare": 0.2430495615
+        },
+        {
+          "ad": "high",
+          "firstId": 30000001,
+          "sims": 20000,
+          "probability": 0.1585067184,
+          "oneIn": 6.31,
+          "naturalMeanX": 7.4689,
+          "maxWinRounds": 0,
+          "tableShare": 0.1585067183
+        },
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 15000,
+          "probability": 0.02951149385,
+          "oneIn": 33.89,
+          "naturalMeanX": 33.8252,
+          "maxWinRounds": 0,
+          "tableShare": 0.02951149383
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 10000,
+          "probability": 0.00523792782,
+          "oneIn": 190.92,
+          "naturalMeanX": 246.0472,
+          "maxWinRounds": 0,
+          "tableShare": 0.005237927819
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 6000,
+          "probability": 0.0002499745013,
+          "oneIn": 4000.41,
+          "naturalMeanX": 1712.8523,
+          "maxWinRounds": 0,
+          "tableShare": 0.0002499745053
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 1000,
+          "probability": 0.0000024999975,
+          "oneIn": 400000.4,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 1000,
+          "tableShare": 0.0000024999975
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": 8.85,
+          "low": 2.22,
+          "mid": 4.11,
+          "high": 6.31,
+          "top": 33.89,
+          "gold": 190.92,
+          "air": 4000.41,
+          "airmax": 400000.4
+        },
+        "nearMissPct": 95.64,
+        "topEventOneIn": {
+          "air": 4000,
+          "airmax": 400000
+        }
+      },
+      "topEventShareOfRtp": 0.0943,
+      "bigWins": {
+        "atLeast100xOneIn": 180,
+        "topEventShare": 0.2594
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 1,
+        "mean": 4.81,
+        "belowPricePct": 83.0785,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 41.767,
+        "stdDevPerCost": 8.353,
+        "pAtLeast5000x": 0.00002815,
+        "pAtLeast10000x": 0.0000025,
+        "etlOver40xCost": 0.2925,
+        "cvar1pctBet": 203,
+        "cvar1pctPerCost": 40.61
+      },
+      "seconds": 2.6
+    },
+    "express": {
+      "cost": 90,
+      "label": "Express Post",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 7161,
+      "maxWinNaturalRounds": 1000,
+      "tilt": -0.0134,
+      "naturalRtp": 96.35,
+      "books": 74000,
+      "layers": [
+        {
+          "ad": "top",
+          "firstId": 40000001,
+          "sims": 40000,
+          "probability": 0.8700527719,
+          "oneIn": 1.15,
+          "naturalMeanX": 50.039,
+          "maxWinRounds": 0,
+          "tableShare": 0.8700527721
+        },
+        {
+          "ad": "gold",
+          "firstId": 50000001,
+          "sims": 25000,
+          "probability": 0.1253427906,
+          "oneIn": 7.98,
+          "naturalMeanX": 271.8602,
+          "maxWinRounds": 0,
+          "tableShare": 0.1253427903
+        },
+        {
+          "ad": "air",
+          "firstId": 60000001,
+          "sims": 8000,
+          "probability": 0.004464797461,
+          "oneIn": 223.97,
+          "naturalMeanX": 1726.4049,
+          "maxWinRounds": 0,
+          "tableShare": 0.004464797492
+        },
+        {
+          "ad": "airmax",
+          "firstId": 70000001,
+          "sims": 1000,
+          "probability": 0.0001396400776,
+          "oneIn": 7161.27,
+          "naturalMeanX": 10000,
+          "maxWinRounds": 1000,
+          "tableShare": 0.0001396400776
+        }
+      ],
+      "reach": {
+        "bestLetterOneIn": {
+          "miss": null,
+          "low": null,
+          "mid": null,
+          "high": null,
+          "top": 1.15,
+          "gold": 7.98,
+          "air": 223.97,
+          "airmax": 7161.27
+        },
+        "nearMissPct": 99.06,
+        "topEventOneIn": {
+          "air": 224,
+          "airmax": 7161
+        }
+      },
+      "topEventShareOfRtp": 0.1047,
+      "bigWins": {
+        "atLeast100xOneIn": 6,
+        "topEventShare": 0.1929
+      },
+      "dist": {
+        "min": 20.8,
+        "p10": 29.7,
+        "median": 47.2,
+        "mean": 86.6,
+        "belowPricePct": 80.9283,
+        "price": 90
+      },
+      "risk": {
+        "stdDevBet": 197.98,
+        "stdDevPerCost": 2.2,
+        "pAtLeast5000x": 0.000578,
+        "pAtLeast10000x": 0.0001396,
+        "etlOver40xCost": 0.0401,
+        "cvar1pctBet": 1208.1,
+        "cvar1pctPerCost": 13.42
+      },
+      "seconds": 2.5
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdInBand": true,
+    "singleLetterStdInBand": true,
+    "singleLetterHitRate": true,
+    "buysAlwaysWin": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

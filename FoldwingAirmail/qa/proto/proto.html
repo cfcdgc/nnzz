@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Foldwing Airmail - grey box prototype</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #111; overflow: hidden; touch-action: manipulation; }
+  canvas { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1280" height="720"></canvas>
+<script src="engine.js"></script>
+<script src="proto-sched.js"></script>
+<script>
+/* Grey-box prototype (B2): real rules from engine.js, real flow, real choices, the Burst bar layout (BURST-BAR-SPEC, AW pill).
+   No art, no sound. Ids are drawn from the natural layer probabilities (no lookup tables yet).
+   ?clock=manual: time only moves with __proto.step(dt) (frame capture). */
+(function () {
+  'use strict';
+  const E = window.Motor, S = window.Sched, cv = document.getElementById('c'), g = cv.getContext('2d');
+  const Q = new URLSearchParams(location.search), MANUAL = Q.get('clock') === 'manual';
+  const W = 1280, H = 720;
+  function fit() { const k = Math.min(innerWidth / W, innerHeight / H); cv.style.width = W * k + 'px'; cv.style.height = H * k + 'px'; }
+  addEventListener('resize', fit); fit();
+
+  // ---------- geometry ----------
+  const WX = 600, WY = 120, CW = 105, CH = 92;
+  const SKY = { x: 845, y: 12, w: 140, h: 88 }, FAN = { x: 440, y: 70 }, CHAN = { x: 300, y: 150 };
+  const BASKET = { x: 485, y: 515, w: 80, h: 85 }, TRAY = { x: 30, y: 515, w: 330, h: 85 }, EXP = { x: 370, y: 515, w: 100, h: 85 };
+  const PILL = { x: 320, y: 648, w: 640, h: 58 };
+  // the selected fold takes off from its own place on the tray (Express Post: from the bundle)
+  const launchOf = f => f === 'express' ? { x: 420, y: 548 } : { x: 85 + 110 * ['dart', 'glider', 'stunt'].indexOf(f), y: 549 };
+  const cub = (r, c) => ({ x: WX + c * CW + CW / 2, y: WY + r * CH + CH / 2 });
+  const ZONE = { dart: [2, 3, 4], glider: [1, 2, 3], stunt: [0, 1, 2, 3, 4], express: [0, 1, 2, 3, 4] };
+  const FOLDS = ['dart', 'glider', 'stunt'];
+  const fmtX = v => { const x = v / 100; return '×' + (x >= 1000 ? x.toLocaleString('en-US') : x >= 10 ? String(Math.round(x)) : String(+x.toFixed(2))); };
+  const money = v => '$' + v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  // ---------- state ----------
+  const st = { fold: 'glider', letters: 1, bet: 1, bal: 1000, turbo: false, auto: 0, best: 0, win: 0, round: null, kept: new Set(),
+    confirm: false, shake: 0, now: 0, log: [] };
+  const BETS = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100];
+  const modeName = () => (st.letters === 1 ? st.fold : st.fold + st.letters);
+
+  function pickId(mode) {
+    const L = E.katmanlar(mode); let x = Math.random(), i = 0;
+    for (; i < L.length - 1; i++) { if (x < L[i].olasilik) break; x -= L[i].olasilik; }
+    return L[i].taban + 1 + Math.floor(Math.random() * 5000);
+  }
+  function startRound(mode, id, done) {
+    const M = E.MODES[mode], cost = M.cost * st.bet;
+    if (st.round) return false;
+    if (st.bal + 1e-9 < cost) { st.shake = 0.4; return false; }
+    st.bal = +(st.bal - cost).toFixed(2); st.win = 0;
+    const book = E.playRound(mode, id == null ? pickId(mode) : id), sc = S.schedule(book);
+    st.round = { mode, book, sc, t: 0, speed: st.turbo ? S.T.TURBO : 1, cost, t0: performance.now(), done, stamped: new Set(), shown: 0 };
+    return true;
+  }
+  function endRound() {
+    const R = st.round, win = +(R.book.payoutMultiplier / 100 * st.bet).toFixed(4);
+    st.bal = +(st.bal + win).toFixed(4); st.win = win; st.best = Math.max(st.best, R.book.payoutMultiplier);
+    const rec = { mode: R.mode, id: R.book.id, payout: R.book.payoutMultiplier, cost: E.MODES[R.mode].cost, sched: +R.sc.dur.toFixed(3),
+      wall: +((performance.now() - R.t0) / 1000).toFixed(3), sim: +R.t.toFixed(3) };
+    st.log.push(rec); st.round = null; if (R.done) R.done(rec);
+    if (st.auto > 0) { st.auto--; if (st.auto > 0) setTimeout(() => startRound(modeName()), 300); }
+  }
+
+  // ---------- flight paths ----------
+  function bez(a, c, b, u) { const v = 1 - u; return { x: v * v * a.x + 2 * v * u * c.x + u * u * b.x, y: v * v * a.y + 2 * v * u * c.y + u * u * b.y }; }
+  function ctrl(fold, a, b, i) {
+    const mx = (a.x + b.x) / 2, top = Math.min(a.y, b.y);
+    if (fold === 'dart') return { x: mx, y: top - 60 };
+    if (fold === 'glider') return { x: mx - 60, y: Math.max(20, top - 230) };
+    if (fold === 'stunt') return { x: mx, y: Math.max(20, top - 150) };
+    return { x: mx - 40 + i * 20, y: Math.max(20, top - 170 + i * 25) };
+  }
+  function flightPos(e, u) {
+    const tgt = e.end === 'airmail' ? { x: SKY.x + SKY.w / 2, y: SKY.y + SKY.h - 6 } : { x: cub(e.r, e.c).x - 34, y: cub(e.r, e.c).y };
+    const P0 = launchOf(e.fold), a = { x: P0.x + (e.fold === 'express' ? (e.i - 2) * 10 : 0), y: P0.y };
+    let p = bez(a, ctrl(e.fold, a, tgt, e.i), tgt, u);
+    if (e.loop && u > 0.3 && u < 0.55) { const s = (u - 0.3) / 0.25, R = 55; p = { x: p.x + R * Math.sin(2 * Math.PI * s), y: p.y - R * (1 - Math.cos(2 * Math.PI * s)) }; }
+    if (e.gust && u > 0.35 && u < 0.65) p.y += e.gust * 55 * Math.sin(Math.PI * (u - 0.35) / 0.3);
+    if (e.graze && u > 0.18 && u < 0.34) p.y += 7 * Math.sin(u * 120);
+    return p;
+  }
+  // where every letter of the round is at time t: { x, y, ang, scale, alpha, phase }
+  function letterState(L, t) {
+    const e = L.e, T = S.T;
+    if (t < L.t0) return { phase: 'wait' };
+    if (t < L.tRelease) { const P0 = launchOf(e.fold), s = (t - L.t0) / T.release; return { phase: 'hand', x: P0.x - 6 * s, y: P0.y - 26 * Math.sin(Math.PI * s * 0.5), ang: -0.5 * s, scale: 1 + 0.25 * s }; }
+    const fl = (u) => { const p = flightPos(e, u), q = flightPos(e, Math.min(1, u + 0.02)); return { x: p.x, y: p.y, ang: Math.atan2(q.y - p.y, q.x - p.x) }; };
+    if (e.end === 'land' || (e.end === 'miss' && e.where === 'frame')) {
+      if (t < L.tFlight) return Object.assign({ phase: 'fly', scale: 1 }, fl((t - L.tRelease) / (L.tFlight - L.tRelease)));
+      const A = cub(e.r, e.c), nb = e.near || E.neighbours(e.r, e.c)[0], B = cub(nb[0], nb[1]);
+      const wob = e.end === 'land' ? T.land.wobble : T.miss.frameWobble;
+      if (t < L.tFlight + wob) {
+        const s = (t - L.tFlight) / wob, k = 1 - 0.5 * (1 - s) * Math.cos(3 * Math.PI * s);
+        return { phase: 'approach', x: B.x + (A.x - B.x) * k - 34 * (1 - s * 0.3), y: B.y + (A.y - B.y) * k, ang: 0.15 * Math.sin(s * 18), scale: 1, cand: [[e.r, e.c], nb] };
+      }
+      if (e.end === 'land') {
+        if (t < L.tResult) { const s = (t - L.tFlight - wob) / T.land.enter; return { phase: 'enter', x: A.x - 24 + 24 * s, y: A.y, ang: 0, scale: 1 - 0.7 * s, cand: [[e.r, e.c]] }; }
+        return { phase: 'landed' };
+      }
+      // bounce off the frame edge and fall
+      const s = Math.min(1, (t - L.tBonk) / T.miss.frameFall), ex = (A.x + B.x) / 2 - 40, ey = (A.y + B.y) / 2;
+      return { phase: s < 1 ? 'fall' : 'down', x: ex - 70 * s, y: ey + (600 - ey) * s * s, ang: 2.5 * s, scale: 1, bonk: s < 0.25 };
+    }
+    if (e.end === 'airmail') {
+      if (t < L.tFlight) return Object.assign({ phase: 'fly', scale: 1 }, fl((t - L.tRelease) / (L.tFlight - L.tRelease)));
+      if (t < L.tExit) { const s = (t - L.tFlight) / T.air.climb, x = SKY.x + SKY.w / 2; return { phase: 'climb', x, y: SKY.y + SKY.h - 6 - 120 * s, ang: -1.5, scale: 1 - 0.4 * s }; }
+      if (t < L.tPigeon) return { phase: 'gone' };
+      if (t < L.tResult) { const s = (t - L.tPigeon) / T.air.pigeon; return { phase: 'pigeon', x: SKY.x + SKY.w / 2, y: -40 + (WY - 30 + 40) * (1 - (1 - s) * (1 - s)), s }; }
+      return { phase: 'parcel', x: SKY.x + SKY.w / 2, y: WY - 30 };
+    }
+    // floor / basket: loses lift, drops
+    if (t < L.tFlight) return Object.assign({ phase: 'fly', scale: 1 }, fl(S.T.miss.fallFrac * (t - L.tRelease) / (L.tFlight - L.tRelease)));
+    const p0 = flightPos(e, S.T.miss.fallFrac), s = Math.min(1, (t - L.tFlight) / T.miss.fall);
+    const end = e.where === 'basket' ? { x: BASKET.x + BASKET.w / 2, y: BASKET.y + 25 } : { x: Math.min(560, p0.x + 90), y: 598 };
+    const c = { x: (p0.x + end.x) / 2 + 40, y: p0.y - 30 };
+    const p = bez(p0, c, end, s), q = bez(p0, c, end, Math.min(1, s + 0.03));
+    return { phase: s < 1 ? 'drop' : 'down', x: p.x, y: p.y, ang: Math.atan2(q.y - p.y, q.x - p.x), scale: e.where === 'basket' ? 1 - 0.5 * s * s : 1, drop: true };
+  }
+
+  // ---------- drawing ----------
+  function rr(x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
+  function cham(x, y, w, h, k) { g.beginPath(); g.moveTo(x + k, y); g.lineTo(x + w - k, y); g.lineTo(x + w, y + k); g.lineTo(x + w, y + h - k); g.lineTo(x + w - k, y + h); g.lineTo(x + k, y + h); g.lineTo(x, y + h - k); g.lineTo(x, y + k); g.closePath(); }
+  function text(s, x, y, size, col, align, weight) { g.font = (weight || 700) + ' ' + size + 'px system-ui, sans-serif'; g.fillStyle = col; g.textAlign = align || 'center'; g.textBaseline = 'middle'; g.fillText(s, x, y); }
+  function plane(x, y, ang, scale, col) {
+    g.save(); g.translate(x, y); g.rotate(ang); g.scale(scale, scale);
+    g.beginPath(); g.moveTo(26, 0); g.lineTo(-18, -14); g.lineTo(-10, 0); g.lineTo(-18, 14); g.closePath();
+    g.fillStyle = col || '#efe6d0'; g.fill(); g.strokeStyle = '#222'; g.lineWidth = 2; g.stroke(); g.restore();
+  }
+  function foldIcon(f, x, y, s, col) {
+    g.save(); g.translate(x, y); g.scale(s, s); g.beginPath();
+    if (f === 'dart') { g.moveTo(34, 0); g.lineTo(-24, -8); g.lineTo(-16, 0); g.lineTo(-24, 8); }
+    else if (f === 'glider') { g.moveTo(26, 0); g.lineTo(-20, -22); g.lineTo(-12, 0); g.lineTo(-20, 22); }
+    else { g.moveTo(24, 0); g.lineTo(-6, -18); g.lineTo(-22, -6); g.lineTo(-10, 0); g.lineTo(-22, 6); g.lineTo(-6, 18); }
+    g.closePath(); g.fillStyle = col; g.fill(); g.strokeStyle = '#222'; g.lineWidth = 2; g.stroke(); g.restore();
+  }
+
+  function draw() {
+    const R = st.round, t = R ? R.t : 0, idle = !R, fold = R ? E.MODES[R.mode].fold : st.fold;
+    const states = R ? R.sc.letters.map(L => ({ L, s: letterState(L, t) })) : [];
+    // background
+    g.fillStyle = '#3b3e46'; g.fillRect(0, 0, W, H);
+    g.fillStyle = '#30333a'; g.fillRect(0, 600, W, H - 600);
+    // skylight
+    const skyHot = fold === 'stunt' || fold === 'express';
+    g.fillStyle = skyHot ? '#7d93c4' : '#5d6b8a'; rr(SKY.x, SKY.y, SKY.w, SKY.h, 40); g.fill();
+    text('AIR MAIL', SKY.x + SKY.w / 2, SKY.y + 34, 15, '#fff'); text('×1,000 - ×10,000', SKY.x + SKY.w / 2, SKY.y + 56, 13, '#fff');
+    // fan
+    const gusting = states.some(o => o.s.phase === 'fly' && o.L.e.gust);
+    g.save(); g.translate(FAN.x, FAN.y); g.rotate(st.now * (gusting ? 14 : 4));
+    g.fillStyle = '#8a8f99'; for (let k = 0; k < 3; k++) { g.rotate(2 * Math.PI / 3); g.fillRect(0, -7, 70, 14); } g.restore();
+    g.fillStyle = '#555'; g.beginPath(); g.arc(FAN.x, FAN.y, 10, 0, 7); g.fill(); text('FAN', FAN.x, FAN.y + 26, 11, '#aaa');
+    // chandelier
+    const grazing = states.some(o => o.s.phase === 'fly' && o.L.e.graze);
+    g.save(); g.translate(CHAN.x, CHAN.y); g.rotate(grazing ? 0.12 * Math.sin(st.now * 20) : 0.03 * Math.sin(st.now * 1.5));
+    g.strokeStyle = '#777'; g.beginPath(); g.moveTo(0, -150); g.lineTo(0, -20); g.stroke();
+    g.fillStyle = '#9a8a5a'; rr(-45, -20, 90, 34, 6); g.fill(); text('CHANDELIER', 0, -3, 10, '#222'); g.restore();
+    // wall
+    g.fillStyle = '#6d6047'; g.fillRect(WX - 12, WY - 12, CW * 6 + 24, CH * 5 + 24);
+    const cands = new Set(); states.forEach(o => (o.s.cand || []).forEach(([r, c]) => cands.add(r * 10 + c)));
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) {
+      const x = WX + c * CW, y = WY + r * CH, key = r * 10 + c;
+      g.fillStyle = cands.has(key) ? '#5a5035' : '#25231f'; g.fillRect(x + 5, y + 5, CW - 10, CH - 10);
+      // brass label drums: the card of the chosen fold; a fold change turns every drum (the old value rolls away, the new one rolls in)
+      const fl = st.flip > 0 ? st.flip : 0, shown = fl > 0.5 ? st.prevFold : fold, v = E.wallOf(shown)[r][c];
+      const col = v >= 10000 ? '#ffd45e' : v >= 1000 ? '#ff9a6a' : v >= 100 ? '#e8e2d2' : '#9a958a';
+      g.save(); g.translate(x + CW / 2, y + CH / 2); g.scale(1, fl > 0 ? Math.abs(Math.cos(Math.PI * fl)) : 1);
+      text(fmtX(v), 0, 0, v >= 1000 ? 26 : 22, col, 'center', 800); g.restore();
+      if (st.kept.has(key)) { g.fillStyle = '#efe6d0'; g.fillRect(x + 12, y + CH - 22, 30, 10); }
+    }
+    // stamps of this round on the wall
+    if (R) for (const { L, s } of states) {
+      const e = L.e; if (e.end !== 'land' || t < L.tResult) continue;
+      const k = Math.min(1, (t - L.tResult) / S.T.land.stamp), A = cub(e.r, e.c), sc = 1 + 0.8 * (1 - k) * (1 - k);
+      g.save(); g.translate(A.x, A.y); g.scale(sc, sc); g.rotate(-0.12); g.strokeStyle = e.deger >= 100 ? '#c03030' : '#7d776c'; g.lineWidth = 4; g.beginPath(); g.arc(0, 0, 40, 0, 7); g.stroke();
+      text(fmtX(e.deger), 0, 0, 24, e.deger >= 100 ? '#ff5b5b' : '#b8b2a6', 'center', 900); g.restore();
+    }
+    // basket and tray
+    g.fillStyle = '#5a4f40'; g.fillRect(BASKET.x, BASKET.y, BASKET.w, BASKET.h); text('BASKET', BASKET.x + BASKET.w / 2, BASKET.y + 60, 11, '#ccc');
+    g.fillStyle = '#4b4f58'; cham(TRAY.x, TRAY.y, TRAY.w, TRAY.h, 10); g.fill();
+    FOLDS.forEach((f, k) => {
+      const cx = TRAY.x + 55 + k * 110, sel = st.fold === f, y = TRAY.y + 34 - (sel ? 8 : 0);
+      if (sel) { g.fillStyle = '#efe6d0'; cham(cx - 50, TRAY.y + 4, 100, 76, 8); g.fill(); }
+      foldIcon(f, cx, y, sel ? 1.15 : 1, sel ? '#fff' : '#cfc7b2'); text(f.toUpperCase(), cx, TRAY.y + 70, 13, sel ? '#222' : '#ddd', 'center', 800);
+    });
+    g.fillStyle = '#7a5a3a'; cham(EXP.x, EXP.y, EXP.w, EXP.h, 8); g.fill();
+    text('EXPRESS', EXP.x + EXP.w / 2, EXP.y + 26, 14, '#fff', 'center', 800); text('POST', EXP.x + EXP.w / 2, EXP.y + 44, 14, '#fff', 'center', 800);
+    text('90×', EXP.x + EXP.w / 2, EXP.y + 66, 16, '#ffd45e', 'center', 900);
+    // dotted path preview
+    if (idle) {
+      const z = ZONE[fold], rc = (z[0] + z[z.length - 1]) / 2, tg = { x: WX + 2.5 * CW, y: WY + rc * CH + CH / 2 };
+      const a = launchOf(fold), c = ctrl(fold, a, tg, 2); g.fillStyle = '#efe6d0';
+      for (let u = 0.08; u < 1; u += 0.04) { let p = bez(a, c, tg, u); if (fold === 'stunt' && u > 0.3 && u < 0.55) { const s = (u - 0.3) / 0.25; p = { x: p.x + 55 * Math.sin(2 * Math.PI * s), y: p.y - 55 * (1 - Math.cos(2 * Math.PI * s)) }; } g.beginPath(); g.arc(p.x, p.y, 3, 0, 7); g.fill(); }
+      if (fold === 'stunt') { g.setLineDash([6, 6]); g.strokeStyle = '#9fb3e0'; g.beginPath(); g.moveTo(tg.x - 120, tg.y - 140); g.quadraticCurveTo(SKY.x - 40, SKY.y + 120, SKY.x + SKY.w / 2, SKY.y + SKY.h); g.stroke(); g.setLineDash([]); }
+    }
+    // Mr. Quill perches on the wall top and stamps with a long brass pole (one rigid piece: he hops along the top, the pole slides)
+    const busyL = states.filter(o => o.L.e.end === 'land' && t >= o.L.tFlight && t < o.L.tDone);
+    const goal = busyL.length ? cub(0, busyL[busyL.length - 1].L.e.c).x : WX + 45;
+    st.qx = st.qx == null ? goal : st.qx + (goal - st.qx) * Math.min(1, (R ? R.speed : 1) * 0.25);
+    const hop = Math.abs(goal - st.qx) > 4 ? Math.abs(Math.sin(st.now * 18)) * 10 : 2 * Math.sin(st.now * 2);
+    g.fillStyle = '#2b2533'; rr(st.qx - 32, WY - 78 - hop, 64, 66, 14); g.fill(); g.fillStyle = '#e0b030'; g.beginPath(); g.moveTo(st.qx + 30, WY - 58 - hop); g.lineTo(st.qx + 52, WY - 52 - hop); g.lineTo(st.qx + 30, WY - 46 - hop); g.fill();
+    text('QUILL', st.qx - 2, WY - 34 - hop, 11, '#ddd');
+    for (const { L } of busyL) {
+      const A = cub(L.e.r, L.e.c), k = t < L.tResult ? 0 : Math.min(1, (t - L.tResult) / S.T.land.stamp), jab = k < 0.35 ? k / 0.35 : 1 - (k - 0.35) / 0.65;
+      const ty = WY - 14 + (A.y - 44 - (WY - 14)) * (t < L.tResult ? 0.15 : jab);
+      g.strokeStyle = '#b08d57'; g.lineWidth = 6; g.beginPath(); g.moveTo(st.qx, WY - 20 - hop); g.lineTo(A.x, ty); g.stroke();
+      g.fillStyle = '#4a3a2a'; g.fillRect(A.x - 26, ty - 4, 52, 18);
+    }
+    // letters
+    for (const { L, s } of states) {
+      if (s.phase === 'hand' || s.phase === 'fly' || s.phase === 'approach' || s.phase === 'enter' || s.phase === 'fall' || s.phase === 'drop' || s.phase === 'climb' || s.phase === 'down')
+        plane(s.x, s.y, s.ang, s.scale, L.e.end === 'airmail' && s.phase !== 'hand' ? '#fff8d8' : null);
+      if (s.bonk) text('BONK', s.x + 20, s.y - 30, 16, '#ff9a6a', 'center', 900);
+      if (s.phase === 'pigeon' || s.phase === 'parcel') {
+        g.fillStyle = '#b8b8c8'; g.beginPath(); g.ellipse(s.x, s.y - 24, 26, 14, 0, 0, 7); g.fill();
+        const fl = s.phase === 'pigeon' ? Math.sin(s.s * 40) * 18 : 0; g.fillRect(s.x - 50, s.y - 30 + fl, 30, 8); g.fillRect(s.x + 20, s.y - 30 - fl, 30, 8);
+        g.fillStyle = '#c8a060'; g.fillRect(s.x - 34, s.y - 10, 68, 44);
+        if (s.phase === 'parcel') { const k = Math.min(1, (t - L.tResult) / S.T.air.stamp); g.save(); g.translate(s.x, s.y + 12); g.scale(1 + (1 - k), 1 + (1 - k)); text(fmtX(L.e.deger), 0, 0, 26, '#c03030', 'center', 900); g.restore(); }
+      }
+    }
+    // round total postmark (more than one letter)
+    if (R && R.sc.letters.length > 1 && t > R.sc.dur - S.T.settle - 0.05) { const tot = R.book.payoutMultiplier; g.strokeStyle = '#c03030'; g.lineWidth = 5; g.beginPath(); g.arc(WX + 3 * CW, WY - 50, 46, 0, 7); g.fillStyle = '#efe6d0'; g.fill(); g.stroke(); text(tot ? fmtX(tot) : 'NO POST', WX + 3 * CW, WY - 50, tot ? 26 : 14, '#c03030', 'center', 900); }
+    if (st.shake > 0) st.shake -= 1 / 60;
+    drawBar();
+    if (st.confirm) drawConfirm();
+  }
+
+  // ---------- the bar (BURST-BAR-SPEC, AW pill: chamfered charcoal, brass hairline, cream verb) ----------
+  const HIT = [];
+  function hit(id, x, y, w, h) { HIT.push({ id, x, y, w, h }); }
+  function drawBar() {
+    HIT.length = 0; const R = st.round, busy = !!R;
+    const shakeX = st.shake > 0 ? Math.sin(st.shake * 80) * 5 : 0;
+    g.fillStyle = '#15120f'; cham(PILL.x, PILL.y, PILL.w, PILL.h, 12); g.fill(); g.strokeStyle = '#b08d57'; g.lineWidth = 1; g.stroke();
+    // icons
+    ['≡', '⟳', '⚡'].forEach((ic, k) => { const x = PILL.x + 18 + k * 36, on = (k === 2 && st.turbo) || (k === 1 && st.auto > 0); text(ic, x + 14, PILL.y + 29, 22, on ? '#ffd45e' : '#e3c88c'); hit(['menu', 'auto', 'turbo'][k], x, PILL.y + 10, 30, 38); });
+    g.fillStyle = '#3a3226'; g.fillRect(PILL.x + 128, PILL.y + 10, 1, 38);
+    // selector: letters
+    g.globalAlpha = busy ? 0.45 : 1;
+    [1, 3, 5].forEach((n, k) => { const x = PILL.x + 142 + k * 44, y = PILL.y + 7, sel = st.letters === n; g.fillStyle = sel ? '#f4e9cf' : 'transparent'; cham(x, y, 40, 30, 5); if (sel) g.fill(); g.strokeStyle = '#e3c88c'; g.stroke(); text(String(n), x + 20, y + 15, 16, sel ? '#15120f' : '#e3c88c', 'center', 800); if (!busy) hit('n' + n, x, y, 40, 30); });
+    text('LETTERS · Total ' + money(st.letters * st.bet), PILL.x + 208, PILL.y + 48, 11, '#e3c88c', 'center', 700);
+    g.fillStyle = '#3a3226'; g.fillRect(PILL.x + 282, PILL.y + 10, 1, 38);
+    // bet
+    [['-', PILL.x + 306], ['+', PILL.x + 410]].forEach(([s, x]) => { g.strokeStyle = '#e3c88c'; g.beginPath(); g.arc(x, PILL.y + 29, 15, 0, 7); g.stroke(); text(s, x, PILL.y + 28, 20, '#e3c88c'); if (!busy) hit(s === '-' ? 'bet-' : 'bet+', x - 18, PILL.y + 10, 36, 38); });
+    text(money(st.bet), PILL.x + 358, PILL.y + 24, 16, '#f4e9cf', 'center', 700); text('BET', PILL.x + 358, PILL.y + 44, 10, '#e3c88c');
+    g.globalAlpha = 1;
+    // verb
+    const fx = PILL.x + 428 + shakeX, fy = PILL.y + 6;
+    g.globalAlpha = busy ? 0.7 : 1; g.fillStyle = '#f4e9cf'; cham(fx, fy, 200, 46, 10); g.fill(); g.strokeStyle = '#15120f'; g.lineWidth = 2; g.stroke();
+    text(busy ? 'SKIP' : st.auto > 0 ? 'STOP ' + st.auto : 'FLY', fx + 100, fy + 23, 22, '#15120f', 'center', 800); g.globalAlpha = 1; hit('verb', fx, fy, 200, 46);
+    if (st.turbo) text('⚡', fx + 186, fy + 10, 12, '#c03030');
+    // balance / win above the pill
+    text('BALANCE ' + money(st.bal), PILL.x + 6, PILL.y - 10, 13, '#e3c88c', 'left', 700);
+    text('WIN ' + (st.win ? '$' + st.win.toFixed(4).replace(/0+$/, '').replace(/\.$/, '.00') : '$0.00') + '   BEST ' + (st.best ? fmtX(st.best) : '-'), PILL.x + PILL.w - 6, PILL.y - 10, 13, '#e3c88c', 'right', 700);
+    // scene choices
+    if (!busy) { FOLDS.forEach((f, k) => hit('fold-' + f, TRAY.x + 5 + k * 110, TRAY.y, 100, TRAY.h)); hit('express', EXP.x, EXP.y, EXP.w, EXP.h); }
+  }
+  function drawConfirm() {
+    g.fillStyle = 'rgba(0,0,0,.6)'; g.fillRect(0, 0, W, H); g.fillStyle = '#15120f'; cham(400, 220, 480, 220, 14); g.fill(); g.strokeStyle = '#b08d57'; g.stroke();
+    text('EXPRESS POST', 640, 262, 26, '#f4e9cf', 'center', 900); text('Five letters leave at once. None can miss;', 640, 300, 15, '#e3c88c', 'center', 600);
+    text('at least one reaches the top rows.', 640, 322, 15, '#e3c88c', 'center', 600); text('Play for ' + money(90 * st.bet) + '?', 640, 352, 16, '#f4e9cf');
+    HIT.length = 0; g.fillStyle = '#f4e9cf'; cham(450, 380, 170, 44, 8); g.fill(); text('PLAY 90×', 535, 402, 18, '#15120f', 'center', 800); hit('yes', 450, 380, 170, 44);
+    g.strokeStyle = '#e3c88c'; cham(660, 380, 170, 44, 8); g.stroke(); text('CANCEL', 745, 402, 18, '#e3c88c', 'center', 800); hit('no', 660, 380, 170, 44);
+  }
+
+  // ---------- input ----------
+  function press(id) {
+    if (st.confirm) { if (id === 'yes') { st.confirm = false; startRound('express'); } else if (id === 'no') st.confirm = false; return; }
+    if (id === 'verb') { if (st.round) st.round.speed = S.T.SKIP; else if (st.auto > 0) st.auto = 0; else startRound(modeName()); }
+    else if (id === 'turbo') st.turbo = !st.turbo;
+    else if (id === 'auto') { if (!st.round) { st.auto = 10; startRound(modeName()); } else st.auto = 0; }
+    else if (id.startsWith('fold-')) { const f = id.slice(5); if (f !== st.fold) { st.prevFold = st.fold; st.fold = f; st.flip = 1; } }
+    else if (id === 'express') st.confirm = true;
+    else if (id[0] === 'n') st.letters = +id.slice(1);
+    else if (id === 'bet-' || id === 'bet+') { const i = BETS.indexOf(st.bet); st.bet = BETS[Math.max(0, Math.min(BETS.length - 1, i + (id === 'bet+' ? 1 : -1)))]; }
+  }
+  cv.addEventListener('pointerdown', ev => {
+    const b = cv.getBoundingClientRect(), x = (ev.clientX - b.left) * W / b.width, y = (ev.clientY - b.top) * H / b.height;
+    const h = HIT.slice().reverse().find(o => x >= o.x && x <= o.x + o.w && y >= o.y && y <= o.y + o.h);
+    if (h) press(h.id); else if (st.round) st.round.speed = S.T.SKIP;
+  });
+  addEventListener('keydown', ev => { if (ev.code === 'Space') { ev.preventDefault(); press(st.confirm ? 'yes' : 'verb'); } if (ev.code === 'Escape') st.confirm = false; });
+
+  // ---------- clock ----------
+  function step(dt) {
+    st.now += dt; if (st.flip > 0) st.flip = Math.max(0, st.flip - dt / 0.35);
+    const R = st.round;
+    if (R) {
+      R.t += dt * R.speed;
+      for (const L of R.sc.letters) if (L.e.end === 'land' && R.t >= L.tResult && !R.stamped.has(L.i)) { R.stamped.add(L.i); st.kept.add(L.e.r * 10 + L.e.c); }
+      if (R.t >= R.sc.dur) endRound();
+    }
+    draw();
+  }
+  let last = performance.now();
+  function frame(now) { const dt = Math.min(0.1, (now - last) / 1000); last = now; if (!MANUAL) step(dt); requestAnimationFrame(frame); }
+  requestAnimationFrame(frame); draw();
+
+  window.__proto = {
+    st, E, S, press, step: dt => step(dt), draw,
+    play: (mode, id) => new Promise(res => { if (!startRound(mode, id, res)) res(null); }),
+    phases: () => st.round ? st.round.sc.letters.map(L => letterState(L, st.round.t).phase) : [],
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T16:02:20.795Z",
+ "oyun": "http://127.0.0.1:8967/index.html?sessionID=test140569&rgs_url=127.0.0.1%3A8967&currency=USD&lang=en&giris=0",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "url": {
+   "sureMs": 2010,
+   "kaynakBaslangic": 2,
+   "cagri": 2,
+   "tepeAyniAnda": 0,
+   "tepeAni": -4087.3,
+   "enCokAyniSes": {},
+   "tekrar100": {
+    "~buf30.25": 1,
+    "~buf43.00": 1
+   },
+   "cagriSayim": {
+    "muzik:base": 1,
+    "ortam:amb_post": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 0,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 1604.5,
+     "ad": "~buf30.25",
+     "tur": "muzik",
+     "dongu": true,
+     "bitis": null,
+     "sureMs": null
+    },
+    {
+     "t": 1932.4,
+     "ad": "~buf43.00",
+     "tur": "muzik",
+     "dongu": true,
+     "bitis": null,
+     "sureMs": null
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 1053.1,
+     "fn": "muzik",
+     "ad": "base"
+    },
+    {
+     "t": 1053.9,
+     "fn": "ortam",
+     "ad": "amb_post",
+     "take": 1
+    }
+   ],
+   "ihlal": [],
+   "hatalar": []
+  }
+ },
+ "ihlalVar": false
+}

@@ -1,0 +1,437 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "burst-aw",
+  "tarih": "2026-12-04T16:01:48.574Z",
+  "sure": 1158,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "kurallar",
+   "tur",
+   "secim",
+   "olaylar",
+   "hava",
+   "express",
+   "maks",
+   "otomatik",
+   "turbo",
+   "slam",
+   "replay",
+   "social",
+   "buyuk",
+   "boyut",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 99,
+  "kalan": 0,
+  "hiz": 6,
+  "olcum": {
+   "tur": {
+    "normal": 3033,
+    "turbo": 1105
+   },
+   "slam": {
+    "kisa": 1370
+   }
+  }
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "60f83f0ad7150923d154e5f360f5a54f4c321a255d7122a411bc5cf96fa26d51"
+ },
+ "kurulum: one brand: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"burst-aw\",\"burst-aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (ui-core + burst-aw skin + AW UI sounds)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: every event type of the engine has a stage handler (math/OLAYLAR.md)": {
+  "pass": true,
+  "note": "[\"fly\",\"letter\",\"finalWin\",\"wincap\"]"
+ },
+ "kurulum: modes and prices": {
+  "pass": true,
+  "note": "[\"dart3:3\",\"dart5:5\",\"dart:1\",\"express:90\",\"glider3:3\",\"glider5:5\",\"glider:1\",\"stunt3:3\",\"stunt5:5\",\"stunt:1\"]"
+ },
+ "kurulum: test ids found (engine search)": {
+  "pass": true,
+  "note": "{\"kayip\":1,\"kazanc\":20000001,\"cerceve\":1,\"sepet\":5,\"buyuk\":50000001,\"coklu\":10000008,\"hava\":60000001,\"express\":40000001,\"maks\":70000001,\"kurus\":10000001,\"dart\":10000001,\"stunt3\":10000001}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true,\"sha\":true}"
+ },
+ "kurulum: every texture the stage lists is in game/assets/art (28)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: Quill puppet definition present (game/assets/quill.json)": {
+  "pass": true,
+  "note": ""
+ },
+ "acilis: ready on the mock RGS: playable": {
+  "pass": true,
+  "note": "oyun"
+ },
+ "acilis: balance and the bet come from the RGS (BET $1.00)": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the action word is FLY; the choice is LETTERS 1 / 3 / 5, glider first": {
+  "pass": true,
+  "note": "[\"FLY\",\"LETTERS\",[\"1\",\"3\",\"5\"],\"glider\"]"
+ },
+ "acilis: the wall, Quill, the tray and the Express tag are inside the free area": {
+  "pass": true,
+  "note": "{\"k\":{\"duvar\":{\"x\":701.4315167276792,\"y\":192.88661167784,\"w\":551.2036721311475,\"h\":413.4027540983606},\"quill\":{\"x\":734.1436142844057,\"y\":12.261104525106788,\"w\":170.15711638241044,\"h\":221.2419771836489},\"tepsi\":{\"x\":25.011826666203774,\"y\":475.13295229626436,\"w\":300.19347848360655,\"h\":128.81886173813308},\"etiket\":{\"x\":376.83049708744954,\"y\":458.80665927575393,\"w\":82.2448822925237,\"h\":131.72960262545"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,45]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (6 img)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the numbers come from the report (RTP, max win), every feature and the wall tables are there": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: no slot words (reel, scatter, free spins, payline, symbol)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: losing round: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: losing round: hooks start and end in order": {
+  "pass": true,
+  "note": "[\"spinStart\",[\"spinEnd\",\"final\"]]"
+ },
+ "tur: winning round: hooks (spinStart ... win ... spinEnd, final); final = book": {
+  "pass": true,
+  "note": "[\"spinStart\",[\"spinEnd\",\"final\"],true,150]"
+ },
+ "tur: winning round: end-round once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,999500000,\"$1.50\"]"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.002)": {
+  "pass": true,
+  "note": "$0.002"
+ },
+ "tur: balance and bet in 2 decimals, cut ($999.99)": {
+  "pass": true,
+  "note": "[\"$999.99\",\"$0.01\"]"
+ },
+ "secim: tapping STUNT in the tray: the pill's options become stunt / stunt3 / stunt5": {
+  "pass": true,
+  "note": "[true,[\"stunt\",\"stunt3\",\"stunt5\"],\"stunt\"]"
+ },
+ "secim: LETTERS 3: mode stunt3, cost 3 x bet": {
+  "pass": true,
+  "note": "[\"stunt3\",\"stunt3\"]"
+ },
+ "secim: stunt3: one play in mode stunt3 for 3 x the base bet; three letters flown; total = book": {
+  "pass": true,
+  "note": "[[\"stunt3:1000000\"],3,60]"
+ },
+ "secim: dart x1: one play in mode dart; total = book": {
+  "pass": true,
+  "note": "[\"dart\",20]"
+ },
+ "secim: the fold cannot change while a round runs": {
+  "pass": true,
+  "note": ""
+ },
+ "secim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "olaylar: kazanc: every letter staged as the book says (letters, lands, misses, air mail)": {
+  "pass": true,
+  "note": "{\"mektup\":1,\"inis\":1,\"iska\":0,\"hava\":0}"
+ },
+ "olaylar: kazanc: the bar's total visits the book's totals in order (1.5)": {
+  "pass": true,
+  "note": "{\"book\":[150],\"shown\":[150]}"
+ },
+ "olaylar: kazanc: final = book": {
+  "pass": true,
+  "note": "150"
+ },
+ "olaylar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "olaylar: cerceve: every letter staged as the book says (letters, lands, misses, air mail)": {
+  "pass": true,
+  "note": "{\"mektup\":1,\"inis\":0,\"iska\":1,\"hava\":0}"
+ },
+ "olaylar: cerceve: the bar's total visits the book's totals in order ()": {
+  "pass": true,
+  "note": "{\"book\":[],\"shown\":[0]}"
+ },
+ "olaylar: cerceve: final = book": {
+  "pass": true,
+  "note": "0"
+ },
+ "olaylar: sepet: every letter staged as the book says (letters, lands, misses, air mail)": {
+  "pass": true,
+  "note": "{\"mektup\":1,\"inis\":0,\"iska\":1,\"hava\":0}"
+ },
+ "olaylar: sepet: the bar's total visits the book's totals in order ()": {
+  "pass": true,
+  "note": "{\"book\":[],\"shown\":[0]}"
+ },
+ "olaylar: sepet: final = book": {
+  "pass": true,
+  "note": "0"
+ },
+ "olaylar: coklu: every letter staged as the book says (letters, lands, misses, air mail)": {
+  "pass": true,
+  "note": "{\"mektup\":5,\"inis\":3,\"iska\":2,\"hava\":0}"
+ },
+ "olaylar: coklu: the bar's total visits the book's totals in order (0.4 > 0.6 > 1)": {
+  "pass": true,
+  "note": "{\"book\":[40,60,100],\"shown\":[40,60,100]}"
+ },
+ "olaylar: coklu: final = book": {
+  "pass": true,
+  "note": "100"
+ },
+ "hava: Air Mail: staged once (skylight, pigeon, parcel stamped); Quill flew down; total = book": {
+  "pass": true,
+  "note": "[1,true,100000]"
+ },
+ "hava: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "express: the Express Post tag on the stage asks the shell (Kabuk.son.ozellik)": {
+  "pass": true,
+  "note": ""
+ },
+ "express: Express Post: the kit's confirmation first, nothing played yet; price 90 x bet": {
+  "pass": true,
+  "note": "[true,\"$90.00\",0]"
+ },
+ "express: Express Post: one play in mode express; five letters, none missed; ozelTur hooks; total = book": {
+  "pass": true,
+  "note": "[[\"express:1000000\"],5,0,true,true,4120]"
+ },
+ "express: Express Post: balance = 1000 - 90 + payout": {
+  "pass": true,
+  "note": "951200000"
+ },
+ "express: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
+  "pass": true,
+  "note": "[true,1000000,109999000000]"
+ },
+ "maks: max win: the hall's own total scene ran": {
+  "pass": true,
+  "note": ""
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three rounds, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: normal speed: a one-letter round takes 1.5-7 s (3033 ms)": {
+  "pass": true,
+  "note": "3033"
+ },
+ "turbo: super turbo: the stage is told the speed; the same round is at least twice as fast and <= 2.5 s (1105 ms)": {
+  "pass": true,
+  "note": "{\"hizli\":1105,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: a five-letter round ends fast (1370 ms) and pays the book": {
+  "pass": true,
+  "note": "{\"kisa\":1370,\"slam\":1}"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays": {
+  "pass": true,
+  "note": "[true,0]"
+ },
+ "replay: replay: the recorded stunt3 round is played on the stage at the stunt wall, no wallet call": {
+  "pass": true,
+  "note": "[[60],0,\"stunt\",3]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social mode: the shell finds no restricted word in any game text": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC, same rules sections": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"fark\":[],\"not\":[]}"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "buyuk: big win: the hall's celebration opens for a 150x round": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: Quill flew down to the gold cubby; the amount is the RGS's; the bar shows it": {
+  "pass": true,
+  "note": "[true,1149000000,\"$150.00\"]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[11,234,366,275]],[\"quill\",[33,109,112,151]],[\"tepsi\",[8,538,172,74]],[\"etiket\",[206,549,48,77]]],\"free\":[0,0,390,636]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[217,55,157,118]],[\"quill\",[227,3,48,63]],[\"tepsi\",[25,135,85,37]],[\"etiket\",[125,131,23,37]]],\"free\":[0,0,400,173]}"
+ },
+ "boyut: 640x360: the window size took effect": {
+  "pass": true,
+  "note": "[640,360]"
+ },
+ "boyut: 640x360: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[349,94,269,202]],[\"quill\",[365,6,83,108]],[\"tepsi\",[20,232,146,63]],[\"etiket\",[191,224,40,64]]],\"free\":[0,0,640,296]}"
+ },
+ "boyut: 800x450: the window size took effect": {
+  "pass": true,
+  "note": "[800,450]"
+ },
+ "boyut: 800x450: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[435,112,320,240]],[\"quill\",[454,4,99,132]],[\"tepsi\",[42,276,174,75]],[\"etiket\",[246,267,48,77]]],\"free\":[0,0,800,353]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[1050,291,827,620]],[\"quill\",[1099,11,255,339]],[\"tepsi\",[35,714,450,193]],[\"etiket\",[563,690,123,198]]],\"free\":[0,0,1920,912]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: wall, Quill, tray and tag inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"k\":[[\"duvar\",[700,194,551,413]],[\"quill\",[733,13,170,222]],[\"tepsi\",[23,477,300,129]],[\"etiket\",[375,460,82,132]]],\"free\":[0,0,1280,608]}"
+ },
+ "boyut: a round still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+  "pass": true,
+  "note": "[null,1,1000500000]"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0]"
+ },
+ "temizlik: after six five-letter rounds: no plane left in the air, the stage does not grow (125 nodes), few particles (37)": {
+  "pass": true,
+  "note": "{\"parcacik\":37,\"n\":6,\"kamN\":125,\"ucak\":0}"
+ },
+ "temizlik: landed letters stay in their cubbies (session record), at most 3 per cubby": {
+  "pass": true,
+  "note": "9"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":448,\"ort\":25.33,\"fps\":39.5,\"p95\":40.2,\"enKotu\":137.8}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}
