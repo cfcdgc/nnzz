@@ -1,0 +1,82 @@
+{
+  "measuredAt": "2026-12-04T09:23:22.619Z",
+  "source": "publish",
+  "unit": "x base bet (payout / 100)",
+  "studioVolatility": "weighted std of the base table",
+  "targetBaseStd": 7.5,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "rows": 371326,
+      "meanX": 0.9669,
+      "rtpPct": 96.69,
+      "stdX": 6.114,
+      "stdPerCost": 6.114,
+      "hitRate": 0.6237,
+      "p99X": 8.5,
+      "p999X": 33,
+      "maxX": 5000
+    },
+    "latenotice": {
+      "cost": 2,
+      "rows": 371439,
+      "meanX": 1.9338,
+      "rtpPct": 96.69,
+      "stdX": 19.616,
+      "stdPerCost": 9.808,
+      "hitRate": 0.6207,
+      "p99X": 27.6,
+      "p999X": 198.25,
+      "maxX": 5000
+    },
+    "finalnotice": {
+      "cost": 75,
+      "rows": 156071,
+      "meanX": 72.5175,
+      "rtpPct": 96.69,
+      "stdX": 114.635,
+      "stdPerCost": 1.528,
+      "hitRate": 1,
+      "p99X": 486,
+      "p999X": 1331.5,
+      "maxX": 5000
+    },
+    "townight": {
+      "cost": 100,
+      "rows": 63192,
+      "meanX": 96.69,
+      "rtpPct": 96.69,
+      "stdX": 120.044,
+      "stdPerCost": 1.2,
+      "hitRate": 1,
+      "p99X": 571.35,
+      "p999X": 1328.2,
+      "maxX": 5000
+    },
+    "impound": {
+      "cost": 300,
+      "rows": 59218,
+      "meanX": 290.07,
+      "rtpPct": 96.69,
+      "stdX": 531.463,
+      "stdPerCost": 1.772,
+      "hitRate": 1,
+      "p99X": 2912.5,
+      "p999X": 5000,
+      "maxX": 5000
+    },
+    "mysterylot": {
+      "cost": 260,
+      "rows": 90413,
+      "meanX": 251.3942,
+      "rtpPct": 96.6901,
+      "stdX": 532.517,
+      "stdPerCost": 2.048,
+      "hitRate": 1,
+      "p99X": 2864.3,
+      "p999X": 5000,
+      "maxX": 5000
+    }
+  },
+  "baseStdWithinTarget": true
+}

@@ -1,0 +1,546 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "buns",
+  "tarih": "2026-12-04T12:05:47.303Z",
+  "sure": 359,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "kurallar",
+   "tur",
+   "bonus",
+   "skip",
+   "slam",
+   "turbo",
+   "otomatik",
+   "alim",
+   "ante",
+   "replay",
+   "social",
+   "buyuk",
+   "maks",
+   "boyut",
+   "marka",
+   "haciz",
+   "mystery",
+   "repo",
+   "notice",
+   "popout",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 127,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "b7886577562f46c9a1abdb50967f884e4f8c0c4fbea2f7b9deb5d01a6d38f442"
+ },
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"buns\",\"buns\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
+  "pass": true,
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: test ids found by the engine": {
+  "pass": true,
+  "note": "{\"kayip\":3,\"kazanc\":8,\"kurus\":28,\"buyuk\":1094,\"bonus\":10000001,\"bonusBuyuk\":10000002,\"uzun\":10000003,\"maks\":230,\"carpan\":9,\"haciz\":1,\"mystery\":1,\"repo\":30000001,\"notice\":1}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - land: BONUS and H1 move alike (0.975 > 0.85) |   - land: BONUS and H2 move alike (0.975 > 0.85) |   - land: BONUS and H3 move alike (0.975 > 0.85) |   - land: BONUS and H4 move alike (0.975 > 0.85)"
+ },
+ "kurulum: every engine symbol has a definition": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+  "pass": true,
+  "note": "[\"oyun\",\"buns\",\"ui/\"]"
+ },
+ "acilis: balance and bet come from the RGS": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":100.44817927170868,\"y\":0,\"w\":1079.1036414565826,\"h\":601.9375,\"olcek\":0.8430497198879552,\"hucre\":77.56057422969188},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
+ },
+ "acilis: the board is large: it takes at least 30 % of the window": {
+  "pass": true,
+  "note": "70.5 %"
+ },
+ "acilis: a full board of symbol actors (6 x 5)": {
+  "pass": true,
+  "note": "30"
+ },
+ "acilis: idle life: every symbol loops its idle clip, the mascot is in its idle state": {
+  "pass": true,
+  "note": "[30,31,\"idle\"]"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,46]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (19 img, 0 background pictures)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the pay table shows amounts for the bet (40 cells)": {
+  "pass": true,
+  "note": "[\"$1.75\",\"$1.25\",\"$0.90\",\"$0.65\",\"$1.40\",\"$1.00\"]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: losing spin: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: losing spin: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
+ },
+ "tur: winning spin: hooks in order, the round total reaches the shell": {
+  "pass": true,
+  "note": "[[\"spinStart\",\"win\",\"spinEnd\",\"final\"],160,160]"
+ },
+ "tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,999600000,\"$1.60\"]"
+ },
+ "tur: the board shows the book's board": {
+  "pass": true,
+  "note": "[[\"L1\",\"L5\",\"L5\",\"L1\",\"H3\"],[\"H3\",\"L4\",\"L5\",\"L1\",\"L1\"],[\"L4\",\"L1\",\"L4\",\"L1\",\"H1\"],[\"L4\",\"H1\",\"L3\",\"L5\",\"H2\"],[\"H4\",\"L2\",\"L2\",\"L3\",\"H4\"],[\"L5\",\"L5\",\"L1\",\"H4\",\"L1\"]]"
+ },
+ "tur: LATE FEE stamps: one stamp per wild of the book stands on the board, with its multiplier": {
+  "pass": true,
+  "note": "[true,[[\"H2\",\"L4\",\"L5\",\"L1\",\"H4\"],[\"L3\",\"L5\",\"L3\",\"L4\",\"L4\"],[\"L5\",\"L2\",\"WILD\",\"L2\",\"L1\"],[\"H1\",\"L2\",\"H1\",\"L3\",\"L2\"],[\"H1\",\"H5\",\"H1\",\"L4\",\"H2\"],[\"H3\",\"L4\",\"L2\",\"H5\",\"L4\"]]]"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.065)": {
+  "pass": true,
+  "note": "$0.065"
+ },
+ "tur: sub-cent balance shown in 2 decimals, cut ($999.96, RGS 999.965)": {
+  "pass": true,
+  "note": "[\"$999.96\",\"$0.10\",true]"
+ },
+ "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
+  "pass": true,
+  "note": "bonusintro"
+ },
+ "bonus: bonus card: name and spins from the game": {
+  "pass": true,
+  "note": "[\"Tow Night\",\"10\"]"
+ },
+ "bonus: bonus runs in the bonus look (stage flag set after the transition)": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: bar is in bonus mode during the free spins": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final": {
+  "pass": true,
+  "note": "[1,10,1,\"final\"]"
+ },
+ "bonus: bonus total card got the bonus win; the round total is the book's": {
+  "pass": true,
+  "note": "[1580,false,1680]"
+ },
+ "bonus: two transitions (in and out); the stage is back in the base look": {
+  "pass": true,
+  "note": "[2,false,null]"
+ },
+ "bonus: bonus total: the game own scene (ui-core 0.3.3 sayimSahnesi) for this bonus, its way out brought the base back": {
+  "pass": true,
+  "note": "[1,1,false]"
+ },
+ "bonus: balance after the bonus = RGS": {
+  "pass": true,
+  "note": "1015800000"
+ },
+ "bonus: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: retrigger: the shell is told the added spins": {
+  "pass": true,
+  "note": "[true,3]"
+ },
+ "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
+  "pass": true,
+  "note": "{\"r\":true,\"ms\":183,\"fsSpin\":2}"
+ },
+ "skip: skip: the total card shows the FULL bonus win": {
+  "pass": true,
+  "note": "[true,7025,\"$70.25\"]"
+ },
+ "skip: skip: the board shows the bonus's last board": {
+  "pass": true,
+  "note": "[[\"L4\",\"L2\",\"BONUS\",\"L5\",\"H2\"],[\"L3\",\"L3\",\"L2\",\"L1\",\"L1\"],[\"L3\",\"L5\",\"L2\",\"L2\",\"L3\"],[\"L2\",\"H4\",\"H1\",\"L3\",\"H4\"],[\"H3\",\"H3\",\"H1\",\"L5\",\"H1\"],[\"H1\",\"L5\",\"L2\",\"H2\",\"L5\"]]"
+ },
+ "skip: skip: the payout is not reduced": {
+  "pass": true,
+  "note": "1069250000"
+ },
+ "skip: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: the spin ends at once (the stage is told once)": {
+  "pass": true,
+  "note": "{\"tam\":1971,\"kisa\":335,\"slam\":1}"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: turbo: the stage is told the speed and the spin is shorter": {
+  "pass": true,
+  "note": "{\"normal\":1892,\"hizli\":400,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three spins, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "alim: feature menu: the game's cards (names as in the math) with prices = bet x cost": {
+  "pass": true,
+  "note": "[true,[\"latenotice:toggle\",\"finalnotice:toggle\",\"townight:buy\",\"impound:buy\",\"mysterylot:toggle\"],[\"Late Notice\",\"Final Notice\",\"Tow Night\",\"Impound\",\"Mystery Lot\"],[\"$2.00\",\"$75.00\",\"$100.00\",\"$300.00\",\"$260.00\"]]"
+ },
+ "alim: confirmation before anything is bought": {
+  "pass": true,
+  "note": "[true,\"$100.00\",0]"
+ },
+ "alim: bought bonus: one play in mode \"townight\" at the base bet, played on the stage": {
+  "pass": true,
+  "note": "[[\"townight:1000000\"],[\"townight\"],true]"
+ },
+ "alim: bought bonus: balance = 1000 - 100 + payout": {
+  "pass": true,
+  "note": "1217050000"
+ },
+ "alim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "ante: Late Notice switched on: it stays on and nothing is played yet": {
+  "pass": true,
+  "note": "[\"latenotice\",0]"
+ },
+ "ante: every spin is played in mode \"latenotice\" without asking again": {
+  "pass": true,
+  "note": "[\"latenotice\",\"latenotice\"]"
+ },
+ "ante: one tap switches it off; the next spin is a base spin": {
+  "pass": true,
+  "note": "[null,\"base\"]"
+ },
+ "ante: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays; six rows": {
+  "pass": true,
+  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+ },
+ "replay: replay: the recorded round is played on the stage, no wallet call": {
+  "pass": true,
+  "note": "[[160],0,0,[[\"L1\",\"L5\",\"L5\",\"L1\",\"H3\"],[\"H3\",\"L4\",\"L5\",\"L1\",\"L1\"],[\"L4\",\"L1\",\"L4\",\"L1\",\"H1\"],[\"L4\",\"H1\",\"L3\",\"L5\",\"H2\"],[\"H4\",\"L2\",\"L2\",\"L3\",\"H4\"],[\"L5\",\"L5\",\"L1\",\"H4\",\"L1\"]]]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 10 symbols, 40 rows and amounts, every picture loaded": {
+  "pass": true,
+  "note": "{\"normal\":[\"how:0/0/0\",\"pay:10/10/40\",\"feat:9/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:10/10/40\",\"feat:9/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+ },
+ "social: social mode: the game's social names are used and the shell finds no restricted word in ANY game text (ui-core 0.2.6)": {
+  "pass": true,
+  "note": "[[\"Late Notice\",\"Final Notice\",\"Tow Night\",\"Impound\",\"Mystery Lot\"],[]]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":471,\"sozluk\":186,\"oyun\":67},\"not\":[]}"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "buyuk: big win: the shell's card opens for a 38.1x round": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
+  "pass": true,
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"damga\":1,\"haciz\":0,\"kanca\":0,\"etiket\":0,\"tease\":0,\"fx\":3}"
+ },
+ "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
+  "pass": true,
+  "note": "[false,1037100000,\"$38.10\"]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
+  "pass": true,
+  "note": "[true,true,500000,104700000000]"
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"port\",\"hucre\":46,\"kutu\":[3,115,384,549],\"free\":[0,0,390,664]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":23,\"kutu\":[39,0,323,180],\"free\":[0,0,400,180]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":116,\"kutu\":[151,0,1619,903],\"free\":[0,0,1920,903]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":78,\"kutu\":[100,0,1079,602],\"free\":[0,0,1280,602]}"
+ },
+ "boyut: a spin still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "marka: second brand: not installed (a real game has one brand)": {
+  "pass": true,
+  "note": ""
+ },
+ "haciz: the bonus starts in the stage bonus look": {
+  "pass": true,
+  "note": ""
+ },
+ "haciz: first tow: the hyena seizes (lever + hooks) during the bonus": {
+  "pass": true,
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":5,\"trigger\":1,\"fsTrigger\":1,\"fsSpin\":4,\"win\":2,\"seize\":3,\"seized\":1},\"kutlama\":0,\"gecis\":1,\"damga\":1,\"haciz\":1,\"kanca\":3,\"etiket\":4,\"tease\":0,\"fx\":6,\"giris\":1,\"girisSon\":1}"
+ },
+ "haciz: every seized event of the book played as a tow scene; every SEIZED tag flew to the rail counter": {
+  "pass": true,
+  "note": "[2,true]"
+ },
+ "haciz: the round pays the book; the rate badge reached the last rate of the book before the end": {
+  "pass": true,
+  "note": "[2700,2700]"
+ },
+ "haciz: the towed symbols were towed in the engine order (L1, L2), last rate x9": {
+  "pass": true,
+  "note": ""
+ },
+ "haciz: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "mystery: Mystery Lot switched on, nothing played yet": {
+  "pass": true,
+  "note": "[\"mysterylot\",0]"
+ },
+ "mystery: the purchase spin ends in the shell's bonus card (Tow Night, 10 spins)": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: the beacons were counted on the board, one count per beacon, and the reels after the 2nd visible beacon slowed down": {
+  "pass": true,
+  "note": "[3,true]"
+ },
+ "mystery: bonus card: the outcome by name": {
+  "pass": true,
+  "note": "[\"Tow Night\",\"10\"]"
+ },
+ "mystery: one play in mode \"mysterylot\" at the base bet; no extra Mystery card (hooks.mystery is not used); paid as the book": {
+  "pass": true,
+  "note": "[[\"mysterylot:1000000\"],false,5100,791000000]"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "repo: Repo King: the stage enters the hidden bonus (kind repo)": {
+  "pass": true,
+  "note": ""
+ },
+ "repo: Repo King: name and spins on the card, the round pays the book (floor included)": {
+  "pass": true,
+  "note": "[\"Repo King\",115470,2153700000]"
+ },
+ "repo: Repo King: the floor top-up reached the stage when the book has one": {
+  "pass": true,
+  "note": "{\"reveal\":11,\"trigger\":1,\"fsTrigger\":1,\"fsSpin\":10,\"win\":8,\"seize\":3,\"seized\":1,\"fsEnd\":1,\"finalWin\":1}"
+ },
+ "repo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "notice: Final Notice: one play in mode \"finalnotice\"; the notice event played; the stamps of the book stand on the board; paid as the book": {
+  "pass": true,
+  "note": "[[\"finalnotice\"],1,true,2880]"
+ },
+ "notice: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "popout: feature menu 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: confirmation 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: settings 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: game rules 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: feature menu 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: confirmation 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: settings 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: game rules 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: feature menu 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+ },
+ "popout: confirmation 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+ },
+ "popout: settings 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+ },
+ "popout: game rules 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px": {
+  "pass": true,
+  "note": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9.2,\"kotu\":[]}"
+ },
+ "popout: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+  "pass": true,
+  "note": "[null,1,1000600000]"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0]"
+ },
+ "temizlik: after six rounds: no particle left, no effect handle left over the base scene, awake actors bounded": {
+  "pass": true,
+  "note": "{\"parcacik\":0,\"etkin\":9,\"uyanik\":31}"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":529,\"ort\":27.35,\"fps\":36.6,\"p95\":41.9,\"enKotu\":184.4}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

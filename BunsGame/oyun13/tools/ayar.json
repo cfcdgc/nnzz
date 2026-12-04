@@ -1,0 +1,13 @@
+{
+  "ad": "Hyena Overdue",
+  "slug": "hyena-overdue",
+  "surum": "1.0.0",
+  "marka": "buns",
+  "port": 8930,
+  "pakete": [
+    "assets/art/sym",
+    "assets/art/bonus",
+    "assets/art/giris",
+    "assets/art/fx"
+  ]
+}

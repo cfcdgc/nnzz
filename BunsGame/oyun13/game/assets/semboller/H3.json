@@ -1,0 +1,403 @@
+{
+ "name": "H3",
+ "size": [
+  256,
+  256
+ ],
+ "base": [
+  0,
+  118.0
+ ],
+ "fill": 1,
+ "fade": 0.12,
+ "meta": {
+  "tex": "chandelier"
+ },
+ "parts": [
+  {
+   "name": "body",
+   "x": 0,
+   "y": 118.0,
+   "size": [
+    209.4,
+    236.0
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "z": 2,
+   "tex": "chandelier",
+   "ph": {
+    "shape": "round",
+    "r": 40,
+    "color": "#5FE3F0",
+    "stroke": "#1a0f24",
+    "sw": 6,
+    "box": [
+     0.1,
+     0.1,
+     0.8,
+     0.8
+    ]
+   }
+  },
+  {
+   "name": "shimmer",
+   "type": "shimmer",
+   "parent": "body",
+   "over": "body",
+   "x": 0,
+   "y": -118.0,
+   "rot": 22,
+   "size": [
+    44,
+    300
+   ],
+   "z": 3
+  },
+  {
+   "name": "spark",
+   "parent": "body",
+   "x": 50,
+   "y": -183.0,
+   "size": [
+    46,
+    46
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  },
+  {
+   "name": "spark2",
+   "parent": "body",
+   "x": -56,
+   "y": -118.0,
+   "size": [
+    34,
+    34
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  },
+  {
+   "name": "spark3",
+   "parent": "body",
+   "x": 0,
+   "y": -59.0,
+   "size": [
+    40,
+    40
+   ],
+   "z": 4,
+   "tex": "sparkle",
+   "aux": true,
+   "hide": true,
+   "ph": {
+    "shape": "star",
+    "color": "#fff6c8",
+    "alpha": 0.8
+   },
+   "blend": "add"
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.38,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.38,
+      "amount": 0.16,
+      "stretch": 0.06,
+      "rebound": 0.48
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 3.6,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       1.01
+      ],
+      [
+       3.6,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.8,
+       0.996
+      ],
+      [
+       3.6,
+       1
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "shimmerSweep",
+     {
+      "at": 1.4,
+      "dur": 0.8,
+      "peak": 0.4
+     }
+    ]
+   ]
+  },
+  "anticipate": {
+   "dur": 0.6,
+   "loop": true,
+   "tracks": {
+    "body": {
+     "sy": [
+      [
+       0,
+       1.02
+      ],
+      [
+       0.15,
+       1.06
+      ],
+      [
+       0.3,
+       1.03
+      ],
+      [
+       0.45,
+       1.055
+      ],
+      [
+       0.6,
+       1.02
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       0.99
+      ],
+      [
+       0.15,
+       0.97
+      ],
+      [
+       0.3,
+       0.985
+      ],
+      [
+       0.45,
+       0.972
+      ],
+      [
+       0.6,
+       0.99
+      ]
+     ]
+    }
+   }
+  },
+  "win": {
+   "dur": 1.16,
+   "tracks": {
+    "body": {
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       6,
+       "inOut"
+      ],
+      [
+       0.46,
+       -24,
+       "out"
+      ],
+      [
+       0.92,
+       0,
+       "inOut"
+      ],
+      [
+       1.02,
+       2
+      ],
+      [
+       1.16,
+       0
+      ]
+     ],
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.9,
+       "inOut"
+      ],
+      [
+       0.46,
+       1.06,
+       "out"
+      ],
+      [
+       0.92,
+       0.97,
+       "inOut"
+      ],
+      [
+       1.02,
+       1.01
+      ],
+      [
+       1.16,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       1.06,
+       "inOut"
+      ],
+      [
+       0.46,
+       0.96,
+       "out"
+      ],
+      [
+       0.92,
+       1.02,
+       "inOut"
+      ],
+      [
+       1.02,
+       0.995
+      ],
+      [
+       1.16,
+       1
+      ]
+     ],
+     "tint": [
+      [
+       0,
+       "#ffffff"
+      ],
+      [
+       0.46,
+       "#ffffff"
+      ],
+      [
+       0.52,
+       "#e8ffff"
+      ],
+      [
+       0.8,
+       "#ffffff"
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "glint",
+     {
+      "part": "spark",
+      "at": 0.46,
+      "dur": 0.34,
+      "scale": 1.1,
+      "spin": 60
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark2",
+      "at": 0.58,
+      "dur": 0.32,
+      "scale": 1.0,
+      "spin": -50
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "spark3",
+      "at": 0.7,
+      "dur": 0.32,
+      "scale": 1.2,
+      "spin": 40
+     }
+    ]
+   ]
+  },
+  "dim": {
+   "dur": 0.18,
+   "build": [
+    [
+     "dim",
+     {
+      "dur": 0.18,
+      "tint": "#a6a6ae",
+      "scale": 0.97
+     }
+    ]
+   ]
+  },
+  "pop": {
+   "dur": 0.32,
+   "build": [
+    [
+     "pop",
+     {
+      "dur": 0.32,
+      "swell": 1.2
+     }
+    ]
+   ]
+  }
+ }
+}

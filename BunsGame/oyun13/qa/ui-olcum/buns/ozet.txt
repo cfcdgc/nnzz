@@ -1,0 +1,15 @@
+ui-olcum  gorunum=buns  2026-12-04T11:12:21.497Z
+820 checks at 10 sizes: 0 failed, 0 distinct problems
+
+
+smallest text and control per size (state where it was found):
+305x560    port        text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 96.8% W, plate 7.9% H, spin 11.8% H, zone 25.4% H, label/value 10.4/9.8 px
+320x568    port        text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 96.8% W, plate 8.1% H, spin 12.7% H, zone 25.5% H, label/value 10.9/10.6 px
+360x640    port        text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 96.8% W, plate 8.1% H, spin 15% H, zone 25% H, label/value 12.2/12.5 px
+375x667    port        text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 96.8% W, plate 8.1% H, spin 15.7% H, zone 25.7% H, label/value 12.8/13.4 px
+390x844    port        text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 96.8% W, plate 6.7% H, spin 13.2% H, zone 21.3% H, label/value 13.3/14 px
+400x225    mini        text 9 px (gc/bar bar-balance-label); control 18 px (gc/alim buy-bet-minus); bar width 98% W, plate 16.9% H, spin 18.7% H, zone 20% H, label/value 9/9 px
+480x270    mini        text 9 px (gc/bar bar-balance-label); control 18 px (gc/alim buy-item-action#ante); bar width 98.3% W, plate 15% H, spin 16.5% H, zone 17.6% H, label/value 9/9.3 px
+800x450    land-short  text 9 px (gc/bonus bar-fs-label); control 44 px (gc/bar bar-menu); bar width 98.8% W, plate 11.1% H, spin 15.6% H, zone 16.3% H, label/value 9.2/13.1 px
+1280x720   land        text 9 px (gc-jur/bar jur-rtp); control 44 px (gc/giris intro-continue); bar width 65.5% W, plate 11.1% H, spin 15.6% H, zone 16.4% H, label/value 14.8/14.5 px
+1920x1080  land        text 9 px (gc-jur/bar jur-rtp); control 50.5 px (gc/giris intro-continue); bar width 65.5% W, plate 11.1% H, spin 15.6% H, zone 16.4% H, label/value 22.1/21.8 px

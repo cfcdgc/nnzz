@@ -1,0 +1,305 @@
+{
+  "checkedAt": "2026-12-04T09:23:23.739Z",
+  "fullVerification": true,
+  "engineSha256": "b7886577562f46c9a1abdb50967f884e4f8c0c4fbea2f7b9deb5d01a6d38f442",
+  "rtpBand": [
+    96.685,
+    96.695
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 371326,
+      "engineSamples": 1913,
+      "rtp": 96.689997,
+      "hitPct": 62.365012,
+      "sdX": 6.114,
+      "maxWin": 5000,
+      "maxWinOneIn": 6297373,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.921912,
+          "want": 99.921913
+        },
+        {
+          "ad": "tow",
+          "pct": 0.075496,
+          "want": 0.075497
+        },
+        {
+          "ad": "impound",
+          "pct": 0.002368,
+          "want": 0.002369
+        },
+        {
+          "ad": "repo",
+          "pct": 0.000222,
+          "want": 0.000222
+        }
+      ],
+      "bonuses": {
+        "tow": {
+          "meanWinX": 97.2632,
+          "oneIn": 1324.56,
+          "minRoundX": 0
+        },
+        "impound": {
+          "meanWinX": 302.8147,
+          "oneIn": 42220.47,
+          "minRoundX": 4.45
+        },
+        "repo": {
+          "meanWinX": 1255.6945,
+          "oneIn": 450352.05,
+          "minRoundX": 450
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 3,
+        "tow": 10000001,
+        "maxWin": 10199991,
+        "impound": 20000001,
+        "repo": 30000001,
+        "floor": 30000002
+      },
+      "errors": []
+    },
+    "latenotice": {
+      "passed": true,
+      "books": 371439,
+      "engineSamples": 1888,
+      "rtp": 96.689988,
+      "hitPct": 62.065017,
+      "sdX": 19.616,
+      "maxWin": 5000,
+      "maxWinOneIn": 693520,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 98.930619,
+          "want": 98.93062
+        },
+        {
+          "ad": "tow",
+          "pct": 1.042423,
+          "want": 1.042423
+        },
+        {
+          "ad": "impound",
+          "pct": 0.024965,
+          "want": 0.024965
+        },
+        {
+          "ad": "repo",
+          "pct": 0.001991,
+          "want": 0.001992
+        }
+      ],
+      "bonuses": {
+        "tow": {
+          "meanWinX": 94.4011,
+          "oneIn": 95.93,
+          "minRoundX": 1
+        },
+        "impound": {
+          "meanWinX": 291.4231,
+          "oneIn": 4005.6,
+          "minRoundX": 1.5
+        },
+        "repo": {
+          "meanWinX": 1262.0818,
+          "oneIn": 50203.86,
+          "minRoundX": 450
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 3,
+        "tow": 10000001,
+        "maxWin": 10008708,
+        "impound": 20000001,
+        "repo": 30000001,
+        "floor": 30000012
+      },
+      "errors": []
+    },
+    "finalnotice": {
+      "passed": true,
+      "books": 156071,
+      "engineSamples": 503,
+      "rtp": 96.68997,
+      "hitPct": 100,
+      "sdX": 114.635,
+      "maxWin": 5000,
+      "maxWinOneIn": 28897,
+      "layers": [
+        {
+          "ad": "notice",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "floor": 4,
+        "maxWin": 42228
+      },
+      "errors": []
+    },
+    "townight": {
+      "passed": true,
+      "books": 63192,
+      "engineSamples": 175,
+      "rtp": 96.689996,
+      "hitPct": 99.998345,
+      "sdX": 120.044,
+      "maxWin": 5000,
+      "maxWinOneIn": 84766,
+      "layers": [
+        {
+          "ad": "tow",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "tow": {
+          "meanWinX": 96.1113,
+          "oneIn": 1,
+          "minRoundX": 0
+        }
+      },
+      "examples": {
+        "tow": 1,
+        "maxWin": 38915,
+        "loss": 49221
+      },
+      "errors": []
+    },
+    "impound": {
+      "passed": true,
+      "books": 59218,
+      "engineSamples": 2233,
+      "rtp": 96.690007,
+      "hitPct": 100,
+      "sdX": 531.463,
+      "maxWin": 5000,
+      "maxWinOneIn": 263,
+      "layers": [
+        {
+          "ad": "impound",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "impound": {
+          "meanWinX": 289.5538,
+          "oneIn": 1,
+          "minRoundX": 0.5
+        }
+      },
+      "examples": {
+        "impound": 1,
+        "maxWin": 230
+      },
+      "errors": []
+    },
+    "mysterylot": {
+      "passed": true,
+      "books": 90413,
+      "engineSamples": 1821,
+      "mysteryFirstTwo": {
+        "books": 90413,
+        "withTwoOnReels12": 90413,
+        "bonusCountByResult": {
+          "tow": {
+            "3": 40804
+          },
+          "impound": {
+            "4": 29609
+          },
+          "repo": {
+            "5": 20000
+          }
+        }
+      },
+      "rtp": 96.69006,
+      "hitPct": 100,
+      "sdX": 532.517,
+      "maxWin": 5000,
+      "maxWinOneIn": 299,
+      "layers": [
+        {
+          "ad": "tow",
+          "pct": 59.999992,
+          "want": 60
+        },
+        {
+          "ad": "impound",
+          "pct": 31.999998,
+          "want": 32
+        },
+        {
+          "ad": "repo",
+          "pct": 8.000008,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "tow": {
+          "meanWinX": 94.6932,
+          "oneIn": 1.66,
+          "minRoundX": 1
+        },
+        "impound": {
+          "meanWinX": 291.1974,
+          "oneIn": 3.12,
+          "minRoundX": 4.8
+        },
+        "repo": {
+          "meanWinX": 1261.2177,
+          "oneIn": 12.49,
+          "minRoundX": 450
+        }
+      },
+      "mystery": {
+        "tow": {
+          "minX": 1,
+          "q10X": 26.2,
+          "medianX": 64.15,
+          "belowPricePct": 94.731
+        },
+        "impound": {
+          "minX": 4.8,
+          "q10X": 44,
+          "medianX": 128.5,
+          "belowPricePct": 73.469
+        },
+        "repo": {
+          "minX": 450,
+          "q10X": 450,
+          "medianX": 900.85,
+          "belowPricePct": 0
+        }
+      },
+      "examples": {
+        "tow": 1,
+        "maxWin": 87401,
+        "impound": 10000001,
+        "repo": 20000001,
+        "floor": 20000002
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "signatureStamp": {
+    "baseBooks": 371326,
+    "withStamp": 43036
+  },
+  "passed": true
+}

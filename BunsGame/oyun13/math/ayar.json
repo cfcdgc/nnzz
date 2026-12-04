@@ -1,0 +1,26 @@
+{
+  "oyun": "bunsgame_game13_hyena_overdue",
+  "studyo": "BunsGame",
+  "hedefRtp": 96.69,
+  "bant": [96.685, 96.695],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "tabanStdSiniri": 7.5,
+  "plan": {
+    "base":        { "dogal": { "sims": 300000, "search": 3000000, "keep": 30 }, "tow": { "sims": 30000, "search": 300000, "keep": 400 }, "impound": { "sims": 15000, "search": 150000, "keep": 1500 }, "repo": { "sims": 15000 } },
+    "latenotice":  { "dogal": { "sims": 300000, "search": 3000000, "keep": 30 }, "tow": { "sims": 30000, "search": 300000, "keep": 400 }, "impound": { "sims": 15000, "search": 150000, "keep": 1500 }, "repo": { "sims": 15000 } },
+    "finalnotice": { "notice": { "sims": 150000, "search": 3000000, "keep": 1000 } },
+    "townight":    { "tow": { "sims": 60000, "search": 1500000, "keep": 1000 } },
+    "impound":     { "impound": { "sims": 50000, "search": 500000, "keep": 2000 } },
+    "mysterylot":  { "tow": { "sims": 40000, "search": 400000, "keep": 1000 }, "impound": { "sims": 25000, "search": 250000, "keep": 2000 }, "repo": { "sims": 20000 } }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "latenotice": 6000 },
+  "paketSiniriMB": 300,
+  "tiltSiniri": 0.1,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 3,
+  "imzaOlayEnAz": 0.08,
+  "tekSpinTabani": 0.2,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000 }
+}
