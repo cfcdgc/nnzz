@@ -1,0 +1,101 @@
+{
+ "oyun": "BansheeKeening",
+ "tarih": "2026-12-04T14:34:17.446Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "banshee",
+   "capa": {
+    "dress": null,
+    "head": "dress",
+    "sleeveL": "shawl",
+    "sleeveR": "shawl",
+    "armL": "sleeveL",
+    "armR": "sleeveR",
+    "shawl": "dress",
+    "hair": "head"
+   },
+   "gomulu": {
+    "sleeveL": 0.584,
+    "sleeveR": 0.526,
+    "armL": 0.252,
+    "armR": 0.303,
+    "hair": 0.4
+   },
+   "cerceve": [
+    562,
+    584
+   ],
+   "olcek": 0.811,
+   "ms": 14914,
+   "anSayisi": 93,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 3,
+   "bulgular": [
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "bonus",
+     "an": 0.433,
+     "eklem": "sleeveR>armR",
+     "deger": 72.7,
+     "anSayisi": 18,
+     "klipler": [
+      "scream",
+      "react_big",
+      "bonus",
+      "expand"
+     ]
+    },
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-govde-ustunde",
+     "klip": "bonus",
+     "an": 0.433,
+     "eklem": "shawl>sleeveR",
+     "parca": "sleeveR",
+     "deger": 0.345,
+     "anSayisi": 16,
+     "klipler": [
+      "scream",
+      "react_big",
+      "bonus",
+      "expand"
+     ],
+     "arka": 0,
+     "ust": 57
+    },
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-govde-ustunde",
+     "klip": "scream",
+     "an": 0.4,
+     "eklem": "shawl>sleeveL",
+     "parca": "sleeveL",
+     "deger": 0.304,
+     "anSayisi": 2,
+     "klipler": [
+      "scream",
+      "react_big"
+     ],
+     "arka": 0,
+     "ust": 49
+    }
+   ]
+  }
+ ]
+}

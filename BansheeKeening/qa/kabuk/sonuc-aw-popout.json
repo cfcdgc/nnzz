@@ -1,0 +1,683 @@
+{
+ "tarih": "2026-12-04T14:23:06.437Z",
+ "gorunum": "aw",
+ "gruplar": [
+  "popout"
+ ],
+ "gecen": 112,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "grup": "popout",
+   "ad": "feature menu 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 320x180: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[58,141]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":10,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 400x225: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[71,161]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":10,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 480x270: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[86,224]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":11.3,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 560x315: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[99,246]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":12.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 640x360: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[112,260]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":12.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 800x450: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[554,360]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":14.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 1024x576: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[680,441]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":10.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":15.7,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"4\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 225x400: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[181,359]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"2\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":11,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"2\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 270x480: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[218,369]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":11,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"1\",\"dugme\":8,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "feature menu 360x640: a mouse click on the second-row BUY opens the confirmation",
+   "pass": true,
+   "not": "[281,478]"
+  },
+  {
+   "grup": "popout",
+   "ad": "confirmation 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "settings 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "game rules 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "autoplay 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bet picker 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":14,\"minFs\":14.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9.7,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11.3,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":12,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":13.1,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":13.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus intro card 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":12.6,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11.3,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":13,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":13,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":14.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":16.1,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "bonus total card 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":14.4,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "Mystery card (old games) 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 1024x576: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":11.5,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 270x480: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "replay card 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "popout",
+   "ad": "no page error",
+   "pass": true,
+   "not": "0 errors"
+  }
+ ]
+}

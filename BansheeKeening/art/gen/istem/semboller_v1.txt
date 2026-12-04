@@ -1,0 +1,23 @@
+A clean game-asset sprite sheet of 12 slot machine symbols for the slot game "Banshee Keening" (a banshee screams over the stained-glass arch window of a ruined chapel on an Irish sea cliff; the symbols glow inside the dark night glass), on a fully TRANSPARENT background. The attached image is only a style reference cropped from the game board: match its painting style, glow, colours and letter design exactly, but paint every symbol fresh, complete and bigger, without the lead lines and the dark glass behind them.
+
+LAYOUT: a strict invisible grid of 4 columns x 3 rows of equal square cells. Exactly one symbol per cell, centred, filling about 86% of its cell, with clear empty transparent space between neighbouring symbols so each one can be cut out on its own. No symbol touches or overlaps another. No grid lines, no tiles, no boxes, no backgrounds, no frames behind the symbols, no ground shadow, no labels or captions.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: fat rounded toy-like forms, big simple shapes, saturated colour, glossy highlights, soft but crisp shading, a soft inner glow as if lit by candlelight through glass, a thin dark outline around each symbol. Not photorealistic. No skulls, no blood, no crosses or church symbols. Each symbol must read instantly at 60 pixels: one single object, one dominant colour, a silhouette different from every other symbol.
+
+ROW 1 (left to right):
+1. "10": a fat chunky "10" made of thick glowing sapphire-blue stained glass held in a dark lead outline, lit from inside.
+2. "J": same letter style, glowing moss green.
+3. "Q": same letter style, glowing violet.
+4. "K": same letter style, glowing ruby red.
+ROW 2:
+5. "A": same letter style, glowing amber gold.
+6. BELL: a fat round bronze funeral hand-bell, warm amber-bronze with bright highlights, a dark turned wooden handle, tilted as if ringing.
+7. HARP: a small chunky Celtic harp of carved moss-green wood with a curled scroll head and bright gold strings, upright.
+8. BROOCH: a big round tarnished-silver cloak brooch whose middle is one huge glowing garnet-red faceted stone filling most of the brooch, with a long silver pin crossing it diagonally; it reads as a RED symbol.
+ROW 3:
+9. LANTERN: a squat black-iron storm lantern with a ring handle on top and a fat, bright glowing sea-green ghost flame filling its glass; it reads as a GREEN-TEAL glowing symbol.
+10. WILD: the banshee's pale blue-white screaming face with glowing white eyes and wild streaming silver hair, inside a round glowing cyan glass medallion, with a dark ribbon across the bottom carrying the word "WILD" in bold pale letters.
+11. BONUS: a broken antique silver hair comb with long curved teeth, gleaming bright silver, on a round deep-teal medallion with silver rays, with a cream ribbon across the bottom carrying the word "BONUS".
+12. ROSE WINDOW: a round carved pale-stone rose window with eight glowing amber stained-glass petals around an EMPTY dark round centre (no number, no letter in it), thick and chunky.
+
+TEXT RULES: the only text anywhere is 10, J, Q, K, A, "WILD" and "BONUS". No other letters, numbers, watermarks or signatures.

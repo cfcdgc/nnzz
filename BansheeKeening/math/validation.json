@@ -1,0 +1,276 @@
+{
+  "checkedAt": "2026-12-04T10:38:33.093Z",
+  "fullVerification": true,
+  "engineSha256": "5a1b7c401504128c89252fcfcf33d55a509b70b084b632f3a865af26968fa27b",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 345022,
+      "engineSamples": 1604,
+      "rtp": 96.22,
+      "hitPct": 44.207985,
+      "stdDevX": 33.22,
+      "maxWin": 25000,
+      "maxWinOneIn": 3273264,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 99.753515,
+          "want": 99.753515
+        },
+        {
+          "ad": "wake",
+          "pct": 0.222252,
+          "want": 0.222253
+        },
+        {
+          "ad": "storm",
+          "pct": 0.014271,
+          "want": 0.014272
+        },
+        {
+          "ad": "lastkeen",
+          "pct": 0.00996,
+          "want": 0.00996
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "meanWinX": 96.2451,
+          "oneIn": 449.93
+        },
+        "storm": {
+          "meanWinX": 285.0498,
+          "oneIn": 7006.85
+        },
+        "lastkeen": {
+          "meanWinX": 1980.0007,
+          "oneIn": 10039.67
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 5,
+        "wake": 10000001,
+        "storm": 20000001,
+        "lastkeen": 30000001,
+        "maxWin": 30000681
+      },
+      "errors": []
+    },
+    "omen": {
+      "passed": true,
+      "books": 345185,
+      "engineSamples": 1584,
+      "rtp": 96.219999,
+      "hitPct": 44.978093,
+      "stdDevX": 61.272,
+      "maxWin": 25000,
+      "maxWinOneIn": 1124874,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 98.313787,
+          "want": 98.313787
+        },
+        {
+          "ad": "wake",
+          "pct": 1.546803,
+          "want": 1.546804
+        },
+        {
+          "ad": "storm",
+          "pct": 0.110111,
+          "want": 0.110111
+        },
+        {
+          "ad": "lastkeen",
+          "pct": 0.029297,
+          "want": 0.029298
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "meanWinX": 95.9162,
+          "oneIn": 64.64
+        },
+        "storm": {
+          "meanWinX": 284.4752,
+          "oneIn": 908.17
+        },
+        "lastkeen": {
+          "meanWinX": 1973.5887,
+          "oneIn": 3413.25
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 3,
+        "wake": 10000001,
+        "maxWin": 10064435,
+        "storm": 20000001,
+        "lastkeen": 30000001
+      },
+      "errors": []
+    },
+    "scream": {
+      "passed": true,
+      "books": 214329,
+      "engineSamples": 638,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "stdDevX": 422.644,
+      "maxWin": 25000,
+      "maxWinOneIn": 27538,
+      "layers": [
+        {
+          "ad": "scream",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 61662
+      },
+      "errors": []
+    },
+    "wake": {
+      "passed": true,
+      "books": 68003,
+      "engineSamples": 138,
+      "rtp": 96.219999,
+      "hitPct": 99.982803,
+      "stdDevX": 191.746,
+      "maxWin": 25000,
+      "maxWinOneIn": 7981405,
+      "layers": [
+        {
+          "ad": "wake",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "meanWinX": 95.7524,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "wake": 1,
+        "loss": 892,
+        "maxWin": 5526038
+      },
+      "errors": []
+    },
+    "storm": {
+      "passed": true,
+      "books": 48568,
+      "engineSamples": 99,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "stdDevX": 382.935,
+      "maxWin": 25000,
+      "maxWinOneIn": 3523247,
+      "layers": [
+        {
+          "ad": "storm",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "storm": {
+          "meanWinX": 288.2477,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "storm": 1,
+        "maxWin": 1093578
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 67547,
+      "mysteryFirstTwo": {
+        "books": 67547,
+        "withTwoOnReels12": 67547,
+        "bonusCountByResult": {
+          "none": {
+            "2": 20000
+          },
+          "wake": {
+            "3": 18628
+          },
+          "storm": {
+            "4": 15554
+          },
+          "lastkeen": {
+            "5": 13365
+          }
+        }
+      },
+      "engineSamples": 714,
+      "rtp": 96.219999,
+      "hitPct": 85.410132,
+      "stdDevX": 881.628,
+      "maxWin": 25000,
+      "maxWinOneIn": 4105,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 25,
+          "want": 25
+        },
+        {
+          "ad": "wake",
+          "pct": 32.999999,
+          "want": 33
+        },
+        {
+          "ad": "storm",
+          "pct": 33.999999,
+          "want": 34
+        },
+        {
+          "ad": "lastkeen",
+          "pct": 7.999999,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "meanWinX": 96.1101,
+          "oneIn": 3.03
+        },
+        "storm": {
+          "meanWinX": 286.7533,
+          "oneIn": 2.94
+        },
+        "lastkeen": {
+          "meanWinX": 1986.9851,
+          "oneIn": 12.5
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 4,
+        "wake": 10000001,
+        "storm": 20000001,
+        "lastkeen": 30000001,
+        "maxWin": 30000131
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}
