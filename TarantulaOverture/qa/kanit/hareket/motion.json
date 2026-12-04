@@ -1,0 +1,11 @@
+{
+ "frames": 40,
+ "seconds": 3.9,
+ "block": 40,
+ "thr": 9,
+ "neverMovedBlocks": 0.29513888888888884,
+ "stillWorstWindow": 0.21354166666666663,
+ "stillMedianWindow": 0.17447916666666669,
+ "pixelsChanged": 0.3151497395833333,
+ "stillWorstWindowOutsideBar": 0.11960784313725491
+}

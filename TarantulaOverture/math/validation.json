@@ -1,0 +1,333 @@
+{
+  "checkedAt": "2026-12-04T10:43:17.429Z",
+  "fullVerification": true,
+  "engineSha256": "feb5efaa43cbeab6d276c852d9e21fbcc450fb2c35b648998299cd9655e54275",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 148784,
+      "engineSamples": 333,
+      "rtp": 96.219999,
+      "hitPct": 39.716991,
+      "stdDevX": 30.084,
+      "maxWin": 25000,
+      "maxWinOneIn": 7093906,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 99.64566,
+          "want": 99.64566
+        },
+        {
+          "ad": "duet",
+          "pct": 0.340359,
+          "want": 0.340359
+        },
+        {
+          "ad": "black",
+          "pct": 0.012672,
+          "want": 0.012673
+        },
+        {
+          "ad": "hidden",
+          "pct": 0.001307,
+          "want": 0.001307
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "meanWinX": 96.7412,
+          "oneIn": 293.8
+        },
+        "black": {
+          "meanWinX": 287.3021,
+          "oneIn": 7890.81
+        },
+        "hidden": {
+          "meanWinX": 2033.6557,
+          "oneIn": 76503.77
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "maxWin": 3281417,
+        "duet": 10000001,
+        "black": 20000001,
+        "hidden": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 148828,
+      "engineSamples": 335,
+      "rtp": 96.219999,
+      "hitPct": 40.45358,
+      "stdDevX": 51.348,
+      "maxWin": 25000,
+      "maxWinOneIn": 1241395,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 97.868653,
+          "want": 97.868654
+        },
+        {
+          "ad": "duet",
+          "pct": 2.050037,
+          "want": 2.050037
+        },
+        {
+          "ad": "black",
+          "pct": 0.0754,
+          "want": 0.075401
+        },
+        {
+          "ad": "hidden",
+          "pct": 0.005908,
+          "want": 0.005908
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "meanWinX": 96.5391,
+          "oneIn": 48.77
+        },
+        "black": {
+          "meanWinX": 287.455,
+          "oneIn": 1326.24
+        },
+        "hidden": {
+          "meanWinX": 2024.3812,
+          "oneIn": 16925.35
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "maxWin": 133846,
+        "duet": 10000001,
+        "black": 20000001,
+        "hidden": 30000001
+      },
+      "errors": []
+    },
+    "bite": {
+      "passed": true,
+      "books": 106623,
+      "engineSamples": 313,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "stdDevX": 348.078,
+      "maxWin": 25000,
+      "maxWinOneIn": 19262,
+      "layers": [
+        {
+          "ad": "bite",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 21256
+      },
+      "errors": []
+    },
+    "aria": {
+      "passed": true,
+      "books": 26769,
+      "engineSamples": 69,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "stdDevX": 188.021,
+      "maxWin": 25000,
+      "maxWinOneIn": 131813,
+      "layers": [
+        {
+          "ad": "aria",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "aria": {
+          "meanWinX": 95.8154,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "aria": 1,
+        "maxWin": 3694,
+        "win": 1031424
+      },
+      "errors": []
+    },
+    "duet": {
+      "passed": true,
+      "books": 26903,
+      "engineSamples": 69,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "stdDevX": 213.063,
+      "maxWin": 25000,
+      "maxWinOneIn": 103525,
+      "layers": [
+        {
+          "ad": "duet",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "meanWinX": 95.8228,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "duet": 1,
+        "maxWin": 29971
+      },
+      "errors": []
+    },
+    "finale": {
+      "passed": true,
+      "books": 26984,
+      "engineSamples": 89,
+      "rtp": 96.22,
+      "hitPct": 99.757926,
+      "stdDevX": 330.483,
+      "maxWin": 25000,
+      "maxWinOneIn": 27054,
+      "layers": [
+        {
+          "ad": "finale",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "finale": {
+          "meanWinX": 95.8773,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "finale": 1,
+        "loss": 10,
+        "maxWin": 58928
+      },
+      "errors": []
+    },
+    "black": {
+      "passed": true,
+      "books": 21309,
+      "engineSamples": 65,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "stdDevX": 511.813,
+      "maxWin": 25000,
+      "maxWinOneIn": 26409,
+      "layers": [
+        {
+          "ad": "black",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "black": {
+          "meanWinX": 288.3395,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "black": 1,
+        "maxWin": 14054
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 45992,
+      "mysteryFirstTwo": {
+        "books": 45992,
+        "withTwoOnReels12": 45992,
+        "bonusCountByResult": {
+          "none": {
+            "2": 15000
+          },
+          "duet": {
+            "3": 10778
+          },
+          "black": {
+            "4": 10895
+          },
+          "hidden": {
+            "5": 9319
+          }
+        }
+      },
+      "engineSamples": 123,
+      "rtp": 96.22,
+      "hitPct": 82.901448,
+      "stdDevX": 807.57,
+      "maxWin": 25000,
+      "maxWinOneIn": 54294,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 24.999999,
+          "want": 25
+        },
+        {
+          "ad": "duet",
+          "pct": 33,
+          "want": 33
+        },
+        {
+          "ad": "black",
+          "pct": 34,
+          "want": 34
+        },
+        {
+          "ad": "hidden",
+          "pct": 8,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "meanWinX": 95.4472,
+          "oneIn": 3.03
+        },
+        "black": {
+          "meanWinX": 283.7522,
+          "oneIn": 2.94
+        },
+        "hidden": {
+          "meanWinX": 2003.9456,
+          "oneIn": 12.49
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 8,
+        "duet": 10000001,
+        "maxWin": 10135174,
+        "black": 20000001,
+        "hidden": 30000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

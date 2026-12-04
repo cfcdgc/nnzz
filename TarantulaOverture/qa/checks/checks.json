@@ -1,0 +1,543 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-12-04T17:22:52.625Z",
+  "sure": 173,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "yer",
+   "kurallar",
+   "tur",
+   "pluck",
+   "bonus",
+   "toplama",
+   "gizli",
+   "mystery",
+   "bite",
+   "skip",
+   "slam",
+   "turbo",
+   "otomatik",
+   "alim",
+   "ante",
+   "replay",
+   "social",
+   "buyuk",
+   "maks",
+   "para",
+   "boyut",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 126,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "feb5efaa43cbeab6d276c852d9e21fbcc450fb2c35b648998299cd9655e54275"
+ },
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"aw\",\"aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
+  "pass": true,
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: test ids found by the engine": {
+  "pass": true,
+  "note": "{\"kayip\":1,\"kazanc\":56,\"kurus\":6,\"buyuk\":1875,\"pluck\":112,\"bonus\":10000004,\"bonusBuyuk\":10000005,\"uzun\":10000006,\"maks\":14054,\"toplama\":2,\"bos\":1,\"myDuet\":10000001,\"acilis\":30000012,\"bite\":1}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - land: H1 and H2 move alike (0.956 > 0.85) |   - land: H1 and H3 move alike (0.979 > 0.85) |   - land: H1 and H4 move alike (0.92 > 0.85) |   - land: H1 and H5 move alike (0.926 > 0.85)"
+ },
+ "kurulum: every engine symbol has a definition": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: every sound the handlers play is in a pack with files (49 names)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: Queen assembly: abdomen and pillar legs behind the frame, near legs / head / arms in front, hands on their arms": {
+  "pass": true,
+  "note": "[true,true,true,\"armUpL\",\"armUpR\",\"torso\",\"torso\"]"
+ },
+ "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+  "pass": true,
+  "note": "[\"oyun\",\"aw\",\"ui/\"]"
+ },
+ "acilis: balance and bet come from the RGS": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":321.6823932743443,\"y\":54.74524252578168,\"w\":636.6352134513114,\"h\":548.6297574742184,\"olcek\":0.936228255075458,\"hucre\":71.1533473857348,\"grupUst\":3.7449130203018317,\"maskot\":{\"x\":293.21061935950667,\"y\":15.110642727429479,\"w\":693.7524260638581,\"h\":588.2643572725706},\"logo\":{\"x\":12.694997411613665,\"y\":12.853201015529358,\"w\":260.5693093391873,\"h\":120.64359022404375}},\"free\":{\"x\":0,\"y\":0,\""
+ },
+ "acilis: the board is large: it takes at least 30 % of the window": {
+  "pass": true,
+  "note": "37.9 %"
+ },
+ "acilis: a full board of symbol actors (7 x 6)": {
+  "pass": true,
+  "note": "42"
+ },
+ "acilis: idle life: every symbol loops its idle clip, the Queen is in her idle state (or her idle pluck)": {
+  "pass": true,
+  "note": "[42,43,\"idle\"]"
+ },
+ "acilis: the Queen plucks her web within 6 s of the game opening (signature move in the first 30 s)": {
+  "pass": true,
+  "note": "{\"tur\":0,\"olay\":{},\"kutlama\":0,\"gecis\":0,\"pluck\":1,\"pluckBosta\":1,\"yol\":0,\"damla\":0,\"toplama\":0,\"buyume\":0,\"bostaHal\":1,\"kaybet\":0,\"ilkPluckMs\":3566}"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,60]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "yer: 16:9: board + frame take at least 74 % of the height (76.2 %)": {
+  "pass": true,
+  "note": "{\"x\":321.6823932743443,\"y\":54.74524252578168,\"w\":636.6352134513114,\"h\":548.6297574742184,\"olcek\":0.936228255075458,\"hucre\":71.1533473857348,\"grupUst\":3.7449130203018317,\"maskot\":{\"x\":293.21061935950667,\"y\":15.04990398317129,\"w\":693.7524260638581,\"h\":588.3250960168289},\"logo\":{\"x\":12.864029083493998,\"y\":13.054624840495322,\"w\":260.23124599542666,\"h\":120.48706689588253}}"
+ },
+ "yer: 16:9: the frame ends above the bar (-0.0 px)": {
+  "pass": true,
+  "note": "{\"alt\":603.3750000000001,\"bar\":603.375}"
+ },
+ "yer: 16:9: the Queen stays on the screen (her highest point in any clip)": {
+  "pass": true,
+  "note": "3.7449130203018317"
+ },
+ "yer: 16:9: the logo sits top left, about 20 % of the width, clear of the frame": {
+  "pass": true,
+  "note": "{\"x\":12.864029083493998,\"y\":13.054624840495322,\"w\":260.23124599542666,\"h\":120.48706689588253}"
+ },
+ "yer: the bar sits on a calm dark floor band and the frame art ends above the bar": {
+  "pass": true,
+  "note": "{\"zeminKoyu\":{\"gorunur\":true,\"b\":[-4,566,1284,611]},\"zeminKoyuAlt\":{\"gorunur\":true,\"b\":[-4,610,1284,728]},\"cerceveAlt\":603,\"barUst\":603}"
+ },
+ "yer: 9:16: the frame stays on the screen and above the bar": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":40.12235820348104,\"y\":514.1017333951636,\"w\":639.575846913462,\"h\":551.1638916048364,\"olcek\":0.9405527160492089,\"hucre\":71.48200641973988,\"grupUst\":462.8658321331177,\"maskot\":{\"x\":11.51907247570604,\"y\":473.2691539499602,\"w\":696.9568853137196,\"h\":591.9964710500399},\"logo\":{\"x\":136.7561579046156,\"y\":21.82051129689941,\"w\":446.48768419076873,\"h\":206.72379778032595}},\"free\":{\"x\":0,\"y\":0,\"w\":"
+ },
+ "yer: 9:16: the logo is above the Queen": {
+  "pass": true,
+  "note": "{\"logo\":{\"x\":136.7561579046156,\"y\":21.82051129689941,\"w\":446.48768419076873,\"h\":206.72379778032595},\"grupUst\":462.8658321331177}"
+ },
+ "yer: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (22 img, 0 background pictures)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the pay table shows amounts for the bet (40 cells)": {
+  "pass": true,
+  "note": "[\"$25.00\",\"$4.00\",\"$1.50\",\"$0.75\",\"$12.00\",\"$2.50\"]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: losing spin: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: losing spin: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
+ },
+ "tur: winning spin: hooks in order, the round total reaches the shell": {
+  "pass": true,
+  "note": "[[\"spinStart\",\"win\",\"spinEnd\",\"final\"],200,200]"
+ },
+ "tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,1000000000,\"$2.00\"]"
+ },
+ "tur: the board shows the book's board": {
+  "pass": true,
+  "note": "[[\"L3\",\"L4\",\"L4\",\"L4\",\"L2\",\"L1\"],[\"H4\",\"L3\",\"L1\",\"L1\",\"L2\",\"L1\"],[\"L4\",\"L3\",\"L1\",\"H4\",\"L1\",\"L1\"],[\"L3\",\"L4\",\"L4\",\"H4\",\"L1\",\"L2\"],[\"H5\",\"L4\",\"L4\",\"L5\",\"L1\",\"L2\"],[\"H4\",\"L4\",\"L5\",\"L1\",\"L1\",\"H4\"],[\"H2\",\"L4\",\"L3\",\"L4\",\"L1\",\"L3\"]]"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.015)": {
+  "pass": true,
+  "note": "$0.015"
+ },
+ "tur: sub-cent balance shown in 2 decimals, cut ($999.91, RGS 999.915)": {
+  "pass": true,
+  "note": "[\"$999.91\",\"$0.10\",true]"
+ },
+ "pluck: pluck spin: the Queen plucks once, the book's new drops land, the joined drops multiply their path; the round total is the book's": {
+  "pass": true,
+  "note": "[1,true,1,1000]"
+ },
+ "pluck: pluck spin: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"win\",\"spinEnd\",\"final\"]"
+ },
+ "pluck: pluck spin: the balance = RGS": {
+  "pass": true,
+  "note": "1009000000"
+ },
+ "pluck: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
+  "pass": true,
+  "note": "bonusintro"
+ },
+ "bonus: bonus intro: name and spins from the game (the game's own scene plays: oyun.bonusGiris)": {
+  "pass": true,
+  "note": "[\"Duet\",\"10\",[\"duet\"]]"
+ },
+ "bonus: bonus runs in the bonus look (stage flag set after the transition)": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: bar is in bonus mode during the free spins": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final": {
+  "pass": true,
+  "note": "[1,10,1,\"final\"]"
+ },
+ "bonus: bonus total card got the bonus win; the round total is the book's": {
+  "pass": true,
+  "note": "[1060,false,1075]"
+ },
+ "bonus: two transitions (in and out); the stage is back in the base look; the game's own total scene played": {
+  "pass": true,
+  "note": "[2,null,null,true]"
+ },
+ "bonus: balance after the bonus = RGS": {
+  "pass": true,
+  "note": "1009750000"
+ },
+ "bonus: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: retrigger: the shell is told the added spins": {
+  "pass": true,
+  "note": "[true,5]"
+ },
+ "toplama: Black Opera: every collect and every grow is shown; the Queen's Drop ends where the book ends; total = book": {
+  "pass": true,
+  "note": "[3,5,11210,11260]"
+ },
+ "toplama: balance after Black Opera = RGS": {
+  "pass": true,
+  "note": "9812600000"
+ },
+ "toplama: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "gizli: Opening Night plays its own music (hidden)": {
+  "pass": true,
+  "note": "hidden"
+ },
+ "gizli: Opening Night from Mystery: no Mystery card; 5 cocoons; the intro names it; total >= the floor; 1 ENCORE spin(s) shown": {
+  "pass": true,
+  "note": "[false,true,\"hidden\",61375,true,true,61375]"
+ },
+ "gizli: balance after Opening Night = RGS": {
+  "pass": true,
+  "note": "100313750000"
+ },
+ "gizli: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "mystery: blank Mystery: the Mystery card never opens, hooks.mystery is never called, no bonus follows; 2 cocoons (columns 1 and 2)": {
+  "pass": true,
+  "note": "[0,false,false,[0,1]]"
+ },
+ "mystery: blank Mystery: with 2 cocoons on screen the columns still turning slow down (anticipation)": {
+  "pass": true,
+  "note": "1"
+ },
+ "mystery: balance after a blank Mystery = RGS": {
+  "pass": true,
+  "note": "700000000"
+ },
+ "mystery: Mystery -> Duet: no Mystery card; 3 cocoons land; the intro names Duet": {
+  "pass": true,
+  "note": "[0,false,3,\"duet\"]"
+ },
+ "mystery: balance after Mystery -> Duet = RGS": {
+  "pass": true,
+  "note": "9713000000"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bite: One Bite: one round in mode bite, the Queen plucks, every collect shown, total = book": {
+  "pass": true,
+  "note": "[[\"bite\"],1,1,4455]"
+ },
+ "bite: balance after One Bite = RGS": {
+  "pass": true,
+  "note": "9944550000"
+ },
+ "bite: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
+  "pass": true,
+  "note": "{\"r\":true,\"ms\":467,\"fsSpin\":2}"
+ },
+ "skip: skip: the total card shows the FULL bonus win": {
+  "pass": true,
+  "note": "[true,5130,\"$51.30\"]"
+ },
+ "skip: skip: the board shows the bonus's last board": {
+  "pass": true,
+  "note": "[[\"L3\",\"L3\",\"L3\",\"L3\",\"H4\",\"L3\"],[\"L3\",\"L3\",\"L3\",\"L5\",\"L3\",\"L3\"],[\"L3\",\"L3\",\"L3\",\"L5\",\"W\",\"H3\"],[\"L1\",\"L3\",\"L4\",\"H4\",\"H4\",\"H4\"],[\"L1\",\"L3\",\"L4\",\"H4\",\"H4\",\"H2\"],[\"L4\",\"L4\",\"H3\",\"H3\",\"H3\",\"H2\"],[\"L3\",\"L4\",\"H3\",\"H3\",\"L1\",\"H2\"]]"
+ },
+ "skip: skip: the payout is not reduced": {
+  "pass": true,
+  "note": "1050300000"
+ },
+ "skip: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: the spin ends at once (the stage is told once)": {
+  "pass": true,
+  "note": "{\"tam\":2058,\"kisa\":331,\"slam\":1}"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: turbo: the stage is told the speed and the spin is shorter": {
+  "pass": true,
+  "note": "{\"normal\":2010,\"hizli\":384,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three spins, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "alim: feature menu: the game's 7 cards with prices = bet x cost": {
+  "pass": true,
+  "note": "[true,[\"ante:toggle\",\"bite:toggle\",\"aria:buy\",\"duet:buy\",\"finale:buy\",\"black:buy\",\"mystery:toggle\"],[\"$3.00\",\"$100.00\",\"$100.00\",\"$100.00\",\"$100.00\",\"$300.00\",\"$300.00\"]]"
+ },
+ "alim: confirmation before anything is bought": {
+  "pass": true,
+  "note": "[true,\"$100.00\",0]"
+ },
+ "alim: bought bonus: one play in mode \"duet\" at the base bet, played on the stage": {
+  "pass": true,
+  "note": "[[\"duet:1000000\"],[\"duet\"],true]"
+ },
+ "alim: bought bonus: balance = 1000 - 100 + payout": {
+  "pass": true,
+  "note": "943350000"
+ },
+ "alim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "ante: Ante switched on: it stays on and nothing is played yet": {
+  "pass": true,
+  "note": "[\"ante\",0]"
+ },
+ "ante: every spin is played in mode \"ante\" without asking again": {
+  "pass": true,
+  "note": "[\"ante\",\"ante\"]"
+ },
+ "ante: one tap switches it off; the next spin is a base spin": {
+  "pass": true,
+  "note": "[null,\"base\"]"
+ },
+ "ante: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays; six rows": {
+  "pass": true,
+  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+ },
+ "replay: replay: the recorded round is played on the stage, no wallet call": {
+  "pass": true,
+  "note": "[[200],0,0,[[\"L3\",\"L4\",\"L4\",\"L4\",\"L2\",\"L1\"],[\"H4\",\"L3\",\"L1\",\"L1\",\"L2\",\"L1\"],[\"L4\",\"L3\",\"L1\",\"H4\",\"L1\",\"L1\"],[\"L3\",\"L4\",\"L4\",\"H4\",\"L1\",\"L2\"],[\"H5\",\"L4\",\"L4\",\"L5\",\"L1\",\"L2\"],[\"H4\",\"L4\",\"L5\",\"L1\",\"L1\",\"H4\"],[\"H2\",\"L4\",\"L3\",\"L4\",\"L1\",\"L3\"]]]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 10 symbols, 40 rows and amounts, every picture loaded": {
+  "pass": true,
+  "note": "{\"normal\":[\"how:1/0/0\",\"pay:10/10/40\",\"feat:11/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:1/0/0\",\"pay:10/10/40\",\"feat:11/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+ },
+ "social: social mode: the game's social names are used and the shell finds no restricted word in ANY game text (ui-core 0.2.6)": {
+  "pass": true,
+  "note": "[\"Silk Thread\",[]]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":570,\"sozluk\":186,\"oyun\":86},\"not\":[]}"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "buyuk: big win: the shell's card opens for a 25x round": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: the stage celebrates behind the card (rays + dew-drop fountain running)": {
+  "pass": true,
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"paths\":1,\"spinWin\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"pluck\":0,\"pluckBosta\":0,\"yol\":1,\"damla\":0,\"toplama\":0,\"buyume\":0,\"bostaHal\":0,\"kaybet\":0,\"ilkPluckMs\":null}"
+ },
+ "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
+  "pass": true,
+  "note": "[false,1024000000,\"$25.00\"]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
+  "pass": true,
+  "note": "[true,true,2500000,124700000000]"
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "para: BTC: balance and bet in the currency's decimals (12.345678 BTC / 0.001000 BTC), after a spin the balance is the RGS balance cut, the win exact (0.002000 BTC)": {
+  "pass": true,
+  "note": "{\"bal0\":\"12.345678 BTC\",\"bet0\":\"0.001000 BTC\",\"win\":\"0.002000 BTC\",\"bek\":\"0.002000 BTC\",\"bal\":\"12.346678 BTC\",\"rgs\":12346678}"
+ },
+ "para: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"port\",\"hucre\":39,\"kutu\":[22,384,346,299],\"free\":[0,0,390,683]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":21,\"kutu\":[105,16,190,164],\"free\":[0,0,400,180]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":107,\"kutu\":[483,82,955,823],\"free\":[0,0,1920,905]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":71,\"kutu\":[322,55,637,549],\"free\":[0,0,1280,603]}"
+ },
+ "boyut: a spin still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+  "pass": true,
+  "note": "[null,1,1001000000]"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0]"
+ },
+ "temizlik: after six rounds: only the ambient particles are alive (no round particle; effect handles: the ambient ones + the shared colour-grade layer, reset), awake actors bounded (42 symbols + the Queen)": {
+  "pass": true,
+  "note": "{\"parcacik\":18,\"etkin\":3,\"uyanik\":34,\"ortam\":{\"parcacik\":16,\"etkin\":2}}"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":600,\"ort\":24.8,\"fps\":40.3,\"p95\":35.7,\"enKotu\":69}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

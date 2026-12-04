@@ -1,0 +1,15 @@
+{
+  "ad": "Tarantula Overture",
+  "slug": "tarantula-overture",
+  "surum": "1.0.0",
+  "marka": "aw",
+  "port": 8990,
+  "pakete": [
+    "assets/art/sym",
+    "assets/art/bonus",
+    "assets/art/logo",
+    "assets/art/giris",
+    "assets/art/maskot"
+  ],
+  "magaza": "store"
+}

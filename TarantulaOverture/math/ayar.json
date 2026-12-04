@@ -1,0 +1,136 @@
+{
+  "oyun": "tarantula_overture",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [
+    96.15,
+    96.3
+  ],
+  "stakeBandi": [
+    96.0,
+    96.7
+  ],
+  "modFarki": 0.5,
+  "plan": {
+    "base": {
+      "none": {
+        "sims": 120000,
+        "search": 9900000,
+        "keep": 1000
+      },
+      "duet": {
+        "sims": 12000,
+        "search": 1000000,
+        "keep": 1500
+      },
+      "black": {
+        "sims": 8000,
+        "search": 400000,
+        "keep": 4000
+      },
+      "hidden": {
+        "sims": 5000,
+        "search": 150000,
+        "keep": 10000
+      }
+    },
+    "ante": {
+      "none": {
+        "sims": 120000,
+        "search": 9900000,
+        "keep": 1000
+      },
+      "duet": {
+        "sims": 12000,
+        "search": 1000000,
+        "keep": 1500
+      },
+      "black": {
+        "sims": 8000,
+        "search": 400000,
+        "keep": 4000
+      },
+      "hidden": {
+        "sims": 5000,
+        "search": 150000,
+        "keep": 10000
+      }
+    },
+    "bite": {
+      "bite": {
+        "sims": 100000,
+        "search": 2000000,
+        "keep": 2000
+      }
+    },
+    "aria": {
+      "aria": {
+        "sims": 25000,
+        "search": 2000000,
+        "keep": 1500
+      }
+    },
+    "duet": {
+      "duet": {
+        "sims": 25000,
+        "search": 1500000,
+        "keep": 1500
+      }
+    },
+    "finale": {
+      "finale": {
+        "sims": 25000,
+        "search": 1000000,
+        "keep": 2500
+      }
+    },
+    "black": {
+      "black": {
+        "sims": 20000,
+        "search": 600000,
+        "keep": 4000
+      }
+    },
+    "mystery": {
+      "none": {
+        "sims": 15000
+      },
+      "duet": {
+        "sims": 10000,
+        "search": 600000,
+        "keep": 1500
+      },
+      "black": {
+        "sims": 10000,
+        "search": 400000,
+        "keep": 4000
+      },
+      "hidden": {
+        "sims": 8000,
+        "search": 150000,
+        "keep": 10000
+      }
+    }
+  },
+  "paket": {
+    "varsayilan": 3000,
+    "base": 6000,
+    "ante": 6000
+  },
+  "toplamAgirlik": 1000000000000000.0,
+  "tiltSiniri": 0.1,
+  "maksKazanc": {
+    "zorunlu": true,
+    "enSeyrek": 10000000
+  },
+  "tabanMod": "base",
+  "tabanIsabet": 4,
+  "risk": {
+    "p5000x": 0.01,
+    "p10000x": 0.002,
+    "etl40": 0.8,
+    "cvarMaliyet": 700,
+    "enCokMaliyet": 1000,
+    "tabanSapma": 0.6
+  }
+}

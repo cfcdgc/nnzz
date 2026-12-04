@@ -1,0 +1,5 @@
+spider_queen: 79 poses, 0 red, 4 yellow (5920 ms)
+  yellow uzuv-govdeye-yapisik         armUpR>handOpen            bonus@0.567s  value 62.1  (15 moment(s); clips: pluck,anticipate,sad,bonus)
+  yellow uzuv-govdeye-yapisik         torso>legNearR1            react_big@0.467s  value 20  (15 moment(s); clips: anticipate,react_big,bonus)
+  yellow kesik-kenar-arka-planda      torso>abdomen              bonus@0.5s  value 0.568 part abdomen  (16 moment(s); clips: react_big,bonus)
+  yellow kesik-kenar-arka-planda      abdomen>torso              bonus@0.5s  value 0.444 part abdomen  (16 moment(s); clips: react_big,bonus)

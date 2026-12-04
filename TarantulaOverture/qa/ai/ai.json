@@ -1,0 +1,121 @@
+{
+ "invalidRgs": {
+  "fatal": "NETWORK",
+  "text": "BUY BONUS BALANCE $0.00 WIN BET $0.00 CONNECTION PROBLEM Cannot reach the game server. Check your connection and reload the game. RELOAD",
+  "rgsCalls": 0
+ },
+ "zeroBalance": {
+  "plays": 0,
+  "toast": [
+   "Balance too low for this bet."
+  ]
+ },
+ "space": {
+  "prevented": true,
+  "plays": 1,
+  "scrollY": 0
+ },
+ "betLevels": {
+  "open": "$1.50",
+  "top": "$2.00",
+  "bottom": "$1.00"
+ },
+ "activeRound": {
+  "betAfterResume": "$2.00",
+  "plays": [
+   2
+  ],
+  "endRounds": 3
+ },
+ "para": {
+  "USD": {
+   "balance": "$1,238.51",
+   "bet": "$1.00",
+   "win": "$2.00"
+  },
+  "EUR": {
+   "balance": "€1,238.51",
+   "bet": "€1.00",
+   "win": "€2.00"
+  },
+  "CAD": {
+   "balance": "CA$1,238.51",
+   "bet": "CA$1.00",
+   "win": "CA$2.00"
+  },
+  "MXN": {
+   "balance": "MX$1,238.51",
+   "bet": "MX$1.00",
+   "win": "MX$2.00"
+  },
+  "JPY": {
+   "balance": "¥1,238",
+   "bet": "¥1",
+   "win": "¥2"
+  },
+  "USDT": {
+   "balance": "1,238.51 USDT",
+   "bet": "1.00 USDT",
+   "win": "2.00 USDT"
+  },
+  "BTC": {
+   "balance": "1,238.517800 BTC",
+   "bet": "1.000000 BTC",
+   "win": "2.000000 BTC"
+  },
+  "XSC": {
+   "balance": "1,238.51 SC",
+   "bet": "1.00 SC",
+   "win": "2.00 SC",
+   "dollar": false
+  },
+  "XGC": {
+   "balance": "1,238.51 GC",
+   "bet": "1.00 GC",
+   "win": "2.00 GC",
+   "dollar": false
+  }
+ },
+ "langZz": {
+  "bal": "BALANCE",
+  "keys": false
+ },
+ "kurallar": {
+  "rtpSatir": 8,
+  "maks": 10,
+  "disclaimer": "7/7",
+  "eksik": [],
+  "kontroller": [
+   "Menu",
+   "Skip"
+  ],
+  "anahtar": false
+ },
+ "loader": false,
+ "boyut": {
+  "1024x576": {
+   "plays": 1,
+   "scroll": false,
+   "errors": 0
+  },
+  "800x450": {
+   "plays": 1,
+   "scroll": false,
+   "errors": 0
+  },
+  "425x812": {
+   "plays": 1,
+   "scroll": false,
+   "errors": 0
+  }
+ },
+ "replay400": {
+  "card": "REPLAY Mode One Bite Base Play 2.00 SC Feature Multiplier 100× Total Play Worth 200.00 SC Final Multiplier 44.55× Total Win 89.10 SC START REPLAY This is a replay of a previous round. Nothing will be played.",
+  "restricted": [],
+  "dollar": false,
+  "wallet": 0,
+  "again": "REPLAY Mode One Bite Base Play 2.00 SC Feature Multiplier 100× Total Play Worth 200.00 SC Final Multiplier 44.55× Total ",
+  "scroll": false
+ },
+ "errors": []
+}
