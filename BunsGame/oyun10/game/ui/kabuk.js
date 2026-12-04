@@ -406,13 +406,70 @@
       cal('sayim', { sure: sure[son] / hiz(), dur: sn, tier: son }); parcacik(ui, skin, 'big');
       const c = sayim(ui, { to: total, bet: R.olcu, esikler: oyun.esikler, capped: cap, seconds: sn,
         onTier: t => { log('kademe', t); cal(t === 'max' ? 'maks' : 'kademe', { tier: t }); parcacik(ui, skin, t); } });
-      await kartSay('bigwin', c);
+      // 0.3.2 (2 Dec, "card $15.39, bar $21.20"): while the card counts, the bar's WIN is empty, so the card's running amount is
+      // the only amount on screen; the field comes back with the exact total when the count ends (never a second, different
+      // number, and the bar never counts backwards)
+      if (sayac) sayac.bitir();
+      ui.set({ win: total, winExact: true, winGizli: true });
+      try { await kartSay('bigwin', c); } finally { ui.set({ winGizli: false }); }
       // the count is over (or was cut short): its sound stops with it
       try { A.kabuk.ses.dur('sayim'); } catch (e) {}
       cal('sayimBitti', { tier: son });
       log('bigwin', son, ui.q('bigwin-amount').getAttribute('aria-label') || ui.q('bigwin-amount').textContent);
       await an('bigwin', S.otomatikte ? 1200 : 4000);
       ui.close('bigwin'); ui.set({ locked: false });
+    }
+
+    /* 0.3.1: the game's own bonus intro scene instead of the card. The kit keeps only the tap layer and the spin count:
+         oyun.bonusGiris(ctx) plays the scene and resolves when it holds its last frame (painted name + painted count standing);
+         ctx = { kind, name, rule, spins, hiz, hizli, otomatik, sosyal, say(cb), atla(fn) }
+           say(cb): the kit's count of the free spins, cb(value, done) on every step and once with done = true; resolves at the end
+           atla(fn): the game hands its skip; a tap before the held frame calls it (the scene jumps to its last frame)
+         then the hint shows and a tap (Space, Spin) starts the bonus (autoplay: after 2.2 s); oyun.bonusGirisBitti({ kind, hizli })
+         plays the way out (at most 2.5 s). hizli (tests, reduced motion): the scene should resolve at once.                         */
+    const uyu = ms => new Promise(r => setTimeout(r, ms));
+    async function bonusSahnesi(i, name, b, n) {
+      let atlaFn = null;
+      const hz = !!(hizli || ui.secenek.hareketsiz);
+      const ctx = { kind: i.kind, name, rule: sos(b, 'kural'), spins: n, hiz: hiz(), hizli: hz, otomatik: !!S.otomatikte, sosyal: !!S.social,
+        say(cb) {
+          const adim = (v, done) => { const k = done ? n : clamp(Math.round(v), 1, n); ui.update('bonusintro', { spins: k, counting: !done }); try { cb && cb(k, !!done); } catch (e) { root.console && root.console.error(e); } };
+          if (hz || n <= 1) { adim(n, true); return Promise.resolve(); }
+          return say(1, n, Math.min(1.2, .35 + .04 * n) / hiz(), adim).promise;
+        },
+        atla(fn) { atlaFn = typeof fn === 'function' ? fn : null; } };
+      const p = Promise.resolve(oyunCagir('bonusGiris', ctx)).catch(e => { root.console && root.console.error(e); });
+      let tik = an('bonusintro', 0);
+      const once = await Promise.race([p.then(() => 0), uyu(hz ? 0 : 12000).then(() => 0), tik.then(() => 1)]);
+      if (once) { log('bonusSahneAtla', i.kind); try { if (atlaFn) atlaFn(); } catch (e) { root.console && root.console.error(e); } await Promise.race([p, uyu(1500)]); tik = an('bonusintro', 0); }
+      ui.update('bonusintro', { hazir: true });
+      await (S.otomatikte ? Promise.race([tik, uyu(hizli ? 0 : 2200)]) : tik);
+      if (bekleyen && bekleyen.of === 'bonusintro') bekleyen = null;
+    }
+
+    /* 0.3.3: the game's own count scene instead of the total card (owner: the kit card looks amateur). One hook for every count
+       screen; in 0.3.3 the kit calls it for the bonus total ('bonustotal'), the big win keeps its card (the hook is open for it):
+         oyun.sayimSahnesi(tur, ctx) plays the way in (background, mascot, painted title) and resolves when the scene holds and
+         the amount may count; ctx = { tur, kind, name, tutar (atomic), carpan (x bet), capped, hiz, hizli, otomatik, sosyal,
+         sayim(cb), atla(fn), yer(y) }
+           sayim(cb): cb(amount, done) on every step of the kit's count and once with done = true (the scene may react)
+           atla(fn): the game hands its skip; a tap during the way in calls it (the scene jumps to its held frame)
+           yer(y): where the kit's amount line stands, 0..1 of the screen height (default .62), so the art can frame it
+         The kit counts and shows the amount itself (readable text, the money rules, MAX WIN when capped), the hint shows when the
+         count ends, a tap (autoplay: 1.8 s) closes, then oyun.sayimSahnesiBitti(tur, { kind, hizli }) plays the way out (<= 2.5 s).
+         hizli (tests, reduced motion): the scene should resolve at once. Without the hook the card shows as before.              */
+    async function sayimSahnesiGiris(tur, d, dinle) {
+      let atlaFn = null;
+      const hz = !!(hizli || ui.secenek.hareketsiz);
+      const ctx = Object.assign({ tur }, d, { hiz: hiz(), hizli: hz, otomatik: !!S.otomatikte, sosyal: !!S.social,
+        sayim(cb) { if (typeof cb === 'function') dinle.push(cb); },
+        atla(fn) { atlaFn = typeof fn === 'function' ? fn : null; },
+        yer(y) { y = +y; if (y >= .15 && y <= .9) ui.update(tur, { yer: y }); } });
+      const p = Promise.resolve(oyunCagir('sayimSahnesi', tur, ctx)).catch(e => { root.console && root.console.error(e); });
+      const tik = an(tur, 0);
+      const once = await Promise.race([p.then(() => 0), uyu(hz ? 0 : S.otomatikte ? 3000 : 6000).then(() => 2), tik.then(() => 1)]);
+      if (once) { log('sayimSahneAtla', tur, once); try { if (atlaFn) atlaFn(); } catch (e) { root.console && root.console.error(e); } await Promise.race([p, uyu(hz ? 0 : 1500)]); }
+      if (bekleyen && bekleyen.of === tur) bekleyen = null;
     }
 
     // ---- the hooks a game calls from playRound (API.md §3); amounts are hundredths of the bet ----
@@ -434,12 +491,16 @@
             // "stop when a bonus starts": autoplay ends here, so the card waits for the player
             if (S.autoStopBonus && (S.auto > 0 || S.otomatikte)) { S.auto = 0; S.otomatikte = false; ui.set({ auto: 0 }); }
             R.bonus = { kind: i.kind, name, left: i.spins || 0, barda: false }; log('an', 'bonusintro', i.kind, i.spins || 0);
-            cal('bonusKart'); ui.open('bonusintro', { id: i.kind, name, rule: sos(b, 'kural'), spins: i.spins || 0, art: b.gorsel || null }); ui.set({ locked: true });
-            // the free-spin count runs up to its number (the card was fitted to the full number first); not in tests or without motion
-            const n = i.spins || 0;
-            if (!hizli && !ui.secenek.hareketsiz && n > 1) say(1, n, Math.min(.8, .25 + .03 * n) / hiz(), (v, done) => ui.update('bonusintro', { spins: done ? n : clamp(Math.round(v), 1, n), counting: !done }, { fit: !!done }));
-            await an('bonusintro', S.otomatikte ? 2200 : 0);
+            const n = i.spins || 0, sahne = typeof oyun.bonusGiris === 'function';      // 0.3.1: the game's own intro scene (API.md §3)
+            cal('bonusKart'); ui.open('bonusintro', { id: i.kind, name, rule: sos(b, 'kural'), spins: n, art: b.gorsel || null, sahne, hazir: false }); ui.set({ locked: true });
+            if (sahne) await bonusSahnesi(i, name, b, n);
+            else {
+              // the free-spin count runs up to its number (the card was fitted to the full number first); not in tests or without motion
+              if (!hizli && !ui.secenek.hareketsiz && n > 1) say(1, n, Math.min(.8, .25 + .03 * n) / hiz(), (v, done) => ui.update('bonusintro', { spins: done ? n : clamp(Math.round(v), 1, n), counting: !done }, { fit: !!done }));
+              await an('bonusintro', S.otomatikte ? 2200 : 0);
+            }
             ui.close('bonusintro'); if (sayac) sayac.bitir();
+            if (sahne) await Promise.race([Promise.resolve(oyunCagir('bonusGirisBitti', { kind: i.kind, hizli: !!(hizli || ui.secenek.hareketsiz) })), uyu(hizli ? 0 : 2500)]);
             R.bonus.barda = true; ui.set({ bonus: { left: R.bonus.left, name }, total: para(R.total), totalExact: true, locked: false }); bildir();
           });
         },
@@ -496,17 +557,31 @@
           i = i || {};
           return sira(async () => {
             const b = R.bonus || { kind: i.kind, name: sos((oyun.bonuslar || {})[i.kind], 'ad') || String(i.kind || '') };
-            const capped = !!i.capped || R.capped, winH = i.win !== undefined ? +i.win || 0 : R.total, amt = para(winH);
+            const capped = !!i.capped || R.capped, winH = i.win !== undefined ? +i.win || 0 : R.total;
             if (i.total !== undefined) R.total = +i.total || 0; else if (R.total < winH) R.total = winH;
+            // 0.3.4 (audit 2 Dec, "MAX WIN $4,998.44, bar $5,000.00"): at the win cap the card shows the round's capped total, the max win itself
+            const kartH = capped ? Math.max(winH, R.total) : winH, amt = para(kartH);
             if (i.skipped || S.skip) { R.skipped = true; S.skip = false; }
             if (sayac) sayac.bitir();
             log('an', 'bonustotal', b.kind, winH, !!i.skipped, capped);
             const sure = Object.assign({}, SAYIM, skin.hareket && skin.hareket.sayim).toplam / hiz();
-            cal('toplamKart'); if (capped) cal('maks'); parcacik(ui, skin, capped ? 'max' : 'toplam');
-            ui.open('bonustotal', { id: b.kind, name: b.name, amount: 0, mult: 0, capped, counting: true, exact: false }); ui.set({ locked: true, total: para(R.total), totalExact: true });
-            await kartSay('bonustotal', say(0, amt, hizli ? 0 : sure, (v, done) => ui.update('bonustotal', { amount: done ? amt : Math.round(v), counting: !done, exact: !!done, mult: done ? winH / 100 : 0 })));
-            await an('bonustotal', S.otomatikte ? 1800 : 0);
-            ui.close('bonustotal');
+            cal('toplamKart'); if (capped) cal('maks'); if (typeof oyun.sayimSahnesi !== 'function') parcacik(ui, skin, capped ? 'max' : 'toplam');      // 0.3.3: the game's scene celebrates itself
+            // 0.3.2: while the total card counts, the bar's TOTAL (and WIN) field is empty: the card's amount is the only one on screen
+            // 0.3.3: oyun.sayimSahnesi: the game's own scene behind the kit's amount (no card, no kit decoration)
+            const sahne = typeof oyun.sayimSahnesi === 'function', dinle = [];
+            ui.open('bonustotal', { id: b.kind, name: b.name, amount: 0, mult: 0, capped, counting: true, exact: false, sahne, asama: sahne ? 'giris' : null, yer: null }); ui.set({ locked: true, total: para(R.total), totalExact: true, totalGizli: true, winGizli: true });
+            try {
+              if (sahne) { await sayimSahnesiGiris('bonustotal', { kind: b.kind, name: b.name, tutar: amt, carpan: kartH / 100, capped }, dinle); ui.update('bonustotal', { asama: 'say' }); }
+              await kartSay('bonustotal', say(0, amt, hizli ? 0 : sure, (v, done) => {
+                const a = done ? amt : Math.round(v); ui.update('bonustotal', { amount: a, counting: !done, exact: !!done, mult: done ? kartH / 100 : 0 });
+                for (const f of dinle) { try { f(a, !!done); } catch (e) { root.console && root.console.error(e); } } }));
+              if (sahne) ui.update('bonustotal', { asama: 'hazir' });
+              await an('bonustotal', S.otomatikte ? 1800 : 0);
+            }
+            // 0.3.4 (audit 2 Dec, "card $46.04, bar $49.04"): the bar stays empty while the card or scene is on screen, counting or held
+            // (the card shows the bonus win, the bar the round total: two amounts at once); the round total comes back when it closes
+            finally { ui.close('bonustotal'); ui.set({ totalGizli: false, winGizli: false }); }
+            if (sahne) await Promise.race([Promise.resolve(oyunCagir('sayimSahnesiBitti', 'bonustotal', { kind: b.kind, hizli: !!(hizli || ui.secenek.hareketsiz) })), uyu(hizli ? 0 : 2500)]);
             R.bonusShown = true; if (capped) R.maxShown = true; R.bonus = null;
             ui.set({ bonus: null, win: para(R.total), winExact: true, locked: false }); bildir();
           });

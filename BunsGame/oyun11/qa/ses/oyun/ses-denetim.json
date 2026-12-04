@@ -1,6 +1,6 @@
 {
  "tool": "ses-denetim",
- "built": "2026-12-02T03:49:02Z",
+ "built": "2026-12-02T20:57:45Z",
  "pack": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\BunsGame\\oyun11\\game\\assets\\ses",
  "manifest": true,
  "formats": [
@@ -9,15 +9,15 @@
  ],
  "verdict": "sari",
  "counts": {
-  "events": 52,
+  "events": 51,
   "music": 3,
-  "files": 262,
+  "files": 256,
   "red": 0,
-  "yellow": 19
+  "yellow": 18
  },
  "sizes": {
-  "mp3": 2211072,
-  "webm": 1769002
+  "mp3": 2182656,
+  "webm": 1747116
  },
  "thresholds": {
   "peak_red": -1.0,
@@ -186,12 +186,6 @@
    "scope": "slam_stop / slam_stop.mp3",
    "code": "ton",
    "text": "saf ton: enerjinin %98'i tek frekansta (kayıt değil bip gibi)"
-  },
-  {
-   "level": "sari",
-   "scope": "boat_paddle",
-   "code": "vurus",
-   "text": "çekimlerin vuruş sayısı farklı: 1/2/4 (tek vuruş ile takırtı aynı olay gibi durmaz)"
   },
   {
    "level": "sari",
@@ -978,29 +972,6 @@
    "high": 0.3458,
    "centroid": 1103,
    "tone": 0.981
-  },
-  "boat_paddle": {
-   "role": "reel",
-   "takes": 3,
-   "target": -22,
-   "levelSpread": 1.16,
-   "hits": [
-    1,
-    2,
-    4
-   ],
-   "maxSimilarity": 0.735,
-   "mostAlike": [
-    "boat_paddle",
-    "boat_paddle_2"
-   ],
-   "loud": -22.6,
-   "dur": 1.12,
-   "body": 0.2687,
-   "low": 0.0953,
-   "high": 0.0799,
-   "centroid": 982,
-   "tone": 0.485
   },
   "water_splash": {
    "role": "land",
@@ -8426,216 +8397,6 @@
    "attack": 0.0,
    "hits": 1,
    "event": "slam_stop",
-   "fmt": "mp3",
-   "findings": []
-  },
-  "boat_paddle.webm": {
-   "file": "boat_paddle.webm",
-   "bytes": 6455,
-   "dur": 0.965,
-   "role": "reel",
-   "empty": false,
-   "peak": -10.55,
-   "truePeak": -10.54,
-   "rms": -30.86,
-   "loud": -23.2,
-   "dc": 7e-05,
-   "lead": 0.0001,
-   "tail": 0.0071,
-   "bands": {
-    "<150": 0.0001,
-    "150-300": 0.0166,
-    "300-2k": 0.7945,
-    "2k-8k": 0.1583,
-    ">8k": 0.0305
-   },
-   "centroid": 1743,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.21739086654152442,
-    "top": 0.0001079447322970639
-   },
-   "stereoSide": -169.1,
-   "tone": 0.114,
-   "attack": 0.008,
-   "hits": 1,
-   "event": "boat_paddle",
-   "fmt": "webm",
-   "findings": []
-  },
-  "boat_paddle.mp3": {
-   "file": "boat_paddle.mp3",
-   "bytes": 8256,
-   "dur": 0.965,
-   "role": "reel",
-   "empty": false,
-   "peak": -10.49,
-   "truePeak": -10.46,
-   "rms": -30.25,
-   "loud": -22.27,
-   "dc": 0.0,
-   "lead": 0.0004,
-   "tail": 0.0071,
-   "bands": {
-    "<150": 0.0001,
-    "150-300": 0.0121,
-    "300-2k": 0.7337,
-    "2k-8k": 0.2282,
-    ">8k": 0.0259
-   },
-   "centroid": 1959,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.15624977382845237,
-    "top": 0.0001079447322970639
-   },
-   "stereoSide": -169.7,
-   "tone": 0.094,
-   "attack": 0.01,
-   "hits": 1,
-   "event": "boat_paddle",
-   "fmt": "mp3",
-   "findings": []
-  },
-  "boat_paddle_2.webm": {
-   "file": "boat_paddle_2.webm",
-   "bytes": 8470,
-   "dur": 1.34,
-   "role": "reel",
-   "empty": false,
-   "peak": -12.81,
-   "truePeak": -12.78,
-   "rms": -29.1,
-   "loud": -22.49,
-   "dc": 0.00055,
-   "lead": 0.0,
-   "tail": 0.0221,
-   "bands": {
-    "<150": 0.2633,
-    "150-300": 0.143,
-    "300-2k": 0.5451,
-    "2k-8k": 0.0444,
-    ">8k": 0.0042
-   },
-   "centroid": 723,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.07961781808592974,
-    "top": 0.000388681592039801
-   },
-   "stereoSide": -170.9,
-   "tone": 0.243,
-   "attack": 0.008,
-   "hits": 2,
-   "event": "boat_paddle",
-   "fmt": "webm",
-   "findings": []
-  },
-  "boat_paddle_2.mp3": {
-   "file": "boat_paddle_2.mp3",
-   "bytes": 11136,
-   "dur": 1.34,
-   "role": "reel",
-   "empty": false,
-   "peak": -13.48,
-   "truePeak": -13.46,
-   "rms": -28.97,
-   "loud": -22.38,
-   "dc": 0.00012,
-   "lead": 0.0,
-   "tail": 0.021,
-   "bands": {
-    "<150": 0.2435,
-    "150-300": 0.1346,
-    "300-2k": 0.5444,
-    "2k-8k": 0.073,
-    ">8k": 0.0045
-   },
-   "centroid": 844,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.13691929387127388,
-    "top": 0.0008706467661691543
-   },
-   "stereoSide": -171.0,
-   "tone": 0.214,
-   "attack": 0.008,
-   "hits": 1,
-   "event": "boat_paddle",
-   "fmt": "mp3",
-   "findings": []
-  },
-  "boat_paddle_3.webm": {
-   "file": "boat_paddle_3.webm",
-   "bytes": 6961,
-   "dur": 1.065,
-   "role": "reel",
-   "empty": false,
-   "peak": -7.45,
-   "truePeak": -7.43,
-   "rms": -26.57,
-   "loud": -22.04,
-   "dc": 0.00015,
-   "lead": 0.0002,
-   "tail": 0.0115,
-   "bands": {
-    "<150": 0.0226,
-    "150-300": 0.6465,
-    "300-2k": 0.3285,
-    "2k-8k": 0.0022,
-    ">8k": 0.0002
-   },
-   "centroid": 479,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.2999992332019599,
-    "top": 0.00011737089201877934
-   },
-   "stereoSide": -173.4,
-   "tone": 0.485,
-   "attack": 0.014,
-   "hits": 4,
-   "event": "boat_paddle",
-   "fmt": "webm",
-   "findings": []
-  },
-  "boat_paddle_3.mp3": {
-   "file": "boat_paddle_3.mp3",
-   "bytes": 9024,
-   "dur": 1.065,
-   "role": "reel",
-   "empty": false,
-   "peak": -7.99,
-   "truePeak": -7.98,
-   "rms": -26.97,
-   "loud": -22.46,
-   "dc": 6e-05,
-   "lead": 0.0,
-   "tail": 0.0112,
-   "bands": {
-    "<150": 0.0228,
-    "150-300": 0.6401,
-    "300-2k": 0.3339,
-    "2k-8k": 0.003,
-    ">8k": 0.0002
-   },
-   "centroid": 486,
-   "clip": {
-    "full": 0.0,
-    "flat": 0,
-    "pile": 0.22727219917478084,
-    "top": 9.780907668231612e-05
-   },
-   "stereoSide": -173.0,
-   "tone": 0.484,
-   "attack": 0.014,
-   "hits": 4,
-   "event": "boat_paddle",
    "fmt": "mp3",
    "findings": []
   },

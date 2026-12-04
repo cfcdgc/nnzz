@@ -44,3 +44,5 @@ en az 450× öder (min 450×, p10 496×; turların %8'i taban tamamlamasıyla).
 ## Doğrulanmadı
 - Studio'nun gerçek oynaklık etiketi ve risk sınıfları (yerel taklit; Studio'ya yükleme şefin).
 - Sahne/kit tarafı (olayların oynatılması birleştirme ajanının işi); `game/demo-pack.js` genel adı `OYUN_PAKET`.
+
+Mystery 2 sütun: bitti (2 Aralık 2026; ayrıntı `math/MYSTERY-2SUTUN.md`; her Mystery spininde 1.–2. makarada birer BONUS; verify "All checks passed.", Mystery RTP %96,69, diğer modların tabloları bayt bayt aynı. Yukarıdaki Mystery tablosu eski derlemenin.)

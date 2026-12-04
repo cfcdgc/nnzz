@@ -167,6 +167,9 @@ const GRUPLAR = {
     t('winning spin: hooks in order (one win per paying step), the round total reaches the shell', [o.kanca, o.son.win.total, o.son.final.win], [['spinStart'].concat(Array(nWin).fill('win'), ['spinEnd', 'final']), b.payoutMultiplier, b.payoutMultiplier]);
     t('winning spin: end-round sent once, balance = RGS, the bar shows the paid amount', [istek('/wallet/end-round').length, d.balance, await metin('bar-win-value')], [1, 998 * S + b.payoutMultiplier * S / 100, '$' + para(b.payoutMultiplier * S / 100, true)]);
     t('the board shows the book\'s last board (after the respins)', await p.eval('SahneOyun.tahta.tahta()'), sonTahta(b));
+    // owner 2 Dec night: "after the spin the lines just stay on": 3 s after the spin's end no band, label or dimmed cell is left
+    await sleep(3000);
+    t('win picture gone 3 s after the spin end: no band, no label, no dimmed cell, no winner lifted', await J('(() => { const d = SahneOyun.tahta.durum(); return [d.iz, d.etiket, d.karartilan, d.kazanan]; })()'), [0, 0, 0, 0]);
     const m = kitap('base', ID.carpan), s0 = (await sahne()).oyun.sayac; mock.ayar({ force: { base: ID.carpan } }); await spin();
     const s1 = (await sahne()).oyun.sayac, hk = await p.eval('SahneOyun.heykeller.size');
     t('statues: one per petrified cell, every climb shown, all crumble at the round end', [s1.taslasma - s0.taslasma, s1.tirmanis - s0.tirmanis, s1.ufalanma - s0.ufalanma >= 1, hk],
@@ -190,14 +193,31 @@ const GRUPLAR = {
     await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
     ok('bonus trigger: the shell\'s bonus card opens and waits for the player', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 20000), await durum().then(d => d.bekleyen));
     t('bonus card: name and respins from the game', [await metin('bonusintro-name'), await metin('bonusintro-spins-value')], [tr.name, String(tr.respins)]);
+    // ui-core 0.3.1: the game's own intro scene, not the kit's card (owner 2 Dec night: "the bonus intro looks amateur")
+    ok('bonus intro: the game\'s own scene of this bonus plays (its painted name, its statues); the kit card is hidden',
+      await kadar(`!!SahneOyun.sahneGiris && SahneOyun.giris.kind === '${tr.kind}' && SahneOyun.giris.heykel === ${tr.statues.length} && document.querySelector('[data-ui="bonusintro"]').classList.contains('is-sahne')`, 8000),
+      await J('SahneOyun.giris || null'));
+    ok('bonus intro: the scene holds its last frame and the kit shows the tap hint', await kadar(`document.querySelector('[data-ui="bonusintro"]').classList.contains('is-hazir') && !!SahneOyun.sahneGiris && SahneOyun.sahneGiris.hazir`, 12000));
     const once = await sahne();
     await p.eval('window.__tut = false');
     ok('bonus runs in the bonus look (stage flag = the bonus kind after the transition)', await kadar(`SahneOyun.durum.bonus === '${tr.kind}'`, 15000));
     ok('bar is in bonus mode during the respins', await kadar(`document.querySelector('[data-ui="root"]').classList.contains('is-bonus')`, 5000));
+    ok('bonus intro: the scene is gone once the bonus board plays', await kadar('!SahneOyun.sahneGiris', 3000));
+    // ui-core 0.3.3: the bonus total is the game's own scene too (the kit's total card is a red in the visual audit)
+    await p.eval('window.__tut = true');
+    ok('bonus total: the game\'s own scene of this bonus plays (its plate, its painted name); the kit card box is gone',
+      await kadar(`${K}.durum().bekleyen === 'bonustotal' && !!SahneOyun.sahneToplam && SahneOyun.toplam.kind === '${tr.kind}' && document.querySelector('[data-ui="bonustotal"]').classList.contains('is-sahne')`, 60000),
+      await J('SahneOyun.toplam || null'));
+    t('bonus total scene: the kit writes the bonus win as text on the scene\'s line; no kit box, name or button', [await metin('bonustotal-amount'), await J(`SahneOyun.toplam.yer`),
+      await p.eval(`getComputedStyle(document.querySelector('[data-ui="bonustotal-panel"]')).backgroundImage`), await p.eval(`!!document.querySelector('[data-ui="bonustotal-go"]').offsetParent`)],
+      ['$' + para(b.payoutMultiplier * S / 100, true), 0.5, 'none', false]);
+    await p.eval('window.__tut = false');
+    ok('bonus total scene: gone after the tap, the base board is back under it (no second transition)', await kadar('!SahneOyun.sahneToplam', 5000));
     await bosta();
     const o = await oyun(), d = await durum(), s = await sahne();
     t('hooks: bonusStart, one fsSpin per respin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
-    t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
+    // the total shows the round total so far, the same figure as the bar's BONUS WIN (the trigger spin's win included)
+    t('bonus total = the bar\'s figure (round total); the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.win === o.son.bonusEnd.total, o.son.bonusEnd.skipped, o.son.final.win], [b.payoutMultiplier, true, false, b.payoutMultiplier]);
     t('two transitions (in and out); the stage is back in the base look, no statue left', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, d.bonus, await p.eval('SahneOyun.heykeller.size')], [2, null, null, 0]);
     t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
     hataYok();
@@ -230,6 +250,8 @@ const GRUPLAR = {
     const o = await oyun(), ses = await J('SahneOyun.sesGunluk');
     t('blank Mystery: no Mystery card, hooks.mystery never called, no bonus follows; 2 medallions on the board (natural)', [await J('window.__myKart'), o.kanca.includes('mystery'), o.kanca.includes('bonusStart'), nS(b)], [0, false, false, 2]);
     ok('blank Mystery: with 2 medallions on screen the columns still turning slow down (anticipation)', (ses.anticipation || 0) > 0, ses.anticipation || 0);
+    const ilk = b.events.find(e => e.type === 'reveal').board;
+    t('Mystery 2 columns (owner 2 Dec): one medallion in reel 1 and one in reel 2 of the paid spin, exactly 2 when blank', [ilk[0].filter(x => x === 'S').length, ilk[1].filter(x => x === 'S').length, nS(b)], [1, 1, 2]);
     t('Mystery stays on after the spin (switched off only by the player); balance = RGS', [(await durum()).feature, (await durum()).balance], ['mystery', 1000 * S - 300 * S + b.payoutMultiplier * S / 100]);
     const g = kitap('mystery', ID.myGarden);
     mock.ayar({ force: { mystery: ID.myGarden } }); await p.eval(izle); await p.eval('window.__oyun.kanca.length = 0');
@@ -262,7 +284,7 @@ const GRUPLAR = {
     const t0 = Date.now(), r = await p.eval(`${K}.gec()`); await kadar(`${K}.durum().bekleyen === 'bonustotal'`, 6000); const ms = Date.now() - t0;
     const o = await oyun();
     ok('skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)', r === true && o.skip === 1 && ms < 3000 && o.kanca.filter(k => k === 'fsSpin').length < b.events.filter(e => e.type === 'reveal' && e.gameType === 'freegame').length, { r, ms, fsSpin: o.kanca.filter(k => k === 'fsSpin').length });
-    t('skip: the total card shows the FULL bonus win', [o.son.bonusEnd.skipped, o.son.bonusEnd.win, await metin('bonustotal-amount')], [true, son.win, '$' + para(son.win * S / 100, true)]);
+    t('skip: the total shows the FULL round total (the bar\'s figure)', [o.son.bonusEnd.skipped, o.son.bonusEnd.win, await metin('bonustotal-amount')], [true, b.payoutMultiplier, '$' + para(b.payoutMultiplier * S / 100, true)]);
     t('skip: the board shows the bonus\'s last board', await p.eval('SahneOyun.tahta.tahta()'), sonT);
     await p.eval('window.__tut = false'); await bosta();
     t('skip: the payout is not reduced', (await durum()).balance, 999 * S + b.payoutMultiplier * S / 100);

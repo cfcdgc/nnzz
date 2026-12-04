@@ -80,6 +80,8 @@ function replay(b, mode, layer, check) {
       if (!fsOn) {
         firstBonus = scatters().length;
         if (layer.k) check(layer.k.v.includes(firstBonus), 'round is in the wrong layer (BONUS ' + firstBonus + ') ' + id);
+        // Mystery Sun (kurallar.md §6): the buy spin always shows a BONUS on reels 1 and 2; the empty outcome stops at exactly 2
+        if (mode === 'mystery') check(e.bonusReels[0] + e.bonusReels[1] >= 2 && (layer.ad !== 'none' || firstBonus === 2), 'Mystery buy spin without 2 BONUS on reels 1-2 ' + id);
       }
       if (!STATE[fsOn ? kind : state].keep) level = STATE[fsOn ? kind : state].start;
     }

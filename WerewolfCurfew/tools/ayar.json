@@ -1,13 +1,15 @@
 {
   "ad": "Werewolf Curfew",
   "slug": "werewolf-curfew",
-  "surum": "0.1.0",
+  "surum": "0.2.1",
   "marka": "aw",
   "port": 8820,
   "pakete": [
     "assets/art/sym",
     "assets/art/bonus",
-    "assets/art/logo"
+    "assets/art/logo",
+    "assets/art/giris",
+    "assets/art/maskot"
   ],
   "magaza": "store"
 }

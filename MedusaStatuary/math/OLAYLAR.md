@@ -26,8 +26,9 @@ Olaylar kitapta yazıldıkları sırayla oynatılır; **`finalWin` her zaman son
   Unveiled: orta satır (r = 2) 6 taş WILD ile açılır, heykeller iki basamak çıkar, **en az 300× öder** (altında kalırsa sonda 300×'e tamamlanır).
 - **One Glance (tek spin):** ücretli spinde bir satırın tamamı (r = 1, 2 ya da 3) WILD düşer, bu yüzden her alım öder; respinler taban
   kuralıyla oynar (BONUS yok).
-- **Mystery Stare:** tek spin; düşen BONUS sayısı sonucu belirler (0–2 = bonus yok, sayı tabanın doğal 0–2 dağılımından; 3/4/5 =
-  Stone Garden / Gorgon Glare / Unveiled). Paylar kesin: %25 / %33 / %34 / %8.
+- **Mystery Stare:** tek spin; düşen BONUS sayısı sonucu belirler (2 = bonus yok; 3/4/5 = Stone Garden / Gorgon Glare / Unveiled).
+  Paylar kesin: %25 / %33 / %34 / %8. **Her Mystery spininde (boş dahil) 1. ve 2. sütunda birer BONUS iner** (`bonusPerCol[0]` =
+  `bonusPerCol[1]` = 1; sahip kuralı 2 Ara 2026). Boşta üçüncü gelmez; bonuslarda kalan BONUS'lar 3.–6. sütunlara düşer.
 
 ## Olaylar
 | Olay | Alanlar | Ne zaman / sahne ne yapar |
@@ -51,7 +52,7 @@ Sıra örnekleri:
 - Bonuslu taban: `reveal(0, bonus 3) → [win → petrify → reveal …] → (spinEnd) → trigger → fsTrigger → reveal(freegame, left 2) → … → fsEnd → finalWin`.
 - Satın alınan Stone Garden / Gorgon Glare: tabanla aynı; ücretli spin 3 / 4 BONUS gösterir (kendi kazancını öder), sonra bonus.
 - One Glance: `glance → reveal(0, WILD satırı) → win → petrify → reveal(1) … → spinEnd → finalWin`.
-- Mystery: `mystery → reveal(0, BONUS 0–2 / 3 / 4 / 5) → … → (trigger → fsTrigger → … → (floor) → fsEnd) → finalWin`.
+- Mystery: `mystery → reveal(0, BONUS 2 / 3 / 4 / 5; ilk ikisi hep 1. ve 2. sütunda) → … → (trigger → fsTrigger → … → (floor) → fsEnd) → finalWin`.
 
 Notlar (sahne için):
 - **Ekrandaki büyük çarpan** `win.lines[].mult`: dizideki kaidelerin toplamı (ör. x25 + x50 + x100 = x175). Kaideler her an okunur olmalı;

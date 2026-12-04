@@ -1,7 +1,7 @@
 {
   "game": "werewolf_curfew",
   "studio": "AsteraWorks",
-  "builtAt": "2026-12-02T02:50:38.503Z",
+  "builtAt": "2026-12-02T11:42:29.379Z",
   "targetRtp": 96.22,
   "rtpBand": [
     96.15,
@@ -546,18 +546,18 @@
       "cost": 300,
       "label": "Mystery Moon",
       "rtp": 96.22,
-      "hitRate": 0.8464,
-      "hitOneIn": 1.181,
-      "winBelowCostPct": 67.55,
+      "hitRate": 0.8205,
+      "hitOneIn": 1.219,
+      "winBelowCostPct": 64.92,
       "maxWin": 10000,
-      "maxWinOneIn": 1292,
+      "maxWinOneIn": 1335,
       "maxWinNatural": {
-        "found": 1633,
+        "found": 1584,
         "searched": 1420000
       },
-      "tilt": 0.01361,
-      "naturalRtp": 95.5,
-      "books": 70079,
+      "tilt": 0.01178,
+      "naturalRtp": 95.593,
+      "books": 70106,
       "layers": [
         {
           "ad": "none",
@@ -570,9 +570,9 @@
           "keptFromSearch": 0,
           "published": 20000,
           "maxWinRoundsFound": 0,
-          "naturalMeanX": 0.5883,
+          "naturalMeanX": 0.2722,
           "tableShare": 0.25,
-          "meanWinX": 0.5893
+          "meanWinX": 0.2724
         },
         {
           "ad": "bell",
@@ -582,12 +582,12 @@
           "sims": 15000,
           "search": 600000,
           "keepX": 1000,
-          "keptFromSearch": 548,
-          "published": 15548,
-          "maxWinRoundsFound": 1,
-          "naturalMeanX": 94.8657,
+          "keptFromSearch": 574,
+          "published": 15574,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 94.7869,
           "tableShare": 0.33,
-          "meanWinX": 95.1037
+          "meanWinX": 94.9941
         },
         {
           "ad": "full",
@@ -597,12 +597,12 @@
           "sims": 15000,
           "search": 600000,
           "keepX": 4000,
-          "keptFromSearch": 3646,
-          "published": 18646,
-          "maxWinRoundsFound": 582,
-          "naturalMeanX": 291.942,
+          "keptFromSearch": 3648,
+          "published": 18648,
+          "maxWinRoundsFound": 574,
+          "naturalMeanX": 293.1457,
           "tableShare": 0.34,
-          "meanWinX": 296.0547
+          "meanWinX": 296.7337
         },
         {
           "ad": "unh",
@@ -612,50 +612,50 @@
           "sims": 12000,
           "search": 200000,
           "keepX": 6000,
-          "keptFromSearch": 3885,
-          "published": 15885,
-          "maxWinRoundsFound": 1050,
-          "naturalMeanX": 1947.3522,
+          "keptFromSearch": 3884,
+          "published": 15884,
+          "maxWinRoundsFound": 1010,
+          "naturalMeanX": 1947.0304,
           "tableShare": 0.08,
-          "meanWinX": 1955.8732
+          "meanWinX": 1954.4298
         }
       ],
       "bonuses": {
         "bell": {
           "name": "Curfew Bell",
           "oneIn": 3.0303,
-          "meanWinX": 94.7113,
-          "meanSpins": 12.432,
-          "retriggerPct": 8.01,
+          "meanWinX": 94.7361,
+          "meanSpins": 12.449,
+          "retriggerPct": 8.31,
           "floorSpinsPct": 0,
           "meanStickyClaws": 0,
           "endsAtFullMoonOrMorePct": 99.18,
           "pAtLeast5000xPct": 0.0005,
-          "maxWinPct": 0.0002
+          "maxWinPct": 0
         },
         "full": {
           "name": "Full Moon",
           "oneIn": 2.94118,
-          "meanWinX": 295.7159,
-          "meanSpins": 12.436,
-          "retriggerPct": 8.18,
+          "meanWinX": 296.4656,
+          "meanSpins": 12.429,
+          "retriggerPct": 7.96,
           "floorSpinsPct": 0,
-          "meanStickyClaws": 4.91,
+          "meanStickyClaws": 4.908,
           "endsAtFullMoonOrMorePct": 100,
-          "pAtLeast5000xPct": 0.4267,
-          "maxWinPct": 0.1011
+          "pAtLeast5000xPct": 0.4344,
+          "maxWinPct": 0.0992
         },
         "unh": {
           "name": "Unhinged",
           "oneIn": 12.5,
-          "meanWinX": 1955.6487,
-          "meanSpins": 15.511,
-          "retriggerPct": 9.76,
-          "floorSpinsPct": 0.359,
+          "meanWinX": 1954.1375,
+          "meanSpins": 15.505,
+          "retriggerPct": 9.73,
+          "floorSpinsPct": 0.323,
           "meanStickyClaws": 0,
           "endsAtFullMoonOrMorePct": 100,
-          "pAtLeast5000xPct": 3.547,
-          "maxWinPct": 0.537
+          "pAtLeast5000xPct": 3.5485,
+          "maxWinPct": 0.5149
         }
       },
       "bigWins": {
@@ -664,25 +664,43 @@
         "note": "line multiplier = claws on the line x the moon of that spin"
       },
       "winTiers": {
-        "atLeast20xOneIn": 1.47923,
-        "atLeast100xOneIn": 2.82836,
-        "atLeast1000xOneIn": 11.74
+        "atLeast20xOneIn": 1.48124,
+        "atLeast100xOneIn": 2.83402,
+        "atLeast1000xOneIn": 11.6984
       },
       "risk": {
-        "stdDevBet": 752.705,
-        "stdDevPerCost": 2.509,
-        "pAtLeast5000x": 0.00429,
-        "pAtLeast10000x": 0.000774,
+        "stdDevBet": 753.803,
+        "stdDevPerCost": 2.513,
+        "pAtLeast5000x": 0.004317,
+        "pAtLeast10000x": 0.0007492,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 5437.7,
-        "cvar1pctPerCost": 18.13
+        "cvar1pctBet": 5457.4,
+        "cvar1pctPerCost": 18.19
       },
-      "seconds": 51.1,
+      "seconds": 140,
       "mysteryShares": {
         "none": 0.25,
         "bell": 0.33,
         "full": 0.34,
         "unh": 0.08
+      },
+      "mysteryFirstTwo": {
+        "books": 70106,
+        "withTwoOnReels12": 70106,
+        "bonusCountByResult": {
+          "none": {
+            "2": 20000
+          },
+          "bell": {
+            "3": 15574
+          },
+          "full": {
+            "4": 18648
+          },
+          "unh": {
+            "5": 15884
+          }
+        }
       },
       "resultFloor": {
         "price": 300,
@@ -691,33 +709,39 @@
             "minX": 0,
             "p10X": 0,
             "medianX": 0,
-            "meanX": 0.589,
-            "belowPricePct": 99.9949
+            "meanX": 0.272,
+            "belowPricePct": 100
           },
           "bell": {
-            "minX": 0.06,
-            "p10X": 22.26,
-            "medianX": 70.15,
-            "meanX": 95.104,
-            "belowPricePct": 96.9514
+            "minX": 0,
+            "p10X": 22.04,
+            "medianX": 70.5,
+            "meanX": 94.994,
+            "belowPricePct": 96.939
           },
           "full": {
             "minX": 0,
             "p10X": 15,
             "medianX": 93.5,
-            "meanX": 296.055,
-            "belowPricePct": 76.217
+            "meanX": 296.734,
+            "belowPricePct": 76.1274
           },
           "unh": {
             "minX": 300,
-            "p10X": 778,
+            "p10X": 776,
             "medianX": 1604,
-            "meanX": 1955.873,
+            "meanX": 1954.43,
             "belowPricePct": 0
           }
         }
       }
     }
+  },
+  "mergedFrom": {
+    "builtAt": "2026-12-02T02:50:38.503Z",
+    "rebuilt": [
+      "mystery"
+    ]
   },
   "checks": {
     "rtpInBrandBand": true,
@@ -735,6 +759,7 @@
     "maxCost": true,
     "mysterySharesExact": true,
     "nightAlwaysPays": true,
+    "mysteryFirstTwoReels": true,
     "mysteryTopFloor": true
   }
 }

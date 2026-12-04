@@ -3,9 +3,9 @@
  "seconds": 3.9,
  "block": 40,
  "thr": 9,
- "neverMovedBlocks": 0.578125,
- "stillWorstWindow": 0.6076388888888888,
- "stillMedianWindow": 0.548611111111111,
- "pixelsChanged": 0.19384765625,
- "stillWorstWindowOutsideBar": 0.5568627450980392
+ "neverMovedBlocks": 0.5763888888888888,
+ "stillWorstWindow": 0.6475694444444444,
+ "stillMedianWindow": 0.5460069444444444,
+ "pixelsChanged": 0.19310438368055555,
+ "stillWorstWindowOutsideBar": 0.6019607843137255
 }

@@ -48,7 +48,7 @@
     sayac: { tur: 0, olay: {}, kutlama: 0, gecis: 0, taslasma: 0, tirmanis: 0, ufalanma: 0, bakis: 0, pegasus: 0, bonusGoz: [] }, sesGunluk: {} };
   let Y = null, tahta = null, medusa = null, komp = null, grup = null, cerceve = null, logo = null, bolge = null, rakam = null, arka = null;
   let durum = { bonus: null, turbo: 0, hizli: false, mesgul: false, port: false, k: 1, muzik: 'base', heykel: 0 };
-  let st = null, kutlama = null;
+  let st = null, kutlama = null, kuyrukMaske = null;
   const heykeller = new Map();                                     // 'c,r' -> statue actor
   const anah = (c, r) => c + ',' + r;
   const turboMu = () => durum.turbo > 0 || durum.hizli;
@@ -66,7 +66,7 @@
     'bonus/one_glance', 'bonus/stone_garden', 'bonus/gorgon_glare', 'bonus/unveiled', 'bonus/mystery_stare', 'bonus/petrify_burst',
     'sym/plinth', 'sym/helmet_body', 'sym/helmet_crest', 'sym/wild_body', 'sym/wild_head', 'sym/bonus_body', 'sym/bonus_eye']
     .concat(Object.values(ART).map(a => 'sym/' + a), Object.values(ART).filter(a => a !== 'bonus').map(a => 'sym/' + a + '_stone'), [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i),
-      ['torso', 'head', 'head_hiss', 'head_laugh', 'armL', 'armR', 'lidL', 'lidR', 'pupilL', 'pupilR', 'glowL', 'glowR', 'tail'].concat(Array.from({ length: 12 }, (_, i) => 'snake' + String(i).padStart(2, '0'))).map(n => 'maskot/' + n));
+      ['torso', 'head', 'head_hiss', 'head_laugh', 'armL', 'armR', 'lidL', 'lidR', 'pupilL', 'pupilR', 'glowL', 'glowR', 'tail', 'tailEnd'].concat(Array.from({ length: 12 }, (_, i) => 'snake' + String(i).padStart(2, '0'))).map(n => 'maskot/' + n));
 
   async function yukle(o, ilerleme) {
     ilerleme = ilerleme || (() => {});
@@ -89,7 +89,9 @@
       heykel: [...heykeller.values()].map(h => [h.c, h.r, h.id, h.carpan]), kutlama: !!kutlama, kutu: kutu(), muzik: durum.muzik, port: durum.port,
       rozet: heykeller.size, gece: arka ? +arka.gece.alpha.toFixed(2) : 0 }));
     bostaKur();
+    S.every(girisTik); S.every(toplamTik);
     ilerleme(1); SO.hazir = true;
+    girisYukle();                                                    // the intro scenes' art loads in the background
   }
 
   // the kit's painted numerals (ui/gorunum/boya/rakam.webp): digits, x, $, EUR, G, C, S, comma and point
@@ -138,7 +140,11 @@
     const peg = { kap, aktif: false };
     peg.uc = async () => {
       if (peg.aktif) return; peg.aktif = true; SO.sayac.pegasus++;
-      const sag = Math.random() < 0.5, y0 = 70 + Math.random() * 120, k = 0.12 + Math.random() * 0.06, sure = 9 + Math.random() * 4;
+      const sag = Math.random() < 0.5, k = 0.12 + Math.random() * 0.06, sure = 9 + Math.random() * 4;
+      // audit 2 Dec night (red 10): the whole figure stays under the window's top (a wide window shows less sky): its highest
+      // point (wing tip at the top of the flap) is measured from the textures, the window's top is read in this layer's space
+      const ust = kap.parent ? kap.parent.toLocal({ x: 0, y: 0 }).y : 0, yukari = (kanat.texture.height * 0.86 + 28 + govde.texture.height * 0.5) * k;
+      const y0 = Math.max(70, ust + 14 + yukari + 48) + Math.random() * 110;
       kap.visible = true; kap.scale.set(sag ? -k : k, k);
       await S.tween(sure, (e, u) => { const x = sag ? 1380 - u * 1600 : -100 + u * 1600; kap.position.set(x, y0 - 40 * Math.sin(Math.PI * u) + 8 * Math.sin(u * 22)); kanat.rotation = 0.45 * Math.sin(u * sure * 2 * Math.PI * 1.4); }, S.ease.lin, { ambient: true });
       kap.visible = false; peg.aktif = false;
@@ -165,10 +171,16 @@
     const z = new P.Graphics(); z.rect(REEL.x - 2, REEL.y - 2, REEL.w + 4, REEL.h + 4).fill({ color: ZEMIN }); z.label = 'zemin'; grup.addChildAt(z, 1);
     medusa.araya(grup, -20);
     grup.position.set(-MO.x, -MO.y);
+    // audit 2 Dec night (red 1): the torso's tail must END at the pillar, never on it: mask = everything right of the pillar's
+    // right edge (design x 950) plus everything above y 318 (arms, hands, snakes reach up there; the tail is lower, y 340-414)
+    kuyrukMaske = new P.Graphics().rect(950, -4000, 8000, 12000).fill(0xffffff).rect(-4000, -4000, 8000, 4318).fill(0xffffff);
+    kuyrukMaske.label = 'kuyrukMaske'; komp.addChild(kuyrukMaske);
     S.every((dt, t) => { if (arka.kuyruk) arka.kuyruk.rotation = 0.1 * Math.sin(t / 1000 * Math.PI * 2 / 4.6); });
     logo = spr('logo', 0, { ax: 0, ay: 0 }); logo.label = 'logo'; S.katman.on.addChild(logo);
   }
 
+  // portrait: no pillar to go behind; the tail ends in its own painted curl (tailEnd), so the torso is not masked
+  function kuyrukMaskeKoy(ac) { const d = medusa && medusa.parca('torso'); if (!d || !kuyrukMaske) return; d.mask = ac ? kuyrukMaske : null; kuyrukMaske.visible = !!ac; }
   function tahtaKur() {
     // chef 2 Dec (AW31-mystery.jpg): during the tension the stopped columns dim at most ~35 % (kit option karartRenk: tint 0xa6a6ae
     // = x0.65; the kit default 0x4b4b58 left the board nearly black) and each slowed column adds 0.7 s, not 1.2 s (cfg.zaman.makara)
@@ -204,7 +216,7 @@
       // the composed picture: design box 0..1280 x 0..634 (the frame's foot = the bar's top) into the free area
       const s = Math.min(f.w / 1280, f.h / 634), x0 = f.x + (f.w - 1280 * s) / 2, y0 = f.y + (f.h - 634 * s);
       komp.scale.set(s); komp.position.set(x0, y0);
-      medusa.view.position.set(MO.x, MO.y); grup.position.set(-MO.x, -MO.y); medusa.boya('tail', { goster: null }); arka.kuyruk.visible = true;
+      medusa.view.position.set(MO.x, MO.y); grup.position.set(-MO.x, -MO.y); medusa.boya('tail', { goster: null }); medusa.boya('tailEnd', { goster: false }); arka.kuyruk.visible = true; kuyrukMaskeKoy(true);
       const lw = Math.min(LOGO.w * s * 1.08, Math.max(140, (CER.x - 6) * s + x0 - f.x - 10));
       logo.scale.set(lw / logo.texture.width); logo.position.set(Math.max(f.x + 8, x0 + LOGO.x * s), f.y + Math.max(4, LOGO.y * s));
       durum.k = s;
@@ -213,7 +225,7 @@
       const genis = CER.x + CER.w + 20 - CER.x, yuk = CER.y + CER.h - (PORT_MO.y + MBOX[1] - MO.y);
       const s = Math.min(f.w * 0.985 / genis, f.h / yuk), x0 = f.x + (f.w - genis * s) / 2 - CER.x * s, y0 = f.y + f.h - (CER.y + CER.h) * s;
       komp.scale.set(s); komp.position.set(x0, y0);
-      medusa.view.position.set(PORT_MO.x, PORT_MO.y); grup.position.set(-PORT_MO.x, -PORT_MO.y); medusa.boya('tail', { goster: false }); arka.kuyruk.visible = false;
+      medusa.view.position.set(PORT_MO.x, PORT_MO.y); grup.position.set(-PORT_MO.x, -PORT_MO.y); medusa.boya('tail', { goster: false }); medusa.boya('tailEnd', { goster: true }); arka.kuyruk.visible = false; kuyrukMaskeKoy(false);
       const solM = x0 + (PORT_MO.x - (MBOX[2] - MBOX[0]) / 2) * s;           // Medusa's left edge on screen
       const lw = Math.min(f.w * 0.5, Math.max(150, solM - f.x - 12));
       logo.scale.set(lw / logo.texture.width); logo.position.set(f.x + 10, Math.max(f.y + 6, y0 + (PORT_MO.y - (MBOX[3] - MBOX[1]) / 2) * s));
@@ -292,7 +304,7 @@
         tas.scale.set(k0); tas.position.y = y0;
         const p = ef(tas, 0, -sy.size[1] / 2);
         const burst = spr('bonus/petrify_burst', 150 * durum.k); burst.blendMode = 'add'; burst.alpha = 0; burst.position.set(p.x, p.y); S.katman.efekt.addChild(burst);
-        S.Efekt.patlat('tema', p.x, p.y, { adet: 7, doku: [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i), olcek: [0.25, 0.45], hiz: [120, 260], yon: -90, yayilim: 160, yercekimi: 900, donus: [-6, 6] });
+        S.Efekt.patlat('tema', p.x, p.y, { omur: [0.45, 0.85], surtunme: 0.3, salinim: [0, 0], adet: 7, doku: [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i), olcek: [0.25, 0.45], hiz: [120, 260], yon: -90, yayilim: 160, yercekimi: 1400, donus: [-6, 6] });
         S.Efekt.patlat('toz', p.x, p.y + 20 * durum.k, { adet: 6, renk: [0xd8d0c0, 0xffffff], olcek: [0.2, 0.36] });
         await S.tween(d, (e, u) => {
           if (g !== tgen) return;
@@ -312,7 +324,7 @@
       // the statue crumbles at the end of the round: it sinks, shakes, dust and chips, gone
       async ufala() {
         const g = ++gen, p = ef(tas, 0, -40); SO.sayac.ufalanma++;
-        S.Efekt.patlat('tema', p.x, p.y, { adet: 4, doku: ['sym/chip2', 'sym/chip4', 'sym/chip6', 'sym/chip7'], olcek: [0.2, 0.36], hiz: [60, 160], yon: -90, yayilim: 140, yercekimi: 800 });
+        S.Efekt.patlat('tema', p.x, p.y, { omur: [0.45, 0.85], surtunme: 0.3, salinim: [0, 0], adet: 4, doku: ['sym/chip2', 'sym/chip4', 'sym/chip6', 'sym/chip7'], olcek: [0.2, 0.36], hiz: [60, 160], yon: -90, yayilim: 140, yercekimi: 1400 });
         S.Efekt.patlat('toz', p.x, p.y + 30 * durum.k, { adet: 4, renk: [0xc8c0b0, 0xffffff], olcek: [0.18, 0.3] });
         await S.tween(T(0.38), (e, u) => { if (g !== gen) return; ic.alpha = 1 - e; ic.position.set(2.5 * Math.sin(u * 60) * (1 - u), 14 * e); ic.scale.set(1, 1 - 0.12 * e); });
       },
@@ -348,7 +360,15 @@
   // =====================================================================================================================
   // effect hooks of the clips (symbols and Medusa): one place turns a clip's fx event into particles and shakes
   // =====================================================================================================================
+  // audit 2 Dec night (red 2): a gaze beam leaves her EYES while they glow. bakisBekle() forces the petrify reaction (it outranks
+  // react_big, whose eyes are shut) and resolves on the clip's own 'bakis' moment; each beam takes the eye point of its frame.
+  let bakisBek = [];
+  function bakisBekle() {
+    return new Promise(res => { let bitti = false; const f = () => { if (!bitti) { bitti = true; res(); } }; bakisBek.push(f); medusa.tepki('petrify', { oncelik: 4 }); S.wait(T(0.7)).then(f); });
+  }
+  const bakisAralik = n => Math.min(T(0.07), T(0.5) / Math.max(1, n));
   function fx(e, k) {
+    if (k === medusa && e.name === 'bakis' && bakisBek.length) { const w = bakisBek; bakisBek = []; w.forEach(f => f()); }
     const d = e.data || {}, Ef = S.Efekt, at = part => { const p = (part && k.nokta(part)) || { x: 0, y: 0 }; return ef(k.view, p.x, p.y); };
     const renk = d.renk ? parseInt(String(d.renk).replace('#', ''), 16) : 0xffffff;
     try {
@@ -468,7 +488,7 @@
       const free = e.gameType === 'freegame';
       st.adim = e.step; st.son = e; st.tahta = e.board; st.goz = 0; st.hedef = e.board;
       if (e.step === 0 && !free) {
-        hooks.spinStart({ first: true, free: false });
+        hooks.spinStart({ first: true, free: false }); sonGen++;
         st.spinAcik = true; st.kazandi = false; st.tabanKazanc = 0;
         if (heykeller.size) await heykelleriUfala(false);
         if (medusa.durum === 'idle') medusa.tepki('spin');
@@ -507,14 +527,14 @@
     // the old statues of the paying runs climb their rung
     async petrify(e) {
       tahta.kazancTemizle();
-      medusa.tepki('petrify'); SO.sayac.taslasma += e.cells.length;
-      await S.wait(T(0.3));
-      const goz = gozEf();
+      SO.sayac.taslasma += e.cells.length;
+      await bakisBekle();
       sesCal('gaze');
+      const ara = bakisAralik(e.cells.length);
       await Promise.all(e.cells.map((h, i) => (async () => {
-        await S.wait(i * T(0.07));
+        await S.wait(i * ara);
         const q = hucreEf(h.c, h.r);
-        await S.Efekt.uc(goz, q, { renk: ALTIN, sure: T(0.26), yay: -40, olcekSon: 0.6, patlama: { adet: 6 } });
+        await S.Efekt.uc(gozEf(), q, { renk: ALTIN, sure: T(0.26), yay: -40, olcekSon: 0.6, patlama: { adet: 6 } });
         sesCal('petrify', { delay: 0 });
         const s = heykelKoy(h.c, h.r, h.sym, h.mult); await s.tasla();
       })()));
@@ -536,15 +556,15 @@
     },
     // the bonus: the kit's card, then the transition; the board is emptied of statues and the opening stone Wilds are made
     async fsTrigger(e, sonraki, hooks) {
-      st.bonus = e.kind; st.bonusTaban = st.toplam; st.sonLeft = undefined;
-      await hooks.bonusStart({ kind: e.kind, spins: e.respins });
+      st.bonus = e.kind; st.bonusTaban = st.toplam; st.sonLeft = undefined; st.fsOlay = e; st.girisSahne = false; st.ortaYapildi = false; sonGen++;
+      await hooks.bonusStart({ kind: e.kind, spins: e.respins });          // the game's own intro scene plays in here (bonusGiris)
       await bonusGecis(true, e);
       if (!st.gec) {
-        medusa.tepki('petrify'); await S.wait(T(0.3));
-        const goz = gozEf();
+        await bakisBekle();
+        const ara = bakisAralik(e.statues.length);
         await Promise.all(e.statues.map((h, i) => (async () => {
-          await S.wait(i * T(0.06)); const q = hucreEf(h.c, h.r);
-          await S.Efekt.uc(goz, q, { renk: (BONUS[e.kind] || BONUS.garden).renk, sure: T(0.24), yay: -30, olcekSon: 0.6 });
+          await S.wait(i * ara); const q = hucreEf(h.c, h.r);
+          await S.Efekt.uc(gozEf(), q, { renk: (BONUS[e.kind] || BONUS.garden).renk, sure: T(0.24), yay: -30, olcekSon: 0.6 });
           sesCal('petrify'); const s = heykelKoy(h.c, h.r, 'W', h.mult); await s.tasla({ sure: 0.5 });
         })()));
       } else for (const h of e.statues) heykelKoy(h.c, h.r, 'W', h.mult);
@@ -563,31 +583,45 @@
     async fsEnd(e, sonraki, hooks) {
       if (st.gec) { S.saat.skip(false); tahta.kazancTemizle(true); if (st.tahta) tahta.koy(st.tahta); if (st.son && st.son.plinths) heykelleriKur(st.son.plinths, st.son.board); }
       sesCal('bonus_outro');
-      const kart = hooks.bonusEnd({ kind: e.kind, win: e.win, total: st.toplam, skipped: st.gec, capped: st.tavan });
-      await kutla(e.win / 100, kart);
+      // the total scene shows what the bar's BONUS WIN shows: the round's total (the trigger spin's win included), never a second figure
+      const kart = hooks.bonusEnd({ kind: e.kind, win: st.toplam, total: st.toplam, skipped: st.gec, capped: st.tavan });
+      await kart;                                     // ui-core 0.3.3: the game's own total scene (§7) covers the board and celebrates
       await bonusGecis(false, e);
       st.bonus = null; st.gec = false; st.kartli = true;
     },
     // the end of the round: the shell counts BIG / MEGA / EPIC on its card; the stage celebrates behind it
     async finalWin(e, sonraki, hooks) {
       if (st.spinAcik) await spinBitti(hooks, st.tabanKazanc, true);
+      if (!st.bonus) sondur();
       const kart = hooks.final({ win: e.win });
       if (st.kartli) await kart; else await kutla(e.win / 100, kart);
       sayimBitir();
     },
   };
+  /* sondur(): the win picture goes out after the spin (owner 2 Dec night: "after the spin the lines just stay on"). The runs of a
+     spin are shown all together (win); the statues then take the place of the bands (petrify clears them) and the next respin
+     starts, so there is no line-by-line cycle. Whatever is still lit when the round's spin ends (a capped win, the medallions'
+     glow, a statue's halo) fades ~0.9 s later (turbo, autoplay: 0.45 s); the board is back to full brightness within ~1.1 s.
+     A new spin or a bonus cancels it (sonGen). */
+  let sonGen = 0;
+  function sondur() {
+    const gen = ++sonGen, k = turboMu() || (st && st.ctx && st.ctx.auto) ? 0.5 : 1;
+    SO.sayac.sondur = (SO.sayac.sondur || 0) + 1;
+    S.wait(0.9 * k, { ambient: true }).then(() => { if (gen !== sonGen || !tahta) return; tahta.kazancTemizle(); SO.sayac.sonen = (SO.sayac.sonen || 0) + 1; });
+  }
   async function spinBitti(hooks, win, ufala) {
     if (!st.spinAcik) return; st.spinAcik = false;
     if (st.kazandi) hooks.spinEnd({ win: win || 0, total: st.toplam }); else hooks.spinEnd({ win: 0, total: st.toplam });
     if (!st.kazandi && Math.random() < 0.2 && medusa.durum === 'idle' && !st.mystery) medusa.tepki('sad');
     if (ufala) await heykelleriUfala(true);
     if (st.slam) S.saat.slam(false);
+    sondur();
   }
 
   /* oynat(round, hooks, ctx): plays one round's events in order. round.events is the engine's book. */
   async function oynat(round, hooks, ctx) {
     const ev = round.events || [];
-    st = { toplam: 0, bonus: null, tavan: false, gec: false, slam: false, kartli: false, tabanKazanc: 0, son: null, tahta: null, ctx: ctx || {}, spinAcik: false, kazandi: false, adim: 0 };
+    st = { fsOlay: null, girisSahne: false, ortaYapildi: false, toplam: 0, bonus: null, tavan: false, gec: false, slam: false, kartli: false, tabanKazanc: 0, son: null, tahta: null, ctx: ctx || {}, spinAcik: false, kazandi: false, adim: 0 };
     durum.mesgul = true; SO.sayac.tur++; S.saat.skip(false); S.saat.slam(false);
     try {
       for (let i = 0; i < ev.length; i++) {
@@ -620,27 +654,32 @@
     SO.sayac.gecis++;
     const B = BONUS[e.kind] || BONUS.garden, m = gozEf();
     if (ac) {
-      sesCal('bonus_intro');
-      await S.Efekt.gecis.iris({ x: m.x, y: m.y, renk: B.perde, sure: T(0.5), acSure: T(0.6), bekle: 0.3, orta: () => {
-        durum.bonus = e.kind; tahta.kazancTemizle(true);
-        for (const h of [...heykeller.values()]) tahta.yapiskanKaldir(h.c, h.r); heykeller.clear();
-        arka.gece.alpha = B.gece ? 1 : 0;
-        const P = PX(), g = new P.Container(), hale = spr('fx/glow', 520 * durum.k), a = spr(B.amblem, 300 * durum.k), t = tahtaMerkez();
-        hale.tint = B.renk; hale.blendMode = 'add'; g.addChild(hale, a); g.position.set(t.x, t.y); S.katman.ust.addChild(g);
-        S.Efekt.patlat('isilti', t.x, t.y, { adet: 18, alan: [260 * durum.k, 260 * durum.k], renk: [0xffffff, B.renk], katman: S.katman.ust });
-        S.tween(0.8, (k, u) => { g.scale.set(0.55 + 0.5 * k); g.alpha = u < 0.7 ? 1 : 1 - (u - 0.7) / 0.3; hale.rotation = u * 0.6; }, S.ease.out, { ambient: true }).then(() => yokEt(g));
-        muzik(B.muzik);
-      } });
+      if (!st.girisSahne) sesCal('bonus_intro');
+      if (!st.girisSahne) await S.Efekt.gecis.iris({ x: m.x, y: m.y, renk: B.perde, sure: T(0.5), acSure: T(0.6), bekle: 0.3, orta: () => bonusOrta(e) });
+      else if (!st.ortaYapildi) bonusOrta(e);
       S.Efekt.gecis.renk(B.ton[0], { guc: B.ton[1], vinyet: B.ton[2], sure: 0.6 });
       medusa.tepki('bonus'); arka.peg.uc();
+    } else if (st && st.tabanHazir) {
+      // the game's total scene (§7) made the base ready under its cover and faded out over it: no second transition
+      st.tabanHazir = false;
     } else {
-      await S.Efekt.gecis.iris({ x: m.x, y: m.y, renk: 0x1a1024, sure: T(0.45), acSure: T(0.55), orta: () => {
-        durum.bonus = null; tahta.kazancTemizle(true);
-        for (const h of [...heykeller.values()]) tahta.yapiskanKaldir(h.c, h.r); heykeller.clear(); durum.heykel = 0;
-        arka.gece.alpha = 0; muzik('base');
-      } });
+      await S.Efekt.gecis.iris({ x: m.x, y: m.y, renk: 0x1a1024, sure: T(0.45), acSure: T(0.55), orta: tabanaDon });
       S.Efekt.renkKatmani().sifirla(0.5);
     }
+  }
+  // the base made ready after a bonus while something covers the screen (the iris, or the game's own total scene)
+  function tabanaDon() {
+    durum.bonus = null; tahta.kazancTemizle(true);
+    for (const h of [...heykeller.values()]) tahta.yapiskanKaldir(h.c, h.r); heykeller.clear(); durum.heykel = 0;
+    arka.gece.alpha = 0; muzik('base');
+  }
+  // the board made ready for a bonus while something covers the screen (the iris, or the game's own intro scene)
+  function bonusOrta(e) {
+    const B = BONUS[e.kind] || BONUS.garden; if (st) st.ortaYapildi = true;
+    sonGen++; durum.bonus = e.kind; tahta.kazancTemizle(true);
+    for (const h of [...heykeller.values()]) tahta.yapiskanKaldir(h.c, h.r); heykeller.clear();
+    arka.gece.alpha = B.gece ? 1 : 0;
+    muzik(B.muzik);
   }
   // the shell's tier steps (BIG -> MEGA -> EPIC): Medusa laughs again, gold bursts from the plinth
   function kademe() {
@@ -657,11 +696,408 @@
     medusa.tepki('react_big');
     kutlama = { isin: S.Efekt.isinlar(m.x, m.y, { yaricap: 560 * durum.k, renk: ALTIN, alfa: 0.42, katman: S.katman.arka }),
       cesme: S.Efekt.paraCesmesi(alt.x, alt.y, { kazanc: x, sure: 30 }) };
-    S.Efekt.patlat('tema', m.x, m.y, { adet: 10, doku: [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i), olcek: [0.3, 0.55], hiz: [200, 420], yon: -90, yayilim: 140, yercekimi: 900 });
+    S.Efekt.patlat('tema', m.x, m.y, { omur: [0.45, 0.85], surtunme: 0.3, salinim: [0, 0], adet: 10, doku: [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i), olcek: [0.3, 0.55], hiz: [200, 420], yon: -90, yayilim: 140, yercekimi: 1400 });
     S.Efekt.sarsinti(x >= SO.esikler.epic ? 10 : 5, 0.4, { hedef: komp });
     try { await kart; } finally { kutlaBitir(); }
   }
   function kutlaBitir() { const k = kutlama; kutlama = null; if (!k) return; if (k.cesme && k.cesme.durdur) k.cesme.durdur(); if (k.isin) k.isin.kapat(0.4); }
+
+  // =====================================================================================================================
+  // 6. the game's own bonus intro scenes (ui-core 0.3.1, API.md §3; owner 2 Dec night: "the bonus intro screen looks amateur").
+  //    Each bonus has its own full-screen moment with its own painted plate, light, painted name and painted count; Medusa is in
+  //    it (a second puppet of the same definition, coiled round a free-standing marble column: the board frame's right pillar,
+  //    so her tail goes behind it exactly as it goes behind the frame in the game) and her stare makes the bonus's opening
+  //    stone Wilds (Stone Garden 2, Gorgon Glare 5, Unveiled 6) with their plinth multipliers:
+  //      garden    green dusk over the hedge maze: her eyes glow, two snakes strike, green gazes raise two stone serpents
+  //      glare     night on the temple steps: the golden glow swells, five coloured Wilds stand, a gold sweep turns them to stone
+  //      unveiled  midnight dais: dark clouds part from a pink moon, Medusa laughs, six statues rise in a row
+  //    The scene is a pure function of its time (poz): playing, skipping (ctx.atla) and the held last frame are the same code.
+  //    It runs on the ambient clock (turbo does not shorten it: 2.5-2.8 s). The kit keeps the tap layer, the hint and the count.
+  // =====================================================================================================================
+  const GIRIS = {
+    garden: { T: 2.5, ad: 'giris/ad_garden', bg: 'giris/garden', ton: 0x06241c, isik: 0x7fe0a0, adAn: 1.25, sayAn: 1.6, fx: 0.4 },
+    glare: { T: 2.6, ad: 'giris/ad_glare', bg: 'giris/glare', ton: 0x120a24, isik: 0xffd257, adAn: 1.4, sayAn: 1.75, fx: 0.45 },
+    unveiled: { T: 2.8, ad: 'giris/ad_unveiled', bg: 'giris/unveiled', ton: 0x1a0620, isik: 0xff7ad8, adAn: 1.55, sayAn: 1.9, fx: 0.42 },
+  };
+  // Medusa's extent in her view space (design px minus MO) with the tail curl shown: hair top, hip hand, the curl's left end
+  // and its foot (tailEnd: x -279 .. , bottom y 211). No column any more (audit 2 Dec night, red 5): she floats, as in the game
+  const M_UST = 6 - MO.y, M_SAG = 1288 - MO.x, M_SOL = -279, M_ALT = 211;   // M_SOL: the left of the curled tip (art/kuyruk-ucu.py, audit 2 red 1)
+  let G0 = null, girisYuk = null, GR = null, girisCoz = null;
+  const ar = (t, a, b) => Math.max(0, Math.min(1, (t - a) / (b - a)));
+  const mix = (a, b, k) => (Math.round(((a >> 16) & 255) + ((((b >> 16) & 255) - ((a >> 16) & 255)) * k)) << 16) | (Math.round(((a >> 8) & 255) + ((((b >> 8) & 255) - ((a >> 8) & 255)) * k)) << 8) | Math.round((a & 255) + (((b & 255) - (a & 255)) * k));
+  function girisYukle() {
+    if (!girisYuk) girisYuk = (async () => {
+      await S.doku.yukle({ taban: 'assets/art/', dosyalar: ['giris/garden', 'giris/glare', 'giris/unveiled', 'giris/ad_garden', 'giris/ad_glare', 'giris/ad_unveiled', 'giris/respins'] });
+      const meta = await (await fetch('assets/art/giris/rakam.json')).json(), base = await PX().Assets.load('assets/art/giris/rakam.webp');
+      GR = S.Efekt.sayiAtlas(meta, base); GR.line = meta.line;
+    })().catch(e => { console.warn('sahne-oyun: intro art missing', e); });
+    return girisYuk;
+  }
+  // a statue of the scene: plinth (foot at 0,0), the stone serpent on it (and for Gorgon Glare its coloured twin), plinth number
+  function girisHeykel(u, mult, renkli) {
+    const P = PX(), kap = new P.Container(), ic = new P.Container(), st_ = SY().statue, k = u / 200;
+    // contact shadow (audit 3): a soft dark ellipse where the plinth meets the ground, under the plinth's foot
+    const golge = new P.Sprite(S.Efekt.doku('yumusak')); golge.anchor.set(0.5); golge.tint = 0x000000; golge.alpha = 0.7; golge.width = 1.0 * u; golge.height = 0.2 * u; golge.y = 0.01 * u; kap.addChild(golge);
+    kap.addChild(ic);
+    const kaide = spr('sym/plinth', 0, { ax: 0.5, ay: 1 }); kaide.width = st_.plinth.size[0] * k; kaide.height = st_.plinth.size[1] * k; ic.addChild(kaide);
+    const ayak = (st_.symbol.bottom - st_.plinth.y - st_.plinth.size[1]) * k, ss = SY().stone.wild, sy = SY().symbols.wild;
+    const tas = spr('sym/wild_stone', 0, { ax: 0.5, ay: 1 }); tas.width = ss.size[0] * st_.symbol.scale * k; tas.height = ss.size[1] * st_.symbol.scale * k; tas.y = ayak; ic.addChild(tas);
+    let renk = null; if (renkli) { renk = spr('sym/wild', 0, { ax: 0.5, ay: 1 }); renk.width = sy.size[0] * st_.symbol.scale * k; renk.height = sy.size[1] * st_.symbol.scale * k; renk.y = ayak; ic.addChild(renk); tas.alpha = 0; }
+    const n = sayi((60 + 3 * BASAMAK(mult)) * k, { bicim: v => 'x' + Math.round(v) }); n.kur(mult); n.view.y = (st_.text.box[1] + st_.text.box[3] / 2 - st_.plinth.y - st_.plinth.size[1]) * k; ic.addChild(n.view);
+    const w = n.view.getLocalBounds().width, maxW = (st_.text.box[2] + 10) * k; if (w > maxW) n.view.scale.set(n.view.scale.x * maxW / w);
+    return { kap, ic, tas, renk, n, u, tasYap: 0, durdu: false };
+  }
+  // portrait statues (audit 2, red 2: a back row straight behind the front one stood on the serpents' heads): every plinth on the
+  // floor. 4+ statues stand in one zigzag across the width, every second one a step further back (0.3 u higher on screen,
+  // 0.84 the size); a statue is 0.62 u wide, so with u <= step / 0.58 a back plinth never overlaps its front neighbours and its
+  // foot is always seen on the floor between them. 1-3 statues: one row.
+  function portStatu(n, V) {
+    const iki = n >= 4, ad = V.w * 0.92 / Math.max(1, n), arkaK = 0.84, geri = 0.3;
+    const u = Math.min(iki ? ad / ((0.62 + 0.62 * arkaK) / 2 + 0.01) : ad * 0.92, 0.16 * V.h, 260);
+    return { iki, ad, u, arkaK, geri, sol: V.x + V.w * 0.04, tepe: iki ? Math.max(1.05, geri + arkaK * 1.05) : 1.05 };
+  }
+  // a marble step cut from the intro plate's own floor rim (plate v 0.845-0.95, centred): its floor surface is the top fifth, where
+  // the feet stand (feet at y), the gold meander face below; h = the sprite's height; aspect kept (wider crop) up to 40 % of the plate
+  function teras(g, y, h, ton) {
+    const P = PX(), src = S.doku.al(g.D.bg), fr = src.frame, v0 = 0.845, v1 = 0.95, ch = (v1 - v0) * fr.height, s = h / ch;
+    const cw = Math.min(0.4 * fr.width, g.V.w * 1.06 / s), tx = new P.Texture({ source: src.source, frame: new P.Rectangle(fr.x + fr.width * 0.5 - cw / 2, fr.y + v0 * fr.height, cw, ch) });
+    const sp = new P.Sprite(tx); sp.anchor.set(0.5, 0); sp.height = h; sp.width = g.V.w * 1.06; sp.position.set(g.cx, y - 0.2 * h); sp.tintTaban = ton; sp.tint = ton;
+    return sp;
+  }
+  function girisKur(kind, mults) {
+    const P = PX(), D = GIRIS[kind] || GIRIS.garden, V = Y ? Y.gorunen : { x: 0, y: 0, w: 1280, h: 720 };
+    const port = V.h > V.w * 1.05, cx = V.x + V.w / 2, cy = V.y + V.h / 2;
+    const F = SO.serbest && SO.serbest.h > 0 ? SO.serbest : { y: V.y, h: V.h * 0.86 }, altY = Math.min(V.y + V.h, F.y + F.h);
+    const g = { kind, D, V, port, cx, cy, altY, t: 0, isaret: new Set(), hazir: false, heykel: [] };
+    g.kap = new P.Container(); g.kap.label = 'bonusGiris'; S.katman.ust.addChild(g.kap);
+    g.kap.addChild(new P.Graphics().rect(V.x - 80, V.y - 80, V.w + 160, V.h + 160).fill(D.ton));
+    g.kam = new P.Container(); g.kam.pivot.set(cx, cy); g.kam.position.set(cx, cy); g.kap.addChild(g.kam);
+    // the plate covers the window; a portrait window keeps the plate's focal column (fx) on screen
+    g.bg = spr(D.bg, 0); const k = g.bgK = Math.max(V.w / 1536, V.h / 864) * 1.05; g.bg.scale.set(k);
+    const pay = Math.max(0, (1536 * k - V.w) / 2); g.bg.position.set(cx + Math.max(-pay, Math.min(pay, (0.5 - D.fx) * 1536 * k * (port ? 1 : 0.25))), cy); g.kam.addChild(g.bg);
+    // the camera push moves only the backdrop (plate + light/moon/clouds), about the window's centre; Medusa, the statues,
+    // the name and the count keep their layout, so the push never carries them past the window's edge
+    g.bg0 = { x: g.bg.x, y: g.bg.y };
+    g.nok = (u, v) => ({ x: g.bg0.x + (u - 0.5) * 1536 * k, y: g.bg0.y + (v - 0.5) * 864 * k });
+    g.arka = new P.Container(); g.arka.pivot.set(cx, cy); g.arka.position.set(cx, cy); g.kam.addChild(g.arka);
+    g.isik = new P.Sprite(S.Efekt.doku('yumusak')); g.isik.anchor.set(0.5); g.isik.blendMode = 'add'; g.isik.tint = D.isik; g.isik.alpha = 0; g.arka.addChild(g.isik);
+    // Medusa: her hair top 4 % under the window's top; her tail curl ends above the floor band where the tap hint sits.
+    // Portrait (audit of the re-shoot: the painted name sat over her face): the name and the count take the top of the window,
+    // Medusa stands centred between the count and the statues' heads; nothing of her reaches below their heads (audit 2, red 2:
+    // the middle x50 plinth stood over her tail)
+    const bant = (port ? 0.075 : 0.1) * V.h, adTex = S.doku.al(D.ad);
+    const pAd = port ? (() => { const w = Math.min(0.8 * V.w, 620), sc = w / adTex.width, h = adTex.height * sc, y = Math.max(V.y + 0.1 * V.h, V.y + 0.02 * V.h + 1.2 * h / 2 + 0.04 * w + 3), rH = 0.085 * V.h;
+      return { y, alt: y + h * 0.5 + rH * 0.72 + rH * 0.62 }; })() : null;
+    const ust = port ? pAd.alt + 0.01 * V.h : V.y + 0.04 * V.h;
+    let ms;
+    if (port) {   // the statues' heads: the same layout as below (portStatu); a statue is ~1.05 u tall
+      const P0 = portStatu(mults.length, V), tepe = altY - bant - P0.u * P0.tepe;
+      ms = Math.min((tepe - ust) / (M_ALT - M_UST), 0.92 * V.w / (M_SAG - M_SOL)); }
+    else ms = Math.min((altY - bant - 0.06 * V.h - ust) / (M_ALT - M_UST), 0.5 * V.w / (M_SAG - M_SOL));
+    const MY = ust - M_UST * ms, MX = port ? V.x + V.w / 2 - ((M_SAG + M_SOL) / 2) * ms : V.x + V.w * 0.975 - M_SAG * ms;
+    g.ms = ms; g.MX = MX; g.MY = MY;
+    const M = g.M = S.Kukla.olustur(SO.maskotTanim, { tohum: 47 }); M.view.scale.set(ms); M.view.position.set(MX, MY); M.boya('tail', { goster: false }); M.boya('tailEnd', { goster: true });
+    M.on('fx', e => { try { const d = e.data || {}; if (e.name === 'isilti' || e.name === 'toz') { const p = M.nokta(d.part) || { x: 0, y: 0 }, q = g.parc.toLocal(M.view.toGlobal(p)); S.Efekt.patlat(e.name, q.x, q.y, { adet: d.adet || 5, katman: g.parc }); } } catch (x) { /* */ } });
+    g.kam.addChild(M.view);
+    g.parc = new P.Container(); g.kam.addChild(g.parc);
+    // the statues, on the floor left of Medusa (portrait: a front row under her)
+    const n = mults.length, yer = altY - bant, sol = V.x + V.w * (port ? 0.06 : 0.05), sag = port ? V.x + V.w * 0.64 : Math.min(MX + M_SOL * ms - 0.02 * V.w, V.x + 0.62 * V.w);
+    // Unveiled, landscape (audit 3, red 1: the plinths floated 25-30 px above the floor): the feet stand on the plate's round marble
+    // floor, measured in plate units (its back edge is v 0.72, the rim v 0.885), every second statue a step further back; the row
+    // ends left of the kit's tap hint, which lies on that floor. The floor moves with the camera push, so the statues follow it (poz)
+    const zemV = kind === 'unveiled' && !port, ZOOM = 1.06;
+    let sagS = sag;
+    if (zemV) { let ipSol = cx - 0.1 * V.w; try { const r = root.document.querySelector('[data-ui="bonusintro-hint"]').getBoundingClientRect(), ww = root.innerWidth || 0; if (r.width > 0 && ww > 0) ipSol = V.x + r.left / ww * V.w; } catch (e) { /* */ }
+      sagS = Math.min(sag, ipSol - 0.02 * V.w); }
+    const zemY = v => g.nok(0.5, v).y, tutY = y => g.cy + (y - g.cy) * ZOOM;   // plate y at z = 1 -> on screen at the held push
+    const aralik = (sagS - sol) / n, u = Math.min(aralik * (zemV ? 1.45 : n <= 2 ? 0.62 : 1.02), (yer - (V.y + V.h * (port ? 0.42 : 0.4))) * (n <= 2 ? 1 : 0.8), 230);
+    const PS = port ? portStatu(n, V) : null;
+    mults.forEach((m, i) => {
+      if (port) {
+        const arka = PS.iki && i % 2 === 1;
+        const h = girisHeykel(PS.u * (arka ? PS.arkaK : 1), m, kind === 'glare');
+        const x = PS.sol + PS.ad * (i + 0.5), y = yer - (arka ? PS.u * PS.geri : 0);
+        h.kap.position.set(x, y); h.x = x; h.y = y; h.t0 = kind === 'garden' ? 0.92 + i * 0.16 : kind === 'glare' ? 0.18 + Math.abs(i - 2) * 0.06 : 1.05 + i * 0.09;
+        h.kap.alpha = 0; g.heykel.push(h); return;
+      }
+      if (zemV) {
+        const geri = i % 2 === 1, h = girisHeykel(u * (geri ? 0.92 : 1), m, false), x = sol + aralik * (i + 0.5);
+        let z0 = zemY(geri ? 0.745 : 0.775); const enAlt = altY - 0.012 * V.h; if (tutY(z0) > enAlt) z0 = g.cy + (enAlt - g.cy) / ZOOM;
+        const y = tutY(z0); h.zem = z0;
+        h.kap.position.set(x, y); h.x = x; h.y = y; h.t0 = 1.05 + i * 0.09; h.kap.alpha = 0; g.heykel.push(h); return;
+      }
+      const h = girisHeykel(u * (kind === 'glare' ? (i === 2 ? 1.08 : 0.92) : 1), m, kind === 'glare');
+      const x = sol + aralik * (i + 0.5), y = yer - (kind === 'glare' ? (i === 2 ? 0 : (i === 1 || i === 3 ? 0.035 : 0.07) * V.h) : 0);
+      h.kap.position.set(x, y); h.x = x; h.y = y; h.t0 = kind === 'garden' ? 0.92 + i * 0.16 : kind === 'glare' ? 0.18 + Math.abs(i - 2) * 0.06 : 1.05 + i * 0.09;
+      h.kap.alpha = 0; g.heykel.push(h);
+    });
+    // glare statues stand in depth order: the far (higher) ones first
+    // Unveiled, portrait (audit 3, red 1: the back row hung over the sea): the plate's floor is only a thin strip under the tap hint,
+    // so both rows stand on a two-tier marble terrace cut from the plate's own rim (floor surface + gold meander): the back tier's top
+    // at the back row's feet, the front tier's top at the front row's feet, its face running under the bar
+    const terasli = port && kind === 'unveiled';
+    if (terasli) {
+      const yOn = yer, yAr = PS.iki ? yer - PS.u * PS.geri : yer;
+      g.teras = [teras(g, yAr, (yOn - yAr) / 0.6 + 0.02 * V.h, 0xd8cce0), teras(g, yOn, (altY + 0.03 * V.h - yOn) / 0.8, 0xffffff)];
+      g.kam.addChild(g.teras[0]);
+    }
+    if (kind === 'glare' || port || zemV) [...g.heykel].sort((a, b) => a.y - b.y).forEach(h => { if (terasli && h.y >= yer - 0.5 && g.teras[1].parent !== g.kam) g.kam.addChild(g.teras[1]); g.kam.addChild(h.kap); });
+    else g.heykel.forEach(h => g.kam.addChild(h.kap));
+    if (terasli && g.teras[1].parent !== g.kam) g.kam.addChild(g.teras[1]);
+    g.kam.addChild(g.parc);
+    if (kind === 'glare') { g.isinlar = S.Efekt.isinlar(g.nok(0.5, 0.5).x, g.nok(0.5, 0.5).y, { adet: 12, yaricap: 700 * k, renk: 0xffd257, alfa: 0, katman: g.arka }); g.supur = new P.Sprite(S.Efekt.doku('bant')); g.supur.anchor.set(0.5); g.supur.blendMode = 'add'; g.supur.tint = 0xffe48a; g.supur.alpha = 0; g.kam.addChild(g.supur); }
+    if (kind === 'unveiled') {
+      g.ay = new P.Sprite(S.Efekt.doku('yumusak')); g.ay.anchor.set(0.5); g.ay.blendMode = 'add'; g.ay.tint = 0xff9ae0; g.arka.addChild(g.ay);
+      g.bulut = [[0, -1, 0.3, 0.2], [1, 1, 0.66, 0.16], [2, -1, 0.44, 0.34], [0, 1, 0.56, 0.36], [1, -1, 0.2, 0.42]].map(([i, yon, u0, v0]) => { const c = new P.Sprite(S.Efekt.doku('yumusak')); c.anchor.set(0.5); c.tint = [0x2a1236, 0x341640, 0x24102e][i]; c.width = (620 + 90 * i) * k; c.height = (300 + 40 * i) * k; g.arka.addChild(c); return { s: c, yon, u0, v0 }; });
+    }
+    // painted name and painted count: outside the camera (sharp and still once landed)
+    const alanX = port ? cx : (sol + sag) / 2, adW = Math.min(port ? 0.8 * V.w : (sag - sol) * 0.95, port ? 620 : 700);
+    g.ad = new P.Sprite(adTex); g.ad.anchor.set(0.5); g.adS = adW / adTex.width; g.ad.scale.set(g.adS); g.ad.alpha = 0;
+    // the name's centre leaves room for its largest frame (glare zooms in from 1.2x, garden tilts 0.08 rad, a 3 px float): its top stays inside the window
+    // landscape (audit 3, red 2: Glare's "3 RESPINS" covered a serpent's head and touched two crowns): the count's foot stays
+    // 2.5 % of the window above the highest head; first the name rises to its least margin, then name and count shrink together
+    let adY = Math.max(V.y + (port ? 0.1 : 0.15) * V.h, V.y + 0.02 * V.h + 1.2 * g.adS * adTex.height / 2 + 0.04 * adW + 3), rakH = (port ? 0.085 : 0.13) * V.h;
+    if (!port && g.heykel.length) {
+      const tepeH = Math.min(...g.heykel.map(h => h.y - 1.02 * h.u)) - 0.025 * V.h, S0 = g.adS;
+      const ayak = (y, f) => y + adTex.height * S0 * f * 0.5 + 0.13 * V.h * f * (0.72 + 0.6);
+      for (let f = 1; f >= 0.6 - 1e-9; f -= 0.04) {
+        const enUst = V.y + 0.02 * V.h + 1.2 * S0 * f * adTex.height / 2 + 0.04 * adW * f + 3;
+        let y = Math.max(V.y + 0.15 * V.h, enUst); if (ayak(y, f) > tepeH) y = enUst;
+        adY = y; rakH = 0.13 * V.h * f; g.adS = S0 * f; if (ayak(y, f) <= tepeH) break;
+      }
+      g.ad.scale.set(g.adS);
+    }
+    g.adPos = { x: alanX, y: adY }; g.ad.position.set(g.adPos.x, g.adPos.y); g.kap.addChild(g.ad);
+    g.say = new P.Container(); g.rak = new P.Container(); g.say.addChild(g.rak);
+    g.rakH = rakH;
+    g.rs = spr('giris/respins', 0); g.rs.anchor.set(0, 0.5); g.rs.scale.set(g.rakH * 0.5 / g.rs.texture.height); g.say.addChild(g.rs);
+    g.sayPos = { x: alanX, y: g.adPos.y + adTex.height * g.adS * 0.5 + g.rakH * 0.72 }; g.say.position.set(g.sayPos.x, g.sayPos.y); g.say.alpha = 0; g.kap.addChild(g.say);
+    g.deger = null; g.pop = 0;
+    return g;
+  }
+  function rakamYaz(g, v) {
+    if (!GR || g.deger === v) return; g.deger = v; g.pop = 1;
+    for (const c of g.rak.children.slice()) c.destroy();
+    const s = String(v), H = g.rakH, k = H / (GR.line || 241); let x = 0; const sp = [];
+    for (const ch of s) { const t = GR.dokular[ch]; if (!t) continue; const p = new (PX().Sprite)(t); p.scale.set(k); p.x = x; p.y = -H / 2; sp.push(p); g.rak.addChild(p); x += ((GR.adv && GR.adv[ch]) || t.width) * k; }
+    const w = sp.length ? sp[sp.length - 1].x + sp[sp.length - 1].width : 0, ara = H * 0.18, top = w + ara + g.rs.width;
+    g.rak.pivot.set(w / 2, 0); g.rak.x = -top / 2 + w / 2; g.rs.x = -top / 2 + w + ara;
+  }
+  const girisSes = (g, ad, op) => { if (!g.sessiz) sesCal(ad, op); };
+  // the pose of the scene at time t (s); one-shot events fire once when t passes their mark (silent when skipped)
+  function poz(g, t) {
+    const D = g.D, T = D.T, V = g.V, M = g.M, son = t >= T, sar = Math.sin;
+    const bir = (ad, at, fn) => { if (t >= at && !g.isaret.has(ad)) { g.isaret.add(ad); if (!g.sessiz) fn(); } };
+    g.kap.alpha = ar(t, 0, 0.22);
+    // camera: a slow push towards the statues, then it holds and breathes
+    const it = S.ease.out(ar(t, 0, T)), nf = son ? sar((t - T) * 1.3) * 0.004 : 0;
+    const z = 1 + 0.06 * it + nf; if (!g.cikis) { g.bg.scale.set(g.bgK * z); g.bg.position.set(g.cx + (g.bg0.x - g.cx) * z, g.cy + (g.bg0.y - g.cy) * z); g.arka.scale.set(z); }
+    // statues standing on the plate's floor follow it through the push; the terrace takes the plate's light (its tint, times its own)
+    if (!g.cikis) for (const h of g.heykel) if (h.zem != null) { h.y = g.cy + (h.zem - g.cy) * z; h.kap.y = h.y; }
+    if (g.teras) { const b = g.bg.tint; for (const s of g.teras) { const c = s.tintTaban; s.tint = (Math.round(((b >> 16) & 255) * ((c >> 16) & 255) / 255) << 16) | (Math.round(((b >> 8) & 255) * ((c >> 8) & 255) / 255) << 8) | Math.round((b & 255) * (c & 255) / 255); } }
+    const goz = () => { const p = M.nokta('glowL'), q = M.nokta('glowR'); return g.parc.toLocal(M.view.toGlobal({ x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 })); };
+    g.isik.position.set(g.MX - 40 * g.ms, g.MY - 60 * g.ms); g.isik.width = 620 * g.ms; g.isik.height = 760 * g.ms;
+    bir('ses', 0.02, () => girisSes(g, 'bonus_intro'));
+    if (g.kind === 'garden') {
+      g.bg.tint = mix(0x2a4a50, 0xffffff, S.ease.out(ar(t, 0, 0.7)));
+      g.isik.alpha = 0.28 * ar(t, 0.3, 0.9) * (0.9 + 0.1 * sar(t * 3));
+      bir('koz', 0.15, () => S.Efekt.patlat('koz', V.x + V.w * 0.35, V.y + V.h * 0.55, { adet: 26, alan: [V.w * 0.6, V.h * 0.4], renk: [0xb8ffb0, 0x7fe0a0], katman: g.parc, ambient: true }));
+      bir('bak', 0.3, () => { M.tepki('petrify'); girisSes(g, 'hiss'); });
+      g.heykel.forEach((h, i) => bir('gaz' + i, h.t0 - 0.22, () => { girisSes(g, 'gaze'); S.Efekt.uc(goz(), { x: h.x, y: h.y - h.u * 0.55 }, { renk: 0x9dffb0, sure: 0.24, yay: -60, olcekSon: 0.6, patlama: { adet: 10 }, katman: g.parc }); }));
+      bir('gul', 1.75, () => M.tepki('react_small'));
+    } else if (g.kind === 'glare') {
+      const ac = S.ease.inOut(ar(t, 0.05, 0.95)); g.bg.tint = mix(0x3a2a58, 0xffffff, ac);
+      if (g.isinlar && g.isinlar.view) { g.isinlar.view.alpha = 0.5 * ac; g.isinlar.view.rotation = t * 0.12; }
+      g.isik.alpha = 0.35 * ac;
+      bir('isik', 0.1, () => { M.tepki('multiplier'); girisSes(g, 'glance_sweep'); });
+      bir('bak', 0.7, () => { M.tepki('petrify'); girisSes(g, 'gaze'); const p = goz(); S.Efekt.sokHalkasi(p.x, p.y, { yaricap: 150 * g.ms, renk: 0xffd257, sure: 0.5, katman: g.parc }); });
+      // the gold sweep: from Medusa's side to the far left, turning each coloured Wild to stone as it passes
+      const sw = ar(t, 0.95, 1.4), x0 = g.MX + M_SOL * g.ms, x1 = V.x - 0.05 * V.w, sx = x0 + (x1 - x0) * S.ease.inOut(sw);
+      const hs = g.heykel; g.supur.position.set(sx, (hs.length ? hs[2 % hs.length].y : g.altY) - (hs.length ? hs[0].u * 0.5 : 0)); g.supur.width = 0.42 * V.h; g.supur.height = 0.9 * V.h; g.supur.rotation = Math.PI / 2; g.supur.alpha = sw > 0 && sw < 1 ? 0.75 : 0;
+      for (const h of hs) { const k2 = sw > 0 ? ar(x0 - sx, x0 - h.x - h.u * 0.1, x0 - h.x + h.u * 0.25) : 0; h.renk.alpha = 1 - k2; h.tas.alpha = k2;
+        bir('tas' + h.x, sw > 0 && k2 > 0.3 ? 0 : 99, () => { girisSes(g, 'petrify'); S.Efekt.patlat('tema', h.x, h.y - h.u * 0.55, { omur: [0.45, 0.85], surtunme: 0.3, salinim: [0, 0], adet: 6, doku: [0, 1, 2, 3, 4, 5, 6, 7].map(i => 'sym/chip' + i), olcek: [0.22, 0.4], hiz: [120, 260], yon: -90, yayilim: 160, yercekimi: 1400, katman: g.parc }); S.Efekt.patlat('toz', h.x, h.y - h.u * 0.3, { adet: 5, katman: g.parc }); }); }
+      bir('sars', 1.0, () => S.Efekt.sarsinti(8, 0.4, { hedef: g.kam }));
+      bir('gul', 1.5, () => { M.tepki('react_big'); girisSes(g, 'laugh'); });
+    } else {
+      const ac = S.ease.inOut(ar(t, 0.2, 1.05)); g.bg.tint = mix(0x6a4a8c, 0xffffff, ac);
+      const ay = g.nok(0.5, 0.2); g.ay.position.set(ay.x, ay.y); g.ay.width = g.ay.height = 520 * g.bgK * (0.8 + 0.2 * ac) * (1 + 0.03 * sar(t * 1.6)); g.ay.alpha = 0.55 * ac;
+      for (const b of g.bulut) { const p = g.nok(b.u0 + b.yon * 0.42 * S.ease.in(ar(t, 0.25, 1.1)), b.v0); b.s.position.set(p.x + 6 * sar(t * 0.8 + b.u0 * 9), p.y); b.s.alpha = 0.97 * (1 - ar(t, 0.7, 1.15)); }
+      g.isik.alpha = 0.32 * ac * (0.9 + 0.1 * sar(t * 2.4));
+      bir('perde', 0.25, () => { M.tepki('bonus'); girisSes(g, 'hiss'); });
+      bir('bak', 0.95, () => { M.tepki('petrify'); girisSes(g, 'gaze'); const p = goz(); S.Efekt.sokHalkasi(p.x, p.y, { yaricap: 170 * g.ms, renk: 0xff7ad8, sure: 0.5, katman: g.parc }); S.Efekt.patlat('isilti', V.x + V.w * 0.35, V.y + V.h * 0.45, { adet: 22, alan: [V.w * 0.6, V.h * 0.5], renk: [0xffffff, 0xff9ae0], katman: g.parc }); });
+      bir('gul', 1.95, () => { M.tepki('react_big'); girisSes(g, 'laugh'); });
+    }
+    // statues rise from the floor (garden, unveiled) or pop onto the steps (glare): overshoot and settle, dust at the foot
+    for (const h of g.heykel) {
+      const a = ar(t, h.t0, h.t0 + 0.38), e = S.ease.back(a);
+      h.kap.alpha = Math.min(1, a * 5); h.ic.scale.set(0.7 + 0.3 * Math.min(1.08, e), Math.max(0, e)); h.ic.y = 0;
+      bir('cik' + h.x, h.t0, () => { girisSes(g, g.kind === 'glare' ? 'plinth_up' : 'petrify', { delay: 0 }); S.Efekt.patlat('toz', h.x, h.y - 6, { adet: 6, renk: [0xe8e0d0, 0xffffff], katman: g.parc }); if (g.kind !== 'glare') S.Efekt.patlat('tema', h.x, h.y - h.u * 0.4, { omur: [0.45, 0.85], surtunme: 0.3, salinim: [0, 0], adet: 5, doku: [0, 2, 4, 6].map(i => 'sym/chip' + i), olcek: [0.2, 0.34], hiz: [100, 220], yon: -90, yayilim: 140, yercekimi: 1400, katman: g.parc }); });
+      if (son) h.ic.y = -1.5 * sar((t - T) * 2 + h.x * 0.01);
+    }
+    // the name: lands on its mark (drops / stamps / rises out of the moonlight), overshoots, settles; then floats a little
+    const ak = ar(t, D.adAn - 0.05, D.adAn + 0.45), ae = S.ease.back(ak);
+    if (g.kind === 'garden') { g.ad.scale.set(g.adS); g.ad.rotation = (1 - ak) * -0.08; g.ad.position.set(g.adPos.x, Math.max(g.adPos.y - (1 - ae) * 0.05 * V.h, V.y + 0.012 * V.h + g.ad.height / 2 + Math.abs(Math.sin(g.ad.rotation)) * g.ad.width / 2)); }
+    else if (g.kind === 'glare') { g.ad.position.set(g.adPos.x, g.adPos.y); g.ad.scale.set(g.adS * (1.2 - 0.2 * S.ease.out(ak))); g.ad.rotation = 0; }
+    else { g.ad.position.set(g.adPos.x, g.adPos.y + (1 - ae) * 0.06 * V.h); g.ad.scale.set(g.adS * (0.6 + 0.4 * ae)); g.ad.rotation = 0; }
+    g.ad.alpha = Math.min(1, ak * 4);
+    bir('ad', D.adAn, () => { girisSes(g, 'mult_show', { tier: 3 }); S.Efekt.patlat('isilti', g.adPos.x, g.adPos.y, { adet: 16, alan: [g.ad.width * 0.8, g.ad.height * 0.5], renk: [0xffffff, D.isik], katman: g.kap }); if (g.kind === 'glare') S.Efekt.sokHalkasi(g.adPos.x, g.adPos.y, { yaricap: 300, renk: 0xffd257, sure: 0.45, katman: g.kap }); });
+    if (son) g.ad.y = g.adPos.y + sar((t - T) * 1.6) * 3;
+    // the count: the painted number counts with the kit and pops on every step, RESPINS beside it
+    const sk = S.ease.back(ar(t, D.sayAn, D.sayAn + 0.35)); g.say.alpha = Math.min(1, ar(t, D.sayAn, D.sayAn + 0.12)); g.say.scale.set(0.6 + 0.4 * sk);
+    g.pop = Math.max(0, g.pop - 0.12); g.rak.scale.set(1 + 0.22 * g.pop);
+    if (son && !g.hazir) { g.hazir = true; SO.sayac.giris = (SO.sayac.giris || 0) + 1; }
+  }
+  function girisTik(dt) {
+    const g = G0; if (!g || g.bitti) return;
+    g.t += dt / 1000; poz(g, g.t); if (g.sayKontrol) g.sayKontrol();
+    if (g.t >= g.D.T && girisCoz && (g.sayildi || g.atlandi)) { const c = girisCoz; girisCoz = null; c(); }
+  }
+  /* oyun.bonusGiris(ctx) -> Promise: resolves on the held last frame (name and count standing). ctx: ui-core API.md §3 */
+  async function bonusGiris(ctx) {
+    ctx = ctx || {}; await girisYukle();
+    if (G0) girisSil();
+    const e = st && st.fsOlay && st.fsOlay.kind === ctx.kind ? st.fsOlay : null;
+    const mults = e && e.statues && e.statues.length ? e.statues.map(h => h.mult) : (ctx.kind === 'garden' ? [2, 2] : ctx.kind === 'glare' ? [2, 2, 2, 2, 2] : [2, 2, 2, 2, 2, 2]);
+    const g = G0 = girisKur(ctx.kind, mults); SO.sayac.girisTur = Object.assign(SO.sayac.girisTur || {}, { [ctx.kind]: ((SO.sayac.girisTur || {})[ctx.kind] || 0) + 1 });
+    SO.giris = { kind: ctx.kind, ad: g.D.ad, spins: ctx.spins, heykel: mults.length };
+    if (root.Ses && root.Ses.isit) root.Ses.isit(['gaze', 'petrify', 'laugh', 'hiss']);
+    const n = ctx.spins || 0, say = () => {
+      if (g.sayBasladi) return; g.sayBasladi = true;
+      Promise.resolve(ctx.say ? ctx.say((v, done) => { if (g.atlandi && !done) return; rakamYaz(g, done ? n : v); if (!done && !g.atlandi) girisSes(g, 'count_tick', { vol: 0.5 }); }) : null).then(() => { g.sayildi = true; rakamYaz(g, n); });
+    };
+    rakamYaz(g, 0);
+    if (ctx.hizli) { g.sessiz = true; g.t = g.D.T; rakamYaz(g, n); g.sayildi = true; say(); poz(g, g.t); return; }
+    if (ctx.atla) ctx.atla(() => { if (g.bitti) return; g.atlandi = true; g.sessiz = true; g.t = Math.max(g.t, g.D.T); rakamYaz(g, n); say(); poz(g, g.t); g.sessiz = false; });
+    g.sayKontrol = () => { if (g.t >= g.D.sayAn) say(); };
+    return new Promise(res => { girisCoz = res; });
+  }
+  /* oyun.bonusGirisBitti({ kind, hizli }): onto the bonus board. Under the still-covering scene the board is made ready (the
+     bonus's sky, colour, music, statues cleared), then the camera pushes into the stone statues while the scene fades: 0.6 s. */
+  async function bonusGirisBitti(o) {
+    const g = G0; o = o || {};
+    if (st && st.fsOlay) { bonusOrta(st.fsOlay); st.girisSahne = true; }
+    // the way out: the backdrop pushes on (same centre as the scene's push), everything fades; the foreground keeps its layout
+    if (g && !o.hizli) { const z0 = g.arka.scale.x; g.cikis = true; await S.tween(0.6, e => { if (g.bitti) return; const z = z0 + 0.22 * e; g.kap.alpha = 1 - S.ease.in(e); g.bg.scale.set(g.bgK * z); g.bg.position.set(g.cx + (g.bg0.x - g.cx) * z, g.cy + (g.bg0.y - g.cy) * z); g.arka.scale.set(z); g.ad.alpha = 1 - e; g.say.alpha = 1 - e; }, S.ease.out, { ambient: true }); }
+    girisSil();
+  }
+  function girisSil() { const g = G0; G0 = null; girisCoz = null; if (!g) return; g.bitti = true; try { if (g.isinlar) g.isinlar.kapat(0); } catch (e) { /* */ } try { g.M.yokEt(); } catch (e) { /* */ } if (!g.kap.destroyed) g.kap.destroy({ children: true }); }
+
+  // =====================================================================================================================
+  // 7. the game's own bonus total scene (ui-core 0.3.3, API.md §3 "Oyunun kendi sayım sahnesi"; the kit's total card is a red
+  //    in the visual audit). It reuses the bonus's intro art: the same painted plate, lit to full, the bonus's painted name as
+  //    the title, Medusa (a second puppet) laughing beside it. The kit writes the amount, the multiplier and MAX WIN on the line
+  //    handed with ctx.yer; nothing bright sits behind or beside that line (the light and the rays stay round Medusa).
+  //      landscape  name centred at the top, the amount line under it (0.5 of the height), Medusa on the right
+  //      portrait   name at the top, Medusa under it, the amount line under her (0.74)
+  //    Capped: gold rays behind Medusa, a shake and her 'multiplier' glare (the kit's MAX WIN sits on the amount line's panel).
+  //    Way in 1.2 s (autoplay 0.8 s); the held frame breathes; way out 0.6 s, the base board made ready under the cover.
+  // =====================================================================================================================
+  const TOPLAM = { T: 1.2, Toto: 0.8, adAn: 0.25 };
+  let T0 = null, toplamCoz = null;
+  function toplamKur(kind, o) {
+    const P = PX(), D = GIRIS[kind] || GIRIS.garden, V = Y ? Y.gorunen : { x: 0, y: 0, w: 1280, h: 720 };
+    const port = V.h > V.w * 1.05, cx = V.x + V.w / 2, cy = V.y + V.h / 2;
+    const g = { kind, D, V, port, cx, cy, t: 0, T: o.otomatik ? TOPLAM.Toto : TOPLAM.T, isaret: new Set(), capped: !!o.capped, toplam: true };
+    g.kap = new P.Container(); g.kap.label = 'bonusToplam'; S.katman.ust.addChild(g.kap);
+    g.kap.addChild(new P.Graphics().rect(V.x - 80, V.y - 80, V.w + 160, V.h + 160).fill(D.ton));
+    g.kam = new P.Container(); g.kam.pivot.set(cx, cy); g.kam.position.set(cx, cy); g.kap.addChild(g.kam);
+    g.bg = spr(D.bg, 0); const k = g.bgK = Math.max(V.w / 1536, V.h / 864) * 1.05; g.bg.scale.set(k);
+    const pay = Math.max(0, (1536 * k - V.w) / 2); g.bg.position.set(cx + Math.max(-pay, Math.min(pay, (0.5 - D.fx) * 1536 * k * (port ? 1 : 0.25))), cy); g.kam.addChild(g.bg);
+    g.bg0 = { x: g.bg.x, y: g.bg.y };
+    g.arka = new P.Container(); g.arka.pivot.set(cx, cy); g.arka.position.set(cx, cy); g.kam.addChild(g.arka);
+    // the amount line (kit text) and the band it needs; the title sits above it, Medusa beside (landscape) or above it (portrait)
+    g.yer = port ? 0.74 : 0.5;
+    // the kit lays its line out in its own moment layer (the window above the bet bar): measured, not assumed
+    let fY = g.yer; try { const r = root.document.querySelector('[data-ui="bonustotal"]').getBoundingClientRect(), wh = root.innerHeight || 0; if (r.height > 0 && wh > 0) fY = (r.top + g.yer * r.height) / wh; } catch (e) { /* */ }
+    const satirY = V.y + fY * V.h, bantY = (port ? 0.11 : g.capped ? 0.19 : 0.15) * V.h;   // half height of amount + multiplier (+ the kit's MAX WIN)
+    g.satirY = satirY;
+    // Medusa: landscape in the right column, her hair top 5 % under the window top, her tail curl above the floor;
+    // her left end (the tail curl, level with the amount) stays right of the amount line (0.11 W either side of the centre,
+    // the kit's widest amount + multiplier measured at 1280x720 and 1920x990); portrait: centred between the title and the line
+    let ms, MX, MY;
+    if (!port) {
+      const ust = V.y + 0.05 * V.h, alt = V.y + 0.9 * V.h;
+      ms = Math.min((alt - ust) / (M_ALT - M_UST), (V.x + V.w * 0.985 - (cx + (g.capped ? 0.25 : 0.11) * V.w)) / (M_SAG - M_SOL));   // capped: clear of MAX WIN
+      MX = V.x + V.w * 0.985 - M_SAG * ms; MY = ust - M_UST * ms;
+    }
+    // painted name (title): landscape centred over the amount line, between the window's left side and Medusa
+    const adTex = S.doku.al(D.ad);
+    const adW = port ? Math.min(0.84 * V.w, 620) : Math.min(0.4 * V.w, 640);
+    g.adS = adW / adTex.width; const adH = adTex.height * g.adS;
+    g.adPos = { x: cx, y: port ? V.y + 0.035 * V.h + adH * 0.6 : Math.min(satirY - bantY - adH * 0.62, V.y + 0.2 * V.h) };
+    g.adPos.y = Math.max(g.adPos.y, V.y + 0.02 * V.h + 1.15 * adH / 2 + 3);
+    if (port) {
+      const ust = g.adPos.y + adH * 0.62, alt = satirY - bantY - 0.01 * V.h;
+      ms = Math.min((alt - ust) / (M_ALT - M_UST), 0.9 * V.w / (M_SAG - M_SOL));
+      MX = cx - ((M_SAG + M_SOL) / 2) * ms; MY = ust - M_UST * ms;
+    }
+    g.ms = ms; g.MX = MX; g.MY = MY;
+    // the amount line is framed by a soft shade of the plate's night colour (the Gorgon Glare sun sits right behind it)
+    g.golge = new P.Sprite(S.Efekt.doku('yumusak')); g.golge.anchor.set(0.5); g.golge.tint = D.ton; g.golge.alpha = 0;
+    g.golge.position.set(cx, satirY); g.golge.width = (port ? 1.2 : 0.7) * V.w; g.golge.height = 3 * bantY; g.kam.addChild(g.golge);
+    g.isik = new P.Sprite(S.Efekt.doku('yumusak')); g.isik.anchor.set(0.5); g.isik.blendMode = 'add'; g.isik.tint = D.isik; g.isik.alpha = 0; g.arka.addChild(g.isik);
+    g.isik.position.set(MX + ((M_SAG + M_SOL) / 2 + 40) * ms, MY + (M_UST + 160) * ms); g.isik.width = 700 * ms; g.isik.height = 760 * ms;
+    if (g.capped) g.isinlar = S.Efekt.isinlar(g.isik.x, g.isik.y, { adet: 12, yaricap: 420 * ms, renk: 0xffd257, alfa: 0, katman: g.arka });
+    if (kind === 'unveiled') { const ay = new P.Sprite(S.Efekt.doku('yumusak')); ay.anchor.set(0.5); ay.blendMode = 'add'; ay.tint = 0xff9ae0; ay.alpha = 0.4; const q = { x: g.bg0.x, y: g.bg0.y + (0.2 - 0.5) * 864 * k }; ay.position.set(q.x, q.y); ay.width = ay.height = 460 * k; g.arka.addChild(ay); g.ay = ay; }
+    const M = g.M = S.Kukla.olustur(SO.maskotTanim, { tohum: 53 }); M.view.scale.set(ms); M.view.position.set(MX, MY); M.boya('tail', { goster: false }); M.boya('tailEnd', { goster: true });
+    g.kam.addChild(M.view);
+    g.parc = new P.Container(); g.kam.addChild(g.parc);
+    g.ad = new P.Sprite(adTex); g.ad.anchor.set(0.5); g.ad.scale.set(g.adS); g.ad.alpha = 0; g.ad.position.set(g.adPos.x, g.adPos.y); g.kap.addChild(g.ad);
+    g.ust = new P.Container(); g.kap.addChild(g.ust);                          // sparkles over the name
+    return g;
+  }
+  function toplamPoz(g, t) {
+    const T = g.T, son = t >= T, sar = Math.sin, M = g.M, V = g.V;
+    const bir = (ad, at, fn) => { if (t >= at && !g.isaret.has(ad)) { g.isaret.add(ad); if (!g.sessiz) fn(); } };
+    g.kap.alpha = ar(t, 0, 0.18);
+    // the plate settles from a slight push (the intro's camera ended pushed in) and breathes once it holds
+    const it = S.ease.out(ar(t, 0, T)), z = 1.05 - 0.05 * it + (son ? sar((t - T) * 1.3) * 0.004 : 0);
+    if (!g.cikis) { g.bg.scale.set(g.bgK * z); g.bg.position.set(g.cx + (g.bg0.x - g.cx) * z, g.cy + (g.bg0.y - g.cy) * z); g.arka.scale.set(z); }
+    g.bg.tint = mix(0x8a8098, 0xffffff, S.ease.out(ar(t, 0, 0.5)));
+    g.isik.alpha = (g.capped ? 0.42 : 0.3) * ar(t, 0.05, 0.5) * (0.9 + 0.1 * sar(t * 2.6));
+    // the shade behind the amount comes with the amount (the kit shows it on the held frame, at T); before it, it read as a dark
+    // blob in the middle of the scene (audit 2, yellow)
+    g.golge.alpha = 0.8 * ar(t, T - 0.15, T + 0.25);
+    if (g.isinlar && g.isinlar.view) { g.isinlar.view.alpha = 0.5 * ar(t, 0.1, 0.6); g.isinlar.view.rotation = t * 0.1; }
+    bir('gul', 0.02, () => { M.tepki(g.capped ? 'multiplier' : 'react_big', { oncelik: 3 }); girisSes(g, 'laugh'); });
+    if (g.capped) bir('maks', 0.15, () => { S.Efekt.sarsinti(8, 0.4, { hedef: g.kam }); S.Efekt.patlat('isilti', g.isik.x, g.isik.y, { adet: 26, alan: [520 * g.ms, 520 * g.ms], renk: [0xffffff, 0xffd257], katman: g.parc }); });
+    // the name: zooms in from 1.25x onto its mark, overshoots, settles; then floats a little
+    const ak = ar(t, TOPLAM.adAn, TOPLAM.adAn + 0.45), ae = S.ease.back(ak);
+    g.ad.scale.set(g.adS * (1.15 - 0.15 * ae)); g.ad.alpha = Math.min(1, ak * 4);
+    g.ad.position.set(g.adPos.x, g.adPos.y + (son ? sar((t - T) * 1.6) * 3 : 0));
+    bir('ad', TOPLAM.adAn + 0.1, () => { girisSes(g, 'mult_show', { tier: 3 }); S.Efekt.patlat('isilti', g.adPos.x, g.adPos.y, { adet: 16, alan: [g.ad.width * 0.8, g.ad.height * 0.5], renk: [0xffffff, g.D.isik], katman: g.ust }); });
+    if (son && !g.hazir) { g.hazir = true; SO.sayac.toplamHazir = (SO.sayac.toplamHazir || 0) + 1; }
+  }
+  function toplamTik(dt) {
+    const g = T0; if (!g || g.bitti) return;
+    g.t += dt / 1000; toplamPoz(g, g.t);
+    if (g.t >= g.T && toplamCoz) { const c = toplamCoz; toplamCoz = null; c(); }
+  }
+  /* oyun.sayimSahnesi(tur, ctx) -> Promise: resolves on the held frame. 0.3.3 calls it for 'bonustotal' only; other kinds resolve at once */
+  async function sayimSahnesi(tur, ctx) {
+    ctx = ctx || {}; if (tur !== 'bonustotal') return;
+    await girisYukle(); if (T0) toplamSil();
+    const g = T0 = toplamKur(ctx.kind, ctx);
+    SO.toplam = { kind: ctx.kind, capped: !!ctx.capped, yer: g.yer, ad: g.D.ad }; SO.sayac.toplam = (SO.sayac.toplam || 0) + 1;
+    if (ctx.yer) ctx.yer(g.yer);
+    if (root.Ses && root.Ses.isit) root.Ses.isit(['laugh']);
+    // when the kit's count lands: Medusa laughs once more, a sparkle over the name (never behind the amount)
+    if (ctx.sayim) ctx.sayim((v, bitti) => { if (!bitti || g.bitti) return; g.sayildi = true; if (g.sessiz) return; toplamSevin(g); });
+    if (ctx.hizli) { g.sessiz = true; g.t = g.T; toplamPoz(g, g.t); return; }
+    if (ctx.atla) ctx.atla(() => { if (g.bitti) return; g.sessiz = true; g.t = Math.max(g.t, g.T); toplamPoz(g, g.t); g.sessiz = false; g.M.tepki(g.capped ? 'multiplier' : 'react_big', { oncelik: 3 }); });
+    return new Promise(res => { toplamCoz = res; });
+  }
+  function toplamSevin(g) { g.M.tepki('react_big', { oncelik: 3 }); girisSes(g, 'laugh'); S.Efekt.patlat('isilti', g.adPos.x, g.adPos.y, { adet: 20, alan: [g.ad.width * 0.9, g.ad.height * 0.6], renk: [0xffffff, 0xffd257], katman: g.ust }); }
+  /* oyun.sayimSahnesiBitti(tur, { kind, hizli }): back to the base game. Under the still-covering scene the base is made ready
+     (no statue, base sky and music, the bonus tint off), then the plate pushes on while the scene fades: 0.6 s (kit cap 2.5 s) */
+  async function sayimSahnesiBitti(tur, o) {
+    const g = T0; o = o || {};
+    if (tur !== 'bonustotal') return;
+    if (durum.bonus) { tabanaDon(); S.Efekt.renkKatmani().sifirla(0); if (st) st.tabanHazir = true; }
+    if (g && !o.hizli) { const z0 = g.arka.scale.x; g.cikis = true; await S.tween(0.6, e => { if (g.bitti) return; const z = z0 + 0.18 * e; g.kap.alpha = 1 - S.ease.in(e); g.bg.scale.set(g.bgK * z); g.bg.position.set(g.cx + (g.bg0.x - g.cx) * z, g.cy + (g.bg0.y - g.cy) * z); g.arka.scale.set(z); }, S.ease.out, { ambient: true }); }
+    toplamSil();
+  }
+  function toplamSil() { const g = T0; T0 = null; toplamCoz = null; if (!g) return; g.bitti = true; try { if (g.isinlar) g.isinlar.kapat(0); } catch (e) { /* */ } try { g.M.yokEt(); } catch (e) { /* */ } if (!g.kap.destroyed) g.kap.destroy({ children: true }); }
 
   // ---- what the shell tells the stage ----
   function slam() { if (!st || st.slam) return; st.slam = true; tahta.slam(); S.saat.slam(true); }
@@ -674,7 +1110,7 @@
   const _yukle = yukle;
   async function yukleSY(o, ilerleme) { SY_ = await (await fetch('assets/art/sym/sym.json')).json(); return _yukle(o, ilerleme); }
 
-  Object.assign(SO, { yukle: yukleSY, yerlestir, oynat, slam, skip, hiz, bosta, basla, kutu, OLAY, SEMBOLLER, sesKoprusu, kabukSesi, heykelKoy, heykelleriKur });
-  Object.defineProperties(SO, { tahta: { get: () => tahta }, maskot: { get: () => medusa }, durum: { get: () => durum }, komp: { get: () => komp }, heykeller: { get: () => heykeller } });
+  Object.assign(SO, { bonusGiris, bonusGirisBitti, sayimSahnesi, sayimSahnesiBitti, GIRIS, yukle: yukleSY, yerlestir, oynat, slam, skip, hiz, bosta, basla, kutu, OLAY, SEMBOLLER, sesKoprusu, kabukSesi, heykelKoy, heykelleriKur });
+  Object.defineProperties(SO, { sahneGiris: { get: () => G0 }, sahneToplam: { get: () => T0 }, dekor: { get: () => ({ logo, cerceve, kuyruk: arka && arka.kuyruk, serviler: arka ? arka.serv.map(v => v.s) : [], bulutlar: arka ? arka.bulut.map(v => v.s) : [], pegasus: arka && arka.peg.kap, orta: arka && arka.mid }) }, tahta: { get: () => tahta }, maskot: { get: () => medusa }, durum: { get: () => durum }, komp: { get: () => komp }, heykeller: { get: () => heykeller } });
   root.SahneOyun = SO;
 })(typeof window !== 'undefined' ? window : globalThis);

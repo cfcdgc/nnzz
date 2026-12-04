@@ -23,7 +23,9 @@
                              disk starts at x10, every heart raises it TWO levels, it never goes dark. It always pays at
                              least T.night.floor (a bonus that ends below is topped up to it, shown as its own event).
    3+ BONUS during free spins add spins. Mystery Sun (300x, menu only): one spin whose BONUS count picks the outcome:
-   none (0-2 BONUS, natural odds) / Fifth Sun (3) / Feathered Serpent (4) / Night of the Jaguar (5), odds T.mystery.
+   none (2 BONUS) / Fifth Sun (3) / Feathered Serpent (4) / Night of the Jaguar (5), odds T.mystery. Every Mystery spin
+   lands a BONUS on reels 1 AND 2 (so the player sees 2 BONUS at once, empty outcome included); the rest of the outcome's
+   BONUS fall on reels 3-6.
 
    Layered ids ("katmanli kimlikler"): id = layer * KATMAN_BOYU + n (n >= 1). A layer fixes one fact the rules draw
    FIRST (how many BONUS symbols the opening spin shows, or which Mystery outcome came up) and katmanlar(mode) gives
@@ -105,7 +107,7 @@
     } else if (mode === 'mystery') {
       const f = scatterPmf(T.scatter.base), s = f[0] + f[1] + f[2];
       list = T.mystery.kinds.map((kind, i) => ({ ad: kind, kind: kind === 'none' ? null : kind, mystery: kind, olasilik: T.mystery.p[i],
-        k: kind === 'none' ? { v: [0, 1, 2], p: [f[0] / s, f[1] / s, f[2] / s] } : { v: [SCATTERS_OF[kind]], p: [1] } }));
+        k: kind === 'none' ? { v: [2], p: [1] } : { v: [SCATTERS_OF[kind]], p: [1] } }));
     } else if (mode === 'strike') {
       list = [{ ad: 'strike', kind: null, olasilik: 1 }];
     } else {
@@ -127,6 +129,12 @@
     const reels = [0, 1, 2, 3, 4, 5];
     for (let i = 0; i < k; i++) { const j = i + Math.floor(rnd() * (N - i)); const t = reels[i]; reels[i] = reels[j]; reels[j] = t; }
     return reels.slice(0, k).sort((a, b) => a - b);
+  }
+  // Mystery Sun only: reels 1 and 2 always show a BONUS; the other k - 2 sit on reels 3-6, every set equally likely
+  function mysteryReels(rnd, k) {
+    const rest = [2, 3, 4, 5];
+    for (let i = 0; i < k - 2; i++) { const j = i + Math.floor(rnd() * (rest.length - i)); const t = rest[i]; rest[i] = rest[j]; rest[j] = t; }
+    return [0, 1].concat(rest.slice(0, k - 2).sort((a, b) => a - b));
   }
   // one reel: BONUS (if listed) on a random row, the rest WILD (reels 2-5, chance P.wild) or a regular symbol (repeats the
   // regular symbol above it with chance P.stack)
@@ -250,7 +258,7 @@
     }
     const k = pick(rnd, L.k), kind = KIND_BY_SCATTERS(k);
     if (mode === 'mystery') ev.push({ type: 'mystery', kind: L.mystery, name: L.mystery === 'none' ? 'No bonus' : BONUS_NAMES[L.mystery], bonus: k });
-    const scat = scatterReels(rnd, k);
+    const scat = mode === 'mystery' ? mysteryReels(rnd, k) : scatterReels(rnd, k);
     const P = { wild: T.wild.base, stack: T.stack.base };
     const ctx = { rnd, gameType: 'basegame', heights: HEIGHTS, P, rings: 0, start: 0, step: 1, keep: false, serpent: null };
     const g = drawBoard(rnd, HEIGHTS, P, scat);

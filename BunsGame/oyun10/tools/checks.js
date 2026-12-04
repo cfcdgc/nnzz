@@ -195,6 +195,8 @@ const GRUPLAR = {
     ok('bonus trigger: the shell\'s bonus card opens and waits for the player', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 20000), await durum().then(d => d.bekleyen));
     const ft = b.events.find(e => e.type === 'fsTrigger');
     t('bonus card: name and spins from the game', [await metin('bonusintro-name'), await metin('bonusintro-spins-value')], [ft.name, String(ft.spins)]);
+    // ui-core 0.3.1: the game's own intro scene for this kind is on, the kit's card stepped aside (only its tap layer and hint)
+    t('bonus intro: the game\'s own scene for this bonus kind, not the kit card', await J(`[document.querySelector('[data-ui="bonusintro"]').classList.contains('is-sahne'), !!SahneOyun.sahneGiris && SahneOyun.sahneGiris.kind, SahneOyun.giris && SahneOyun.giris.ad, getComputedStyle(document.querySelector('[data-ui="bonusintro-panel"]')).visibility !== 'visible' || getComputedStyle(document.querySelector('[data-ui="bonusintro-panel"]')).opacity === '0']`), [true, ft.kind, 'ad_' + ft.kind, true]);
     const once = await sahne();
     await p.eval('window.__tut = false');
     ok('bonus runs in the bonus look (stage flag set after the transition)', await kadar('SahneOyun.durum.bonus === true', 15000));
@@ -204,6 +206,9 @@ const GRUPLAR = {
     t('hooks: bonusStart, one fsSpin per free spin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
     t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
     t('two transitions (in and out); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, d.bonus], [2, false, null]);
+    t('bonus intro scene removed once the bonus started', await J('SahneOyun.sahneGiris === null'), true);
+    // ui-core 0.3.3: the bonus total is the game's own scene for this kind (its intro art reused), never the kit's card; gone afterwards
+    t('bonus total: the game own scene for this bonus kind (kit 0.3.3), removed after the total', [(o.toplam || []).length, (o.toplam || [])[0] && o.toplam[0].kind, (o.toplam || [])[0] && o.toplam[0].tur, await J('SahneOyun.sahneGiris === null && !!SahneOyun.toplamSahne && SahneOyun.toplamSahne.kind')], [1, ft.kind, 'bonustotal', ft.kind]);
     t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
     hataYok();
     // a retrigger reaches the shell
@@ -372,15 +377,22 @@ const GRUPLAR = {
     yeni({ force: { base: ID.carpan } }); await ac();
     const k = await J(`SahneOyun.kollar.map(k => ({ ad: k.d.ad, kat: k.d.kat, graf: k.g instanceof PIXI.Graphics, gorunur: k.g.visible && k.g.parent !== null, uc: !!k.d.uc, kivrim: !!k.d.kivrim }))`);
     ok('arms: every idle arm is a Graphics drawn along a spline (no segment sprites)', k.length >= 5 && k.every(x => x.graf && x.gorunur) && (await p.eval('typeof SahneOyun.kolCiz')) === 'function', k);
+    ok('arms: eight arms (audit 2 Dec), exactly one ends in the card hand, three legs', k.length === 8 && k.filter(x => x.uc).length === 1 && k.filter(x => /^bacak/.test(x.ad)).length === 3, k.map(x => x.ad));
     ok('arms: at least 3 arms wrap the rail in front of it (curled tips)', k.filter(x => x.kat === 'on' && x.kivrim).length >= 3, k.map(x => x.ad + ':' + x.kat));
     const c0 = await J('SahneOyun.sayac.kol'); await sleep(400);
     ok('arms: they move all the time (redrawn every frame while idle)', (await J('SahneOyun.sayac.kol')) > c0 + 3, [c0, await J('SahneOyun.sayac.kol')]);
     t('idle: no line arm over the board', await J('SahneOyun.durum.hatAcik'), 0);
-    await p.eval(`window.__hatMax = 0; setInterval(() => { window.__hatMax = Math.max(window.__hatMax, SahneOyun.durum.hatAcik); }, 20)`);
+    // audit 2 (K1): the dealing arms are his own front arms, never extra limbs: drawn limbs (idle arms + reaching line arms) <= 8 on every frame
+    await p.eval(`window.__hatMax = 0; window.__uzuvMax = 0; Sahne.every(() => { window.__hatMax = Math.max(window.__hatMax, SahneOyun.durum.hatAcik);
+      const d = SahneOyun.dekor, say = c => c.children.filter(x => x instanceof PIXI.Graphics && x.visible && !x.destroyed).length; window.__uzuvMax = Math.max(window.__uzuvMax, say(d.onKolKap) + say(d.arkaKolKap)); }, { ambient: true })`);
     const h0 = await J('SahneOyun.sayac.hatKolu'); await spin();
     const h1 = await J('SahneOyun.sayac.hatKolu');
     ok('sleeve: one line arm per dealt ace (and a sweep per winning ace line), each pulled back', h1 - h0 >= sl.aces.length && (await J('window.__hatMax')) >= 1, { kol: h1 - h0, as: sl.aces.length, enCok: await J('window.__hatMax') });
     t('after the spin: no line arm left over the board', await J('SahneOyun.durum.hatAcik'), 0);
+    ok('sleeve: the dealing arms are the dealer own front arms: never more than 8 limbs drawn', (await J('window.__uzuvMax')) === 8, await J('window.__uzuvMax'));
+    // owner 2 Dec night ("after the spin the lines just stay on"): lines, labels and the dimming go out by themselves (<= ~2 s; stage x6 here)
+    ok('after the spin: the win lines, labels and the dimming go out by themselves', await kadar('(() => { const d = SahneOyun.tahta.durum(); return d.iz === 0 && d.karartilan === 0 && d.etiket === 0 && d.kazanan === 0; })()', 3000), await J('SahneOyun.tahta.durum()'));
+    ok('the fade ran to its end (sondur -> sonen)', (await J('SahneOyun.sayac.sonen || 0')) >= 1, await J('[SahneOyun.sayac.sondur, SahneOyun.sayac.sonen]'));
     hataYok();
   },
 
@@ -418,6 +430,8 @@ const GRUPLAR = {
       ok('Mystery ' + kind + ': no Mystery card (hooks.mystery never called, the card never opened, nothing waited on "mystery")', !o.kanca.includes('mystery') && !bek.includes('mystery') && !bek.includes('mystery-open'), { kanca: o.kanca.filter(k => k === 'mystery').length, bek });
       t('Mystery ' + kind + ': dice on the board = the count shown on screen = the outcome = the bonus card', [rv.scatters, ft.bonus.length, say && say.S, say && say.n, ADI[n], o.son.bonusStart && o.son.bonusStart.kind], [n, n, n, n, kind, kind]);
       t('Mystery ' + kind + ': the reels after the second die on screen slow down (the book\'s anticipation)', ant, antBek);
+      // owner rule (2 Dec 2026): every purchase spin lands at least 2 BONUS on the first two reels, so every later reel slows
+      t('Mystery ' + kind + ': at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down', [[...rv.board.slice(0, 2 * E.ROWS)].filter(c => c === 'S').length >= 2, antBek], [true, [2, 3, 4, 5, 6]]);
       t('Mystery ' + kind + ': the round pays the book, back to base', [o.son.final.win, await J('SahneOyun.durum.bonus'), istek('/wallet/play').map(l => l.mode)], [b.payoutMultiplier, false, ['mystery']]);
     }
     hataYok();

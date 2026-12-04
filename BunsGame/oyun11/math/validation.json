@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T02:26:05.721Z",
+  "checkedAt": "2026-12-02T12:08:02.740Z",
   "fullVerification": true,
-  "engineSha256": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c",
+  "engineSha256": "558f5c4d7894f1f514b0dfe0edaaebd71fc57b219f2cc08c372aad72afefbe0e",
   "rtpBand": [
     96.68,
     96.7
@@ -201,16 +201,16 @@
     "mystery": {
       "passed": true,
       "books": 62000,
-      "engineSamples": 1864,
-      "rtp": 96.689972,
-      "std": 715.649,
-      "hitPct": 99.44284,
+      "engineSamples": 1846,
+      "rtp": 96.689985,
+      "std": 716.059,
+      "hitPct": 99.481826,
       "maxWin": 5000,
-      "maxWinOneIn": 143,
+      "maxWinOneIn": 145,
       "layers": [
         {
           "ad": "race",
-          "pct": 68.400001,
+          "pct": 68.4,
           "want": 68.4
         },
         {
@@ -220,30 +220,30 @@
         },
         {
           "ad": "king",
-          "pct": 4.799998,
+          "pct": 4.799999,
           "want": 4.8
         }
       ],
       "bonuses": {
         "race": {
-          "meanWinX": 96.9269,
+          "meanWinX": 96.3483,
           "oneIn": 1.46
         },
         "court": {
-          "meanWinX": 290.308,
+          "meanWinX": 289.5579,
           "oneIn": 3.73
         },
         "king": {
-          "meanWinX": 3029.8748,
+          "meanWinX": 3041.2553,
           "oneIn": 20.83
         }
       },
       "examples": {
         "race": 1,
-        "loss": 192,
+        "loss": 628,
         "court": 10000001,
-        "maxWin": 10010717,
-        "king": 20000001
+        "king": 20000001,
+        "maxWin": 20000003
       },
       "errors": []
     }

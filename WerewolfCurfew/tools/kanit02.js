@@ -66,7 +66,7 @@ const birlestir = (ad, w, h, items) => {
 };
 const MCROP = [830, 0, 1280, 640];   // the werewolf in 1280x720 (head, torso, arm, hand on the frame)
 // key points of the puppet, part-local (Kukla.nokta answers in the view's own space = design px of the door group)
-const NOKTA = { basUst: ['head', 0, -110], boyun: ['torso', 0, -470], omuz: ['torso', 120, -400], el: ['hand', 0, 70], kulakL: ['earL', 0, -30], ponpon: ['pompom', 0, 0] };
+const NOKTA = { basUst: ['head', 0, -110], boyun: ['torso', 0, -386], omuz: ['torso', -100, -331], el: ['handR', 0, 40], kulakL: ['earL', 0, -30], ponpon: ['pompom', 0, 0] };
 const KLIPLER = ['idle', 'react_small', 'react_big', 'slash', 'bonus', 'multiplier', 'spin', 'anticipate', 'sad'];
 const HAREKET = path.join(QA, 'kanit', 'maskot-hareket.json');
 async function ornekle(klip, sureMs) {

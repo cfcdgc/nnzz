@@ -399,6 +399,45 @@
 .ui [data-ui="bigwin-amount"], .ui [data-ui="bonustotal-amount"] { font-size: var(--ui-fs-moment); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; width: 100%; text-align: center; font-family: var(--ui-font-display); }
 .ui [data-ui="bigwin-mult"], .ui [data-ui="bonustotal-mult"] { font-size: calc(var(--ui-fs-moment) * .4); font-weight: 700; line-height: 1; min-height: var(--ui-fs-min); }
 .ui [data-ui="bigwin-hint"] { font-size: var(--ui-fs-small); }
+/* 0.3.5: the big-win "tap to continue" reads on any board (it sits over the reels): at least 11 px on a compact dark pill, never
+   faded while the count runs (the tap skips the count as before; only the look changed). :where() keeps the specificity of the
+   rule above, so a skin still paints its own pill (Buns) and the Burst skin keeps its plain hint */
+.ui:where(:not(.ui-skin-burst)) [data-ui="bigwin-hint"] { font-size: max(11px, var(--ui-fs-small)); flex: none; align-self: center; max-width: 92%;
+  padding: .32em 1em; border-radius: 99px; background: rgba(8, 6, 4, .64); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 .2em .8em rgba(0, 0, 0, .45);
+  line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1; }
+/* 0.3.1: the game's own bonus intro scene (oyun.bonusGiris, API.md §3): the card and the skin's decoration step aside, the scene
+   (the game's canvas) shows through, a full-size tap layer stays; its hint fades in once the scene holds its last frame (is-hazir) */
+.ui [data-ui="bonusintro-tap"] { display: none; }
+.ui [data-ui="bonusintro"].is-sahne { background: transparent !important; }
+.ui [data-ui="bonusintro"].is-sahne::before, .ui [data-ui="bonusintro"].is-sahne::after { background: transparent !important; }
+.ui [data-ui="bonusintro"].is-sahne > :not([data-ui="bonusintro-tap"]):not([data-ui="fx"]) { visibility: hidden !important; animation: none !important; }
+.ui [data-ui="bonusintro"].is-sahne > [data-ui="bonusintro-tap"] { display: flex; position: absolute; inset: 0; z-index: 3; align-items: flex-end; justify-content: center;
+  padding-bottom: calc(var(--u) * 5); cursor: pointer; }
+.ui [data-ui="bonusintro-hint"] { font-size: var(--ui-fs-small); opacity: 0; transition: opacity .35s var(--ui-ease); pointer-events: none; }
+/* 0.3.3: the game's own count scene (oyun.sayimSahnesi, API.md §3) for the bonus total: no dim, no card box, no skin decoration, no name,
+   no title (except MAX WIN when capped), no button; the amount and the multiplier stay as readable text (outlined, never under
+   --ui-fs-min) on a line at --ui-sahne-y of the screen height; a full-size tap layer; its hint fades in once the count is over */
+.ui [data-ui="bonustotal-tap"] { display: none; }
+.ui [data-ui="bonustotal"].is-sahne { background: transparent !important; }
+.ui [data-ui="bonustotal"].is-sahne::before, .ui [data-ui="bonustotal"].is-sahne::after { background: transparent !important; content: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"] { position: absolute; left: 50%; top: calc(var(--ui-sahne-y, .62) * 100%); transform: translate(-50%, -50%);
+  background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; outline: 0 !important; filter: none !important;
+  padding: 0 !important; z-index: 2; pointer-events: none; width: min(92%, calc(var(--u) * 120)); }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"]::before, .ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"]::after { content: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > :not([data-ui="bonustotal-panel"]):not([data-ui="bonustotal-tap"]):not([data-ui="fx"]) { visibility: hidden !important; animation: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"] > :not([data-ui="bonustotal-amount"]):not([data-ui="bonustotal-mult"]):not([data-ui="bonustotal-title"]) { display: none !important; }
+.ui [data-ui="bonustotal"].is-sahne:not(.is-max) [data-ui="bonustotal-title"] { display: none !important; }
+.ui [data-ui="bonustotal"].is-sahne.is-counting [data-ui="bonustotal-title"] { visibility: hidden !important; }      /* 0.3.4: MAX WIN once the count reached it */
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-amount"], .ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-mult"],
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-title"] { -webkit-text-stroke: .06em rgba(0, 0, 0, .85); paint-order: stroke fill;
+  text-shadow: 0 .04em .02em rgba(0, 0, 0, .9), 0 0 .35em rgba(0, 0, 0, .75); }
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-mult"] { font-size: max(var(--ui-fs-min), calc(var(--ui-fs-moment) * .4)); }
+.ui [data-ui="bonustotal"].is-giris > [data-ui="bonustotal-panel"] { visibility: hidden; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-tap"] { display: flex; position: absolute; inset: 0; z-index: 3; align-items: flex-end; justify-content: center;
+  padding-bottom: calc(var(--u) * 5); cursor: pointer; }
+.ui [data-ui="bonustotal-hint"] { font-size: var(--ui-fs-small); opacity: 0; transition: opacity .35s var(--ui-ease); pointer-events: none; }
+.ui [data-ui="bonustotal"].is-hazir [data-ui="bonustotal-hint"] { opacity: 1; }
+.ui [data-ui="bonusintro"].is-hazir [data-ui="bonusintro-hint"] { opacity: 1; }
 .ui .ui-card { display: flex; flex-direction: column; align-items: center; gap: var(--ui-panel-gap); width: min(100%, var(--ui-panel-w)); max-height: 100%; overflow: hidden; padding: var(--ui-panel-pad);
   font-size: var(--ui-fs-body); text-align: center; }
 .ui .ui-card > * { flex: none; max-width: 100%; }

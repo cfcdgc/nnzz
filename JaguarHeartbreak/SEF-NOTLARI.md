@@ -125,3 +125,143 @@ arkasına taşabilir). (5) Tahta genişliği dar (piramit): yanlardaki basamak t
   yalnız bar kutusunu sayıyor). Sahne artık `[data-ui^="bar-"]` parçalarının bar kutusundan ne kadar yükseldiğini ölçüp serbest alandan
   düşer (`barTasma()`). 1280×720 değişmedi: tahta + çerçeve %83,6 Y, hücre 70,4 px; 400×225'te hücre 65,7 tasarım px (yükseklik sınırı,
   daha büyüğü bara girer). karar: ajan.
+
+## 2 Aralık 2026 gece: düzeltme turu (v0.2.0, ön yüz v2, matematik değişmedi)
+İş emri: `orkestra/k2-2aralik/DUZELTME-2aralik-gece.md`. Kit ui-core 0.3.1'e çıktı (`node tools/kit-kur.js`).
+
+- **Bonus girişleri:** kitin kartı yerine her bonus için oyunun kendi tam ekran sahnesi var (`game/sahne-oyun.js` bölüm 5, `SAHNE.fifth/serpent/night`).
+  - Her sahnede boyanmış bir sahne levhası, boyanmış başlık ve boyanmış rakamlarla spin sayısı var. Başlıklar ve rakamlar `art/build_giris.py` ile, görsel model 5 çağrı 0,177 $.
+  - Jaguar her sahnede ikinci bir kukla olarak rol alıyor.
+  - **Fifth Sun:** alacakaranlık. Jaguar zirvede sıçrar, kalbinin ateşi doğan güneşe uçar, güneş tutuşur (ışınlar, flaş, kıvılcım).
+  - **Feathered Serpent:** yeşim fırtına. Şimşek çakar, yılan ormandan yükselip vurur, jaguar ona kükrer.
+  - **Night of the Jaguar:** karanlıkta iki altın göz. Ay çıkınca jaguar görünür, sıçrar ve kükrer, mangallar parlar.
+  - Süreler 2,6–3,0 sn (sayım dahil), sonra son kare tutulur. Dokunuş son kareye atlar, `hizli` hemen biter.
+  - Çıkış 0,75 sn: kamera tahtaya dalar, sahne söner, bonus görünümü altta hazırdır.
+  - karar: ajan (iş emri sahneyi istiyor; anlatım üç bonusun kendi efsanesinden, bonus tahtasının görünümüyle uyumlu).
+- **Kazanç hatları:** önce bütün yollar birlikte 0,5 sn (turbo ve otomatikte 0,4 sn) görünür. Sonra en fazla bir tur tek tek gösterilir (yol başına 0,3 sn, ancak toplam 1,45 sn'ye sığarsa).
+  - Ardından karartma, çerçeve ve iz kalkar; ortam saatiyle ~2 sn.
+  - Yeni spin bu gösterimi iptal eder. Bonus spinlerinde de aynı kural geçerli.
+  - karar: ajan (sahibin "hatlar ekranda kalıyor" kırmızı bayrağı; ölçüm `AW29-hat.jpg` ve checks "win marks fade").
+- **Maskot anatomisi:** ayrıntı `qa/kanit/anatomi.md`.
+  - Boşta ön kol aşağı sarkıyordu; artık dirsekten bükülü ve eli tahta kenarında (`comelme`: `kol_on_ust 25°`, `kol_on_alt 130°`). Böylece alttaki iki pençe ayak olarak okunuyor.
+  - Sad pozunda yakutlu kol başın arkasında kalıyordu; artık yana iniyor.
+  - Yeni sanat yok, yalnız poz verisi değişti. karar: ajan.
+- **Mystery karartması:** `karartRenk 0xb8b8c0` (yaklaşık %30 karartma; şef kararı: en koyu sütun spin öncesinin %65'inin altına inmez). Gerilim uzaması 0,7 sn (turbo 0,35). karar: iş emri.
+- **Ölçümler** (`qa/kanit03/olcum.json`, `orkestra/kanit03/`):
+  - **Hat (spin 68, 3 yol):** spin bitiminden 1,5 sn sonra karartma, çerçeve ve iz 0. 3 sn'de tahta, elle temizlenmiş haliyle aynı parlaklıkta (%100).
+  - **Mystery (alım 10000001):**
+    - En koyu sütun, kare kare spin öncesine göre en az %68,8 (hedef ≥ %68); tahta geneli en az %88,3. Gerilimle yavaşlayan sütun karartılmaz.
+    - Gerilim uzaması sütun başına 0,7 sn.
+    - Yeni matematikte makara 1–2 her alımda BONUS (ayrı matematik ajanı).
+  - **Bonus girişleri (1280×720):**
+    - Fifth ~2,7 sn, Serpent ~2,6 sn, Night ~3,0 sn (12 spinin sayımı dahil; gerçek zamanlı hesap). Sayım kitin gerçek zamanlı sayacı, ölçüm adımlı saatle ±0,3 sn.
+    - Sahne sonrası "Tap to continue" ipucu sayının altında, örtüşmüyor.
+- **Testler:**
+  - `checks.js` 135/0 FAIL;
+  - `ui-olcum aw` 820/0;
+  - `kanit.js` hepsi ok (0 kırmızı bayrak);
+  - `ses-denetim` 0 kırmızı (oyun 15, ui 7 sarı);
+  - paket `release/v0.2.0/`.
+- **Ses:** bu turda yeni ElevenLabs kredisi harcanmadı (0 / 300). Sahneler mevcut sesleri kullanıyor.
+- **Dikey (390×844) Serpent girişi:** levha odağı jaguarla yılanın arasına alındı (`odak 500`); jaguar ekran kenarında kesilmiyor. karar: ajan.
+- **Test aracı dersi:** `Sahne.step` bir çağrıda yalnız bir bekleme halkasını ilerletiyor; zincirli sahnelerin kareleri yanlış ana düşüyordu. Kanıt araçları artık `Sahne.test.ilerlet` kullanıyor.
+- **Kit:** 3 Aralık turunda tek kayıt: mod toast'u tahtanın alt sırasına oturuyor (`orkestra/istekler-kit.md`); oyunda spin başında kapatılıyor.
+- **Görsel denetim çekimleri:** `orkestra/kanit03/AW29-kirpim/` (1920x990 + 390x844, `tools/kirpim.js`, liste `LISTE.txt`). İlk set (denetimden kalan) `AW29-kirpim-v1/`.
+
+## 3 Aralık 2026: bağımsız görsel denetim düzeltmesi (12 kırmızı, `orkestra/kanit03/AW29/denetim/DENETIM.md`)
+- **Maskot anatomisi:** jaguar artık her yer pozunda iki tabanı taşta duruyor (dinlenme `durus`, tabanlar gövde pivotunun 148,5 px altında; `tools/kukla-poz.py` sayıyor). Kalpli kol (gövdenin arkasında) -20…-155° arasında, başın arkasına hiç girmiyor: react_small / anticipate'te boş kol bandı ve tüylerin arasından çıkan yakut kalktı. react_big'deki beyaz leke iniş tozunun bacak ortasında doğmasıydı; toz artık tabanlarda. Kalça diskleri ayakta pozlarda peştamal kenarının altında kalıyor. Sayım `qa/kanit/anatomi.md`. karar: ajan.
+- **Havada maskot:** tahtanın sağındaki taş basamakta duruyor (yatay x 1090, tabanlar y 318); dikeyde logonun yanında, solda, aynalı ve tahtanın dışında. Sıçrama yalnız react_big ve bonus_trigger içinde kısa. sad için yeni boyalı üzgün baş (`bas_uzgun.webp`, ağız kapalı, 1 görsel), çene gizli. karar: ajan.
+- **Bonus girişleri:** her bonusun kendi duruşu: Fifth iki kol V ile güneşe, Serpent geniş savaş duruşu, Night başı geride aya kükreme. Jaguar levhada tabanlarıyla duruyor; dikeyde küçük (0,78 / 0,6) ve ekrandan taşmıyor.
+- **Yılan girişi:** gövde ekranın sağ kenarının dışından çapraz uzanıyor, bara girmiyor; baş gövdenin kesik üst ucunu örtecek kadar kaydırıldı (tahtadaki yılanda da).
+- **Night bonus tahtası:** giriş sahnesinden sonra basamak taşları anında gizleniyor (tahtanın üstüne inmiyor).
+- **Bonus tahtası çekimi:** giriş çıkışı bitip makara dönmeden alınıyor; ilk bedava spin 0,15/0,3/0,45 sn karelerle maske kontrolü.
+- **Monstera / sarmaşık:** sarmaşık kaldırıldı; monstera çerçevenin arkasında, sapları piramit taşının arkasından çıkıyor. Dikeyde heykel, mangal, monstera gizli (13 px taş şeridi kalktı).
+- **Disk:** pasif halde siyah plak yerine soluk yeşim-taş güneş taşı (`disk_tas.webp`, `art/build_disk_tas.py`, API yok); tepesi ekranda.
+- **Toast:** "Mystery Sun on" spin başlarken kapanıyor. Büyük kazanç kartında tahta %62 karartılıyor, "Tap to continue" okunuyor.
+- **Harcama:** görsel toplam 1,228 $ (tavan 1,85 $), ElevenLabs 0.
+
+## 3 Aralık 2026: 2. denetim turu (8 kırmızı, `orkestra/kanit03/AW29/denetim2/DENETIM.md`)
+Kural `orkestra/k2-2aralik/DENETIM-DONGUSU.md`: kök düzeltme; uç noktalar kodla ölçülür (`tools/kirpim.js` → `UC-OLCUM.txt`).
+1. **Kuyruk iki uçlu:** kök, `kuyruk3` sanatının koyu ucu üstte boyanmış ve pivot o uçtaydı. Parça artık ince ucundan asılı (pivot 0,31 / 0,965, dinlenme +180°). Kuyruk tek parça okunuyor, tek ucu var. sad ve çömelme pozlarında kuyruk ucu zeminin üstünde. karar: ajan.
+2. **react_big lekesi:** kök, iniş tozu. Kaldırıldı; yalnız sarsıntı kaldı.
+3. **Yılanın iki boynu:** kök, boyalı başın arkasında kendi yeşil boyun parçası vardı; gövde de başa ayrıca giriyordu. Baştaki parça silindi (`art/build_yilan_boyun.py`, API yok, asıl `art/gen/raw/yilan_bas_orijinal.webp`). Tahta yılanı ve giriş yılanı aynı dokuyu kullanıyor.
+4. **Telefonda yılan:** yılan küçültüldü (0,5), bütünüyle görünüyor. Tapınağın sağında ormanın içinden yükseliyor (orman çizgisinde maske, bardan çıkmıyor). Jaguar 0,5 ölçekle tapınak tepesinde.
+5. **Night tahtası:** Night ilk kareden tek 6×7 dikdörtgen. Basamak taşları hücrelerin üstüne hiç gelmiyor. Tahta her an maskeli (`maske: 'hep'`). Bütün dikdörtgeni altın kenar çerçeveliyor (`cerceve.geceKenar`). Giriş sahnesiz açılışta kenar bir kez parlıyor.
+6. **Telefonda Night maskotu:** Night'ta jaguar tahtanın üst kenarına, diskin soluna çıkıyor (`MASKOT_YER.portGece`). Hücrelere değmiyor. Taban oyununda telefonda x 426 (sol kenarda kesilmesin diye).
+7. **Disk:** pasif hâl için tek görsel üretildi: yeşim güneş taşı, ortada güneş yüzü, Nahui Ollin, 20 gün glifi (`disk_gunes_tasi_v1`, 0,050 $). Altın kenar ve dikenlerin içine oturtuldu (`art/build_disk_tas.py`). Disk 0,8 ölçek ve y 68: yüz tahtanın üstünde kalıyor. Pasif hâlde göbek gizli.
+8. **Big win dikdörtgeni:** karartma artık yalnız oyundaki tahtanın hücreleri (basamaklı ya da Night dikdörtgeni); gökyüzü ve disk kesilmiyor. Kart / bar tutarsızlığının kökü kitte (ui-core 0.3.2); oyunda kendi para sayacı yok.
+- **Sarılar:** Fifth girişindeki zıplama yerine iki kol V duruşu, Night girişindeki sıçrama yerine kükreme; ikisinde de jaguar taşta kalıyor, tepesi pencerede.
+- **Görsel harcama:** 1,278 $ / 1,85 $.
+- **Kit 0.3.2** (`kit-kur aw … --tam --ikinci yok`): kart sayarken barın WIN/TOTAL alanı boş; `buyuk-kazanc-sayim` ve `bonus-toplam-sayim` kareleri bunu gösteriyor.
+- **Klip denetimi:** react_big sıçramasında gövde eğimi -17° → -6° (yanal kayma %8 → %5 altı); kuyruk havada çömelme eğrisini koruyor. Giriş jaguarı (Fifth / Night, yatay) 0,74 ölçek: tepe pencerede.
+- **Sonuçlar (3 Ara):** checks 135/0 FAIL; kanit hepsi ok; ui-olcum aw 820/0; ses-denetim 0 kırmızı; anatomi `qa/kanit/anatomi/`. Mystery: karartma 0xb8b8c0 (%28), en koyu sütun en az %68,6, tahta en az %88,5. Uç noktalar `orkestra/kanit03/AW29-kirpim-v3/UC-OLCUM.txt`: maskot ve giriş jaguarı her karede pencerede. Yılan kutusu "sağ, bar" yazıyor; bunun sebebi ekran dışından giriş (yatayda gövde sağ kenarın ötesine bağlı, dikeyde orman çizgisinde maskeli).
+- **Çekimler** `orkestra/kanit03/AW29-kirpim-v3/` (önceki setler `-v1`, `-v2`). Paket `release/v0.2.0/`.
+
+## 3 Aralık 2026: 3. denetim turu (`orkestra/kanit03/AW29/denetim3/DENETIM.md`)
+1. **Kuyruk dizli / üçüncü bacak:** kök üç sert parçaydı. Kuyruk artık tek boyalı parça (`maskot_kuyruk_v1`, 0,050 $, `art/build_kuyruk.py` → `kuyruk_tek.webp`). Kökü kalçanın altında, tek yumuşak kanca, koyu uç. kuyruk2/3 kemikleri çizilmiyor. Dinlenme açısı 40°: uç kalça hizasında, her pozda zeminin üstünde. Klip denetimi 0 ihlal.
+2. **Yılanın ikinci boynu:** başın boyalı boyun parçasından sonra gövdenin kendi tepesindeki yuvarlak, düz kesik ucu da silindi (`art/build_yilan_boyun.py`, asıl `art/gen/raw/yilan_govde_orijinal.webp`). Yay başın yanağının altında bitiyor.
+3. **Telefonda yılan bardan çıkıyor:** giriş artık aşağıdan değil, sağ pencere kenarından yatay kayarak (yatayda 640, dikeyde 320 tasarım px).
+4. **Telefonda big win maskotu örtüyor:** kart açıkken telefonda jaguar tahtanın tabanına, kartın altına iniyor (`MASKOT_YER.portKutla`); kart kapanınca basamağına döner.
+- **Bonus HUD sayacı (sarı):** kök, girişin çıkışı (`gecisOrta`) ilk bedava spin geri saydıktan sonra çalışıp toplamı yeniden yazıyordu. HUD artık son "kalan" değerini tutuyor (`hudKalan`), bar ile aynı.
+- **Kırmızı 5, bonus toplam kartı (kit 0.3.3, `orkestra/k2-2aralik/TOPLAM-SAHNESI-GOREVI.md`):** kit 0.3.3 kuruldu (`kit-kur aw . --tam --ikinci yok`). Toplam artık oyunun kendi sahnesi (`oyun.sayimSahnesi`, `sahne-oyun.js` bölüm 5b). O bonusun giriş levhası, set parçası (güneş, yılan, ay) ve jaguar ışıklı duruş karesinde. Jaguar iki kolu havada (`giris_gunes`). Üstte bonusun malzemesinde boyalı "TOTAL WIN" başlığı var (`toplam_adlar_v1`, 0,048 $, `art/build_giris.py` → `giris/toplam_<kind>.webp`). Tutarı kit yazıyor; satırın yeri `ctx.yer` ile veriliyor (girişteki spin sayısının yeri). Satırın arkasında yumuşak koyu gölge var. Kazanç sınırında bizim başlığımız yok (kitin MAX WIN'i orada); jaguarın arkasında altın ışınlar dönüyor, levha parlıyor. Giriş ≤ 1,1 sn (otomatikte 0,8 sn). Dokunuş ya da `hizli` duruş karesine atlar. Çıkış (`sayimSahnesiBitti`) taban görünümünü sahnenin altına kuruyor, sonra sahne 0,7 sn'de soluyor. Eski "kart arkasında kutlama" (kutla) toplamda artık çalışmıyor. karar: ajan. Tutar satırı girişteki spin sayısının yerinde duruyor; panel "Tap to continue" ipucunun altına inecekse yukarı alınıyor. Yer sabit sayıyla değil, kitin katmanından ölçülüyor: panelin `offsetHeight`'ı ve ipucunun üstü okunuyor. Kazanç sınırında kart sınırı gösteriyor ($10.000,00, bar ile aynı). Bonus payını ($9.999,92) göstermiyor. Feathered Serpent sahnesinde kolları havada jaguar daha uzun; toplamda 0,52 / 0,42 ölçekte: yatayda tepe, dikeyde sol kenar pencerede. Kontrol: `checks bonus` grubunda yeni satır (sahne bir kez oynadı ve ekrandan çıktı); `tools/kirpim.js` `toplam` durumu dört sahneyi çekiyor (fifth, serpent, night, max), her birinde giriş, sayım ortası ve duruş.
+- Görsel harcama 1,376 $ / 1,85 $.
+
+## 3 Aralık 2026: 4. denetim turu (`orkestra/kanit03/AW29/denetim4/DENETIM.md`)
+- **Y1 / Y2, 1920'de jaguarın bacakları başlığın arkasında** (toplam sahnesinde Fifth ve Night; Fifth girişinin dokun karesi): kök, başlık yeri yalnız alttaki satıra göre seçiliyordu, figür hesaba katılmıyordu. Artık iki sahnede de başlık bir bandın içinde duruyor. Bandın üstü jaguarın en alt noktası: tutulan zoom'da (1,05), kutusundan ölçülüyor. Altı spin sayısı ya da kitin paneli. Başlık bu banda sığana kadar küçülüyor. `tools/kirpim.js` dokun, sayım ve duruş karelerinde figür kutusu ∩ başlık kutusu alanını LISTE'ye yazıyor (hedef 0). karar: ajan.
+- **Sarı (a):** toplam sahnesi ilk kareden opak. Eski ekran soluk görünmüyor; kesmeyi bonusun ışığında 0,3 sn'lik bir parlama örtüyor.
+- **Sarı (b):** MAX sahnesindeki bulanık ışın halkası kaldırıldı. Yerine oyunun kendi diski geldi: bütün halkaları yanan güneş diski (`disk_acik`), jaguarın arkasında, hafif nabızla.
+- **Kit 0.3.4** (`kit-kur aw . --tam --ikinci yok`): sahne ekranda durdukça bar boş kalıyor; kazanç sınırında kart turun toplamını gösteriyor. Oyun da sınırda `bonusEnd.win` olarak turun toplamını veriyor (aynı sayı).
+- MAX sahnesinin diski tutulan zoom'da pencereye sığdırılıyor (yarıçap ve merkez görünen alana göre). v5'te 1920'de diskin üst dikeni pencerenin tepesine değiyordu; dar telefonda disk pencereden genişti.
+- Sürüm 0.3.0, kit ui-core 0.3.6. Çekimler `orkestra/kanit03/AW29-kirpim-v5/` (MAX kareleri disk düzeltmesinden sonra yeniden çekildi). checks 136/0, ui-olcum aw 820/0, kanit ok. Paket `release/v0.3.0/`; math klasörü v0.2.0 ile bayt bayt aynı.
+
+## 3 Aralık 2026: 5. denetim turu (`orkestra/kanit03/AW29/denetim5/DENETIM.md`), v0.3.1
+- **Y3, MAX toplam sahnesinde jaguar havada:** kök, jaguarın arkasındaki güneş diskiydi. Disk tapınağın tepesini örtüyordu; jaguar tepede durduğu halde gökte asılı gibi görünüyordu. Disk kaldırıldı. Jaguar diğer üç toplam sahnesindeki gibi tapınak tepesinde (Serpent yerleşimi, ayaklar tepe çizgisinde). Kazanç sınırını şunlar gösteriyor: yumuşak altın hale (taşı aydınlatır, örtmez), sıcak levha tonu, altın kıvılcımlar, girişte parlama ve köz patlaması. karar: ajan.
+- **Y4, telefonda büyük kazanç ipucu 8 px:** v5'teki büyük kazanç kareleri kit 0.3.5'ten önce çekilmişti. `--durum buyuk` ile yeniden çekildi ve v5'e kondu.
+- **S18, toplam ekranında SPINS rozeti 7 / 11:** gerçek oyunda da oluyor, ama yalnız oyuncu bonusu atlarsa. Atlanmayan bonusta son `fsSpin` `left: 0` (motorda doğrulandı). Kök kitte: atlama sürerken `fsSpin` barı güncellemiyor, `bonusEnd` de rozete dokunmuyor. Oyun sahte bir `fsSpin` çağıramıyor. `orkestra/istekler-kit.md`'ye yazıldı (AW31'in "erken biten bonus" maddesiyle aynı kök).
+- Sürüm 0.3.1. Yalnız ön yüz değişti. Paket `release/v0.3.1/`.
+
+## 3 Aralık 2026: 6. denetim turu (`orkestra/kanit03/AW29/denetim6/DENETIM.md`), v0.3.2
+- **S13 (şef kırmızısı), telefonda büyük kazançta jaguar tahtanın üstünde:** `MASKOT_YER.portKutla` (tahtanın tabanı) kalktı. Kart açıkken `kutlaIzle` kitin kartını ölçüyor: başlık levhasının yerleşim kutusu (`offsetLeft/Top`, dönüşüm yok sayılıyor, levhanın damga girişi jaguarı oynatmıyor). Telefonda jaguar levhanın sol üst kenarında duruyor. Tabanı levhanın çerçevesinin arkasında (temas). Ölçeği başı pencerede kalacak kadar (en çok 0,75). Sıçramada kutusu sol kenardan 6 px içeride; bu itme yalnız büyüyor. Jaguar logonun üstüne gelirse logo kart kapanana kadar soluyor. Kart kapanınca jaguar basamağına soluyarak dönüyor.
+  - Kitin anı karartması (`.ui-moment`, %50) bütün kanvası eşit örttüğü için kanvastaki hiçbir şey onun önüne çıkamaz. "Tam ışık" burada tahta perdesinin altında olmamak demek. Jaguar artık hiçbir hücrenin üstünde değil. karar: ajan.
+- **Yakut konfeti gövdede leke:** kalp çeşmesi ve közler artık jaguarın hemen arkasındaki katmanda (`arkaFx`, komp içinde, efekt katmanıyla aynı uzay). Konfeti jaguarın önünden geçmiyor.
+- **S2, carpan / bonus_trigger parlaması yüzü yıkıyor:** `kukre` halkası çeneden (yüzün üstü) başın ortasına ve jaguarın arkasına alındı (`arkaFx`). Yüz önde ve temiz, hale başın çevresinde.
+- **S21, MAX ve Serpent toplamında ayak:** tabanlar 4,5 levha px aşağıda (1920'de ≈ 7 px, `GIRIS.serpent.toplam.ayak` 277,5). Ayak altında yumuşak koyu temas gölgesi var (`temas`, jaguarın hemen arkasında).
+- **S22, 1920 büyük kazanç sayımında bacak levhanın önünde:** yatayda jaguar levhanın sağ ucundan, sıçrayan bacağı dahil, en az 10 px sağda duruyor (her karede kutu ölçülüyor, kayma yalnız büyüyor, pencereyi aşmıyor).
+- **Ölçüm:** `tools/kirpim.js` `buyuk` durumunda her adımda jaguar kutusu ∩ levha ve jaguar kutusu ∩ tahta alanını LISTE'ye yazıyor. `--poz carpan,bonus_trigger` yalnız bu pozları çekiyor.
+- Sürüm 0.3.2. Yalnız ön yüz değişti. Çekimler `orkestra/kanit03/AW29-kirpim-v6/`. Paket `release/v0.3.2/`.
+
+## 3 Aralık 2026: 7. denetim turu (`orkestra/kanit03/AW29/denetim7/DENETIM.md`), v0.3.3
+- **K1, Serpent ve MAX toplamında sağ ayak tepe bloğunun dışında, gölge siste:**
+  - Kök: `giris_gunes` duruşunun ayakları tepe bloğunun üst yüzünden (levhada x 366–435) genişti. Jaguar da bloğun ortasının 26 px sağındaydı.
+  - Yeni toplam duruşu `toplam_dur`: aynı iki kol havada, bacaklar neredeyse düz. Hem `game/assets/maskot.json`'da hem `tools/anim-uret.js`'de var.
+  - Her karede `ayakSigdir` iki alt bacağın (baldır + pençe) kutusunu levha px'inde ölçüyor. Kutu blok yüzünden geniş kalırsa (yanlarda 4 px pay) jaguar bir kez küçülüyor, sonra iki ayağın ortası bloğun ortasına konuyor.
+  - Temas gölgesi bloğun ortasında ve blok yüzüne kırpılı (maske); siste koyu leke kalmadı.
+  - `tools/kirpim.js` duruş karesinde iki ayağın x'ini ve blok kenarlarını LISTE'ye yazıyor ("IKI AYAK BLOKTA" / "TASIYOR"). Fifth ve Night toplamında da ayak x'i ölçülüyor; orada zemin geniş teras ya da tepe.
+- **S23, telefonda kartta sıçrama:** telefonda kart levhasının üstündeki jaguar artık sıçramıyor, yerinde kükrüyor. Ayağı levhanın %16'sında, güneş tacının ucundan uzak.
+- **S22, 1920'de parmaklar levhanın siyah çerçevesinde:** levhanın koyu dış çerçevesi kutusunun dışına boyanmış. Pay 10 px'ten 24 px'e çıktı.
+- **Kırpım:** büyük kazanç duruş karesi artık kart açıkken çekiliyor; kart kapanmışsa araç hata veriyor.
+- Sürüm 0.3.3. Yalnız ön yüz değişti. Çekimler `orkestra/kanit03/AW29-kirpim-v7/`. Paket `release/v0.3.3/`.
+
+## 3 Aralık 2026: 8. denetim turu (`orkestra/kanit03/AW29/denetim8/DENETIM.md`), v0.3.4
+- **K2, telefonda Serpent/MAX toplamında yılan kuyruğu sağ kenarda kesik, bar köşesine sıkışık:**
+  - Kök: 7. turda jaguarın kuyruğu için toplam sahnesinin odağı sağa kaydı (`odakP` 476). Bu, yılanın altın uçlu kuyruğunu da pencere kenarına ve barın köşesine itti.
+  - Artık her karede `kuyrukSigdir` iki kuyruk ucunu CSS px'te ölçüyor:
+    - yılanın kuyruğu: gövde dokusunun alt %10'u, u 0,21–0,77;
+    - jaguarın kuyruğu: `kuyruk1`.
+  - Telefonda yılan, kuyruk ucu sağ kenardan 12 px, bardan 10 px içeride kalana kadar sola ve yukarı kayıyor. Kayma yalnız büyüyor.
+  - Yatayda yılanın gövdesi bilerek sağ kenarın ötesine bağlı; orada yalnız ölçülüyor.
+  - `tools/kirpim.js` toplamın üç karesinde de iki kuyruk ucunun sol kenara, sağ kenara ve bara uzaklığını LISTE'ye yazıyor (negatif değer taşma demek).
+- **S22:** Asıl kök ölçümdeydi. Levhanın kutusu `offsetLeft` zinciriyle okunuyordu ve bu, bir atanın dönüşümü yüzünden 1920'de boyalı levhanın 77 px solunu (ve 29 px üstünü) veriyordu. Jaguar levhaya değil bu yanlış kutuya göre konuyordu. Artık boyalı kutu okunuyor (`getBoundingClientRect`); levha ya da ataları sonlu bir animasyonla hareket etmiyorken boyalı kutu ile yerleşim kutusu arasındaki fark saklanıyor. Damga girişi sürerken yerleşim kutusu + saklı fark kullanılıyor. Pay 40 px, kayma tavanı 160 tasarım px. 1920'de jaguar kutusu artık x 1419'dan başlıyor, levhanın sağ ucu 1354'te. Telefonda da yer boyalı levhaya göre.
+- Kırpım ölçüsü: telefonda jaguar kutusunun levhanın arkasında kalan kısmı (taban, kuyruk) tahta kesişimine sayılmıyor; LISTE "levhanın örtmediği tahta kesişimi"ni yazıyor.
+- **S25 (yakutun arkasındaki koyu yarım daire):** pençenin boyalı koyu pençe/tırnak bölgesi yakutun arkasında kalıyor. Düzeltmesi pençe ya da yakut sanatını yeniden boyamak demek, ucuz değil. Bu turda yapılmadı. karar: ajan.
+- Sürüm 0.3.4. Yalnız ön yüz değişti. Çekimler `orkestra/kanit03/AW29-kirpim-v8/`. Paket `release/v0.3.4/`.
+
+## 3 Aralık 2026: 9. denetim turu (`orkestra/kanit03/AW29/denetim9/DENETIM.md`), v0.3.5
+- **K3, telefonda büyük kazançta ayaklar levhanın arkasında:**
+  - Kök: tabanlar levhanın çerçevesinin arkasına bilerek oturtulmuştu (levha yüksekliğinin %5'i, "temas" için). Telefonda bu, bilek bandından aşağısının görünmemesi demekti.
+  - Artık iki alt bacağın (baldır + pençe) çizilen kutusu her karede ölçülüyor. Jaguar, tabanın alt kenarı levhanın üst kenarına oturacak kadar kaldırılıyor ya da indiriliyor.
+  - `tools/kirpim.js` sayım ve duruş karelerinde taban alt y'sini, levha üst y'sini ve levhanın arkasında kalan ayak alanını yazıyor (hedef 0).
+  - Toplam sahnelerinde ayağın önünde hiçbir şey yok. Başlık bandı tabanın altından başlıyor (LISTE "figür alt < başlık üst").
+- **S26, telefonda Serpent toplamında başlığın sağ ucu yılan gövdesinde:** `adYilanSigdir`, gövde dokusunun sol kenarını 24 bantta (`YILAN_SOL`) başlığın yüksekliğinde ölçüyor. Başlık yılanın 8 px soluna, gerekirse 12 px sol kenara kadar kayıyor, ancak o zaman küçülüyor.
+  - MAX'taki "MAX WIN" kitin HTML başlığı; oyun onu taşıyamaz, orada değişiklik yok.
+- Sürüm 0.3.5. Yalnız ön yüz değişti. Çekimler `orkestra/kanit03/AW29-kirpim-v9/`. Paket `release/v0.3.5/`.

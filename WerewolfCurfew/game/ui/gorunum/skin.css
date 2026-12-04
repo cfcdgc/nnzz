@@ -371,7 +371,7 @@
   url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 100' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10V100H0Z' fill='%23070605'/%3E%3Cpath d='M0 5H10V91H0Z' fill='%23cba45c'/%3E%3Cpath d='M0 7.4H10V88.6H0Z' fill='%2315120f'/%3E%3C/svg%3E") center / calc(100% - .74em) 100% no-repeat; }
 .ui-skin-aw [data-ui="bigwin-mult"], .ui-skin-aw [data-ui="bonustotal-mult"] { color: var(--aw-cream); font-weight: 900; font-stretch: 110%; font-feature-settings: "tnum" 1; text-shadow: 0 calc(var(--u) * .3) 0 var(--aw-ink); line-height: 1.16; }
 .ui-skin-aw [data-ui="bigwin-hint"] { color: var(--aw-cream); font-weight: 700; font-stretch: 84%; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 2px 0 var(--aw-ink); }
-.ui-skin-aw [data-ui="bigwin"].is-counting [data-ui="bigwin-hint"] { opacity: .55; }
+/* 0.3.5: the hint no longer fades while counting (it read as grey over the reels on phones); the core pill carries it */
 /* bonus cards */
 .ui-skin-aw .ui-moment.is-open > .ui-card { animation: aw-drop .18s var(--ui-ease); }
 .ui-skin-aw :is([data-ui="bonusintro-name"], [data-ui="bonustotal-name"], [data-ui="mystery-title"]) { color: var(--aw-gold); font-weight: 900; font-stretch: 114%; letter-spacing: .02em; text-transform: uppercase; text-shadow: 0 calc(var(--u) * .35) 0 var(--aw-ink); }
@@ -451,3 +451,7 @@
 @keyframes awiShake2 { 0%, 100% { transform: none; } 35% { transform: translate(.6%, .8%); } 70% { transform: translate(-.4%, -.3%); } }
 
 @media (prefers-reduced-motion: reduce) { .ui-skin-aw *, .ui-skin-aw *::before, .ui-skin-aw *::after { animation: none !important; transition: none !important; } }
+/* ui-core 0.3.1: the hint of the game's own bonus intro scene (the card is gone; only "tap to continue" over the scene) */
+.ui-skin-aw :is([data-ui="bonusintro-hint"], [data-ui="bonustotal-hint"]) { color: var(--aw-cream); font-weight: 700; font-stretch: 84%; letter-spacing: .12em; text-transform: uppercase; text-shadow: 0 2px 0 var(--aw-ink), 0 0 .6em rgba(0, 0, 0, .7); }
+.ui-skin-aw [data-ui="bonusintro"].is-hazir [data-ui="bonusintro-hint"], .ui-skin-aw [data-ui="bonustotal"].is-hazir [data-ui="bonustotal-hint"] { animation: aw-hint-nabiz 1.6s ease-in-out infinite; }
+@keyframes aw-hint-nabiz { 50% { opacity: .55; } }

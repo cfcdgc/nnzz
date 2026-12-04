@@ -21,6 +21,9 @@
    Settings: math/ayar.json. Command line overrides:
      node math/run.js [--modes base,race] [--rtp 96.69] [--bant 96.68,96.70] [--sims-carpan 0.1] [--no-books]
    --modes builds only those modes and leaves index.json, report.json, oynaklik.json and the demo pack alone.
+   --modes ... --merge (full scale, with books): rebuilds only those modes and merges them into the existing report.json,
+   index.json, oynaklik.json and game/demo-pack.js (the other modes' figures and files stay as they are; the checks run again
+   over every mode). Used for the Mystery-only rebuild of 2 Dec 2026.
    Needs Node 22.15+ (built-in zstd). A full build is a heavy job: run it through <root>/orkestra/sira.js.            */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), crypto = require('crypto'), { once } = require('events');
@@ -30,6 +33,7 @@ const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'ayar.json'), 'utf8
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const ONLY = opt('--modes', null), BOOKS = !args.includes('--no-books'), KATSAYI = +opt('--sims-carpan', 1);
+const MERGE = !!ONLY && BOOKS && KATSAYI === 1 && args.includes('--merge');
 const TARGET = +opt('--rtp', AYAR.hedefRtp) / 100;
 const BANT = opt('--bant', null) ? opt('--bant').split(',').map(Number) : AYAR.bant;
 if (!(TARGET > 0.5 && TARGET < 1) || !(BANT[0] <= TARGET * 100 && TARGET * 100 <= BANT[1])) { console.error('run.js: the target RTP must lie inside the band (' + TARGET * 100 + ' in ' + BANT + ')'); process.exit(2); }
@@ -111,7 +115,14 @@ function risk(P, Wt, cost) {
 
 const report = { game: AYAR.oyun, studio: AYAR.studyo, builtAt: new Date().toISOString(), targetRtp: +(TARGET * 100).toFixed(4), rtpBand: BANT, wincap: E.WINCAP / 100, simsScale: KATSAYI,
   engineSha256: sha(path.join(ROOT, 'engine.js')), tuning: E.T, modes: {} };
-const index = { modes: [] }, pack = { modes: {} };
+let index = { modes: [] }; const pack = { modes: {} };
+if (MERGE) {      // start from the published build: the modes rebuilt now replace their own entries only
+  const old = JSON.parse(fs.readFileSync(path.join(__dirname, 'report.json'), 'utf8'));
+  Object.assign(report, { builtAt: old.builtAt, rebuiltAt: report.builtAt, rebuiltModes: modes }); report.modes = old.modes;
+  index = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'));
+  const dp = fs.readFileSync(path.join(ROOT, 'game', 'demo-pack.js'), 'utf8'), j = dp.indexOf('window.OYUN_PAKET=');
+  Object.assign(pack.modes, JSON.parse(dp.slice(j + 18).replace(/;\s*$/, '')).modes);
+}
 
 (async () => {
   for (const mode of modes) {
@@ -154,7 +165,8 @@ const index = { modes: [] }, pack = { modes: {} };
     }
     const lut = `lookUpTable_${mode}_0.csv`;
     fs.writeFileSync(path.join(OUT, lut), ids.map((id, i) => `${id},${w[i]},${pays[i]}`).join('\n') + '\n');
-    index.modes.push({ name: mode, cost, events: bookFile, weights: lut });
+    { const e = { name: mode, cost, events: bookFile, weights: lut }, at = index.modes.findIndex(x => x.name === mode);
+      if (at >= 0) index.modes[at] = e; else index.modes.push(e); }
     layerRep.forEach((r, k) => { r.tableShare = +(Wl[k] / W).toPrecision(10); });
     const natural = layers.reduce((a, L, k) => a + L.olasilik * layerRep[k].naturalMeanX, 0) / cost * 100;
     // Mystery floor (kurallar.md §6): per outcome min, p10, median and the share paid below the Mystery price
@@ -213,7 +225,7 @@ const index = { modes: [] }, pack = { modes: {} };
   };
   console.log('checks', report.checks);
   const failed = Object.entries(report.checks).filter(([, v]) => !v).map(([k]) => k);
-  if (!ONLY) {
+  if (!ONLY || MERGE) {
     fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2));
     fs.writeFileSync(path.join(__dirname, 'report.json'), JSON.stringify(report, null, 2));
     const oyn = { game: AYAR.oyun, builtAt: report.builtAt, not: 'std = weighted standard deviation of the payout (x base bet) in lookUpTable_<mode>_0.csv: sqrt(sum w*p^2 / sum w - mean^2), p = payout / 100. Studio shows it for base as Volatility (Eye Owe You 7.696 -> Low 7.70, Roll Model 7.162 -> Low 7.16). BunsGame target: base <= ' + AYAR.tabanStdEnCok, targetBaseStd: AYAR.tabanStdEnCok, modes: {} };

@@ -1,0 +1,353 @@
+{
+ "name": "werewolf",
+ "units": "design px (landscape 1280x720)",
+ "texture_scale": 1.5,
+ "frame_z": 3.5,
+ "note": "z < frame_z: drawn behind the door leaf/planks (seen only through the smashed corner). Joint roots run under the covering edge: forearm root under hole_rim, hand wrist under the forearm fur tuft, head neck under mane, ears/jaw under the skull fur, cap ring over the right ear. hand_open and lid are hidden at rest.",
+ "parts": [
+  {
+   "name": "shoulders",
+   "tex": "shoulders.webp",
+   "parent": null,
+   "x": 998,
+   "y": 210,
+   "rot": 0,
+   "size": [
+    305.3,
+    115.3
+   ],
+   "pivot": [
+    0.5,
+    1.0
+   ],
+   "z": 0,
+   "world": [
+    998,
+    210
+   ],
+   "world_rot": 0
+  },
+  {
+   "name": "earL",
+   "tex": "earL.webp",
+   "parent": "head",
+   "x": -82.2,
+   "y": -154.1,
+   "rot": -22,
+   "size": [
+    55.3,
+    72.7
+   ],
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "z": 1,
+   "world": [
+    942,
+    50
+   ],
+   "world_rot": -14
+  },
+  {
+   "name": "earR",
+   "tex": "earR.webp",
+   "parent": "head",
+   "x": 8.0,
+   "y": -172.8,
+   "rot": 8,
+   "size": [
+    51.3,
+    74.0
+   ],
+   "pivot": [
+    0.5,
+    0.92
+   ],
+   "z": 2,
+   "world": [
+    1034,
+    44
+   ],
+   "world_rot": 16
+  },
+  {
+   "name": "head",
+   "tex": "head.webp",
+   "parent": "shoulders",
+   "x": 4.0,
+   "y": 4.0,
+   "rot": 8,
+   "size": [
+    188.0,
+    220.0
+   ],
+   "pivot": [
+    0.56,
+    0.86
+   ],
+   "z": 5,
+   "world": [
+    1002,
+    214
+   ],
+   "world_rot": 8
+  },
+  {
+   "name": "jaw",
+   "tex": "jaw.webp",
+   "parent": "head",
+   "x": 13.5,
+   "y": -76.6,
+   "rot": -12,
+   "size": [
+    81.3,
+    106.0
+   ],
+   "pivot": [
+    0.78,
+    0.12
+   ],
+   "z": 6,
+   "world": [
+    1026,
+    140
+   ],
+   "world_rot": -4
+  },
+  {
+   "name": "pupil",
+   "tex": "pupil.webp",
+   "parent": "head",
+   "x": -14.7,
+   "y": -140.1,
+   "rot": 0,
+   "size": [
+    5.3,
+    16.0
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "z": 7,
+   "world": [
+    1006.9,
+    73.2
+   ],
+   "world_rot": 8
+  },
+  {
+   "name": "lid",
+   "tex": "lid.webp",
+   "parent": "head",
+   "x": -14.8,
+   "y": -149.6,
+   "rot": 0,
+   "size": [
+    48.7,
+    31.3
+   ],
+   "pivot": [
+    0.5,
+    0.15
+   ],
+   "z": 8,
+   "world": [
+    1008.2,
+    63.8
+   ],
+   "world_rot": 8,
+   "hide": true
+  },
+  {
+   "name": "mane",
+   "tex": "mane.webp",
+   "parent": "shoulders",
+   "x": 0.0,
+   "y": -2.0,
+   "rot": 0,
+   "size": [
+    202.0,
+    106.0
+   ],
+   "pivot": [
+    0.5,
+    0.4
+   ],
+   "z": 9,
+   "world": [
+    998,
+    208
+   ],
+   "world_rot": 0
+  },
+  {
+   "name": "cap",
+   "tex": "cap.webp",
+   "parent": "earR",
+   "x": -0.3,
+   "y": -8.2,
+   "rot": -4,
+   "size": [
+    112.7,
+    76.0
+   ],
+   "pivot": [
+    0.22,
+    0.62
+   ],
+   "z": 10,
+   "world": [
+    1036,
+    36
+   ],
+   "world_rot": 12
+  },
+  {
+   "name": "pompom",
+   "tex": "pompom.webp",
+   "parent": "cap",
+   "x": 59.8,
+   "y": 11.8,
+   "rot": -12,
+   "size": [
+    40.0,
+    36.7
+   ],
+   "pivot": [
+    0.5,
+    0.1
+   ],
+   "z": 11,
+   "world": [
+    1092,
+    60
+   ],
+   "world_rot": 0
+  },
+  {
+   "name": "forearm",
+   "tex": "forearm.webp",
+   "parent": null,
+   "x": 936,
+   "y": 296,
+   "rot": -96,
+   "size": [
+    147.3,
+    86.7
+   ],
+   "pivot": [
+    0.93,
+    0.5
+   ],
+   "z": 12,
+   "world": [
+    936,
+    296
+   ],
+   "world_rot": -96
+  },
+  {
+   "name": "hand_open",
+   "tex": "hand_open.webp",
+   "parent": "forearm",
+   "x": -144.3,
+   "y": -5.1,
+   "rot": 276,
+   "size": [
+    122.0,
+    127.3
+   ],
+   "pivot": [
+    0.5,
+    0.9
+   ],
+   "z": 13,
+   "world": [
+    946,
+    440
+   ],
+   "world_rot": 180,
+   "hide": true,
+   "note": "slash pose for the claw-wild lunge; cross-fade with hand over >= 4 frames while the arm moves"
+  },
+  {
+   "name": "hand",
+   "tex": "hand.webp",
+   "parent": "forearm",
+   "x": -144.3,
+   "y": -5.1,
+   "rot": 96,
+   "size": [
+    114.0,
+    102.0
+   ],
+   "pivot": [
+    0.5,
+    0.08
+   ],
+   "z": 13,
+   "world": [
+    946,
+    440
+   ],
+   "world_rot": 0
+  },
+  {
+   "name": "hole_rim",
+   "tex": "hole_rim.webp",
+   "parent": null,
+   "x": 936,
+   "y": 296,
+   "rot": 0,
+   "size": [
+    58.7,
+    56.7
+   ],
+   "pivot": [
+    0.5,
+    0.5
+   ],
+   "z": 14,
+   "world": [
+    936,
+    296
+   ],
+   "world_rot": 0
+  }
+ ],
+ "springs": {
+  "earL": "stiffness 120, damping 7, max 18",
+  "earR": "stiffness 120, damping 7, max 18",
+  "cap": "stiffness 70, damping 5, max 22 (lags the head)",
+  "pompom": "stiffness 50, damping 4, max 30",
+  "mane": "stiffness 160, damping 9, max 4"
+ },
+ "arcs": {
+  "head": [
+   -22,
+   18
+  ],
+  "jaw": [
+   -4,
+   22
+  ],
+  "forearm": [
+   -60,
+   25
+  ],
+  "hand": [
+   -35,
+   35
+  ],
+  "earL": [
+   -30,
+   25
+  ],
+  "earR": [
+   -25,
+   30
+  ]
+ }
+}

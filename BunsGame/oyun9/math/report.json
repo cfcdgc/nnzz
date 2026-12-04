@@ -1,7 +1,7 @@
 {
   "game": "bunsgame_game9_genie_loophole",
   "studio": "BunsGame",
-  "builtAt": "2026-12-02T02:21:43.146Z",
+  "builtAt": "2026-12-02T12:10:18.477Z",
   "targetRtp": 96.69,
   "rtpBand": [
     96.685,
@@ -9,7 +9,7 @@
   ],
   "wincap": 5000,
   "simsScale": 1,
-  "engineSha256": "472f5c1b857854f113a84c51bfc5d7c8cda3ce6b647b366a329fea581960843c",
+  "engineSha256": "055145ca095375ce24cea5bc748b7fe3a40a94cdf9762aeb3cb027106d4f92c1",
   "tuning": {
     "wincap": 500000,
     "weight": {
@@ -825,11 +825,11 @@
       "hitRate": 1,
       "hitOneIn": 1,
       "maxWin": 5000,
-      "maxWinOneIn": 240,
-      "maxWinRounds": 1086,
-      "tilt": -0.0146,
-      "naturalRtp": 97.072,
-      "books": 85764,
+      "maxWinOneIn": 244,
+      "maxWinRounds": 1083,
+      "tilt": -0.0234,
+      "naturalRtp": 97.301,
+      "books": 85801,
       "layers": [
         {
           "ad": "three",
@@ -837,12 +837,12 @@
           "sims": 40000,
           "search": 400000,
           "keepX": 1000,
-          "kept": 362,
+          "kept": 334,
           "probability": 0.6,
           "oneIn": 1.67,
-          "naturalMeanX": 96.8233,
+          "naturalMeanX": 96.1794,
           "maxWinRounds": 3,
-          "tableShare": 0.5999999452
+          "tableShare": 0.6000000113
         },
         {
           "ad": "master",
@@ -850,12 +850,12 @@
           "sims": 25000,
           "search": 250000,
           "keepX": 2000,
-          "kept": 497,
+          "kept": 563,
           "probability": 0.32,
           "oneIn": 3.13,
-          "naturalMeanX": 290.5777,
-          "maxWinRounds": 37,
-          "tableShare": 0.3199999818
+          "naturalMeanX": 290.6158,
+          "maxWinRounds": 40,
+          "tableShare": 0.3200000014
         },
         {
           "ad": "unbottled",
@@ -866,56 +866,56 @@
           "kept": 0,
           "probability": 0.08,
           "oneIn": 12.5,
-          "naturalMeanX": 1751.7125,
-          "maxWinRounds": 1046,
-          "tableShare": 0.08000007297
+          "naturalMeanX": 1764.9602,
+          "maxWinRounds": 1040,
+          "tableShare": 0.07999998729
         }
       ],
       "bonuses": {
         "three": {
           "oneIn": 1.67,
-          "rounds": 40316,
-          "meanWinX": 96.1498,
-          "roundMeanX": 96.65,
-          "roundSdX": 83.1,
-          "minX": 0.32,
-          "q10X": 37.44,
-          "medianX": 80.06,
-          "q90X": 166.48,
-          "q99X": 357.36,
+          "rounds": 40296,
+          "meanWinX": 95.5112,
+          "roundMeanX": 95.915,
+          "roundSdX": 79.53,
+          "minX": 0.04,
+          "q10X": 37.6,
+          "medianX": 79.44,
+          "q90X": 165.16,
+          "q99X": 354.44,
           "maxX": 5000,
-          "pBelowCost": 0.98298,
+          "pBelowCost": 0.98378,
           "floorShare": 0
         },
         "master": {
-          "oneIn": 3.13,
-          "rounds": 25448,
-          "meanWinX": 289.394,
-          "roundMeanX": 289.803,
-          "roundSdX": 216.31,
-          "minX": 17.75,
-          "q10X": 123.85,
-          "medianX": 244.09,
-          "q90X": 487.95,
-          "q99X": 999.98,
+          "oneIn": 3.12,
+          "rounds": 25505,
+          "meanWinX": 289.015,
+          "roundMeanX": 289.379,
+          "roundSdX": 216.32,
+          "minX": 13.87,
+          "q10X": 124.38,
+          "medianX": 245.08,
+          "q90X": 482.98,
+          "q99X": 1000,
           "maxX": 5000,
-          "pBelowCost": 0.65236,
+          "pBelowCost": 0.65318,
           "floorShare": 0
         },
         "unbottled": {
           "oneIn": 12.5,
           "rounds": 20000,
-          "meanWinX": 1741.4647,
-          "roundMeanX": 1741.784,
-          "roundSdX": 1249.22,
+          "meanWinX": 1748.6825,
+          "roundMeanX": 1748.994,
+          "roundSdX": 1251.9,
           "minX": 450,
-          "q10X": 494.3,
-          "medianX": 1354.48,
-          "q90X": 3728,
+          "q10X": 496.04,
+          "medianX": 1360.06,
+          "q90X": 3760.08,
           "q99X": 5000,
           "maxX": 5000,
           "pBelowCost": 0,
-          "floorShare": 0.08154
+          "floorShare": 0.08113
         }
       },
       "sealsPaidOneInRounds": {
@@ -924,10 +924,10 @@
         "x250": 2.5,
         "x500": 12,
         "x1000": 12.4,
-        "x3200": 14.1
+        "x3200": 14
       },
-      "floorToppedUpOneIn": 153.3,
-      "retriggerOneIn": 274.2,
+      "floorToppedUpOneIn": 154.1,
+      "retriggerOneIn": 265.3,
       "bigWins": {
         "atLeast20x": {
           "oneIn": 1,
@@ -942,65 +942,86 @@
           "multiplierShareOfWin": 0.9966
         },
         "atLeast500x": {
-          "oneIn": 9.6,
-          "multiplierShareOfWin": 0.9986
+          "oneIn": 9.7,
+          "multiplierShareOfWin": 0.9987
         },
         "atLeast1000x": {
-          "oneIn": 17.9,
+          "oneIn": 17.8,
           "multiplierShareOfWin": 0.9991
         }
       },
       "risk": {
-        "stdDevBet": 578.796,
-        "stdDevPerCost": 1.929,
-        "pAtLeast5000x": 0.004166,
+        "stdDevBet": 580.555,
+        "stdDevPerCost": 1.935,
+        "pAtLeast5000x": 0.004106,
         "pAtLeast10000x": 0,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 4437.6,
-        "cvar1pctPerCost": 14.79
+        "cvar1pctBet": 4447.1,
+        "cvar1pctPerCost": 14.82
       },
-      "seconds": 159.6,
+      "seconds": 462.9,
       "mysteryOutcomes": {
         "three": {
           "bonus": "Three Wishes",
           "bonusSymbols": 3,
           "share": 0.6,
-          "meanX": 96.65,
-          "minX": 0.32,
-          "q10X": 37.44,
-          "medianX": 80.06,
-          "q90X": 166.48,
+          "meanX": 95.92,
+          "minX": 0.04,
+          "q10X": 37.6,
+          "medianX": 79.44,
+          "q90X": 165.16,
           "maxX": 5000,
-          "belowPricePct": 98.298
+          "belowPricePct": 98.378
         },
         "master": {
           "bonus": "Master Wish",
           "bonusSymbols": 4,
           "share": 0.32,
-          "meanX": 289.8,
-          "minX": 17.75,
-          "q10X": 123.85,
-          "medianX": 244.09,
-          "q90X": 487.95,
+          "meanX": 289.38,
+          "minX": 13.87,
+          "q10X": 124.38,
+          "medianX": 245.08,
+          "q90X": 482.98,
           "maxX": 5000,
-          "belowPricePct": 65.236
+          "belowPricePct": 65.318
         },
         "unbottled": {
           "bonus": "Unbottled",
           "bonusSymbols": 5,
           "share": 0.08,
-          "meanX": 1741.78,
+          "meanX": 1748.99,
           "minX": 450,
-          "q10X": 494.3,
-          "medianX": 1354.48,
-          "q90X": 3728,
+          "q10X": 496.04,
+          "medianX": 1360.06,
+          "q90X": 3760.08,
           "maxX": 5000,
           "belowPricePct": 0
         }
       },
-      "bookBytes": 40653088,
-      "bytesPerBook": 474
+      "mysteryFirstTwo": {
+        "books": 85801,
+        "withTwoOnReels12": 85801,
+        "bonusCountByResult": {
+          "three": {
+            "3": 40296
+          },
+          "master": {
+            "4": 25505
+          },
+          "unbottled": {
+            "5": 20000
+          }
+        }
+      },
+      "bookBytes": 40479586,
+      "bytesPerBook": 471.8
     }
+  },
+  "mergedFrom": {
+    "builtAt": "2026-12-02T02:21:43.146Z",
+    "rebuilt": [
+      "mysterylamp"
+    ]
   },
   "studioVolatility": {
     "baseStdX": 5.858,
@@ -1029,6 +1050,6 @@
     "bookSizeWithinBudget": true
   },
   "fullBuild": true,
-  "publishMB": 205,
-  "seconds": 506.8
+  "publishMB": 204.9,
+  "seconds": 463.1
 }

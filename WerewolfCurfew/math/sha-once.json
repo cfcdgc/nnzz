@@ -1,0 +1,16 @@
+{
+ "books_ante.jsonl.zst": "26af2c46d6f261379f72f55232172d90ab5a285a30ce7b26d79b31a46640d68b",
+ "books_base.jsonl.zst": "2497bc4c9bf3397664280e1604d91364515468ae8c681ce45db71e2845bfdf06",
+ "books_bell.jsonl.zst": "41c823dd7db2ab15d2033ae71603d07cb2e1f9cb36eab21934fce164fb1b9bb2",
+ "books_full.jsonl.zst": "6e56dfbf53d69420bf700d3cb7244ebb7b0c8ee4d51fc4e896da2f817fd73b9b",
+ "books_mystery.jsonl.zst": "f870840af4483d749c1a8ab0be881bd3f98651460c360e6277b8705ec0274888",
+ "books_night.jsonl.zst": "70e530712b8e3615b683ca214a0d705e8c9ff55e7d847e878dbd4a32f92c2636",
+ "index.json": "a8b01310c33f213dd82b5a8142744c4ee8bdc7513443a8ab03ddc1973cd81865",
+ "lookUpTable_ante_0.csv": "fa2a3b6480ce3c4fd7dd0725b488da745412cb734f1e89233a24b08d4115664b",
+ "lookUpTable_base_0.csv": "14bc2aef7b627a1facae302379426c71789ed9cccd6a5bbc145492f4b036587c",
+ "lookUpTable_bell_0.csv": "b1166841db1ef668a96e3b0348c933cbcc8a3af26f84e809708d6f2f694daf29",
+ "lookUpTable_full_0.csv": "a4854f12f7deea5b8326a665c7ee83e5474f871e93cfde602960112ea2b1db15",
+ "lookUpTable_mystery_0.csv": "d7f4123c003e72e63fa3399043805869ee2b7282f16dc5ba062e68af2c8985aa",
+ "lookUpTable_night_0.csv": "c0c800a72236b8af6bbc2dbd75a4bb6ca028f12fa7db5699d9cf23c9c3d38aa6",
+ "engine.js": "da8e261bba4475cb4ccdcec6bdd48324b7965ec0c8dae68acca231ba3f712ea7"
+}

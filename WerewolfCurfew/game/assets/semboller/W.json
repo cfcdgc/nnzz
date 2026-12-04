@@ -6,7 +6,7 @@
  ],
  "base": [
   0,
-  111
+  123
  ],
  "parts": [
   {
@@ -43,15 +43,15 @@
    "name": "medallion",
    "tex": "sym/c/W_medallion",
    "size": [
-    178,
-    179
+    252,
+    187
    ],
    "pivot": [
     0.5,
-    0.989
+    1
    ],
    "x": 0,
-   "y": 111,
+   "y": 123,
    "z": 1
   },
   {
@@ -66,7 +66,7 @@
     0.981
    ],
    "x": 0.5,
-   "y": -123,
+   "y": -135,
    "z": 2,
    "parent": "medallion",
    "arc": [
@@ -80,7 +80,7 @@
    "parent": "medallion",
    "over": "medallion",
    "x": 0,
-   "y": -111,
+   "y": -123,
    "rot": 22,
    "size": [
     60,

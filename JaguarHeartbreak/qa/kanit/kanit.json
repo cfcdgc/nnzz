@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-02T04:59:56.636Z",
+ "tarih": "2026-12-03T06:36:12.506Z",
  "marka": "aw",
  "parcalar": {
   "denetim": {
@@ -23,7 +23,11 @@
     "carpan",
     "sad",
     "bonus",
-    "bonus_trigger"
+    "bonus_trigger",
+    "giris_gunes",
+    "giris_savas",
+    "giris_gece",
+    "toplam_dur"
    ],
    "sayfa": "qa/kanit/maskot.jpg"
   },

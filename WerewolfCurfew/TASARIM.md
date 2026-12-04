@@ -1,6 +1,6 @@
 # Werewolf Curfew — tasarım (AW27, AsteraWorks)
 
-Kod AW27 · slug `werewolf-curfew` · port P=8820 (8820–8829) · sürüm 0.1.0 · marka aw. Durum (2 Aralık 2026): **K2 onaylandı, matematik bitti
+Kod AW27 · slug `werewolf-curfew` · port P=8820 (8820–8829) · sürüm 0.2.0 · marka aw. Durum (2 Aralık 2026): **K2 onaylandı, matematik bitti
 (`math/DURUM.md`), sanat ve ses bitti, birleştirme yapıldı** (sahne `game/sahne-oyun.js`, oyun `game/oyun.js`; notlar `NOTLAR.md`, yükleme `YUKLEME-TR.md`), testler yeşil, paket `release/v0.1.0/`;
 Studio'ya yüklenmedi.
 Kurallar ve sayılar matematiğin: `math/OLAYLAR.md`, `math/report.json`. Aşağıdaki §2 K1 taslağıdır; çelişkide matematik geçerli.
@@ -22,6 +22,7 @@ Kurallar ve sayılar matematiğin: `math/OLAYLAR.md`, `math/report.json`. Aşağ
 | 2 Ara 2026 | ajan (birleştirme) | Unhinged'de kapı büyümez: 6 satır aynı ızgara yüksekliğine (hücre 73,3 tasarım px); 50 hat; ay penceresinin solunda "300x" taban yazısı | tahta + çerçeve ≥ %74 Y her iki satır sayısında korunur |
 | 2 Ara 2026 | ajan (birleştirme) | Hat resimleri kurallarda SVG (40 / 50 hat); overtime kitin retrigger kancasıyla (+1) | kitte hat bloğu ve ayrı kanca yok |
 | 2 Ara 2026 | ajan (birleştirme) | Boşta logo nefesi, lentoda ay ışığı, sol direkte fener ışığı | boşta hiç kıpırdamayan blok %13,1 → %10,2 (hedef ≤ %12) |
+| 2 Ara 2026 gece | şef (düzeltme turu) + ajan | v0.2.0 ön yüz: kurt tek parça yeniden boyandı (2 kol, 2 el, havada parça yok); her bonusa kendi tam ekran giriş sahnesi; hatlar spin bitince ~1,5 sn'de söner; Mystery karartması ≤ %35. Matematik bu turda Mystery 2 sütun kuralı için ayrı ajanda değişti | sahip: "üç kollu, yapıştırılmış yaratık", "bonus kartı amatör", "hatlar ekranda kalıyor" (`orkestra/k2-2aralik/DUZELTME-2aralik-gece.md`) |
 
 ## 1. Tek cümlelik fikir
 Tahta, sokağa çıkma yasağında köylülerin kurt adamı içine kilitleyip barikatladığı hanın meşe kapısıdır; kurt adam kapının köşesini kırıp

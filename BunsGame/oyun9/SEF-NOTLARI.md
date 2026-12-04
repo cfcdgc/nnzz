@@ -65,3 +65,15 @@ zemin olarak kalsın, tahta tabanı barın üstünde bitsin.
 - karar: ajan (birleştirme: cin her an süzülür (±7 px, kod), şef notu "yalnız yüz değişmesin" üzerine; ölçüm `qa/kanit/maskot-hareket.txt`).
 
 - karar: ajan (birleştirme: logonun üstünde ve solunda pencere yüksekliğinin %2'si kadar pay var, en az 8 tasarım px; şef "GENIE kesik görünüyor" dedi; ölçüm qa/kanit/olcum.md).
+
+## Düzeltme turu 2 Aralık gece (v0.2.0, Front v2)
+- karar: ajan (giriş sahneleri: Three Wishes pembe tiyatro, üç mühür spot konilerine düşer; Master Wish altın kasa, kamera kapıya iter,
+  dev mühür kaideye çakılır; Unbottled karanlıkta sarsılan lamba, patlama, cin duman hortumundan çıkar. Süreler 2,5 / 2,6 / 2,8 sn; çıkış 0,85 sn).
+- karar: ajan (cin kuyruğu, ilk deneme: `tail3` gizli, `tail2` ucu emzikte; denetimde kaldı, aşağıda yenisi).
+- karar: ajan (kazanç işaretleri: hepsi 0,5 sn, sonra 2+ yolda tek tur yol başına ≤0,4 sn, sonra her şey kalkar; ölçüm +3 sn tahta parlaklığı %102,9).
+- ~~açık: telefonda cin serbest süzülür~~ → bağımsız denetimden KALDI (48 kırmızı), düzeltildi:
+- karar: ajan (duman kaynağı: kuyruk her pozda lambanın ağzından çıkan tek parça kod şeridi; telefonda kaynak lambanın kapak topuzu,
+  emzik ekran dışında kaldığı için. Bonus girişlerinde cin küçük boyalı lambadan çıkar; Unbottled'da lamba boyalı hortumun ayağında,
+  kapağı resimde uçuyor).
+- karar: ajan (büyük kazanç: boyalı BIG/MEGA/EPIC/MAX başlıkları + sahnenin kendi kutlaması; kitin jenerik patlaması gizli.
+  Kart sayarken barın kazancı toplamı gösteriyor: kit davranışı, `orkestra/istekler-kit.md`'ye yazıldı; sayım bitince ikisi aynı).

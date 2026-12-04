@@ -61,6 +61,7 @@ function paths(board) {
 const prod = seals => seals.reduce((m, s) => m * (s.lit ? s.v : 1), 1);
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+const MYS = { books: 0, firstTwo: 0, counts: {} };
 function replay(b, mode, layer, check) {
   const ev = b.events, id = b.id;
   let total = 0, capped = false, kind = null, fsOn = false, left = 0, played = 0, start = 0, floorAdd = 0, reveals = 0;
@@ -91,6 +92,11 @@ function replay(b, mode, layer, check) {
         if (mode !== 'onewish') check(lamps >= layer.lo && lamps <= layer.hi, 'round is in the wrong layer ' + id);
         else check(lamps === 0, 'BONUS in One Wish ' + id);
         check(!!e.mystery === (mode === 'mysterylamp'), 'mystery flag ' + id);
+        if (mode === 'mysterylamp') {
+          // owner rule (2 Dec 2026): the Mystery spin shows a BONUS on reels 1 and 2 in every outcome
+          const two = e.lamps[0] + e.lamps[1]; check(two >= 2, 'Mystery spin without 2 BONUS on reels 1-2 ' + id);
+          MYS.books++; if (two >= 2) MYS.firstTwo++; const c = MYS.counts[layer.ad] || (MYS.counts[layer.ad] = {}); c[lamps] = (c[lamps] || 0) + 1;
+        }
       }
       if (!fsOn && mode !== 'onewish') seals = SEALS.base.map(v => ({ v, lit: false }));
       check(same(e.seals, seals) && e.mult === prod(seals), 'seal state at reveal ' + id);
@@ -234,7 +240,12 @@ function replay(b, mode, layer, check) {
       check(mystery.unbottled.belowPricePct === 0 && mystery.unbottled.minX >= m.cost, 'Mystery top outcome pays below the price');
       check(mystery.unbottled.q10X >= 1.5 * m.cost, 'Mystery top outcome p10 below 1.5x the price');
     }
-    result.modes[m.name] = { passed: !errors.length, books: n, engineSamples, rtp, hitPct: pct(hitW, W), sdX: +sd.toFixed(3), maxWin: CAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, mystery, examples, errors };
+    let mysteryFirstTwo;
+    if (m.name === 'mysterylamp') {
+      mysteryFirstTwo = { books: MYS.books, withTwoOnReels12: MYS.firstTwo, bonusCountByResult: MYS.counts };
+      if (!(MYS.books === n && MYS.firstTwo === n)) errors.push('Mystery books without 2 BONUS on reels 1-2');
+    }
+    result.modes[m.name] = { passed: !errors.length, books: n, engineSamples, mysteryFirstTwo, rtp, hitPct: pct(hitW, W), sdX: +sd.toFixed(3), maxWin: CAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, mystery, examples, errors };
     console.log(m.name.padEnd(12) + ' books ' + n + '  rtp ' + rtp.toFixed(6) + '%  sd ' + sd.toFixed(3) + '  engine samples ' + engineSamples + '  ' + (errors.length ? 'FAIL ' + errors.join('; ') : 'ok'));
   }
   if (!only && index.modes.length !== Object.keys(E.MODES).length) result.errors.push('not all modes published');

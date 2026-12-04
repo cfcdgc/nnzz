@@ -44,6 +44,46 @@ Rastgele spin döngüsü yok: test turları `kimlikBul` ile motordan bulunur, sa
   yazılırsa yalnız o olay üretilir (her turda bütün eksikleri üretmek ~80 kredi yakıyordu).
 - `b99` zincirinde `tail -1 a b` geçersiz olduğu için denetim adımı hiç koşmadı; uzun zincirlerde `tail -n 1` yaz, sonucu ayrı dosyaya al.
 
+## Düzeltme turu, 2 Aralık 2026 gecesi (v0.2.0)
+- Bonus girişleri `sahne-oyun.js` §6 (`GIRIS`, `girisKur`, `poz`, `bonusGiris`, `bonusGirisBitti`); sanat `art/giris-kes.py` → `game/assets/art/giris/`.
+  Sahne saf zamanla çizilir (`poz(g, t)`), bu yüzden `ctx.hizli` son kareyi anında, adımlı saat her kareyi kesin verir.
+- Yeni araçlar: `tools/kanit03.js` (`--yalniz giris,hat,mystery,maskot`, `--boyut 1920x990` girişte her öğenin pencere kenarına en küçük
+  uzaklığını her karede ölçer, `qa/kanit/kanit03-<boyut>.json`), `tools/maskot-levha.py`, `tools/kirpim.js` (görsel denetim kırpımları).
+- Ders: kamera itişi (kap ölçeği) ekran merkezine göre büyütünce kenara yakın Medusa ve uç heykeller pencereden taşıyordu (1920×990'da
+  Medusa sağda −134, üstte −75 px). Kök düzeltme: itiş yalnız arka planı (levha + ışık/ay/bulut) büyütür; ön plan yerleşimde kalır.
+  Çıkış geçişi de aynı. Ad, en büyük karesine (giriş zoomu 1,2×, eğim, salınım) göre yerleştirilir.
+- Ders: `getBounds()` kuklanın saydam ışıma sprite'larını da sayar; ölçüm yalnız görünen (alfa > 0,05) yaprak sprite'ları birleştirir.
+- Ders: bulut dokuları koyu boyanınca dikdörtgen kenarları görünür; Unveiled'de bulutlar yumuşak koyu lekelerle, Medusa'nın arkasında.
+- Ders: `kanit03`/`kirpim` "spin sonu" beklemesi 16 sn oyun zamanında kesiliyordu; 5 respinlik tur bitmeden "+0 sn" çekiliyordu.
+  Sınır 80 sn ve kanca görülmezse hata.
+- Ders: `sira.js`'i kısa `timeout` ile sarma; kuyrukta beklerken öldürülür, iş hiç koşmaz.
+- Ders: oyunun kendi toplam sahnesinde tutarı kit yazar ama hangi tutar olduğunu oyun verir; `bonusEnd({ win })` bonus kazancı,
+  bar ise tur toplamı. Tetik spini ödeyince iki farklı rakam kalıyordu; `win: total`. Para kartı/sahnesi her zaman barla aynı rakam.
+- Ders: kitin sayım satırı kendi katmanında (barın üstündeki pencere) konumlanır; sahne satırın yerini o katmanın kutusundan ölçer.
+- Ders: girişte ilk "continue" sahneyi son kareye atlatır, ikincisi kapatır; test araçları ikisini de göndermeli.
+- Ders: telefonda boyalı ad ve sayaç pencerenin üstündeyken maskot da tepeden başlarsa yüzü kapanır; dikeyde maskot sayacın altından başlar.
+
+- Ders (denetim 2): bir parçayı başka bir resimden (arka plandaki boyalı kuyruk) aynalayıp eklemek dikiş bırakır; renk ve doku
+  ölçeği tutmaz. Uzantı, parçanın kendi boyasından, kesik sütundan aynı yön ve kalınlıkla bükülerek üretilmeli (`art/kuyruk-ucu.py`).
+- Ders (denetim 2): iki sıralı yerleşimde arka sırayı ön sıranın tam arkasına koyup yükseltmek, kaideyi öndekinin başına oturtur;
+  arka sıra ön sıranın boşluklarında, çakışmayacak genişlikte durmalı.
+
+- Ders (denetim 3): bir figürü arka plan levhasındaki zemine oturtmak için ayağın yeri levha biriminde (u, v) ölçülmeli ve
+  levhanın ölçeği/itişiyle birlikte hesaplanmalı; pencere oranıyla (`altY - bant`) konan ayak, en/boy değişince havada kalır.
+
+## Son durum (3 Aralık 2026, v0.2.2)
+check 116/116 · kanıt 6/6 · ui-olcum 820/0 (kit 0.3.6 aynı) · kırpım v4 `orkestra/kanit03/AW31-kirpim-v4/` (332 = 332) ·
+paket `release/v0.2.2/` (ön yüz 413 / 10,1 MB, matematik v0.2.1 ile aynı) · yeni görsel yok.
+
+## Son durum (3 Aralık 2026, v0.2.1)
+check 116/116 · ui-olcum 820/0 · kanıt 6/6 · kit 0.3.6 · kırpım v3 `orkestra/kanit03/AW31-kirpim-v3/` (452 = 452) ·
+paket `release/v0.2.1/` (ön yüz 413 / 10,1 MB, matematik v0.2.0 ile aynı) · görsel 1,405 $ / 1,85 $.
+
+## Son durum (3 Aralık 2026, v0.2.0)
+checks 116/0 · ui-olcum 820/0 · kanıt 6/6 · ses-denetim kırmızı 0 (bu turda ses değişmedi) · kit ui-core 0.3.4 ·
+kırpım v2 `orkestra/kanit03/AW31-kirpim-v2/` (452 = 452) · paket `release/v0.2.0/` (ön yüz 413 dosya 10,1 MB, matematik 13 dosya 298,9 MB,
+mağaza 11 dosya 10,3 MB) · görsel 1,405 $ / 1,85 $ · ses yeni kredi yok.
+
 ## Son durum (2 Aralık 2026)
 checks 108/0 · ui-olcum 820/0 · kanıt 6/6 · ses-denetim kırmızı 0 (oyun sarı 21, arayüz sarı 7) · AI-REVIEW 40 PASS / 0 FAIL ·
 paket `release/v0.1.0/` (ön yüz 403 dosya 9,0 MB, matematik 13 dosya 299,1 MB, mağaza 11 dosya 10,3 MB) · ses 3.625 / 4.000 kredi.

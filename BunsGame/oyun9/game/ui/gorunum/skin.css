@@ -400,3 +400,7 @@
 @keyframes buns-ac-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes buns-ac-ring { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: scale(1.9); } }
 @media (prefers-reduced-motion: reduce) { .ui-skin-buns, .ui-skin-buns * { animation: none !important; transition: none !important; } }
+/* ui-core 0.3.1: the hint of the game's own bonus intro scene (the card is gone; only "tap to continue" over the scene) */
+.ui-skin-buns [data-ui="bonusintro-hint"], .ui-skin-buns [data-ui="bonustotal-hint"] { color: var(--ui-ink); background: var(--ui-plate); border-radius: 99px; padding: .3em 1em; font-weight: 700; }
+.ui-skin-buns [data-ui="bonusintro"].is-hazir [data-ui="bonusintro-hint"], .ui-skin-buns [data-ui="bonustotal"].is-hazir [data-ui="bonustotal-hint"] { animation: buns-hint-nabiz 1.6s ease-in-out infinite; }
+@keyframes buns-hint-nabiz { 50% { transform: scale(1.06); } }

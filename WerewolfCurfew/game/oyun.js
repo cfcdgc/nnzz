@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'werewolf-curfew', AD = 'Werewolf Curfew', SURUM = '0.1.0';
+  const SLUG = 'werewolf-curfew', AD = 'Werewolf Curfew', SURUM = '0.2.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, fmtX = v => Number(v).toLocaleString('en-US');
@@ -114,6 +114,12 @@
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },
       bosta(durum) { kayit.bosta.push(durum); SO.bosta(durum); },
+      // 0.3.1: the game's own bonus intro (a painted full-screen moment per bonus) and the way from it to the bonus board
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || []).concat([ctx && ctx.kind]); return SO.giris(ctx); },
+      bonusGirisBitti(o) { return SO.girisBitti(o); },
+      // 0.3.3: the game's own bonus total scene (the intro's plate at its held frame; the kit writes the amount) and the way out of it
+      sayimSahnesi(tur, ctx) { kayit.toplam = (kayit.toplam || []).concat([tur + ':' + (ctx && ctx.kind)]); return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       sesAyar(a) { kayit.ses = a; if (root.Ses) { root.Ses.sessiz(!!a.muted); root.Ses.seviye({ sfx: a.sfx, music: a.music }); } },
     };
   }

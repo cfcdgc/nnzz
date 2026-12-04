@@ -285,8 +285,16 @@
 .ui [data-ui="buy-item-desc"] { font-size: var(--ui-fs-small); line-height: 1.15; flex: 1 0 auto; }
 .ui [data-ui="buy-item-price"] { font-size: var(--ui-fs-head); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .ui [data-ui="buy-item-action"] { width: 100%; padding: 0 .3em; font-size: var(--ui-fs-small); }
-.ui [data-fit="1"] [data-ui="buy-item-art"], .ui [data-fit="2"] [data-ui="buy-item-art"], .ui [data-fit="1"] [data-ui="buy-sub"], .ui [data-fit="2"] [data-ui="buy-sub"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-item-art"], .ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-sub"] { display: none; }
 .ui [data-fit="2"] { --ui-panel-gap: 3px; --ui-panel-pad: 4px; }
+/* 0.3.7: the last two steps (arayuz.js fitPanel). 3: the menu keeps name, price and button (the confirmation and the rules carry the
+   description), every gap at its smallest; 4: the same, and the body scrolls ([data-ui-scroll="y"] set by fitPanel) */
+.ui :is([data-fit="3"], [data-fit="4"]) { --ui-panel-gap: 2px; --ui-panel-pad: 4px; --ui-gap-s: 2px; }
+.ui :is([data-fit="3"], [data-fit="4"]) :is([data-ui="buy-item-desc"], [data-ui="buy-item-vol"], [data-ui="auto-pick"]) { display: none; }
+.ui [data-fit="4"] > [data-ui-scroll="y"] { flex: 1 1 auto; min-height: 0; }
+.ui [data-fit="4"] > [data-ui-scroll="y"], .ui :is(.ui-panel, .ui-card)[data-fit="4"][data-ui-scroll="y"] { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; pointer-events: auto; }
+.ui .ui-card[data-fit="4"][data-ui-scroll="y"] { justify-content: flex-start; }
 .ui--port [data-ui="buy-list"] { grid-template-columns: minmax(0, 1fr); }
 .ui--port [data-ui="buy-item"] { display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--u) * 31); grid-template-areas: "art name price" "art vol action" "art desc action";
   column-gap: var(--ui-panel-gap); row-gap: 2px; text-align: left; align-items: center; padding: calc(var(--ui-panel-gap) * .7); }
@@ -316,7 +324,7 @@
 .ui [data-ui="confirm-question"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="confirm-money"] { display: flex; flex-direction: column; gap: .3em; text-align: left; }
 .ui [data-ui="confirm-price"] { font-size: var(--ui-fs-head); }
-.ui [data-fit="1"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-desc"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-art"], .ui :is([data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-desc"] { display: none; }
 .ui--mini [data-ui="confirm-art"] { display: none; }
 
 /* ---------- replay card ---------- */
@@ -399,6 +407,45 @@
 .ui [data-ui="bigwin-amount"], .ui [data-ui="bonustotal-amount"] { font-size: var(--ui-fs-moment); font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; width: 100%; text-align: center; font-family: var(--ui-font-display); }
 .ui [data-ui="bigwin-mult"], .ui [data-ui="bonustotal-mult"] { font-size: calc(var(--ui-fs-moment) * .4); font-weight: 700; line-height: 1; min-height: var(--ui-fs-min); }
 .ui [data-ui="bigwin-hint"] { font-size: var(--ui-fs-small); }
+/* 0.3.5: the big-win "tap to continue" reads on any board (it sits over the reels): at least 11 px on a compact dark pill, never
+   faded while the count runs (the tap skips the count as before; only the look changed). :where() keeps the specificity of the
+   rule above, so a skin still paints its own pill (Buns) and the Burst skin keeps its plain hint */
+.ui:where(:not(.ui-skin-burst)) [data-ui="bigwin-hint"] { font-size: max(11px, var(--ui-fs-small)); flex: none; align-self: center; max-width: 92%;
+  padding: .32em 1em; border-radius: 99px; background: rgba(8, 6, 4, .64); box-shadow: 0 0 0 1px rgba(255, 255, 255, .14), 0 .2em .8em rgba(0, 0, 0, .45);
+  line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 1; }
+/* 0.3.1: the game's own bonus intro scene (oyun.bonusGiris, API.md §3): the card and the skin's decoration step aside, the scene
+   (the game's canvas) shows through, a full-size tap layer stays; its hint fades in once the scene holds its last frame (is-hazir) */
+.ui [data-ui="bonusintro-tap"] { display: none; }
+.ui [data-ui="bonusintro"].is-sahne { background: transparent !important; }
+.ui [data-ui="bonusintro"].is-sahne::before, .ui [data-ui="bonusintro"].is-sahne::after { background: transparent !important; }
+.ui [data-ui="bonusintro"].is-sahne > :not([data-ui="bonusintro-tap"]):not([data-ui="fx"]) { visibility: hidden !important; animation: none !important; }
+.ui [data-ui="bonusintro"].is-sahne > [data-ui="bonusintro-tap"] { display: flex; position: absolute; inset: 0; z-index: 3; align-items: flex-end; justify-content: center;
+  padding-bottom: calc(var(--u) * 5); cursor: pointer; }
+.ui [data-ui="bonusintro-hint"] { font-size: var(--ui-fs-small); opacity: 0; transition: opacity .35s var(--ui-ease); pointer-events: none; }
+/* 0.3.3: the game's own count scene (oyun.sayimSahnesi, API.md §3) for the bonus total: no dim, no card box, no skin decoration, no name,
+   no title (except MAX WIN when capped), no button; the amount and the multiplier stay as readable text (outlined, never under
+   --ui-fs-min) on a line at --ui-sahne-y of the screen height; a full-size tap layer; its hint fades in once the count is over */
+.ui [data-ui="bonustotal-tap"] { display: none; }
+.ui [data-ui="bonustotal"].is-sahne { background: transparent !important; }
+.ui [data-ui="bonustotal"].is-sahne::before, .ui [data-ui="bonustotal"].is-sahne::after { background: transparent !important; content: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"] { position: absolute; left: 50%; top: calc(var(--ui-sahne-y, .62) * 100%); transform: translate(-50%, -50%);
+  background: none !important; border: 0 !important; border-image: none !important; box-shadow: none !important; outline: 0 !important; filter: none !important;
+  padding: 0 !important; z-index: 2; pointer-events: none; width: min(92%, calc(var(--u) * 120)); }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"]::before, .ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"]::after { content: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > :not([data-ui="bonustotal-panel"]):not([data-ui="bonustotal-tap"]):not([data-ui="fx"]) { visibility: hidden !important; animation: none !important; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-panel"] > :not([data-ui="bonustotal-amount"]):not([data-ui="bonustotal-mult"]):not([data-ui="bonustotal-title"]) { display: none !important; }
+.ui [data-ui="bonustotal"].is-sahne:not(.is-max) [data-ui="bonustotal-title"] { display: none !important; }
+.ui [data-ui="bonustotal"].is-sahne.is-counting [data-ui="bonustotal-title"] { visibility: hidden !important; }      /* 0.3.4: MAX WIN once the count reached it */
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-amount"], .ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-mult"],
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-title"] { -webkit-text-stroke: .06em rgba(0, 0, 0, .85); paint-order: stroke fill;
+  text-shadow: 0 .04em .02em rgba(0, 0, 0, .9), 0 0 .35em rgba(0, 0, 0, .75); }
+.ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-mult"] { font-size: max(var(--ui-fs-min), calc(var(--ui-fs-moment) * .4)); }
+.ui [data-ui="bonustotal"].is-giris > [data-ui="bonustotal-panel"] { visibility: hidden; }
+.ui [data-ui="bonustotal"].is-sahne > [data-ui="bonustotal-tap"] { display: flex; position: absolute; inset: 0; z-index: 3; align-items: flex-end; justify-content: center;
+  padding-bottom: calc(var(--u) * 5); cursor: pointer; }
+.ui [data-ui="bonustotal-hint"] { font-size: var(--ui-fs-small); opacity: 0; transition: opacity .35s var(--ui-ease); pointer-events: none; }
+.ui [data-ui="bonustotal"].is-hazir [data-ui="bonustotal-hint"] { opacity: 1; }
+.ui [data-ui="bonusintro"].is-hazir [data-ui="bonusintro-hint"] { opacity: 1; }
 .ui .ui-card { display: flex; flex-direction: column; align-items: center; gap: var(--ui-panel-gap); width: min(100%, var(--ui-panel-w)); max-height: 100%; overflow: hidden; padding: var(--ui-panel-pad);
   font-size: var(--ui-fs-body); text-align: center; }
 .ui .ui-card > * { flex: none; max-width: 100%; }
@@ -410,7 +457,7 @@
 .ui [data-ui="bonusintro-spins-label"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="bonustotal-title"] { font-size: var(--ui-fs-head); font-weight: 700; }
 .ui [data-ui="bonustotal-amount"] { font-size: calc(var(--ui-fs-moment) * .8); }
-.ui [data-fit="1"] [data-ui="bonusintro-art"], .ui [data-fit="2"] [data-ui="bonusintro-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="bonusintro-art"] { display: none; }
 .ui [data-ui="mystery-panel"] { width: min(100%, calc(var(--u) * 110)); }
 .ui [data-ui="mystery-cards"] { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ui-panel-gap); width: 100%; }
 .ui [data-ui="mystery-card"] { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--ui-gap-s); }
@@ -418,7 +465,7 @@
 .ui [data-ui="mystery-card-art"] > img { max-height: 100%; object-fit: contain; }
 .ui [data-ui="mystery-card-name"] { font-size: var(--ui-fs-small); font-weight: 700; line-height: 1.1; }
 .ui [data-ui="mystery-card-share"] { font-size: var(--ui-fs-head); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ui [data-fit="1"] [data-ui="mystery-card-art"], .ui [data-fit="2"] [data-ui="mystery-card-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="mystery-card-art"] { display: none; }
 .ui--port [data-ui="mystery-panel"] { width: 100%; }
 .ui--port [data-ui="mystery-cards"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ui--mini .ui-card { width: min(100%, 340px); }

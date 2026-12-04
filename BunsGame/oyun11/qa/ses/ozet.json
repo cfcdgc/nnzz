@@ -1,9 +1,9 @@
 {
- "tarih": "2026-12-02T03:48:20.030Z",
+ "tarih": "2026-12-02T20:56:19.362Z",
  "paketler": {
   "oyun": {
    "durum": "sari",
-   "dosya": 128,
+   "dosya": 125,
    "kod": 0,
    "rapor": "qa/ses/oyun/ses-denetim.md"
   },

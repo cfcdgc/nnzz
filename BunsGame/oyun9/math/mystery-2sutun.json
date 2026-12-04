@@ -1,0 +1,49 @@
+{
+  "mode": "mysterylamp",
+  "price": 300,
+  "books": 85801,
+  "withTwoOnReels12": 85801,
+  "bonusCount": {
+    "three": {
+      "3": 40296
+    },
+    "master": {
+      "4": 25505
+    },
+    "unbottled": {
+      "5": 20000
+    }
+  },
+  "failures": [],
+  "shares": {
+    "three": {
+      "table": 0.600000011321,
+      "engine": 0.6
+    },
+    "master": {
+      "table": 0.320000001389,
+      "engine": 0.32
+    },
+    "unbottled": {
+      "table": 0.079999987288,
+      "engine": 0.08
+    }
+  },
+  "rtpPct": 96.68996936,
+  "sha": {
+    "books_base.jsonl.zst": "same",
+    "books_masterwish.jsonl.zst": "same",
+    "books_mysterylamp.jsonl.zst": "changed",
+    "books_onewish.jsonl.zst": "same",
+    "books_rubthelamp.jsonl.zst": "same",
+    "books_threewishes.jsonl.zst": "same",
+    "index.json": "same",
+    "lookUpTable_base_0.csv": "same",
+    "lookUpTable_masterwish_0.csv": "same",
+    "lookUpTable_mysterylamp_0.csv": "changed",
+    "lookUpTable_onewish_0.csv": "same",
+    "lookUpTable_rubthelamp_0.csv": "same",
+    "lookUpTable_threewishes_0.csv": "same",
+    "engine.js": "changed"
+  }
+}

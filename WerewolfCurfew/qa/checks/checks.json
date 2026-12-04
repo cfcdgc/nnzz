@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-12-02T06:12:42.478Z",
-  "sure": 449,
+  "tarih": "2026-12-03T05:51:09.970Z",
+  "sure": 381,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -36,13 +36,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 171,
+  "sayi": 174,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "da8e261bba4475cb4ccdcec6bdd48324b7965ec0c8dae68acca231ba3f712ea7"
+  "note": "5acdbab6ac637e80b9135e6cc00391fe331610f108e382f04a7ed33df2fc075d"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -66,7 +66,7 @@
  },
  "kurulum: test ids found by the engine": {
   "pass": true,
-  "note": "{\"kayip\":1,\"kazanc\":9,\"kurus\":29,\"sayim\":50137,\"buyuk\":137,\"bonus\":10000022,\"bonusBuyuk\":10000001,\"uzun\":10000008,\"maks\":361,\"pence\":9,\"dolunay\":1,\"sifir\":2875,\"unh\":30000021,\"bos\":62,\"myBell\":10000001,\"gece\":1}"
+  "note": "{\"kayip\":1,\"kazanc\":9,\"kurus\":29,\"sayim\":50137,\"buyuk\":137,\"bonus\":10000022,\"bonusBuyuk\":10000001,\"uzun\":10000008,\"maks\":361,\"pence\":9,\"dolunay\":1,\"sifir\":2875,\"unh\":30000483,\"bos\":1,\"myBell\":10000001,\"gece\":1}"
  },
  "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
   "pass": true,
@@ -78,15 +78,15 @@
  },
  "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
   "pass": true,
-  "note": "  - land: H1 and H2 move alike (0.871 > 0.85) |   - land: H1 and H5 move alike (0.873 > 0.85) |   - land: H1 and W move alike (0.974 > 0.85) |   - land: H2 and H3 move alike (0.919 > 0.85)"
+  "note": "  - land: H1 and H2 move alike (0.871 > 0.85) |   - land: H1 and H5 move alike (0.873 > 0.85) |   - land: H1 and W move alike (0.972 > 0.85) |   - land: H2 and H3 move alike (0.919 > 0.85)"
  },
  "kurulum: every engine symbol has a definition": {
   "pass": true,
   "note": "[]"
  },
- "kurulum: werewolf assembly: torso behind the frame, head and ruff on the torso, splinters in front of the ruff, rim in front of the forearm": {
+ "kurulum: werewolf assembly: torso behind the frame, head/ruff/arms on the torso, hands on their arms, two arms, nothing loose": {
   "pass": true,
-  "note": "[true,\"torso\",\"torso\",true,true]"
+  "note": "[true,\"torso\",\"torso\",\"torso\",\"torso\",\"armR\",\"armR\",\"armL\",2,[]]"
  },
  "kurulum: every sound the handlers play is in a pack with files (43 names)": {
   "pass": true,
@@ -106,11 +106,11 @@
  },
  "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
   "pass": true,
-  "note": "{\"kutu\":{\"x\":321.74851114649687,\"y\":0,\"w\":637.9633757961783,\"h\":598.2539988057324,\"olcek\":0.9607882165605095,\"hucre\":84.54936305732484,\"satir\":5,\"maskot\":{\"x\":223.74811305732487,\"y\":-139.21821257961784,\"w\":1005.9836761209988,\"h\":827.8943614305281},\"logo\":{\"x\":13.20471421796762,\"y\":15.044373849530714,\"w\":250.2975779334915,\"h\":138.66485817515428}},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":603.375}}"
+  "note": "{\"kutu\":{\"x\":351.93116356324464,\"y\":57.22348061139242,\"w\":577.4595682707571,\"h\":541.5161888180005,\"olcek\":0.8696680245041523,\"hucre\":76.5307861563654,\"satir\":5,\"maskot\":{\"x\":263.22502506382114,\"y\":-68.79141613925921,\"w\":978.061498700995,\"h\":681.3419786150811},\"logo\":{\"x\":14.273921831095334,\"y\":11.711481330882604,\"w\":255.28153312194218,\"h\":141.42596934955597}},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":603.3"
  },
  "acilis: the board is large: it takes at least 30 % of the window": {
   "pass": true,
-  "note": "41.4 %"
+  "note": "33.9 %"
  },
  "acilis: a full board of symbol actors (6 x 5)": {
   "pass": true,
@@ -136,33 +136,33 @@
   "pass": true,
   "note": "0 errors"
  },
- "yer: 16:9: board + frame take at least 74 % of the height (83.1 %)": {
+ "yer: 16:9: board + frame take at least 74 % of the height (75.2 %)": {
   "pass": true,
-  "note": "{\"x\":321.74851114649687,\"y\":0,\"w\":637.9633757961783,\"h\":598.2539988057324,\"olcek\":0.9607882165605095,\"hucre\":84.54936305732484,\"satir\":5,\"maskot\":{\"x\":223.74811305732487,\"y\":-139.21821257961784,\"w\":1005.9836297123186,\"h\":827.7113319931491},\"logo\":{\"x\":13.719040514526027,\"y\":15.370419297968297,\"w\":249.26892534037464,\"h\":138.0949846385676}}"
+  "note": "{\"x\":351.93116356324464,\"y\":57.22348061139242,\"w\":577.4595682707571,\"h\":541.5161888180005,\"olcek\":0.8696680245041523,\"hucre\":76.5307861563654,\"satir\":5,\"maskot\":{\"x\":263.22502506382114,\"y\":-68.79141613925921,\"w\":978.2913039173578,\"h\":681.8710513317869},\"logo\":{\"x\":13.39013411259438,\"y\":12.03891163503378,\"w\":257.0491085589441,\"h\":142.40520614165504}}"
  },
- "yer: 16:9: the cell is at least 76 px (84.5)": {
+ "yer: 16:9: the cell is at least 76 px (76.5)": {
   "pass": true,
-  "note": "84.54936305732484"
+  "note": "76.5307861563654"
  },
- "yer: 16:9: the frame ends above the bar (5.1 px)": {
+ "yer: 16:9: the frame ends above the bar (4.6 px)": {
   "pass": true,
-  "note": "{\"alt\":598.2539988057324,\"bar\":603.375}"
+  "note": "{\"alt\":598.739669429393,\"bar\":603.375}"
  },
  "yer: 16:9: the logo sits top left, about 20 % of the width": {
   "pass": true,
-  "note": "{\"x\":13.719040514526027,\"y\":15.370419297968297,\"w\":249.26892534037464,\"h\":138.0949846385676}"
+  "note": "{\"x\":13.39013411259438,\"y\":12.03891163503378,\"w\":257.0491085589441,\"h\":142.40520614165504}"
  },
  "yer: the bar sits on a dark, calm floor band (luminance < 40, it spans the bar) and the frame art ends above the bar": {
   "pass": true,
-  "note": "{\"zeminKoyu\":{\"gorunur\":true,\"alfa\":1,\"isik\":9,\"kaplar\":false,\"b\":[-4,536,1284,611]},\"zeminKoyuAlt\":{\"gorunur\":true,\"alfa\":0.82,\"isik\":9,\"kaplar\":false,\"b\":[-4,611,1284,728]},\"birlikteKaplar\":true,\"bar\":{\"x\":222,\"y\":603,\"r\":1058,\"b\":716},\"cerceveAlt\":598,\"barUst\":603}"
+  "note": "{\"zeminKoyu\":{\"gorunur\":true,\"alfa\":1,\"isik\":9,\"kaplar\":false,\"b\":[-4,542,1284,610]},\"zeminKoyuAlt\":{\"gorunur\":true,\"alfa\":0.82,\"isik\":9,\"kaplar\":false,\"b\":[-4,610,1284,728]},\"birlikteKaplar\":true,\"bar\":{\"x\":222,\"y\":603,\"r\":1058,\"b\":716},\"cerceveAlt\":599,\"barUst\":603}"
  },
  "yer: 9:16: the door frame stays on the screen and above the bar": {
   "pass": true,
-  "note": "{\"kutu\":{\"x\":8.639999999999986,\"y\":356.29340594879517,\"w\":576,\"h\":540.147469879518,\"olcek\":0.8674698795180723,\"hucre\":76.33734939759036,\"satir\":5,\"maskot\":{\"x\":-79.84192771084345,\"y\":230.5970204066265,\"w\":926.6660240963856,\"h\":769.3590361445783},\"logo\":{\"x\":156.43788877972753,\"y\":126.09713912990611,\"w\":407.124222440545,\"h\":225.54681923206192}},\"free\":{\"x\":0,\"y\":0,\"w\":720,\"h\":1065.265625}}"
+  "note": "{\"kutu\":{\"x\":8.639999999999986,\"y\":549.2266658804398,\"w\":461.7922760854285,\"h\":433.0484887802918,\"olcek\":0.6954702953093803,\"hucre\":61.201385987225464,\"satir\":5,\"maskot\":{\"x\":-62.2979701215568,\"y\":448.4530200901106,\"w\":779.4067650695903,\"h\":616.8126049098894},\"logo\":{\"x\":163.17387930374537,\"y\":21.58941299772181,\"w\":393.65224139250927,\"h\":218.08334173145013}},\"free\":{\"x\":0,\"y\":0,\"w\":720,\"h\":1065.26"
  },
  "yer: 9:16: the logo is above the frame": {
   "pass": true,
-  "note": "{\"logo\":{\"x\":156.43788877972753,\"y\":126.09713912990611,\"w\":407.124222440545,\"h\":225.54681923206192},\"kutu\":{\"x\":8.639999999999986,\"y\":356.29340594879517,\"w\":576,\"h\":540.147469879518,\"olcek\":0.8674698795180723,\"hucre\":76.33734939759036,\"satir\":5,\"maskot\":{\"x\":-79.84192771084345,\"y\":230.5970204066265,\"w\":926.6660240963856,\"h\":769.3590361445783},\"logo\":{\"x\":156.43788877972753,\"y\":126.09713912990611,\""
+  "note": "{\"logo\":{\"x\":163.17387930374537,\"y\":21.58941299772181,\"w\":393.65224139250927,\"h\":218.08334173145013},\"kutu\":{\"x\":8.639999999999986,\"y\":549.2266658804398,\"w\":461.7922760854285,\"h\":433.0484887802918,\"olcek\":0.6954702953093803,\"hucre\":61.201385987225464,\"satir\":5,\"maskot\":{\"x\":-62.2979701215568,\"y\":448.4530200901106,\"w\":779.4067650695903,\"h\":616.8126049098894},\"logo\":{\"x\":163.17387930374537,\"y\":21.58"
  },
  "yer: no page error": {
   "pass": true,
@@ -210,7 +210,7 @@
  },
  "tur: every winning line was raked on the stage and the moon climbed one phase per line": {
   "pass": true,
-  "note": "{\"tur\":2,\"olay\":{\"reveal\":2,\"finalWin\":2,\"lines\":1,\"moonWin\":1},\"kutlama\":0,\"gecis\":0,\"pence\":3,\"kazima\":2,\"ay\":2,\"kapi\":0,\"yarasa\":0,\"bostaHal\":0,\"yapiskan\":0,\"bonusSay\":[0],\"carpan\":1}"
+  "note": "{\"tur\":2,\"olay\":{\"reveal\":2,\"finalWin\":2,\"lines\":1,\"moonWin\":1},\"kutlama\":0,\"gecis\":0,\"pence\":3,\"kazima\":2,\"ay\":2,\"kapi\":0,\"yarasa\":0,\"bostaHal\":0,\"yapiskan\":0,\"bonusSay\":[0],\"carpan\":1,\"hatSonme\":1}"
  },
  "tur: no page error": {
   "pass": true,
@@ -230,11 +230,11 @@
  },
  "sayim: big-win card count to $2.525: 2 decimals mid-count, the exact amount at the end": {
   "pass": true,
-  "note": "{\"n\":49,\"kosan\":48,\"bas\":[\"$0.00\",\"$0.13\",\"$0.29\"],\"ara\":[\"$1.93\",\"$1.97\"],\"son\":[\"$2.52\",\"$2.525\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":27,\"kosan\":26,\"bas\":[\"$0.00\",\"$0.29\",\"$0.49\"],\"ara\":[\"$2.06\",\"$2.14\"],\"son\":[\"$2.52\",\"$2.525\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: bar WIN count to $2.525: 2 decimals mid-count, the moon total and the end exact": {
   "pass": true,
-  "note": "{\"n\":3,\"kosan\":2,\"bas\":[\"$0.65\",\"$1.11\",\"$2.525\"],\"ara\":[\"$1.11\",\"$2.525\"],\"son\":[\"$1.11\",\"$2.525\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+  "note": "{\"n\":7,\"kosan\":6,\"bas\":[\"$0.00\",\"$0.80\",\"$1.53\"],\"ara\":[\"$1.98\",\"$2.32\"],\"son\":[\"$2.50\",\"$2.525\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -310,19 +310,19 @@
  },
  "gizli: Unhinged: with 6 rows the door still fits the free area above the bar": {
   "pass": true,
-  "note": "{\"kutu\":{\"x\":321.74851114649687,\"y\":0,\"w\":637.9633757961783,\"h\":598.2539988057324,\"olcek\":0.9607882165605095,\"hucre\":70.4578025477707,\"satir\":6,\"maskot\":{\"x\":223.74811305732487,\"y\":-139.21821257961784,\"w\":1005.2439774474103,\"h\":825.7085755008086},\"logo\":{\"x\":17.540664879805743,\"y\":11.769903787440844,\"w\":241.62567660981526,\"h\":133.86062484183765}},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":603.375}}"
+  "note": "{\"kutu\":{\"x\":351.93116356324464,\"y\":57.22348061139242,\"w\":577.4595682707571,\"h\":541.5161888180005,\"olcek\":0.8696680245041523,\"hucre\":63.77565513030449,\"satir\":6,\"maskot\":{\"x\":263.22502506382114,\"y\":-68.79141613925921,\"w\":948.4265932721415,\"h\":680.0039803963214},\"logo\":{\"x\":14.667078301699517,\"y\":14.354130026015756,\"w\":254.49522018073384,\"h\":140.99035198012655}},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":603"
  },
  "gizli: Unhinged plays its own music (hidden)": {
   "pass": true,
   "note": ""
  },
- "gizli: Unhinged from Mystery: no Mystery card; 5 BONUS land; the bonus card names Unhinged; total >= the 300x floor; 6 overtime spin(s) shown; the board is 5 rows again": {
+ "gizli: Unhinged from Mystery: no Mystery card; 5 BONUS land; the bonus card names Unhinged; total >= the 300x floor; 3 overtime spin(s) shown; the board is 5 rows again": {
   "pass": true,
-  "note": "[false,true,\"unh\",52200,true,true,52200,5]"
+  "note": "[false,true,\"unh\",39800,true,true,39800,5]"
  },
  "gizli: balance after Unhinged = RGS": {
   "pass": true,
-  "note": "100222000000"
+  "note": "100098000000"
  },
  "gizli: no page error": {
   "pass": true,
@@ -338,7 +338,7 @@
  },
  "mystery: blank Mystery: with 2 BONUS on screen the reels still turning slow down (anticipation)": {
   "pass": true,
-  "note": "2"
+  "note": "4"
  },
  "mystery: blank Mystery: no win plaque in the middle of the board (no card, no big-win moment)": {
   "pass": true,
@@ -354,7 +354,7 @@
  },
  "mystery: balance after Mystery -> Curfew Bell = RGS": {
   "pass": true,
-  "note": "9816540000"
+  "note": "9874460000"
  },
  "mystery: no page error": {
   "pass": true,
@@ -386,7 +386,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":114,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":265,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -406,7 +406,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1843,\"kisa\":320,\"slam\":1}"
+  "note": "{\"tam\":1996,\"kisa\":395,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -418,7 +418,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1830,\"hizli\":341,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":2215,\"hizli\":525,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -464,77 +464,89 @@
   "pass": true,
   "note": "0 errors"
  },
- "kart: 1280x720 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 1280x720 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":0.461,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.403,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": ""
  },
- "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":99821}"
  },
- "kart: 1280x720 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 1280x720 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":25770,\"oran\":0.424,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7380,\"oran\":0.422,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"sahne\":true,\"fs\":60.48,\"tasma\":0,\"kutu\":false}"
  },
- "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 1280x720 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":99821,\"ornek\":[]}"
+  "note": "{\"sahne\":true,\"fs\":60.48,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":93383}"
  },
  "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":37120,\"oran\":0.57,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.537,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+  "note": "{\"alt\":{\"n\":37023,\"oran\":0.574,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":16164,\"oran\":0.535,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
  },
  "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":131218,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":92572,\"ornek\":[]}"
  },
- "kart: 720x1280 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 720x1280 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.446,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.394,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": ""
  },
- "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":150387}"
  },
- "kart: 720x1280 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 720x1280 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38295,\"oran\":0.427,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":12285,\"oran\":0.405,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"sahne\":true,\"fs\":54.08,\"tasma\":0,\"kutu\":false}"
  },
- "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 720x1280 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":152844,\"ornek\":[]}"
+  "note": "{\"sahne\":true,\"fs\":54.08,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":130020}"
  },
  "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":38520,\"oran\":0.567,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.525,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+  "note": "{\"alt\":{\"n\":38520,\"oran\":0.569,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.525,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
  },
  "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":176989,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":176566,\"ornek\":[]}"
  },
- "kart: 390x844 bonusintro: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 390x844 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":0.43,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.387,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": ""
  },
- "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":36513}"
  },
- "kart: 390x844 bonustotal: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+ "kart: 390x844 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15295,\"oran\":0.416,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":6409,\"oran\":0.392,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"sahne\":true,\"fs\":40.56,\"tasma\":0,\"kutu\":false}"
  },
- "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+ "kart: 390x844 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":38289,\"ornek\":[]}"
+  "note": "{\"sahne\":true,\"fs\":40.56,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0.0001,\"n\":31053}"
  },
  "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
   "pass": true,
-  "note": "{\"alt\":{\"n\":15600,\"oran\":0.557,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.521,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.558,\"acik\":0.0003,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.526,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
  },
  "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
   "pass": true,
-  "note": "{\"onde\":0,\"n\":55847,\"ornek\":[]}"
+  "note": "{\"onde\":0,\"n\":55015,\"ornek\":[]}"
  },
  "kart: no page error": {
   "pass": true,
@@ -624,7 +636,7 @@
   "pass": true,
   "note": ""
  },
- "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1565 texts) has no restricted phrase": {
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1625 texts) has no restricted phrase": {
   "pass": true,
   "note": "[]"
  },
@@ -638,7 +650,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"lines\":1,\"moonWin\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"pence\":3,\"kazima\":5,\"ay\":5,\"kapi\":0,\"yarasa\":1,\"bostaHal\":0,\"yapiskan\":0,\"bonusSay\":[0],\"carpan\":1}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"lines\":1,\"moonWin\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"pence\":3,\"kazima\":5,\"ay\":5,\"kapi\":0,\"yarasa\":1,\"bostaHal\":0,\"yapiskan\":0,\"bonusSay\":[0],\"carpan\":1,\"hatSonme\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -670,7 +682,7 @@
  },
  "boyut: 390x844: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"port\",\"hucre\":41,\"kutu\":[5,241,312,293],\"free\":[0,0,390,683]}"
+  "note": "{\"layout\":\"port\",\"hucre\":33,\"kutu\":[5,403,250,235],\"free\":[0,0,390,683]}"
  },
  "boyut: 400x225: the window size took effect": {
   "pass": true,
@@ -678,7 +690,7 @@
  },
  "boyut: 400x225: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":25,\"kutu\":[105,0,190,178],\"free\":[0,0,400,180]}"
+  "note": "{\"layout\":\"land\",\"hucre\":23,\"kutu\":[114,17,172,162],\"free\":[0,0,400,180]}"
  },
  "boyut: 1920x1080: the window size took effect": {
   "pass": true,
@@ -686,7 +698,7 @@
  },
  "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":127,\"kutu\":[483,0,957,897],\"free\":[0,0,1920,905]}"
+  "note": "{\"layout\":\"land\",\"hucre\":115,\"kutu\":[528,86,866,812],\"free\":[0,0,1920,905]}"
  },
  "boyut: 1280x720: the window size took effect": {
   "pass": true,
@@ -694,7 +706,7 @@
  },
  "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":85,\"kutu\":[322,0,638,598],\"free\":[0,0,1280,603]}"
+  "note": "{\"layout\":\"land\",\"hucre\":77,\"kutu\":[352,57,577,542],\"free\":[0,0,1280,603]}"
  },
  "boyut: a spin still plays after the resizes": {
   "pass": true,
@@ -714,11 +726,11 @@
  },
  "temizlik: after six rounds: only the ambient particles are alive (no round particle left), awake actors bounded (30 symbols + the werewolf)": {
   "pass": true,
-  "note": "{\"parcacik\":1,\"etkin\":3,\"uyanik\":25}"
+  "note": "{\"parcacik\":9,\"etkin\":3,\"uyanik\":25}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":17.59,\"fps\":56.8,\"p95\":22.6,\"enKotu\":53.6}"
+  "note": "{\"kare\":424,\"ort\":46.84,\"fps\":21.4,\"p95\":83,\"enKotu\":352.4}"
  },
  "temizlik: no page error": {
   "pass": true,

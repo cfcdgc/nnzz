@@ -11,7 +11,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'medusa-statuary', AD = 'Medusa Statuary', SURUM = '0.1.0';
+  const SLUG = 'medusa-statuary', AD = 'Medusa Statuary', SURUM = '0.2.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, fmtX = v => Number(v).toLocaleString('en-US');
@@ -42,7 +42,7 @@
         { tip: 'ozellik', gorsel: BON + 'gorgon_glare.webp', ad: 'Gorgon Glare', html: 'Hold and respin like Stone Garden, but it opens with <b>a whole column of stone Wilds</b> (one of the columns 2 to 5) with plinths. Counter <b>' + B.glare.respins + ' respins</b>, back to ' + B.glare.respins + ' on every new statue.' },
         { tip: 'ozellik', gorsel: BON + 'unveiled.webp', ad: 'Unveiled', html: 'A hidden bonus, ' + w('never for sale', 'never in the feature menu') + ': <b>5 or 6 medallions</b> or Mystery Stare. The middle row opens as <b>6 stone Wilds</b>, the counter is <b>' + B.unveiled.respins + ' respins</b>, statues climb <b>two rungs</b>, and Unveiled always ' + w('pays', 'wins') + ' at least <b>' + fmtX(B.unveiled.floor / 100) + '×</b> the ' + w('bet', 'play amount') + ' (a total under it is topped up at the end).' },
         { tip: 'ozellik', gorsel: BON + 'one_glance.webp', ad: 'One Glance', html: 'One spin at ' + E.MODES.glance.cost + '× the ' + w('bet', 'play amount') + ': Medusa\'s glance turns <b>a whole row (row 2, 3 or 4) into Wilds</b>, so the spin always ' + w('pays', 'wins') + '. Its respins follow the base game rules (no medallions). Stays on until switched off.' },
-        { tip: 'ozellik', gorsel: BON + 'mystery_stare.webp', ad: 'Mystery Stare', html: 'One spin at ' + E.MODES.mystery.cost + '× the ' + w('bet', 'play amount') + ' that shows its result on the board: the medallions land column by column and <b>3, 4 or 5</b> start Stone Garden, Gorgon Glare or Unveiled. The shares: <b>no bonus ' + pay('none') + '%</b> (0 to 2 medallions land as often as in the base game) · Stone Garden ' + pay('garden') + '% · Gorgon Glare ' + pay('glare') + '% · <b>Unveiled ' + pay('unveiled') + '%</b>. The spin ' + w('pays its own wins', 'keeps its own wins') + '. Stays on until switched off.' },
+        { tip: 'ozellik', gorsel: BON + 'mystery_stare.webp', ad: 'Mystery Stare', html: 'One spin at ' + E.MODES.mystery.cost + '× the ' + w('bet', 'play amount') + ' that shows its result on the board: the medallions land column by column: <b>reels 1 and 2 always show one medallion each</b>, then the reels still turning slow down, and <b>3, 4 or 5</b> start Stone Garden, Gorgon Glare or Unveiled. The shares: <b>no bonus ' + pay('none') + '%</b> (exactly the 2 medallions of reels 1 and 2) · Stone Garden ' + pay('garden') + '% · Gorgon Glare ' + pay('glare') + '% · <b>Unveiled ' + pay('unveiled') + '%</b>. The spin ' + w('pays its own wins', 'keeps its own wins') + '. Stays on until switched off.' },
         { tip: 'ozellik', gorsel: SYM + 'bonus.webp', ad: 'Hiss', html: w('Costs ' + E.MODES.hiss.cost + '× the bet per spin', 'Can be played for ' + E.MODES.hiss.cost + '× the play amount per spin') + ': medallions land more often and the bonus starts about <b>' + kat + ' times as often</b>. Nothing else changes. Stays on until switched off.' },
         { tip: 'ozellik', gorsel: SYM + 'plinth.webp', ad: w('Bought bonuses', 'Bonus features'), html: w('A bought Stone Garden or Gorgon Glare', 'A Stone Garden or Gorgon Glare from the feature menu') + ' opens with a regular base game spin that shows its medallions (that spin ' + w('pays', 'keeps') + ' its own wins). The maximum win is <b>' + fmtX(maks) + '×</b> the ' + w('bet', 'play amount') + ' in every mode; the round ends when it is reached.' },
       ],
@@ -92,6 +92,17 @@
         if (Q.get('patla') === '1') throw new Error('the stage broke on purpose (test switch)');
         try { await SO.oynat(round, h, ctx); } catch (e) { kayit.hata = String(e && e.stack || e); throw e; }
       },
+      // ui-core 0.3.1: the game's own bonus intro scene (sahne-oyun.js §6) instead of the kit's card, and the way onto the board
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || []).concat([{ kind: ctx.kind, spins: ctx.spins, hizli: !!ctx.hizli, sosyal: !!ctx.sosyal }]);
+        // audit 2 Dec night (red 8): a base-game toast ("Mystery Stare on: ...") does not stay over the bonus's own scene
+        try { const k = root.Kabuk && root.Kabuk.son; if (k && k.ui && k.ui.toast) k.ui.toast(''); } catch (e) { /* */ }
+        return SO.bonusGiris(ctx); },
+      bonusGirisBitti(o) { return SO.bonusGirisBitti(o); },
+      // ui-core 0.3.3: the bonus total is the game's own scene too (sahne-oyun.js §7); the kit writes the amount over it
+      sayimSahnesi(tur, ctx) { kayit.toplam = (kayit.toplam || []).concat([{ tur, kind: ctx && ctx.kind, capped: !!(ctx && ctx.capped), hizli: !!(ctx && ctx.hizli), otomatik: !!(ctx && ctx.otomatik) }]);
+        try { const k = root.Kabuk && root.Kabuk.son; if (k && k.ui && k.ui.toast) k.ui.toast(''); } catch (e) { /* */ }
+        return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       slam() { kayit.slam++; SO.slam(); },
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },

@@ -23,6 +23,11 @@ for it in spec['items']:
         tw = d.textlength(it['label'])
         d.rectangle([x, y, x + tw + 8, y + 15], fill=(0, 0, 0))
         d.text((x + 4, y + 2), it['label'], fill=(255, 230, 80))
+# text blocks (kanit03: the anatomy count written on the sheet): { "at": [x, y], "satirlar": [text, ...] }
+for m in spec.get('metin', []):
+    x, y = m['at']
+    for i, line in enumerate(m['satirlar']):
+        d.text((x, y + i * 18), line, fill=(255, 240, 160) if i == 0 else (235, 235, 235))
 W.save(spec['out'], quality=88)
 out = {}
 for m in spec.get('olcum', []):

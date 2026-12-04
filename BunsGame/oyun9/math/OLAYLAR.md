@@ -57,7 +57,7 @@ One Wish: `wish reveal win [wincap] finalWin` (her zaman en az bir yol kazanır)
 | `onewish` | One Wish | 100× | tek spin, ×500 yanık mühür, her alım öder |
 | `threewishes` | Three Wishes | 100× | tam 3 BONUS'lu açılış spini + bonus |
 | `masterwish` | Master Wish | 300× | tam 4 BONUS'lu açılış spini + bonus |
-| `mysterylamp` | Mystery Lamp | 300× | bir satın alma spini: 3/4/5 BONUS → Three Wishes / Master Wish / Unbottled; paylar **%60 / %32 / %8**, boş yok |
+| `mysterylamp` | Mystery Lamp | 300× | bir satın alma spini: 3/4/5 BONUS → Three Wishes / Master Wish / Unbottled; paylar **%60 / %32 / %8**, boş yok. **1. ve 2. makarada her zaman birer BONUS** (`lamps[0] = lamps[1] = 1`); sonucu 3–6. makaralara düşen 1/2/3 BONUS belirler |
 Unbottled satılmaz: doğal 5–6 BONUS ya da Mystery Lamp. Fiyatlar `Motor.MODES[mod].cost`.
 
 ## Senaryo kimlikleri (rastgele spin döngüsü yerine)

@@ -87,18 +87,18 @@
     "mystery": {
       "cost": 300,
       "rtp": 96.69,
-      "std": 715.649,
-      "stdPerCost": 2.385,
-      "hitPct": 99.44,
+      "std": 716.059,
+      "stdPerCost": 2.387,
+      "hitPct": 99.48,
       "meanX": 290.07,
-      "p50": 74.6,
-      "p90": 561.7,
-      "p99": 4428.5,
+      "p50": 74.85,
+      "p90": 558.55,
+      "p99": 4441.35,
       "p999": 5000,
       "maxWin": 5000,
-      "maxWinOneIn": 143,
-      "pAtLeast5000x": 0.006981,
-      "zeroPayShare": 0.0055716
+      "maxWinOneIn": 145,
+      "pAtLeast5000x": 0.006892,
+      "zeroPayShare": 0.00518174
     }
   },
   "baseStdWithinTarget": true

@@ -1,7 +1,25 @@
 # Medusa Statuary — yükleme notu (AsteraWorks, AW31)
 
-> **Durum (2 Aralık 2026, birleştirme ajanı):** oyun uçtan uca çalışıyor, matematik doğrulandı, paket `release/v0.1.0/` hazır.
-> **Studio'ya yüklenmedi, onaya gönderilmedi** (kural: önce sahip Studio'da kendisi oynar, karar onun).
+> **Durum (3 Aralık 2026, düzeltme ajanı): v0.2.2 = Math v2 · Front v4.** Paket `release/v0.2.2/` hazır, kit ui-core 0.3.6.
+>
+> **v0.2.2 (yalnız ön yüz, 3. tur denetim):** Unveiled girişinde kaideler zemine oturur (masaüstü: levhanın mermer zemininde,
+> ölçülü; telefon: levhanın kendi mermer kenarından iki basamaklı teras), bütün girişlerde kaide altında temas gölgesi, masaüstü
+> Glare'de RESPINS sayacı heykel başlarından ayrı. Matematik v0.2.1 / v0.2.0 ile bayt bayt aynı.
+> Yüklemeyi koordinatör yapar; onaya gönderilmez (kural: önce sahip Studio'da kendisi oynar, karar onun).
+>
+> **Matematik:** v0.2.0 ve v0.2.1 ile bayt bayt aynı (13 dosya SHA aynı). Studio'daki v0.1.0'a göre yalnız Mystery değişti
+> (`books_mystery.jsonl.zst`, `lookUpTable_mystery_0.csv`); diğer beş mod ve `index.json` aynı. v0.2.0 hiç yüklenmediyse Math da yüklenmeli.
+>
+> **v0.2.1'de ne değişti (yalnız ön yüz):** kit 0.3.4 → 0.3.6 (telefonda TAP TO CONTINUE hapı, boyalı son tutar aralığı);
+> 2. tur denetimin iki kırmızısı: Medusa'nın kuyruk ucu artık kendi kuyruk boyasından (dikiş yok; telefon oyunu, giriş ve toplam
+> sahneleri), telefonda 4+ heykel tek zikzak sırada ve her kaide zeminde, Medusa heykellerin üstünde biter; Garden toplam girişindeki
+> koyu leke (tutar gölgesi tutarla gelir). Ayrıntı `SEF-NOTLARI.md` "Denetim 2. tur".
+>
+> **v0.2.0'da ne değişmişti (dürüst özet):** matematikte yalnız Mystery Stare değişti; değişikliği matematik ajanı yaptı (1. ve 2. makarada
+> her zaman birer madalyon, boş sonuç = tam 2 madalyon). Diğer beş modun tabloları ve kitapları SHA ile aynı. Ön yüzde: kit 0.3.0 → 0.3.4;
+> her bonusun kendi giriş sahnesi ve kendi toplam sahnesi (boyalı ad, Medusa, ışık; tutarı kit yazar); kazanç çizgileri tur sonunda
+> ~1 sn'de söner; Mystery karartması ≤ %35; bağımsız görsel denetimin 10 kırmızısı kökten düzeltildi (`SEF-NOTLARI.md`, iki bölüm).
+> Toplam sahnesi barla aynı rakamı gösterir (tetik spinin kazancı dahil tur toplamı).
 
 ## Oyun
 Güneşli Ege heykel bahçesi; tahta, dev mermer kaidenin ön yüzü. Medusa (yılan gövdeli gorgon) kaidenin arkasından yükselir, kuyruğu
@@ -17,12 +35,12 @@ tahtayı sarar. Kurallar ve kararlar `TASARIM.md`, ajan kararları `SEF-NOTLARI.
   sütunlar ~%35 kararır.
 
 ## Paket
-- Komut: `python tools/package-release.py` → `release/v0.1.0/`. Bütün kapılar yeşil.
+- Komut: `python tools/package-release.py` (önce `--kuru`) → `release/v0.2.2/`. Bütün kapılar yeşil.
 
 | Parça | Dosya | Boyut | Zip |
 |---|---:|---:|---:|
-| Ön yüz (`frontend/`) | 403 | 9,0 MB | 7,8 MB |
-| Matematik (`math/`) | 13 | 299,1 MB | 287,1 MB |
+| Ön yüz (`frontend/`) | 413 | 10,1 MB | 8,9 MB |
+| Matematik (`math/`) | 13 | 298,9 MB | 286,8 MB |
 | Mağaza görselleri (`store-art/`) | 11 | 10,3 MB | 10,3 MB |
 
 - Pakete girmeyenler (13 dosya): üretim betikleri (`anim/uret-*.js`), ses denetim sayfaları, kullanılmayan `eyeMask*`, `sahne.json`,
@@ -36,24 +54,24 @@ tahtayı sarar. Kurallar ve kararlar `TASARIM.md`, ajan kararları `SEF-NOTLARI.
 | glance (One Glance) | 100× | %96,22 | 1/1 | 10.000× | 1/5.390 |
 | garden (Stone Garden) | 100× | %96,22 | 1/1,004 | 10.000× | 1/14.685 |
 | glare (Gorgon Glare) | 300× | %96,22 | 1/1,001 | 10.000× | 1/1.261 |
-| mystery (Mystery Stare) | 300× | %96,22 | 1/1,15 | 10.000× | 1/2.792 |
+| mystery (Mystery Stare) | 300× | %96,22 | 1/1,168 | 10.000× | 1/2.895 |
 
-## Testler (2 Aralık 2026)
-- `node tools/checks.js` (gerçek sahne, sahte RGS): **108/108 geçti** (Mystery karartma düzeltmesinden ve son seslerden sonra).
-- `node tools/ui-olcum.js aw`: **820 ölçüm, 10 boyut, 0 hata**.
-- `node tools/kanit.js`: 6 parçanın 6'sı geçti (klip denetimi, şeritler, maskot, geçiş, hareket, ölçüm); kırmızı bayrak 0.
-- Şef kareleri: `orkestra/kanit02/AW31-{maskot,bosta,kazanc,mystery}.jpg` (`node tools/kanit02.js`). Mystery karesi karartma
-  düzeltmesinden sonra yeniden çekildi.
-- Sosyal mod: `Kabuk.sosyalTara` temiz, "$" yok, kurallar normal sayfayla aynı 6 bölüm.
-- `qa/AI-REVIEW.md`: 40 PASS · 0 FAIL · 0 AT RISK · 2 kişi bakışı ister (217 saldırgan içerik, 253 mevcut adlardan ayrılık).
-- Ses: `node tools/ses-denetim.js` oyun paketi SARI (kırmızı 0, sarı 21), arayüz paketi SARI (kırmızı 0). Döngülerde hışırtı yok
-  (`python tools/hisirti.py`). Sarıların gerekçesi `SEF-NOTLARI.md`'de.
-- Yerleşim ve kare hızı: `qa/kanit/yerlesim-fps.md`. Tahta + çerçeve yatayda pencere yüksekliğinin **%79,3**'ü (bara girmez); dikeyde
-  genişlik sınırlı (%51,7 / %42,5). Kare hızı boşta 59,3 fps, büyük kazançta 59,4 fps (başsız Edge, yazılım çizimi, Ryzen 7 260).
+## Testler (3 Aralık 2026, kit 0.3.6, son kod)
+- `node tools/checks.js` (gerçek sahne, sahte RGS): **116/116 geçti** (kit 0.3.6; bonus toplam sahnesi, tur toplamı = bar, 1./2. makara madalyonu,
+  3 sn'de kazanç sönmüş, giriş sahnesi dahil).
+- `node tools/ui-olcum.js aw`: **820 ölçüm, 0 hata** (kit 0.3.6). `node tools/kanit.js`: 6/6 geçti, kırmızı bayrak 0.
+- Ses: bu turda ses dosyası değişmedi; son `ses-denetim` (2 Ara 06:34) kırmızı 0 (oyun sarı 21, arayüz sarı 7).
+- v0.2.2 hedefli kırpım (girişler + toplamlar, iki boy): `orkestra/kanit03/AW31-kirpim-v4/` (21'er kare, LISTE 332 = 332).
+- Görsel denetim kareleri (v0.2.1): `orkestra/kanit03/AW31-kirpim-v3/` (1920x990 ve 390x844, 42'şer tam kare, LISTE.md 452 satır = 452 dosya;
+  ilk koşu Glare toplamında sayfa yeniden yüklenip düştü, ikinci koşu temiz).
+  Büyük kazanç ve bonus toplamın sayım ortası (bar görünür), her bonusun toplam sahnesi (giriş/sayım ortası/duruş) ve MAX WIN dahil.
+- Şef kareleri: `orkestra/kanit03/AW31-{maskot,giris-garden,giris-glare,giris-unveiled,hat,mystery}.jpg`. Girişlerin en uç noktaları
+  1280×720, 1920×990 ve 390×844'te her karede ölçüldü, taşma yok (`qa/kanit/kanit03*.json`). Mystery'de en koyu sütun %77 (≤ %35 kararma).
 
 ## Harcama
-- Ses (ElevenLabs): defter `tools/ses-harcama.jsonl` **3.625 / 4.000 kredi**.
-- Görsel: birleştirme turunda yeni görsel üretilmedi (sanat ajanının defteri `art/gen/spend.jsonl`).
+- Görsel: defter `art/gen/spend.jsonl` **1,405 $ / 1,85 $ tavan** (bu düzeltme turunda yeni görsel çağrısı yok; kuyruk ucu Medusa'nın
+  kendi kuyruk boyasından `art/kuyruk-ucu.py` ile, toplam sahnesi giriş sanatını kullanır).
+- Ses (ElevenLabs): bu turda yeni kredi harcanmadı.
 
 ## Denenmeyenler (açıkça)
 - Gerçek Stake RGS'i ve Studio oynatıcısı; testler yalnız yerel sahte RGS'te koştu.

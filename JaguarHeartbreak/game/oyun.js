@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'aw';                    // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'jaguar-heartbreak', AD = 'Jaguar Heartbreak', SURUM = '0.1.0';
+  const SLUG = 'jaguar-heartbreak', AD = 'Jaguar Heartbreak', SURUM = '0.3.5';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;
@@ -115,7 +115,14 @@
       slam() { kayit.slam++; SO.slam(); },
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },
-      bosta(durum) { kayit.bosta.push(durum); SO.bosta(durum); },
+      // 3 Dec audit: the shell's mode toast ("Mystery Sun on") sits over the board's bottom row; it closes as a spin starts
+      bosta(durum) { kayit.bosta.push(durum); SO.bosta(durum); if (durum === 'donuyor') { try { root.Kabuk.son.ui.toast(''); } catch (e) {} } },
+      // ui-core 0.3.1: each bonus opens with its own full-screen scene on the stage (sahne-oyun.js section 5); the kit's card steps aside
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || 0) + 1; return SO.bonusGiris(ctx); },
+      bonusGirisBitti(o) { return SO.bonusGirisBitti(o); },
+      // ui-core 0.3.3: the bonus total is the game's own scene too (sahne-oyun.js section 5b); the kit only counts the amount over it
+      sayimSahnesi(tur, ctx) { kayit.toplamSahne = (kayit.toplamSahne || 0) + 1; return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       sesAyar(a) { kayit.ses = a; if (root.Ses) { root.Ses.sessiz(!!a.muted); root.Ses.seviye({ sfx: a.sfx, music: a.music }); } },
     };
   }

@@ -124,3 +124,76 @@ Ham çekimler `art/ses/ham/` (reddedilenler `ham/ret/`), master günlükleri `ar
 - karar: ajan — `fsTrigger`/`retrigger` olayındaki `bonus` hücreleri açılış düşüşündeki yerlerdir; BONUS tumble'larla aşağı düştüğü için
   kazançlı spinde sayım etiketi ("3") boş bir hücreye yazılıyordu (kanıt şeridinde görüldü). Motor değiştirilmedi: sahne BONUS'ları
   o anki tahtasında bulur (`bonusHucre`), sayı tutmazsa olaydaki hücreleri kullanır. Matematik notu: OLAYLAR.md bu alanın zamanını yazmıyor.
+
+## 2 Aralık 2026 gece düzeltmesi (DUZELTME-2aralik-gece.md, kit 0.3.1, v0.2.0)
+- karar: ajan — sahibin "kahverengi kask" dediği şey Kral'ın başının hemen arkasında asılı duran sağ lambanın kafesiydi (Kral yalnız taç
+  takıyor; `maskot-birlesik.png`). Maskot yeniden boyanmadı. Lambalar artık logo, çerçeve, Kral, düğüm ve zincirin dışında boş bir
+  sütun bulursa asılır (`lambaYer`: %100 / %80 / %65 boy), yer yoksa gizlenir.
+- karar: ajan — Kral'ın asılışı okunur oldu: yeni boyalı zincir + halka (`art/gen/istem/zincir_halka.txt`, 0,048 $); zincir ekranın
+  üstünden iner, halka Kral'ın kaldırdığı pençenin içinde (kukla parçalarının arasına `araya(…, 7.7)`), salınımda kompozisyonda sabit
+  kalır. Dikeyde Kral kirişte durur, zincir yok.
+- karar: ajan — boru suyu kodla çizilen balistik yay: ağzın içinden (alt dudağın üstü) çıkar, aşağı kıvrılır, yere düşer
+  (`suYol`/`suCiz`); eski dış yüzeyden akan su görseli kalktı. Ara sıra "dalga + sıçrama" olayı.
+- karar: ajan — kayıkçı fare kaldırıldı: kanal her boyutta bahis barının altında kalıyordu; `boat_paddle` sesleri paketten çıkarıldı
+  (`art/ses/kullanilmayan/`).
+- karar: ajan — üç bonus giriş sahnesi (`GIRIS`, `girisKur`, `poz`): Rat Race = yarış tüneli, zincirde sallanan Kral "ateş" eder,
+  çete kaçış noktasına koşar; Sewer Court = mahkeme salonu, ışık daralır, Kral zincirle iner ve tokmak gibi yere vurur; King of the
+  Drains = taht salonu, Kral aşağıdan çekilir, logardan ve tahttan para fışkırır, ışınlar. Plakalar karaktersiz boyandı (3 × ~0,038 $),
+  adlar ve "FREE SPINS" boyalı yazı (4 × ~0,0245 $), sayı oyunun boyalı rakamları. Süre 2,5 / 2,6 / 2,8 sn, son karede durur.
+- karar: ajan — kazanç işaretleri: tumble her adımda çizgi/karartmayı zaten temizliyor; son adımın işaretleri `sondur()` ile spin
+  bitişinden 0,8 sn sonra (turbo/otomatikte 0,44 sn) söner (yeni spin, bonus ya da bonus çıkışı iptal eder).
+- karar: ajan — Mystery karartması `karartRenk 0xa6a6ae` (eskisi 0x4a4e5c, ~%70 karartıyordu); gerilim sütunu ~2 sn'den 0,64 sn'ye indi
+  (`koy` + kısa düşüş; eski `patlat` her sütunda bütün karartmayı söndürüp yeniden yakıyordu).
+- karar: ajan — dikeyde de zincir: Kral kirişte durur, kaldırdığı pençe aynı halkayı tutar (pençe boşta havada kalmasın).
+
+## 2 Aralık 2026 gece, bağımsız denetimin 12 kırmızısı (DENETIM.md) + kit 0.3.2 / 0.3.3
+- karar: ajan — K2 Kral'ın ayağının altında zemin yok: yatayda artık asılı değil, yürüyüş yolunda bir altın yığınının üstünde duruyor
+  (`komp.hazine` + aynalı `hazine2`, her tepe bir ayağın altında; ayaklar tepenin ~12 px içine gömülü), sol pençesi aynı zinciri tutuyor.
+  Eski sağ yığın (arka plan `para1`) kaldırıldı: Kral'ın yığını onun yerini aldı. Tepki salınımı ayakta 0,45 kat.
+- karar: ajan — K1 düğümden 4 kesik uç: boyalı `knot.webp` yerine düğüm kodla, Kral'ın kuyruğuyla aynı ip (mürekkep/pembe/parıltı)
+  üç halkalı yonca düğümü. Uç sayısı = içine bağlı şey sayısı: Kral'ın kuyruğu, künye ipi, her çete faresinin kuyruğu. Boş düğüm 2 uç.
+- karar: ajan — K4 havadaki iki küçük fare: çete fareleri zeminde duruyor (yatayda yürüyüş yolu, dikeyde çerçevenin üst kirişi), kuyrukları
+  düğüme gider; künyenin altındaki ±60 px şerit boş (fare çarpanın önüne geçmez). Katılan fare yerden koşup yerine sıçrar.
+- karar: ajan — K3 react_big çift çene: `jaw` / `jaw_laugh` artık alfa ile karışmıyor, `visible` adımıyla değişiyor (5 klip).
+- K5 Court askısız fener: Kral plakada iki duvar feneri dirseğinin sağında (u 0,33). K6 Race havadaki fare: yalnız ayakta duran pozlar,
+  başlangıç çizgisi barın üstünde. K7 kart/bar: kit 0.3.2. K8 Mystery bütün ekranı karartıyordu: ruh rengi yalnız arka planda (`arka.ruh`),
+  tahta ve Kral ışığını korur. K9 telefonda Mystery bildirimi: tur başında `Kabuk.son.ui.toast('')`. K10/K11 telefonda boru/su ve sağ yığın
+  gizli. K12 "6 FREE SPINS" yüz üstünde: dikeyde Kral yazının altına iner (ölçüm: yazı yüz kutusuna değmiyor).
+- karar: ajan — bonus toplamı oyunun kendi sahnesi (kit 0.3.3 `oyun.sayimSahnesi`): o bonusun giriş sahnesi yeniden oynar (plaka, zincirde
+  Kral, boyalı bonus adı); tutar kitin, "FREE SPINS" sayısının durduğu satırda (`ctx.yer`); satırın arkasında yumuşak koyu havuz, katkılı
+  ışık/çizgiler kısık; sayım bitince Kral güler; sınırda altın patlaması + ışınlar, satır MAX WIN için biraz aşağıda. Yeni görsel yok.
+
+## 2. denetim (3 Aralık 2026): 4 kırmızı, 2 sarı — tarayıcısız düzeltme (sahip oyunda; doğrulama "başla" ile)
+- karar: ajan — Y1 kuyruk 6 pozda görünmüyordu: ip Kral'ın tamamının arkasındaydı, kalçadan çıkan kuyruk bacağın arkasında kalıyor, düğüm
+  bacağın önünde kopuk yumak gibi duruyordu. İp artık kuklanın parçaları arasında (`maskot.araya(ip, 2.5)`: bacakların önü, gövdenin arkası):
+  gövde kenarının altından çıkıp bacağın üstünden düğüme iner, her pozda. Çizim kukla uzayında (`ipCiz` komp yolunu çevirir).
+- karar: ajan — Y2 tek kuyruk tek uç: çete farelerinin düğüme giden ipleri kaldırıldı (kimse tutmuyordu, telefonda 3 uç). Düğüme Kral'ın
+  kuyruğu girer, ucu künyeyle sarkar; fareler düğümün çevresinde zeminde durur. (K1 notundaki "her çete faresinin kuyruğu" artık yok.)
+- karar: ajan — Y3 Race doruğunda havadaki fare: koşu yolu barın üstüne kaldırılmış bir çizgiydi (doruğa doğru ~55 px havada). Fareler
+  artık plakanın zemin çizgisinde koşar: başlangıç, zemin çizgisinin bar üstü çizgisini kestiği nokta; boy kaçış noktasına uzaklıkla küçülür.
+- karar: ajan — Y4 Court toplamında yazı yüzde: kit tutarı ekranın ortasına koyuyor, Kral u 0,33'te o sütundaydı. Yalnız toplam sahnesinde
+  (yatay) Kral sağ kenarda sıraların önünde asılı, ad ortada ve Kral'a kadar daralır, koyu havuz Kral'a değmez. Giriş sahnesi aynı (K5).
+- karar: ajan — S2 zemindeki bulanık altın diskler plakaya boyalı paralardı: `art/build.py para_sil` bunları satır satır siler (kenar
+  bantları sürer), `scene()` yeniden üretildi (7 arka plan dosyası; sprite kesimleri bayt bayt aynı). Yeni görsel üretilmedi.
+- karar: ajan — S16 telefonda King toplamında çarpan taca değiyordu: dikey payı kameranın ×1,08 yakınlaşmasından sonra ölçülür, pay 0,1 H.
+
+## 3. denetim (3 Aralık 2026): 3 kırmızı, 2 ucuz sarı — v0.2.1
+- karar: ajan — R1 Race'te Kral'ın bir ayağı kaide flanşının yanında havadaydı: yatayda artık borunun SOLUNDA, karo zeminde durur
+  (plaka u < 0,285); ekran kenarı ile flanş arasındaki şerit dar ise küçülür. Sarkaç girişi yerine zincirde kısa bir iniş (0,28 sn),
+  toz + sarsıntı; sonra en alttaki ayak her karede zemine yapışır (poz bacakları oynatsa da), ayak altında temas gölgesi. Dikey aynı.
+- karar: ajan — R2 Court girişinde "S" taç ve kulak üstündeydi (Mystery -> Court dahil): yatayda bütün sahnelerde ad, Kral'ın
+  dinlenme kutusunun kameranın en büyük yakınlaşmasından (×1,08) sonraki sağ kenarının sağında başlar; gerekirse daralır.
+- karar: ajan — R3 telefonda Race doruğunda kesik fare: başlangıç noktaları dikeyde görünen genişliğe yayıldı, yatayda borunun
+  sağına alındı; pencereye tam sığmayan fare hiç gösterilmez.
+- karar: ajan — S19 Race'in asılı tabelası boştu: giriş sahnesinde (yatay) "RAT RACE" adı kameranın son konumuna göre tabelanın
+  üstüne konur. S18 telefonda "Tap to continue" ayak parmağında: dikeyde ayaklar barın 0,07 H üstünde durur.
+- Toplam sahnesinin koyu havuzu soldaki Kral'a değmez (genişlik Kral'ın sağ kenarına kadar, en az 0,3 W).
+
+## 4. denetim (3 Aralık 2026): 1 kırmızı, 1 ucuz sarı — v0.2.2
+- karar: ajan — R4 telefonda Race tap karesinde "FREE SPINS" sol kulak ucunda: dikey girişlerde ad+sayı bloğu 0,072 H'ye çıktı
+  (toplam sahnesi 0,1 H'de kaldı); her karede baş tavanı (baş, kulaklar, taç; sayının en büyük pop'unun 0,018 H altı), zincir
+  uzayarak tutar; "Tap to continue" pili son 0,6 sn'de zemin olur. Kral dikey girişte yer olsun diye küçüldü: King 0,92,
+  Race 0,93, Court 0,96. Ölçüm (390x844, sahne boyunca yazı görünürken en az): Race 19,2 px, Court 21,8, King 21; tap karesinde
+  ayak-pil 15-38 px. Ölçüm kodda: `SahneOyun.basBosluk()`, `kanit03.js --yalniz tel`.
+- karar: ajan — S20 büyük kazançta parçacıklar: kitin kendi fx tuvali (`bigwin` içinde z 1, tutar z 2); rakam çizgisi paraları
+  örtüyor, yani zaten arkada. Oyun değiştiremez; `orkestra/istekler-kit.md`'ye yazıldı.

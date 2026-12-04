@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-02T04:19:32.980Z",
-  "sure": 282,
+  "tarih": "2026-12-03T05:47:22.180Z",
+  "sure": 338,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -32,13 +32,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 151,
+  "sayi": 161,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "97a8ea66c00bcb8fcff2babad7757a67e84249dc54dad5b3510f233787b4d9d9"
+  "note": "e38026d92fbfbf4971f60045eed9ca4dda3be1e0d5dbfa636af1ab4712debe34"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -184,6 +184,10 @@
   "pass": true,
   "note": "[\"Riverboat Night\",\"10\"]"
  },
+ "bonus: bonus intro: the game's own scene for this bonus kind, not the kit card": {
+  "pass": true,
+  "note": "[true,\"river\",\"ad_river\",true]"
+ },
  "bonus: bonus runs in the bonus look (stage flag set after the transition)": {
   "pass": true,
   "note": ""
@@ -204,6 +208,14 @@
   "pass": true,
   "note": "[2,false,null]"
  },
+ "bonus: bonus intro scene removed once the bonus started": {
+  "pass": true,
+  "note": "true"
+ },
+ "bonus: bonus total: the game own scene for this bonus kind (kit 0.3.3), removed after the total": {
+  "pass": true,
+  "note": "[1,\"river\",\"bonustotal\",\"river\"]"
+ },
  "bonus: balance after the bonus = RGS": {
   "pass": true,
   "note": "1001800000"
@@ -218,7 +230,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":192,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":179,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -238,7 +250,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":3375,\"kisa\":521,\"slam\":1}"
+  "note": "{\"tam\":3376,\"kisa\":626,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -250,7 +262,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":3273,\"hizli\":771,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":3305,\"hizli\":813,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -338,7 +350,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"sleeve\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"fx\":0,\"kol\":177,\"as\":3,\"hatKolu\":5,\"kolEnUzun\":821,\"gecen\":1}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"sleeve\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"fx\":0,\"kol\":116,\"as\":3,\"hatKolu\":3,\"kolEnUzun\":926,\"gecen\":1,\"rozetPx\":17.1,\"sondur\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -362,7 +374,7 @@
  },
  "boyut: 390x844: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"port\",\"hucre\":48,\"kutu\":[3,67,384,505],\"free\":[0,0,390,664]}"
+  "note": "{\"layout\":\"port\",\"hucre\":48,\"kutu\":[3,135,384,505],\"free\":[0,0,390,664]}"
  },
  "boyut: 400x225: the window size took effect": {
   "pass": true,
@@ -402,15 +414,19 @@
  },
  "kollar: arms: every idle arm is a Graphics drawn along a spline (no segment sprites)": {
   "pass": true,
-  "note": "[{\"ad\":\"ustRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"sagRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"altRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"kart\",\"kat\":\"arka\",\"graf\":true,\"gorunur\":true,\"uc\":true,\"kivrim\":false},{\"ad\":\"fis\",\"kat\":\"arka\",\"graf\":true,\"gorunur\":true,\"uc\":true,\"kivrim\":false}]"
+  "note": "[{\"ad\":\"ustRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"sagRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"altRay\",\"kat\":\"on\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"bacak1\",\"kat\":\"arka\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},{\"ad\":\"bacak2\",\"kat\":\"arka\",\"graf\":true,\"gorunur\":true,\"uc\":false,\"kivrim\":true},"
+ },
+ "kollar: arms: eight arms (audit 2 Dec), exactly one ends in the card hand, three legs": {
+  "pass": true,
+  "note": "[\"ustRay\",\"sagRay\",\"altRay\",\"bacak1\",\"bacak2\",\"bacak3\",\"perde\",\"kart\"]"
  },
  "kollar: arms: at least 3 arms wrap the rail in front of it (curled tips)": {
   "pass": true,
-  "note": "[\"ustRay:on\",\"sagRay:on\",\"altRay:on\",\"kart:arka\",\"fis:arka\"]"
+  "note": "[\"ustRay:on\",\"sagRay:on\",\"altRay:on\",\"bacak1:arka\",\"bacak2:arka\",\"bacak3:arka\",\"perde:arka\",\"kart:arka\"]"
  },
  "kollar: arms: they move all the time (redrawn every frame while idle)": {
   "pass": true,
-  "note": "[11,37]"
+  "note": "[15,29]"
  },
  "kollar: idle: no line arm over the board": {
   "pass": true,
@@ -418,11 +434,23 @@
  },
  "kollar: sleeve: one line arm per dealt ace (and a sweep per winning ace line), each pulled back": {
   "pass": true,
-  "note": "{\"kol\":5,\"as\":3,\"enCok\":3}"
+  "note": "{\"kol\":3,\"as\":3,\"enCok\":3}"
  },
  "kollar: after the spin: no line arm left over the board": {
   "pass": true,
   "note": "0"
+ },
+ "kollar: sleeve: the dealing arms are the dealer own front arms: never more than 8 limbs drawn": {
+  "pass": true,
+  "note": "8"
+ },
+ "kollar: after the spin: the win lines, labels and the dimming go out by themselves": {
+  "pass": true,
+  "note": "{\"mod\":\"makara\",\"mesgul\":false,\"faz\":\"bos\",\"turbo\":false,\"tahta\":[[\"P\",\"J\",\"C\",\"A\",\"J\"],[\"P\",\"Q\",\"J\",\"T\",\"G\"],[\"T\",\"W\",\"P\",\"W\",\"K\"],[\"J\",\"R\",\"T\",\"Q\",\"W\"],[\"Q\",\"Q\",\"R\",\"T\",\"Q\"],[\"P\",\"Q\",\"K\",\"S\",\"J\"],[\"P\",\"T\",\"J\",\"C\",\"A\"]],\"makara\":null,\"sayac\":{\"don\":1,\"slam\":0,\"beklenti\":0,\"dusme\":0,\"pop\":0,\"kazanc\":1,\"degisim\":3,\"yapilan\":67},\"karartilan\":0,\"kazanan\":0,\"iz\":0,\"etiket\":0,\"yapiskan\":0,\"vurgu\":0,\"ma"
+ },
+ "kollar: the fade ran to its end (sondur -> sonen)": {
+  "pass": true,
+  "note": "[1,1]"
  },
  "kollar: no page error": {
   "pass": true,
@@ -460,9 +488,13 @@
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery river: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery river: the round pays the book, back to base": {
   "pass": true,
-  "note": "[1770,false,[\"mystery\"]]"
+  "note": "[5650,false,[\"mystery\"]]"
  },
  "mystery: Mystery arms: the bonus starts (4 dice)": {
   "pass": true,
@@ -470,7 +502,7 @@
  },
  "mystery: Mystery arms: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
   "pass": true,
-  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\"]}"
+  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
  },
  "mystery: Mystery arms: dice on the board = the count shown on screen = the outcome = the bonus card": {
   "pass": true,
@@ -480,9 +512,13 @@
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery arms: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery arms: the round pays the book, back to base": {
   "pass": true,
-  "note": "[18140,false,[\"mystery\"]]"
+  "note": "[14680,false,[\"mystery\"]]"
  },
  "mystery: Mystery stacked: the bonus starts (5 dice)": {
   "pass": true,
@@ -500,9 +536,13 @@
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery stacked: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery stacked: the round pays the book, back to base": {
   "pass": true,
-  "note": "[48200,false,[\"mystery\"]]"
+  "note": "[50800,false,[\"mystery\"]]"
  },
  "mystery: no page error": {
   "pass": true,
@@ -518,7 +558,7 @@
  },
  "gizli: Stacked Deck: bonus card kind, pays at least the floor, back to base, balance = RGS": {
   "pass": true,
-  "note": "[\"stacked\",true,false,1307000000]"
+  "note": "[\"stacked\",true,false,1333000000]"
  },
  "gizli: no page error": {
   "pass": true,
@@ -630,11 +670,11 @@
  },
  "temizlik: after six rounds: no particle left, no effect handle left over the base scene, awake actors bounded": {
   "pass": true,
-  "note": "{\"parcacik\":0,\"etkin\":2,\"uyanik\":30}"
+  "note": "{\"parcacik\":0,\"etkin\":2,\"uyanik\":34}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":21.46,\"fps\":46.6,\"p95\":37.3,\"enKotu\":48.5}"
+  "note": "{\"kare\":506,\"ort\":49.77,\"fps\":20.1,\"p95\":82.3,\"enKotu\":203.3}"
  },
  "temizlik: no page error": {
   "pass": true,

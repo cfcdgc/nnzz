@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-12-02T05:45:04.996Z",
-  "sure": 598,
+  "tarih": "2026-12-03T05:06:11.230Z",
+  "sure": 424,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -28,13 +28,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 108,
+  "sayi": 116,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "3aa2fec9a1608c91e82e5ae53b9a59442c7c7b54db7c146c3fbca582c36bf444"
+  "note": "673eedc4f8feb974c0c70c0dec1b3ad4ac133089d56ffd101a62e9e11fd9aeef"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -58,7 +58,7 @@
  },
  "kurulum: test ids found by the engine": {
   "pass": true,
-  "note": "{\"kayip\":2,\"kazanc\":1,\"kurus\":1,\"buyuk\":259,\"carpan\":1,\"bonus\":10000008,\"bonusBuyuk\":10000003,\"hissKayip\":2,\"myBos\":54,\"myGarden\":10000001,\"myUnveiled\":30000001,\"glance\":1,\"garden\":1,\"maks\":3476}"
+  "note": "{\"kayip\":2,\"kazanc\":1,\"kurus\":1,\"buyuk\":259,\"carpan\":1,\"bonus\":10000008,\"bonusBuyuk\":10000003,\"hissKayip\":2,\"myBos\":1,\"myGarden\":10000001,\"myUnveiled\":30000001,\"glance\":1,\"garden\":1,\"maks\":3476}"
  },
  "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
   "pass": true,
@@ -156,6 +156,10 @@
   "pass": true,
   "note": "[[\"W\",\"W\",\"H3\",\"H3\",\"L5\"],[\"L3\",\"L2\",\"L5\",\"L4\",\"L4\"],[\"H1\",\"L3\",\"L2\",\"L5\",\"L2\"],[\"L2\",\"H3\",\"L4\",\"L2\",\"L5\"],[\"L4\",\"L1\",\"L1\",\"L2\",\"L4\"],[\"L5\",\"L1\",\"L1\",\"L5\",\"L5\"]]"
  },
+ "tur: win picture gone 3 s after the spin end: no band, no label, no dimmed cell, no winner lifted": {
+  "pass": true,
+  "note": "[0,0,0,0]"
+ },
  "tur: statues: one per petrified cell, every climb shown, all crumble at the round end": {
   "pass": true,
   "note": "[10,7,true,0]"
@@ -180,6 +184,14 @@
   "pass": true,
   "note": "[\"Stone Garden\",\"3\"]"
  },
+ "bonus: bonus intro: the game's own scene of this bonus plays (its painted name, its statues); the kit card is hidden": {
+  "pass": true,
+  "note": "{\"kind\":\"garden\",\"ad\":\"giris/ad_garden\",\"spins\":3,\"heykel\":2}"
+ },
+ "bonus: bonus intro: the scene holds its last frame and the kit shows the tap hint": {
+  "pass": true,
+  "note": ""
+ },
  "bonus: bonus runs in the bonus look (stage flag = the bonus kind after the transition)": {
   "pass": true,
   "note": ""
@@ -188,13 +200,29 @@
   "pass": true,
   "note": ""
  },
+ "bonus: bonus intro: the scene is gone once the bonus board plays": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: bonus total: the game's own scene of this bonus plays (its plate, its painted name); the kit card box is gone": {
+  "pass": true,
+  "note": "{\"kind\":\"garden\",\"capped\":false,\"yer\":0.5,\"ad\":\"giris/ad_garden\"}"
+ },
+ "bonus: bonus total scene: the kit writes the bonus win as text on the scene's line; no kit box, name or button": {
+  "pass": true,
+  "note": "[\"$1.55\",0.5,\"none\",false]"
+ },
+ "bonus: bonus total scene: gone after the tap, the base board is back under it (no second transition)": {
+  "pass": true,
+  "note": ""
+ },
  "bonus: hooks: bonusStart, one fsSpin per respin, bonusEnd, final": {
   "pass": true,
   "note": "[1,9,1,\"final\"]"
  },
- "bonus: bonus total card got the bonus win; the round total is the book's": {
+ "bonus: bonus total = the bar's figure (round total); the round total is the book's": {
   "pass": true,
-  "note": "[150,false,155]"
+  "note": "[155,true,false,155]"
  },
  "bonus: two transitions (in and out); the stage is back in the base look, no statue left": {
   "pass": true,
@@ -222,7 +250,7 @@
  },
  "gizli: Unveiled: the total reaches the shell; at least the floor; balance = RGS": {
   "pass": true,
-  "note": "[185005,true,11550050000]"
+  "note": "[197750,true,11677500000]"
  },
  "gizli: no page error": {
   "pass": true,
@@ -234,11 +262,15 @@
  },
  "mystery: blank Mystery: with 2 medallions on screen the columns still turning slow down (anticipation)": {
   "pass": true,
-  "note": "1"
+  "note": "4"
+ },
+ "mystery: Mystery 2 columns (owner 2 Dec): one medallion in reel 1 and one in reel 2 of the paid spin, exactly 2 when blank": {
+  "pass": true,
+  "note": "[1,1,2]"
  },
  "mystery: Mystery stays on after the spin (switched off only by the player); balance = RGS": {
   "pass": true,
-  "note": "[\"mystery\",700000000]"
+  "note": "[\"mystery\",700050000]"
  },
  "mystery: Mystery -> Stone Garden: no Mystery card; 3 medallions land; the bonus card names Stone Garden": {
   "pass": true,
@@ -246,7 +278,7 @@
  },
  "mystery: balance after Mystery -> Stone Garden = RGS": {
   "pass": true,
-  "note": "433650000"
+  "note": "415200000"
  },
  "mystery: no page error": {
   "pass": true,
@@ -270,9 +302,9 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":160,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":201,\"fsSpin\":2}"
  },
- "skip: skip: the total card shows the FULL bonus win": {
+ "skip: skip: the total shows the FULL round total (the bar's figure)": {
   "pass": true,
   "note": "[true,15775,\"$157.75\"]"
  },
@@ -290,7 +322,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1859,\"kisa\":360,\"slam\":1}"
+  "note": "{\"tam\":2041,\"kisa\":368,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -302,7 +334,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1896,\"hizli\":443,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":2230,\"hizli\":608,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -374,7 +406,7 @@
  },
  "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
   "pass": true,
-  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":451,\"sozluk\":183,\"oyun\":62},\"not\":[]}"
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":452,\"sozluk\":183,\"oyun\":62},\"not\":[]}"
  },
  "social: no page error": {
   "pass": true,
@@ -386,7 +418,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":14,\"win\":13,\"petrify\":13,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"taslasma\":20,\"tirmanis\":25,\"ufalanma\":20,\"bakis\":13,\"pegasus\":1,\"bonusGoz\":[1]}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":14,\"win\":13,\"petrify\":13,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"taslasma\":20,\"tirmanis\":25,\"ufalanma\":20,\"bakis\":13,\"pegasus\":1,\"bonusGoz\":[1],\"sondur\":2}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -458,7 +490,7 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":21.92,\"fps\":45.6,\"p95\":25.4,\"enKotu\":929.3}"
+  "note": "{\"kare\":600,\"ort\":27.8,\"fps\":36,\"p95\":39.7,\"enKotu\":76}"
  },
  "temizlik: no page error": {
   "pass": true,

@@ -15,7 +15,9 @@
       share the rest. Big wins and the max win get the frequency they have in a sample `search` rounds large.
    3. Tilt: inside every layer the weights are bent by exp(lambda * log(1 + pay / cost)) so the weighted RTP is exactly the
       target; one lambda per mode, the layers keep their shares. lambda is kept small by tuning engine.js.
-   Usage: node math/run.js [--scale 1] [--modes base,onewish] [--no-books] [--workers 2] [--parallel 2] [--level 15]
+   Usage: node math/run.js [--scale 1] [--modes base,onewish [--merge]] [--no-books] [--workers 2] [--parallel 2] [--level 15]
+   --merge (with --modes): rebuilds only those modes and merges them into math/report.json and game/demo-pack.js; the other
+   modes' files and figures stay exactly as they are (index.json is not rewritten: its entries do not change).
    A trial (--scale, --modes or --no-books) writes math/report.partial.json and leaves index.json, report.json, the demo pack
    and (with --no-books) publish/ alone. Needs Node 22.15+ (zstd). Heavy: run through <root>/orkestra/sira.js.            */
 'use strict';
@@ -27,19 +29,19 @@ const KINDS = ['none', 'three', 'master', 'unbottled'];
 
 // ---------- what the report needs to know about a round (filled in by the worker that played it) ----------
 // 0 kind (KINDS index) · 1 bonus win (fsEnd.win) · 2 raw path wins of the round before seals · 3 biggest seal product that paid
-// 4 floor top-up · 5 BONUS symbols on the opening spin · 6 retriggers
-const FIELDS = 7;
+// 4 floor top-up · 5 BONUS symbols on the opening spin · 6 retriggers · 7 BONUS on reels 1-2 of the opening spin
+const FIELDS = 8;
 function roundInfo(b, out) {
-  let kind = 0, fsWin = 0, raw = 0, mult = 0, floor = 0, lamps = 0, re = 0, first = true;
+  let kind = 0, fsWin = 0, raw = 0, mult = 0, floor = 0, lamps = 0, re = 0, first = true, two = 0;
   for (const e of b.events) {
-    if (e.type === 'reveal') { if (first) { lamps = e.lamps.reduce((a, x) => a + x, 0); first = false; } }
+    if (e.type === 'reveal') { if (first) { lamps = e.lamps.reduce((a, x) => a + x, 0); two = e.lamps[0] + e.lamps[1]; first = false; } }
     else if (e.type === 'win') { raw += e.raw; if (e.mult > mult) mult = e.mult; }
     else if (e.type === 'fsTrigger') kind = KINDS.indexOf(e.kind);
     else if (e.type === 'fsEnd') fsWin = e.win;
     else if (e.type === 'contractFloor') floor = e.add;
     else if (e.type === 'addSpins') re++;
   }
-  out.push(kind, fsWin, raw, mult, floor, lamps, re);
+  out.push(kind, fsWin, raw, mult, floor, lamps, re, two);
 }
 if (!isMainThread) {
   parentPort.on('message', job => {
@@ -58,7 +60,7 @@ if (!isMainThread) {
 
 const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'ayar.json'), 'utf8'));
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const SCALE = +opt('--scale', 1), ONLY = opt('--modes', null), BOOKS = !args.includes('--no-books');
+const SCALE = +opt('--scale', 1), ONLY = opt('--modes', null), BOOKS = !args.includes('--no-books'), MERGE = !!ONLY && args.includes('--merge');
 const WORKERS = Math.max(1, Math.min(4, +opt('--workers', 2))), PARALLEL = Math.max(1, Math.min(2, +opt('--parallel', 2))), LEVEL = +opt('--level', 15);
 const TARGET = AYAR.hedefRtp / 100, BANT = AYAR.bant, CAP = E.WINCAP;
 const PLAN = AYAR.plan;                      // mode -> layer -> { sims, search, keep (bets) }
@@ -244,6 +246,10 @@ async function buildMode(mode) {
       const F = figures(rows);
       M.mysteryOutcomes[L.ad] = { bonus: E.KIND_LABEL[L.ad], bonusSymbols: L.lo, share: +ratio(gw[k], W).toFixed(6), meanX: +F.mean.toFixed(2), minX: F.min, q10X: F.qt(0.1), medianX: F.qt(0.5), q90X: F.qt(0.9), maxX: F.max, belowPricePct: +(F.below(cost) * 100).toFixed(3) };
     });
+    // owner rule (2 Dec 2026): every Mystery spin shows a BONUS on reels 1 and 2
+    const byResult = {}; let two = 0;
+    for (let i = 0; i < n; i++) { const a = layers[groups[i]].ad, nb = info[i * FIELDS + 5], c = byResult[a] || (byResult[a] = {}); c[nb] = (c[nb] || 0) + 1; if (info[i * FIELDS + 7] >= 2) two++; }
+    M.mysteryFirstTwo = { books: n, withTwoOnReels12: two, bonusCountByResult: byResult };
   }
   M.pack = sampleIds(ids, w, AYAR.paket[mode] || AYAR.paket.varsayilan, 1234 + mode.length * 977);
   M.index = { name: mode, cost, events: bookFile, weights: lut };
@@ -257,9 +263,22 @@ async function buildMode(mode) {
   await Promise.all(Array.from({ length: PARALLEL }, async () => { while (todo.length) await buildMode(todo.shift()); }));
   for (const w of pool) w.terminate();
   const ordered = {}; for (const m of Object.keys(E.MODES)) if (built[m]) ordered[m] = built[m];
-  report.modes = ordered;
   const index = { modes: Object.values(ordered).map(m => m.index) }, pack = { modes: {} };
   for (const [k, m] of Object.entries(ordered)) { pack.modes[k] = m.pack; delete m.pack; delete m.index; }
+  // ---- --merge: the modes not rebuilt keep their figures and demo ids from the last full build ----
+  if (MERGE && BOOKS && SCALE === 1) {
+    const old = JSON.parse(fs.readFileSync(path.join(__dirname, 'report.json'), 'utf8'));
+    const oldPack = JSON.parse(fs.readFileSync(path.join(ROOT, 'game', 'demo-pack.js'), 'utf8').replace(/^[\s\S]*?OYUN_PAKET=/, '').replace(/;\s*$/, ''));
+    for (const m of Object.keys(E.MODES)) {
+      if (ordered[m]) continue;
+      if (!old.modes[m] || !oldPack.modes[m]) throw new Error('--merge: the last full build has no ' + m);
+      ordered[m] = old.modes[m]; pack.modes[m] = oldPack.modes[m];
+    }
+    const re = {}; for (const m of Object.keys(E.MODES)) re[m] = ordered[m]; for (const k in ordered) delete ordered[k]; Object.assign(ordered, re);
+    const rp = {}; for (const m of Object.keys(E.MODES)) rp[m] = pack.modes[m]; pack.modes = rp;
+    report.mergedFrom = { builtAt: old.builtAt, rebuilt: modes };
+  }
+  report.modes = ordered;
 
   const all = Object.values(report.modes), rtps = all.map(m => m.rtp), R = AYAR.risk, base = report.modes.base, my = report.modes.mysterylamp;
   // volatility as Studio shows it: weighted sd of the base table (x bet)
@@ -286,7 +305,7 @@ async function buildMode(mode) {
     unbottledNeverBelowMysteryPrice: all.every(m => !m.bonuses.unbottled || m.bonuses.unbottled.minX >= E.MODES.mysterylamp.cost),
     bookSizeWithinBudget: true,
   };
-  report.fullBuild = !ONLY && BOOKS && SCALE === 1;
+  report.fullBuild = (!ONLY || MERGE) && BOOKS && SCALE === 1;
   if (BOOKS) {
     let bytes = 0; for (const f of fs.readdirSync(OUT)) bytes += fs.statSync(path.join(OUT, f)).size;
     report.publishMB = +(bytes / 1048576).toFixed(1);
@@ -296,7 +315,7 @@ async function buildMode(mode) {
   console.log('checks', report.checks);
   const failed = Object.entries(report.checks).filter(([, v]) => !v).map(([k]) => k);
   if (report.fullBuild) {
-    fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2));
+    if (!MERGE) fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2));
     fs.writeFileSync(path.join(__dirname, 'report.json'), JSON.stringify(report, null, 2));
     const kisa = Object.fromEntries(Object.entries(report.modes).map(([k, m]) => [k, { rtp: m.rtp, cost: m.cost, label: m.label, maxWin: m.maxWin, maxWinOneIn: m.maxWinOneIn, hitOneIn: m.hitOneIn, bonuses: m.bonuses, mysteryOutcomes: m.mysteryOutcomes }]));
     fs.writeFileSync(path.join(ROOT, 'game', 'demo-pack.js'), '/* generated by math/run.js: ids sampled from the published lookup tables, and the figures the rules page shows */\n' +

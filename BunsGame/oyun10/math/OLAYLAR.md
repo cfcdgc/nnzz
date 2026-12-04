@@ -45,7 +45,8 @@ yerine geçer. Kazanan hat, koşusundaki asların **çarpımı** ile ödenir (`m
 - **Taban / Marked Cards (ante):** `reveal` → `sleeve`? → `win`? → [3+ zar: `fsTrigger` → bonus] → `finalWin`.
 - **Ace Up (tek spin):** `reveal` (zar yok) → `sleeve` (2. ve 3. makaranın 10 hücresi, hepsi as) → `win` (25 hattın hepsi) → `wincap`? → `finalWin`. Her alım öder.
 - **Riverboat Night / All Eight Arms alımı:** açılış `reveal` tam 3 / 4 zarla (hatları taban gibi öder) → `fsTrigger` → bonus.
-- **Mystery Deck:** kart yok. Açılış spini (`gameType: basegame`) tam 3, 4 ya da 5 zarla döner; zarların hangi makarada olduğu `bonus`'ta,
+- **Mystery Deck:** kart yok. Açılış spini (`gameType: basegame`) tam 3, 4 ya da 5 zarla döner; **2 Aralık (kurallar §6): 1. ve 2. makarada
+  her zaman birer zar** (`bonus`'ta `c` 0 ve 1), kalan zarlar 3–7. makarada; bu yüzden `anticipation` her Mystery'de `[0,0,1,1,1,1,1]`. Zarların hangi makarada olduğu `bonus`'ta,
   yavaşlama `anticipation`'da (yalnız ekranda görünen 2 zardan sonra). Sonuç = düşen zar sayısı → `fsTrigger` (`river`/`arms`/`stacked`).
   Oyun `hooks.mystery` çağırmaz; kitin bonus giriş kartı açılır.
 - **Bedava spin:** `fsSpin` → `reveal` → `sleeve`? → `win`? → `retrigger`?

@@ -16,7 +16,8 @@
        least T.floor (the Mystery Deck price): a shortfall would be made up at the end and shown.
    3 or more dice in a free spin give +3 spins (20 spins at most). Ace Up is a mode of its own: ONE spin, reels 2 and 3 are
    full of aces, so all 25 lines win and every line is multiplied. Mystery Deck is one spin that always shows 3, 4 or 5 dice
-   (shares in T.mystery.p, never empty); the bonus of that count follows.
+   (shares in T.mystery.p, never empty); the bonus of that count follows. Two of its dice always land on reels 1 and 2 (seen at
+   once); the rest fall on reels 3-7.
    The round ends when it reaches the max win (5,000x). Every round is a natural round: nothing is scripted.         */
 (function (root) {
   'use strict';
@@ -161,7 +162,7 @@
     for (let i = 0; i < k; i++) { const j = i + Math.floor(rng() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
     return a.slice(0, k).sort((x, y) => x - y);
   }
-  const ALL_COLS = [0, 1, 2, 3, 4, 5, 6];
+  const ALL_COLS = [0, 1, 2, 3, 4, 5, 6], MYSTERY_REST = [2, 3, 4, 5, 6];
   const boardStr = b => { let s = ''; for (let i = 0; i < CELLS; i++) s += CH[b[i]]; return s; };
   const cellCR = i => [(i / ROWS) | 0, i % ROWS];
   const lineCells = (line, count) => LINES[line].slice(0, count == null ? COLS : count).map((r, c) => [c, r]);
@@ -316,7 +317,7 @@
       const lo = k === 0 ? 0 : T.need[k - 1], hi = k === 0 ? T.need[0] - 1 : k === 3 ? COLS : lo;
       cols = pickCols(rng, ALL_COLS, drawScat(rng, mode, lo, hi));
     } else if (mode === 'mystery') {
-      cols = pickCols(rng, ALL_COLS, T.need[st]);
+      cols = [0, 1].concat(pickCols(rng, MYSTERY_REST, T.need[st] - 2));   // reels 1 and 2 always, the rest on reels 3-7
     } else {
       cols = pickCols(rng, ALL_COLS, mode === 'arms' ? T.need[1] : T.need[0]);
     }

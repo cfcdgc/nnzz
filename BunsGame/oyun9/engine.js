@@ -26,7 +26,8 @@
 
    Modes: base (1x) · rubthelamp (Ante: BONUS lands more often) · onewish · threewishes · masterwish (a spin with exactly
    3 / 4 BONUS, then the bonus) · mysterylamp (one paid spin: BONUS symbols land and their number picks the bonus,
-   3 Three Wishes / 4 Master Wish / 5 Unbottled, exact published shares, never empty).
+   3 Three Wishes / 4 Master Wish / 5 Unbottled, exact published shares, never empty; reels 1 and 2 always show a BONUS
+   and the BONUS that land on reels 3-6 decide the outcome).
 
    Layered ids ("katmanli kimlikler"): id = layer * KATMAN_BOYU + n. A layer fixes the number of BONUS symbols the opening
    spin shows (drawn FIRST, from the mode's table), so rare boards get many rounds and still enter the table with their
@@ -144,6 +145,12 @@
     const a = [0, 1, 2, 3, 4, 5];
     for (let i = 0; i < k; i++) { const j = i + Math.floor(rnd() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
     return a.slice(0, k).sort((x, y) => x - y);
+  }
+  // Mystery Lamp: reels 1 and 2 always hold a BONUS, the other k - 2 go to distinct reels among 3-6
+  function pickColsMystery(rnd, k) {
+    const a = [2, 3, 4, 5];
+    for (let i = 0; i < k - 2; i++) { const j = i + Math.floor(rnd() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+    return [0, 1].concat(a.slice(0, k - 2).sort((x, y) => x - y));
   }
   function pickSym(rnd, P) { const x = rnd() * P.tot; for (let i = 0; i < P.cum.length; i++) if (x < P.cum[i]) return P.syms[i]; return P.syms[P.syms.length - 1]; }
   // board[c][r] (c = reel 0..5 left to right, r = row 0 = top). lampCols: the reels that show a BONUS.
@@ -267,7 +274,7 @@
     const key = mode === 'rubthelamp' ? 'ante' : 'base';
     const nLamps = drawCount(rnd, key, L.lo, L.hi);
     const seals = T.seals.base.map(v => ({ v, lit: false }));
-    const r = playSpin(rnd, ev, { phase: 'base', rows: ROWS, lampCols: pickCols(rnd, nLamps), seals, keep: false, gameType: 'basegame', mystery: mode === 'mysterylamp' }, ctx);
+    const r = playSpin(rnd, ev, { phase: 'base', rows: ROWS, lampCols: mode === 'mysterylamp' ? pickColsMystery(rnd, nLamps) : pickCols(rnd, nLamps), seals, keep: false, gameType: 'basegame', mystery: mode === 'mysterylamp' }, ctx);
     if (r.capped) { ctx.total = WINCAP; ctx.capped = true; ev.push({ type: 'wincap', win: WINCAP }); }
     else {
       ctx.total = r.win;

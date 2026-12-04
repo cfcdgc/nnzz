@@ -9,7 +9,7 @@
   ],
   "wincap": 5000,
   "simsScale": 1,
-  "engineSha256": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c",
+  "engineSha256": "558f5c4d7894f1f514b0dfe0edaaebd71fc57b219f2cc08c372aad72afefbe0e",
   "tuning": {
     "wincap": 500000,
     "weight": {
@@ -793,13 +793,13 @@
       "cost": 300,
       "label": "Mystery Grate",
       "rtp": 96.69,
-      "hitRate": 0.9944,
-      "hitOneIn": 1.006,
+      "hitRate": 0.9948,
+      "hitOneIn": 1.005,
       "maxWin": 5000,
-      "maxWinOneIn": 143,
-      "maxWinRounds": 1743,
-      "tilt": -0.0065,
-      "naturalRtp": 96.863,
+      "maxWinOneIn": 145,
+      "maxWinRounds": 1723,
+      "tilt": -0.0073,
+      "naturalRtp": 96.881,
       "books": 62000,
       "layers": [
         {
@@ -812,10 +812,10 @@
           "published": 30000,
           "probability": 0.684,
           "oneIn": 1.46,
-          "naturalMeanX": 97.7195,
+          "naturalMeanX": 97.2211,
           "maxWinRounds": 0,
           "maxWinNaturalP": 0,
-          "tableShare": 0.6840000147
+          "tableShare": 0.6840000003
         },
         {
           "ad": "court",
@@ -827,10 +827,10 @@
           "published": 20000,
           "probability": 0.268,
           "oneIn": 3.73,
-          "naturalMeanX": 291.7254,
-          "maxWinRounds": 1,
-          "maxWinNaturalP": 0.00005,
-          "tableShare": 0.2680000018
+          "naturalMeanX": 291.1143,
+          "maxWinRounds": 0,
+          "maxWinNaturalP": 0,
+          "tableShare": 0.2680000091
         },
         {
           "ad": "king",
@@ -842,29 +842,29 @@
           "published": 12000,
           "probability": 0.048,
           "oneIn": 20.83,
-          "naturalMeanX": 3032.614,
-          "maxWinRounds": 1742,
-          "maxWinNaturalP": 0.145167,
-          "tableShare": 0.04799998351
+          "naturalMeanX": 3044.28,
+          "maxWinRounds": 1723,
+          "maxWinNaturalP": 0.143583,
+          "tableShare": 0.04799999067
         }
       ],
       "bonuses": {
         "race": {
           "oneIn": 1.46,
-          "meanWinX": 96.9269,
-          "meanSpins": 8.2606,
+          "meanWinX": 96.3484,
+          "meanSpins": 8.2612,
           "floorShare": 0
         },
         "court": {
           "oneIn": 3.73,
-          "meanWinX": 290.308,
-          "meanSpins": 10.3291,
+          "meanWinX": 289.558,
+          "meanSpins": 10.3447,
           "floorShare": 0
         },
         "king": {
           "oneIn": 20.83,
-          "meanWinX": 3029.8748,
-          "meanSpins": 6.0221,
+          "meanWinX": 3041.2554,
+          "meanSpins": 6.0231,
           "floorShare": 0.000084
         }
       },
@@ -875,58 +875,62 @@
       "knotSeen": {
         "x100OneIn": 1.5,
         "x250OneIn": 2.51,
-        "x500OneIn": 4.02,
-        "x1000OneIn": 6.43
+        "x500OneIn": 4.05,
+        "x1000OneIn": 6.44
       },
-      "zeroPayShare": 0.0055716,
+      "zeroPayShare": 0.00518174,
       "percentiles": {
-        "p50": 74.6,
-        "p90": 561.7,
-        "p99": 4428.5,
+        "p50": 74.85,
+        "p90": 558.55,
+        "p99": 4441.35,
         "p999": 5000
       },
       "mysteryFloor": {
         "race": {
-          "share": 0.68400001,
-          "meanX": 97.49,
+          "share": 0.684,
+          "meanX": 96.98,
           "minX": 0,
           "p10X": 11.25,
-          "medianX": 53.65,
-          "belowMysteryPricePct": 94.1181,
+          "medianX": 53.6,
+          "belowMysteryPricePct": 94.1078,
           "mysteryPrice": 300
         },
         "court": {
-          "share": 0.268,
-          "meanX": 290.79,
+          "share": 0.26800001,
+          "meanX": 290.07,
           "minX": 0,
-          "p10X": 16.75,
-          "medianX": 178.45,
-          "belowMysteryPricePct": 65.8001,
+          "p10X": 16.5,
+          "medianX": 178.35,
+          "belowMysteryPricePct": 65.9643,
           "mysteryPrice": 300
         },
         "king": {
-          "share": 0.047999984,
-          "meanX": 3030.28,
+          "share": 0.047999991,
+          "meanX": 3041.65,
           "minX": 300,
-          "p10X": 1369.15,
-          "medianX": 2904.05,
+          "p10X": 1382.75,
+          "medianX": 2910.3,
           "belowMysteryPricePct": 0,
           "mysteryPrice": 300
         }
       },
       "risk": {
-        "stdDevBet": 715.649,
-        "stdDevPerCost": 2.385,
-        "pAtLeast5000x": 0.006981,
+        "stdDevBet": 716.059,
+        "stdDevPerCost": 2.387,
+        "pAtLeast5000x": 0.006892,
         "pAtLeast10000x": 0,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 4910.8,
-        "cvar1pctPerCost": 16.37
+        "cvar1pctBet": 4907.5,
+        "cvar1pctPerCost": 16.36
       },
-      "seconds": 23.7,
+      "seconds": 22.2,
       "booksMB": 37.4
     }
   },
+  "rebuiltAt": "2026-12-02T11:59:57.379Z",
+  "rebuiltModes": [
+    "mystery"
+  ],
   "checks": {
     "rtpInBrandBand": true,
     "rtpInStakeBand": true,

@@ -1,6 +1,6 @@
 # Jaguar Heartbreak (AW29) — tasarım
 
-Marka **AsteraWorks** (aw) · slug `jaguar-heartbreak` · sürüm 0.1.0 · port aralığı 8840–8849 · klasör `asteraworks/JaguarHeartbreak`.
+Marka **AsteraWorks** (aw) · slug `jaguar-heartbreak` · sürüm 0.2.0 · port aralığı 8840–8849 · klasör `asteraworks/JaguarHeartbreak`.
 Durum (2 Ara 2026): K2 kabul, matematik doğrulandı (`math/validation.json`), sanat bitti (`art/SANAT-DURUM.md`), ses paketi hazır,
 birleştirme ajanı sahneyi, kabuk bağlantısını, testleri ve paketi kurdu. Kit ui-core 0.3.0 (AW v3).
 
@@ -49,4 +49,4 @@ güneş diskine fırlatır, diskin bir halkası daha yanar (çarpan).
 - Gece bonusu: çerçeve `piramit_duz`, taş bloklar iner, ikinci tahta (7 satır). Yılan: makara yanında yükselir, vurur, kazançtan önce batar.
 
 ## 5–7. Test, kanıt, paket
-`OKU.md` komut tablosu; sonuçlar `qa/checks/ozet.txt`, `qa/ui-olcum/aw/ozet.txt`, `qa/kanit/`, `qa/AI-REVIEW.md`, `release/v0.1.0/`.
+`OKU.md` komut tablosu; sonuçlar `qa/checks/ozet.txt`, `qa/ui-olcum/aw/ozet.txt`, `qa/kanit/`, `qa/AI-REVIEW.md`, `release/v0.2.0/`.

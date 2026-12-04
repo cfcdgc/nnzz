@@ -52,3 +52,38 @@ kapak_fg34, kapak_fg169, kapak_bg34, kapak_bg169 high) = **0,8256 $ / 1,85**. At
 - Kapak ızgara testi (`kapak-izgara.py`) son katmanlarla yeniden koşulmadı; fg'ler K2 kapak taslağının karakteriyle aynı.
 - 16:9 ön planda başın tepesi tuval üst kenarında kesik (karakter tam yüksekliği dolduruyor); 3:4'te 1224 genişliğe göre %2 yan boşluk var.
 - Nehir görseli modelin çizdiği lomboz çerçevesinin içinden kırpıldı (920×640); kaydırma payı ±%10 civarı.
+
+## Düzeltme turu 2 Aralık 2026 gece (bonus giriş sahneleri; `orkestra/k2-2aralik/DUZELTME-2aralik-gece.md`)
+Aynı yol (`art/gen/gen.mjs`, OpenAI doğrudan, `gpt-image-2.6-sunburst`), aynı K2 çizim dili (kalın mürekkep kontur, düz doygun renk, tek sert gölge).
+7 çağrı, **0,1675 $** (sahne plakaları `quality=medium` 3 × ~0,029; boyalı adlar + rakam sayfası `quality=high`, şeffaf, 4 × ~0,017–0,029).
+Defter toplamı **0,9930 $ / 1,85** (K2 0,3045 + son sanat 0,5211 + bu tur 0,1675). Atılan üretim yok.
+| Dosya (`game/assets/art/giris/`) | İstem | Ne |
+|---|---|---|
+| `river.webp` 1536×864 | `giris_river` | ay ışığında nehir, uzakta vapur, güverte korkuluğu, ampul dizisi (karaktersiz) |
+| `arms.webp` | `giris_arms` | sekiz ışınlı güneş patlaması, açılmış kadife perde, spot ışığı, çuha (karaktersiz) |
+| `stacked.webp` | `giris_stacked` | kırmızı arka oda, sallanan lamba, masada kart kulesi ve aslar (karaktersiz) |
+| `ad_river/ad_arms/ad_stacked.webp` | `ad_*` | boyalı bonus adları; harf harf doğru (RIVERBOAT NIGHT, ALL EIGHT ARMS, STACKED DECK), gözle bakıldı |
+| `rakam.webp` + `rakam.json` | `rakam` | 0–9 boyalı rakam takımı (alfa sütun profiline göre kesildi, kit atlas biçimi) |
+| `free_spins.webp` | `rakam` | aynı sayfanın alt satırı, boyalı FREE SPINS |
+Kesim: `python art/giris-kes.py` (ham → oyun). Sosyal modda ayrı ad gerekmedi: üç adda yasak kelime yok.
+Maskot sahnelerde yeniden boyatılmadı: aynı kukla tanımından ikinci kukla + kodla çizilen kollar.
+Görsel denetim kapısı için yapılan düzeltmeler (yeni görsel üretilmedi, harcama 0): fiş tutan kol ekranın üstünden taşıyordu (indirildi, uç başın
+yanında); kart tutan kol sad pozunda sağ kenara taşıyordu (sola alındı); All Eight Arms girişinin ilk karesinde krupiye kolsuzdu (8 kol bacak gibi
+gövdenin altında başlar, sonra yelpaze açılır). 1:1 kırpımlar `orkestra/kanit03/BG30-kirpim/`.
+
+## Bağımsız görsel denetim turu (2 Aralık 2026 gece)
+Yeni üretim yok (defter 0,9930 $ / 1,85). Kollar kodla yeniden düzenlendi (8 kol, kart eli kolun ucu, `uc_fis` boşta kullanılmıyor,
+yalnız Stacked Deck girişinde fiş eli). `giris/rakam` atlası komşu rakam kıymıklarından temizlendi (`art/giris-kes.py`).
+
+## Görsel denetim 2. tur + kit 0.3.3 toplam sahnesi (2 Aralık 2026 gece)
+Şef kararı: River ve Stacked krupiyesi kodla kol eklenerek değil, **tek parça boyanmış figür** (8 uzuv gövdeden, puro ağızda). Aynı yol
+(`art/gen/gen.mjs`, OpenAI doğrudan, `gpt-image-2.6-sunburst`, `refs=art/k2/maskot-tam.png`), şeffaf, `quality=high`.
+| Dosya (`game/assets/art/giris/`) | İstem | Ne | Ücret |
+|---|---|---|---|
+| `krupiye_river.webp` 702×900 | `krupiye_river` | kart yelpazeli krupiye, 2 kalça kıvrımı + 4 bacak + halka + kart kolu = 8 | 0,0539 $ |
+| `krupiye_stacked.webp` 670×900 | `krupiye_stacked` (refs: maskot-tam + krupiye_river) | yumruk kolu + fiş kolu + 2 kıvrım + 4 bacak = 8 | 0,0690 $ |
+| (atıldı) `raw/krupiye_stacked_v1-7kol.png` | ilk istem | 7 uzuv çıktı | 0,0539 $ |
+| `ad_toplam.webp` | `ad_toplam` | boyalı TOTAL WIN (sosyal modda da geçerli) | 0,0170 $ |
+Kesim: `python art/krupiye-kes.py` (kırpma + ölçek, nokta tablosu `giris/krupiye.json`: zemin çizgisi, kart yelpazesi, yumruk).
+Figürden parça kesilmedi: Stacked'de etek kenarından üst gövde ayrılıp eğdirildi, köşelerde bacak kökü ve düz deri yaması göründüğü için
+bırakıldı; vuruş tüm figürün ayaklarından uzayıp basılmasıyla. Bu tur 0,1937 $; defter toplamı **1,1867 $ / 1,85**.

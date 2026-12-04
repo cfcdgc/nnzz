@@ -2,63 +2,96 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-12-02T03:36:11.025Z",
-  "sure": 88,
+  "tarih": "2026-12-02T22:55:34.776Z",
+  "sure": 55,
   "tam": false,
   "gruplar": [
-   "replay",
-   "social",
-   "buyuk",
+   "bonus",
+   "skip",
    "maks",
-   "boyut",
-   "hata",
-   "temizlik"
+   "gizli"
   ],
-  "sayi": 28,
+  "sayi": 27,
   "kalan": 0,
   "hiz": 6
  },
- "replay: replay: the card is up before anything plays; six rows": {
+ "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
   "pass": true,
-  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+  "note": "bonusintro"
  },
- "replay: replay: the recorded round is played on the stage, no wallet call": {
+ "bonus: bonus card: name and respins from the game": {
   "pass": true,
-  "note": "[[395],0,0,[[\"W\",\"W\",\"H3\",\"H3\",\"L5\"],[\"L3\",\"L2\",\"L5\",\"L4\",\"L4\"],[\"H1\",\"L3\",\"L2\",\"L5\",\"L2\"],[\"L2\",\"H3\",\"L4\",\"L2\",\"L5\"],[\"L4\",\"L1\",\"L1\",\"L2\",\"L4\"],[\"L5\",\"L1\",\"L1\",\"L5\",\"L5\"]]]"
+  "note": "[\"Stone Garden\",\"3\"]"
  },
- "replay: no page error": {
+ "bonus: bonus intro: the game's own scene of this bonus plays (its painted name, its statues); the kit card is hidden": {
   "pass": true,
-  "note": "0 errors"
+  "note": "{\"kind\":\"garden\",\"ad\":\"giris/ad_garden\",\"spins\":3,\"heykel\":2}"
  },
- "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 36 rows and amounts, every picture loaded": {
-  "pass": true,
-  "note": "{\"normal\":[\"how:0/0/0\",\"pay:9/9/36\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:9/9/36\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
- },
- "social: social mode: the game's social names are used and the shell finds no restricted word in ANY game text (ui-core 0.2.6)": {
-  "pass": true,
-  "note": "[\"Hiss\",[]]"
- },
- "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
-  "pass": true,
-  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":451,\"sozluk\":183,\"oyun\":62},\"not\":[]}"
- },
- "social: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "buyuk: big win: the shell's card opens for a 50.2x round": {
+ "bonus: bonus intro: the scene holds its last frame and the kit shows the tap hint": {
   "pass": true,
   "note": ""
  },
- "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
+ "bonus: bonus runs in the bonus look (stage flag = the bonus kind after the transition)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":14,\"win\":13,\"petrify\":13,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"taslasma\":20,\"tirmanis\":25,\"ufalanma\":20,\"bakis\":13,\"pegasus\":1,\"bonusGoz\":[1]}"
+  "note": ""
  },
- "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
+ "bonus: bar is in bonus mode during the respins": {
   "pass": true,
-  "note": "[false,1049200000,\"$50.20\"]"
+  "note": ""
  },
- "buyuk: no page error": {
+ "bonus: bonus intro: the scene is gone once the bonus board plays": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: bonus total: the game's own scene of this bonus plays (its plate, its painted name); the kit card box is gone": {
+  "pass": true,
+  "note": "{\"kind\":\"garden\",\"capped\":false,\"yer\":0.5,\"ad\":\"giris/ad_garden\"}"
+ },
+ "bonus: bonus total scene: the kit writes the bonus win as text on the scene's line; no kit box, name or button": {
+  "pass": true,
+  "note": "[\"$1.55\",0.5,\"none\",false]"
+ },
+ "bonus: bonus total scene: gone after the tap, the base board is back under it (no second transition)": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: hooks: bonusStart, one fsSpin per respin, bonusEnd, final": {
+  "pass": true,
+  "note": "[1,9,1,\"final\"]"
+ },
+ "bonus: bonus total = the bar's figure (round total); the round total is the book's": {
+  "pass": true,
+  "note": "[155,true,false,155]"
+ },
+ "bonus: two transitions (in and out); the stage is back in the base look, no statue left": {
+  "pass": true,
+  "note": "[2,null,null,0]"
+ },
+ "bonus: balance after the bonus = RGS": {
+  "pass": true,
+  "note": "1000550000"
+ },
+ "bonus: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
+  "pass": true,
+  "note": "{\"r\":true,\"ms\":121,\"fsSpin\":2}"
+ },
+ "skip: skip: the total shows the FULL round total (the bar's figure)": {
+  "pass": true,
+  "note": "[true,15775,\"$157.75\"]"
+ },
+ "skip: skip: the board shows the bonus's last board": {
+  "pass": true,
+  "note": "[[\"L2\",\"L3\",\"L3\",\"L2\",\"L2\"],[\"L2\",\"H3\",\"H2\",\"H2\",\"W\"],[\"L2\",\"H3\",\"L4\",\"W\",\"L2\"],[\"L2\",\"H3\",\"L4\",\"L5\",\"L2\"],[\"L2\",\"H3\",\"L4\",\"L5\",\"L2\"],[\"W\",\"W\",\"L4\",\"L4\",\"L2\"]]"
+ },
+ "skip: skip: the payout is not reduced": {
+  "pass": true,
+  "note": "1156750000"
+ },
+ "skip: no page error": {
   "pass": true,
   "note": "0 errors"
  },
@@ -70,63 +103,23 @@
   "pass": true,
   "note": "0 errors"
  },
- "boyut: 390x844: the window size took effect": {
-  "pass": true,
-  "note": "[390,844]"
- },
- "boyut: 390x844: the composition follows the free area; nothing scrolls": {
-  "pass": true,
-  "note": "{\"layout\":\"port\",\"hucre\":53,\"kutu\":[3,129,384,554],\"free\":[0,0,390,683]}"
- },
- "boyut: 400x225: the window size took effect": {
-  "pass": true,
-  "note": "[400,225]"
- },
- "boyut: 400x225: the composition follows the free area; nothing scrolls": {
-  "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":25,\"kutu\":[111,2,268,178],\"free\":[0,0,400,180]}"
- },
- "boyut: 1920x1080: the window size took effect": {
-  "pass": true,
-  "note": "[1920,1080]"
- },
- "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
-  "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":126,\"kutu\":[515,11,1346,894],\"free\":[0,0,1920,905]}"
- },
- "boyut: 1280x720: the window size took effect": {
-  "pass": true,
-  "note": "[1280,720]"
- },
- "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
-  "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":84,\"kutu\":[343,8,897,596],\"free\":[0,0,1280,603]}"
- },
- "boyut: a spin still plays after the resizes": {
+ "gizli: Mystery -> Unveiled: the bonus card opens": {
   "pass": true,
   "note": ""
  },
- "boyut: no page error": {
+ "gizli: Unveiled card: name and respins; the stage is in the night look": {
   "pass": true,
-  "note": "0 errors"
+  "note": "[\"Unveiled\",\"4\",\"unveiled\"]"
  },
- "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+ "gizli: Unveiled plays in the night look with the hidden music": {
   "pass": true,
-  "note": "[null,1,1002950000]"
+  "note": "[1,\"hidden\"]"
  },
- "hata: a refused play is not sent again and nothing is played": {
+ "gizli: Unveiled: the total reaches the shell; at least the floor; balance = RGS": {
   "pass": true,
-  "note": "[1,0]"
+  "note": "[197750,true,11677500000]"
  },
- "temizlik: after six rounds: no particle left, no effect handle left over the base scene, awake actors bounded": {
-  "pass": true,
-  "note": "{\"parcacik\":0,\"etkin\":2,\"uyanik\":31}"
- },
- "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
-  "pass": true,
-  "note": "{\"kare\":600,\"ort\":21.13,\"fps\":47.3,\"p95\":24.6,\"enKotu\":33.3}"
- },
- "temizlik: no page error": {
+ "gizli: no page error": {
   "pass": true,
   "note": "0 errors"
  }

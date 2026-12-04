@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T02:48:11.329Z",
+  "checkedAt": "2026-12-02T11:55:55.464Z",
   "fullVerification": true,
-  "engineSha256": "3aa2fec9a1608c91e82e5ae53b9a59442c7c7b54db7c146c3fbca582c36bf444",
+  "engineSha256": "673eedc4f8feb974c0c70c0dec1b3ad4ac133089d56ffd101a62e9e11fd9aeef",
   "rtpBand": [
     96.15,
     96.3
@@ -195,53 +195,53 @@
     },
     "mystery": {
       "passed": true,
-      "books": 77998,
-      "engineSamples": 511,
-      "rtp": 96.22,
-      "hitPct": 86.925795,
+      "books": 78062,
+      "engineSamples": 528,
+      "rtp": 96.219999,
+      "hitPct": 85.646413,
       "maxWin": 10000,
-      "maxWinOneIn": 2791,
+      "maxWinOneIn": 2895,
       "layers": [
         {
           "key": "none",
-          "pct": 24.999999,
+          "pct": 25,
           "want": 25
         },
         {
           "key": "garden",
-          "pct": 33,
+          "pct": 32.999999,
           "want": 33
         },
         {
           "key": "glare",
-          "pct": 34,
+          "pct": 33.999999,
           "want": 34
         },
         {
           "key": "unveiled",
-          "pct": 8,
+          "pct": 7.999999,
           "want": 8
         }
       ],
       "bonuses": {
         "garden": {
-          "meanWinX": 96.2455,
+          "meanWinX": 96.7442,
           "oneIn": 3.03
         },
         "glare": {
-          "meanWinX": 286.047,
+          "meanWinX": 287.3759,
           "oneIn": 2.94
         },
         "unveiled": {
-          "meanWinX": 1992.0814,
-          "oneIn": 12.49
+          "meanWinX": 1985.2846,
+          "oneIn": 12.5
         }
       },
       "examples": {
-        "loss": 1,
-        "win": 4,
+        "win": 1,
+        "loss": 5,
         "garden": 10000001,
-        "maxWin": 10008060,
+        "maxWin": 10018576,
         "glare": 20000001,
         "unveiled": 30000001
       },
@@ -251,24 +251,24 @@
           "minX": 0,
           "p10X": 0,
           "medianX": 0,
-          "belowPricePct": 99.989883
+          "belowPricePct": 99.994957
         },
         "garden": {
           "minX": 0,
-          "p10X": 11.2,
-          "medianX": 51.6,
-          "belowPricePct": 95.136602
+          "p10X": 11.25,
+          "medianX": 51.75,
+          "belowPricePct": 95.080324
         },
         "glare": {
           "minX": 0,
-          "p10X": 34.45,
-          "medianX": 148.6,
-          "belowPricePct": 73.811043
+          "p10X": 34.25,
+          "medianX": 148.85,
+          "belowPricePct": 73.790567
         },
         "unveiled": {
           "minX": 300,
-          "p10X": 960.35,
-          "medianX": 1782.7,
+          "p10X": 960.05,
+          "medianX": 1786.25,
           "belowPricePct": 0
         }
       }

@@ -155,9 +155,9 @@ maskot.puff             1.2   0       0       0       10      0.04    100    0.7
 maskot.spin             0.9   0.568   0       2.262   8.433   0.476   100    2.765  yes yes -   0.182 bas,siper,kasL,kasR,monokl,puro
 maskot.anticipate       0.6   0.454   0       3.501   11.782  0.111   100    0.359  -   yes -   0     bas,siper
 maskot.react_small      1.1   3.431   1.5     1.5     20.482  0.899   49     2.43   yes yes yes 0.167 bas,siper,kasL,kasR,monokl,puro
-maskot.react_big        1.8   4.026   1.5     5.356   29.046  4.111   21     7.469  yes yes yes 0.112 bas,siper,kasL,kasR,monokl,puro
+maskot.react_big        1.8   4.54    1.5     5.356   29.046  4.197   23     7.469  yes yes yes 0.112 bas,siper,kasL,kasR,monokl,puro
 maskot.sad              1.5   0.478   0       4.794   16.353  0.401   100    1.366  -   yes yes 0.086 bas,siper,kasL,kasR,monokl,puro
-maskot.bonus            2     0.758   0       3.056   8.134   2.403   35     5      -   yes yes 0.031 bas,siper,kasL,kasR,monokl,puro
+maskot.bonus            2     0.885   0       2.835   7.771   2.487   38     7.85   -   yes yes 0.032 bas,siper,kasL,kasR,monokl,puro
 maskot.multiplier       1.1   0.299   0       3.976   21.732  0.394   100    2.616  -   yes yes 0.131 bas,siper,kasL,kasR,monokl,puro
 (* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
 

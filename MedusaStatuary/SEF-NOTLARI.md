@@ -92,3 +92,74 @@ Motor `engine.js` (kök = `game/engine.js`), `math/ayar.json`, `math/run.js`, `m
   sym_helmet) ses motorunun aynı çekimi art arda çalmamasıyla çeşitlilik sayıldı; 4–5 dB seviye farkları (count_tick, eye_land_a, fs_spin_2,
   anticipation) rolün altında, yani bastırmaz; sym_grapes 1 / sym_wild 2 çekim: 2+ istem marka kapısında düştü, bu iniş sesleri seyrek
   (p 2). Harcama defteri 3.625 / 4.000 kredi. Hiçbir ses kulakla dinlenmedi. karar: ajan
+
+## Düzeltme turu, 2 Aralık 2026 gecesi (DUZELTME-2aralik-gece.md, v0.2.0)
+- Kit ui-core 0.3.0 → 0.3.1 → 0.3.2 (`kit-kur.js aw ... --tam --ikinci yok`); kit kopyalarına elle dokunulmadı. Sahnede kendi para
+  sayacımız yok (yalnız xN çarpanları ve hat etiketleri), kart/bar eşitliği kitte.
+- Bonus girişi artık kitin kartı değil, oyunun kendi sahnesi (`oyun.bonusGiris` / `bonusGirisBitti`, `sahne-oyun.js` §6): her bonusun
+  kendi boyanmış levhası, boyanmış adı ve boyanmış rakamla sayan "N RESPINS"; Medusa oynar, heykeller (fsTrigger'daki gerçek heykel sayısı
+  ve kaide çarpanları) yükselir, ışık/parçacık/kamera itişi, `bonus_intro` sesi. Stone Garden 2,5 sn (yeşil bakış ışınları heykellere),
+  Gorgon Glare 2,6 sn (altın ışınlar, renkli WILD'lar altın süpürmeyle taşa döner, sarsıntı), Unveiled 2,8 sn (koyu bulutlar pembe aydan
+  açılır, taşlaşma flaşı). Son kareyi tutar; dokununca 0,6 sn geçiş (≤1,2 sn); `ctx.hizli` anında son kare, `ctx.atla` hemen bitirir.
+  karar: ajan
+- (Bağımsız denetimden sonra değişti) Girişte sütun YOK; Medusa'nın uzun kuyruğu gizli, yerine boyalı kuyruk ucu `maskot/tailEnd`
+  (bg/tail_tip aynası, kesik satırları gövde kesiğiyle aynı hizada) etekten çıkıp kıvrılır. Telefonda da aynı. karar: ajan
+- Kazanç çizgileri: spin bitince 0,9 sn sonra (turbo/otomatik 0,45 sn) `tahta.kazancTemizle()` (`sondur`); kazanç bantları, etiketler,
+  karartma, kaldırılan kazananlar söner. Hat hat tekrar eden döngü yok (taşlaşma her kazancı zaten tek tek gösteriyor). karar: ajan
+- Mystery: matematik ajanının "Mystery 2 sütun" değişikliğine göre kural metni "1. ve 2. makarada her zaman birer madalyon; boş sonuç =
+  tam 2 madalyon" diye yazıldı; `checks.js`'e 1./2. makara ve boşta tam 2 kontrolü eklendi. Matematiğe dokunulmadı. karar: ajan
+
+## Bağımsız denetim turu, 2 Aralık 2026 gecesi (10 kırmızı, `orkestra/kanit03/AW31/denetim/DENETIM.md`)
+1. Kesik kuyruk / gök boşluğu: yatayda kuyruk sütunda maskelenir (`kuyrukMaske`); telefon ve girişte boyalı kuyruk ucu. Klipler kuyruğu
+   ayrı oynatmıyor (ters hareket yok). karar: ajan
+2. Yanaktan/boyundan ışın, gözler kapalıyken ışın: ışın artık `petrify` klibinin 'bakis' anında (gözler açık) ve her ışın canlı göz
+   noktasından çıkar (`bakisBekle`, `gozEf`). karar: ajan
+3. +3 sn ekranı: kare gerçek tur sonunda (final kancası + meşgul değil) çekilir; 3 sn'de parlaklık temiz tahtanın 1,001 katı. karar: ajan
+4. Mystery sonu kırıntı/karartma: taş/çip parçacıkları 0,45–0,85 sn ömürlü, sürtünmeli, yerçekimi 1400; boş Mystery sonu +0/+2 sn çekilir.
+   karar: ajan
+5. Girişte tek sütun: sütun kaldırıldı (`sutun.webp` silindi, `art/giris-kes.py` artık üretmiyor). karar: ajan
+6. TAP TO CONTINUE okunmuyor: oyunun CSS'i kitin ipucunu koyu, altın çerçeveli hap yapar (%130 yazı). karar: ajan
+7. Telefonda küçük/gömülü heykeller: 4+ heykelde iki sıra, yükseklik 0,16H'ye kadar, zemin bant üstünde. karar: ajan
+8. Telefonda girişte Mystery bildirimi: `bonusGiris` açılırken `ui.toast('')`. karar: ajan
+9. Logonun Y'si altında iki uçan taş: `logo.webp`'den 8 kopuk alfa parçası silindi (eski: `art/logo-v1-tasli.webp`). karar: ajan
+10. Masaüstünde Pegasus üstten kesik: başlangıç y'si pencere üstü + kanat yüksekliğinden hesaplanır. karar: ajan
+- Kamera itişi yalnız arka planı büyütür (Medusa, ad, heykeller ekrandan taşmaz); en uç noktalar 1280×720, 1920×990, 390×844'te
+  her karede ölçüldü (`qa/kanit/kanit03*.json` `uc`). karar: ajan
+
+## Bonus toplam sahnesi, 2 Aralık 2026 gecesi (TOPLAM-SAHNESI-GOREVI.md, kit 0.3.3)
+- Kit ui-core 0.3.3 (`kit-kur.js aw --tam --ikinci yok`). Bonus toplamı artık oyunun kendi sahnesi (`oyun.sayimSahnesi` /
+  `sayimSahnesiBitti`, `sahne-oyun.js` §7): o bonusun giriş levhası tam ışıkta, bonusun boyalı adı başlık, Medusa (ikinci kukla, kuyruk
+  ucuyla) gülerek; tutarı ve çarpanı kit yazar (`ctx.yer`: yatay 0,5, dikey 0,74). Işık ve ışınlar Medusa'nın çevresinde, tutar
+  satırının arkasında parlak desen yok. Kazanç sınırında altın ışınlar, sarsıntı, Medusa'nın 'multiplier' bakışı (MAX WIN'i kit yazar).
+  Giriş 1,2 sn (otomatik 0,8), dokununca son kare; sayım bitince Medusa bir kez daha güler. Yeni görsel üretilmedi. karar: ajan
+- Çıkış: sahnenin altında taban hazırlanır (heykeller, gökyüzü, müzik, bonus tonu), sonra levha itilerek 0,6 sn'de söner; eski iris
+  geçişi bu durumda oynamaz. Bonus sonundaki tahta kutlaması (ışın + para çeşmesi) sahnenin arkasında kalacağı için kaldırıldı. karar: ajan
+- Kırpım v1'de görülen: telefonda giriş sahnelerinde boyalı ad Medusa'nın yüzünün üstündeydi. Kök: dikeyde ad ve sayaç pencerenin
+  üstünde, Medusa da tepeden başlıyordu. Şimdi dikeyde Medusa sayacın altından başlar, heykellerin başına kadar sığacak ölçekte ortalanır.
+  Büyük kazanç "sayım ortası" karesi kart açılmadan çekiliyordu (adım sınırı); araç artık kartı gerçek zamanla bekler, açılmazsa hata verir.
+  karar: ajan
+
+## Denetim 2. tur, 3 Aralık 2026 (`orkestra/kanit03/AW31/denetim2/DENETIM.md`)
+- Kırmızı 1, kuyrukta dikiş: kök, kuyruk ucunun (`maskot/tailEnd`) arka plandaki boyalı kuyruk ucunun aynası olmasıydı; yeşili ve pul
+  boyu gövdenin kuyruğundan farklıydı. Uç artık Medusa'nın kendi kuyruk boyasından (`torso` + `tail`, aynı tuval) `art/kuyruk-ucu.py`
+  ile üretiliyor: gövdenin kesildiği sütundan (doku x 115) aynı yönle başlar, ilk bölüm kuyruğun kendi devam sütunlarını okur, sonra düz
+  kısmın pulları kısa geçişlerle tekrar eder; sola gider, yukarı ve geri kıvrılır (215°), sivri uçla biter. Renk, pul boyu, kontur ve
+  karın çizgisi kesintisiz. Eski uç `art/maskot-tailEnd-v1.webp`. Yeni görsel çağrısı yok. karar: ajan
+- Kırmızı 2, telefonda Unveiled heykelleri: arka sıra ön sıranın tam arkasında 0,95 u yüksekteydi, kaideler yılanların başında duruyordu;
+  Medusa'ya heykellerin başından 0,05 ekran aşağı izin vardı, ortadaki ×50 kaidesi kuyruğun önündeydi. Şimdi 4+ heykel tek zikzak sıra:
+  her ikinci heykel bir adım geride (0,3 u yukarı, 0,84 boy) ve ön komşularıyla hiç çakışmaz (u ≤ aralık / 0,58), her kaidenin ayağı
+  zeminde görünür. Medusa heykellerin başının üstünde biter. 390×844 hesap: 6 heykelde çakışma 0 px, Medusa altı 515 / heykel başı 519. karar: ajan
+- Sarı: Garden toplam girişindeki koyu leke, tutarın arka gölgesiydi ve tutardan önce geliyordu; gölge artık tutarla gelir. karar: ajan
+- Sarı: Unveiled toplamında SPINS rozeti 3 (tahta dolunca bonus 3 respin kala biter). Kitin rozeti; oyun sahte `fsSpin` çağıramaz
+  (`R.fsSpins` sayar). `orkestra/istekler-kit.md`'ye yazıldı. Sad pozunun gülümsemesi yeni baş çizimi ister; bu turda yapılmadı.
+- Kırmızı 3 (telefonda büyük kazanç TAP TO CONTINUE) kitin; kırmızı 4 şef kararıyla sarı. Oyunda değişiklik yok.
+
+## Denetim 3. tur, 3 Aralık 2026 (`orkestra/kanit03/AW31/denetim3/DENETIM.md`, v0.2.2)
+- Kırmızı 1, Unveiled'da kaideler havada. Kök: heykellerin ayağı levhanın zeminine göre değil pencereye göre (`altY - bant`)
+  konuyordu; kamera itişi de zemini aşağı kaydırıyordu. Masaüstü: ayaklar levhanın yuvarlak mermer zemininde, levha biriminde
+  ölçülü (zeminin arka kenarı v 0,72; ön sıra v 0,775, arka sıra v 0,745 ve 0,92 boy); heykeller itiş boyunca zemini izler; sıra kitin
+  TAP TO CONTINUE hapının solunda biter. Telefon: zemin, ipucunun altında ince bir şerit; iki sıra, levhanın kendi mermer kenarından
+  kesilmiş iki basamaklı terasta durur (arka basamağın üstü arka sıranın ayağında, ön basamağınki ön sıranınkinde), teras levhanın
+  ışığını alır. Bütün girişlerde kaidelerin altında yumuşak temas gölgesi (Garden ×2 sarısı da). karar: ajan
+- Kırmızı 2, masaüstü Glare sayacı heykel başlarını örtüyordu. Yatayda sayacın alt kenarı en yüksek baştan pencerenin %2,5'i kadar
+  yukarıda kalır: önce ad en az paya kadar yükselir, yetmezse ad ve sayaç birlikte küçülür (en çok 0,6). karar: ajan

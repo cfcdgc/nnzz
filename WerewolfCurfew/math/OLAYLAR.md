@@ -22,7 +22,7 @@ Olaylar kitapta yazıldıkları sırayla oynatılır; **`finalWin` her zaman son
 
 | Olay | Alanlar | Ne zaman / sahne ne yapar |
 |---|---|---|
-| `mystery` | `kind` (`none` `bell` `full` `unh`), `index`, `shares` [0,25 0,33 0,34 0,08] | Yalnız Mystery Moon, ilk olay. **Kart yok**, `hooks.mystery` çağrılmaz, sahne `kind`'a bakmaz: sonucu satın alma spininin `reveal.bonus` sayısı gösterir (3/4/5 = Curfew Bell / Full Moon / Unhinged; `none` = 0–2, tabandaki doğal dağılım) |
+| `mystery` | `kind` (`none` `bell` `full` `unh`), `index`, `shares` [0,25 0,33 0,34 0,08] | Yalnız Mystery Moon, ilk olay. **Kart yok**, `hooks.mystery` çağrılmaz, sahne `kind`'a bakmaz: sonucu satın alma spininin `reveal.bonus` sayısı gösterir (2 = boş · 3/4/5 = Curfew Bell / Full Moon / Unhinged). **1. ve 2. makarada her zaman birer BONUS** (`bonusCols[0] = bonusCols[1] = 1`, boş dahil); sonucu 3–6. makaralara düşen BONUS belirler (boşta hiç gelmez) |
 | `reveal` | `gameType` (`basegame`/`freegame`), `rows`, `board`, `claws` [{`c`,`r`,`mult`}], `sticky` [{`c`,`r`,`mult`}], `bonus` [[c,r]…], `bonusCols` [6 × 0/1], `moon`, `moonMult` | Her spinin açılışı. `claws` = kurt adamın **bu spin** kapıya geçirdiği pençeler (hücreleri `board`'da `W`; değer ×2/×3/×5, Curfew Bell'de nadiren ×10). `sticky` = Full Moon'da önceki spinlerden kalan pençeler (yerinde, değeriyle; `board`'da `W`). `bonusCols[c]` = c. makarada BONUS var mı: **sahne "2 BONUS görününce kalan makaralar yavaşlar"ı yalnız buna göre yapar** (makaralar soldan durur; 2. BONUS'u gösteren makaradan sonrakiler yavaş). `moon` = spin başındaki evre |
 | `lines` | `lines` [{ `line`, `sym`, `n`, `cells` [[c,r]…], `pay`, `claw`, `win`, `moon` }], `sum` | Spinin kazanan hatları (hat sırası = kazıma sırası). `pay` = ödeme tablosu, `claw` = hattaki pençelerin **çarpımı** (×1 = pençesiz), `win = pay × claw`. `moon` = bu hat kazındıktan **sonraki** evre: pençe her hattı kapıya kazırken pencerede ay bir evre dolar. `sum` = hatların toplamı (ay çarpanı öncesi) |
 | `moonWin` | `sum`, `moon`, `moonMult`, `win`, `paid` | `lines`'tan hemen sonra: ay penceresi hat toplamını çarpar. `win = sum × moonMult`; `paid` = maks. kazançla kırpılmış hali. Ekrandaki büyük çarpan: `moonMult` (ve hattaki `claw`) |
@@ -42,7 +42,7 @@ Sıra örnekleri:
 - Unhinged: `… fsTrigger → unhinge → fsSpin → reveal (rows 6) … → (overtime → fsSpin → reveal …) → fsEnd → finalWin`.
 - Satın alınan Curfew Bell / Full Moon: önce 3 / 4 BONUS gösteren düz bir taban spini (kendi kazancını öder), sonra bonus.
 - One Bad Night: `reveal` (BONUS yok, **tam 3 pençe** ×3/×5, ay **×25 dolunay**, en az bir kazanan hat garanti) `→ lines → moonWin → finalWin`.
-- Mystery Moon: `mystery → reveal (BONUS 0–2 doğal / 3 / 4 / 5) → … → (fsTrigger …) → finalWin`.
+- Mystery Moon: `mystery → reveal (1.–2. makarada 2 BONUS + 3–6. makarada 0 / 1 / 2 / 3 = boş / Bell / Full / Unhinged) → … → (fsTrigger …) → finalWin`.
 
 Sahne notları:
 - **Ekrandaki büyük çarpan** hat başına `claw × moonMult`: ör. ×5×5 pençe × dolunay ×25 = ×625 tek hatta. `report.json` → `bigWins` büyük

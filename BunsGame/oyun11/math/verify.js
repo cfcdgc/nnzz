@@ -77,6 +77,8 @@ function replay(b, mode, layer, check) {
       if (!fsOn && reveals === 1) {
         bonusCount = sc.length;
         if (mode === 'base' || mode === 'ante' || mode === 'mystery') check(sc.length >= layer.lo && sc.length <= layer.hi, 'round is in the wrong layer ' + id);
+        // owner rule (2 Dec 2026): the Mystery spin shows a BONUS on columns 1 and 2 (at least 2 of its 3/4/5 there)
+        if (mode === 'mystery') check(e.bonusCols[0] + e.bonusCols[1] >= 2, 'Mystery: fewer than 2 BONUS on columns 1-2 ' + id);
         if (mode === 'race') check(sc.length === 3, 'Rat Race opening needs 3 BONUS ' + id);
         if (mode === 'court') check(sc.length === 4, 'Sewer Court opening needs 4 BONUS ' + id);
         if (mode === 'squeak') check(sc.length === 0, 'Big Squeak shows no BONUS ' + id);

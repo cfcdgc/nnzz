@@ -206,3 +206,31 @@ Bütün kesilen parçalara kontrast zeminde bakıldı (`kontrol-semboller.png`, 
 - Gerçek telefon ve dikey düzen: yalnız 1280×720 dizildi.
 - Kapağın Studio editöründeki görünümü ve ızgara sonucu (anahtar açılmadı).
 - Yılanın `serpent` olay zamanlaması (yalnız dinlenme pozu dizildi).
+
+## 2 Aralık 2026 gece: bonus giriş sahneleri (düzeltme turu, v0.2.0)
+- **Yeni görseller:** OpenAI doğrudan (`art/gen/gen.mjs`, gpt-image-2.6-sunburst), 5 çağrı, 0,177 $. Defter toplamı 1,190 $ / tavan 1,85 $ (`art/gen/spend.jsonl`).
+  - `giris_fifth_v1`, `giris_serpent_v1`, `giris_night_v1`: 16:9 sahne levhaları. Referans `ref/arkaplan.jpg`, aynı piramit ve orman.
+  - `giris_adlar_v1`: FIFTH SUN / FEATHERED SERPENT / NIGHT OF THE JAGUAR / FREE SPINS, boyanmış başlıklar. Referans `ref/logo.jpg`. Yazımlar gözle kontrol edildi, doğru.
+  - `giris_rakam_v1`: 0–9 oyma altın rakamlar, yeşim kenar, jaguar beneği.
+- **Kesim:** `python art/build_giris.py` dosyaları `game/assets/art/giris/` altına yazar:
+  - `fifth|serpent|night.webp` (1280×720);
+  - `ad_*.webp`;
+  - `rakam.webp` ve `rakam.json` (kit atlas biçimi).
+- **Maskot:** yeni sanat yok. Ön kol ve sad pozu poz verisiyle düzeltildi (`tools/anim-uret.js`, `qa/kanit/anatomi.md`).
+- **Doğrulanmayan:** sahne levhalarının telefon dikey düzende kırpımı. Odak noktası kodla ayarlandı; kanıt `orkestra/kanit03/AW29-kirpim/390x844/`.
+
+## 3 Aralık 2026: bağımsız görsel denetim düzeltmesi
+- **Yeni görsel:** `maskot_bas_uzgun_v1` (OpenAI doğrudan, ref `art/gen/ref/bas_ref.png`, istem `art/gen/istem/maskot_bas_uzgun_v1.txt`): üzgün baş, ağız kapalı, kaşlar kalkık. Asıl başın kutusuna hizalanıp `game/assets/art/maskot/bas_uzgun.webp` (245×184) olarak kesildi; sad klibinde doku değişimiyle giriyor, çene gizleniyor. Defter toplamı 1,228 $ / tavan 1,85 $.
+- **API'siz:** `python art/build_disk_tas.py` → `game/assets/art/disk/disk_tas.webp`: pasif disk, `disk_acik`'ın yeşim-taş renklisi; altın kenar ve sivri uçlar aynı, ortada soluk altın güneş yüzü (siyah plak görüntüsü kalktı).
+- **Kaldırılan:** sarmaşık (üst ucu kesik görünüyordu). Monstera çerçevenin arkasına alındı, sapları taşın arkasında kalıyor.
+- **Araç:** `tools/kukla-poz.py`: maskot pozlarını tarayıcısız çizer, uzuvları boyar, tabanların y'sini yazar.
+
+## 3 Aralık 2026: 2. denetim turu
+- **Yeni görsel:** `disk_gunes_tasi_v1` (1024², şeffaf, medium, 0,050 $; istem `art/gen/istem/disk_gunes_tasi_v1.txt`, ref `art/gen/ref/disk_ref.png` = disk_kapali + fifth_sun madalyonu). Yeşim güneş taşı: ortada güneş yüzü, Nahui Ollin, 20 gün glifi, ışın halkası, tüy bandı. `python art/build_disk_tas.py` taşı disk_kapali'nin altın kenarının içine oturtur → `disk_tas.webp`. Defter 1,278 $ / 1,85 $.
+- **API'siz düzeltme:** `python art/build_yilan_boyun.py`, yılan başının arkasındaki boyalı boyun parçasını siler (asıl `art/gen/raw/yilan_bas_orijinal.webp`).
+- **Rig:** `kuyruk3` ince ucundan asılı (pivot `tools/anim-uret.js` içinde); sanat aynı.
+
+## 3 Aralık 2026: 3. denetim turu
+- **Yeni görsel:** `maskot_kuyruk_v1` (1024², şeffaf, medium, 0,050 $; ref `art/gen/ref/kuyruk_ref.png` eski kuyruk parçaları): tek parça kuyruk. `python art/build_kuyruk.py` → `game/assets/art/maskot/kuyruk_tek.webp` (pivot 0,04 / 0,852). Defter 1,328 $ / 1,85 $.
+- **API'siz:** `art/build_yilan_boyun.py` artık yılan gövdesinin tepesindeki kesik ucu da siliyor (asıl `art/gen/raw/yilan_govde_orijinal.webp`).
+- **Yeni görsel (kit 0.3.3 toplam sahnesi):** `toplam_adlar_v1` (1536x1024, şeffaf, high, 0,048 $; ref `art/gen/ref/logo.jpg`, istem `art/gen/istem/toplam_adlar_v1.txt`). Üç satır "TOTAL WIN", giriş başlıklarıyla aynı malzemeler: altın (Fifth Sun), yeşim (Feathered Serpent), obsidyen (Night). `python art/build_giris.py` (bölüm 4) bunları `game/assets/art/giris/toplam_<kind>.webp` olarak keser. Defter 1,376 $ / 1,85 $.

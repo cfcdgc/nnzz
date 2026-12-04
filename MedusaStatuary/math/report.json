@@ -518,20 +518,20 @@
       "cost": 300,
       "label": "Mystery Stare",
       "rtp": 96.22,
-      "hitRate": 0.8693,
-      "hitOneIn": 1.15,
-      "winBelowCostPct": 68.41,
+      "hitRate": 0.8565,
+      "hitOneIn": 1.168,
+      "winBelowCostPct": 67.11,
       "maxWin": 10000,
-      "maxWinOneIn": 2792,
+      "maxWinOneIn": 2895,
       "maxWinNatural": {
-        "found": 355,
+        "found": 371,
         "searched": 1880000
       },
-      "tilt": 0.01422,
-      "books": 77998,
-      "naturalRtp": 95.681,
-      "naturalRtpStdErr": 0.157,
-      "seconds": 226.2,
+      "tilt": 0.01201,
+      "books": 78062,
+      "naturalRtp": 95.764,
+      "naturalRtpStdErr": 0.156,
+      "seconds": 504.9,
       "layers": [
         {
           "key": "none",
@@ -542,10 +542,10 @@
           "keepX": 0,
           "published": 20000,
           "maxWinsFound": 0,
-          "naturalMeanX": 0.6037,
+          "naturalMeanX": 0.3248,
           "pct": 25,
           "oneIn": 4,
-          "meanWinX": 0.605
+          "meanWinX": 0.325
         },
         {
           "key": "garden",
@@ -554,12 +554,12 @@
           "sims": 20000,
           "search": 1500000,
           "keepX": 3000,
-          "published": 21400,
-          "maxWinsFound": 77,
-          "naturalMeanX": 95.7953,
+          "published": 21450,
+          "maxWinsFound": 107,
+          "naturalMeanX": 96.3825,
           "pct": 33,
           "oneIn": 3.0303,
-          "meanWinX": 96.435
+          "meanWinX": 96.939
         },
         {
           "key": "glare",
@@ -568,12 +568,12 @@
           "sims": 20000,
           "search": 300000,
           "keepX": 3000,
-          "published": 21517,
-          "maxWinsFound": 214,
-          "naturalMeanX": 283.4057,
+          "published": 21515,
+          "maxWinsFound": 206,
+          "naturalMeanX": 285.1367,
           "pct": 34,
           "oneIn": 2.94118,
-          "meanWinX": 286.213
+          "meanWinX": 287.526
         },
         {
           "key": "unveiled",
@@ -582,127 +582,131 @@
           "sims": 15000,
           "search": 60000,
           "keepX": 8000,
-          "published": 15081,
-          "maxWinsFound": 64,
-          "naturalMeanX": 1986.5252,
+          "published": 15097,
+          "maxWinsFound": 58,
+          "naturalMeanX": 1980.7281,
           "pct": 8,
           "oneIn": 12.5,
-          "meanWinX": 1992.161
+          "meanWinX": 1985.374
         }
       ],
       "bonuses": {
         "garden": {
           "oneIn": 3.0303,
-          "meanWinX": 96.246,
-          "meanSteps": 19.816,
-          "meanStatues": 23.9,
+          "meanWinX": 96.744,
+          "meanSteps": 19.842,
+          "meanStatues": 23.94,
           "flooredPct": 0,
-          "pAtLeast5000xPct": 0.0339,
-          "maxWinPct": 0.0054,
+          "pAtLeast5000xPct": 0.04,
+          "maxWinPct": 0.0074,
           "bonusWin": {
-            "meanX": 96.246,
+            "meanX": 96.744,
             "minX": 0,
-            "p10X": 11.05,
-            "medianX": 51.35,
-            "p90X": 194.5,
-            "belowPricePct": 95.142
+            "p10X": 11.1,
+            "medianX": 51.55,
+            "p90X": 196.15,
+            "belowPricePct": 95.0861
           }
         },
         "glare": {
           "oneIn": 2.94118,
-          "meanWinX": 286.047,
-          "meanSteps": 17.581,
-          "meanStatues": 26.56,
+          "meanWinX": 287.376,
+          "meanSteps": 17.599,
+          "meanStatues": 26.57,
           "flooredPct": 0,
-          "pAtLeast5000xPct": 0.2056,
-          "maxWinPct": 0.0745,
+          "pAtLeast5000xPct": 0.2153,
+          "maxWinPct": 0.0712,
           "bonusWin": {
-            "meanX": 286.047,
+            "meanX": 287.376,
             "minX": 0,
             "p10X": 34.2,
-            "medianX": 148.35,
-            "p90X": 614.55,
-            "belowPricePct": 73.8315
+            "medianX": 148.8,
+            "p90X": 616.65,
+            "belowPricePct": 73.8057
           }
         },
         "unveiled": {
           "oneIn": 12.5,
-          "meanWinX": 1992.081,
-          "meanSteps": 16.475,
+          "meanWinX": 1985.285,
+          "meanSteps": 16.461,
           "meanStatues": 29.03,
-          "flooredPct": 0.064,
-          "pAtLeast5000xPct": 1.5604,
-          "maxWinPct": 0.1091,
+          "flooredPct": 0.0579,
+          "pAtLeast5000xPct": 1.4912,
+          "maxWinPct": 0.0985,
           "bonusWin": {
-            "meanX": 1992.081,
+            "meanX": 1985.285,
             "minX": 300,
-            "p10X": 960.2,
-            "medianX": 1782.55,
-            "p90X": 3248.75,
+            "p10X": 960.05,
+            "medianX": 1786.25,
+            "p90X": 3231.25,
             "belowPricePct": 0
           }
         }
       },
       "bigWins": {
-        "atLeast100xOneIn": 2.60966,
+        "atLeast100xOneIn": 2.60885,
         "statueShareOfWin": 0.9947,
         "winFromRunsX10PlusPct": 99.57,
-        "withRunMult250PlusPct": 62.56
+        "withRunMult250PlusPct": 62.81
       },
       "winTiers": {
-        "atLeast20xOneIn": 1.48178,
-        "atLeast100xOneIn": 2.60964,
-        "atLeast1000xOneIn": 11.317
+        "atLeast20xOneIn": 1.48297,
+        "atLeast100xOneIn": 2.60885,
+        "atLeast1000xOneIn": 11.2712
       },
       "risk": {
-        "stdDevBet": 678.784,
-        "stdDevPerCost": 2.263,
-        "pAtLeast5000x": 0.002059,
-        "pAtLeast10000x": 0.0003582,
+        "stdDevBet": 676.568,
+        "stdDevPerCost": 2.255,
+        "pAtLeast5000x": 0.002057,
+        "pAtLeast10000x": 0.0003454,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 4477.6,
-        "cvar1pctPerCost": 14.93
+        "cvar1pctBet": 4452.9,
+        "cvar1pctPerCost": 14.84
       },
       "outcomes": {
         "none": {
           "sharePct": 25,
-          "meanX": 0.605,
+          "meanX": 0.325,
           "minX": 0,
           "p10X": 0,
           "medianX": 0,
-          "p90X": 0.45,
-          "belowPricePct": 99.9899
+          "p90X": 0.3,
+          "belowPricePct": 99.995
         },
         "garden": {
           "sharePct": 33,
-          "meanX": 96.435,
+          "meanX": 96.939,
           "minX": 0,
-          "p10X": 11.2,
-          "medianX": 51.6,
-          "p90X": 194.85,
-          "belowPricePct": 95.1366
+          "p10X": 11.25,
+          "medianX": 51.75,
+          "p90X": 196.5,
+          "belowPricePct": 95.0803
         },
         "glare": {
           "sharePct": 34,
-          "meanX": 286.213,
+          "meanX": 287.526,
           "minX": 0,
-          "p10X": 34.45,
-          "medianX": 148.6,
-          "p90X": 614.9,
-          "belowPricePct": 73.811
+          "p10X": 34.25,
+          "medianX": 148.85,
+          "p90X": 616.95,
+          "belowPricePct": 73.7906
         },
         "unveiled": {
           "sharePct": 8,
-          "meanX": 1992.161,
+          "meanX": 1985.374,
           "minX": 300,
-          "p10X": 960.35,
-          "medianX": 1782.7,
-          "p90X": 3248.85,
+          "p10X": 960.05,
+          "medianX": 1786.25,
+          "p90X": 3231.35,
           "belowPricePct": 0
         }
       }
     }
   },
+  "rebuiltAt": "2026-12-02T11:44:50.089Z",
+  "rebuiltModes": [
+    "mystery"
+  ],
   "checks": {
     "rtpInBrandBand": true,
     "rtpInStakeBand": true,

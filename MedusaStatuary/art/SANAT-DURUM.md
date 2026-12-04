@@ -72,6 +72,14 @@ K2: 8 çağrı 0,340 $. Son sanat: 16 çağrı **0,808 $** (hepsi `quality=high`
 Çöpe giden üretim yok (her sayfa kullanıldı; `maskot_govde` sayfasındaki dirsekli kol yerine `maskot_kol_bel` kullanıldı, sayfanın
 gövde ve uzanan kolu oyunda).
 
+## Düzeltme turu 2 Aralık 2026 gecesi (DUZELTME §2: bonus girişleri)
+7 çağrı **0,257 $** (`quality=high`): üç bonusun giriş levhası (`giris_garden` alacakaranlık çit labirenti, `giris_glare` altın ışınlı
+tapınak basamakları, `giris_unveiled` pembe ay altında sütunlu sahne; 1536×864), üç boyanmış ad (`ad_garden/glare/unveiled`, yazım
+gözle kontrol edildi), rakam sayfası (`rakam_giris`: 0–9 + RESPINS). Kesim `art/giris-kes.py` → `game/assets/art/giris/` (levhalar,
+`ad_*.webp`, `rakam.webp` + `rakam.json`, `respins.webp`, çerçevenin sağ sütunundan kesilen `sutun.webp`: girişte Medusa'nın kuyruk
+kesiği bu sütunun arkasında kalır). Çöpe giden üretim yok. **Defter toplamı 1,405 $ / 1,85** (31 kayıt; görevdeki "~1,22" defterde yok,
+önceki toplam 1,148 $ idi).
+
 ## Doğrulanmadı
 - Parçaların oyun motorunda (Pixi kukla) gerçek yüklenmesi, pivotların ve `scaleY` göz kapağının motorda görünümü; `eyeMask` kırpması.
 - Taşlaşma geçişinde renkli resimle taş ikizin üst üste oturması (HELMET/WILD oran farkı yüzünden toz/ışık örtüsü gerekebilir).
@@ -79,3 +87,12 @@ gövde ve uzanan kolu oyunda).
   dönmede kontrol edilmedi.
 - Kapak ızgara testinin sonucu (sahip cevaplayacak); kapak Studio editöründe kurulmadı.
 - Gerçek telefon ve dikey (720×1280) yerleşim için ayrı arka plan üretilmedi (birleştirme ajanı `far`/`mid`'i kırparak kullanır).
+
+## Denetim + toplam sahnesi turu (2–3 Aralık 2026 gecesi)
+- Yeni görsel çağrısı yok; defter 1,405 $ / 1,85 $. Kuyruk ucu `maskot/tailEnd.webp` var olan `bg/tail_tip.webp`'nin aynası; logodan 8 kopuk
+  alfa parçası silindi (eski: `art/logo-v1-tasli.webp`); giriş sütunu (`giris/sutun.webp`) kaldırıldı, `giris-kes.py` artık üretmiyor.
+- Bonus toplam sahnesi giriş levhalarını ve boyalı adları yeniden kullanır.
+
+## Denetim 2. tur (3 Aralık 2026)
+- Yeni görsel çağrısı yok; defter 1,405 $ / 1,85 $. Kuyruk ucu `maskot/tailEnd.webp` artık Medusa'nın kendi kuyruğundan
+  `art/kuyruk-ucu.py` ile (344×285 doku, parça 172×142,5, x −339,74, y 54,57). Eski ayna uç `art/maskot-tailEnd-v1.webp`.

@@ -11,7 +11,7 @@
   'use strict';
   const E = root.RatKnotworkEngine || root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'rat-knotwork', AD = 'Rat Knotwork', SURUM = '0.1.0';
+  const SLUG = 'rat-knotwork', AD = 'Rat Knotwork', SURUM = '0.2.3';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, T = E.T;
@@ -69,14 +69,23 @@
         SO.para = (yuzdeBirlik, ara) => { const k = root.Kabuk.son, d = k.durum(); return k.ui.para(root.AW.money.payout(d.bet, yuzdeBirlik), ara ? { exact: false } : undefined).replace(/[^0-9.,]/g, ''); };
       },
       yerlestir(bolge) { kayit.bolge = bolge; SO.yerlestir(bolge); },
-      // no ambience loop (ORTAK-2aralik §2.8): the music carries the scene; the boat and the water are rare one-shots
+      // no ambience loop (ORTAK-2aralik §2.8): the music carries the scene; the water surge is a rare one-shot
       basla() { kayit.basla = true; if (root.Ses) { root.Ses.kilitAc(); root.Ses.muzik('base'); } },
       async playRound(round, hooks, ctx) {
         kayit.rounds.push({ id: round.id, mode: round.mode, amount: round.amount, pm: round.payoutMultiplier, ctx: Object.assign({}, ctx) });
         const h = {}; for (const k of Object.keys(hooks)) h[k] = a => { kayit.kanca.push(k); kayit.son[k] = a || null; return hooks[k](a); };
         if (Q.get('patla') === '1') throw new Error('the stage broke on purpose (test switch)');
+        // the board is clear when a round starts: the kit's mode notice ("Mystery Grate on: $300.00 per spin", 2.4 s) sat over the
+        // bottom row on the phone while the purchase spin's BONUS landed (audit 2 Dec night K9); ui.toast('') takes it down
+        { const ui = (root.Kabuk && root.Kabuk.son && root.Kabuk.son.ui) || o.ui; if (ui && ui.toast) ui.toast(''); }
         try { await SO.oynat(round, h, Object.assign({ mode: round.mode }, ctx)); } catch (e) { kayit.hata = String(e && e.stack || e); throw e; }
       },
+      // ui-core 0.3.1: the game's own bonus intro scene (sahne-oyun.js §6); the kit keeps only the tap layer, the hint and the count
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || []).concat([{ kind: ctx.kind, spins: ctx.spins, hizli: !!ctx.hizli, sosyal: !!ctx.sosyal }]); return SO.bonusGiris(ctx); },
+      bonusGirisBitti(o) { return SO.bonusGirisBitti(o); },
+      // ui-core 0.3.3: the bonus total is the game's own scene (the bonus's plate and King, the kit writes the amount)
+      sayimSahnesi(tur, ctx) { kayit.toplam = (kayit.toplam || []).concat([{ tur, kind: ctx && ctx.kind, capped: !!(ctx && ctx.capped), hizli: !!(ctx && ctx.hizli), otomatik: !!(ctx && ctx.otomatik) }]); return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       slam() { kayit.slam++; SO.slam(); },
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },

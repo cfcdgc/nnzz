@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-02T05:51:16.402Z",
-  "sure": 156,
+  "tarih": "2026-12-03T06:18:06.993Z",
+  "sure": 182,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -29,13 +29,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 107,
+  "sayi": 109,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "472f5c1b857854f113a84c51bfc5d7c8cda3ce6b647b366a329fea581960843c"
+  "note": "055145ca095375ce24cea5bc748b7fe3a40a94cdf9762aeb3cb027106d4f92c1"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -91,11 +91,11 @@
  },
  "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
   "pass": true,
-  "note": "{\"kutu\":{\"x\":63.9832535885168,\"y\":0,\"w\":1152.0334928229665,\"h\":601.9375,\"olcek\":0.9600279106858054,\"hucre\":80.64234449760765},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
+  "note": "{\"kutu\":{\"x\":124.05357142857142,\"y\":0,\"w\":1031.892857142857,\"h\":601.9375,\"olcek\":0.8599107142857143,\"hucre\":72.2325},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
  },
  "acilis: the board is large: it takes at least 30 % of the window": {
   "pass": true,
-  "note": "75.2 %"
+  "note": "67.4 %"
  },
  "acilis: a full board of symbol actors (6 x 6)": {
   "pass": true,
@@ -147,7 +147,7 @@
  },
  "tur: winning spin: hooks in order, the round total reaches the shell": {
   "pass": true,
-  "note": "[[\"spinStart\",\"win\",\"spinEnd\",\"final\"],108,108]"
+  "note": "[[\"spinStart\",\"win\",\"win\",\"spinEnd\",\"final\"],108,108]"
  },
  "tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount": {
   "pass": true,
@@ -157,9 +157,13 @@
   "pass": true,
   "note": "[[\"L4\",\"H1\",\"L2\",\"L4\",\"L1\",\"H5\"],[\"H2\",\"L4\",\"L1\",\"L2\",\"L4\",\"L2\"],[\"H5\",\"L4\",\"H5\",\"L4\",\"L2\",\"L3\"],[\"L5\",\"L3\",\"L4\",\"H2\",\"L5\",\"H2\"],[\"L5\",\"L5\",\"H5\",\"L5\",\"L2\",\"H5\"],[\"L3\",\"L3\",\"H5\",\"H5\",\"H4\",\"L1\"]]"
  },
- "tur: wish seals: values and lit state come from the win event; one smoke ribbon per path": {
+ "tur: wish seals: values and lit state come from the win event (as the win leaves them; base seals fade with the paths); one smoke ribbon per path": {
   "pass": true,
   "note": "[[{\"v\":2,\"lit\":true},{\"v\":3,\"lit\":true},{\"v\":5,\"lit\":false}],true]"
+ },
+ "tur: base win: the lit seals go dark with the paths (board idle ~2 s after the spin end; math: no carry in the base game)": {
+  "pass": true,
+  "note": "true"
  },
  "tur: no page error": {
   "pass": true,
@@ -201,6 +205,10 @@
   "pass": true,
   "note": "[2,false,null]"
  },
+ "bonus: bonus total: the game own scene (ui-core 0.3.3 sayimSahnesi) for this bonus, its way out brought the base back": {
+  "pass": true,
+  "note": "[1,1,false]"
+ },
  "bonus: balance after the bonus = RGS": {
   "pass": true,
   "note": "1012240000"
@@ -215,7 +223,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":147,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":363,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -235,7 +243,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1870,\"kisa\":315,\"slam\":1}"
+  "note": "{\"tam\":1969,\"kisa\":401,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -247,7 +255,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1850,\"hizli\":379,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1907,\"hizli\":432,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -331,7 +339,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"serit\":3,\"muhur\":3,\"fx\":3}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"serit\":3,\"muhur\":3,\"fx\":3,\"goster\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -355,7 +363,7 @@
  },
  "boyut: 390x844: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"port\",\"hucre\":48,\"kutu\":[3,35,384,629],\"free\":[0,0,390,664]}"
+  "note": "{\"layout\":\"port\",\"hucre\":48,\"kutu\":[5,0,380,664],\"free\":[0,0,390,664]}"
  },
  "boyut: 400x225: the window size took effect": {
   "pass": true,
@@ -363,7 +371,7 @@
  },
  "boyut: 400x225: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":24,\"kutu\":[28,0,344,180],\"free\":[0,0,400,180]}"
+  "note": "{\"layout\":\"land\",\"hucre\":22,\"kutu\":[46,0,309,180],\"free\":[0,0,400,180]}"
  },
  "boyut: 1920x1080: the window size took effect": {
   "pass": true,
@@ -371,7 +379,7 @@
  },
  "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":121,\"kutu\":[96,0,1728,903],\"free\":[0,0,1920,903]}"
+  "note": "{\"layout\":\"land\",\"hucre\":108,\"kutu\":[186,0,1548,903],\"free\":[0,0,1920,903]}"
  },
  "boyut: 1280x720: the window size took effect": {
   "pass": true,
@@ -379,7 +387,7 @@
  },
  "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":81,\"kutu\":[64,0,1152,602],\"free\":[0,0,1280,602]}"
+  "note": "{\"layout\":\"land\",\"hucre\":72,\"kutu\":[124,0,1032,602],\"free\":[0,0,1280,602]}"
  },
  "boyut: a spin still plays after the resizes": {
   "pass": true,
@@ -411,7 +419,7 @@
  },
  "mystery: one play in mode \"mysterylamp\" at the base bet; no extra Mystery card (hooks.mystery is not used); paid as the book": {
   "pass": true,
-  "note": "[[\"mysterylamp:1000000\"],false,3300,733000000]"
+  "note": "[[\"mysterylamp:1000000\"],false,3334,733340000]"
  },
  "mystery: no page error": {
   "pass": true,
@@ -455,7 +463,7 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":18.91,\"fps\":52.9,\"p95\":26.7,\"enKotu\":40.1}"
+  "note": "{\"kare\":493,\"ort\":33.16,\"fps\":30.2,\"p95\":58,\"enKotu\":119.7}"
  },
  "temizlik: no page error": {
   "pass": true,

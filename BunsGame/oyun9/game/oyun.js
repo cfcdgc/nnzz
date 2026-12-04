@@ -10,7 +10,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';
-  const SLUG = 'genie-loophole', AD = 'Genie Loophole', SURUM = '0.1.0';
+  const SLUG = 'genie-loophole', AD = 'Genie Loophole', SURUM = '0.2.1';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? Number(R[id].rtp).toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;
@@ -68,6 +68,8 @@
       kurallar: Object.assign(kurallar(false), { social: kurallar(true) }),
       metin: { en: {}, tr: {} },
       esikler: SO.esikler,
+      // painted tier titles for the big-win moment (the burst/ray drawings of the skin are hidden in index.html: the stage plays the scene)
+      basliklar: { big: ART + 'baslik/big.webp', mega: ART + 'baslik/mega.webp', epic: ART + 'baslik/epic.webp', max: ART + 'baslik/max.webp' },
 
       // ---- stage bridge ----
       async yukle(ilerleme) {
@@ -83,10 +85,20 @@
         if (Q.get('patla') === '1') throw new Error('the stage broke on purpose (test switch)');
         try { await SO.oynat(round, h, ctx); } catch (e) { kayit.hata = String(e && e.stack || e); throw e; }
       },
+      // ui-core 0.3.1: the game's own bonus intro scene (one per bonus, painted name + painted count, the genie acting in it);
+      // the kit keeps only the tap layer, the hint and the count. The way out switches the board behind the scene.
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || []).concat([{ kind: ctx.kind, spins: ctx.spins, hizli: ctx.hizli, sosyal: ctx.sosyal }]); return SO.bonusGiris(ctx); },
+      bonusGirisBitti(o) { return SO.bonusGirisBitti(o); },
+      // ui-core 0.3.3: the bonus total is the game's own scene (the bonus's intro painting, the lamp, the genie cheering, the
+      // painted name); the kit counts the amount as text on the line the scene gives (ctx.yer)
+      sayimSahnesi(tur, ctx) { kayit.toplam = (kayit.toplam || []).concat([{ tur, kind: ctx && ctx.kind, capped: !!(ctx && ctx.capped), hizli: !!(ctx && ctx.hizli) }]); return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       slam() { kayit.slam++; SO.slam(); },
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },
-      bosta(durum) { kayit.bosta.push(durum); SO.bosta(durum); },
+      // the shell's mode toast ("Mystery Lamp on: $300.00 per spin") sits on the board's bottom row: gone when the reels start
+      // (audit 2 Dec night, yellow; same answer as AW29, kit request there)
+      bosta(durum) { kayit.bosta.push(durum); if (durum === 'donuyor') { try { root.Kabuk.son.ui.toast(''); } catch (e) {} } SO.bosta(durum); },
       sesAyar(a) { kayit.ses = a; if (root.Ses) { root.Ses.sessiz(!!a.muted); root.Ses.seviye({ sfx: a.sfx, music: a.music }); } },
     };
   }

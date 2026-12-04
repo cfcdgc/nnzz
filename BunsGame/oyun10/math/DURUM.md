@@ -16,7 +16,7 @@ DURUM: bitti
 | `aceup` | Ace Up (tek spin) | 100× | %96,69 | %100 | 171,6 | 5.000× | 1 / 4.687 (992) | −0,0450 | %98,89 |
 | `river` | Riverboat Night | 32× | %96,69 | %99,87 | 69,4 | 5.000× | 1 / 62.137 (63) | 0,0047 | %96,32 |
 | `arms` | All Eight Arms | 145× | %96,69 | %100 | 143,6 | 5.000× | 1 / 8.367 (205) | −0,0455 | %97,89 |
-| `mystery` | Mystery Deck | 175× | %96,69 | %99,95 | 367,7 | 5.000× | 1 / 653 (2.119) | −0,0166 | %97,31 |
+| `mystery` | Mystery Deck | 175× | %96,69 | %99,95 | 367,6 | 5.000× | 1 / 655 (2.106) | −0,0157 | %97,27 |
 | — | Stacked Deck (gizli) | satılmaz | | | | | tabanda 1 / 100.020, ante 1 / 10.536 | | |
 
 - **Taban std 6,782 ≤ 7,5** (Studio "Volatility" = taban tablosunun ağırlıklı std'si; Eye Owe You 7,70 Low idi).
@@ -29,15 +29,15 @@ DURUM: bitti
 - Bütün kazançların %68,8'i, 100×+ kazançların **%91,7'si** çarpandan. Tabanda ×250+ hat çarpanı ~1/91.275 turda görülür; büyük
   çarpımlar (×250–×1000) bonuslarda (yapışkan aslar, Stacked Deck katlama, Ace Up'ta ×100–×500 aslar).
 
-## Mystery Deck (175×, kart yok, boş yok)
+## Mystery Deck (175×, kart yok, boş yok; 2 Aralık: 1. ve 2. makarada her zaman zar)
 | Sonuç (zar) | Pay | Ort. | En düşük | p10 | Medyan | Fiyat altı |
 |---|---:|---:|---:|---:|---:|---:|
-| Riverboat Night (3) | %50 | 30,4× | 0× | 2,9× | 14,2× | %98,2 |
-| All Eight Arms (4) | %35 | 141,9× | 5,3× | 52,8× | 110,3× | %77,8 |
-| **Stacked Deck (5, en üst)** | %15 | 695,5× | **258×** | **331,6× (1,89× fiyat)** | 450× | **%0** |
+| Riverboat Night (3) | %50 | 30,8× | 0× | 2,8× | 14,1× | %97,9 |
+| All Eight Arms (4) | %35 | 141,6× | 7,75× | 52,5× | 109,4× | %78,1 |
+| **Stacked Deck (5, en üst)** | %15 | 695,1× | **253×** | **332,2× (1,90× fiyat)** | 453,3× | **%0** |
 - Ölçüm: `node studio-kit/orkestra/araclar/mystery-taban.js publish 175` → `math/mystery-taban.txt`; aynı sayılar `report.json`
   `modes.mystery.mysteryOutcomes` ve `validation.json` `mysteryTop` (verify kontrol eder: fiyat altı %0, p10 ≥ 1,5× fiyat).
-- Stacked Deck kuralı "en az Mystery fiyatı öder" (`floor` olayı); ölçülen derlemede doğal en düşük 258× > 175×, taban hiç
+- Stacked Deck kuralı "en az Mystery fiyatı öder" (`floor` olayı); ölçülen derlemede doğal en düşük 253× > 175×, taban hiç
   devreye girmedi (`stackedFloorShare` 0). Doğal tetiklemede de aynı (taban/ante Stacked Deck en düşük 260,8× / 266,4×).
 - Ace Up: hiç ödemeyen alım %0, en düşük 20×, medyan 64,1×, p90 148,3×.
 
@@ -50,3 +50,5 @@ DURUM: bitti
 - Sahne/oyun tarafı: olaylar sahnede oynatılmadı (birleştirme ajanının işi); `tools/checks.js`'teki `kimlikBul` sorguları şablonun
   olay adlarına göre yazılı (`addSpins`, `bonus` modu): birleştirmede `retrigger`, `river/arms/stacked` adlarına uyarlanmalı.
 - RGS'te gerçek tur, replay ve yükleme denenmedi (bu görevin dışında).
+
+Mystery 2 sütun: bitti (2 Aralık 2026; ayrıntı `math/MYSTERY-2SUTUN.md`, yalnız Mystery yeniden derlendi: `node math/run.js --modes mystery --merge`).

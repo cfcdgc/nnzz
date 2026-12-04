@@ -32,7 +32,7 @@ Bir spinde kazanan **her sembol** (her `wins[]` girdisi) bir **kalp**tir: jaguar
 ## Olaylar (sırayla)
 | type | alanlar | ne zaman / sahne ne yapar |
 |---|---|---|
-| `mystery` | `kind` (`none`/`fifth`/`serpent`/`night`), `name` ("No bonus"/bonus adı), `bonus` (bu spinde düşecek BONUS sayısı 0–5) | Yalnız Mystery Sun kitabının **ilk** olayı. Sahne kart/rulet göstermez: hemen alım spinine geçer; sonucu düşen BONUS sayısı gösterir. `kind` bilgisi ekranda önceden gösterilmez. |
+| `mystery` | `kind` (`none`/`fifth`/`serpent`/`night`), `name` ("No bonus"/bonus adı), `bonus` (bu spinde düşecek BONUS sayısı 2–5; boş = 2) | Yalnız Mystery Sun kitabının **ilk** olayı. **2 Aralık (kurallar §6):** alım spininde makara 1 ve 2'de **her zaman** BONUS var (`bonusReels[0] = bonusReels[1] = 1`), kalanlar makara 3–6'da. Sahne kart/rulet göstermez: hemen alım spinine geçer; sonucu düşen BONUS sayısı gösterir. `kind` bilgisi ekranda önceden gösterilmez. |
 | `strike` | `rings` (3), `mult` (10), `wildReels` (1) | Yalnız Obsidian Strike'ın ilk olayı: disk ×10'da başlar, makara 1 tamamen WILD iner. |
 | `reveal` | `gameType` (`basegame`/`freegame`), `board`, `bonusReels[6]` (makara başına BONUS sayısı 0/1) | Her spinin başı: makaralar durur. **Mystery / gerilim:** `bonusReels`'i soldan sağa say; 2 BONUS'u gösteren makaradan **sonraki** makaralar yavaşlar (yalnız ekranda görünen 2 BONUS'a bağlı). |
 | `serpent` | `reel`, `cells: [[c,r]]` (1–2 hücre) | Yalnız Feathered Serpent'te her `reveal`'dan sonra: tüylü yılan o makaraya sarılır, listedeki hücreler WILD olur (önce normal semboldü). Sonraki `win` bu WILD'larla hesaplanmıştır. |
@@ -54,7 +54,7 @@ Bir spinde kazanan **her sembol** (her `wins[]` girdisi) bir **kalp**tir: jaguar
 | `strike` | Obsidian Strike | 100× | `strike` → tek `reveal` → `win` (her alım öder) |
 | `fifth` | Fifth Sun | 100× | 3 BONUS'lu açılış spini → `trigger` → bonus |
 | `serpent` | Feathered Serpent | 300× | 4 BONUS'lu açılış spini → `trigger` → bonus |
-| `mystery` | Mystery Sun | 300× | `mystery` → alım spini (BONUS sayısı sonucu verir) → varsa `trigger` → bonus |
+| `mystery` | Mystery Sun | 300× | `mystery` → alım spini (makara 1–2'de 2 BONUS her zaman; toplam BONUS sonucu verir: 2 boş, 3/4/5 bonus) → varsa `trigger` → bonus |
 Night of the Jaguar satılmaz: doğal 5–6 BONUS ya da Mystery (5 BONUS).
 
 ## Örnek kimlikler

@@ -1,7 +1,7 @@
 {
  "marka": "buns",
- "tarih": "2026-12-02T05:52:07.224Z",
- "sure": 51,
+ "tarih": "2026-12-03T05:13:33.440Z",
+ "sure": 60,
  "tam": true,
  "boyutlar": [
   "305x560",
@@ -18,6 +18,6 @@
  "gecti": true,
  "kontrol": 820,
  "hatali": 0,
- "surumSha": "5ea956a1efbc83b651f2cfb2fa411c9d7c0902faaac2503c0fafe4656d74093d",
+ "surumSha": "b6f2d0935ed5f9f390de2a9f03b8f97ba7b0b4f9ab994e29539eddb05095c5ba",
  "kod": 0
 }

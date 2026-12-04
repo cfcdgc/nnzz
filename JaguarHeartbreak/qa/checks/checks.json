@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "aw",
-  "tarih": "2026-12-02T05:16:09.924Z",
-  "sure": 135,
+  "tarih": "2026-12-03T06:40:17.934Z",
+  "sure": 133,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -31,13 +31,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 131,
+  "sayi": 136,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "18e4e6541bf41015439cc72636b231808a5192944206f9d4778c98bb3082e674"
+  "note": "695c4a74416b797b8ba861405db9959dcf32289de12c17c67c94d4cb35169853"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -61,7 +61,7 @@
  },
  "kurulum: test ids found by the engine": {
   "pass": true,
-  "note": "{\"kayip\":4,\"kazanc\":2,\"kalp\":7,\"kurus\":15,\"buyuk\":81,\"bonus\":10000003,\"bonusBuyuk\":10000001,\"uzun\":10000126,\"gece\":30000137,\"maks\":14367,\"strike\":1,\"serpent\":2,\"myBos\":62,\"myFifth\":10000001,\"myNight\":30000001}"
+  "note": "{\"kayip\":4,\"kazanc\":2,\"kalp\":7,\"kurus\":15,\"buyuk\":81,\"bonus\":10000003,\"bonusBuyuk\":10000001,\"uzun\":10000126,\"gece\":30000137,\"maks\":14367,\"strike\":1,\"serpent\":2,\"myBos\":1,\"myFifth\":10000001,\"myNight\":30000001}"
  },
  "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
   "pass": true,
@@ -117,11 +117,11 @@
  },
  "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
   "pass": true,
-  "note": "{\"kutu\":{\"x\":415.3913662239089,\"y\":0,\"w\":709.9916982922201,\"h\":601.875,\"olcek\":0.9517314990512334,\"hucre\":70.42813092979128,\"hucreTasarim\":70.42813092979128,\"tahta\":{\"x\":428.7156072106262,\"y\":89.46276091081594,\"w\":422.5687855787476,\"h\":492.9969165085389},\"cerceve\":{\"x\":30.89184060721061,\"y\":0,\"w\":1218.2163187855788,\"h\":601.8750000000001},\"logo\":{\"x\":10,\"y\":8,\"w\":255.82542694497155,\"h\":117.06297438"
+  "note": "{\"kutu\":{\"x\":436.6172680412371,\"y\":7.105427357601002e-15,\"w\":680.8150773195877,\"h\":601.875,\"olcek\":0.8617912371134021,\"hucre\":63.77255154639175,\"hucreTasarim\":63.77255154639175,\"tahta\":{\"x\":448.6823453608247,\"y\":137.88659793814435,\"w\":382.6353092783505,\"h\":446.4078608247423},\"cerceve\":{\"x\":88.45360824742261,\"y\":20.424452319587637,\"w\":1103.0927835051548,\"h\":581.4505476804125},\"logo\":{\"x\":10,\"y\":8,\""
  },
  "acilis: the board is large: it takes at least 30 % of the window": {
   "pass": true,
-  "note": "46.4 %"
+  "note": "44.5 %"
  },
  "acilis: a full pyramid of symbol actors (5-6-7-7-6-5 = 36)": {
   "pass": true,
@@ -129,7 +129,7 @@
  },
  "acilis: the Sun Disk: five rings, dark at rest": {
   "pass": true,
-  "note": "{\"seviye\":0,\"metin\":\"\",\"isi\":0,\"halka\":[0.1326,-0.1105,0.0884,-0.0663,0.0442],\"yanan\":0}"
+  "note": "{\"seviye\":0,\"metin\":\"\",\"isi\":0,\"halka\":[0.1263,-0.1052,0.0842,-0.0631,0.0421],\"yanan\":0}"
  },
  "acilis: idle life: every symbol loops its idle clip, the jaguar is in its idle state": {
   "pass": true,
@@ -137,7 +137,7 @@
  },
  "acilis: Sun Disk rings turn slowly (each ring moved 0.005-0.5 rad in 0.5 s, alternating directions)": {
   "pass": true,
-  "note": "{\"h1\":[0.2126,-0.1771,0.1417,-0.1063,0.0709],\"h2\":[0.2901,-0.2417,0.1934,-0.145,0.0967]}"
+  "note": "{\"h1\":[0.2088,-0.174,0.1392,-0.1044,0.0696],\"h2\":[0.2863,-0.2386,0.1909,-0.1431,0.0954]}"
  },
  "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
   "pass": true,
@@ -195,6 +195,10 @@
   "pass": true,
   "note": "[[\"L5\",\"L1\",\"H5\",\"H5\",\"L1\"],[\"L1\",\"L1\",\"L4\",\"L4\",\"L4\",\"L4\"],[\"L4\",\"L4\",\"L4\",\"L1\",\"L1\",\"L1\",\"L1\"],[\"L4\",\"L4\",\"H3\",\"H5\",\"L1\",\"L1\",\"L1\"],[\"L4\",\"L4\",\"W\",\"L5\",\"L4\",\"L4\"],[\"L1\",\"L1\",\"L2\",\"L2\",\"L2\"]]"
  },
+ "tur: win marks fade: 3 s after the spin end no dimming, no win frames, no way traces": {
+  "pass": true,
+  "note": "[0,0,0,true]"
+ },
  "tur: hearts fly to the Sun Disk: one heart per winning symbol, the disk shows the book's rings and multiplier": {
   "pass": true,
   "note": "[2,2,\"×5\"]"
@@ -227,6 +231,10 @@
   "pass": true,
   "note": "[\"Fifth Sun\",\"8\"]"
  },
+ "bonus: bonus intro: the game's own scene (not the kit card) holds its last frame with the painted title and count": {
+  "pass": true,
+  "note": "[\"fifth\",true,\"8\",1,true,1]"
+ },
  "bonus: bonus runs in the bonus look (stage flag set after the transition)": {
   "pass": true,
   "note": ""
@@ -247,6 +255,10 @@
   "pass": true,
   "note": "[2,null,null]"
  },
+ "bonus: bonus total: the game own count scene played once and left the screen": {
+  "pass": true,
+  "note": "[1,1,null]"
+ },
  "bonus: balance after the bonus = RGS": {
   "pass": true,
   "note": "1001890000"
@@ -261,7 +273,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":150,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":172,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -281,7 +293,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1860,\"kisa\":317,\"slam\":1}"
+  "note": "{\"tam\":1893,\"kisa\":352,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -293,7 +305,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1834,\"hizli\":331,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1856,\"hizli\":371,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -381,7 +393,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"firlat\":1,\"kalp\":2,\"halka\":2,\"carpan\":1,\"yilan\":0,\"gece\":0,\"taban\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":6,\"win_big\":1,\"heart_throw\":3,\"wild_roar\":2,\"heart_hit\":1,\"ring_up\":2,\"mult_show\":1,\"count_end\":1,\"bigwin_big\":1,\"jaguar_leap\":1},\"fx\":{\"kivilcim\":2,\"firlat\":1,\"isilti\":7},\"arka\":0,\"kus\":0}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"firlat\":1,\"kalp\":2,\"halka\":2,\"carpan\":1,\"yilan\":0,\"gece\":0,\"taban\":0,\"ses\":{\"ui_spin\":1,\"reel_spin\":1,\"spin_start\":1,\"reel_stop\":6,\"win_big\":1,\"heart_throw\":3,\"wild_roar\":2,\"heart_hit\":1,\"ring_up\":2,\"mult_show\":1,\"count_end\":1,\"bigwin_big\":1},\"fx\":{\"kivilcim\":2,\"firlat\":1,\"isilti\":7},\"arka\":0,\"kus\":0,\"sunum\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -403,49 +415,49 @@
   "pass": true,
   "note": "[390,844]"
  },
- "boyut: 390x844: the frame ends above the bar; board + frame <= 88 % of the height; cell 71.1 design px": {
+ "boyut: 390x844: the frame ends above the bar; board + frame <= 88 % of the height; cell 92.4 design px": {
   "pass": true,
-  "note": "{\"cerceveAlt\":681,\"barUst\":683,\"pay\":41.6,\"hucreCss\":38.5}"
+  "note": "{\"cerceveAlt\":681,\"barUst\":683,\"pay\":54,\"hucreCss\":50}"
  },
  "boyut: 390x844: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"port\",\"hucre\":38,\"kutu\":[1,352,388,329],\"free\":[0,0,390,683]}"
+  "note": "{\"layout\":\"port\",\"hucre\":50,\"kutu\":[1,213,388,468],\"free\":[0,0,390,683]}"
  },
  "boyut: 400x225: the window size took effect": {
   "pass": true,
   "note": "[400,225]"
  },
- "boyut: 400x225: the frame ends above the bar; board + frame <= 88 % of the height; cell 65.7 design px": {
+ "boyut: 400x225: the frame ends above the bar; board + frame <= 88 % of the height; cell 59.5 design px": {
   "pass": true,
-  "note": "{\"cerceveAlt\":176,\"barUst\":177,\"pay\":78,\"hucreCss\":20.5}"
+  "note": "{\"cerceveAlt\":176,\"barUst\":177,\"pay\":75.4,\"hucreCss\":18.6}"
  },
  "boyut: 400x225: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":21,\"kutu\":[135,0,207,176],\"free\":[0,0,400,180]}"
+  "note": "{\"layout\":\"land\",\"hucre\":19,\"kutu\":[141,0,199,176],\"free\":[0,0,400,180]}"
  },
  "boyut: 1920x1080: the window size took effect": {
   "pass": true,
   "note": "[1920,1080]"
  },
- "boyut: 1920x1080: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.5 design px": {
+ "boyut: 1920x1080: the frame ends above the bar; board + frame <= 88 % of the height; cell 63.8 design px": {
   "pass": true,
-  "note": "{\"cerceveAlt\":904,\"barUst\":905,\"pay\":83.7,\"hucreCss\":105.7}"
+  "note": "{\"cerceveAlt\":904,\"barUst\":905,\"pay\":80.8,\"hucreCss\":95.7}"
  },
  "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":106,\"kutu\":[623,0,1066,904],\"free\":[0,0,1920,905]}"
+  "note": "{\"layout\":\"land\",\"hucre\":96,\"kutu\":[655,0,1022,904],\"free\":[0,0,1920,905]}"
  },
  "boyut: 1280x720: the window size took effect": {
   "pass": true,
   "note": "[1280,720]"
  },
- "boyut: 1280x720: the frame ends above the bar; board + frame <= 88 % of the height; cell 70.4 design px": {
+ "boyut: 1280x720: the frame ends above the bar; board + frame <= 88 % of the height; cell 63.8 design px": {
   "pass": true,
-  "note": "{\"cerceveAlt\":602,\"barUst\":603,\"pay\":83.6,\"hucreCss\":70.4}"
+  "note": "{\"cerceveAlt\":602,\"barUst\":603,\"pay\":80.8,\"hucreCss\":63.8}"
  },
  "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
   "pass": true,
-  "note": "{\"layout\":\"land\",\"hucre\":70,\"kutu\":[415,0,710,602],\"free\":[0,0,1280,603]}"
+  "note": "{\"layout\":\"land\",\"hucre\":64,\"kutu\":[437,0,681,602],\"free\":[0,0,1280,603]}"
  },
  "boyut: a spin still plays after the resizes": {
   "pass": true,
@@ -461,7 +473,7 @@
  },
  "strike: Obsidian Strike: the disk is lit to ×10 before the reels stop": {
   "pass": true,
-  "note": "{\"seviye\":3,\"metin\":\"×10\",\"isi\":0,\"halka\":[0.13,-0.1083,0.0867,-0.065,0.0433],\"yanan\":2}"
+  "note": "{\"seviye\":3,\"metin\":\"×10\",\"isi\":0,\"halka\":[0.1575,-0.1312,0.105,-0.0787,0.0525],\"yanan\":3}"
  },
  "strike: Obsidian Strike: played in mode \"strike\", reel 1 all WILD on the board, the round pays the book": {
   "pass": true,
@@ -483,13 +495,17 @@
   "pass": true,
   "note": "[1,12441,null]"
  },
+ "serpent: Feathered Serpent: its own intro scene ran once and is gone": {
+  "pass": true,
+  "note": "[1,null]"
+ },
  "serpent: no page error": {
   "pass": true,
   "note": "0 errors"
  },
  "gece: Night of the Jaguar: the flat pyramid (7 rows on every reel, blocks sunk)": {
   "pass": true,
-  "note": "{\"duz\":true,\"blok\":4}"
+  "note": "{\"duz\":true,\"blok\":0}"
  },
  "gece: Night of the Jaguar: the board has 7 rows on every reel": {
   "pass": true,
@@ -502,6 +518,10 @@
  "gece: after the Night: the stepped pyramid again": {
   "pass": true,
   "note": "[false,\"piramit\",{\"duz\":false,\"blok\":0}]"
+ },
+ "gece: Night of the Jaguar: its own intro scene ran once and is gone": {
+  "pass": true,
+  "note": "[1,null]"
  },
  "gece: no page error": {
   "pass": true,
@@ -525,7 +545,7 @@
  },
  "mystery: Mystery → Fifth Sun: the round ends with the book's total": {
   "pass": true,
-  "note": "1354"
+  "note": "1328"
  },
  "mystery: Mystery can give the hidden bonus: Night of the Jaguar plays from the Mystery": {
   "pass": true,
@@ -533,7 +553,7 @@
  },
  "mystery: Mystery → Night: 5 BONUS on the opening spin, the round ends with the book's total, no Mystery card": {
   "pass": true,
-  "note": "[5,136840,false]"
+  "note": "[5,138600,false]"
  },
  "mystery: no page error": {
   "pass": true,
@@ -549,11 +569,11 @@
  },
  "temizlik: after six rounds (a bonus, wins): no effect handle left beyond the idle scene own, particles bounded (ambient embers only), awake actors bounded": {
   "pass": true,
-  "note": "{\"parcacik\":6,\"etkin\":6,\"etkin0\":6,\"uyanik\":23}"
+  "note": "{\"parcacik\":6,\"etkin\":6,\"etkin0\":6,\"uyanik\":37}"
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":557,\"ort\":20.38,\"fps\":49.1,\"p95\":25.3,\"enKotu\":97.4}"
+  "note": "{\"kare\":570,\"ort\":18.75,\"fps\":53.3,\"p95\":25.4,\"enKotu\":120.8}"
  },
  "temizlik: no page error": {
   "pass": true,

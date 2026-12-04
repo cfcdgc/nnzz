@@ -64,3 +64,103 @@ makul. (3) Arka plan çizgili duvar kâğıdının ayrıntısını azalt, tahtad
 - karar: ajan (Mystery sayımı) — açılış spininde her zar makarası durunca zarın üstüne "#n" yazılır (n = o ana kadar düşen zar); 2 zar ekranda olunca kalan makaralar kitaptaki `anticipation` ile yavaşlar; kart/rulet yok, `hooks.mystery` çağrılmaz.
 - karar: ajan (klip denetimi) — C/K/R kazanç kliplerine belirgin hazırlık (önce çök, sonra büyük eylem), S kazancı "zarlar havada döner" olarak yeniden yazıldı (P ile benzerlik 0,906 → eşik altı), R kazancı yatay sıkışma (C ile ayrışsın). `klip-denetim` ihlal 0.
 - karar: ajan (maskot hareketi, koordinatör notu "yalnız yüz değişiyordu") — boşta: gövde nefesi `govde sy 0,05`, baş `y -9` gecikmeli; boşta klibinde bütün figür yavaş salınır (`$root x ±16, y +22, rot ±1,2°`, 4,2 sn). Tepkiler artık bütün gövdeyle: react_big önce yükselir, sonra tahtaya doğru eğilip çöker ve oturur (yukarı zıplama yatayda vizörü pencerenin üstünden kesiyordu, bu yüzden aşağı); react_small tahtaya doğru eğilir; bonus iki aşağı sekme. Yanal kayma kit sınırı (%5) yüzünden eğilme küçük, hareketin çoğu dikey. Düz kazanan hatta (as çarpanı yok) hat kolu kazanan hattın son hücresine uzanıp dokunur ve geri çekilir (`isaret`). Ölçüm (`node tools/kanit02.js`, tasarım px, gövde noktası): boşta gövde 16×10, baş 21×16 (±8/±5, ±10/±8); react_big gövde 62, baş 79 dikey; kazanç turunda hat kolu 5 kez, en uzun 895 px; maskot bölgesinde kareler arası değişen piksel %19–34. `klip-denetim` ihlal 0.
+
+## Gece düzeltmesi (2 Aralık 2026 gecesi, `DUZELTME-2aralik-gece.md`, v0.2.0)
+- karar: ajan (kit) — `kit-kur.js buns --tam --ikinci yok` ile ui-core 0.3.1 + buns 3.2.2; kit kopyasına elle yazılmadı.
+- karar: ajan (bonus girişleri) — her bonusun kendi tam ekran sahnesi (`sahne-oyun.js` §5, `GIRIS` tablosu): boyanmış sahne levhası
+  (`assets/art/giris/<tür>.webp`), boyanmış ad (`ad_<tür>.webp`), boyanmış rakam atlası (`rakam.webp/json`) + FREE SPINS; krupiye ikinci bir
+  kukla olarak rolünde. Riverboat Night (2,6 sn): ay, vapur, ateş böcekleri, korna; kart kolu kartı ada fırlatır. All Eight Arms (2,45 sn):
+  spot ışığı, sekiz kol yıldız gibi açılır, uçlarda kart, ad çarpar + şok halkası. Stacked Deck (2,7 sn): lamba, kol kuleye vurur, kart
+  fıskiyesi, sarsıntı, altın ad kuleden yükselir. Süre fonksiyonu saf (`poz(g,t)`), `ctx.hizli` son kareye, `ctx.atla` sona atlar,
+  son kare tutulur; `bonusGirisBitti` 0,4 sn itme + solma, sonra perde 0,55 sn açılır. Krupiye ve sayaç kitin barının üstündeki
+  serbest alana göre yerleşir (bar sahnenin üstünde kalır, kit davranışı). Sosyal modda yasak kelime yok, ayrı ad gerekmedi.
+- karar: ajan (kazanç hatları) — `sondur()`: spin bitince 0,45 sn hepsi birlikte, sonra (hat >1 ve hat başına ≥0,2 sn kalıyorsa) tek tur
+  hat hat (≤0,4 sn/hat, diğerleri karartılı), sonra karartma kalkar, iz/etiketler 0,35 sn'de söner, `kazancTemizle`. Toplam ~2 sn;
+  turbo/hızlı/otomatikte ×0,55. Bonus spinlerinde ve retrigger'da da aynı. Yeni spin, tetikleme ve bonus çıkışı süren söndürmeyi iptal eder.
+- karar: ajan (hat kolu kökü) — hat kolu artık sabit noktadan değil krupiyenin sol kol kökünden (`M.nokta('kokL')`) çıkar; kol her an gövdeye bağlı.
+- karar: ajan (Mystery karartma) — `karartRenk 0xa6a6ae` (çarpımsal ≈ %35 kararma), sütun başına beklenti ekini 0,7 sn (turbo 0,35).
+- Harcama: giriş sanatı 7 çağrı 0,1675 $ → toplam 0,9930 $ / 1,85. ElevenLabs yeni harcama 0 (mevcut sesler: count_tick, bonus sesleri).
+- karar: ajan (görsel denetim, kendi kontrolüm) — fiş kolu indirildi ve ucu başın yanında yukarı bakar (react_big'de fiş ekranın üstünden taşıyordu);
+  kart kolu 20 px sola (sad'de kartlar sağ kenara taşıyordu); All Eight Arms girişinde kollar başlangıçta gövdenin altında 8 bacak gibi durur
+  (ilk karede kolsuz gövde vardı). Telefonda (390×844) giriş sahnelerinde kol uçları kit barının arkasına iner, gövde barın üstünde kalır:
+  sahne barın altında devam ettiği için bırakıldı (denetçiye açık nokta).
+- karar: ajan (Mystery, şef notu) — matematik ajanının "ilk iki makarada ≥2 BONUS" değişikliğinden sonra sahne kodu değişmedi (beklenti kitaptan
+  gelir); kanıt ve tam checks yeniden alındı.
+
+## Bağımsız görsel denetim turu (2 Aralık 2026 gece, `orkestra/kanit03/BG30/denetim/DENETIM.md`, 12 kırmızı)
+- karar: ajan (8 kol, iki boyutta aynı figür) — boşta kollar 8: 3 ön kol (ray/tahta), kart eli, perde bağına sarılan kol, 3 bacak
+  (yatayda güverteye basar, dikeyde üst rayın arkasına iner). Kart eli artık kolun kendi ucu: kol geri dönmeden incelir, son parçanın
+  yönüne bakar, manşet ağzı kol ucu genişliğinde (`w1×1,08`), yön sola dönünce kartlar yine üstte kalır. Fiş kolu (başın arkasındaki damalı
+  yama) kaldırıldı, yerine perde bağına kıvrılan kol. Dikeyde dar ekran yüzünden kart eli solda (yatayda sağda); parçalar aynı.
+- karar: ajan (girişler) — her sahnede krupiye zemine basar (`zemin` plaka oranı, `girisBacak`), kalkan kollar eteğin altından önce aşağı
+  çıkıp sonra yön değiştirir (`girisUzan`), kol uçları başlığın/sayacın altında kalır (`yaziAlti`), dikeyde ekran içinde kesilir.
+  All Eight Arms: 6 yelpaze kolu ayrı açılarla (4 kart eli, 2 kıvrım) + 2 bacak = 8. Stacked Deck: masada 3 bacak, vuran kol eteğin
+  altından çıkar, fiş eli ekran içinde; başlık sola, krupiye sağa.
+- karar: ajan (kazanç hattı) — söndürme 1,7 sn'de biter (kural ~2 sn); kırpım ve kanıt aracına +2 sn karesi ve parlaklık ölçümü eklendi.
+- karar: ajan (küçükler) — Mystery sayı rozeti BONUS şeridinden hücrenin sağ üst köşesine; dikey lomboz yuvarlak maskeli; dikey perde ve
+  avize ekranın üstünden iner; dikeyde tahta bara yaklaştırıldı (boş bant yukarı, duvara); logo küçüldü (lombozun üstüne daha az biner,
+  tam ayrılmadı: duvar resminde lombozun üstünde yer yok). Kit rozeti ("MYSTERY DECK ON" yarı saydam) `orkestra/istekler-kit.md`'ye yazıldı.
+- Kırpım aracı: LISTE yalnız var olan dosyaları yazar, duvar ışığı kırpımı kaldırıldı (kenarı olmayan yumuşak ışık; tam karede).
+- Harcama: bu turda görsel üretim yok (0,9930 $ / 1,85), ElevenLabs 0.
+- karar: ajan (şef DENETIM-DONGUSU, kökten) — giriş sahnelerinde her kol ve ucundaki el, ekranın sol/sağ/üst kenarının içinde kalır:
+  `ekranIci()` kolu kökü yönünde orantılı kısaltır (şekil aynı, elin kutusu dahil); tek kural, bütün sahneler. Ölçüm her oyun karesinde,
+  iki boyutta (`tools/kirpim.js` → LISTE "Bonus intros", `tools/prova.js`). Öncesi 390×844: arms sol 92 / sağ 91 px, stacked sol 137 px taşma.
+- karar: ajan (para tutarlılığı) — oyunun kendi çarpan tutarı (`carpanSay`) sayarken bar WIN/TOTAL her karede aynı değeri alır
+  (`hooks.win` sayı her değiştikçe); kit ui-core 0.3.2'nin kart–bar kuralının oyundaki karşılığı.
+
+## Görsel denetim 2. tur (2 Aralık 2026 gece, `orkestra/kanit03/BG30/denetim2/DENETIM.md`, 9 kırmızı) + kit 0.3.3 toplam sahnesi
+- karar: şef (yol) — River ve Stacked krupiyesi için kol sayıp parça eklemek bırakıldı: figür tek parça boyandı (8 uzuv, hepsi gövdeden,
+  puro ağızda; `art/gen/istem/krupiye_*.txt`, `art/krupiye-kes.py`), sonra kesim düşünüldü. Stacked'de etek kenarından kesip üst gövdeyi
+  eğdirmek denendi: köşelerde bacak kökleri ve düz deri yaması göründü; bu yüzden hiçbir uzuv ayrı oynamaz, figür ayaklarından uzar/basılır
+  (vuruşta yumruk kulenin tepesine iner; yer ve ölçek bu temastan hesaplanır, dar ekranda krupiye masada geriye çekilir). All Eight Arms
+  kuklası kaldı (8 kolu geçti). Stacked ilk üretim 7 uzuvlu çıktı, atıldı (`raw/krupiye_stacked_v1-7kol.png`).
+- karar: ajan (K1 Mystery/hat kolu) — tahtaya uzanan kol artık 9./10. uzuv değil: krupiyenin 3 ön kolundan biri (havuz); uzanırken o boşta
+  kol çizilmez, hat kolu aynı kökten aynı katmanda çıkar; aynı anda en çok 3 kol, kalan aslar sırayla (sırada bekleyen %30 hızlı). checks:
+  her karede çizilen uzuv ≤ 8.
+- karar: ajan (K2/K8 kol çizimi, kök) — kol tek çokgen yerine her parça ayrı dışbükey parça (segment yamuğu + eklem kaması): keskin bükümde
+  çokgen kendini kesip üçgenleyici dev üçgen dolduruyordu (telefonda turuncu "yelken", bacak dirseğinde koyu üçgen). Dikeyde hat kolu üst
+  rayın üstünden sağ raya iner (yatay koordinatlı nokta kalmadı).
+- karar: ajan (K3) — karartma rengi 0xbbbbc2 (~%27), Mystery mor ışığı güç 0,07 / vinyet 0,16: birlikte ~%30. Kırpım aracı hücre başına
+  ölçer (aynı kare, tahta tonları ve mor ışık kapalı = 1,000), spin sonu ve +2 sn kareleri dahil.
+  Kök neden (3 Ara): Mystery spininde makaralar durunca sleeve + hat kazancı gelir, ardından bonus; `sondur()` hiç çağrılmadığından
+  kaybeden hücreler kol süpürmesi, sayım ve perdeye kadar (~6 sn+) kararık kalıyordu. Şimdi bonus geliyorsa hat kazancı parlak tahtada
+  çizilir (`win`), zarlar kutlanırken kalan karartma ve mor ışık kalkar (`fsTrigger`). Ölçüm: spin sırasında kitin beklenti karartması
+  ort. %21–27 (en koyu hücre %32); +2 sn'de karartma tonu 0. Ölçüm referansı yalnız karartma ailesi tonları kaldırır (gri-mavi).
+- karar: ajan (K4) — Mystery sayı damgası tamamen kendi hücresinin içinde (r 0,17 hücre, tepe hücre içinde ~4 px; ray üst sırayı örtüyordu).
+- karar: ajan (K5) — "O" ağız açılınca puro ağız köşesine kayar (`react_big`, `bonus` klipleri, puro x −48 / y +5 ağızla aynı anahtarlarda).
+- karar: ajan (K9) — dikeyde avize gösterilmez (perde örtüyor, logo/lomboz yüzünden boş duvar yok).
+- karar: ajan (0.3.3 toplam sahnesi) — `oyun.sayimSahnesi`: o bonusun giriş sahnesi son karesinde tutulur (plaka, krupiye yanda, boyalı
+  TOTAL WIN, `ad_toplam`), tutar satırı `ctx.yer` (yatay 0,44, dikey 0,27), arkasında yumuşak koyu bant; sınırda başlık yok (kit MAX WIN
+  yazar), krupiyenin arkasında altın ışınlar; girişte ve sayım bitince krupiye uzar. Kitin kart kutlaması (banknot yağmuru) bonus
+  toplamında çalışmaz.
+
+## Görsel denetim 3. tur (3 Aralık 2026, `orkestra/kanit03/BG30/denetim3/DENETIM.md`, 2 yeni kırmızı)
+- karar: ebeveyn (Y1) — sıra: aslar dağıtılır → kollar tahtadan çekilir → hat kazancı. `win` içinde süpürme (WILD hattı) ve
+  işaret (düz hat) artık hatlar ve tutar etiketi çizilmeden önce biter; aynı spinde aslar kolla dağıtıldıysa ikinci süpürme yok.
+- karar: ebeveyn (Y2) — Stacked krupiyesinin ayakları masanın keçesine ölçülerek oturur: `art/masa-olc.py` plakadaki keçenin arka
+  kenarını elipsle ölçer (en büyük hata 0,006), figürün ayak aralığını da ölçer (`krupiye.json` stacked.masa / ayak). Yerleştirme
+  geriye giderken bir adım daha ayağı keçeden çıkaracaksa durur; telefonda pencereye yine sığmazsa önce plaka kayar (genişse ortalanır),
+  sonra keçe üzerinde en çok genişliğinin onda biri kadar yana adım, son çare en çok %3 küçülme. Kırpım tablosunda "feet" sütunu var.
+- S5 ("$2.4 1"): kaynak kitin buns rakam atlası (eşit hücre, ince '1'); oyunda düzeltilmedi, `orkestra/istekler-kit.md`'ye yazıldı.
+
+## Görsel denetim 4. tur (3 Aralık 2026, `orkestra/kanit03/BG30/denetim4/DENETIM.md`, 1 kırmızı)
+- karar: ajan (K1) — telefonda WILD kartının "×N" rozeti: rozetin yazısı hücre boyutundan ölçülür (`rozetYaz`, 36 × ölçek × hücre/200
+  css px); 12 px'in altına düşüyorsa kartta ikinci, büyütülmüş rozet (`W.json` rozetK/sayiK, sağ üst köşeye çapalı, kartın içinde)
+  gösterilir ve yazı en az 12 px olur. Masaüstünde eski rozet (23,6 px). Havuza dönen kartta rozet ayarları sıfırlanır.
+- karar: ajan (S14) — telefonda Stacked girişinde FREE SPINS sayacı krupiyenin kafasına biniyorsa sayaç kafanın soluna alınır
+  (figürün ölçülen sol üst omuz noktası `solUst`, `art/masa-olc.py` → `krupiye.json`), gerekirse en çok %40 küçülür. Kırpım tablosunda
+  "count above the head" sütunu.
+- karar: ajan (S15) — Mystery spininde dönüşümden sonraki hat kazancı: bonus geleceği için `sondur()` çağrılmıyordu, izler ve tutar
+  etiketi sayım boyunca perdeye kadar kalıyordu. Artık kazanç başlarken turu olmayan bir sönme başlar (`sondur(.., { tur: false,
+  bekle: 0.9 })`): hatlar ~0,9 sn görünür, ~1,2 sn'de tahta temiz. Çarpan sayımı efekt katmanında sürer.
+- S16 ("$4 1.28"): kit tarafında, dokunulmadı; büyük kazancın sayım bittikten sonraki karesi çekildi (`buyuk-kazanc-sayim-sonu`).
+
+## Görsel denetim 5. tur (3 Aralık 2026, `orkestra/kanit03/BG30/denetim5/DENETIM.md`, 1 kırmızı)
+- karar: ajan (K2) — kök: motor doğru (hattın çarpanı hat üstündeki asların çarpımı: ×2 · ×2 = ×4). Çarpan sayımı (`carpanSay`) hattın
+  çarpımını ("×4") ilk asın kartından tutara uçuruyordu; telefonda +2 sn karesine bu uçuş denk geliyor, "×2" rozetli kartın üstünde
+  "×4" görünüyordu. Telefondaki büyük rozet ve kalan etiket suçlu değildi. Artık hattın her ası kendi rozetindeki çarpanı ("×2")
+  tutara uçurur (arka arkaya 0,06 sn); kartta yalnız kendi çarpanı görünür, toplam tutarın sayımında belli olur.
+- karar: ajan (S17) — telefondaki büyük rozetin sağ üst köşesi kartın görünen köşesine çekildi (`W.json` rozetK x 79 → 62, y −171 → −163;
+  1:1 ölçümde ~4 px dışarı taşıyordu). Masaüstü rozeti (kartın köşesine biner) değişmedi.
+- karar: ajan (S19) — tutar etiketi ve sayım hattın orta hücresinde, ama WILD kartı olan hücrede değil: hattın aslı olmayan, ortaya en
+  yakın hücresi (`etiketHucre`; hat her zaman ödeyen sembolle başlar).

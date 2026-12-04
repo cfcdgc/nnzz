@@ -8,6 +8,10 @@
   html, body { margin: 0; height: 100%; background: #1a1024; overflow: hidden; }
   #wrap { position: fixed; inset: 0; overflow: hidden; }          /* the shell (bar, menus, cards) is built in here */
   #sahne { position: absolute; inset: 0; }                         /* the one PixiJS canvas, under the shell */
+  /* audit 2 Dec night (red 6): the kit's TAP TO CONTINUE over the game's own intro scene reads on any plate: a dark pill with a
+     gold rim, larger; the scene keeps its statues above this band (sahne-oyun.js girisKur: bant) */
+  .ui [data-ui="bonusintro"].is-sahne [data-ui="bonusintro-hint"], .ui [data-ui="bonustotal"].is-sahne [data-ui="bonustotal-hint"] { font-size: calc(var(--ui-fs-small) * 1.3) !important; padding: .45em 1.4em !important;
+    border-radius: 999px; background: rgba(22, 12, 32, .88) !important; box-shadow: 0 0 0 2px #e9c46a, 0 6px 18px rgba(0, 0, 0, .55) !important; color: #fff3d6 !important; }
 </style>
 </head>
 <body>

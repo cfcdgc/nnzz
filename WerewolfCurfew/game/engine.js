@@ -22,8 +22,9 @@
                 (after 200 such spins the difference would be added, written in the rules; it never happens in the books).
    One Bad Night (bought, 100x): ONE spin, no BONUS, exactly 3 claws (x3 or x5), the moon is full x25, the letters are
      rarer (T.weight.night); the spin always holds a winning line (spins without one are not dealt: no purchase pays 0).
-   Mystery Moon (bought, 300x): one spin whose BONUS count gives the result: 0-2 (nothing, the natural base-game
-     odds, never forced to 2) / 3 Curfew Bell / 4 Full Moon / 5 Unhinged, with the published shares T.mystery.
+   Mystery Moon (bought, 300x): one spin whose BONUS count gives the result: 2 (nothing) / 3 Curfew Bell / 4 Full Moon /
+     5 Unhinged, with the published shares T.mystery. Reels 1 and 2 always show a BONUS (2 on the first two reels in every
+     result, the empty one included); the result is decided by the BONUS that land on reels 3-6 (none for the empty one).
    Max win 10,000x: the round ends there. Every round is a natural round.
 
    Layered ids ("katmanli kimlikler"): id = layer * KATMAN_BOYU + n. katmanlar(mode) gives every layer its EXACT natural
@@ -204,7 +205,7 @@
   const boardIds = (b, R) => { const out = []; for (let c = 0; c < COLS; c++) { const col = []; for (let r = 0; r < R; r++) col.push(ID[b[c * R + r]]); out.push(col); } return out; };
 
   // ---------------- one spin ----------------
-  // S: { phase, clawKey, nBonus, sure, before, gameType, reset }
+  // S: { phase, clawKey, nBonus, firstTwo (Mystery: BONUS on reels 1 and 2), sure, before, gameType, reset }
   // ctx: { rng, rows, moon (phase index), top, sticky: [{ c, r, mult }] | null }
   function playSpin(ctx, ev, S) {
     const rng = ctx.rng, R = ctx.rows, N = COLS * R, b = ctx.b, cv = ctx.cv, P = pool(S.phase), CT = clawTab(S.clawKey);
@@ -214,7 +215,9 @@
       bonus = []; claws = [];
       if (ctx.sticky) for (const k of ctx.sticky) { const i = k.c * R + k.r; b[i] = WILD; cv[i] = k.mult; }
       const open = []; for (let c = 0; c < COLS; c++) { let f = false; for (let r = 0; r < R; r++) if (b[c * R + r] === EMPTY) f = true; if (f) open.push(c); }
-      for (const c of pickCols(rng, S.nBonus || 0, open)) {
+      // Mystery Moon: reels 1 and 2 always hold a BONUS; the rest of the count goes to reels 3-6
+      const bcols = S.firstTwo ? [0, 1].concat(pickCols(rng, S.nBonus - 2, open.filter(c => c > 1))) : pickCols(rng, S.nBonus || 0, open);
+      for (const c of bcols) {
         // a BONUS never lands under a claw that stays
         const free = []; for (let r = 0; r < R; r++) if (b[c * R + r] === EMPTY) free.push(r);
         const r = free[Math.floor(rng() * free.length)]; b[c * R + r] = BONUS; bonus.push([c, r]);
@@ -315,10 +318,10 @@
     } else {
       let nBonus, kind;
       if (isSpin(mode)) { nBonus = drawBonus(rng, mode, L.lo, L.hi); kind = L.kind; }
-      else if (mode === 'mystery') { kind = L.kind; nBonus = kind ? BONUS_OF[kind] : drawBonus(rng, 'base', 0, 2); if (ev) ev.push({ type: 'mystery', kind: L.ad, index: T.mystery.kinds.indexOf(L.ad), shares: T.mystery.p.slice() }); }
+      else if (mode === 'mystery') { kind = L.kind; nBonus = kind ? BONUS_OF[kind] : 2; if (ev) ev.push({ type: 'mystery', kind: L.ad, index: T.mystery.kinds.indexOf(L.ad), shares: T.mystery.p.slice() }); }
       else { kind = mode; nBonus = BONUS_OF[kind]; }
       ctx.moon = 0; ctx.top = 5;
-      const r = playSpin(ctx, ev, { phase: 'base', clawKey: 'base', nBonus, before: 0, gameType: 'basegame' });
+      const r = playSpin(ctx, ev, { phase: 'base', clawKey: 'base', nBonus, firstTwo: mode === 'mystery', before: 0, gameType: 'basegame' });
       total.v = r.win; if (ctx.stat) ctx.stat.baseWin = r.win;
       if (r.capped) capNow();
       else if (kind) playFree(ctx, ev, kind, r.bonusCells, total);

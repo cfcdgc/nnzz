@@ -40,7 +40,8 @@ son olaydır** ve `win === payoutMultiplier`.
 - **Big Squeak (tek spin):** `squeak` → `reveal` (BONUS yok; açılışta **en az bir küme garanti**) → (`win` → `tumble`)… → `spinEnd` → `finalWin`.
   Her alım öder.
 - **Rat Race / Sewer Court alımı:** açılış `reveal` tam 3 / 4 BONUS'la (taban gibi öder) → `spinEnd` → `fsTrigger` → bonus.
-- **Mystery Grate:** `mystery` → satın alma spini `reveal` (3, 4 ya da 5 BONUS; kart yok) → `spinEnd` → `fsTrigger` (`kind` = BONUS sayısı) → bonus.
+- **Mystery Grate:** `mystery` → satın alma spini `reveal` (3, 4 ya da 5 BONUS; kart yok; **1. ve 2. sütunda hep birer BONUS**,
+  `bonusCols[0]` = `bonusCols[1]` = 1, kalanlar 3.–7. sütunlarda; sahip kuralı 2 Ara 2026) → `spinEnd` → `fsTrigger` (`kind` = BONUS sayısı) → bonus.
 - **Bedava spin:** `fsSpin` → `reveal` → (`win` → `tumble`)… → `spinEnd` → `retrigger`? . Bonus sonunda (`floor`?) → `fsEnd`.
 
 ## Bonuslar (kural farkı)

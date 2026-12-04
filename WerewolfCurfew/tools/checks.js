@@ -158,11 +158,15 @@ const GRUPLAR = {
     const kd = spawnSync(process.execPath, [path.join(KITS, 'sahne', 'kanit', 'klip-denetim.js')].concat(defs, [path.join(GAME, 'assets', 'maskot.json')]), { encoding: 'utf8' });
     ok('clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)', kd.status === 0, (kd.stdout || '').split('\n').filter(l => /VIOLATIONS|^\s+- .*(win|land):/.test(l)).slice(0, 4).join(' | ') || 'PASS');
     t('every engine symbol has a definition', E.SYMBOLS.filter(s => !defs.some(f => path.basename(f) === s + '.json')), []);
-    // the mascot fix (2 Dec): splinters in front of the neck/ruff, the torso behind the door frame (z 3.5), the hole rim in front of the arm, the head on the torso
+    // the mascot repaint (2 Dec night, owner: "three arms, glued-on pieces"): ONE figure painted whole, cut into body + two arms +
+    // hands; the torso behind the door frame (z 3.5), head and ruff on the torso, each arm on the torso, each hand on its arm;
+    // exactly two arms, no splinters, no hole rim, no third (fore)arm, no shoulder scrap
     const mk = JSON.parse(fs.readFileSync(path.join(GAME, 'assets', 'maskot.json'), 'utf8')), z = n => (mk.parts.find(q => q.name === n) || {}).z;
-    const par = n => (mk.parts.find(q => q.name === n) || {}).parent;
-    t('werewolf assembly: torso behind the frame, head and ruff on the torso, splinters in front of the ruff, rim in front of the forearm',
-      [z('torso') < 3.5, par('head'), par('mane'), ['splA', 'splB', 'splC'].every(n => z(n) > z('mane') && z(n) > z('head')), z('rim') > z('forearm') && z('rim') > z('hand')], [true, 'torso', 'torso', true, true]);
+    const par = n => (mk.parts.find(q => q.name === n) || {}).parent, adlar0 = mk.parts.map(q => q.name);
+    t('werewolf assembly: torso behind the frame, head/ruff/arms on the torso, hands on their arms, two arms, nothing loose',
+      [z('torso') < 3.5, par('head'), par('mane'), par('armR'), par('armL'), par('handR'), par('handR_open'), par('handL'), adlar0.filter(n => /^arm/.test(n)).length,
+        adlar0.filter(n => /spl|rim|forearm|shoulder|^hand$|hand_open/.test(n))],
+      [true, 'torso', 'torso', 'torso', 'torso', 'armR', 'armR', 'armL', 2, []]);
     const man = ['ui/ses/manifest.json', 'assets/ses/manifest.json'].map(f => JSON.parse(fs.readFileSync(path.join(GAME, f), 'utf8')));
     const W = {}; new Function('window', fs.readFileSync(path.join(GAME, 'sahne-oyun.js'), 'utf8'))(Object.assign(W, { Sahne: {}, location: { search: '' } }));
     const adlar = [...new Set(Object.values(W.SahneOyun.OLAY_SES).flat())];
@@ -270,7 +274,7 @@ const GRUPLAR = {
     const son = MONEY.format(MONEY.payout(bet, kb.payoutMultiplier), 'USD', { win: true });
     // the bar's WIN counts to every cluster's running total: each of those ends exact (allowed in between)
     const izinli = kb.events.filter(e => e.type === 'moonWin').map(e => MONEY.format(MONEY.payout(bet, e.paid), 'USD', { win: true }));
-    yeni({ force: { base: ID.sayim }, defaultBetLevel: bet }); await ac({ hizli: null });
+    yeni({ force: { base: ID.sayim }, defaultBetLevel: bet }); await ac({ hizli: null, sahneHiz: 1 });
     await izle(['bigwin-amount', 'bar-win-value']);
     await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
     ok('sub-cent big win: the big-win card opens', await kadar(`${K}.durum().bekleyen === 'bigwin' && !document.querySelector('[data-ui="bigwin"]').classList.contains('is-counting')`, 60000), await durum().then(d => d.bekleyen));
@@ -488,12 +492,37 @@ const GRUPLAR = {
       for (let i = 0; i < 3 && fs.statSync(fa).size < 40000; i++) { await p.eval(`(() => { window.__ciz.call(Sahne.app); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`); await p.shot(fa); }
       await p.eval(`(() => { const s = document.createElement('style'); s.id = '__kartYok'; s.textContent = ${JSON.stringify(KART_GIZLE)}; document.head.appendChild(s); return new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r))); })()`);
       await p.shot(fb);
+      // headless capture glitch (3 Dec, full run): both pictures came back byte for byte the same (an old compositor frame, the
+      // card's dim not in it). With the card hidden the picture can never be identical: take the pair again (at most 3 times)
+      const ayni = () => fs.readFileSync(fa).equals(fs.readFileSync(fb)), iki = 'new Promise(r => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(r, 120))))';
+      for (let i = 0; i < 3 && ayni(); i++) {
+        await p.eval(`(() => { document.getElementById('__kartYok').remove(); window.__ciz.call(Sahne.app); return ${iki}; })()`); await p.shot(fa);
+        await p.eval(`(() => { const s = document.createElement('style'); s.id = '__kartYok'; s.textContent = ${JSON.stringify(KART_GIZLE)}; document.head.appendChild(s); return ${iki}; })()`); await p.shot(fb);
+      }
       await p.eval(`document.getElementById('__kartYok').remove(); document.getElementById('__fxYok').remove(); Sahne.app.render = window.__ciz; 1`);
       await p.eval(KART_OLC);
       return JSON.parse(await p.eval(`window.__kartOlc(${JSON.stringify(fs.readFileSync(fa).toString('base64'))}, ${JSON.stringify(fs.readFileSync(fb).toString('base64'))}, '${kart}').then(r => JSON.stringify(r))`));
     };
     const dene = async (w, h, kart, r) => {
       if (!r) return ok(`${w}x${h} ${kart}: the card opened`, false);
+      // 0.3.1: the bonus intro is the game's own full-screen scene (kit card, star and dim hidden by the kit); the bar stays
+      // readable on top of the scene, so the dim rule of the card does not apply: the card must be in scene mode instead
+      if (kart === 'bonusintro') {
+        const sahneMod = await p.eval(`(() => { const m = document.querySelector('[data-ui="bonusintro"]'); return !!m && m.classList.contains('is-sahne') && !!SahneOyun.girisDurum(); })()`);
+        ok(`${w}x${h} bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)`, sahneMod);
+        return ok(`${w}x${h} ${kart}: nothing outside the card is brighter with the card than without it`, r.tum.onde <= 0.002, { onde: r.tum.onde, n: r.tum.n });
+      }
+      // 0.3.3: the bonus total is the game's own scene too (the kit writes only the amount); no dim, no card box: the amount is readable
+      // text (>= 9 px), it sits inside the line the scene kept clear for it, the title and the werewolf are off it
+      if (kart === 'bonustotal') {
+        const d = JSON.parse(await p.eval(`(() => { const m = document.querySelector('[data-ui="bonustotal"]'), a = m && m.querySelector('[data-ui="bonustotal-amount"]'), T = SahneOyun.toplamDurum(), Y = Sahne.yerlesim;
+          const q = a && document.createRange(); if (q) q.selectNodeContents(a); const r = q && q.getBoundingClientRect(), fs = a ? parseFloat(getComputedStyle(a).fontSize) : 0;   // the text's own box (the element spans the panel)
+          const tasma = r && T && Y ? Math.max(0, (T.bant.x0 * Y.k + Y.x) - r.left, r.right - (T.bant.x1 * Y.k + Y.x), (T.bant.y0 * Y.k + Y.y) - r.top - 2, r.bottom - (T.bant.y1 * Y.k + Y.y) - 2) : 99;
+          return JSON.stringify({ sahne: !!m && m.classList.contains('is-sahne') && !!T, fs, tasma: Math.round(tasma), kutu: !!(m && m.querySelector('[data-ui="bonustotal-go"]') && m.querySelector('[data-ui="bonustotal-go"]').offsetWidth) }); })()`));
+        ok(`${w}x${h} bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)`, d.sahne && !d.kutu, d);
+        ok(`${w}x${h} bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it`, d.fs >= 9 && d.tasma <= 2, d);
+        return ok(`${w}x${h} ${kart}: nothing outside the card is brighter with the card than without it`, r.tum.onde <= 0.002, { onde: r.tum.onde, n: r.tum.n });
+      }
       ok(`${w}x${h} ${kart}: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)`, r.alt.n > 200 && r.alt.oran <= r.ust.oran + 0.12 && r.alt.acik <= 0.03, { alt: r.alt, ust: r.ust, zoneB: r.zoneB });
       ok(`${w}x${h} ${kart}: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)`, r.tum.onde <= 0.002, { onde: r.tum.onde, n: r.tum.n, ornek: r.tum.ornek });
     };
@@ -649,7 +678,11 @@ const GRUPLAR = {
     yeni({ force: { base: ID.kazanc } }); await ac();
     for (const [w, h] of [[390, 844], [400, 225], [1920, 1080], [1280, 720]]) {
       // a size that did not take fails here (it used to be measured at the previous size and pass: BG6, 26 Nov)
-      const tuttu = (await p.size(w, h, false)) !== false && await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(350);
+      // the headless browser sometimes drops a size command (lesson: send it again until innerWidth/innerHeight answer, at most 3
+      // times); the check below still requires the size to be the real one
+      let tuttu = false;
+      for (let i = 0; i < 3 && !tuttu; i++) tuttu = (await p.size(w, h, false)) !== false && await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000);
+      await sleep(350);
       ok(w + 'x' + h + ': the window size took effect', tuttu && await p.eval(`innerWidth === ${w} && innerHeight === ${h}`), await J('[innerWidth, innerHeight]'));
       const o = await oyun(), k = (await sahne()).oyun.kutu, f = o.bolge.free, y = await J('Sahne.yerlesim');
       ok(w + 'x' + h + ': the composition follows the free area; nothing scrolls', k.x >= f.x - 1 && k.y >= f.y - 1 && k.x + k.w <= f.x + f.w + 1 && k.y + k.h <= f.y + f.h + 1 && await p.eval('document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight'), { layout: y.layout, hucre: Math.round(k.hucre), kutu: [k.x, k.y, k.w, k.h].map(Math.round), free: [f.x, f.y, f.w, f.h].map(Math.round) });

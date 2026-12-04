@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T02:52:54.705Z",
+  "checkedAt": "2026-12-02T12:18:01.924Z",
   "fullVerification": true,
-  "engineSha256": "97a8ea66c00bcb8fcff2babad7757a67e84249dc54dad5b3510f233787b4d9d9",
+  "engineSha256": "e38026d92fbfbf4971f60045eed9ca4dda3be1e0d5dbfa636af1ab4712debe34",
   "targetRtp": 96.69,
   "modes": {
     "base": {
@@ -247,58 +247,58 @@
     },
     "mystery": {
       "passed": true,
-      "books": 87755,
-      "engineSamples": 13208,
+      "books": 87741,
+      "engineSamples": 13210,
       "tailSearchSamples": 2400,
       "honesty": null,
       "baseStd": null,
       "mysteryTop": {
         "belowPricePct": 0,
-        "minX": 258,
-        "p10X": 331.6
+        "minX": 253,
+        "p10X": 332.2
       },
-      "rtp": 96.689862,
-      "hitPct": 99.953882504,
+      "rtp": 96.689915,
+      "hitPct": 99.947877009,
       "minWin": 0,
       "maxWin": 5000,
-      "maxWinRounds": 2119,
-      "maxWinOneIn": 653,
-      "pAtLeast5000x": 0.001531210514,
+      "maxWinRounds": 2106,
+      "maxWinOneIn": 655,
+      "pAtLeast5000x": 0.001525829008,
       "bonuses": {
         "river": {
-          "meanX": 29.7077,
+          "meanX": 30.1968,
           "oneIn": 1.99
         },
         "arms": {
-          "meanX": 141.2259,
+          "meanX": 141.0023,
           "oneIn": 2.85
         },
         "stacked": {
-          "meanX": 694.8812,
+          "meanX": 694.4911,
           "oneIn": 6.66
         }
       },
       "strata": [
         {
           "key": "river",
-          "pct": 50.000002004,
+          "pct": 50.000001885,
           "expectedPct": 50
         },
         {
           "key": "arms",
-          "pct": 35.000001915,
+          "pct": 35.00000044,
           "expectedPct": 35
         },
         {
           "key": "stacked",
-          "pct": 14.999996079,
+          "pct": 14.999997673,
           "expectedPct": 15
         }
       ],
       "examples": {
         "river": 1,
-        "loss": 877,
-        "maxWin": 33121,
+        "loss": 2011,
+        "maxWin": 5428,
         "arms": 10000000,
         "stacked": 20000000
       },

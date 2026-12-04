@@ -1,0 +1,16 @@
+{
+ "books_base.jsonl.zst": "88c23fe0ed62607be0980dddb073a1ee304ad37638506c96287572670bb4de04",
+ "books_masterwish.jsonl.zst": "348b5753f997e6b5cc1958ff318a34fe0d68f97158d7d03ba029049f73caa2c4",
+ "books_mysterylamp.jsonl.zst": "8af0734a06e5af39486e61a725186dd6b561ad9ff85c7ee6d9db3fc561412b1c",
+ "books_onewish.jsonl.zst": "39c53faca33ab943baa3adb4e9fafe796324018aaf589a4ee2829961784c607c",
+ "books_rubthelamp.jsonl.zst": "bf1952ff927cd6751462fbe42f850b9b3b6d3341bcc5f2bcb13fe03834edef73",
+ "books_threewishes.jsonl.zst": "8f961c0fb0ca8bcda1fa9ff0a5f41e0823990b205c45485ce398ea090b9e9a1b",
+ "index.json": "2d17a109f0087638b2da443be0ff9cc50734d230d0b33a732a32c5543c85d5bb",
+ "lookUpTable_base_0.csv": "8deda851c3fd971f34ce957a44b4c09fcc661e24d12cc031a728624aafc19de6",
+ "lookUpTable_masterwish_0.csv": "acd3f08cb528cd17f020d7401b21d9206201e3c1e4f527d734233b96f702e3e4",
+ "lookUpTable_mysterylamp_0.csv": "0a417b9f65afe55b2cd22b315b77262ed57c6bfbeeb3ec8e97f0cca961db995d",
+ "lookUpTable_onewish_0.csv": "25d07421834c9e8f03fb34126176bc91384fcdf6fbe1fd635a75db151ee7ab5c",
+ "lookUpTable_rubthelamp_0.csv": "32555aa379a8c355102352925f2b509bb449e184d918de0d9d28683a44563929",
+ "lookUpTable_threewishes_0.csv": "69617f61f99ea3ea6fa8864b32a93764cad4d90e13334a72674ea018e63289c5",
+ "engine.js": "472f5c1b857854f113a84c51bfc5d7c8cda3ce6b647b366a329fea581960843c"
+}

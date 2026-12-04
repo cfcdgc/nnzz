@@ -273,6 +273,9 @@ const GRUPLAR = {
     const so = (await sahne()).oyun, ek = m.events.filter(e => e.type === 'tumble').reduce((n, e) => n + e.add, 0), adim2 = m.events.filter(e => e.type === 'win').length;
     t('multiplier spin: one rat joins per tumble (' + ek + '), one stamp per winning step (' + adim2 + '), the King drags each cluster', [so.sayac.fare - s0.fare, so.sayac.damga - s0.damga, so.sayac.pence - s0.pence >= 1], [ek, adim2, true]);
     t('base game: after the spin the knot came loose, the King is alone again (x1)', [so.sayac.dagilma - s0.dagilma, so.dugum.fare, so.dugum.kunye], [1, 1, 'x1']);
+    // owner 2 Dec night ("after the spin it stays on like lines"): outlines, labels and the dimming go out by themselves (<= ~2 s)
+    ok('after the spin: the cluster marks, labels and the dimming go out by themselves', await kadar('(() => { const d = SahneOyun.tahta.durum(); return d.iz === 0 && d.karartilan === 0 && d.etiket === 0 && d.kazanan === 0; })()', 3000), await J('SahneOyun.tahta.durum()'));
+    ok('the fade ran to its end (sondur -> sonen)', await kadar('(SahneOyun.sayac.sonen || 0) >= 1', 3000), await J('[SahneOyun.sayac.sondur, SahneOyun.sayac.sonen]'));
     hataYok();
     // sub-cent payout in full: bet 0.10, a multiplier ending in 5 hundredths
     const kb = kitap('base', ID.kurus);
@@ -345,15 +348,21 @@ const GRUPLAR = {
     await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
     ok('bonus trigger: the shell\'s bonus card opens and waits for the player', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 30000), await durum().then(d => d.bekleyen));
     t('bonus card: name and spins from the game', [await metin('bonusintro-name'), await metin('bonusintro-spins-value')], [{ race: 'Rat Race', court: 'Sewer Court', king: 'King of the Drains' }[tr.kind], String(tr.spins)]);
+    // ui-core 0.3.1: the game's own intro scene for this bonus kind is on, the kit's card stepped aside (only its tap layer and hint)
+    t('bonus intro: the scene of the game for this bonus kind, not the kit card', await J(`[document.querySelector('[data-ui="bonusintro"]').classList.contains('is-sahne'), !!SahneOyun.sahneGiris && SahneOyun.sahneGiris.kind, SahneOyun.giris && SahneOyun.giris.ad, getComputedStyle(document.querySelector('[data-ui="bonusintro-panel"]')).visibility !== 'visible' || getComputedStyle(document.querySelector('[data-ui="bonusintro-panel"]')).opacity === '0']`), [true, tr.kind, 'ad_' + tr.kind, true]);
     const once = await sahne();
-    t('the manhole lid rolled the screen into the bonus palette before the card', [once.oyun.bonus, once.oyun.palet], [true, tr.kind]);
+    t('the bonus palette waits under the scene (the lid rolls it in on the way out)', [once.oyun.bonus, once.oyun.palet], [false, 'base']);
     await p.eval('window.__tut = false');
+    ok('bonus runs in its own palette (stage flag set after the lid)', await kadar(`SahneOyun.durum.bonus === true && SahneOyun.durum.palet === '${tr.kind}'`, 15000), await J('[SahneOyun.durum.bonus, SahneOyun.durum.palet]'));
     ok('bar is in bonus mode during the free spins', await kadar(`document.querySelector('[data-ui="root"]').classList.contains('is-bonus')`, 5000));
     await bosta();
     const o = await oyun(), d = await durum(), s = await sahne();
     t('hooks: bonusStart, one fsSpin per free spin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
-    t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
-    t('two transitions (in and out); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis + 1, s.oyun.bonus, s.oyun.palet, d.bonus], [2, false, 'base', null]);
+    t('bonus total shows the round total (= the bar after it = the book; the bonus alone is ' + son.win + ')', [o.son.bonusEnd.win, o.son.bonusEnd.total, o.son.bonusEnd.skipped, o.son.final.win], [b.payoutMultiplier, b.payoutMultiplier, false, b.payoutMultiplier]);
+    // checks run in the shell's fast path (hizli=1): the scene ends at once and the lid in is skipped by design (also for reduced
+    // motion); the lid in at real speed is in tools/kanit03.js (giris_<kind>.cikisMs). Here: the lid out, back in the base look.
+    t('one transition here (the lid out; the fast path skips the lid in); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, s.oyun.palet, d.bonus], [1, false, 'base', null]);
+    t('bonus intro scene removed once the bonus started', await J('SahneOyun.sahneGiris === null'), true);
     t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
     hataYok();
     const u = kitap('base', ID.uzun); mock.ayar({ force: { base: ID.uzun } }); await p.eval('window.__oyun.kanca.length = 0'); await spin();
@@ -371,7 +380,7 @@ const GRUPLAR = {
     const t0 = Date.now(), r = await p.eval(`${K}.gec()`); await kadar(`${K}.durum().bekleyen === 'bonustotal'`, 8000); const ms = Date.now() - t0;
     const o = await oyun();
     ok('skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)', r === true && o.skip === 1 && ms < 4000 && o.kanca.filter(k => k === 'fsSpin').length < b.events.filter(e => e.type === 'fsSpin').length, { r, ms, fsSpin: o.kanca.filter(k => k === 'fsSpin').length });
-    t('skip: the total card shows the FULL bonus win', [o.son.bonusEnd.skipped, o.son.bonusEnd.win, await metin('bonustotal-amount')], [true, son.win, '$' + para(son.win * S / 100, true)]);
+    t('skip: the total shows the FULL round total (bonus + the trigger spin)', [o.son.bonusEnd.skipped, o.son.bonusEnd.win, await metin('bonustotal-amount')], [true, b.payoutMultiplier, '$' + para(b.payoutMultiplier * S / 100, true)]);
     t('skip: the board shows the bonus\'s last board', await p.eval('SahneOyun.tahta.tahta()'), sonTahta(b));
     await p.eval('window.__tut = false'); await bosta();
     t('skip: the payout is not reduced', (await durum()).balance, 999 * S + b.payoutMultiplier * S / 100);
@@ -661,10 +670,23 @@ const GRUPLAR = {
       yeni({ force: { base: ID.bonus } }); await ac(); await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(300);
       await p.eval('window.__tut = true'); p.eval(`${K}.spin()`);
       ok(boy + ': bonus intro card open', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 30000)); await sleep(500);
-      kartYargi('bonus intro', boy, await kartOlc('bonusintro', w === 1280 ? path.join(QA, 'kart', 'bonusintro-' + boy + '.png') : null));
+      // ui-core 0.3.1: the intro is the game's own full-screen scene (the kit card is only its tap layer): the tap layer covers the
+      // bar strip, the bar paints under it, the scene is on the stage
+      { await sleep(2500); const r = await kartOlc('bonusintro', w === 1280 ? path.join(QA, 'kart', 'bonusintro-' + boy + '.png') : null), k = r.katman || {};
+        ok('bonus intro ' + boy + ': the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)', !r.yok && !k.barUstte && k.delikSayi === 0 && await J(`document.querySelector('[data-ui="bonusintro"]').classList.contains('is-sahne') && !!SahneOyun.sahneGiris`), { bar: k.barUstte, delik: k.delik }); }
       await p.eval(`${K}.eylem('continue', { of: 'bonusintro' })`);
       ok(boy + ': bonus total card open', await kadar(`${K}.durum().bekleyen === 'bonustotal' && ${K}.ui.isOpen('bonustotal')`, 60000)); await sleep(700);
-      kartYargi('bonus total', boy, await kartOlc('bonustotal', w === 1280 ? path.join(QA, 'kart', 'bonustotal-' + boy + '.png') : null));
+      // ui-core 0.3.3: the total is the game's own scene (oyun.sayimSahnesi): the bonus's plate and King, the kit's amount as text on
+      // the line the scene gives (ctx.yer); no card box, no dim; the tap layer covers the bar strip; while it counts the bar shows no amount
+      { await kadar(`document.querySelector('[data-ui="bonustotal"]').classList.contains('is-sahne') && !document.querySelector('[data-ui="bonustotal"]').classList.contains('is-giris')`, 8000);
+        const sayarken = await J(`(() => { const g = e => { if (!e) return ''; let x = e; while (x) { const c = getComputedStyle(x); if (c.display === 'none' || c.visibility === 'hidden' || +c.opacity === 0) return ''; x = x.parentElement; } return e.textContent.trim(); };
+          return { win: g(document.querySelector('[data-ui="bar-win-value"]')), total: g(document.querySelector('[data-ui="bar-total-value"]')), sayiyor: !document.querySelector('[data-ui="bonustotal"]').classList.contains('is-hazir') }; })()`);
+        const r = await kartOlc('bonustotal', w === 1280 ? path.join(QA, 'kart', 'bonustotal-' + boy + '.png') : null), k = r.katman || {};
+        const sahne = await J(`(() => { const a = document.querySelector('[data-ui="bonustotal-amount"]'), b = a.getBoundingClientRect(), g = SahneOyun.sahneGiris;
+          return { sahne: !!(g && g.toplam), kind: g && g.kind, yer: SahneOyun.toplam && SahneOyun.toplam.yer, hedef: SahneOyun.toplam && SahneOyun.toplam.hedef, px: parseFloat(getComputedStyle(a).fontSize), ortaY: (b.top + b.bottom) / 2 / innerHeight }; })()`);
+        ok('bonus total ' + boy + ': the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)', !r.yok && sahne.sahne, { bar: k.barUstte, delik: (k.delik || []).length, sahne });
+        ok('bonus total ' + boy + ': the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px', sahne.yer >= 0.15 && sahne.yer <= 0.9 && Math.abs(sahne.ortaY - sahne.hedef) < 0.03 && sahne.px >= 9, sahne);
+        ok('bonus total ' + boy + ': while the count runs the bar shows no second amount (WIN and TOTAL empty)', !sayarken.sayiyor || (!sayarken.win && !sayarken.total), sayarken); }
       await p.eval('window.__tut = false'); await bosta();
       // a big win (real speed: the stage's celebration runs behind the card)
       yeni({ force: { base: ID.buyuk } }); await ac({ hizli: 0 }); await p.size(w, h, false); await kadar(`innerWidth === ${w} && innerHeight === ${h}`, 4000); await sleep(300);

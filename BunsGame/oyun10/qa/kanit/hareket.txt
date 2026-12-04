@@ -1,6 +1,6 @@
 hareket: 40 frames, 3.9 s, 10.0 shots/s
-  pixels that changed at least once in the whole run: 26.3%
-  blocks (40px) that never moved in the whole run: 37.3%
-  still blocks per 1 s window: best 40.3%  median 41.8%  worst 43.2%
-  pixels changing per 1 s window: median 20.1%
-  outside the control bar (11% of the screen): still blocks in the worst 1 s window 38.4%
+  pixels that changed at least once in the whole run: 26.0%
+  blocks (40px) that never moved in the whole run: 36.8%
+  still blocks per 1 s window: best 39.8%  median 41.2%  worst 42.4%
+  pixels changing per 1 s window: median 19.9%
+  outside the control bar (11% of the screen): still blocks in the worst 1 s window 37.5%

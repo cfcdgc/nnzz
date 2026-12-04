@@ -2,7 +2,7 @@
 
 Durum (2 Aralık 2026, birleştirme ajanı): **oyun uçtan uca çalışıyor, paket `release/v0.1.0/`.** Matematik `math/DURUM.md` (bitti), sanat
 `art/SANAT-DURUM.md` (bitti), sahne `game/sahne-oyun.js`, ses `ses/kaynak/istem.json` → `game/assets/ses/`. Ayrıntılı çalışma notu `NOTLAR.md`.
-Slug `medusa-statuary`, port P=8860 (`tools/ayar.json`), marka `aw`, kit ui-core 0.3.0 (`kit-kur.js aw --tam`).
+Slug `medusa-statuary`, port P=8860 (`tools/ayar.json`), marka `aw`, kit ui-core 0.3.4 (`kit-kur.js aw --tam --ikinci yok`; 2 Ara gecesi 0.3.0 → 0.3.1 → 0.3.2 → 0.3.3 → 0.3.4: oyunun kendi bonus giriş sahneleri, kart sayarken barda ikinci tutar yok, bonus toplamı oyunun kendi sahnesi).
 
 ## 0. Kararlar tablosu
 | Tarih | Kim | Karar | Gerekçe |

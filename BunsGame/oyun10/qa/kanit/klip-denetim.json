@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-02T04:20:38.354Z",
+ "tarih": "2026-12-03T05:23:41.620Z",
  "kurallar": {
   "yanKacis": 5,
   "kokDonme": 3,
@@ -3674,8 +3674,8 @@
       "sure": 1.8,
       "dongu": false,
       "auto": false,
-      "yanKacis": 4.026,
-      "agirlikKacis": 5.058,
+      "yanKacis": 4.54,
+      "agirlikKacis": 5.264,
       "kutuKacis": 3.763,
       "tasma": {
        "yan": 0,
@@ -3685,9 +3685,9 @@
       "kokDonme": 1.5,
       "govdeDonme": 5.356,
       "parcaDonme": 29.046,
-      "enerji": 4.111,
-      "icEnerji": 0.871,
-      "icPay": 0.212,
+      "enerji": 4.197,
+      "icEnerji": 0.956,
+      "icPay": 0.228,
       "hareketliParca": [
        "bas",
        "siper",
@@ -3704,12 +3704,12 @@
       "evre": {
        "beklenti": true,
        "beklentiT": 0.233,
-       "beklentiOran": 0.277,
+       "beklentiOran": 0.271,
        "eylem": true,
        "eylemT": 0.517,
-       "eylemBoy": 29.186,
+       "eylemBoy": 29.743,
        "oturma": true,
-       "oturmaLob": 3,
+       "oturmaLob": 4,
        "sonHiz": 0
       },
       "sonPoz": 0.112,
@@ -3792,20 +3792,20 @@
       "sure": 2,
       "dongu": false,
       "auto": false,
-      "yanKacis": 0.758,
-      "agirlikKacis": 1.049,
-      "kutuKacis": 0.471,
+      "yanKacis": 0.885,
+      "agirlikKacis": 1.227,
+      "kutuKacis": 0.902,
       "tasma": {
        "yan": 0,
        "ust": 4.721,
        "alt": 0
       },
       "kokDonme": 0,
-      "govdeDonme": 3.056,
-      "parcaDonme": 8.134,
-      "enerji": 2.403,
-      "icEnerji": 0.85,
-      "icPay": 0.353,
+      "govdeDonme": 2.835,
+      "parcaDonme": 7.771,
+      "enerji": 2.487,
+      "icEnerji": 0.935,
+      "icPay": 0.376,
       "hareketliParca": [
        "bas",
        "siper",
@@ -3814,10 +3814,10 @@
        "monokl",
        "puro"
       ],
-      "hizTepe": 6.026,
+      "hizTepe": 6.055,
       "hizTepeT": 0.8,
-      "atlama": 5,
-      "atlamaT": 0.8,
+      "atlama": 7.85,
+      "atlamaT": 0.317,
       "kisaTakas": 0,
       "evre": {
        "beklenti": false,
@@ -3825,12 +3825,12 @@
        "beklentiOran": 0.003,
        "eylem": true,
        "eylemT": 0.467,
-       "eylemBoy": 11.104,
+       "eylemBoy": 11.538,
        "oturma": true,
-       "oturmaLob": 5,
+       "oturmaLob": 7,
        "sonHiz": 0.001
       },
-      "sonPoz": 0.031,
+      "sonPoz": 0.032,
       "yalnizOlcek": false,
       "olaylar": [
        {

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-02T11:42:31.208Z",
+  "files": {
+    "books_ante.jsonl.zst": "cc6a8ff8fe6109a6533e44048ea28891ee0527af763a96c6775cb8345a58d3c9",
+    "books_base.jsonl.zst": "069ddba4bd39e865dc86c2bb25dc9b52bad0c63054ba37b3bdd3696c256b0eb5",
+    "books_fifth.jsonl.zst": "49c2cd7f58724ed6367812e1b7ecb38ab516c82d0ae07d7618ec2b57352eefbe",
+    "books_mystery.jsonl.zst": "73f2d619f10a1f00801fede62e3456a8d91a82647acc2c73e8185c70b4f9c4ac",
+    "books_serpent.jsonl.zst": "ef1d142cdca73b0a8454c0eb0151d53dcfa22cb62e12f1f893f18bb0ad30d69f",
+    "books_strike.jsonl.zst": "85cfe31359c9178acf0bac9902ad86456ef8b7bbb689a29fad681235e8994fdb",
+    "index.json": "cffbf878bddeccb84a32f9c2ed0a355a16b2a3c9d4d6fc50789cfb3c9fb6d9ff",
+    "lookUpTable_ante_0.csv": "e9af6a27ef7e08d5448b4f85e12b26ccaf15101982b05abc9b88763fd24573bd",
+    "lookUpTable_base_0.csv": "128d162640e3bbc8a33b2acc1ede9290eaa0f199aa3cacdc73f5bd0b25281634",
+    "lookUpTable_fifth_0.csv": "6f6f9a3205fbba43cb117940fd448e0e650795b63fe1bc2e04576574ac5747fa",
+    "lookUpTable_mystery_0.csv": "dd0afdce87180a4a0c8b63d5cafc7b805f8e777a66f1feec771de4407138e513",
+    "lookUpTable_serpent_0.csv": "1dc7cfb87aa6e3f57c7cebabac107db610fbfb5911fa9648a3594dc38f4de3e5",
+    "lookUpTable_strike_0.csv": "e9cfe22d16c7d75e83d734db5f350ea2423f0c606a4436a33964c9004f766112"
+  }
+}

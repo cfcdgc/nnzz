@@ -1,0 +1,56 @@
+{
+  "mode": "mystery",
+  "price": 300,
+  "books": 70106,
+  "withTwoOnReels12": 70106,
+  "bonusCount": {
+    "none": {
+      "2": 20000
+    },
+    "bell": {
+      "3": 15574
+    },
+    "full": {
+      "4": 18648
+    },
+    "unh": {
+      "5": 15884
+    }
+  },
+  "failures": [],
+  "shares": {
+    "none": {
+      "table": 0.249999999994,
+      "engine": 0.25
+    },
+    "bell": {
+      "table": 0.330000000002,
+      "engine": 0.33
+    },
+    "full": {
+      "table": 0.340000000002,
+      "engine": 0.34
+    },
+    "unh": {
+      "table": 0.08,
+      "engine": 0.08
+    }
+  },
+  "rtpPct": 96.22,
+  "sha": {
+    "books_ante.jsonl.zst": "same",
+    "books_base.jsonl.zst": "same",
+    "books_bell.jsonl.zst": "same",
+    "books_full.jsonl.zst": "same",
+    "books_mystery.jsonl.zst": "changed",
+    "books_night.jsonl.zst": "same",
+    "index.json": "same",
+    "lookUpTable_ante_0.csv": "same",
+    "lookUpTable_base_0.csv": "same",
+    "lookUpTable_bell_0.csv": "same",
+    "lookUpTable_full_0.csv": "same",
+    "lookUpTable_mystery_0.csv": "changed",
+    "lookUpTable_night_0.csv": "same",
+    "engine.js": "changed"
+  }
+}

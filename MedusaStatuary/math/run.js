@@ -17,8 +17,11 @@
    3. Tilt: inside every layer the weights are bent by exp(lambda * log(1 + pay / cost)) so the weighted RTP is exactly the
       target; one lambda per mode, layers keep their shares. lambda is kept small by tuning engine.js.
    Settings: math/ayar.json (target, band, plan per layer, limits).
-   Usage:  node math/run.js [--scale 0.1] [--modes base,garden] [--no-books]
+   Usage:  node math/run.js [--scale 0.1] [--modes base,garden] [--no-books] [--merge]
            a scaled or partial run never writes index.json / report.json / demo-pack.js (it writes math/report.partial.json).
+           --merge with --modes (full scale, with books): rebuilds only those modes and merges them into the existing
+           report.json, index.json and game/demo-pack.js (the other modes' figures and files are left as they are; the
+           checks are run again over every mode). Used for the Mystery-only rebuild of 2 Dec 2026.
    Needs Node 22.15+ (built-in zstd). A full build is a heavy job: run it through <root>/orkestra/sira.js.            */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { once } = require('events');
@@ -29,6 +32,7 @@ const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'ayar.json'), 'utf8
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
 const SCALE = +opt('--scale', 1), ONLY = opt('--modes', null), BOOKS = !args.includes('--no-books');
 const FULL = !ONLY && BOOKS && SCALE === 1;
+const MERGE = !!ONLY && BOOKS && SCALE === 1 && args.includes('--merge');
 const TARGET = AYAR.hedefRtp / 100, BAND = AYAR.bant, TOTAL_WEIGHT = 1e15;
 const modes = ONLY ? ONLY.split(',') : Object.keys(E.MODES);
 for (const m of modes) if (!E.MODES[m]) { console.error('run.js: unknown mode ' + m); process.exit(2); }
@@ -106,7 +110,14 @@ function quant(list, price) {
 }
 
 const report = { game: AYAR.oyun, studio: AYAR.studyo, builtAt: new Date().toISOString(), targetRtp: +(TARGET * 100).toFixed(4), rtpBand: BAND, wincap: E.WINCAP / 100, scale: SCALE, modes: {} };
-const index = { modes: [] }, pack = { modes: {} };
+let index = { modes: [] }; const pack = { modes: {} };
+if (MERGE) {      // start from the published build: the modes rebuilt now replace their own entries only
+  const old = JSON.parse(fs.readFileSync(path.join(__dirname, 'report.json'), 'utf8'));
+  Object.assign(report, { builtAt: old.builtAt, rebuiltAt: report.builtAt, rebuiltModes: modes }); report.modes = old.modes;
+  index = JSON.parse(fs.readFileSync(path.join(OUT, 'index.json'), 'utf8'));
+  const dp = fs.readFileSync(path.join(ROOT, 'game', 'demo-pack.js'), 'utf8'), j = dp.indexOf('window.OYUN_PAKET=');
+  Object.assign(pack.modes, JSON.parse(dp.slice(j + 18).replace(/;\s*$/, '')).modes);
+}
 const oneIn = (W, w) => (w > 0 ? +(W / w).toPrecision(6) : null);
 
 (async () => {
@@ -184,7 +195,8 @@ const oneIn = (W, w) => (w > 0 ? +(W / w).toPrecision(6) : null);
       const lines = new Array(ids.length); for (let i = 0; i < ids.length; i++) lines[i] = ids[i] + ',' + w[i] + ',' + pays[i];
       fs.writeFileSync(path.join(OUT, `lookUpTable_${mode}_0.csv`), lines.join('\n') + '\n');
     }
-    index.modes.push({ name: mode, cost, events: bookFile, weights: `lookUpTable_${mode}_0.csv` });
+    { const e = { name: mode, cost, events: bookFile, weights: `lookUpTable_${mode}_0.csv` }, at = index.modes.findIndex(x => x.name === mode);
+      if (at >= 0) index.modes[at] = e; else index.modes.push(e); }
     const rtp = Number(WP * 100000000n / (W * BigInt(cost) * 100n)) / 1000000;
     const M = report.modes[mode] = {
       cost, label: E.MODES[mode].label, rtp: +rtp.toFixed(4),
@@ -235,7 +247,7 @@ const oneIn = (W, w) => (w > 0 ? +(W / w).toPrecision(6) : null);
   };
   console.log('checks', report.checks);
   const failed = Object.entries(report.checks).filter(([, v]) => !v).map(([k]) => k);
-  if (FULL) {
+  if (FULL || MERGE) {
     fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2));
     fs.writeFileSync(path.join(__dirname, 'report.json'), JSON.stringify(report, null, 2));
     const kisa = Object.fromEntries(Object.entries(report.modes).map(([k, m]) => [k, { rtp: m.rtp, cost: m.cost, label: m.label, maxWin: m.maxWin, maxWinOneIn: m.maxWinOneIn, hitOneIn: m.hitOneIn,

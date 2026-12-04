@@ -425,13 +425,13 @@
       "cost": 300,
       "label": "Mystery Sun",
       "rtp": 96.22,
-      "hitRate": 0.8384,
-      "hitOneIn": 1.19,
+      "hitRate": 0.8349,
+      "hitOneIn": 1.2,
       "maxWin": 10000,
-      "maxWinOneIn": 1101,
-      "tilt": 0.00513,
-      "naturalRtp": 95.91,
-      "books": 120039,
+      "maxWinOneIn": 1116,
+      "tilt": 0.00508,
+      "naturalRtp": 95.913,
+      "books": 120038,
       "layers": [
         {
           "ad": "none",
@@ -440,37 +440,37 @@
           "searched": 30000,
           "probability": 0.25,
           "oneIn": 4,
-          "naturalMeanX": 0.5405,
+          "naturalMeanX": 0.3712,
           "maxWinRounds": 0,
           "maxWinProbInLayer": 0,
-          "tableShare": 0.25,
-          "tableMeanX": 0.5409
+          "tableShare": 0.2499999777,
+          "tableMeanX": 0.3713
         },
         {
           "ad": "fifth",
           "firstId": 10000001,
           "sims": 30000,
-          "searched": 905844,
+          "searched": 915850,
           "probability": 0.33,
           "oneIn": 3.03,
-          "naturalMeanX": 97.0332,
+          "naturalMeanX": 97.3221,
           "maxWinRounds": 25,
-          "maxWinProbInLayer": 0.0000275986,
-          "tableShare": 0.33,
-          "tableMeanX": 97.3539
+          "maxWinProbInLayer": 0.000027297,
+          "tableShare": 0.3300000096,
+          "tableMeanX": 97.6509
         },
         {
           "ad": "serpent",
           "firstId": 20000001,
           "sims": 30000,
-          "searched": 61138,
+          "searched": 62853,
           "probability": 0.34,
           "oneIn": 2.94,
-          "naturalMeanX": 287.6125,
+          "naturalMeanX": 288.301,
           "maxWinRounds": 25,
-          "maxWinProbInLayer": 0.000408911,
-          "tableShare": 0.3399999999,
-          "tableMeanX": 289.0301
+          "maxWinProbInLayer": 0.000397753,
+          "tableShare": 0.3400000109,
+          "tableMeanX": 289.7
         },
         {
           "ad": "night",
@@ -479,70 +479,68 @@
           "searched": 30000,
           "probability": 0.08,
           "oneIn": 12.5,
-          "naturalMeanX": 1972.3323,
-          "maxWinRounds": 285,
-          "maxWinProbInLayer": 0.0095,
-          "tableShare": 0.08000000016,
-          "tableMeanX": 1976.5971
+          "naturalMeanX": 1968.861,
+          "maxWinRounds": 282,
+          "maxWinProbInLayer": 0.0094,
+          "tableShare": 0.08000000181,
+          "tableMeanX": 1973.0544
         }
       ],
       "bonuses": {
         "fifth": {
           "oneIn": 3.03,
-          "meanWinX": 96.9816,
-          "meanSpins": 8.0295
+          "meanWinX": 97.3192,
+          "meanSpins": 8.0296
         },
         "serpent": {
           "oneIn": 2.94,
-          "meanWinX": 288.7279,
-          "meanSpins": 8.0266
+          "meanWinX": 289.4395,
+          "meanSpins": 8.0274
         },
         "night": {
           "oneIn": 12.5,
-          "meanWinX": 1976.3333,
-          "meanSpins": 12.0033
+          "meanWinX": 1972.8116,
+          "meanSpins": 12.0045
         }
       },
       "bigWins": {
-        "atLeast100xOneIn": 3,
+        "atLeast100xOneIn": 3.1,
         "multShareOfWin": 0.9962,
-        "shareWithDiskAtLeast250": 0.9084
+        "shareWithDiskAtLeast250": 0.9118
       },
-      "diskX500OneIn": 4.4,
+      "diskX500OneIn": 4.3,
       "winAtLeastOneIn": {
-        "x20": 1.8,
-        "x50": 2.3,
-        "x100": 3,
-        "x500": 7.5,
+        "x20": 1.9,
+        "x50": 2.4,
+        "x100": 3.1,
+        "x500": 7.4,
         "x1000": 12.6,
-        "x5000": 167.9
+        "x5000": 171.1
       },
       "risk": {
-        "stdDevBet": 803.564,
-        "stdDevPerCost": 2.679,
-        "pAtLeast5000x": 0.005954,
-        "pAtLeast10000x": 0.0009081,
+        "stdDevBet": 800.542,
+        "stdDevPerCost": 2.668,
+        "pAtLeast5000x": 0.005845,
+        "pAtLeast10000x": 0.0008962,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 6022.2,
-        "cvar1pctPerCost": 20.07
+        "cvar1pctBet": 5972.4,
+        "cvar1pctPerCost": 19.91
       },
-      "bookBytesRaw": 508774673,
-      "seconds": 64.1,
+      "bookBytesRaw": 508493169,
+      "seconds": 157.9,
       "outcomes": [
         {
           "kind": "none",
           "bonusSymbols": [
-            0,
-            1,
             2
           ],
           "pct": 25,
-          "meanX": 0.54,
+          "meanX": 0.37,
           "minX": 0,
           "p10X": 0,
           "medianX": 0,
-          "p90X": 0.6,
-          "belowPricePct": 99.99
+          "p90X": 0.42,
+          "belowPricePct": 100
         },
         {
           "kind": "fifth",
@@ -550,12 +548,12 @@
             3
           ],
           "pct": 33,
-          "meanX": 97.35,
+          "meanX": 97.65,
           "minX": 0,
-          "p10X": 1.84,
-          "medianX": 30.43,
-          "p90X": 239.34,
-          "belowPricePct": 92.6319
+          "p10X": 1.83,
+          "medianX": 29.74,
+          "p90X": 234.81,
+          "belowPricePct": 92.7192
         },
         {
           "kind": "serpent",
@@ -563,12 +561,12 @@
             4
           ],
           "pct": 34,
-          "meanX": 289.03,
+          "meanX": 289.7,
           "minX": 0,
-          "p10X": 6.32,
-          "medianX": 98.47,
-          "p90X": 682.97,
-          "belowPricePct": 76.0161
+          "p10X": 6.28,
+          "medianX": 97.29,
+          "p90X": 697.97,
+          "belowPricePct": 75.9391
         },
         {
           "kind": "night",
@@ -576,11 +574,11 @@
             5
           ],
           "pct": 8,
-          "meanX": 1976.6,
+          "meanX": 1973.05,
           "minX": 300,
           "p10X": 540,
-          "medianX": 1474.4,
-          "p90X": 3952.09,
+          "medianX": 1474.49,
+          "p90X": 3938.8,
           "belowPricePct": 0
         }
       ],
@@ -589,11 +587,11 @@
         "floorX": 300,
         "price": 300,
         "pct": 8,
-        "meanX": 1976.6,
+        "meanX": 1973.05,
         "minX": 300,
         "p10X": 540,
-        "medianX": 1474.4,
-        "p90X": 3952.09,
+        "medianX": 1474.49,
+        "p90X": 3938.8,
         "belowPricePct": 0
       }
     }
@@ -616,5 +614,14 @@
     "etlOver40x": true,
     "cvarPerCost": true,
     "maxCost": true
-  }
+  },
+  "rebuilt": [
+    {
+      "modes": [
+        "mystery"
+      ],
+      "at": "2026-12-02T11:55:55.266Z",
+      "why": "Mystery 2 columns (kurallar.md §6)"
+    }
+  ]
 }

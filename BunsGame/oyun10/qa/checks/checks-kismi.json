@@ -2,33 +2,15 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-02T03:49:07.095Z",
-  "sure": 292,
+  "tarih": "2026-12-03T01:07:59.897Z",
+  "sure": 66,
   "tam": false,
   "gruplar": [
-   "aceup",
-   "mystery",
-   "gizli",
-   "replay",
-   "social",
-   "buyuk",
-   "maks"
+   "mystery"
   ],
-  "sayi": 37,
-  "kalan": 3,
+  "sayi": 20,
+  "kalan": 0,
   "hiz": 6
- },
- "aceup: Ace Up: one play, 10 aces with badges on reels 2-3, all 25 lines win, balance = RGS": {
-  "pass": true,
-  "note": "[[\"aceup\"],10,true,25,948700000]"
- },
- "aceup: Ace Up stays on until switched off": {
-  "pass": true,
-  "note": "aceup"
- },
- "aceup: no page error": {
-  "pass": true,
-  "note": "0 errors"
  },
  "mystery: Mystery Deck switched on from the buy menu; nothing played yet": {
   "pass": true,
@@ -40,19 +22,23 @@
  },
  "mystery: Mystery river: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
   "pass": true,
-  "note": "{\"kanca\":0,\"bek\":[\"bonustotal\"]}"
+  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\"]}"
  },
  "mystery: Mystery river: dice on the board = the count shown on screen = the outcome = the bonus card": {
-  "pass": false,
-  "note": "{\"got\":[3,3,0,3,\"river\",\"river\"],\"expected\":[3,3,3,3,\"river\",\"river\"]}"
+  "pass": true,
+  "note": "[3,3,3,3,\"river\",\"river\"]"
  },
  "mystery: Mystery river: the reels after the second die on screen slow down (the book's anticipation)": {
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery river: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery river: the round pays the book, back to base": {
   "pass": true,
-  "note": "[1770,false,[\"mystery\"]]"
+  "note": "[5650,false,[\"mystery\"]]"
  },
  "mystery: Mystery arms: the bonus starts (4 dice)": {
   "pass": true,
@@ -60,19 +46,23 @@
  },
  "mystery: Mystery arms: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
   "pass": true,
-  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\"]}"
+  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
  },
  "mystery: Mystery arms: dice on the board = the count shown on screen = the outcome = the bonus card": {
-  "pass": false,
-  "note": "{\"got\":[4,4,0,4,\"arms\",\"arms\"],\"expected\":[4,4,4,4,\"arms\",\"arms\"]}"
+  "pass": true,
+  "note": "[4,4,4,4,\"arms\",\"arms\"]"
  },
  "mystery: Mystery arms: the reels after the second die on screen slow down (the book's anticipation)": {
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery arms: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery arms: the round pays the book, back to base": {
   "pass": true,
-  "note": "[18140,false,[\"mystery\"]]"
+  "note": "[14680,false,[\"mystery\"]]"
  },
  "mystery: Mystery stacked: the bonus starts (5 dice)": {
   "pass": true,
@@ -83,86 +73,22 @@
   "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
  },
  "mystery: Mystery stacked: dice on the board = the count shown on screen = the outcome = the bonus card": {
-  "pass": false,
-  "note": "{\"got\":[5,5,0,5,\"stacked\",\"stacked\"],\"expected\":[5,5,5,5,\"stacked\",\"stacked\"]}"
+  "pass": true,
+  "note": "[5,5,5,5,\"stacked\",\"stacked\"]"
  },
  "mystery: Mystery stacked: the reels after the second die on screen slow down (the book's anticipation)": {
   "pass": true,
   "note": "[2,3,4,5,6]"
  },
+ "mystery: Mystery stacked: at least 2 BONUS on reels 1-2 of the purchase spin; reels 3-7 all slow down": {
+  "pass": true,
+  "note": "[true,[2,3,4,5,6]]"
+ },
  "mystery: Mystery stacked: the round pays the book, back to base": {
   "pass": true,
-  "note": "[48200,false,[\"mystery\"]]"
+  "note": "[50800,false,[\"mystery\"]]"
  },
  "mystery: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "gizli: Stacked Deck: the hidden bonus plays in its own look": {
-  "pass": true,
-  "note": "{\"bonus\":false,\"tur\":\"stacked\",\"turbo\":0,\"hizli\":false,\"mesgul\":true,\"port\":false,\"s\":0.952432753164557,\"heyecan\":1,\"hatAcik\":0}"
- },
- "gizli: Stacked Deck: reels 2 and 3 open full of aces (10 badges at least); a new ace doubled its neighbours in this round": {
-  "pass": true,
-  "note": "14"
- },
- "gizli: Stacked Deck: bonus card kind, pays at least the floor, back to base, balance = RGS": {
-  "pass": true,
-  "note": "[\"stacked\",true,false,1307000000]"
- },
- "gizli: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "replay: replay: the card is up before anything plays; six rows": {
-  "pass": true,
-  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
- },
- "replay: replay: the recorded round is played on the stage, no wallet call": {
-  "pass": true,
-  "note": "[[100],0,0,[[\"T\",\"A\",\"A\",\"Q\",\"T\"],[\"T\",\"A\",\"T\",\"G\",\"K\"],[\"Q\",\"Q\",\"W\",\"G\",\"J\"],[\"G\",\"K\",\"J\",\"C\",\"J\"],[\"W\",\"R\",\"Q\",\"T\",\"A\"],[\"W\",\"G\",\"T\",\"J\",\"Q\"],[\"R\",\"Q\",\"T\",\"T\",\"A\"]]]"
- },
- "replay: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 45 rows and amounts, every picture loaded": {
-  "pass": true,
-  "note": "{\"normal\":[\"how:0/0/0\",\"pay:9/9/45\",\"feat:8/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:9/9/45\",\"feat:8/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
- },
- "social: social mode: the game's social names are used and the shell finds no restricted word in ANY game text (ui-core 0.2.6)": {
-  "pass": true,
-  "note": "[\"Marked Cards\",[]]"
- },
- "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
-  "pass": true,
-  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":501,\"sozluk\":183,\"oyun\":62},\"not\":[]}"
- },
- "social: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "buyuk: big win: the shell's card opens for a 22.5x round": {
-  "pass": true,
-  "note": ""
- },
- "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
-  "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"sleeve\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"fx\":0,\"kol\":161,\"as\":3,\"hatKolu\":5,\"gecen\":1}"
- },
- "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
-  "pass": true,
-  "note": "[false,1021500000,\"$22.50\"]"
- },
- "buyuk: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
-  "pass": true,
-  "note": "[true,true,500000,104855000000]"
- },
- "maks: no page error": {
   "pass": true,
   "note": "0 errors"
  }

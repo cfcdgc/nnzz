@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T02:58:11.056Z",
+  "checkedAt": "2026-12-02T11:51:43.405Z",
   "fullVerification": true,
-  "engineSha256": "da8e261bba4475cb4ccdcec6bdd48324b7965ec0c8dae68acca231ba3f712ea7",
+  "engineSha256": "5acdbab6ac637e80b9135e6cc00391fe331610f108e382f04a7ed33df2fc075d",
   "rtpBand": [
     96.15,
     96.3
@@ -200,45 +200,45 @@
     },
     "mystery": {
       "passed": true,
-      "books": 70079,
-      "noneBonus": {
-        "books": 20000,
-        "counts": [
-          14607,
-          4704,
-          689
-        ],
-        "sharePct": [
-          73.04,
-          23.52,
-          3.45
-        ],
-        "naturalPct": [
-          73.26,
-          23.44,
-          3.3
-        ]
+      "books": 70106,
+      "mysteryFirstTwo": {
+        "books": 70106,
+        "withTwoOnReels12": 70106,
+        "bonusCountByResult": {
+          "none": {
+            "2": 20000
+          },
+          "bell": {
+            "3": 15574
+          },
+          "full": {
+            "4": 18648
+          },
+          "unh": {
+            "5": 15884
+          }
+        }
       },
-      "engineSamples": 1771,
+      "engineSamples": 1723,
       "rtp": 96.22,
-      "hitPct": 84.64238,
-      "stdDevX": 752.705,
+      "hitPct": 82.048563,
+      "stdDevX": 753.803,
       "maxWin": 10000,
-      "maxWinOneIn": 1292,
+      "maxWinOneIn": 1334,
       "layers": [
         {
           "ad": "none",
-          "pct": 25,
+          "pct": 24.999999,
           "want": 25
         },
         {
           "ad": "bell",
-          "pct": 32.999999,
+          "pct": 33,
           "want": 33
         },
         {
           "ad": "full",
-          "pct": 33.999999,
+          "pct": 34,
           "want": 34
         },
         {
@@ -249,24 +249,24 @@
       ],
       "bonuses": {
         "bell": {
-          "meanWinX": 94.7112,
+          "meanWinX": 94.7361,
           "oneIn": 3.03
         },
         "full": {
-          "meanWinX": 295.7158,
+          "meanWinX": 296.4656,
           "oneIn": 2.94
         },
         "unh": {
-          "meanWinX": 1955.6486,
+          "meanWinX": 1954.1374,
           "oneIn": 12.49
         }
       },
       "examples": {
-        "win": 1,
-        "loss": 3,
+        "loss": 1,
+        "win": 6,
         "bell": 10000001,
-        "maxWin": 10360929,
         "full": 20000001,
+        "maxWin": 20000318,
         "unh": 30000001
       },
       "errors": []

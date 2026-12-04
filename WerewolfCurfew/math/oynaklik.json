@@ -34,11 +34,11 @@
     "mystery": {
       "cost": 300,
       "meanX": 288.66,
-      "stdDevX": 752.705,
-      "stdDevPerCost": 2.509
+      "stdDevX": 753.803,
+      "stdDevPerCost": 2.513
     }
   },
-  "checkedAt": "2026-12-02T02:58:11.056Z",
+  "checkedAt": "2026-12-02T11:51:43.405Z",
   "base": 16.101,
   "note": "AsteraWorks has no volatility target (reported only). BunsGame target: base std <= 7.5 (Studio Low seen up to 7.70)."
 }

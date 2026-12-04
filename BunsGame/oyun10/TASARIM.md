@@ -1,6 +1,6 @@
 # Octopus Underhand (BG30, BunsGame) — tasarım
 
-Durum (2 Aralık 2026): **birleştirildi** — kit kuruldu, sahne + ses + testler tamam, paket `release/v0.1.0/`. Ayrıntı §5, `NOTLAR.md`, `YUKLEME-TR.md`.
+Durum (2 Aralık 2026 gecesi): **v0.2.0** — düzeltme turu (kit 0.3.1, bonus giriş sahneleri, kazanç sönmesi, Mystery ilk iki makara kuralı), paket `release/v0.2.0/`. Ayrıntı §5–6, `NOTLAR.md`, `YUKLEME-TR.md`.
 (K2 dönemi notu: stil karesi önce, sonra matematik ve sahne.)
 Klasör `asteraworks/BunsGame/oyun10`, slug `octopus-underhand`, port aralığı 8850–8859, marka buns, sürüm 0.1.0.
 Klasör `studio-kit/kits/sablon-oyun`'dan kopyalandı (`publish/`, `release/`, `qa/` hariç); kit-kur yapılmadı (birleştirme ajanının işi).
@@ -54,4 +54,16 @@ Kararlar `SEF-NOTLARI.md` "Birleştirme" (karar: ajan); komutlar `NOTLAR.md`; ö
 - **Mystery Deck:** satın alma spininde makaralar tek tek durur, her zar durunca üstünde "#n"; 2 zar görününce kalan makaralar her hızda yavaşlar;
   düşen zar sayısı sonucu belirler (3/4/5); sonra kitin bonus kartı. Kart/rulet yok, `hooks.mystery` çağrılmaz.
 - **Ses:** ElevenLabs, 39 olay / 157 çekim + müzik döngüsü + bonus müziği + nehir ortamı (`ses/kaynak/`, defter `tools/ses-harcama.jsonl`).
+
+## 6. Düzeltme turu (2 Aralık 2026 gecesi, v0.2.0)
+Kararlar `SEF-NOTLARI.md` "Gece düzeltmesi"; komutlar `NOTLAR.md`.
+- **Bonus girişleri:** her bonusun kendi tam ekran sahnesi (kit kartı yok): Riverboat Night (ay, vapur, korna; kart kolu kartı ada fırlatır, 2,6 sn),
+  All Eight Arms (spot ışığı, 8 kol yelpaze gibi açılır, kart patlaması, 2,45 sn), Stacked Deck (lamba, kol kuleye vurur, kart fıskiyesi, altın ad
+  kuleden yükselir, 2,7 sn). Boyalı ad + boyalı rakamlarla FREE SPINS; son kare tutulur, dokununca 0,4 sn itme + perde açılır.
+- **Kazanç hatları:** spin bitince birlikte, en çok bir tur hat hat, ~2 sn içinde tamamen söner (turbo/otomatikte kısa); bonus spinlerinde de.
+- **Mystery Deck:** satın alma spininde ilk iki makarada en az 2 BONUS (matematik); kalan makaralar yavaşlar, karartma ≤ %35.
+- **Hat kolu** krupiyenin kol kökünden çıkar; kollar her pozda gövdeye bağlı (sayım `qa/kanit/anatomi.md`).
+- **Bağımsız görsel denetim turu (12 kırmızı):** krupiye iki boyutta aynı 8 kollu figür (3 ön kol, kolun ucu olan kart eli, perde bağına
+  sarılan kol, 3 bacak); başın arkasındaki fiş yığını kaldırıldı. Girişlerde krupiye zemine basar, kalkan kollar eteğin altından çıkar,
+  kol uçları başlığın altında ve ekran içinde kalır; All Eight Arms'ta 8 ayrı kol. Hat söndürme 1,7 sn. Ayrıntı `SEF-NOTLARI.md` son bölüm.
 

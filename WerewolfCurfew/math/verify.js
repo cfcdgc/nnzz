@@ -29,8 +29,8 @@ const BANT = build.rtpBand || AYAR.bant;
 const result = { checkedAt: new Date().toISOString(), fullVerification: !only, engineSha256: sha(path.join(ROOT, 'engine.js')), rtpBand: BANT, modes: {}, errors: [] };
 if (sha(path.join(ROOT, 'engine.js')) !== sha(path.join(ROOT, 'game/engine.js'))) result.errors.push('engine.js and game/engine.js differ');
 if (build.simsScale !== 1) result.errors.push('the build used --scale ' + build.simsScale + ': a reduced build is a pipeline test, not a release');
-// Mystery 'none': the opening spin shows 0-2 BONUS with the base game's natural odds (never forced to 2)
-const NONE_BONUS = [0, 0, 0];
+// Mystery: the opening spin always shows a BONUS on reels 1 and 2; the empty result has exactly those 2, the others 3/4/5
+const MYS = { books: 0, firstTwo: 0, counts: {} };
 const pct = (n, d) => Number(n * 100000000n / d) / 1000000;
 
 // ---------------- game-specific: the rules written again, without the engine's code ----------------
@@ -159,7 +159,11 @@ function replay(b, mode, layer, check) {
     total = r.win;
     const nb = r.bonus.length;
     if (E.isSpin(mode)) { kind = nb >= 5 ? 'unh' : nb === 4 ? 'full' : nb === 3 ? 'bell' : null; check(kind === layer.kind && nb >= layer.lo && nb <= layer.hi, 'round is in the wrong layer ' + id); }
-    else if (mode === 'mystery') { kind = layer.kind; check(kind ? nb === BONUS_OF[kind] : nb <= 2, 'Mystery BONUS count ' + id); if (!kind && nb <= 2) NONE_BONUS[nb]++; }
+    else if (mode === 'mystery') {
+      kind = layer.kind; check(nb === (kind ? BONUS_OF[kind] : 2), 'Mystery BONUS count ' + id);
+      const two = r.bonus.filter(x => x[0] < 2).length; check(two >= 2, 'Mystery opening spin without 2 BONUS on reels 1-2 ' + id);
+      MYS.books++; if (two >= 2) MYS.firstTwo++; const c = MYS.counts[layer.ad] || (MYS.counts[layer.ad] = {}); c[nb] = (c[nb] || 0) + 1;
+    }
     else { kind = mode; check(nb === BONUS_OF[kind], 'bought bonus BONUS count ' + id); }
     if (r.capped) { const w = want('wincap'); if (w && w.type === 'wincap') i++; capped = true; kind = null; }
     else if (kind) { const f = free(kind, total, r.bonus); if (!f) return {}; bonusWin = f.win; total += f.win; }
@@ -229,13 +233,12 @@ function replay(b, mode, layer, check) {
       const expected = build.modes[m.name].bonuses[kind];
       check(!!expected && Math.abs(expected.meanWinX - meanWinX) < 0.002, 'bonus report mismatch ' + kind);
     }
-    let noneBonus;
+    let mysteryFirstTwo;
     if (m.name === 'mystery') {
-      const tot = NONE_BONUS[0] + NONE_BONUS[1] + NONE_BONUS[2], bw = E.T.bonusN.base, bs = bw[0] + bw[1] + bw[2];
-      noneBonus = { books: tot, counts: NONE_BONUS.slice(), sharePct: NONE_BONUS.map(c => +(c / tot * 100).toFixed(2)), naturalPct: [0, 1, 2].map(k => +(bw[k] / bs * 100).toFixed(2)) };
-      for (let k = 0; k < 3; k++) { const p = bw[k] / bs, sd = Math.sqrt(p * (1 - p) / tot); check(tot > 1000 && Math.abs(NONE_BONUS[k] / tot - p) < 5 * sd, 'Mystery none BONUS counts are not the natural 0-2 distribution (' + k + ')'); }
+      mysteryFirstTwo = { books: MYS.books, withTwoOnReels12: MYS.firstTwo, bonusCountByResult: MYS.counts };
+      check(MYS.books === n && MYS.firstTwo === n, 'Mystery books without 2 BONUS on reels 1-2');
     }
-    result.modes[m.name] = { passed: !errors.length, books: n, noneBonus, engineSamples, rtp, hitPct: pct(hitW, W), stdDevX: +sd.toFixed(3), maxWin: E.WINCAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, examples, errors };
+    result.modes[m.name] = { passed: !errors.length, books: n, mysteryFirstTwo, engineSamples, rtp, hitPct: pct(hitW, W), stdDevX: +sd.toFixed(3), maxWin: E.WINCAP / 100, maxWinOneIn: capW ? Number(W / capW) : null, layers: layerShare, bonuses, examples, errors };
     console.log(m.name.padEnd(8) + ' books ' + n + '  rtp ' + rtp.toFixed(6) + '%  sd ' + sd.toFixed(3) + 'x  engine samples ' + engineSamples + '  ' + (errors.length ? 'FAIL ' + errors.join('; ') : 'ok'));
   }
   if (!only && index.modes.length !== Object.keys(E.MODES).length) result.errors.push('not all modes published');

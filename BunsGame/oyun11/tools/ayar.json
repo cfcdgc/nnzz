@@ -1,7 +1,7 @@
 {
   "ad": "Rat Knotwork",
   "slug": "rat-knotwork",
-  "surum": "0.1.0",
+  "surum": "0.2.3",
   "marka": "buns",
   "port": 8870,
   "pakete": ["assets/art/semboller", "assets/art/bonus"]

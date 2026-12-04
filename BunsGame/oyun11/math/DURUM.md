@@ -15,16 +15,17 @@ Motor `engine.js` = `game/engine.js` (SHA-256 `6a316edf9dc72c5f…`, bayt bayt a
 | `squeak` | Big Squeak (tek spin) | 100× | %96,69 | %100 | 220,4 (2,20) | 10.465'te bir | 9,6e-5 | 0,017 | %95,09 |
 | `race` | Rat Race (3 BONUS) | 100× | %96,69 | %99,45 | 144,5 (1,44) | 299.999'da bir | 3,3e-6 | −0,013 | %97,46 |
 | `court` | Sewer Court (4 BONUS) | 300× | %96,69 | %99,33 | 335,2 (1,12) | 18.182'de bir | 5,5e-5 | 0,008 | %96,32 |
-| `mystery` | Mystery Grate | 300× | %96,69 | %99,44 | 715,6 (2,39) | 143'te bir | %0,70 (sınır %1) | −0,007 | %96,86 |
+| `mystery` | Mystery Grate | 300× | %96,69 | %99,50 | 716,1 (2,39) | 145'te bir | %0,69 (sınır %1) | −0,007 | %96,88 |
 Maks. kazanç her modda yalnız doğal turla (tabanda King of the Drains'ten; Rat Race'te 3 milyon turluk kuyruk aramasında 10 doğal tur).
 Taban: Rat Race 1/1.401, Sewer Court 1/40.030, King 1/774.477 spin; Gutter Run'da Rat Race 1/99,7 (tabanın ~14 katı).
 
 ## Mystery Grate (boş yok, kart yok; payı = satın alma spininde düşen BONUS sayısı)
 | Sonuç | Pay (tabloda birebir) | Ortalama | En az | p10 | Ortanca | Fiyat (300×) altı |
 |---|---|---|---|---|---|---|
-| 3 BONUS → Rat Race | %68,4 | 97,5× | 0 | 11,3× | 53,6× | %94,1 |
-| 4 BONUS → Sewer Court | %26,8 | 290,8× | 0 | 16,8× | 178,4× | %65,8 |
-| 5 BONUS → King of the Drains (gizli) | %4,8 | 3.030× | **300×** | **1.369×** (≥ 450 hedef) | 2.904× | **%0** |
+| 3 BONUS → Rat Race | %68,4 | 97,0× | 0 | 11,3× | 53,6× | %94,1 |
+| 4 BONUS → Sewer Court | %26,8 | 290,1× | 0 | 16,5× | 178,3× | %66,0 |
+| 5 BONUS → King of the Drains (gizli) | %4,8 | 3.041,7× | **300×** | **1.382,8×** (≥ 450 hedef) | 2.910,3× | **%0** |
+2 Ara: Mystery spininde 1. ve 2. sütunda hep BONUS (sahip kuralı); tablo yalnız Mystery için yeniden üretildi (`math/MYSTERY-2SUTUN.md`).
 Gizli bonus doğal tetiklemede de aynı: tabanda en az 323,6×, p10 1.396×, fiyat altı %0. Taban kuralı ("the King never leaves with
 less than 300×", `floor` olayı) çok seyrek devreye giriyor (Mystery'de %0,008, Gutter Run'da %0,010; `bonuses.king.floorShare`).
 
@@ -58,3 +59,5 @@ Ayarlar `math/ayar.json` (tur sayıları, kuyruk araması `arama`, sınırlar). 
   %68,4 / %26,8 / %4,8 (`OYUN_PAKET.report.mystery`), King tabanı 300×, Big Squeak'in başlangıç düğümü ×30–×1000.
 - `TASARIM.md` §2 hâlâ K1 önerisini yazıyor (Rat Race 10 spin/düğüm 1'den, King 8×7 tahta): güncel kural `math/OLAYLAR.md` + `SEF-NOTLARI.md`.
 - Düğümde bonuslarda 8–30 fare olur; künye gerçek çarpanı yazar, kukla 4–8 fareyle sınırlı kalabilir.
+
+Mystery 2 sütun: bitti (2 Ara 2026; Mystery spininde 1.–2. sütunda hep BONUS, 3/4/5 korunuyor; RTP %96,69, King min 300× p10 1.383×; ayrıntı `math/MYSTERY-2SUTUN.md`; diğer modların dosyaları SHA ile aynı)

@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-02T06:03:25.403Z",
+ "tarih": "2026-12-03T05:51:11.411Z",
  "marka": "aw",
  "parcalar": {
   "denetim": {
@@ -39,7 +39,7 @@
   },
   "hareket": {
    "gecti": true,
-   "durganDisari": 10.2,
+   "durganDisari": 12,
    "rapor": "qa/kanit/hareket.txt",
    "harita": "qa/kanit/hareket/map.png"
   },

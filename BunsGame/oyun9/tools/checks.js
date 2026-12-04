@@ -158,12 +158,15 @@ const GRUPLAR = {
     const b = kitap('base', ID.kazanc); mock.ayar({ force: { base: ID.kazanc } });
     await p.eval('window.__oyun.kanca.length = 0'); await spin();
     d = await durum(); o = await oyun();
-    t('winning spin: hooks in order, the round total reaches the shell', [o.kanca, o.son.win.total, o.son.final.win], [['spinStart', 'win', 'spinEnd', 'final'], b.payoutMultiplier, b.payoutMultiplier]);
+    // a multiplied win reaches the bar in two steps (the paths' sum, then x the seals), so the board's sign and the bar agree at every moment
+    const kWin = b.events.filter(e => e.type === 'win').flatMap(e => e.mult > 1 && e.raw < e.spinWin ? ['win', 'win'] : ['win']);
+    t('winning spin: hooks in order, the round total reaches the shell', [o.kanca, o.son.win.total, o.son.final.win], [['spinStart', ...kWin, 'spinEnd', 'final'], b.payoutMultiplier, b.payoutMultiplier]);
     t('winning spin: end-round sent once, balance = RGS, the bar shows the paid amount', [istek('/wallet/end-round').length, d.balance, await metin('bar-win-value')], [1, 998 * S + b.payoutMultiplier * S / 100, '$' + para(b.payoutMultiplier * S / 100, true)]);
     t('the board shows the book\'s board', await p.eval('SahneOyun.tahta.tahta()'), b.events[0].board);
     const m = kitap('base', ID.carpan), mw = m.events.find(e => e.type === 'win'); mock.ayar({ force: { base: ID.carpan } }); await spin();
     const so = (await sahne()).oyun;
-    t('wish seals: values and lit state come from the win event; one smoke ribbon per path', [so.muhurler, so.sayac.serit - (await J('0')) >= mw.paths.length], [mw.seals.map(x => ({ v: x.v, lit: x.lit })), true]);
+    t('wish seals: values and lit state come from the win event (as the win leaves them; base seals fade with the paths); one smoke ribbon per path', [so.muhurKazanc, so.sayac.serit - (await J('0')) >= mw.paths.length], [mw.seals.map(x => ({ v: x.v, lit: x.lit })), true]);
+    t('base win: the lit seals go dark with the paths (board idle ~2 s after the spin end; math: no carry in the base game)', !!(await p.until('SahneOyun.muhurler.every(m => !m.lit) && (SahneOyun.sayac.muhurSondu || 0) >= 1', 8000)), true);
     hataYok();
     // sub-cent payout in full: bet 0.10, a multiplier ending in 5 hundredths
     const kb = kitap('base', ID.kurus);
@@ -193,6 +196,7 @@ const GRUPLAR = {
     t('hooks: bonusStart, one fsSpin per free spin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
     t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
     t('two transitions (in and out); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, d.bonus], [2, false, null]);
+    t('bonus total: the game own scene (ui-core 0.3.3 sayimSahnesi) for this bonus, its way out brought the base back', [(o.toplam || []).filter(x => x.tur === 'bonustotal').length, (s.oyun.sayac.toplamSahne || 0) - (once.oyun.sayac.toplamSahne || 0), await J('!!SahneOyun.toplam')], [1, 1, false]);
     t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
     hataYok();
     // a retrigger reaches the shell

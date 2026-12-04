@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-02T05:28:03.977Z",
-  "sure": 535,
+  "tarih": "2026-12-03T16:11:48.961Z",
+  "sure": 360,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -38,13 +38,13 @@
    "hata",
    "temizlik"
   ],
-  "sayi": 204,
+  "sayi": 203,
   "kalan": 0,
   "hiz": 6
  },
  "kurulum: engine.js and game/engine.js are the same file": {
   "pass": true,
-  "note": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c"
+  "note": "558f5c4d7894f1f514b0dfe0edaaebd71fc57b219f2cc08c372aad72afefbe0e"
  },
  "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
   "pass": true,
@@ -72,7 +72,7 @@
  },
  "kurulum: math verification passed for this engine (node math/verify.js)": {
   "pass": true,
-  "note": "{\"passed\":true,\"sha\":\"6a316edf9dc7\"}"
+  "note": "{\"passed\":true,\"sha\":\"558f5c4d7894\"}"
  },
  "kurulum: clip audit: no violation in the symbol and Rat King clips (kits/sahne/kanit/klip-denetim.js)": {
   "pass": true,
@@ -96,7 +96,7 @@
  },
  "ses: one engine for shell and stage; the brand pack and the game pack are both loaded": {
   "pass": true,
-  "note": "[\"function\",63,true,true]"
+  "note": "[\"function\",62,true,true]"
  },
  "ses: no page error": {
   "pass": true,
@@ -124,7 +124,7 @@
  },
  "acilis: 16:9: the Rat King is whole on screen (crown to feet) and the knot's tag sits above the bar": {
   "pass": true,
-  "note": "{\"kral\":[924,18,296,354],\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
+  "note": "{\"kral\":[925,170,300,350],\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
  },
  "acilis: the board does not reach into the bar": {
   "pass": true,
@@ -178,6 +178,14 @@
   "pass": true,
   "note": "[1,1,\"x1\"]"
  },
+ "tur: after the spin: the cluster marks, labels and the dimming go out by themselves": {
+  "pass": true,
+  "note": "{\"mod\":\"dusme\",\"mesgul\":false,\"faz\":\"bos\",\"turbo\":false,\"tahta\":[[\"L1\",\"L1\",\"L3\",\"L1\",\"L1\",\"L3\"],[\"H4\",\"H4\",\"H3\",\"H3\",\"L4\",\"L5\"],[\"L2\",\"L3\",\"L3\",\"L5\",\"H2\",\"H2\"],[\"L3\",\"L3\",\"L2\",\"L2\",\"L2\",\"L2\"],[\"L1\",\"H3\",\"L1\",\"L1\",\"L1\",\"L4\"],[\"L5\",\"W\",\"L2\",\"L2\",\"L3\",\"L1\"],[\"L4\",\"L4\",\"L4\",\"H3\",\"L5\",\"L5\"]],\"makara\":null,\"sayac\":{\"don\":0,\"slam\":0,\"beklenti\":0,\"dusme\":6,\"pop\":36,\"kazanc\":3,\"degisim\":0,\"yapilan\":73},\"k"
+ },
+ "tur: the fade ran to its end (sondur -> sonen)": {
+  "pass": true,
+  "note": "[3,1]"
+ },
  "tur: no page error": {
   "pass": true,
   "note": "0 errors"
@@ -190,7 +198,7 @@
   "pass": true,
   "note": "[\"$0.055\",999955000]"
  },
- "altsent: the bar BALANCE (999.955 -> $999.95, 2 decimals, cut, kit 0.3.0) and the bet ($0.10)": {
+ "altsent: the bar BALANCE (999.955 -> $999.95, 2 decimals, cut, kit 0.3.7) and the bet ($0.10)": {
   "pass": true,
   "note": "[\"$999.95\",\"$0.10\"]"
  },
@@ -224,11 +232,11 @@
  },
  "sayim: the bar win field: every running value at most 2 decimals (a settled step total in full), the final $2.225": {
   "pass": true,
-  "note": "{\"ara\":[\"$2.17\",\"$2.175\",\"$2.17\",\"$2.18\",\"$2.19\",\"$2.20\",\"$2.21\",\"$2.22\"],\"adimlar\":[\"$2.045\",\"$2.085\",\"$2.175\",\"$2.225\"],\"son\":[\"$2.225\"]}"
+  "note": "{\"ara\":[\"$2.16\",\"$2.17\",\"$2.175\",\"$2.17\",\"$2.19\",\"$2.20\",\"$2.21\",\"$2.22\"],\"adimlar\":[\"$2.045\",\"$2.085\",\"$2.175\",\"$2.225\"],\"son\":[\"$2.225\"]}"
  },
- "sayim: the big-win card counts (48 running values) with at most 2 decimals and ends on $2.225": {
+ "sayim: the big-win card counts (35 running values) with at most 2 decimals and ends on $2.225": {
   "pass": true,
-  "note": "{\"ara\":[\"$0.00\",\"$0.12\",\"$0.25\",\"$0.35\",\"$0.46\",\"$0.54\",\"$0.60\",\"$0.68\"],\"son\":[\"$2.225\"]}"
+  "note": "{\"ara\":[\"$0.00\",\"$0.15\",\"$0.29\",\"$0.41\",\"$0.53\",\"$0.65\",\"$0.76\",\"$0.88\"],\"son\":[\"$2.225\"]}"
  },
  "sayim: no page error": {
   "pass": true,
@@ -250,7 +258,15 @@
   "pass": true,
   "note": "[\"Rat Race\",\"8\"]"
  },
- "bonus: the manhole lid rolled the screen into the bonus palette before the card": {
+ "bonus: bonus intro: the scene of the game for this bonus kind, not the kit card": {
+  "pass": true,
+  "note": "[true,\"race\",\"ad_race\",true]"
+ },
+ "bonus: the bonus palette waits under the scene (the lid rolls it in on the way out)": {
+  "pass": true,
+  "note": "[false,\"base\"]"
+ },
+ "bonus: bonus runs in its own palette (stage flag set after the lid)": {
   "pass": true,
   "note": "[true,\"race\"]"
  },
@@ -262,13 +278,17 @@
   "pass": true,
   "note": "[1,8,1,\"final\"]"
  },
- "bonus: bonus total card got the bonus win; the round total is the book's": {
+ "bonus: bonus total shows the round total (= the bar after it = the book; the bonus alone is 1200)": {
   "pass": true,
-  "note": "[1200,false,1200]"
+  "note": "[1200,1200,false,1200]"
  },
- "bonus: two transitions (in and out); the stage is back in the base look": {
+ "bonus: one transition here (the lid out; the fast path skips the lid in); the stage is back in the base look": {
   "pass": true,
-  "note": "[2,false,\"base\",null]"
+  "note": "[1,false,\"base\",null]"
+ },
+ "bonus: bonus intro scene removed once the bonus started": {
+  "pass": true,
+  "note": "true"
  },
  "bonus: balance after the bonus = RGS": {
   "pass": true,
@@ -284,9 +304,9 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":155,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":149,\"fsSpin\":2}"
  },
- "skip: skip: the total card shows the FULL bonus win": {
+ "skip: skip: the total shows the FULL round total (bonus + the trigger spin)": {
   "pass": true,
   "note": "[true,30975,\"$309.75\"]"
  },
@@ -304,7 +324,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1866,\"kisa\":413,\"slam\":1}"
+  "note": "{\"tam\":1970,\"kisa\":422,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -316,7 +336,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":9619,\"hizli\":3271,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":9821,\"hizli\":3379,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -360,7 +380,7 @@
  },
  "squeak: Big Squeak: rats flew onto the knot (8)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"squeak\":1,\"reveal\":1,\"win\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"fare\":8,\"dagilma\":1,\"pence\":1,\"damga\":1,\"beklenti\":0,\"bosta\":4,\"kayip\":0,\"bonusSay\":0,\"bonusSayKind\":null,\"tekne\":0,\"kademe\":0,\"kral\":{\"carpan\":2,\"spin\":1,\"grab\":1,\"react_big\":1}}"
+  "note": "{\"tur\":1,\"olay\":{\"squeak\":1,\"reveal\":1,\"win\":1,\"tumble\":1,\"spinEnd\":1,\"finalWin\":1},\"kutlama\":0,\"gecis\":0,\"sondur\":1,\"sonen\":0,\"sondurIs\":0,\"fare\":8,\"dagilma\":1,\"pence\":1,\"damga\":1,\"beklenti\":0,\"bosta\":8,\"kayip\":0,\"bonusSay\":0,\"bonusSayKind\":null,\"tekne\":0,\"kademe\":0,\"kral\":{\"carpan\":2,\"spin\":1,\"grab\":1,\"react_big\":1}}"
  },
  "squeak: one tap switches it off": {
   "pass": true,
@@ -376,7 +396,7 @@
  },
  "mystery: race: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
   "pass": true,
-  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
+  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\"]}"
  },
  "mystery: race: BONUS on the board = the count shown on screen = the outcome = the bonus card": {
   "pass": true,
@@ -388,7 +408,7 @@
  },
  "mystery: race: the round pays the book, back to base": {
   "pass": true,
-  "note": "[2625,\"base\",true]"
+  "note": "[14740,\"base\",true]"
  },
  "mystery: court: the bonus starts (4 BONUS)": {
   "pass": true,
@@ -408,7 +428,7 @@
  },
  "mystery: court: the round pays the book, back to base": {
   "pass": true,
-  "note": "[5515,\"base\",true]"
+  "note": "[7645,\"base\",true]"
  },
  "mystery: king: the bonus starts (5 BONUS)": {
   "pass": true,
@@ -416,7 +436,7 @@
  },
  "mystery: king: no Mystery card (hooks.mystery never called, the card never opened, nothing waited on \"mystery\")": {
   "pass": true,
-  "note": "{\"kanca\":0,\"bek\":[\"bonusintro\",\"bonustotal\"]}"
+  "note": "{\"kanca\":0,\"bek\":[\"bonustotal\"]}"
  },
  "mystery: king: BONUS on the board = the count shown on screen = the outcome = the bonus card": {
   "pass": true,
@@ -490,7 +510,7 @@
   "pass": true,
   "note": "{\"bulunan\":[],\"dolar\":[],\"bakiye\":\"1,000.00 SC\"}"
  },
- "sosyal: social mode: no restricted phrase in any text a player can read (763 texts: game object 63, screens 700)": {
+ "sosyal: social mode: no restricted phrase in any text a player can read (751 texts: game object 63, screens 688)": {
   "pass": true,
   "note": "[]"
  },
@@ -618,33 +638,25 @@
   "pass": true,
   "note": ""
  },
- "kart: bonus intro 1280x720: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus intro 1280x720: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":118}"
- },
- "kart: bonus intro 1280x720: no canvas (stage, particles) paints over the card or outside its dim": {
-  "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
- },
- "kart: bonus intro 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
-  "pass": true,
-  "note": "{\"bant\":118,\"alt\":0.496,\"ust\":0.475,\"hucre\":1200,\"acik\":0}"
+  "note": "{\"bar\":false,\"delik\":[]}"
  },
  "kart: 1280x720: bonus total card open": {
   "pass": true,
   "note": ""
  },
- "kart: bonus total 1280x720: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus total 1280x720: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":118}"
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"race\",\"yer\":0.584,\"hedef\":0.462,\"px\":86.4,\"ortaY\":0.44651692708333335}}"
  },
- "kart: bonus total 1280x720: no canvas (stage, particles) paints over the card or outside its dim": {
+ "kart: bonus total 1280x720: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
   "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+  "note": "{\"sahne\":true,\"kind\":\"race\",\"yer\":0.584,\"hedef\":0.462,\"px\":86.4,\"ortaY\":0.44651692708333335}"
  },
- "kart: bonus total 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+ "kart: bonus total 1280x720: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
   "pass": true,
-  "note": "{\"bant\":118,\"alt\":0.497,\"ust\":0.475,\"hucre\":1200,\"acik\":0}"
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
  },
  "kart: 1280x720: big win card open with the stage celebrating behind it": {
   "pass": true,
@@ -660,7 +672,7 @@
  },
  "kart: big win 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":118,\"alt\":0.458,\"ust\":0.455,\"hucre\":1200,\"acik\":0}"
+  "note": "{\"bant\":118,\"alt\":0.465,\"ust\":0.469,\"hucre\":1199,\"acik\":0}"
  },
  "kart: no page error": {
   "pass": true,
@@ -670,33 +682,25 @@
   "pass": true,
   "note": ""
  },
- "kart: bonus intro 720x1280: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus intro 720x1280: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":240}"
- },
- "kart: bonus intro 720x1280: no canvas (stage, particles) paints over the card or outside its dim": {
-  "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
- },
- "kart: bonus intro 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
-  "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.482,\"ust\":0.506,\"hucre\":1350,\"acik\":0}"
+  "note": "{\"bar\":false,\"delik\":[]}"
  },
  "kart: 720x1280: bonus total card open": {
   "pass": true,
   "note": ""
  },
- "kart: bonus total 720x1280: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus total 720x1280: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":240}"
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"race\",\"yer\":0.426,\"hedef\":0.332,\"px\":79.04,\"ortaY\":0.32412109375}}"
  },
- "kart: bonus total 720x1280: no canvas (stage, particles) paints over the card or outside its dim": {
+ "kart: bonus total 720x1280: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
   "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+  "note": "{\"sahne\":true,\"kind\":\"race\",\"yer\":0.426,\"hedef\":0.332,\"px\":79.04,\"ortaY\":0.32412109375}"
  },
- "kart: bonus total 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+ "kart: bonus total 720x1280: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
   "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.48,\"ust\":0.505,\"hucre\":1350,\"acik\":0}"
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
  },
  "kart: 720x1280: big win card open with the stage celebrating behind it": {
   "pass": true,
@@ -712,39 +716,31 @@
  },
  "kart: big win 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":240,\"alt\":0.457,\"ust\":0.439,\"hucre\":1350,\"acik\":0}"
+  "note": "{\"bant\":240,\"alt\":0.457,\"ust\":0.467,\"hucre\":1350,\"acik\":0}"
  },
  "kart: 390x844: bonus intro card open": {
   "pass": true,
   "note": ""
  },
- "kart: bonus intro 390x844: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus intro 390x844: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":180}"
- },
- "kart: bonus intro 390x844: no canvas (stage, particles) paints over the card or outside its dim": {
-  "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
- },
- "kart: bonus intro 390x844: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
-  "pass": true,
-  "note": "{\"bant\":180,\"alt\":0.471,\"ust\":0.508,\"hucre\":552,\"acik\":0}"
+  "note": "{\"bar\":false,\"delik\":[]}"
  },
  "kart: 390x844: bonus total card open": {
   "pass": true,
   "note": ""
  },
- "kart: bonus total 390x844: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+ "kart: bonus total 390x844: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
   "pass": true,
-  "note": "{\"bar\":false,\"delik\":[],\"zb\":180}"
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"race\",\"yer\":0.406,\"hedef\":0.304,\"px\":59.28,\"ortaY\":0.2948848489336493}}"
  },
- "kart: bonus total 390x844: no canvas (stage, particles) paints over the card or outside its dim": {
+ "kart: bonus total 390x844: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
   "pass": true,
-  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+  "note": "{\"sahne\":true,\"kind\":\"race\",\"yer\":0.406,\"hedef\":0.304,\"px\":59.28,\"ortaY\":0.2948848489336493}"
  },
- "kart: bonus total 390x844: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+ "kart: bonus total 390x844: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
   "pass": true,
-  "note": "{\"bant\":180,\"alt\":0.469,\"ust\":0.499,\"hucre\":552,\"acik\":0}"
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
  },
  "kart: 390x844: big win card open with the stage celebrating behind it": {
   "pass": true,
@@ -760,7 +756,7 @@
  },
  "kart: big win 390x844: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
   "pass": true,
-  "note": "{\"bant\":180,\"alt\":0.46,\"ust\":0.439,\"hucre\":552,\"acik\":0}"
+  "note": "{\"bant\":180,\"alt\":0.461,\"ust\":0.443,\"hucre\":552,\"acik\":0}"
  },
  "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
   "pass": true,
@@ -808,7 +804,7 @@
  },
  "dikey: 720x1280: the King is on screen and stands on the grate's top beam": {
   "pass": true,
-  "note": "{\"maskot\":[393,121,297,350],\"kiris\":449,\"izgara\":501}"
+  "note": "{\"maskot\":[393,122,297,349],\"kiris\":449,\"izgara\":501}"
  },
  "dikey: 720x1280: a winning spin plays in portrait": {
   "pass": true,
@@ -836,7 +832,7 @@
  },
  "maskot: the King never leaves the screen in his widest states (3 sizes x 9 states, sampled every 30 ms): 0 px over": {
   "pass": true,
-  "note": "[[\"1280x720\",\"react_big\",19,920,1232],[\"1280x720\",\"bonus\",18,921,1229],[\"1280x720\",\"carpan\",18,921,1231]]"
+  "note": "[[\"1280x720\",\"react_big\",170,919,1225],[\"1280x720\",\"bonus\",169,921,1225],[\"1280x720\",\"carpan\",167,917,1225]]"
  },
  "maskot: no page error": {
   "pass": true,
@@ -856,6 +852,6 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":600,\"ort\":16.66,\"fps\":60,\"p95\":18.7,\"enKotu\":23.5}"
+  "note": "{\"kare\":556,\"ort\":18.77,\"fps\":53.3,\"p95\":25.9,\"enKotu\":89.4}"
  }
 }

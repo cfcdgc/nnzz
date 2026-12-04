@@ -2,211 +2,39 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-02T03:53:29.396Z",
-  "sure": 356,
+  "tarih": "2026-12-03T00:01:11.920Z",
+  "sure": 24,
   "tam": false,
   "gruplar": [
-   "kurulum",
-   "ses",
-   "acilis",
-   "tur",
-   "beklenti",
-   "bonus"
+   "buyuk",
+   "temizlik"
   ],
-  "sayi": 48,
+  "sayi": 6,
   "kalan": 0,
   "hiz": 6
  },
- "kurulum: engine.js and game/engine.js are the same file": {
-  "pass": true,
-  "note": "6a316edf9dc72c5f89413c6f39d33b2a26eee4219fa6cb9445b75f31651d9c3c"
- },
- "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
-  "pass": true,
-  "note": "[\"buns\",\"buns\"]"
- },
- "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
-  "pass": true,
-  "note": "[]"
- },
- "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
-  "pass": true,
-  "note": "[]"
- },
- "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+ "buyuk: big win: the shell's card opens for a 22.25x round": {
   "pass": true,
   "note": ""
  },
- "kurulum: test ids found by the engine": {
+ "buyuk: big win: the stage celebrates behind the card (rays + coin fountain from the tag, the King laughing)": {
   "pass": true,
-  "note": "{\"kayip\":5,\"kazanc\":11,\"kurus\":10,\"buyuk\":1950,\"carpan\":1,\"beklenti\":74,\"bonus\":10000014,\"bonusBuyuk\":10000001,\"uzun\":10000010,\"maks\":19175,\"squeak\":2,\"myKing\":20000001,\"myRace\":1,\"myCourt\":10000001,\"sayim\":1950,\"race\":3,\"anteKayip\":1,\"buyukKurus\":1950,\"epik\":13}"
+  "note": "[1,\"react_big\"]"
  },
- "kurulum: demo pack: every mode has ids and every id plays": {
+ "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
-  "note": ""
+  "note": "[false,1021250000,\"$22.25\"]"
  },
- "kurulum: math verification passed for this engine (node math/verify.js)": {
-  "pass": true,
-  "note": "{\"passed\":true,\"sha\":\"6a316edf9dc7\"}"
- },
- "kurulum: clip audit: no violation in the symbol and Rat King clips (kits/sahne/kanit/klip-denetim.js)": {
-  "pass": true,
-  "note": "  - land: H1 and H2 move alike (0.975 > 0.85) |   - land: H1 and H3 move alike (0.974 > 0.85) |   - land: H1 and H4 move alike (0.956 > 0.85) |   - land: H1 and L1 move alike (0.991 > 0.85)"
- },
- "kurulum: every engine symbol has a definition": {
-  "pass": true,
-  "note": "[]"
- },
- "ses: missing sound names: none (anim sfx, clip sound hooks, stage literals, engine events, board core, shell; tools/ses-adlar.js)": {
-  "pass": true,
-  "note": "{\"istenen\":64,\"eksik\":[]}"
- },
- "ses: every engine event type has a handler and a sound list": {
-  "pass": true,
-  "note": "[\"finalWin\",\"fsEnd\",\"fsSpin\",\"fsTrigger\",\"mystery\",\"retrigger\",\"reveal\",\"spinEnd\",\"squeak\",\"tumble\",\"win\",\"wincap\"]"
- },
- "ses: a bonus round + a multiplier spin: every sound the game played is in a pack": {
-  "pass": true,
-  "note": "{\"calan\":28,\"yok\":[]}"
- },
- "ses: one engine for shell and stage; the brand pack and the game pack are both loaded": {
-  "pass": true,
-  "note": "[\"function\",63,true,true]"
- },
- "ses: no page error": {
+ "buyuk: no page error": {
   "pass": true,
   "note": "0 errors"
  },
- "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+ "temizlik: after five rounds: no particle left, awake actors bounded, the knot is loose": {
   "pass": true,
-  "note": "[\"oyun\",\"buns\",\"ui/\"]"
+  "note": "{\"parcacik\":0,\"etkin\":3,\"uyanik\":1,\"dugum\":{\"fare\":1,\"carpan\":1,\"gorunen\":0,\"kunye\":\"x1\"}}"
  },
- "acilis: balance and bet come from the RGS": {
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
- },
- "acilis: one WebGL canvas under the shell; no missing texture": {
-  "pass": true,
-  "note": "[]"
- },
- "acilis: the composition (logo | grate | King and knot) lies inside the free area the shell reports": {
-  "pass": true,
-  "note": "{\"kutu\":{\"x\":30.443037974683534,\"y\":0,\"w\":1219.113924050633,\"h\":601.9375,\"olcek\":0.952432753164557,\"hucre\":82.86164952531647,\"tahta\":{\"x\":312.3631329113924,\"y\":7.619462025316456,\"w\":655.2737341772153,\"h\":588.6034414556963},\"izgara\":{\"x\":353.0796331091772,\"y\":60.00326344936709,\"w\":580.0315466772153,\"h\":497.16989715189874}},\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
- },
- "acilis: 16:9: the grate with its frame takes >= 74 % of the height (DALGA3-4 C.4)": {
-  "pass": true,
-  "note": "{\"tahtaCerceve\":\"81.8 %\"}"
- },
- "acilis: 16:9: the Rat King is whole on screen (crown to feet) and the knot's tag sits above the bar": {
-  "pass": true,
-  "note": "{\"kral\":[923,19,302,348],\"free\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":601.9375}}"
- },
- "acilis: the board does not reach into the bar": {
-  "pass": true,
-  "note": "{\"tahtaAlt\":596.2229034810127,\"free\":601.9375}"
- },
- "acilis: a full board of symbol actors": {
-  "pass": true,
-  "note": "42"
- },
- "acilis: idle life: symbols take turns playing their idle clip (one at a time, never all at once), the King is in his idle": {
-  "pass": true,
-  "note": "[29,\"idle\",29]"
- },
- "acilis: shell told the stage its speed and layout": {
-  "pass": true,
-  "note": "[true,true,true]"
- },
- "acilis: no warnings from the shell (brand mix, restricted words)": {
-  "pass": true,
-  "note": "[]"
- },
- "acilis: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "tur: losing spin: one play request, no end-round, balance = start - bet": {
-  "pass": true,
-  "note": "[1,0,999000000]"
- },
- "tur: losing spin: hooks in order": {
-  "pass": true,
-  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
- },
- "tur: winning spin: hooks in order (one win per winning step), the round total reaches the shell": {
-  "pass": true,
-  "note": "[[\"spinStart\",\"win\",\"win\",\"spinEnd\",\"final\"],155,155]"
- },
- "tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount": {
-  "pass": true,
-  "note": "[1,999550000,\"$1.55\"]"
- },
- "tur: the board shows the book's last board (opening drop followed through its tumbles)": {
-  "pass": true,
-  "note": "[[\"L4\",\"L3\",\"L1\",\"L1\",\"L1\",\"H1\"],[\"L5\",\"L5\",\"L3\",\"L5\",\"W\",\"L5\"],[\"L5\",\"L5\",\"L1\",\"H3\",\"H3\",\"H3\"],[\"L1\",\"L2\",\"L1\",\"L5\",\"H2\",\"H2\"],[\"L3\",\"L5\",\"L3\",\"H2\",\"L5\",\"L1\"],[\"H2\",\"H2\",\"L1\",\"L4\",\"L5\",\"H2\"],[\"L1\",\"H4\",\"H4\",\"H4\",\"L4\",\"L3\"]]"
- },
- "tur: multiplier spin: one rat joins per tumble (1), one stamp per winning step (1), the King drags each cluster": {
-  "pass": true,
-  "note": "[1,1,true]"
- },
- "tur: base game: after the spin the knot came loose, the King is alone again (x1)": {
-  "pass": true,
-  "note": "[1,1,\"x1\"]"
- },
- "tur: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "tur: sub-cent win shown with every decimal the RGS pays ($0.055)": {
-  "pass": true,
-  "note": "$0.055"
- },
- "beklenti: 2 BONUS on screen with columns left: the tension drop runs once; the board ends as the book says": {
-  "pass": true,
-  "note": "[1,[[\"L2\",\"L5\",\"L1\",\"L1\",\"L3\",\"H3\"],[\"L5\",\"H2\",\"L1\",\"H1\",\"S\",\"H3\"],[\"L1\",\"L5\",\"H4\",\"S\",\"L5\",\"H3\"],[\"L1\",\"L1\",\"H4\",\"H1\",\"L1\",\"L5\"],[\"L5\",\"L2\",\"L2\",\"L5\",\"H4\",\"H4\"],[\"W\",\"L1\",\"L1\",\"L3\",\"H2\",\"H4\"],[\"L5\",\"W\",\"H1\",\"H3\",\"L5\",\"H3\"]]]"
- },
- "beklenti: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
-  "pass": true,
-  "note": "bonusintro"
- },
- "bonus: bonus card: name and spins from the game": {
-  "pass": true,
-  "note": "[\"Rat Race\",\"8\"]"
- },
- "bonus: the manhole lid rolled the screen into the bonus palette before the card": {
-  "pass": true,
-  "note": "[true,\"race\"]"
- },
- "bonus: bar is in bonus mode during the free spins": {
-  "pass": true,
-  "note": ""
- },
- "bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final": {
-  "pass": true,
-  "note": "[1,8,1,\"final\"]"
- },
- "bonus: bonus total card got the bonus win; the round total is the book's": {
-  "pass": true,
-  "note": "[1200,false,1200]"
- },
- "bonus: two transitions (in and out); the stage is back in the base look": {
-  "pass": true,
-  "note": "[2,false,\"base\",null]"
- },
- "bonus: balance after the bonus = RGS": {
-  "pass": true,
-  "note": "1011000000"
- },
- "bonus: no page error": {
-  "pass": true,
-  "note": "0 errors"
- },
- "bonus: retrigger: the shell is told the added spins": {
-  "pass": true,
-  "note": "[true,3]"
+  "note": "{\"kare\":451,\"ort\":25.96,\"fps\":38.5,\"p95\":34.5,\"enKotu\":222.5}"
  }
 }

@@ -16,13 +16,13 @@ const BEZ = [0.32, 0, 0.25, 1.35];                    // accelerating start with
 const D = {};
 const r3 = v => +(+v).toFixed(3);
 // the canvas y of each painting's feet (alpha box bottom, art/out/layout.json): squash and stretch happen toward the feet
-const FOOT = { L1: 228, L2: 239, L3: 235, L4: 231, L5: 227, H1: 240, H2: 234, H3: 207, H4: 239, H5: 234, W: 239, S: 240 };
+const FOOT = { L1: 228, L2: 239, L3: 235, L4: 231, L5: 227, H1: 240, H2: 234, H3: 207, H4: 239, H5: 234, W: 251, S: 240 };   // W: the wide WILD ribbon (art/tools/wild_serit.py, audit 2 K18)
 const base = id => [0, FOOT[id] - 128];
 const glyph = (id, tex, o) => Object.assign({ name: 'glyph', tex, size: [256, 256], pivot: [0.5, r3(FOOT[id] / 256)], x: 0, y: FOOT[id] - 128, z: 2 }, o || {});
 // a part painted on the full canvas, turning about the canvas point (px, py); parentPivot = its parent's canvas pivot ([128,128] = root)
 // parts are cropped to their painted box (game/assets/art/sym/c/, the box in canvas px below): the audit weighs a part by its real area
 const BOX = { H1_casing: [73, 108, 183, 242], H1_tip: [75, 15, 182, 129], H3_earL: [15, 79, 102, 170], H3_earR: [154, 79, 241, 170], H3_head: [47, 47, 213, 209],
-  H4_handle: [64, 116, 176, 241], H4_flame: [58, 15, 197, 140], W_medallion: [39, 62, 217, 241], W_paw: [69, 15, 188, 118], S_medallion: [16, 15, 240, 242], S_moon: [67, 38, 190, 160] };
+  H4_handle: [64, 116, 176, 241], H4_flame: [58, 15, 197, 140], W_medallion: [2, 64, 254, 251], W_paw: [69, 15, 188, 118], S_medallion: [16, 15, 240, 242], S_moon: [67, 38, 190, 160] };
 const part = (name, key, px, py, o, parentPivot) => { const pp = parentPivot || [128, 128], b = BOX[key], w = b[2] - b[0], h = b[3] - b[1];
   return Object.assign({ name, tex: 'sym/c/' + key, size: [w, h], pivot: [r3((px - b[0]) / w), r3((py - b[1]) / h)], x: r3(px - pp[0]), y: r3(py - pp[1]) }, o || {}); };
 const aux = (name, tex, size, o) => Object.assign({ name, tex, size, aux: true, hide: true }, o || {});

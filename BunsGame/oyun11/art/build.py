@@ -171,8 +171,27 @@ def gang():
     return out
 
 # ------------------------------------------------------------------ scene
+# the plate's painted coins on the ledge and walkway ends (left and right): the blur below turned them into flat, blurry gold
+# discs that read as AI leftovers next to the sharp coin sprites (audit 3 Dec S2). They are painted out row by row: each gold
+# pixel (plus its ink outline) takes the colour interpolated between the nearest clean pixels left and right in its row, so the
+# ledge's and walkway's horizontal bands and edges run on through the gap. The coin sprites (coins.webp) stay the only gold.
+def para_sil(plate):
+    a = np.asarray(plate).astype(float); H, W = a.shape[:2]
+    hsv = np.asarray(plate.convert('HSV')).astype(float); h, s, v = hsv[..., 0] * 360 / 255, hsv[..., 1] / 255, hsv[..., 2] / 255
+    yy, xx = np.mgrid[0:H, 0:W]
+    m = (h > 25) & (h < 60) & (s > 0.45) & (v > 0.35) & (yy > 0.66 * H) & ((xx < 0.16 * W) | (xx > 0.84 * W))
+    m = np.asarray(Image.fromarray((m * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9))) > 0   # + the ink outline
+    out = a.copy()
+    for y in np.nonzero(m.any(axis=1))[0]:
+        row, mk = out[y], m[y]; ok = np.nonzero(~mk)[0]
+        if len(ok) == 0: continue
+        bad = np.nonzero(mk)[0]
+        for c in range(3): row[bad, c] = np.interp(bad, ok, row[ok, c])
+    return Image.fromarray(np.clip(out, 0, 255).astype(np.uint8)), int(m.sum())
+
 def scene():
     plate = Image.open(os.path.join(RAW, 'son_arkaplan.png')).convert('RGB')
+    plate, _ = para_sil(plate)
     a = np.asarray(plate).astype(float); rowv = a.mean(axis=(1, 2))
     H = plate.height; lo = int(H * 0.78)
     jump = np.argmax(np.abs(np.diff(rowv[lo:int(H * 0.93)]))) + lo + 1   # walkway top edge

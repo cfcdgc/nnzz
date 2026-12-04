@@ -270,9 +270,44 @@ D.L5.clips = {
 }
 
 // ============================================================================================ mascot: the jaguar warrior (cut-out puppet)
-const P = RIG.pozlar, REST = P.comelme;
+const P = RIG.pozlar;
+/* 3 Dec 2026 (independent visual audit, 12 red flags): the crouch on the terrace (comelme) read as a jaguar hanging in the air
+   with splayed legs, two reactions hid the heart arm behind the head (empty arm band) and the sad face still grinned. Now:
+   - the jaguar STANDS on the stone: both soles at y ~ 148 of the torso pivot in every ground pose (tools/kukla-poz.py prints them),
+     the tail rests in an S on the floor; a leap leaves the ground only inside a short reaction (leap, bonus_trigger)
+   - the heart arm (kol_arka, drawn behind the torso) stays on the right side between -20 and -150 deg, never behind the head
+   - sad swaps in the painted sad head (bas_uzgun: mouth closed, brows up) and hides the toothy jaw
+   Pose values are absolute part angles (deg); the clips play them as deltas from the rest pose DUR. */
+const KUY = { kuyruk1: -65, kuyruk2: 45, kuyruk3: 60 };
+const DUR = Object.assign({ _root: [0, 0, 0], bas: 4, kol_on_ust: 12, kol_on_alt: -25, kol_arka_ust: -25, kol_arka_alt: -95,
+  bacak_on_ust: 6, bacak_on_alt: -4, bacak_arka_ust: -6, bacak_arka_alt: 4 }, KUY);
+// leans toward the board, the near paw reaching out, the ruby at the chest (anticipation, spinning reels)
+const BAK = Object.assign({ _root: [0, 0, -7], bas: 10, kol_on_ust: 75, kol_on_alt: -25, kol_arka_ust: -20, kol_arka_alt: -105,
+  bacak_on_ust: 20, bacak_on_alt: -18, bacak_arka_ust: -4, bacak_arka_alt: 8 }, KUY, { kuyruk1: -75 });
+// knees bent before a leap (gy +23 puts the soles back on the floor)
+const COMEL = Object.assign({ _root: [0, 0, -8], bas: 8, bacak_on_ust: 55, bacak_on_alt: -95, bacak_arka_ust: -40, bacak_arka_alt: 70,
+  kol_on_ust: 30, kol_on_alt: -30, kol_arka_ust: -40, kol_arka_alt: -80 }, KUY, { kuyruk1: -88, kuyruk2: 55, kuyruk3: 70 });
+// the throw: wind-up low at the side, release with the arm high on the right (never over the head)
+const FKUR = Object.assign({ _root: [0, 0, 6], bas: -6, kol_on_ust: 40, kol_on_alt: -20, kol_arka_ust: -60, kol_arka_alt: -40,
+  bacak_on_ust: 14, bacak_on_alt: -14, bacak_arka_ust: -12, bacak_arka_alt: 12 }, KUY);
+const FBIR = Object.assign({ _root: [0, 0, -8], bas: -10, cene: -14, kol_on_ust: 30, kol_on_alt: 30, kol_arka_ust: -130, kol_arka_alt: -20,
+  bacak_on_ust: 24, bacak_on_alt: -24, bacak_arka_ust: -14, bacak_arka_alt: 10 }, KUY);
+const KUK = Object.assign({}, P.kukreme, KUY);                     // roar: standing, jaw wide, claws out
+const UZ = Object.assign({ _root: [0, 0, 3], bas: 16, kol_on_ust: 4, kol_on_alt: -6, kol_arka_ust: -12, kol_arka_alt: -25 }, KUY,
+  { kuyruk1: -62, kuyruk2: 62, kuyruk3: 75 });                    // the tail sinks but its tip stays above the stone
+// the three bonus intro holds, one stance each (audit: the same leap three times)
+// Fifth Sun: both paws raised in a V to the new sun (the ruby high on the right); Serpent: a wide battle stance, the claws
+// thrust at the serpent (gy +10 keeps the spread soles on the stone); Night: the head thrown back, howling at the moon
+const GUNES = Object.assign({ _root: [0, 0, -2], bas: -18, cene: -16, kol_on_ust: 140, kol_on_alt: 20, kol_arka_ust: -150, kol_arka_alt: -15,
+  bacak_on_ust: 14, bacak_on_alt: -12, bacak_arka_ust: -14, bacak_arka_alt: 12 }, KUY);
+const SAVAS = Object.assign({ _root: [0, 0, 0], bas: -6, cene: -24, kol_on_ust: 95, kol_on_alt: 10, kol_arka_ust: -40, kol_arka_alt: -50,
+  bacak_on_ust: 28, bacak_on_alt: -18, bacak_arka_ust: -28, bacak_arka_alt: 18 }, KUY, { kuyruk1: -85 });
+const SAVAS_GY = { gy: 10 };
+const GECE = Object.assign({ _root: [0, 0, -5], bas: -34, cene: -30, kol_on_ust: 50, kol_on_alt: 25, kol_arka_ust: -60, kol_arka_alt: -15,
+  bacak_on_ust: 10, bacak_on_alt: -8, bacak_arka_ust: -10, bacak_arka_alt: 8 }, KUY, { kuyruk1: -70 });
+const REST = DUR;
 const ALLP = RIG.parts.map(p => p.name);
-/* pose -> rot delta from the rest pose (comelme), per part; `_root` -> govde track (x, y, rot) */
+/* pose -> rot delta from the rest pose, per part; `_root` -> govde track (rot) */
 function poseDelta(pose) {
   const out = {};
   for (const n of ALLP) { if (n === 'govde') continue; const d = (pose[n] || 0) - (REST[n] || 0); if (d) out[n] = d; }
@@ -303,71 +338,91 @@ const mascotParts = RIG.parts.map(p => {
   const rest = p.name === 'govde' ? (REST._root || [0, 0, 0])[2] : (REST[p.name] || 0);
   if (rest) o.rot = rest;
   if (/^kapak_/.test(p.name)) { o.visible = false; o.sy = 0.08; }          // eyelid: shown by the blink layer only
-  if (/^kas_/.test(p.name)) o.hide = true;                                 // brows: shown by a clip's alpha track (roar, sad)
+  if (/^kas_/.test(p.name)) o.hide = true;                                 // brows: shown by a clip's alpha track (roar)
   if (/^kupe_/.test(p.name)) o.spring = { stiffness: 90, damping: 6, gain: 1.2, max: 22 }, o.dir = 90, o.len = 18;
-  if (p.name === 'kuyruk3') o.spring = { stiffness: 70, damping: 6, gain: 1, max: 26 }, o.dir = 90, o.len = 66;
+  /* 3 Dec audit 3: three rigid tail pieces read as a kneed third leg (a skin-coloured joint disc mid-tail, the lower piece on the
+     ground). The tail is now ONE painted piece (kuyruk_tek: root under the hip, one smooth hook up to the dark tip; art/build_kuyruk.py)
+     on the kuyruk1 bone; kuyruk2 / kuyruk3 stay in the rig but are never drawn. Rest angle 40 deg: the hook ends at hip height,
+     well above the stone; pose deltas on kuyruk1 swing the whole tail. */
+  if (p.name === 'kuyruk1') { o.tex = 'kuyruk_tek'; o.size = [96, 96.5]; o.pivot = [0.04, 0.852]; o.rot = 40; o.spring = { stiffness: 60, damping: 6, gain: 0.6, max: 12 }; o.dir = -45; o.len = 90; }
+  if (p.name === 'kuyruk2' || p.name === 'kuyruk3') o.hide = true;
   if (p.name === 'pestamal') o.spring = { stiffness: 110, damping: 8, gain: 0.8, max: 14 }, o.dir = 90, o.len = 58;
   return o;
 });
 mascotParts.push({ name: 'kalpIsik', tex: 'kalp_isik', size: [70, 70], parent: 'kalp', x: 0, y: -6, z: 6.5, aux: true, hide: true, blend: 'add', tint: '#ff4060' });
 
-const tutun = P.tutunma, sic = P.sicrama, fir = P.firlatma, kuk = P.kukreme, com = P.comelme;
-const over0 = (a, e) => Object.assign({}, a, e), firT = over0(fir, { _root: [0, 0, -5] }), kukT = over0(kuk, { _root: [0, 0, -6] });
+const sic = P.sicrama, com = DUR;
+const kukT = over(KUK, { _root: [0, 0, -6] });
 const C = {};
-// idle: tail tip swishes, the heart glows faintly; breath/blink/look layers ride on top
-C.idle = { dur: 4.4, loop: true, tracks: {
-  kuyruk1: { rot: [[0, 0], [1.1, 4], [2.2, 0], [3.3, -3], [4.4, 0]] }, kuyruk2: { rot: [[0, 0], [1.4, 6], [2.5, 0], [3.6, -5], [4.4, 0]] },
-  kalpIsik: { alpha: [[0, 0.2], [2.2, 0.45], [4.4, 0.2]] } } };
+// idle: weight shifts a little, tail tip swishes on the floor, the heart glows faintly; breath/blink/look layers ride on top
+C.idle = { dur: 4.4, loop: true, tracks: merge(poseTracks([[0, com], [2.2, over(com, { _root: [0, 0, 1.5], kol_on_ust: 16, kol_arka_ust: -29 }), 'inOut'], [4.4, com, 'inOut']]), {
+  kuyruk1: { rot: [[0, 0], [1.4, 4], [2.5, 0], [3.6, -4], [4.4, 0]] },
+  kalpIsik: { alpha: [[0, 0.2], [2.2, 0.45], [4.4, 0.2]] } }) };
 // fidgets (short, layered into idle)
-C.tail_flick = { dur: 0.9, tracks: { kuyruk1: { rot: [[0, 0], [0.2, -10, 'sine'], [0.45, 14, BEZ], [0.7, -4, 'sine'], [0.9, 0, 'sine']] }, kuyruk2: { rot: [[0, 0], [0.28, -12], [0.55, 16, BEZ], [0.78, -3], [0.9, 0]] } } };
-C.heart_look = { dur: 1.6, tracks: { bas: { rot: [[0, 0], [0.35, 7, 'inOut'], [1.1, 7], [1.5, 0, 'inOut']] }, kalpIsik: { alpha: [[0, 0], [0.4, 0.8, 'out'], [1.1, 0.6], [1.5, 0]] },
-  kol_arka_ust: { rot: [[0, 0], [0.4, 6, 'inOut'], [1.1, 6], [1.5, 0, 'inOut']] } } };
+C.tail_flick = { dur: 0.9, tracks: { kuyruk1: { rot: [[0, 0], [0.22, -7, 'sine'], [0.47, 10, BEZ], [0.72, -3, 'sine'], [0.9, 0, 'sine']] } } };
+C.heart_look = { dur: 1.6, tracks: merge(poseTracks([[0, com], [0.4, over(com, { bas: 14, kol_arka_ust: -40, kol_arka_alt: -110 }), 'inOut'], [1.1, over(com, { bas: 14, kol_arka_ust: -40, kol_arka_alt: -110 })], [1.5, com, 'inOut']]), {
+  kalpIsik: { alpha: [[0, 0], [0.4, 0.8, 'out'], [1.1, 0.6], [1.5, 0]] } }) };
 C.crown_shake = { dur: 0.8, tracks: { bas: { rot: [[0, 0], [0.12, -3, 'sine'], [0.26, 4, 'sine'], [0.4, -3, 'sine'], [0.54, 2, 'sine'], [0.7, 0, 'sine']] },
   tac_arka: { rot: [[0, 0], [0.2, 5], [0.34, -4], [0.5, 3], [0.66, 0]] }, tac_on: { rot: [[0, 0], [0.22, 4], [0.36, -3], [0.52, 2], [0.68, 0]] } } };
-C.stretch = { dur: 1.7, tracks: merge(poseTracks([[0, com], [0.5, mix(com, tutun, 0.45), 'inOut'], [1.0, mix(com, tutun, 0.45)], [1.6, com, 'inOut']]), {
-  cene: { rot: [[0, 0], [0.5, -10, 'inOut'], [1.0, -12], [1.5, 0, 'inOut']] } }) };
-// spin: lean forward toward the reels, hold the grip (reels loop)
-C.spin = { dur: 0.6, tracks: poseTracks([[0, com], [0.15, over(com, { _root: [0, 0, -9] }), 'sine'], [0.6, mix(com, tutun, 0.5), BEZ]]) };
-C.reels = { dur: 1.6, loop: true, tracks: merge(poseTracks([[0, mix(com, tutun, 0.5)], [0.8, mix(com, tutun, 0.58), 'inOut'], [1.6, mix(com, tutun, 0.5), 'inOut']]), {}) };
-// anticipate: grips the column rim, tail whips fast
-C.anticipate = { dur: 0.8, loop: true, tracks: merge(poseTracks([[0, tutun], [0.4, over(tutun, { kuyruk1: -60, kuyruk2: -10 }), 'inOut'], [0.8, tutun, 'inOut']]), {
+C.stretch = { dur: 1.7, tracks: merge(poseTracks([[0, com], [0.5, over(com, { _root: [0, 0, 4], bas: -14, kol_on_ust: 40, kol_on_alt: 30, kol_arka_ust: -120, kol_arka_alt: -30 }), 'inOut'], [1.0, over(com, { _root: [0, 0, 4], bas: -14, kol_on_ust: 40, kol_on_alt: 30, kol_arka_ust: -120, kol_arka_alt: -30 })], [1.6, com, 'inOut']]), {
+  cene: { rot: [[0, 0], [0.5, -12, 'inOut'], [1.0, -14], [1.5, 0, 'inOut']] } }) };
+// spin: leans toward the reels, the near paw reaching (reels loop)
+C.spin = { dur: 0.6, tracks: poseTracks([[0, com], [0.15, over(com, { _root: [0, 0, -4] }), 'sine'], [0.6, mix(com, BAK, 0.6), BEZ]]) };
+C.reels = { dur: 1.6, loop: true, tracks: poseTracks([[0, mix(com, BAK, 0.6)], [0.8, mix(com, BAK, 0.72), 'inOut'], [1.6, mix(com, BAK, 0.6), 'inOut']]) };
+// anticipate: leans in, paw out toward the slowed column, tail whips fast
+C.anticipate = { dur: 0.8, loop: true, tracks: merge(poseTracks([[0, BAK], [0.4, over(BAK, { kuyruk1: -62 }), 'inOut'], [0.8, BAK, 'inOut']]), {
   bas: { rot: [[0, 0], [0.2, 1.5], [0.4, 0], [0.6, 1.5], [0.8, 0]] } }) };
-// throw (small win): wind up, hurl the heart at the board, heart regrows in the paw
+// throw (small win): wind-up low at the side, release high on the right, the heart leaves the paw and regrows
 C.throw = { dur: 1.3, tracks: merge(poseTracks([
-  [0, com], [0.26, over(mix(com, fir, 0.2), { kol_arka_ust: -160, kol_arka_alt: 30, _root: [0, 0, -14] }), 'sine', { gy: 9, gx: 6 }],
-  [0.5, firT, 'inOut', { gy: -14, gx: -7, ey: 'quadOut' }], [0.66, firT, null, { gy: -10, gx: -7 }], [1.24, com, 'inOut', { gy: 0, gx: 0 }]]), {
+  [0, com], [0.26, FKUR, 'sine', { gy: 3, gx: 4 }],
+  [0.5, FBIR, 'inOut', { gy: -4, gx: -5, ey: 'quadOut' }], [0.66, FBIR, null, { gy: -2, gx: -5 }], [1.24, com, 'inOut', { gy: 0, gx: 0 }]]), {
   kalp: { alpha: [[0, 1], [0.44, 1], [0.48, 0, 'lin'], [0.8, 0], [0.92, 1, 'out']], sx: [[0.8, 0.4], [0.98, 1.2, 'out'], [1.1, 1]], sy: [[0.8, 0.4], [0.98, 1.2, 'out'], [1.1, 1]] },
   kalpIsik: { alpha: [[0, 0], [0.3, 0.9, 'out'], [0.44, 0.9], [0.5, 0], [0.86, 0], [0.98, 1, 'out'], [1.28, 0]] } }),
   events: [[0.46, 'fx', 'firlat', { part: 'kalp' }], [0.4, 'sfx', 'heart_throw']] };
-// leap (big win): deep crouch, leap up off the step, mid-air sicrama, land with a squash, then roar
-const roarPose = over(kuk, { _root: [0, 0, -6] }), sicT = over(sic, { _root: [0, 0, -17] });
+// leap (big win): knees bend, a short leap off the stone, mid-air sicrama, land with a squash (dust at the feet), then roar
+const roarPose = over(KUK, { _root: [0, 0, -6] }), sicT = over(sic, { _root: [0, 0, -6], kuyruk1: -88, kuyruk2: 55, kuyruk3: 70 });   // the tail keeps its crouch curve in the air (no whip: clip audit)
 C.leap = { dur: 1.9, tracks: merge(poseTracks([
-  [0, com], [0.26, over(com, { bacak_on_ust: 105, bacak_arka_ust: 80, _root: [0, 0, -16] }), 'sine', { gy: 8 }],
-  [0.5, sicT, BEZ, { gy: -64, ey: 'quadOut' }], [0.74, mix(sicT, com, 0.4), 'sine', { gy: -40, ey: 'quadIn' }],
-  [0.9, com, 'sine', { gy: 6, ey: 'quadIn' }], [1.02, com, 'sine', { gy: 0, ey: 'out' }],
+  [0, com], [0.26, COMEL, 'sine', { gy: 23 }],
+  [0.5, sicT, BEZ, { gy: -48, ey: 'quadOut' }], [0.72, mix(sicT, com, 0.4), 'sine', { gy: -26, ey: 'quadIn' }],
+  [0.86, COMEL, 'sine', { gy: 23, ey: 'quadIn' }], [1.02, com, 'sine', { gy: 0, ey: 'out' }],
   [1.22, roarPose, BEZ], [1.5, roarPose], [1.86, com, 'inOut']]), {
-  $root: { sy: [[0, 1], [0.26, 0.93, 'sine'], [0.46, 1.06, 'out'], [0.86, 1], [0.92, 0.9, 'out'], [1.04, 1.03, 'sine'], [1.14, 1]], sx: [[0, 1], [0.26, 1.04], [0.46, 0.96, 'out'], [0.86, 1], [0.92, 1.07, 'out'], [1.04, 0.99], [1.14, 1]] },
+  $root: { sy: [[0, 1], [0.26, 0.96, 'sine'], [0.46, 1.04, 'out'], [0.84, 1], [0.9, 0.95, 'out'], [1.04, 1.02, 'sine'], [1.14, 1]] },
   kas_sol: { alpha: [[1.06, 0], [1.2, 1, 'out'], [1.55, 1], [1.75, 0]] }, kas_sag: { alpha: [[1.06, 0], [1.2, 1, 'out'], [1.55, 1], [1.75, 0]] },
   kalpIsik: { alpha: [[1.1, 0], [1.25, 1, 'out'], [1.8, 0]] } }),
-  events: [[0.3, 'sfx', 'jaguar_leap'], [0.9, 'fx', 'inis', {}], [1.2, 'sfx', 'jaguar_roar'], [1.2, 'fx', 'kukre', { part: 'cene' }]] };
-// roar (multiplier): head up, jaw wide, brows down
-C.roar = { dur: 1.2, tracks: merge(poseTracks([[0, com], [0.2, over(mix(com, kuk, 0.3), { bas: 18, cene: 0 }), 'sine', { gy: 7, gx: 4 }], [0.42, kukT, BEZ, { gy: -12, gx: -5, ey: 'quadOut' }], [0.8, over(kukT, { cene: -22 }), null, { gy: -9, gx: -5 }], [1.16, com, 'inOut', { gy: 0, gx: 0 }]]), {
+  events: [[0.3, 'sfx', 'jaguar_leap'], [0.88, 'fx', 'inis', {}], [1.2, 'sfx', 'jaguar_roar'], [1.2, 'fx', 'kukre', { part: 'cene' }]] };
+// roar (multiplier): head up, jaw wide, brows down; the feet stay on the stone
+C.roar = { dur: 1.2, tracks: merge(poseTracks([[0, com], [0.2, over(mix(com, KUK, 0.3), { bas: 18, cene: 0 }), 'sine', { gy: 3 }], [0.42, kukT, BEZ, { gy: -2, ey: 'quadOut' }], [0.8, over(kukT, { cene: -22 }), null, { gy: 0 }], [1.16, com, 'inOut', { gy: 0 }]]), {
   kas_sol: { alpha: [[0.3, 0], [0.42, 1, 'out'], [0.8, 1], [1.0, 0]] }, kas_sag: { alpha: [[0.3, 0], [0.42, 1, 'out'], [0.8, 1], [1.0, 0]] },
-  $root: { sy: [[0, 1], [0.2, 0.96], [0.42, 1.04, 'out'], [0.8, 1.02], [1.1, 1]] } }),
+  $root: { sy: [[0, 1], [0.2, 0.97], [0.42, 1.03, 'out'], [0.8, 1.01], [1.1, 1]] } }),
   events: [[0.4, 'sfx', 'jaguar_roar'], [0.42, 'fx', 'kukre', { part: 'cene' }]] };
-// sad (dead spin now and then): head drops, tail droops
-C.sad = { dur: 1.3, tracks: merge(poseTracks([[0, com], [0.4, over(com, { bas: 22, kuyruk1: -30, kuyruk2: -10, tac_arka: 4, tac_on: 4, kol_on_ust: 8 }), 'inOut', { gy: 7 }], [0.9, over(com, { bas: 20, kuyruk1: -32, kol_on_ust: 8 }), null, { gy: 8 }], [1.28, com, 'inOut', { gy: 0 }]]), {
-  kas_sol: { alpha: [[0.2, 0], [0.4, 0.8], [0.9, 0.8], [1.1, 0]] }, kas_sag: { alpha: [[0.2, 0], [0.4, 0.8], [0.9, 0.8], [1.1, 0]] } }) };
-// bonus (held during free spins): proud, heart raised and burning
-C.bonus = { dur: 2.4, loop: true, tracks: merge(poseTracks([[0, mix(com, kuk, 0.25)], [1.2, mix(com, kuk, 0.35), 'inOut'], [2.4, mix(com, kuk, 0.25), 'inOut']]), {
-  kalpIsik: { alpha: [[0, 0.6], [1.2, 1], [2.4, 0.6]] }, kuyruk2: { rot: [[0, 0], [0.6, 8], [1.2, 0], [1.8, -8], [2.4, 0]] } }) };
-// bonus trigger: leap-roar shorter variant with a long hold
-C.bonus_trigger = { dur: 2.0, tracks: merge(poseTracks([[0, com], [0.3, over(com, { _root: [0, 0, -18], bacak_on_ust: 105 }), 'sine', { gy: 6 }], [0.56, kukT, BEZ, { gy: -30, ey: 'quadOut' }],
+// sad (dead spin now and then): the painted sad head (closed mouth), head drops, shoulders and tail sink, the ruby hangs low
+C.sad = { dur: 1.3, tracks: merge(poseTracks([[0, com], [0.35, UZ, 'inOut'], [0.95, over(UZ, { bas: 19 })], [1.28, com, 'inOut']]), {
+  bas: { tex: [[0, 'bas'], [0.12, 'bas_uzgun'], [1.18, 'bas']] }, cene: { visible: [[0, true], [0.12, false], [1.18, true]] } }) };
+// bonus (held during free spins): proud, the heart raised beside the shoulder and burning
+const GURUR = over(mix(com, KUK, 0.25), { kol_arka_ust: -110, kol_arka_alt: -30 });
+C.bonus = { dur: 2.4, loop: true, tracks: merge(poseTracks([[0, GURUR], [1.2, over(GURUR, { kol_arka_ust: -118 }), 'inOut'], [2.4, GURUR, 'inOut']]), {
+  kalpIsik: { alpha: [[0, 0.6], [1.2, 1], [2.4, 0.6]] }, kuyruk1: { rot: [[0, 0], [0.6, 5], [1.2, 0], [1.8, -5], [2.4, 0]] } }) };
+// bonus trigger: knees bend, a short hop, roar with the heart up, then back to the stance
+C.bonus_trigger = { dur: 2.0, tracks: merge(poseTracks([[0, com], [0.3, COMEL, 'sine', { gy: 23 }], [0.56, kukT, BEZ, { gy: -26, ey: 'quadOut' }],
   [0.8, kukT, 'sine', { gy: 0, ey: 'quadIn' }], [1.5, over(kukT, { cene: -20, bas: -12 })], [1.96, com, 'inOut']]), {
   kas_sol: { alpha: [[0.5, 0], [0.62, 1], [1.5, 1], [1.7, 0]] }, kas_sag: { alpha: [[0.5, 0], [0.62, 1], [1.5, 1], [1.7, 0]] },
   kalpIsik: { alpha: [[0.4, 0], [0.6, 1, 'out'], [1.6, 0.8], [1.96, 0]] } }),
   events: [[0.56, 'sfx', 'jaguar_roar'], [0.56, 'fx', 'kukre', { part: 'cene' }]] };
+// bonus intro holds (each loops a slow breath of its own stance)
+C.giris_gunes = { dur: 2.0, loop: true, tracks: merge(poseTracks([[0, GUNES], [1.0, over(GUNES, { kol_arka_ust: -155, kol_on_ust: 146, bas: -21 }), 'inOut'], [2.0, GUNES, 'inOut']]), {
+  kalpIsik: { alpha: [[0, 0.8], [1.0, 1], [2.0, 0.8]] } }) };
+// bonus total on the Serpent / MAX summit (audit 7, K1): the same paws-up hold on near-straight legs, so both soles fit on
+// the top block's face (giris_gunes spreads them wider than the block)
+const DAR = { bacak_on_ust: 2, bacak_on_alt: -2, bacak_arka_ust: -2, bacak_arka_alt: 2 };
+C.toplam_dur = { dur: 2.0, loop: true, tracks: merge(poseTracks([[0, over(GUNES, DAR)], [1.0, over(GUNES, Object.assign({ kol_arka_ust: -155, kol_on_ust: 146, bas: -21 }, DAR)), 'inOut'], [2.0, over(GUNES, DAR), 'inOut']]), {
+  kalpIsik: { alpha: [[0, 0.8], [1.0, 1], [2.0, 0.8]] } }) };
+C.giris_savas = { dur: 1.6, loop: true, tracks: merge(poseTracks([[0, SAVAS, null, SAVAS_GY], [0.8, over(SAVAS, { kol_on_ust: 100, cene: -28 }), 'inOut', SAVAS_GY], [1.6, SAVAS, 'inOut', SAVAS_GY]]), {
+  kas_sol: { alpha: [[0, 1], [1.6, 1]] }, kas_sag: { alpha: [[0, 1], [1.6, 1]] } }) };
+C.giris_gece = { dur: 2.2, loop: true, tracks: merge(poseTracks([[0, GECE], [1.1, over(GECE, { bas: -37, cene: -33 }), 'inOut'], [2.2, GECE, 'inOut']]), {
+  kalpIsik: { alpha: [[0, 0.5], [1.1, 0.9], [2.2, 0.5]] } }) };
 
+// the one-piece tail: the hidden kuyruk2 / kuyruk3 bones carry no tracks
+for (const c of Object.values(C)) { delete c.tracks.kuyruk2; delete c.tracks.kuyruk3; }
 const MASKOT = {
   name: 'jaguar', size: [300, 320], base: [-2, 75], fade: 0.16,
   parts: mascotParts,
@@ -383,6 +438,8 @@ const MASKOT = {
     anticipate: { loop: true, priority: 1 },
     react_small: { clip: 'throw', priority: 1 }, react_big: { clip: 'leap', priority: 2 }, carpan: { clip: 'roar', priority: 1 },
     sad: { clip: 'sad' }, bonus: { clip: 'bonus', loop: true, priority: 1 }, bonus_trigger: { clip: 'bonus_trigger', priority: 3 },
+    giris_gunes: { clip: 'giris_gunes', loop: true, priority: 1 }, giris_savas: { clip: 'giris_savas', loop: true, priority: 1 }, giris_gece: { clip: 'giris_gece', loop: true, priority: 1 },
+    toplam_dur: { clip: 'toplam_dur', loop: true, priority: 1 },
   },
   clips: C,
 };

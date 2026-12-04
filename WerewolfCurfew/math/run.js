@@ -64,12 +64,12 @@ function optimise(pays, cost, nat, grp, shares) {
 
 // what the report says about a book
 function info(b) {
-  const x = { kind: 'none', fsWin: 0, spins: 0, extra: 0, retrig: 0, sticky: 0, endMoon: 0, maxClaw: 1, maxMult: 1, lines: 0, bigMoon: 0 };
+  const x = { kind: 'none', firstBonus: -1, firstTwo: 0, fsWin: 0, spins: 0, extra: 0, retrig: 0, sticky: 0, endMoon: 0, maxClaw: 1, maxMult: 1, lines: 0, bigMoon: 0 };
   for (const e of b.events) {
     if (e.type === 'fsTrigger') x.kind = e.kind;
     else if (e.type === 'fsEnd') { x.fsWin = e.win; x.spins = e.spins; x.extra = e.extra; x.endMoon = e.moon; }
     else if (e.type === 'retrigger') x.retrig++;
-    else if (e.type === 'reveal') { if (e.sticky.length + e.claws.length > x.sticky && x.kind === 'full') x.sticky = e.sticky.length + e.claws.length; }
+    else if (e.type === 'reveal') { if (x.firstBonus < 0) { x.firstBonus = e.bonus.length; x.firstTwo = e.bonusCols[0] + e.bonusCols[1]; } if (e.sticky.length + e.claws.length > x.sticky && x.kind === 'full') x.sticky = e.sticky.length + e.claws.length; }
     else if (e.type === 'lines') for (const l of e.lines) { x.lines++; if (l.claw > x.maxClaw) x.maxClaw = l.claw; }
     else if (e.type === 'moonWin') { if (e.moonMult > x.bigMoon) x.bigMoon = e.moonMult; }
   }
@@ -183,7 +183,13 @@ const index = { modes: [] }, pack = { modes: {} };
       winTiers: { atLeast20xOneIn: oneIn(W, W20), atLeast100xOneIn: oneIn(W, W100), atLeast1000xOneIn: oneIn(W, W1000) },
       risk: risk(pays, w, cost), seconds: +((Date.now() - t0) / 1000).toFixed(1),
     };
-    if (mode === 'mystery') M.mysteryShares = Object.fromEntries(layers.map((L, k) => [L.ad, +(Wl[k] / W).toPrecision(10)]));
+    if (mode === 'mystery') {
+      M.mysteryShares = Object.fromEntries(layers.map((L, k) => [L.ad, +(Wl[k] / W).toPrecision(10)]));
+      // owner rule (2 Dec 2026): every Mystery opening spin shows a BONUS on reels 1 and 2
+      const byResult = {}; let two = 0;
+      for (let i = 0; i < inf.length; i++) { const a = layers[grp[i]].ad, c = byResult[a] || (byResult[a] = {}); c[inf[i].firstBonus] = (c[inf[i].firstBonus] || 0) + 1; if (inf[i].firstTwo >= 2) two++; }
+      M.mysteryFirstTwo = { books: inf.length, withTwoOnReels12: two, bonusCountByResult: byResult };
+    }
     if (mode === 'night') M.nightZeroPayPct = +((W - Whit) / W * 100).toFixed(6);
     // Mystery top-result floor (kurallar.md 6): per layer weighted min, p10, median and the share paid below the Mystery price
     if (mode === 'mystery' || E.isSpin(mode)) {
@@ -232,6 +238,7 @@ const index = { modes: [] }, pack = { modes: {} };
     maxCost: all.every(m => m.cost <= R.enCokMaliyet),
     mysterySharesExact: !report.modes.mystery || E.T.mystery.kinds.every((k, i) => Math.abs(report.modes.mystery.mysteryShares[k] - E.T.mystery.p[i]) < 1e-8),
     nightAlwaysPays: !report.modes.night || report.modes.night.nightZeroPayPct === 0,
+    mysteryFirstTwoReels: !report.modes.mystery || (report.modes.mystery.mysteryFirstTwo && report.modes.mystery.mysteryFirstTwo.withTwoOnReels12 === report.modes.mystery.mysteryFirstTwo.books),
     mysteryTopFloor: all.every(m => !m.resultFloor || !m.resultFloor.layers.unh || (m.resultFloor.layers.unh.belowPricePct === 0 && m.resultFloor.layers.unh.p10X >= 1.5 * m.resultFloor.price)),
   };
   console.log('checks', report.checks);

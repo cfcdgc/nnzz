@@ -11,7 +11,7 @@
      one new statue per paying run taken from its fresh symbols, climbs, respin / bonus counters, bonus openings (Stone
      Garden 2 stone WILDs on separate columns, Gorgon Glare one stone WILD column, Unveiled the middle row), Unveiled's
      floor, win cap, bonus and round totals; sampled books (and every max win) rebuilt by the engine byte for byte;
-   - Mystery: every outcome's floor figures from the table; the top outcome never pays below the Mystery price.
+   - Mystery: columns 1-2 show 2 BONUS in every book (empty outcome exactly 2); every outcome's floor figures from the table; the top outcome never pays below the Mystery price.
    Writes math/validation.json; prints "All checks passed." only on a full verification with no error.
      node math/verify.js [--modes base,garden]                                                                       */
 'use strict';
@@ -138,6 +138,8 @@ function replay(b, mode, layerKey, check) {
   // layer: the paid spin's BONUS count
   if (mode === 'base' || mode === 'hiss') check(BONUS_OF(r0.nBonus) === (layerKey === 'none' ? null : layerKey), 'round is in the wrong layer ' + id);
   if (mode === 'mystery') check(BONUS_OF(r0.nBonus) === (layerKey === 'none' ? null : layerKey) && (layerKey !== 'unveiled' || r0.nBonus === 5), 'Mystery BONUS count ' + id);
+  // owner rule (2 Dec 2026): every Mystery spin shows a BONUS on columns 1 and 2; the empty outcome stops at exactly 2
+  if (mode === 'mystery') { const r = ev.find(e => e.type === 'reveal'); check(r && r.bonusPerCol && r.bonusPerCol[0] + r.bonusPerCol[1] >= 2 && (layerKey !== 'none' || r0.nBonus === 2), 'Mystery: fewer than 2 BONUS on columns 1-2 (or the empty outcome is not exactly 2) ' + id); }
   if (mode === 'garden' || mode === 'glare') check(BONUS_OF(r0.nBonus) === mode && r0.nBonus === { garden: 3, glare: 4 }[mode], 'bought bonus opens with the wrong BONUS count ' + id);
   if (capped) { want('wincap'); i++; }
   else {

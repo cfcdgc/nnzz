@@ -1,6 +1,6 @@
 # Jaguar Heartbreak (AW29) — OKU
 
-AsteraWorks · slug `jaguar-heartbreak` · sürüm 0.1.0 · portlar 8840–8849 · kit ui-core 0.3.0 (AW v3).
+AsteraWorks · slug `jaguar-heartbreak` · sürüm 0.2.0 · portlar 8840–8849 · kit ui-core 0.3.1 (AW v3).
 Tasarım ve kararlar `TASARIM.md`, şef notları ve "karar: ajan" kayıtları `SEF-NOTLARI.md`, sanat `art/SANAT-DURUM.md`.
 
 ```
@@ -26,7 +26,7 @@ Portlar: sahte RGS + oyun 8840, `serve.js` 8841, `checks` 8842, `ui-olcum` / `ma
 | UI ölçümü | `node tools/ui-olcum.js aw` | `qa/ui-olcum/aw/ozet.txt` |
 | Kanıt | `node tools/kanit.js` | `qa/kanit/` |
 | Ses denetimi | `node tools/ses-denetim.js` | `qa/ses/` |
-| Paket | `python tools/package-release.py --kuru`, sonra `--kuru`'suz | `release/v0.1.0/` |
+| Paket | `python tools/package-release.py --kuru`, sonra `--kuru`'suz | `release/v0.2.0/` |
 | Artıklar / sunucular | `node tools/temizle.js --kapat` | — |
 
 Test turları hep motorla bulunur (`math/validation.json` örnekleri ya da `kimlikBul`); rastgele spin döngüsü yok.

@@ -201,6 +201,9 @@ const GRUPLAR = {
     t('winning spin: hooks in order, the round total reaches the shell', [o.kanca, o.son.win.total, o.son.final.win], [['spinStart', 'win', 'spinEnd', 'final'], b.payoutMultiplier, b.payoutMultiplier]);
     t('winning spin: end-round sent once, balance = RGS, the bar shows the paid amount', [istek('/wallet/end-round').length, d.balance, await metin('bar-win-value')], [1, 998 * S + b.payoutMultiplier * S / 100, '$' + para(b.payoutMultiplier * S / 100, true)]);
     t('the board shows the book\'s board', await p.eval('SahneOyun.tahta.tahta()'), b.events.find(e => e.type === 'reveal').board);
+    // chief 2 Dec night: ways shown together, at most one round one by one, then everything gone; 3 s after the spin end the board is clean
+    await sleep(3000); const td = await sahne().then(s => [s.oyun.tahtaDurum, s.oyun.sayac.sunumBitti || 0]);
+    t('win marks fade: 3 s after the spin end no dimming, no win frames, no way traces', [td[0].karartilan, td[0].kazanan, td[0].iz, td[1] >= 1], [0, 0, 0, true]);
     const m = kitap('base', ID.kalp), mw = m.events.find(e => e.type === 'win'), k0 = (await sahne()).oyun.sayac;
     mock.ayar({ force: { base: ID.kalp } }); await spin();
     const s1 = (await sahne()).oyun;
@@ -228,6 +231,9 @@ const GRUPLAR = {
     ok('bonus trigger: the shell\'s bonus card opens and waits for the player', await kadar(`${K}.durum().bekleyen === 'bonusintro'`, 20000), await durum().then(d => d.bekleyen));
     const ft = fsOf(b);
     t('bonus card: name and spins from the engine', [await metin('bonusintro-name'), await metin('bonusintro-spins-value')], [ft.name, String(ft.spins)]);
+    // ui-core 0.3.1 (chief 2 Dec night): the game's own full-screen intro scene, the kit card steps aside; the held frame carries the painted count
+    const gd = (await sahne()).oyun.giris;
+    t('bonus intro: the game\'s own scene (not the kit card) holds its last frame with the painted title and count', [gd && gd.kind, gd && gd.tamam, gd && gd.sayi, gd && gd.ad, await p.eval(`document.querySelector('[data-ui="bonusintro"]').classList.contains('is-sahne')`), await J('window.__oyun.giris || 0')], ['fifth', true, String(ft.spins), 1, true, 1]);
     const once = await sahne();
     await p.eval('window.__tut = false');
     ok('bonus runs in the bonus look (stage flag set after the transition)', await kadar("SahneOyun.durum.bonus === 'fifth'", 15000));
@@ -237,6 +243,8 @@ const GRUPLAR = {
     t('hooks: bonusStart, one fsSpin per free spin, bonusEnd, final', [o.kanca.filter(k => k === 'bonusStart').length, o.kanca.filter(k => k === 'fsSpin').length, o.kanca.filter(k => k === 'bonusEnd').length, o.kanca[o.kanca.length - 1]], [1, fs_, 1, 'final']);
     t('bonus total card got the bonus win; the round total is the book\'s', [o.son.bonusEnd.win, o.son.bonusEnd.skipped, o.son.final.win], [son.win, false, b.payoutMultiplier]);
     t('two transitions (in and out); the stage is back in the base look', [s.oyun.sayac.gecis - once.oyun.sayac.gecis, s.oyun.bonus, d.bonus], [2, null, null]);
+    // ui-core 0.3.3 (denetim3 red 5): the bonus total is the game's own scene, not the kit card; it is gone once the base look is back
+    t('bonus total: the game own count scene played once and left the screen', [await J('window.__oyun.toplamSahne || 0'), s.oyun.sayac.toplamSahne || 0, s.oyun.toplam], [1, 1, null]);
     t('balance after the bonus = RGS', d.balance, 999 * S + b.payoutMultiplier * S / 100);
     hataYok();
     // a retrigger reaches the shell
@@ -423,6 +431,7 @@ const GRUPLAR = {
     const o = await oyun(), s = (await sahne()).oyun;
     t('Feathered Serpent: one strike per serpent event (' + n + ', ' + cells + ' cells), never on screen while a win is shown, gone at the end', [s.sayac.yilan - k0.yilan, s.sayac.yilanKazancta || 0, s.yilan], [n, 0, false]);
     t('Feathered Serpent: one bonus, the round total is the book\'s, back to the base look', [o.kanca.filter(k => k === 'bonusStart').length, o.son.final.win, s.bonus], [1, b.payoutMultiplier, null]);
+    t('Feathered Serpent: its own intro scene ran once and is gone', [(s.sayac.giris || {}).serpent - ((k0.giris || {}).serpent || 0), s.giris], [1, null]);
     hataYok();
   },
 
@@ -439,6 +448,7 @@ const GRUPLAR = {
     const o = await oyun(), s = (await sahne()).oyun;
     t('Night of the Jaguar: the 300x floor is played on stage (nightFloor, +' + nf.add / 100 + 'x), the round total is the book\'s (' + b.payoutMultiplier / 100 + 'x)', [s.sayac.taban300 - (k0.taban300 || 0), o.son.final.win, o.son.bonusEnd.win], [1, b.payoutMultiplier, b.events.find(e => e.type === 'fsEnd').win]);
     t('after the Night: the stepped pyramid again', [s.gece, s.tahta, s.cerceve], [false, 'piramit', { duz: false, blok: 0 }]);
+    t('Night of the Jaguar: its own intro scene ran once and is gone', [(s.sayac.giris || {}).night - ((k0.giris || {}).night || 0), s.giris], [1, null]);
     hataYok();
   },
 

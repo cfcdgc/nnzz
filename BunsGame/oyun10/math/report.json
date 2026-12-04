@@ -4,7 +4,7 @@
   "targetRtp": 0.9669,
   "wincap": 5000,
   "scale": 1,
-  "engineSha256": "97a8ea66c00bcb8fcff2babad7757a67e84249dc54dad5b3510f233787b4d9d9",
+  "engineSha256": "e38026d92fbfbf4971f60045eed9ca4dda3be1e0d5dbfa636af1ab4712debe34",
   "tuning": {
     "wincap": 500000,
     "weight": {
@@ -1008,19 +1008,19 @@
       "hitOneIn": 1,
       "minWin": 0,
       "maxWin": 5000,
-      "maxWinOneIn": 653,
-      "maxWinRounds": 2119,
-      "tilt": -0.0166,
-      "naturalRtp": 97.305,
+      "maxWinOneIn": 655,
+      "maxWinRounds": 2106,
+      "tilt": -0.0157,
+      "naturalRtp": 97.273,
       "naturalRtpStdErr": 0.281,
       "weightModel": {
-        "lambda": -0.01657834420498685,
-        "scale": 16885271550.743826
+        "lambda": -0.0157097184637719,
+        "scale": 16837426294.821404
       },
-      "books": 87755,
-      "bookBytes": 47838003,
-      "bytesPerBook": 545.1,
-      "seconds": 280.3,
+      "books": 87741,
+      "bookBytes": 47612571,
+      "bytesPerBook": 542.6,
+      "seconds": 362.1,
       "strata": [
         {
           "key": "river",
@@ -1028,11 +1028,11 @@
           "sims": 25000,
           "search": 800000,
           "keepX": 300,
-          "kept": 5844,
-          "naturalMeanX": 30.6195,
-          "pct": 50.000002,
+          "kept": 5784,
+          "naturalMeanX": 30.9645,
+          "pct": 50.0000019,
           "oneIn": 2,
-          "meanWinX": 30.437
+          "meanWinX": 30.787
         },
         {
           "key": "arms",
@@ -1040,11 +1040,11 @@
           "sims": 25000,
           "search": 500000,
           "keepX": 1000,
-          "kept": 1496,
-          "naturalMeanX": 142.5001,
-          "pct": 35.0000019,
+          "kept": 1513,
+          "naturalMeanX": 142.1522,
+          "pct": 35.0000004,
           "oneIn": 2.86,
-          "meanWinX": 141.897
+          "meanWinX": 141.578
         },
         {
           "key": "stacked",
@@ -1052,79 +1052,79 @@
           "sims": 25000,
           "search": 200000,
           "keepX": 2500,
-          "kept": 6491,
-          "naturalMeanX": 700.6565,
-          "pct": 14.9999961,
+          "kept": 6549,
+          "naturalMeanX": 699.9482,
+          "pct": 14.9999977,
           "oneIn": 6.67,
-          "meanWinX": 695.499
+          "meanWinX": 695.079
         }
       ],
       "bonuses": {
         "river": {
           "oneIn": 2,
-          "rounds": 30655,
-          "meanX": 29.71,
-          "stdDevX": 69.5,
+          "rounds": 30599,
+          "meanX": 30.2,
+          "stdDevX": 69.8,
           "minX": 0,
           "q10X": 2.45,
-          "q25X": 5.6,
-          "medianX": 13.45,
-          "q75X": 32.15,
-          "q90X": 64.95,
-          "q99X": 241.55,
+          "q25X": 5.55,
+          "medianX": 13.5,
+          "q75X": 32.3,
+          "q90X": 66.4,
+          "q99X": 254.75,
           "maxX": 5000,
-          "pBelow10x": 0.41012,
-          "pBelow20x": 0.61789,
-          "pBelow100x": 0.95007,
-          "pAtLeast500x": 0.00278,
-          "pAtLeast1000x": 0.000587,
-          "pAtLeast5000x": 0.000009,
-          "pMaxWin": 0.000025,
-          "maxWinOneIn": 40203
+          "pBelow10x": 0.41234,
+          "pBelow20x": 0.61656,
+          "pBelow100x": 0.9471,
+          "pAtLeast500x": 0.002785,
+          "pAtLeast1000x": 0.000578,
+          "pAtLeast5000x": 0.00001,
+          "pMaxWin": 0.000019,
+          "maxWinOneIn": 52617
         },
         "arms": {
           "oneIn": 2.86,
-          "rounds": 26429,
-          "meanX": 141.23,
-          "stdDevX": 149,
-          "minX": 5.3,
-          "q10X": 52.2,
+          "rounds": 26444,
+          "meanX": 141,
+          "stdDevX": 148.3,
+          "minX": 5.7,
+          "q10X": 51.95,
           "q25X": 73.45,
-          "medianX": 109.7,
-          "q75X": 164.8,
-          "q90X": 249.5,
-          "q99X": 599.6,
+          "medianX": 108.7,
+          "q75X": 163.5,
+          "q90X": 248.7,
+          "q99X": 612.45,
           "maxX": 5000,
-          "pBelow10x": 0.00032,
-          "pBelow20x": 0.00298,
-          "pBelow100x": 0.43996,
-          "pAtLeast500x": 0.016554,
-          "pAtLeast1000x": 0.002901,
-          "pAtLeast5000x": 0.000105,
-          "pMaxWin": 0.000164,
-          "maxWinOneIn": 6094.3
+          "pBelow10x": 0.00008,
+          "pBelow20x": 0.00274,
+          "pBelow100x": 0.44394,
+          "pAtLeast500x": 0.017982,
+          "pAtLeast1000x": 0.002931,
+          "pAtLeast5000x": 0.000078,
+          "pMaxWin": 0.00014,
+          "maxWinOneIn": 7162.4
         },
         "stacked": {
           "oneIn": 6.67,
-          "rounds": 30671,
-          "meanX": 694.88,
-          "stdDevX": 700.2,
-          "minX": 258,
-          "q10X": 331.2,
-          "q25X": 361.2,
-          "medianX": 449.2,
-          "q75X": 729.2,
-          "q90X": 1201.8,
-          "q99X": 4932,
+          "rounds": 30698,
+          "meanX": 694.49,
+          "stdDevX": 700.7,
+          "minX": 253,
+          "q10X": 331.6,
+          "q25X": 361.8,
+          "medianX": 452.4,
+          "q75X": 725.8,
+          "q90X": 1187.6,
+          "q99X": 4946.4,
           "maxX": 5000,
           "pBelow10x": 0,
           "pBelow20x": 0,
           "pBelow100x": 0,
-          "pAtLeast500x": 0.427643,
-          "pAtLeast1000x": 0.138396,
-          "pAtLeast5000x": 0.00614,
-          "pMaxWin": 0.009742,
-          "maxWinOneIn": 102.6
+          "pAtLeast500x": 0.432467,
+          "pAtLeast1000x": 0.133787,
+          "pAtLeast5000x": 0.006077,
+          "pMaxWin": 0.009783,
+          "maxWinOneIn": 102.2
         }
       },
       "winAtLeastOneIn": {
@@ -1134,26 +1134,26 @@
         "100x": 2.7,
         "150x": 3.7,
         "250x": 5.3,
-        "500x": 14,
-        "1000x": 45.2,
-        "2500x": 201.9
+        "500x": 13.8,
+        "1000x": 46.7,
+        "2500x": 200.2
       },
       "multiplierShare": {
         "ofAllWins": 0.8587,
-        "ofWinsOf100xOrMore": 0.8712,
+        "ofWinsOf100xOrMore": 0.8711,
         "winsOf100xOrMoreOneIn": 2.7
       },
-      "roundsShowingLineX250OrMoreOneIn": 285.9,
+      "roundsShowingLineX250OrMoreOneIn": 288.2,
       "stackedFloorShare": 0,
       "risk": {
-        "stdDevBet": 367.68,
+        "stdDevBet": 367.593,
         "stdDevPerCost": 2.101,
-        "pAtLeast5000x": 0.001531,
+        "pAtLeast5000x": 0.001526,
         "pAtLeast10000x": 0,
-        "pMaxWin": 0.001531,
+        "pMaxWin": 0.001526,
         "etlOver40xCost": 0,
-        "cvar1pctBet": 2915,
-        "cvar1pctPerCost": 16.66
+        "cvar1pctBet": 2917.5,
+        "cvar1pctPerCost": 16.67
       },
       "mysteryOutcomes": [
         {
@@ -1161,41 +1161,41 @@
           "name": "Riverboat Night",
           "dice": 3,
           "sharePct": 50,
-          "meanX": 30.44,
+          "meanX": 30.79,
           "minX": 0,
-          "p10X": 2.9,
-          "medianX": 14.2,
-          "p90X": 65.75,
-          "belowPricePct": 98.164
+          "p10X": 2.8,
+          "medianX": 14.1,
+          "p90X": 67.1,
+          "belowPricePct": 97.933
         },
         {
           "key": "arms",
           "name": "All Eight Arms",
           "dice": 4,
           "sharePct": 35,
-          "meanX": 141.9,
-          "minX": 5.3,
-          "p10X": 52.75,
-          "medianX": 110.3,
-          "p90X": 250.5,
-          "belowPricePct": 77.777
+          "meanX": 141.58,
+          "minX": 7.75,
+          "p10X": 52.45,
+          "medianX": 109.4,
+          "p90X": 249.25,
+          "belowPricePct": 78.073
         },
         {
           "key": "stacked",
           "name": "Stacked Deck",
           "dice": 5,
           "sharePct": 15,
-          "meanX": 695.5,
-          "minX": 258,
-          "p10X": 331.6,
-          "medianX": 450,
-          "p90X": 1202,
+          "meanX": 695.08,
+          "minX": 253,
+          "p10X": 332.2,
+          "medianX": 453.3,
+          "p90X": 1187.8,
           "belowPricePct": 0
         }
       ]
     }
   },
-  "seconds": 1091,
+  "seconds": 362.2,
   "checks": {
     "rtpAt96_69": true,
     "rtpRange_96_0_96_7": true,
@@ -1261,13 +1261,22 @@
       "stdDevPerCost": "0.99 — inside strict limit (50 / 60, unit unconfirmed)"
     },
     "mystery": {
-      "p5000x": "0.001531 — inside strict limit (0.01 / 0.05)",
+      "p5000x": "0.001526 — inside strict limit (0.01 / 0.05)",
       "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
       "etlOver40x": "0 — inside strict limit (0.8 / 0.9)",
-      "cvarPerCost": "16.66 — inside strict limit (700)",
-      "cvarAbsolute": "2915 — inside strict limit (20,000 / 50,000)",
+      "cvarPerCost": "16.67 — inside strict limit (700)",
+      "cvarAbsolute": "2917.5 — inside strict limit (20,000 / 50,000)",
       "stdDevPerCost": "2.101 — inside strict limit (50 / 60, unit unconfirmed)"
     }
   },
-  "fullBuild": true
+  "fullBuild": true,
+  "rebuilt": [
+    {
+      "modes": [
+        "mystery"
+      ],
+      "at": "2026-12-02T12:04:54.855Z",
+      "why": "Mystery 2 columns (kurallar.md 6)"
+    }
+  ]
 }

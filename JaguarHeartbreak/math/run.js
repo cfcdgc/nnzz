@@ -13,8 +13,10 @@
    asks for it, an extended search that keeps only max-win rounds. Max win comes only from natural rounds.
    RTP: one exponential tilt per mode on log-payout inside every group (the groups keep their exact shares).
 
-     node math/run.js [--modes base,fifth] [--rtp 96.22] [--sims-carpan 0.1] [--no-books]
+     node math/run.js [--modes base,fifth [--merge]] [--rtp 96.22] [--sims-carpan 0.1] [--no-books]
    --modes builds only those modes and leaves index.json, report.json and the demo pack alone.
+   --modes ... --merge (2 Dec, Mystery 2 columns): rebuilds only those modes and merges them into the existing full
+   report.json (checks recomputed over every mode) and demo pack; the other modes' files and index.json stay untouched.
    Needs Node 22.15+ (built-in zstd). A full build is a heavy job: run it through <root>/orkestra/sira.js.            */
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), { once } = require('events');
@@ -23,7 +25,7 @@ const E = require(path.join(ROOT, 'engine.js'));
 const AYAR = JSON.parse(fs.readFileSync(path.join(__dirname, 'ayar.json'), 'utf8'));
 
 const args = process.argv.slice(2), opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const ONLY = opt('--modes', null), BOOKS = !args.includes('--no-books'), KATSAYI = +opt('--sims-carpan', 1);
+const ONLY = opt('--modes', null), MERGE = !!ONLY && args.includes('--merge'), BOOKS = !args.includes('--no-books'), KATSAYI = +opt('--sims-carpan', 1);
 const TARGET = +opt('--rtp', AYAR.hedefRtp) / 100, BANT = AYAR.bant;
 if (!(BANT[0] <= TARGET * 100 && TARGET * 100 <= BANT[1])) { console.error('run.js: the target RTP must lie inside the band'); process.exit(2); }
 const modes = ONLY ? ONLY.split(',') : Object.keys(E.MODES);
@@ -181,6 +183,17 @@ const index = { modes: [] }, pack = { modes: {} };
       layerRep.map(x => `${x.ad} n=${x.sims}/${x.searched} caps=${x.maxWinRounds}`).join(' · ') + `  ${r.seconds}s`);
   }
 
+  // ---- --merge: the rebuilt modes replace their entries in the full report; every other mode keeps its figures ----
+  if (MERGE) {
+    if (!BOOKS) throw new Error('--merge needs the books');
+    const old = JSON.parse(fs.readFileSync(path.join(__dirname, 'report.json'), 'utf8'));
+    if (old.simsScale !== KATSAYI || old.targetRtp !== report.targetRtp) throw new Error('--merge: the existing report.json was built with another scale or target');
+    const fresh = report.modes;
+    for (const k of Object.keys(report)) delete report[k];
+    Object.assign(report, old);
+    for (const m of modes) { if (!report.modes[m]) throw new Error('--merge: ' + m + ' is not in report.json'); report.modes[m] = fresh[m]; }
+    report.rebuilt = (old.rebuilt || []).concat([{ modes, at: new Date().toISOString(), why: 'Mystery 2 columns (kurallar.md §6)' }]);
+  }
   // ---- the local copy of the Studio checks (limits in math/ayar.json) ----
   const all = Object.values(report.modes), rtps = all.map(m => m.rtp), R = AYAR.risk, base = report.modes[AYAR.tabanMod || 'base'];
   report.checks = {
@@ -204,7 +217,15 @@ const index = { modes: [] }, pack = { modes: {} };
   };
   console.log('checks', report.checks);
   const failed = Object.entries(report.checks).filter(([, v]) => !v).map(([k]) => k);
-  if (!ONLY) {
+  if (MERGE) {
+    fs.writeFileSync(path.join(__dirname, 'report.json'), JSON.stringify(report, null, 2));
+    const PF = path.join(ROOT, 'game', 'demo-pack.js'), txt = fs.readFileSync(PF, 'utf8'), at = txt.indexOf('window.OYUN_PAKET=');
+    const P = JSON.parse(txt.slice(at + 'window.OYUN_PAKET='.length).trim().replace(/;$/, ''));
+    for (const m of modes) { const x = report.modes[m]; P.modes[m] = pack.modes[m]; P.report.modes[m] = { rtp: x.rtp, cost: x.cost, label: x.label, maxWin: x.maxWin, hitOneIn: x.hitOneIn, maxWinOneIn: x.maxWinOneIn, bonuses: x.bonuses, outcomes: x.outcomes }; }
+    fs.writeFileSync(PF, txt.slice(0, at) + 'window.OYUN_PAKET=' + JSON.stringify(P) + ';\n');
+    fs.copyFileSync(path.join(ROOT, 'engine.js'), path.join(ROOT, 'game', 'engine.js'));
+    console.log('merged build (--modes ' + modes.join(',') + ' --merge): report.json and the demo pack updated, index.json and the other modes untouched');
+  } else if (!ONLY) {
     fs.writeFileSync(path.join(OUT, 'index.json'), JSON.stringify(index, null, 2));
     fs.writeFileSync(path.join(__dirname, 'report.json'), JSON.stringify(report, null, 2));
     fs.mkdirSync(path.join(ROOT, 'game'), { recursive: true });

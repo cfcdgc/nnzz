@@ -137,6 +137,8 @@ async function main() {
         // the stratum the id belongs to must be the one its opening board shows
         const key = S[r.k].key, tickets = o.scat.length;
         if (m.name === 'mystery') check(tickets === E.T.need[r.k] && KIND(tickets) === key, 'Mystery result differs from its stratum ' + b.id);
+        // Mystery Deck (kurallar.md §6): the buy spin always shows a die on reels 1 and 2
+        if (m.name === 'mystery') check(b.events[0].type === 'reveal' && b.events[0].bonus.filter(x => x[0] < 2).length >= 2, 'Mystery buy spin without 2 dice on reels 1-2 ' + b.id);
         else if (m.name === 'aceup') check(tickets === 0 && o.kind === 'none', 'Ace Up differs ' + b.id);
         else if (key === 'buy') check(tickets === (m.name === 'arms' ? 4 : 3) && (o.kind === m.name || o.openCapped), 'bought bonus differs ' + b.id);
         else check(KIND(tickets) === key, 'stratum differs from the opening board ' + b.id);

@@ -8,6 +8,12 @@
   html, body { margin: 0; height: 100%; background: #2a0f3a; overflow: hidden; }
   #wrap { position: fixed; inset: 0; overflow: hidden; }          /* the shell (bar, menus, cards) is built in here */
   #sahne { position: absolute; inset: 0; }                         /* the one PixiJS canvas, under the shell */
+  /* big win: the stage plays the scene (the genie, the coin fountain out of the lamp spout, the rays behind her); the card keeps
+     only the painted tier title and the count over a light scrim, the skin's generic burst/bands/rays and its particles are off */
+  .ui-skin-buns [data-ui="bigwin"] { background: radial-gradient(ellipse 60% 45% at 50% 50%, rgba(10, 8, 13, .55), rgba(10, 8, 13, .12) 75%); }
+  .ui-skin-buns [data-ui="bigwin"] .b-burst, .ui-skin-buns [data-ui="bigwin"] .b-bands, .ui-skin-buns [data-ui="bigwin"] .b-rays,
+  .ui-skin-buns [data-ui="bigwin"] > [data-ui="fx"] { display: none !important; }
+  .ui-skin-buns [data-ui="bigwin-title"] > img { filter: drop-shadow(0 .4vmin 0 #1a0f24) drop-shadow(0 0 2vmin rgba(255, 210, 74, .45)); }
 </style>
 </head>
 <body>

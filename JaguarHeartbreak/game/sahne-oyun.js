@@ -17,13 +17,25 @@
   // art/sahne.json (design px of the 1280x720 landscape stage): the panel the cells stand on, the sun disk, the jaguar's foot
   const PANEL = { x: 418, y: 94, w: 444, h: 518 }, PANEL_ALT = 612;
   const FRAME = { x: 0, y: -42.3, w: 1280, h: 674.7 };
-  const DISK = { x: 640, y: 96, d: 285 }, RING = [69, 107.1, 145.9, 184, 222.1];        // halka1 (inner) .. halka5 (outer)
+  const DISK = { x: 640, y: 68, d: 285, k: 0.8 }, RING = [69, 107.1, 145.9, 184, 222.1];        // halka1 (inner) .. halka5 (outer)
   const BLOK = { 0: { tex: 'basamak1', x: 414, y: 94, w: 82, h: 155 }, 1: { tex: 'basamak2', x: 488, y: 94, w: 82, h: 81 },
     4: { tex: 'basamak5', x: 710, y: 94, w: 82, h: 81 }, 5: { tex: 'basamak6', x: 784, y: 94, w: 82, h: 155 } };
-  const MASKOT_POS = { x: 962, y: 242.6 };                   // foot (960,318) minus the comelme foot point (-2, 75.4) of the rig
+  /* 3 Dec 2026 (independent audit): the jaguar STANDS on the stone (rig rest pose DUR: soles 148.5 below the torso pivot), on the
+     wide right terrace in landscape, clear of column 6; in portrait on the left summit step, mirrored to face the board, so it
+     never covers a symbol and the board can be centred and bigger. karar: ajan */
+  const MASKOT_YER = { land: { x: 1090, y: 318, k: 0.78, ayna: false }, port: { x: 426, y: 160, k: 0.62, ayna: true },
+    // portrait Night (audit 2): the full-height board reaches the left step, so the jaguar stands on the board's top rim instead
+    portGece: { x: 452, y: 89, k: 0.46, ayna: true },
+    /* big win (audit 6, S13/S22): the jaguar never celebrates on the board and never across the card's title plate. kutlaIzle
+       measures the shell's card while it is open: portrait, the jaguar stands on the title plate's left top edge (the plate's
+       rim in front of its soles, the card above the board), landscape, it steps right of the plate's right end */
+    portKutla: { ax: 0.16, ust: 0, kMax: 0.75, kMin: 0.3, pay: 6 } };
+  const AYAK_Y = 148.5;
   /* the block that must stay inside the free area: the board panel, the visible top of the disk and the jaguar's terrace.
      karar: ajan: the frame's outer terraces and the corner props may leave the window; the board, disk and jaguar never do */
-  const KUTU = { x: 404, y: 0, w: 746, h: 632.4 };                 // down to the frame's foot (FRAME.y + FRAME.h): the frame never reaches into the bar
+  const KUTU_L = { x: 404, y: -66, w: 790, h: 698.4 };            // 18 px of air above the disk top (y -46); down to the frame's foot (FRAME.y + FRAME.h): the frame never reaches into the bar;
+  const KUTU_P = { x: 326, y: -60, w: 574, h: 692.4 };            // the disk's top (y -46) and the standing jaguar are inside both
+  let KUTU = KUTU_L;
   const SEMBOLLER = ['L1', 'L2', 'L3', 'L4', 'L5', 'H5', 'H4', 'H3', 'H2', 'H1', 'W', 'S'];
   const DOLGU = ['L1', 'L2', 'L3', 'L4', 'L5', 'H5', 'H4', 'H3', 'H2', 'H1'];   // the rushing strip never shows BONUS or WILD (no made-up near miss)
   const IZ = { L1: 0xffb24a, L2: 0x5ad8ff, L3: 0x66f0a8, L4: 0xff7a50, L5: 0xffe066, H5: 0xffa040, H4: 0x40e0c0, H3: 0xff4848, H2: 0x40ffa0, H1: 0xff3060, W: 0xffd070 };
@@ -43,12 +55,16 @@
   const SO = { hazir: false, para: v => String(v), esikler: { big: 20, mega: 50, epic: 100 }, SEMBOLLER, SESLER, BONUS,
     sayac: { tur: 0, olay: {}, kutlama: 0, gecis: 0, firlat: 0, kalp: 0, halka: 0, carpan: 0, yilan: 0, gece: 0, taban: 0, ses: {}, fx: {}, arka: 0, kus: 0 } };
   let tahta = null, tahtaP = null, tahtaD = null, maskot = null, komp = null, arka = null, bolge = null, logo = null, hud = null, disk = null, cerceve = null, yilan = null;
+  let girisRakam = null, maskotTanimi = null, gir = null, tps = null, sunumGen = 0, arkaFx = null, maskotOlcu = null;
   let rakam = null, durum = { bonus: null, turbo: 0, hizli: false, mesgul: false, gece: false }, st = null, kutlama = null, sonGiris = 0, basladi = false;
   const PX = () => root.PIXI;
   const Ses = () => root.Ses || null;
   const say = ad => { SO.sayac.olay[ad] = (SO.sayac.olay[ad] || 0) + 1; };
   const efektte = (obj, x, y) => S.katman.efekt.toLocal(obj.toGlobal({ x, y }));
   const kompEfekt = (x, y) => efektte(komp, x, y);
+  // arkaFx (in komp, just behind the jaguar) gets the effect layer's own space, so effect coordinates and sizes carry over unchanged
+  const arkaFxEsle = () => { const L = S.katman.efekt, o = komp.toLocal(L.toGlobal({ x: 0, y: 0 })), b = komp.toLocal(L.toGlobal({ x: 100, y: 0 }));
+    arkaFx.scale.set((b.x - o.x) / 100); arkaFx.position.set(o.x, o.y); return arkaFx; };
   const hucreEfekt = (c, r) => { const p = tahta.cellCenter(c, r); return efektte(tahta.view, p.x, p.y); };
   const olcek = () => (komp ? komp.scale.x : 1);
   const hizli = () => durum.turbo > 0 || (st && st.slam);
@@ -64,18 +80,22 @@
     const A = 'assets/art/';
     SO.dokular = await S.doku.yukle({ taban: '', atlaslar: [A + 'sym', A + 'fx', A + 'maskot'], dosyalar: [
       A + 'arkaplan/uzak', A + 'cerceve/piramit', A + 'cerceve/piramit_duz', ...['basamak1', 'basamak2', 'basamak5', 'basamak6'].map(b => A + 'cerceve/' + b),
-      ...['disk_kapali', 'disk_acik', 'gobek', 'isinlar', 'halka1', 'halka2', 'halka3', 'halka4', 'halka5'].map(d => A + 'disk/' + d), A + 'logo/logo',
+      ...['disk_tas', 'disk_acik', 'gobek', 'isinlar', 'halka1', 'halka2', 'halka3', 'halka4', 'halka5'].map(d => A + 'disk/' + d), A + 'logo/logo',
       ...['yilan_heykel', 'mangal', 'alev', 'monstera', 'palmiye', 'sarmasik', 'kus_govde', 'kus_kanat', 'kus_kanat2'].map(n => A + 'nesne/' + n),
       ...['obsidian_strike', 'fifth_sun', 'feathered_serpent', 'night_of_the_jaguar', 'mystery_sun', 'war_drums'].map(b => A + 'bonus/' + b),
       'ui/gorunum/boya/rakam'] });
     // four files share a basename with a jaguar part (bas, cene, govde, kalp): loaded by hand under their own keys
     const P = PX();
-    await Promise.all([['yilan_govde', A + 'yilan/govde.webp'], ['yilan_bas', A + 'yilan/bas.webp'], ['yilan_cene', A + 'yilan/cene.webp'], ['logo_kalp', A + 'logo/kalp.webp']]
+    // the bonus intro scenes (2 Dec night): plates, painted titles and the game's own painted digits, under their own keys
+    const GI = ['fifth', 'serpent', 'night'].flatMap(k => [['giris_' + k, A + 'giris/' + k + '.webp'], ['giris_ad_' + k, A + 'giris/ad_' + k + '.webp']]);
+    await Promise.all([['yilan_govde', A + 'yilan/govde.webp'], ['yilan_bas', A + 'yilan/bas.webp'], ['yilan_cene', A + 'yilan/cene.webp'], ['logo_kalp', A + 'logo/kalp.webp'], ['bas_uzgun', A + 'maskot/bas_uzgun.webp'], ['kuyruk_tek', A + 'maskot/kuyruk_tek.webp'],
+      ...GI, ...['fifth', 'serpent', 'night'].map(k => ['toplam_ad_' + k, A + 'giris/toplam_' + k + '.webp']), ['giris_ad_fs', A + 'giris/ad_fs.webp'], ['giris_rakam', A + 'giris/rakam.webp']]
       .map(async ([k, u]) => { try { S.doku.koy(k, await P.Assets.load(u)); } catch (e) { console.warn('texture ' + u, e); } }));
     ilerleme(0.45);
     const oku = async yol => { const r = await fetch(yol); if (!r.ok) throw new Error('not found: ' + yol); return r.json(); };
-    const [tanim, maskotTanim, rakamJson] = await Promise.all([Promise.all(SEMBOLLER.map(id => oku('assets/semboller/' + id + '.json'))), oku('assets/maskot.json'), oku('ui/gorunum/boya/rakam.json')]);
+    const [tanim, maskotTanim, rakamJson, girisRakamJson] = await Promise.all([Promise.all(SEMBOLLER.map(id => oku('assets/semboller/' + id + '.json'))), oku('assets/maskot.json'), oku('ui/gorunum/boya/rakam.json'), oku(A + 'giris/rakam.json')]);
     rakam = S.Efekt.sayiAtlas(rakamJson, 'rakam');
+    girisRakam = S.Efekt.sayiAtlas(girisRakamJson, 'giris_rakam'); maskotTanimi = maskotTanim;
     SEMBOLLER.forEach((id, i) => S.Sembol.tanimla(id, tanim[i]));
     ilerleme(0.75);
     arkaKur(); kompKur(maskotTanim); hudKur();
@@ -139,7 +159,7 @@
     }, S.ease.lin, { ambient: true }).then(() => { v.destroy({ children: true }); bakBirak(); });
   }
   let gust = 0;
-  function ruzgar() { SO.sayac.arka++; gust = 1; if (maskot && maskot.durum === 'idle') maskot.durt && maskot.durt('kuyruk3', 90); return S.wait(2.4, { ambient: true }); }
+  function ruzgar() { SO.sayac.arka++; gust = 1; if (maskot && maskot.durum === 'idle') maskot.durt && maskot.durt('kuyruk1', 90); return S.wait(2.4, { ambient: true }); }
   function gunesKirilir() { SO.sayac.arka++; for (const h of arka.huzmeler || []) h.guc = 2.2; if (disk) disk.parla = 1; bakKoy(640, 60, komp); return S.wait(2, { ambient: true }).then(bakBirak); }
 
   // ---- the pyramid: sun disk behind the summit, the frame, two boards, terrace props, the jaguar, the serpent
@@ -153,18 +173,33 @@
     tahtaKur();
     // basamak blocks: the pyramid's steps over the short reels when the flat Night frame is in place; they sink when the night starts
     cerceve.bloklar = Object.keys(BLOK).map(c => { const b = BLOK[c], s = boyla(sprite(b.tex, 0, 0), b.w, b.h); s.position.set(b.x, b.y); s.visible = false; s.y0 = b.y; komp.addChild(s); return s; });
+    // the Night board's rim: dark bed, gold band, light inner line, carved corner studs (one rectangle round all 6x7 cells)
+    { const g = new P.Graphics(), x0 = PANEL.x, y0 = PANEL.y, w = PANEL.w, h = PANEL.h;
+      g.rect(x0 - 9, y0 - 9, w + 18, h + 18).stroke({ width: 10, color: 0x2a1806 });
+      g.rect(x0 - 6, y0 - 6, w + 12, h + 12).stroke({ width: 5, color: 0xd9a441 });
+      g.rect(x0 - 3.5, y0 - 3.5, w + 7, h + 7).stroke({ width: 1.5, color: 0xfff0b8 });
+      for (const [cx, cy] of [[x0 - 6, y0 - 6], [x0 + w + 6, y0 - 6], [x0 - 6, y0 + h + 6], [x0 + w + 6, y0 + h + 6]]) {
+        g.rect(cx - 9, cy - 9, 18, 18).fill(0xd9a441).stroke({ width: 2, color: 0x2a1806 }); g.rect(cx - 4, cy - 4, 8, 8).fill(0x6a3a10); }
+      g.visible = false; cerceve.geceKenar = g; komp.addChildAt(g, komp.getChildIndex(tahtaD.view) + 1); }
     // terrace props (art/sahne.json yerlesim): serpent statue, brazier + flame, monstera, palm, hanging vine
     const prop = (ad, x, y, w, h, px, py) => { const s = boyla(sprite(ad, px || 0, py || 0), w, h); s.position.set(x + (px || 0) * w, y + (py || 0) * h); komp.addChild(s); return s; };
     arka.prop = {
       heykel: prop('yilan_heykel', -14, 470, 190, 179.5), mangal: prop('mangal', 1150, 530, 120, 97),
       alev: prop('alev', 1178, 470, 60.3, 90, 0.5, 0.95),
-      monstera: prop('monstera', -60, 0, 330, 293.7, 0.08, 0.95), palmiye: prop('palmiye', 1080, -110, 360, 326.3, 0.95, 0.5), sarmasik: prop('sarmasik', 880, 150, 82.1, 260, 0.5, 0),
+      monstera: prop('monstera', -6.4, 66, 330, 293.7, 0.08, 0.95), palmiye: prop('palmiye', 1080, -110, 360, 326.3, 0.95, 0.5),
     };
+    // 3 Dec audit: the monstera's stems ended in the air; it now grows from behind the left terrace (stem ends under the stone
+    // top at y ~310, drawn behind the frame). The hanging vine was removed: its cut top end hung from nothing.
+    komp.setChildIndex(arka.prop.monstera, komp.getChildIndex(cerceve.spr));
     arka.alevKoz = S.Efekt.yayici('koz', { x: 0, y: 0, oran: 3, alan: [26, 6], hiz: [30, 70], omur: [1.2, 2.4], olcek: [0.08, 0.18], renk: [0xffd080, 0xff6a20], katman: S.katman.efekt });
     arka.alevKoz.baslat();
-    // the jaguar (cut-out puppet, game/assets/maskot.json) crouches on the right terrace beside column 6
+    // the jaguar (cut-out puppet, game/assets/maskot.json) stands on a terrace (MASKOT_YER, set per layout in diz)
     maskot = S.Kukla.olustur(tanim, {});
-    maskot.view.position.set(MASKOT_POS.x, MASKOT_POS.y); komp.addChild(maskot.view);
+    komp.addChild(maskot.view);
+    // effects that belong BEHIND the jaguar (audit 6: the roar flash washed its face, ruby confetti read as stains on its body)
+    arkaFx = new P.Container(); arkaFx.label = 'maskot_arkasi'; komp.addChildAt(arkaFx, komp.getChildIndex(maskot.view));
+    { const b = maskot.view.getLocalBounds(); maskotOlcu = { ust: b.y, w: b.width, x0: b.x }; }   // unscaled: head top above the origin, width
+    maskotYerlestir(false);
     maskot.on('fx', maskotFx);
     const bas = maskot.parca('bas'); if (bas) { bas.eventMode = 'static'; bas.cursor = 'pointer'; bas.on('pointertap', dokun); }
     if (S.app && S.app.stage) { S.app.stage.eventMode = 'static'; S.app.stage.on('pointermove', e => { sonGiris = S.saat.ambient; if (!durum.mesgul && maskot.durum === 'idle') { const q = maskot.view.parent.toLocal(e.global); maskot.bak(q.x, q.y); clearTimeout(SO._bakT); SO._bakT = setTimeout(() => maskot && maskot.bak(null), 2500); } }); }
@@ -175,15 +210,16 @@
 
   // ---- the sun disk: five stone rings (outer lights first, x2 .. x100), then a code-heated core (x200 .. x500)
   function diskKur() {
-    const P = PX(), v = new P.Container(); v.position.set(DISK.x, DISK.y); komp.addChild(v);
+    const P = PX(), v = new P.Container(); v.position.set(DISK.x, DISK.y); v.scale.set(DISK.k); komp.addChild(v);   // k 0.8, y 68 (3 Dec audit 2): the sun face sits above the board's middle columns
     disk = { v, seviye: 0, hedef: 0, parla: 0, isi: 0, isiHedef: 0, nabiz: 0 };
     disk.hale = sprite(S.Efekt.doku('yumusak')); disk.hale.blendMode = 'add'; disk.hale.tint = 0xffb040; disk.hale.alpha = 0.18; disk.hale.scale.set(7.5); v.addChild(disk.hale);
     disk.isin = boyla(sprite('isinlar'), DISK.d * 1.32, DISK.d * 1.32); disk.isin.alpha = 0.25; v.addChild(disk.isin);
-    disk.kapali = boyla(sprite('disk_kapali'), DISK.d, DISK.d); v.addChild(disk.kapali);
+    // passive face: the painted jade sun stone (face, Nahui Ollin, day-sign glyphs) in the gold rim (art/build_disk_tas.py)
+    disk.kapali = boyla(sprite('disk_tas'), DISK.d, DISK.d); v.addChild(disk.kapali);
     disk.acik = boyla(sprite('disk_acik'), DISK.d, DISK.d); disk.acik.alpha = 0; v.addChild(disk.acik);
     disk.halka = RING.map((d, i) => { const s = boyla(sprite('halka' + (i + 1)), d, d); s.alpha = 0; s.yon = i % 2 ? -1 : 1; s.hiz = 0.05 + 0.025 * (4 - i); v.addChild(s); return s; });
     disk.cekirdekIsik = sprite(S.Efekt.doku('yumusak')); disk.cekirdekIsik.blendMode = 'add'; disk.cekirdekIsik.tint = 0xffa030; disk.cekirdekIsik.alpha = 0; disk.cekirdekIsik.scale.set(1.2); v.addChild(disk.cekirdekIsik);
-    disk.gobek = boyla(sprite('gobek'), 30, 30); v.addChild(disk.gobek);
+    disk.gobek = boyla(sprite('gobek'), 30, 30); disk.gobek.visible = false; v.addChild(disk.gobek);
     disk.gunes = sprite('gunes_isin'); disk.gunes.blendMode = 'add'; disk.gunes.alpha = 0; disk.gunes.scale.set(0.5); v.addChild(disk.gunes);
     disk.golge = sprite(S.Efekt.doku('yumusak')); disk.golge.tint = 0x000000; disk.golge.alpha = 0; disk.golge.scale.set(2.6, 1.1); disk.golge.position.set(0, -50); v.addChild(disk.golge);
     disk.sayi = sayiYap(40); disk.sayi.view.position.set(0, -50); disk.sayi.kur(''); v.addChild(disk.sayi.view);
@@ -191,7 +227,7 @@
   const RINGS = () => EN().RINGS;
   // level -> what is lit: 1..5 = halka5 .. halka1, 6..9 = the core heats in four steps
   function diskBoya(lv, anim) {
-    const once = disk.seviye; disk.seviye = lv;
+    const once = disk.seviye; disk.seviye = lv; disk.gobek.visible = lv > 0;      // the hub would sit on the stone's sun face
     disk.halka.forEach((s, i) => { const yan = lv >= 5 - i; if (!anim) { s.alpha = yan ? 1 : 0; return; }
       if (yan && s.alpha < 0.99) S.tween(0.35, e => { s.alpha = e; s.scale.set(s.scale.x); }, S.ease.out);
       else if (!yan && s.alpha > 0) S.tween(0.3, e => { s.alpha = 1 - e; }, S.ease.lin); });
@@ -209,7 +245,7 @@
     diskBoya(lv, true);
     disk.parla = 1; disk.nabiz = 1;
     if (lv >= 6) { ses('core_up', { semis: (lv - 6) * 2, tier: Math.min(4, lv - 5) }); E.sokHalkasi(p.x, p.y + 30 * s, { yaricap: (120 + 30 * (lv - 5)) * s, renk: 0xffe080, sure: 0.45 }); E.patlat('koz', p.x, p.y + 20 * s, { adet: 10 + 4 * (lv - 5), alan: [60 * s, 20 * s], hiz: [120, 260], olcek: [0.15 * s, 0.32 * s] }); }
-    else { ses('ring_up', { semis: [0, 2, 4, 7, 9][Math.max(0, lv - 1)] }); const r = RING[5 - lv] / 2; E.sokHalkasi(p.x, p.y + 30 * s, { yaricap: (r + 40) * s, renk: 0xffc050, sure: 0.35 }); }
+    else { ses('ring_up', { semis: [0, 2, 4, 7, 9][Math.max(0, lv - 1)] }); const r = RING[5 - lv] / 2 * DISK.k; E.sokHalkasi(p.x, p.y + 30 * s, { yaricap: (r + 40) * s, renk: 0xffc050, sure: 0.35 }); }
     E.patlat('isilti', p.x, p.y, { adet: 5, alan: [80 * s, 30 * s] });
     if (disk.sayi.metin) { const v = disk.sayi.view; v.scale.set(1.5); S.tween(0.25, e => v.scale.set(1.5 - 0.5 * e), S.ease.out); }
   }
@@ -220,11 +256,14 @@
   }
 
   function tahtaKur() {
+    /* 2 Dec night (owner on Werewolf, every game): the stopped columns dim at most ~35 % during the Mystery / BONUS tension (kit
+       default 0x4b4b58 left the board nearly black for seconds) and each slowed column adds 0.7 s, not 1.2 s (AW31 setting) */
     const ortak = { cols: COLS, cell: [CELL, CELL], gap: 0, mod: 'makara', dolgu: DOLGU, vurguRenk: 0xffc050,
+      karartRenk: 0xb8b8c0, zaman: { makara: { beklentiEk: 0.7 }, makaraTurbo: { beklentiEk: 0.35 } },
       sembolYap: id => { const a = S.Sembol.olustur(id); a.on('fx', e => sembolFx(a, e)); return a; },
       etiketYap: (metin, k) => sayiYap(Math.round(k.ch * 0.3)).kur(metin).view };
     tahtaP = S.Tahta.olustur(Object.assign({ rows: H.slice(), hizala: 'alt' }, ortak));
-    tahtaD = S.Tahta.olustur(Object.assign({ rows: 7 }, ortak));
+    tahtaD = S.Tahta.olustur(Object.assign({ rows: 7, maske: 'hep' }, ortak));      // Night: the full board, always masked (audit 2: the hidden row peeked over the stone)
     for (const t of [tahtaP, tahtaD]) {
       t.view.position.set(PANEL.x + PANEL.w / 2, PANEL.y + PANEL.h / 2); komp.addChild(t.view);
       t.dinle('beklenti', b => { if (!maskot || t !== tahta) return; if (b.acik) { maskot.tepki('anticipate'); const p = t.cellCenter(b.c, 2), q = maskot.view.parent.toLocal(t.view.toGlobal(p)); maskot.bak(q.x, q.y); } else { if (maskot.durum === 'anticipate') maskot.birak(); maskot.bak(null); } });
@@ -248,7 +287,8 @@
     const Y = S.yerlesim; if (!Y || !komp) return;
     const g = Y.gorunen; let f = { x: g.x, y: g.y, w: g.w, h: g.h * 0.88 };
     if (bolge && bolge.free && bolge.free.w > 0 && bolge.free.h > 0) f = { x: (bolge.free.x - Y.x) / Y.k, y: (bolge.free.y - Y.y) / Y.k, w: bolge.free.w / Y.k, h: bolge.free.h / Y.k - barTasma() / Y.k };
-    const port = Y.layout === 'port' || f.h > f.w * 1.05, B = KUTU, fh = f.h - 1.5 / Y.k;
+    const port = Y.layout === 'port' || f.h > f.w * 1.05, fh = f.h - 1.5 / Y.k;
+    const B = KUTU = port ? KUTU_P : KUTU_L; maskotYerlestir(port);
     let s;
     if (!port) {
       // the block stands on the bar (panel bottom 6 px above it) and fills the free height; the design centre sits on the free
@@ -265,7 +305,7 @@
       // portrait: the block is as wide as the window allows and stands on the bar; the logo is centred in the height above it
       s = Math.min(f.w * 0.995 / B.w, (fh - 120) / B.h);
       komp.scale.set(s); komp.position.set(f.x + f.w / 2 - (B.x + B.w / 2) * s, f.y + fh - (B.y + B.h) * s);
-      const ust = komp.y + 20 * s - f.y, lw = Math.min(f.w * 0.7, 460, Math.max(120, (ust - 10) * 268.8 / 123));
+      const ust = komp.y + (B.y + 6) * s - f.y, lw = Math.min(f.w * 0.7, 460, Math.max(120, (ust - 10) * 268.8 / 123));
       logoKoy(f.x + f.w / 2 - lw / 2, f.y + Math.max(6, (ust - lw * 123 / 268.8) / 2), lw);
     }
     // bonus HUD where the logo is
@@ -273,6 +313,8 @@
     // the jungle plate covers the whole window (a little bigger: the parallax drift never shows an edge)
     const k = Math.max(g.w / 1280, g.h / 720) * 1.06; arka.plate.scale.set(k); arka.plate.position.set(g.x + g.w / 2 - 640 * k, g.y + g.h / 2 - 360 * k);
     SO.serbest = f; SO.duzen = port ? 'port' : 'land';
+    if (gir) girisDiz(gir);
+    if (tps) girisDiz(tps);
     if (S.MANUAL) S.ciz();
   }
   // CSS px by which a bar part (spin button, chips) rises above the bar box: at small sizes the free area alone lets the frame touch it
@@ -282,6 +324,15 @@
     const ust = bar.getBoundingClientRect().top; let m = ust;
     for (const e of document.querySelectorAll('[data-ui^="bar-"]')) { const b = e.getBoundingClientRect(); if (b.width > 0 && b.height > 0 && b.top < m) m = b.top; }
     return Math.max(0, ust - m);
+  }
+  // the jaguar's feet on its terrace; portrait: the left summit step, mirrored. The corner props outside the portrait block
+  // (serpent statue, brazier, monstera) are hidden there instead of showing a sliver at the window edge.
+  let sonPort = false;
+  function maskotYerlestir(port) {
+    if (!maskot) return; sonPort = port; const M = port ? (durum.gece ? MASKOT_YER.portGece : MASKOT_YER.port) : MASKOT_YER.land;
+    maskot.view.scale.set(M.ayna ? -M.k : M.k, M.k); maskot.view.position.set(M.x, M.y - AYAK_Y * M.k); maskot.yer = M;
+    if (kutlama) kutlaIzle(0, true);                                         // a resize while the card is open: re-measure at once
+    if (arka && arka.prop) { for (const k of ['heykel', 'mangal', 'alev', 'monstera']) arka.prop[k].visible = !port; if (arka.alevKoz) { if (port) arka.alevKoz.durdur(); else arka.alevKoz.baslat(); } cerceve.mangalIsik.visible = !port; }
   }
   function logoKoy(x, y, w) { const k = w / 268.8; logo.kutu = { x, y, w, h: 123 * k }; logo.position.set(x, y); logo.scale.set(k); logo.taban = k; }
   function yerlestir(b) { bolge = b || bolge; diz(); }
@@ -323,7 +374,6 @@
     if (P) {
       P.monstera.rotation = (1.4 * Math.sin(t * 0.55) + 0.5 * Math.sin(t * 1.3)) * gg * Math.PI / 180;
       P.palmiye.rotation = (-1.6 * Math.sin(t * 0.47 + 1) - 0.5 * Math.sin(t * 1.1)) * gg * Math.PI / 180;
-      P.sarmasik.rotation = (2.2 * Math.sin(t * 0.8 + 2)) * gg * Math.PI / 180;
       const fl = Math.sin(t * 7.3) * 0.5 + Math.sin(t * 11.9 + 1) * 0.3 + Math.sin(t * 3.1) * 0.2;
       P.alev.scale.y = P.alev.scale.x * (1 + 0.1 * fl); P.alev.skew.x = 0.06 * Math.sin(t * 2.3) + 0.03 * fl;
       cerceve.mangalIsik.alpha = 0.26 + 0.08 * fl;
@@ -362,8 +412,9 @@
     fxSay(e.name);
     switch (e.name) {
       case 'firlat': if (st && st.firlatHedef) kalpFirlat(nokta('kalp'), st.firlatHedef); break;
-      case 'inis': { const p = efektte(maskot.view, -2, 75); E.patlat('toz', p.x, p.y, { adet: 8, olcek: [0.25 * s, 0.5 * s] }); E.sarsinti(4, 0.25); break; }
-      case 'kukre': { const p = nokta('cene'); if (p) E.sokHalkasi(p.x, p.y, { yaricap: 90 * s, renk: 0xffd080, sure: 0.4 }); if (disk) disk.parla = Math.max(disk.parla, 0.7); gust = Math.max(gust, 0.6); break; }
+      case 'inis': E.sarsinti(4, 0.25); break;               // no dust puff: at the jaguar's size it read as a blur between the feet (audit 2)
+      // the roar's flash sits behind the head, centred on it (audit 6, S2: on the jaw, over the face, it washed the face out)
+      case 'kukre': { const q = maskot.nokta('bas', 6, -33); if (q) { const L = arkaFxEsle(), p = L.toLocal(maskot.view.toGlobal(q)); E.sokHalkasi(p.x, p.y, { yaricap: 90 * s, renk: 0xffd080, sure: 0.4, katman: L }); } if (disk) disk.parla = Math.max(disk.parla, 0.7); gust = Math.max(gust, 0.6); break; }
       default: break;
     }
   }
@@ -437,7 +488,7 @@
       const free = e.gameType === 'freegame';
       if (!free) hooks.spinStart({ first: st.ilk, free: false });
       st.ilk = false; st.sonTahta = e; st.sSay = 0; S.saat.slam(false); st.slam = false; sonGiris = S.saat.ambient;
-      tahta.kazancTemizle(true);
+      sunumGen++; tahta.kazancTemizle(true);
       // the disk never resets inside a bonus; in the base game (and every paid single spin) it starts from its start level
       if (!free && st.strikeSeviye == null) diskSifirla();
       if (['idle', 'sad'].includes(maskot.durum)) maskot.tepki('spin');
@@ -487,6 +538,7 @@
       await kz;
       st.firlatHedef = null;
       spinBitti(hooks, e.spinWin);
+      sunumBaslat(e);
     },
     // BONUS symbols that start the bonus: their own win clip, a sun flare each, the roar
     async trigger(e) {
@@ -495,10 +547,13 @@
       await Promise.all([tahta.kazanc({ hucreler: e.cells, tur: 'kume', renk: 0xffc84a }), S.wait(1.5)]);
     },
     async fsTrigger(e, sonraki, hooks) {
-      st.bonus = e.kind; st.tabanKazanc = st.toplam;
+      st.bonus = e.kind; st.tabanKazanc = st.toplam; st.ft = e; st.girisGecti = false; hudKalan = e.spins || 0;
       if (Ses() && Ses().isit) Ses().isit(['bonus_fifth', 'bonus_serpent', 'bonus_night', 'bonus_total', 'bonus_out', 'add_spins', 'serpent_in', 'serpent_strike', 'night_floor', 'step_sink', 'music:bonus']);
-      await hooks.bonusStart({ kind: e.kind, spins: e.spins });       // the shell's bonus card; resolves when the player starts
-      await bonusGecis(true, e);
+      // ui-core 0.3.1: the shell plays this game's own intro scene (oyun.bonusGiris) and its way out (bonusGirisBitti, which already
+      // switched the stage to the bonus look); without it (old shell) the stage's own transition runs here
+      await hooks.bonusStart({ kind: e.kind, spins: e.spins });
+      if (!st.girisGecti) await bonusGecis(true, e); else if (e.kind === 'night') for (const b of cerceve.bloklar) b.visible = false;
+      st.girisGecti = false;
     },
     fsSpin(e, sonraki, hooks) { hooks.fsSpin({ left: e.left }); hooks.spinStart({ first: false, free: true }); hudSayi(e.left); },
     async addSpins(e, sonraki, hooks) {
@@ -527,10 +582,12 @@
     async fsEnd(e, sonraki, hooks) {
       if (st.gec) { S.saat.skip(false); tahta.kazancTemizle(true); if (st.sonTahta) tahta.koy(st.sonTahta.board); diskBoya(e.rings, false); if (yilan) yilan.v.visible = false; }
       st.sonBonusX = e.win / 100;
-      const kart = hooks.bonusEnd({ kind: e.kind, win: e.win, total: st.toplam, skipped: st.gec, capped: st.tavan });     // the shell's total card
-      await kutla(e.win / 100, kart);
-      await bonusGecis(false, e);
-      st.bonus = null; st.gec = false; st.kartli = true;
+      // kit 0.3.3: the bonus total is this game's own full-screen scene (oyun.sayimSahnesi, section 5b): nothing to celebrate behind
+      // it; its way out (sayimSahnesiBitti) already set the base look under it
+      // capped: the scene's MAX WIN line shows the cap itself, the same amount the bar shows next (not the bonus's part of it)
+      await hooks.bonusEnd({ kind: e.kind, win: st.tavan ? st.toplam : e.win, total: st.toplam, skipped: st.gec, capped: st.tavan });
+      if (!st.toplamGecti) await bonusGecis(false, e);
+      st.bonus = null; st.gec = false; st.kartli = true; st.toplamGecti = false;
     },
     // the end of the round: the shell counts BIG / MEGA / EPIC on its card; the stage celebrates behind it
     async finalWin(e, sonraki, hooks) { const kart = hooks.final({ win: e.win }); if (st.kartli) await kart; else await kutla(e.win / 100, kart); },
@@ -539,7 +596,7 @@
   /* one ruby heart: from a winning cell to the disk (bezier + red trail); on arrival the next ring lights */
   function kalpUcur(c, lv, hz) {
     SO.sayac.kalp++;
-    const E = S.Efekt, s = olcek(), from = hucreEfekt(c[0], c[1]), r = lv <= 5 ? (RING[Math.max(0, 5 - lv)] / 2) * 0.82 : 0;
+    const E = S.Efekt, s = olcek(), from = hucreEfekt(c[0], c[1]), r = lv <= 5 ? (RING[Math.max(0, 5 - lv)] / 2) * 0.82 * DISK.k : 0;
     const a = -Math.PI / 2 + (lv % 2 ? -0.35 : 0.35), to = kompEfekt(DISK.x + Math.cos(a) * r, DISK.y + Math.sin(a) * r);
     const sp = sprite('heart'); sp.scale.set(30 * s / sp.texture.width * 1.2);
     ses('heart_throw', { vol: 0.6, semis: lv % 3 });
@@ -547,16 +604,47 @@
   }
 
   /* the way's trace: a soft light in the symbol's colour behind each winning cell, lit reel by reel from left to right */
+  const izListe = [];
   function yolIzi(spec, board) {
-    const P = PX(), kap = new P.Container(), reels = [...new Set(spec.hucreler.map(h => h[0]))].sort((a, b) => a - b);
+    for (let i = izListe.length - 1; i >= 0; i--) if (izListe[i].destroyed) izListe.splice(i, 1);
+    const P = PX(), kap = new P.Container(); kap.hucreler = spec.hucreler; izListe.push(kap);
+    const reels = [...new Set(spec.hucreler.map(h => h[0]))].sort((a, b) => a - b);
     const gs = reels.map(c => { const g = new P.Container(); g.alpha = 0;
       for (const [c2, r] of spec.hucreler) if (c2 === c) { const p = board.cellCenter(c, r), s = new P.Sprite(S.Efekt.doku('yumusak')); s.anchor.set(0.5); s.blendMode = 'add'; s.tint = spec.renk; s.position.set(p.x, p.y); s.scale.set(CELL * 2 / 64); s.alpha = 0.6; g.addChild(s); }
       kap.addChild(g); return g; });
     return { view: kap, oyna: () => S.seq.kademeli(gs, 0.07, g => S.tween(0.22, k => { g.alpha = Math.min(1, k * 1.6); for (const s of g.children) s.scale.set(CELL * 2 / 64 * (0.6 + 0.55 * k - 0.15 * k * k)); }, S.ease.out)) };
   }
-  function hudSayi(n, vur) { hud.n.kur(String(n)); if (vur) { const v = hud.n.view; v.scale.set(1.4); S.tween(0.25, k => v.scale.set(1.4 - 0.4 * k), S.ease.out); } }
+  /* 2 Dec 2026 night (owner: "after the spin the lines stay on the board"): once the spin has ended the ways stay together a moment,
+     then at most ONE round one by one (<= 0.4 s each; skipped when it would not fit), and ~2 s after the spin end every trace, frame
+     and the dimming are gone: the board is back to full brightness. Shorter in turbo and autoplay; a new spin cancels it. Real time
+     (ambient clock): the rule is about what the player sees, not about game speed. */
+  function sunumBaslat(e) {
+    const gen = ++sunumGen, t = tahta, ways = e.wins || [], hz = hizli() || !!(st && st.ctx && st.ctx.auto);
+    const hepsi = hz ? 0.4 : 0.5, tek = 0.3, tur = !hz && ways.length >= 2 && hepsi + ways.length * tek <= 1.45;   // + the frames' fade: clean by ~1.8 s
+    SO.sayac.sunum = (SO.sayac.sunum || 0) + 1;
+    const gecerli = () => gen === sunumGen && t === tahta;
+    (async () => {
+      await S.wait(hepsi, { ambient: true }); if (!gecerli()) return;
+      if (tur) {
+        const b = t.tahta(); SO.sayac.sunumTur = (SO.sayac.sunumTur || 0) + 1;
+        for (const w of ways) {
+          const set = new Set(w.cells.map(([c, r]) => c + ',' + r));
+          b.forEach((col, c) => col.forEach((_, r) => t.karart(c, r, !set.has(c + ',' + r))));
+          for (const iz of izListe) if (!iz.destroyed) iz.alpha = iz.hucreler.some(([c, r]) => set.has(c + ',' + r)) ? 1 : 0.12;
+          await S.wait(tek, { ambient: true }); if (!gecerli()) return;
+        }
+      }
+      t.kazancTemizle(false); SO.sayac.sunumBitti = (SO.sayac.sunumBitti || 0) + 1;
+    })();
+  }
+  /* the HUD shows the spins LEFT, the same number as the bar's SPINS (audit 3: the intro's way out ran after the first free spin
+     had already counted down and wrote the total back: 8 on the HUD, 7 on the bar) */
+  let hudKalan = 0;
+  function hudSayi(n, vur) { hudKalan = n; hud.n.kur(String(n)); if (vur) { const v = hud.n.view; v.scale.set(1.4); S.tween(0.25, k => v.scale.set(1.4 - 0.4 * k), S.ease.out); } }
 
   // ---- the Feathered Serpent (art/sahne.json yilan: body, head, jaw; texScale 1.5)
+  // the head's neck root moved onto the body's open top end (3 Dec audit: the end showed behind the crest like a cut pipe)
+  const YILAN_BAS = { x: 33, y: 6 };
   function yilanKur() {
     const P = PX(), v = new P.Container(); v.visible = false;
     const maske = new P.Graphics().rect(-200, -400, 1680, PANEL_ALT + 400).fill(0xffffff); komp.addChild(maske); v.mask = maske;
@@ -565,9 +653,9 @@
     // head and jaw: x,y = top-left relative to the body's top-left; the head turns about its neck root (pivot), the jaw under it
     const bas = new P.Container(), basS = boyla(sprite('yilan_bas', 0, 0), 197.2, 169.8), ceneS = boyla(sprite('yilan_cene', 0, 0), 158.9, 62.2);
     const bx = -69.35, by = -518;                                   // body top-left relative to its bottom-centre anchor
-    const piv = { x: bx - 121.3 + 0.945 * 197.2, y: by - 58.1 + 0.382 * 169.8 };
+    const piv0 = { x: bx - 121.3 + 0.945 * 197.2, y: by - 58.1 + 0.382 * 169.8 }, piv = { x: piv0.x + YILAN_BAS.x, y: piv0.y + YILAN_BAS.y };
     bas.position.set(piv.x, piv.y); basS.position.set(-0.945 * 197.2, -0.382 * 169.8);
-    const cene = new P.Container(), cpiv = { x: bx - 136.3 + 0.94 * 158.9 - piv.x, y: by + 63.9 + 0.275 * 62.2 - piv.y };
+    const cene = new P.Container(), cpiv = { x: bx - 136.3 + 0.94 * 158.9 - piv0.x, y: by + 63.9 + 0.275 * 62.2 - piv0.y };
     cene.position.set(cpiv.x, cpiv.y); ceneS.position.set(-0.94 * 158.9, -0.275 * 62.2); cene.addChild(ceneS);
     bas.addChild(cene, basS);
     ic.addChild(govde, bas); komp.addChild(v);
@@ -628,18 +716,7 @@
     SO.sayac.gecis++;
     const kind = e.kind, B = BONUS[kind] || BONUS.fifth, E = S.Efekt, gece = kind === 'night';
     if (!ac) ses('bonus_out', { tier: 2 });
-    const orta = () => {
-      durum.bonus = ac ? kind : null;
-      tahta.kazancTemizle(true);
-      if (gece) geceKur(ac);
-      logo.visible = !ac; hud.v.visible = ac;
-      if (ac) { hud.amblem.texture = S.doku.al(B.amblem); hud.amblem.width = 150; hud.amblem.height = 148; hud.n.kur(String(e.spins || 0)); }
-      diskBoya(ac ? (e.rings || 0) : 0, false);
-      if (Ses()) Ses().muzik(ac ? B.muzik : 'base');
-      if (ac) maskot.tepki('bonus'); else if (maskot.durum === 'bonus') maskot.birak();
-      for (const h of arka.huzmeler || []) h.s.tint = ac ? (gece ? 0xb8b0ff : kind === 'serpent' ? 0xc8fff0 : 0xffe8a0) : 0xfff0c0;
-      arka.bg.tint = ac && gece ? 0x6a70a8 : 0xffffff;
-    };
+    const orta = () => gecisOrta(ac, kind, e);
     const ortak = { renk: ac ? B.ton : 0x10200f, sure: 0.45, acSure: 0.55, orta };
     if (!ac) await E.gecis.silme(Object.assign({ yon: 'yukari' }, ortak));
     else if (B.gecis === 'parlama') await E.gecis.parlama(ortak);
@@ -647,6 +724,21 @@
     else await E.gecis.perde(Object.assign({ yon: 'ust' }, ortak, { renk: 0x140c28 }));
     if (ac) E.gecis.renk(B.ton, { guc: gece ? 0.32 : 0.14, vinyet: gece ? 0.55 : 0.35, sure: 0.5 }); else E.renkKatmani().sifirla(0.5);
     if (ac && gece) await basamakIndir();
+  }
+  // what changes while a transition covers the screen: board, light, HUD, music, disk level, the jaguar's stance
+  function gecisOrta(ac, kind, e) {
+      const B = BONUS[kind] || BONUS.fifth, gece = kind === 'night';
+      sunumGen++;
+      durum.bonus = ac ? kind : null;
+      tahta.kazancTemizle(true);
+      if (gece) geceKur(ac);
+      logo.visible = !ac; hud.v.visible = ac;
+      if (ac) { hud.amblem.texture = S.doku.al(B.amblem); hud.amblem.width = 150; hud.amblem.height = 148; hud.n.kur(String(hudKalan)); }
+      diskBoya(ac ? (e.rings || 0) : 0, false);
+      if (Ses()) Ses().muzik(ac ? B.muzik : 'base');
+      if (ac) maskot.tepki('bonus'); else if (maskot.durum === 'bonus') maskot.birak();
+      for (const h of arka.huzmeler || []) h.s.tint = ac ? (gece ? 0xb8b0ff : kind === 'serpent' ? 0xc8fff0 : 0xffe8a0) : 0xfff0c0;
+      arka.bg.tint = ac && gece ? 0x6a70a8 : 0xffffff;
   }
   // the Night board: the flat frame with the step stones over the short reels' new cells, the 7x6 board under them
   function geceKur(ac) {
@@ -657,12 +749,17 @@
     else yeni.koy(b.map((col, i) => col.slice(col.length - H[i])));
     eski.view.visible = false; yeni.view.visible = true; tahta = yeni;
     cerceve.duz = ac; cerceve.spr.texture = S.doku.al(ac ? 'piramit_duz' : 'piramit'); cerceve.spr.width = FRAME.w; cerceve.spr.height = FRAME.h;
-    for (const s of cerceve.bloklar) { s.visible = ac; s.y = s.y0; s.alpha = 1; }
-  }
-  async function basamakIndir() {
-    ses('step_sink', { tier: 2 }); S.Efekt.sarsinti(3, 1.0);
-    await S.seq.kademeli(cerceve.bloklar, 0.12, s => S.tween(1.0, (e, k) => { s.y = s.y0 + 170 * e; s.alpha = 1 - Math.max(0, (k - 0.45) / 0.55); }, S.ease.quadIn));
+    /* 3 Dec audit 2: the Night board is ONE 6x7 rectangle from the first frame on: the step stones no longer sit over (or sink
+       across) its cells, and a gold rim frames the whole rectangle (the stepped frame art had no edge at the outer columns' top) */
     for (const s of cerceve.bloklar) s.visible = false;
+    cerceve.geceKenar.visible = ac; cerceve.geceKenar.alpha = 1;
+    maskotYerlestir(sonPort);
+  }
+  // the Night opens without its intro scene (replay / skip): the rim flares once while the night look settles
+  async function basamakIndir() {
+    ses('step_sink', { tier: 2 }); S.Efekt.sarsinti(3, 0.5);
+    for (const s of cerceve.bloklar) s.visible = false;
+    const k = cerceve.geceKenar; await S.tween(0.8, e => { k.alpha = 0.4 + 0.6 * e; }, S.ease.out);
   }
 
   /* kutla(x, kart): while the shell's card (a promise) is open the stage celebrates behind it in proportion to the win
@@ -671,11 +768,23 @@
     if (!(x >= SO.esikler.big) || st.gec) { await kart; return; }
     SO.sayac.kutlama++;
     const E = S.Efekt, s = olcek(), d = S.katman.arka.toLocal(komp.toGlobal({ x: DISK.x, y: DISK.y })), alt = kompEfekt(640, 640);
-    maskot.tepki('react_big');
+    // portrait (audit 7, S23): on the card's plate the jaguar roars in place; the leap lifted it ~20 px over the plate, a paw
+    // near the sun crown's spike
+    maskot.tepki(sonPort ? 'carpan' : 'react_big');
+    // the ruby hearts and embers fly BEHIND the jaguar (audit 6: hearts crossing its body read as red stains)
+    const fx = arkaFxEsle();
     kutlama = { isin: E.isinlar(d.x, d.y, { yaricap: 620 * s, renk: 0xffc050, alfa: 0.5, katman: S.katman.arka }),
-      cesme: E.paraCesmesi(alt.x, alt.y, { kazanc: x, sure: 30, doku: 'heart', olcek: [0.12, 0.2] }),
-      koz: E.yayici('koz', { x: alt.x, y: alt.y + 30, oran: 26, alan: [700 * s, 20], hiz: [160, 380], olcek: [0.18, 0.36] }) };
+      cesme: E.paraCesmesi(alt.x, alt.y, { kazanc: x, sure: 30, doku: 'heart', olcek: [0.12, 0.2], katman: fx }),
+      koz: E.yayici('koz', { x: alt.x, y: alt.y + 30, oran: 26, alan: [700 * s, 20], hiz: [160, 380], olcek: [0.18, 0.36], katman: fx }),
+      yer: { dx: 0, px: 0, t: 0, ilk: true } };
     kutlama.koz.baslat(); disk.parla = 1; gust = 1;
+    kutlama.izle = S.every(dt => kutlaIzle(dt / 1000, false));
+    // the board's cells dim behind the card (3 Dec audit: the card's "Tap to continue" sat unreadable over bright symbols)
+    const P = PX(); kutlama.perde = new P.Graphics(); kutlama.perde.alpha = 0;
+    // exactly the cells of the board in play (audit 2: a plain box cut a hard-edged rectangle through the sky and the disk)
+    for (let i = 0; i < COLS; i++) { const n = tahta === tahtaD ? 7 : H[i]; kutlama.perde.rect(PANEL.x + i * CELL, PANEL_ALT - n * CELL, CELL, n * CELL); }
+    kutlama.perde.fill(0x050805);
+    komp.addChildAt(kutlama.perde, komp.getChildIndex(tahta.view) + 1); { const pd = kutlama.perde; S.tween(0.3, e => { if (!pd.destroyed) pd.alpha = 0.62 * e; }, S.ease.out, { ambient: true }); }
     E.sarsinti(x >= SO.esikler.epic ? 9 : 5, 0.4);
     try { await kart; } finally { kutlaBitir(); }
   }
@@ -686,7 +795,62 @@
     if (kutlama && kutlama.isin && kutlama.isin.view) { const v = kutlama.isin.view, a0 = v.alpha; S.tween(0.5, k => { v.alpha = a0 * (1 + 0.8 * Math.sin(Math.PI * k)); }, S.ease.lin, { ambient: true }); }
     if (maskot) maskot.tepki('carpan');
   }
-  function kutlaBitir() { const k = kutlama; kutlama = null; if (!k) return; if (k.cesme && k.cesme.durdur) k.cesme.durdur(); if (k.isin) k.isin.kapat(0.4); if (k.koz) k.koz.yokEt(); }
+  /* kutlaIzle(dt, now): keeps the jaguar beside the shell's open big-win card (audit 6). It reads the title plate's layout box and: portrait, puts the soles on the plate's left top edge,
+     scaled so the head stays inside the window, and fades the logo where the jaguar covers it; landscape, moves the jaguar
+     right until its whole box (the leap's trailing leg included) clears the plate's right end. The shift only grows during
+     one card, so the jaguar never steps back into the plate */
+  function kartLevha(Y) {
+    const e = document.querySelector('[data-ui="bigwin"].is-open [data-ui="bigwin-title"] > img') || document.querySelector('[data-ui="bigwin"].is-open [data-ui="bigwin-title"]');
+    if (!e || !(e.offsetWidth > 4 && e.offsetHeight > 4)) return null;
+    /* the plate's painted box. Summed layout offsets alone came out 77 px left of the painted plate at 1920 (audit 8), so the
+       painted box is read whenever no finite animation moves the plate or its ancestors (drop-in, the 1.5 -> 1 stamp; the
+       rotating burst is infinite and does not count) and the offset between the two is kept; while one runs, the layout
+       offsets + that kept difference give the final box (none kept yet: no reading) */
+    let x = 0, y = 0; for (let o = e; o; o = o.offsetParent) { x += o.offsetLeft; y += o.offsetTop; }
+    const kart = e.closest('[data-ui="bigwin"]'), c = S.app && S.app.canvas ? S.app.canvas.getBoundingClientRect() : { left: 0, top: 0 };
+    const hareket = kart && kart.getAnimations && kart.getAnimations({ subtree: true }).some(a => { const f = a.effect, t = f && f.target; return a.playState === 'running' && t && t.contains && t.contains(e) && isFinite(f.getTiming().iterations); });
+    if (!hareket) { const r = e.getBoundingClientRect(); Y.fark = { x: r.left - x, y: r.top - y }; }
+    if (!Y.fark) return null;
+    return { x: x + Y.fark.x - c.left, y: y + Y.fark.y - c.top, w: e.offsetWidth, h: e.offsetHeight };
+  }
+  const tabanKutu = () => ['bacak_on_alt', 'bacak_arka_alt'].map(n => maskot.parca(n)).filter(Boolean).map(d => { const b = d.getBounds(); return { x: b.x, y: b.y, w: b.width, h: b.height }; });
+  const tabanAlt = () => { const L = tabanKutu(); return L.length ? Math.max(...L.map(b => b.y + b.h)) : null; };
+  function kutlaIzle(dt, simdi) {
+    const k = kutlama; if (!k || !maskot || !k.yer) return; const Y = k.yer;
+    Y.t -= dt; if (Y.t <= 0 || simdi) { Y.t = 0.1; Y.r = kartLevha(Y) || Y.r; }        // the DOM is read 10x a second, the pose every frame
+    const r = Y.r; if (!r) return;
+    const v = maskot.view, sc = komp.toGlobal({ x: 100, y: 0 }).x - komp.toGlobal({ x: 0, y: 0 }).x, kg = sc / 100;   // komp -> CSS px
+    if (sonPort) {
+      const Q = MASKOT_YER.portKutla, ayak = { x: r.x + r.w * Q.ax, y: r.y + r.h * Q.ust };
+      // the head (a leap lifts it ~15 %) stays Q.pay px inside the window's top; the body inside its left edge
+      const boy = (AYAK_Y - maskotOlcu.ust) * 1.15, kk = Math.max(Q.kMin, Math.min(Q.kMax, (ayak.y - Q.pay) / (boy * kg)));
+      const a = komp.toLocal(ayak);
+      v.scale.set(-kk, kk); v.position.set(a.x + Y.px, a.y - AYAK_Y * kk);
+      // audit 9 (K3): the soles' drawn bottom (both lower legs, shin + paw) sits ON the plate's top edge, nothing of the feet
+      // behind the plate: the jaguar is lifted by what the drawn pose reaches below the edge (or lowered onto it)
+      { const alt = tabanAlt(); if (alt != null) v.position.y -= (alt - (r.y - 0.5)) / kg; const t = tabanAlt(), m = tabanKutu();
+        Y.taban = { alt: t != null ? +t.toFixed(1) : null, levhaUst: +r.y.toFixed(1), gizli: Math.round(m.reduce((s, b) => s + Math.max(0, Math.min(b.x + b.w, r.x + r.w) - Math.max(b.x, r.x)) * Math.max(0, Math.min(b.y + b.h, r.y + r.h) - Math.max(b.y, r.y)), 0)) }; }
+      // the leap swings the tail and a paw out: the whole box stays Q.pay px inside the left edge (the push only grows)
+      { const b = v.getBounds(); if (b.x < Q.pay) { Y.px += (Q.pay - b.x) / kg; v.position.x = a.x + Y.px; } }
+      if (Y.ilk) { Y.ilk = false; v.alpha = 0; S.tween(0.22, e => { if (!v.destroyed) v.alpha = e; }, S.ease.out, { ambient: true }); }
+      if (logo) { const m = v.getBounds(), l = logo.getBounds(), ort = m.x < l.x + l.width && m.x + m.width > l.x && m.y < l.y + l.height && m.y + m.height > l.y;
+        if (ort && !k.logo) { k.logo = true; const L = logo, a0 = L.alpha; S.tween(0.2, e => { L.alpha = a0 * (1 - e); }, S.ease.out, { ambient: true }); } }
+      return;
+    }
+    const M = MASKOT_YER.land, b = v.getBounds(), sol = b.x - Y.dx * kg;                     // the box without the current shift
+    // 40 px: the plate's dark outer rim is painted past its box (audit 7/8, S22: toes 8-12 px over it at 10 px, 8-10 px at 24)
+    const gerek = Math.max(0, (r.x + r.w + 40 - sol) / kg + 0.12 * b.width / kg);            // + the leap's trailing leg
+    const sag = (S.app && S.app.canvas ? S.app.canvas.clientWidth : innerWidth) - 4;
+    const tavan = Math.max(0, (sag - (b.x + b.width - Y.dx * kg)) / kg);                    // never past the window's right edge
+    Y.dx = Math.max(Y.dx, Math.min(gerek, tavan, 160));
+    v.position.set(M.x + Y.dx, M.y - AYAK_Y * M.k);
+  }
+  function kutlaBitir() { const k = kutlama; kutlama = null; if (!k) return; if (k.izle) k.izle();
+    maskotYerlestir(sonPort);
+    if (sonPort && maskot) { const v = maskot.view; v.alpha = 0; S.tween(0.25, e => { if (!v.destroyed) v.alpha = e; }, S.ease.out, { ambient: true }); }
+    if (k.logo && logo) { const L = logo; S.tween(0.3, e => { L.alpha = e; }, S.ease.out, { ambient: true }); }
+    if (k.cesme && k.cesme.durdur) k.cesme.durdur(); if (k.isin) k.isin.kapat(0.4); if (k.koz) k.koz.yokEt();
+    if (k.perde) { const pd = k.perde, a0 = pd.alpha; S.tween(0.35, e => { if (!pd.destroyed) pd.alpha = a0 * (1 - e); }, S.ease.lin, { ambient: true }).then(() => pd.destroy()); } }
 
   // ---- what the shell tells the stage ----
   function slam() { if (!st || st.slam) return; st.slam = true; tahta.slam(); S.saat.slam(true); }
@@ -695,15 +859,530 @@
   function bosta(d) { if (maskot && d === 'bosta' && ['reels', 'spin', 'anticipate'].includes(maskot.durum)) maskot.birak(); }
   function basla() { basladi = true; sonGiris = S.saat.ambient; }
 
+  /* ogeler(): screen boxes (CSS px) of every element the visual audit crops 1:1 (tools/kirpim.js): the jaguar, each decor piece,
+     the logo, the frame, the disk, the HUD and the serpent when shown, the bonus intro's pieces while it is open */
+  function ogeler() {
+    const gorunur = v => { for (let o = v; o; o = o.parent) if (!o.visible || o.alpha <= 0.01) return false; return true; };
+    const b = (ad, v) => { if (!v || v.destroyed || !gorunur(v)) return null; const r = v.getBounds(); return r.width > 2 && r.height > 2 ? { ad, x: r.x, y: r.y, w: r.width, h: r.height } : null; };
+    const L = [b('maskot', maskot && maskot.view), b('logo', logo), b('cerceve', cerceve && cerceve.spr), b('disk', disk && disk.v), b('hud', hud && hud.v), b('yilan', yilan && yilan.v)];
+    if (arka && arka.prop) for (const [k, v] of Object.entries(arka.prop)) L.push(b('dekor_' + k, v));
+    if (gir && !gir.yok) L.push(b('giris_maskot', gir.m.view), b('giris_ad', gir.ad), b('giris_sayi', gir.sayiV), gir.yilan ? b('giris_yilan', gir.yilan.v) : null);
+    if (tps && !tps.yok) L.push(b('toplam_maskot', tps.m.view), tps.ad.visible ? b('toplam_ad', tps.ad) : null, tps.yilan ? b('toplam_yilan', tps.yilan.v) : null, null);
+    return L.filter(Boolean);
+  }
   function testDurum() {
-    return { bonus: durum.bonus, gece: durum.gece, turbo: durum.turbo, mesgul: durum.mesgul, sayac: SO.sayac, maskot: maskot ? maskot.durum : null, kutlama: !!kutlama, kutu: kutu(), duzen: SO.duzen,
+    return { bonus: durum.bonus, gece: durum.gece, turbo: durum.turbo, mesgul: durum.mesgul, sayac: SO.sayac, maskot: maskot ? maskot.durum : null, kutlama: !!kutlama, kutlamaYer: kutlama && kutlama.yer ? { dx: +kutlama.yer.dx.toFixed(1), px: +kutlama.yer.px.toFixed(1), levha: kutlama.yer.r || null, taban: kutlama.yer.taban || null } : null, kutu: kutu(), duzen: SO.duzen,
       disk: disk ? { seviye: disk.seviye, metin: disk.sayi.metin || '', isi: +disk.isi.toFixed(3), halka: disk.halka.map(h => +h.rotation.toFixed(4)), yanan: disk.halka.filter(h => h.alpha > 0.5).length } : null,
       cerceve: cerceve ? { duz: cerceve.duz, blok: cerceve.bloklar.filter(b => b.visible).length } : null,
       yilan: yilan ? yilan.v.visible : null, logo: logo ? logo.visible : null, hud: hud ? hud.v.visible : null, hudMetin: hud ? hud.n.metin : null,
-      tahta: tahta === tahtaD ? 'duz' : 'piramit' };
+      tahta: tahta === tahtaD ? 'duz' : 'piramit',
+      tahtaDurum: tahta ? (({ karartilan, kazanan, iz, makara }) => ({ karartilan, kazanan, iz, donuyor: !!makara }))(tahta.durum()) : null,
+      giris: gir ? { kind: gir.kind, tamam: !!gir.tamam, sayi: gir.sayi.metin || '', ad: +gir.ad.alpha.toFixed(2), adBant: gir.adBant || null } : null,
+      toplam: tps ? { kind: tps.kind, tamam: !!tps.tamam, ad: tps.ad.visible ? +tps.ad.alpha.toFixed(2) : 0, capped: !!tps.ctx.capped, yer: tps.yerOran || null, olcum: tps.olcum || null, adBant: tps.adBant || null, ayak: tps.ayakOlc || null, kuyruk: tps.kuyrukOlc || null, adYilan: tps.adYilan || null } : null };
   }
 
-  Object.assign(SO, { yukle, yerlestir, oynat, slam, skip, hiz, bosta, basla, kutu, OLAY, sesYolla, kabukSes });
+  // =====================================================================================================================
+  // 5. the bonus intro scenes (ui-core 0.3.1: oyun.bonusGiris / oyun.bonusGirisBitti; owner 2 Dec night: "the bonus intro looks
+  //    amateur"). Every bonus has its own full-screen moment on a painted plate (art/build_giris.py), the painted title, the spin
+  //    count in the game's own painted digits (counted by the shell's ctx.say) and the jaguar puppet acting in it:
+  //      Fifth Sun          dusk: the jaguar leaps on the summit and raises its ruby heart; the heart's fire flies into the rising
+  //                         sun, the Fifth Sun ignites (rays burst, the sky turns gold)
+  //      Feathered Serpent  jade storm: lightning, the serpent rises from the jungle and strikes, the jaguar roars back at it
+  //      Night of the Jaguar   darkness: two golden eyes on the summit, the moon comes out and shows the jaguar, it leaps and roars,
+  //                         the braziers flare
+  //    The scene runs 2.2-2.9 s and holds its last frame (the promise resolves; the shell shows "Tap to continue"). A tap before
+  //    that (ctx.atla) jumps to the last frame; ctx.hizli (tests, reduced motion) resolves on the last frame at once.
+  //    Plate, set piece and jaguar live in plate coordinates (1280x720, cover-fitted to the window); title and count are fitted
+  //    to the free area above the bar.
+  // =====================================================================================================================
+  /* 3 Dec audit: every intro ends on its own stance (poz: the sun salute, the battle stance against the serpent, the roar at the
+     moon), the jaguar stands with its soles on the plate (AYAK_Y), smaller in portrait (olcekP) so it never leaves the window */
+  const GIRIS = {
+    fifth:   { plate: 'giris_fifth', ad: 'giris_ad_fifth', adW: 700, ayak: [640, 362], olcek: 0.74, olcekP: 0.78, ton: 0xffc050, karanlik: 0x5a3848, poz: 'giris_gunes' },
+    serpent: { plate: 'giris_serpent', ad: 'giris_ad_serpent', adW: 880, ayak: [412, 273], odak: 495, olcek: 0.62, olcekP: 0.5, ton: 0x40e0a0, karanlik: 0x204838, poz: 'giris_savas',
+      // the raised paws stand taller than the battle stance; audit 6 (S21): the soles sink 4.5 plate px onto the top block (they
+      // stood on its silhouette edge) and a soft contact shadow lies under them. Audit 7 (K1: the right paw hung 35 px past the
+      // block's right edge, its shadow on the mist): the top block's face is blok [x0, x1, y] on the plate; the stance is the
+      // narrow toplam_dur hold, and ayakSigdir keeps both paws over the face (centred, the jaguar shrinks if they are wider)
+      toplam: { ayak: [400, 277.5], olcek: 0.52, olcekP: 0.42, temas: [26], blok: [366, 435, 270], poz: 'toplam_dur', odakP: 476 } },   // odakP: the centred jaguar's tail stays in the phone window
+    night:   { plate: 'giris_night', ad: 'giris_ad_night', adW: 900, ayak: [640, 346], olcek: 0.74, olcekP: 0.78, ton: 0x8a70ff, karanlik: 0x161028, poz: 'giris_gece' },
+  };
+  
+  function girisKur(ctx, toplam) {
+    const P = PX(), kind = GIRIS[ctx.kind] ? ctx.kind : 'fifth', G = GIRIS[kind];
+    const kat = S.katmanEkle('giris');
+    const Y0 = S.yerlesim, port = !!(Y0 && (Y0.layout === 'port' || Y0.gorunen.h > Y0.gorunen.w * 1.05));
+    const g = { kind, G, ctx, port, toplam: !!toplam, atla: false, yok: false, n: ctx.spins || 0, sallaT: 0, sallaG: 0, zoom: 1, emit: [], handle: [] };
+    g.kok = new P.Container(); g.kok.label = 'giris'; kat.addChild(g.kok);
+    g.dunya = new P.Container(); g.kok.addChild(g.dunya);                 // the camera (push-in, shake)
+    g.plate = new P.Container(); g.dunya.addChild(g.plate);               // plate coordinates
+    g.bg = boyla(sprite(G.plate, 0, 0), 1280, 720); g.plate.addChild(g.bg);
+    g.arka = new P.Container(); g.orta = new P.Container(); g.fx = new P.Container(); g.plate.addChild(g.arka, g.orta, g.fx);
+    g.flas = new P.Graphics().rect(-400, -400, 2080, 1520).fill(0xffffff); g.flas.alpha = 0; g.flas.blendMode = 'add'; g.plate.addChild(g.flas);
+    g.ui = new P.Container(); g.kok.addChild(g.ui);
+    // the bonus total (kit 0.3.3 count scene): a soft shade under the kit's amount line, then the painted TOTAL WIN title
+    if (toplam) { g.golge = sprite(S.Efekt.doku('yumusak')); g.golge.tint = 0x000000; g.golge.alpha = 0; g.ui.addChild(g.golge); }
+    g.ad = sprite(toplam ? 'toplam_ad_' + kind : G.ad); g.ad.alpha = 0; g.ui.addChild(g.ad);
+    g.sayiV = new P.Container(); g.ui.addChild(g.sayiV);
+    g.sayi = S.Efekt.sayi(girisRakam, { yukseklik: 92 }); g.sayi.kur(''); g.sayiV.addChild(g.sayi.view);
+    g.fs = sprite('giris_ad_fs'); g.fs.scale.set(62 / g.fs.texture.height); g.sayiV.addChild(g.fs); g.sayiV.alpha = 0; g.sayiV.visible = !toplam;
+    // the jaguar: a second puppet of the same rig, acting in this scene only
+    const T = (toplam && G.toplam) || {}; g.ayak = T.ayak || G.ayak;
+    g.mk = port && (T.olcekP || G.olcekP) ? (T.olcekP || G.olcekP) : (T.olcek || G.olcek);
+    g.m = S.Kukla.olustur(maskotTanimi, {}); g.m.view.scale.set(g.mk); g.orta.addChild(g.m.view);
+    g.ayakKoy = (x, y) => g.m.view.position.set(x, y - AYAK_Y * g.mk);
+    g.ayakKoy(g.ayak[0], g.ayak[1]);
+    g.T = T;
+    if (T.temas) {                                                        // contact shadow under the soles, behind the jaguar
+      const B = T.blok, w = B ? (B[1] - B[0]) * 1.25 : 150, cx = B ? (B[0] + B[1]) / 2 : g.ayak[0];
+      g.temas = sprite(S.Efekt.doku('yumusak')); g.temas.tint = 0x061008; g.temas.alpha = 0.8;
+      g.temas.scale.set(w / 64, T.temas[0] / 64); g.temas.position.set(cx, g.ayak[1] + 3); g.orta.addChild(g.temas);
+      // clipped to the block's face: never a dark patch on the mist beside the stone
+      if (B) { const m = new P.Graphics().rect(B[0], B[2] - 6, B[1] - B[0], g.ayak[1] + 16 - (B[2] - 6)).fill(0xffffff); g.orta.addChild(m); g.temas.mask = m; }
+    }
+    g.m.on('fx', ev => { if (ev.name === 'inis' && !g.atla) { const p = g.m.view.position; S.Efekt.patlat('toz', p.x, p.y + AYAK_Y * g.mk, { adet: 10, katman: g.fx, alan: [70, 6], renk: [0xb89a70, 0x7a6448], olcek: [0.2, 0.4] }); salla(g, 6, 0.3); } });
+    SAHNE[kind].kur(g);
+    if (g.temas) g.orta.setChildIndex(g.temas, g.orta.getChildIndex(g.m.view));   // right under the jaguar, over the plate
+    g.dur = S.every((dt) => girisAdim(g, dt / 1000));
+    girisDiz(g);
+    return g;
+  }
+  // window fit: plate covers the window; title + count sit in the free area above the bar
+  function girisDiz(g) {
+    const Y = S.yerlesim; if (!Y || !g) return;
+    const w = Y.gorunen, k = Math.max(w.w / 1280, w.h / 720);
+    // portrait: the plate is centred on the scene's focus (where the action is), never showing an edge
+    const odak = g.port ? ((g.toplam && g.T && g.T.odakP) || g.G.odak || 640) : 640, px = Math.min(w.x, Math.max(w.x + w.w - 1280 * k, w.x + w.w / 2 - odak * k));
+    g.plateK = k; g.plate.scale.set(k); g.plate.position.set(px, w.y + w.h / 2 - 360 * k);
+    g.merkez = { x: w.x + w.w / 2, y: w.y + w.h / 2 };
+    const f = SO.serbest || { x: w.x, y: w.y, w: w.w, h: w.h * 0.88 };
+    const u = Math.max(0.45, Math.min(f.w / 980, f.h / 600, 1.3));
+    g.uiK = u;
+    // the count sits above the kit's "Tap to continue" hint (the shell lays it at the bottom of the free area)
+    let ipucu = f.y + f.h - 34 * u;
+    try { const h = typeof document !== 'undefined' && document.querySelector('[data-ui="bonusintro-hint"]'), r = h && h.getBoundingClientRect(); if (r && r.height > 0) ipucu = Math.min(ipucu, (r.top - Y.y) / Y.k); } catch (e) { }
+    const sayiY = Math.min(f.y + f.h - 54 * u, ipucu - 52 * u);
+    if (g.toplam) { toplamDiz(g, f, u, sayiY); return; }
+    adYerles(g, f.w * 0.94, g.G.adW * u, sayiY - 52 * u - 6 * u, f.x + f.w / 2);
+    g.sayiV.position.set(f.x + f.w / 2, sayiY); g.sayiV.scale.set(u);
+    sayiDiz(g);
+  }
+  /* the bonus total: the kit's amount line stands where the intro's count stood (ctx.yer, a share of the window height); the shade
+     sits under it and the painted title right above the kit's panel (read from the DOM: it holds MAX WIN too when capped) */
+  function toplamDiz(g, f, u, y) {
+    const Y = S.yerlesim, ekranY = v => v * Y.k + Y.y, tasar = v => (v - Y.y) / Y.k;
+    // ctx.yer is a share of the kit's moment layer (the area above the bar), not of the window: measured, not assumed
+    const q = s => (typeof document !== 'undefined' ? document.querySelector('[data-ui="' + s + '"]') : null);
+    let kat = { top: 0, height: Y.height || 720 };
+    try { const r = q('bonustotal') && q('bonustotal').getBoundingClientRect(); if (r && r.height > 0) kat = r; } catch (e) { }
+    // the kit's panel (amount + multiplier, + MAX WIN when capped) must end above its "Tap to continue" hint: its layout height
+    // (offsetHeight: no open animation in it) and the hint's top are read, the line goes up when the intro's count spot is too low
+    let pH = 0, ipucuUst = kat.top + kat.height - 40;
+    try { pH = (q('bonustotal-panel') && q('bonustotal-panel').offsetHeight) || 0; const h = q('bonustotal-hint'), r = h && h.getBoundingClientRect(); if (r && r.height > 0) ipucuUst = r.top; } catch (e) { }
+    const merkez = Math.min(ekranY(y), ipucuUst - 12 - pH / 2);
+    const oran = Math.max(0.15, Math.min(0.9, (merkez - kat.top) / kat.height));
+    if (g.yerOran !== oran) { g.yerOran = oran; try { g.ctx.yer(oran); } catch (e) { } }
+    const ayE = kat.top + oran * kat.height, ay = tasar(ayE);                             // the line's centre (screen px, design px)
+    const ust = pH > 0 ? tasar(ayE - pH / 2) : ay - 60 * u;
+    g.olcum = { kat: [Math.round(kat.top), Math.round(kat.height)], satir: Math.round(ayE), panel: [Math.round(ayE - pH / 2), Math.round(ayE + pH / 2)], ipucu: Math.round(ipucuUst) };
+    g.golge.position.set(f.x + f.w / 2, ay); g.golge.scale.set(Math.min(f.w * 0.9, 900 * u) / 64 * 1.6, (ay - ust) * 2.6 / 64 * 1.6);
+    adYerles(g, f.w * 0.86, 640 * u, ust - 8 * u, f.x + f.w / 2);
+    g.ayY = ay;
+  }
+  /* denetim4 Y1/Y2 (1920: the jaguar's legs stood behind the title's letters): the title sits in the band between the jaguar's
+     lowest point (its box at the held zoom 1.05) and the line below it; it shrinks to fit that band, never reaching over the
+     figure. g.adBant keeps the numbers for the audit (tools/kirpim.js measures figure box x title box = 0 on the held frames) */
+  function ayakAlt(g) {
+    let yb = g.ayak[1];
+    try { const b = g.m.view.getBounds(), q = g.plate.toLocal({ x: b.x + b.width / 2, y: b.y + b.height }); if (isFinite(q.y)) yb = Math.max(yb, q.y); } catch (e) { }
+    const c = g.merkez || { x: 640, y: 360 };
+    return c.y + (g.plate.y + yb * g.plateK - c.y) * 1.05;
+  }
+  function adYerles(g, wMax, wIst, alt, x) {
+    const tw = g.ad.texture.width, th = g.ad.texture.height, ust = ayakAlt(g) + 10 * (g.uiK || 1);
+    const k = Math.max(0.05, Math.min(Math.min(wIst, wMax) / tw, (alt - ust) / th));
+    g.adK = k; g.adBant = { ust: Math.round(ust), alt: Math.round(alt), h: Math.round(th * k) }; g.adBaz = { x, k, alt };
+    g.ad.position.set(x, alt - th * k / 2); if (g.ad.alpha > 0.99 || g.atla) g.ad.scale.set(k);
+  }
+  function sayiDiz(g) { const w = g.sayi.genislik || 0, fw = g.fs.width, ara = 18; g.sayi.view.position.set(-(w + ara + fw) / 2 + w / 2, 0); g.fs.position.set(-(w + ara + fw) / 2 + w + ara + fw / 2, 4); }
+  // per frame: camera push-in and shake
+  function girisAdim(g, dt) {
+    if (g.yok) return;
+    g.sallaT = Math.max(0, g.sallaT - dt);
+    const a = g.sallaT > 0 ? g.sallaG * g.sallaT / (g.sallaD || 0.3) : 0, t = S.saat.ambient / 1000;
+    const c = g.merkez || { x: 640, y: 360 };
+    g.dunya.pivot.set(c.x, c.y); g.dunya.position.set(c.x + a * Math.sin(t * 61), c.y + a * Math.cos(t * 53)); g.dunya.scale.set(g.zoom);
+    if (SAHNE[g.kind].adim) SAHNE[g.kind].adim(g, dt, t);
+    if (g.tavan) g.tavan.hale.alpha = 0.45 + 0.08 * Math.sin(t * 3);
+    if (g.toplam && g.T) ayakSigdir(g);
+    if (g.toplam) { kuyrukSigdir(g); adYilanSigdir(g); }
+  }
+  /* adYilanSigdir(g) (audit 9, S26): portrait Serpent total, the painted title's right end stays 8 px left of the serpent's
+     body at the title's height. YILAN_SOL: the body texture's left edge (u) in 24 horizontal bands; each band's left points
+     are taken to ui space, those inside the title's height give the limit. The title moves left (to 12 px from the window's
+     left) and only then shrinks; its bottom line stays */
+  const YILAN_SOL = [0.125, 0.024, 0.0, 0.019, 0.082, 0.221, 0.12, 0.034, 0.014, 0.019, 0.067, 0.168, 0.183, 0.082, 0.019, 0.019, 0.053, 0.096, 0.284, 0.269, 0.197, 0.202, 0.245, 0.327];
+  function adYilanSigdir(g) {
+    if (!g.port || !g.yilan || !g.yilan.govde || !g.ad.visible || !g.adBaz) return;
+    const B = g.adBaz, tw = g.ad.texture.width, th = g.ad.texture.height, ust = B.alt - th * B.k, gv = g.yilan.govde, TW = gv.texture.width, TH = gv.texture.height;
+    let R = Infinity;
+    YILAN_SOL.forEach((u, i) => { for (const v of [i / 24, (i + 1) / 24]) { const q = g.ui.toLocal(gv.toGlobal({ x: (u - 0.5) * TW, y: (v - 1) * TH })); if (q.y >= ust && q.y <= B.alt) R = Math.min(R, q.x); } });
+    const L = g.ui.toLocal({ x: 12, y: 0 }).x, w0 = tw * B.k;
+    let x = B.x, k = B.k;
+    const dar = isFinite(R) && x + w0 / 2 > R - 8;
+    if (dar) { const w = Math.min(w0, R - 8 - L); k = Math.max(B.k * 0.6, w / tw); x = Math.max(L + tw * k / 2, Math.min(x, R - 8 - tw * k / 2)); }
+    g.adSlam = dar ? 1.3 : null;                                           // a smaller slam-in (adGir) where the title is boxed in
+    const son = g.ad.alpha > 0.99 || g.atla, cur = son ? k : g.ad.scale.x;
+    x = Math.max(x, L + tw * cur / 2);                                     // the slam-in never crosses the window's left edge
+    g.adK = k; g.ad.position.set(x, B.alt - th * k / 2); if (son) g.ad.scale.set(k);
+    g.adYilan = { sag: Math.round(g.ui.toGlobal({ x: x + tw * k / 2, y: 0 }).x), yilanSol: isFinite(R) ? Math.round(g.ui.toGlobal({ x: R, y: 0 }).x) : null };
+  }
+  /* kuyrukSigdir(g) (audit 8, K2): in the bonus total the serpent's gold-tipped tail end and the jaguar's tail stay inside the
+     window and above the bar, measured every frame in CSS px. Portrait: the serpent is moved up / left by what its tail end
+     (the body texture's bottom 10 %: u 0.21..0.77) lacks to 12 px from the right edge and 10 px above the bar; the move only
+     grows. Landscape keeps the serpent's body running out past the right edge (it is anchored beyond it), measured only.
+     g.kuyrukOlc is what the shot tool reports */
+  function kuyrukSigdir(g) {
+    const cv = S.app && S.app.canvas, cr = cv ? cv.getBoundingClientRect() : { left: 0, top: 0 }, W = cv ? cv.clientWidth : innerWidth, Hh = cv ? cv.clientHeight : innerHeight;
+    const bar = document.querySelector('[data-ui="bar"]'), barUst = bar ? bar.getBoundingClientRect().top - cr.top : Hh;
+    const o = { W, barUst: Math.round(barUst) }, kutu = pts => { const xs = pts.map(q => q.x), ys = pts.map(q => q.y); return { x0: Math.min(...xs), x1: Math.max(...xs), y1: Math.max(...ys) }; };
+    const uzak = b => ({ sol: Math.round(b.x0), sag: Math.round(W - b.x1), bar: Math.round(barUst - b.y1) });
+    if (g.yilan && g.yilan.govde) {
+      const gv = g.yilan.govde, tw = gv.texture.width, th = gv.texture.height, uc = () => kutu([[0.21, 0.9], [0.77, 0.9], [0.21, 1], [0.77, 1]].map(([u, v]) => gv.toGlobal({ x: (u - 0.5) * tw, y: (v - 1) * th })));
+      let b = uc();
+      if (g.port) {
+        const pk = g.plate.toGlobal({ x: 100, y: 0 }).x - g.plate.toGlobal({ x: 0, y: 0 }).x, sk = pk / 100;     // plate px -> CSS px
+        const dx = Math.max(0, b.x1 - (W - 12)) / sk, dy = Math.max(0, b.y1 - (barUst - 10)) / sk;
+        if (dx > 0.05 || dy > 0.05) { g.kuyrukD = g.kuyrukD || { x: 0, y: 0 }; g.kuyrukD.x += dx; g.kuyrukD.y += dy; g.yilan.v.x -= dx; g.yilan.v.y -= dy; g.yY.ax -= dx; g.yY.ay -= dy; g.yx = g.yY.ax; b = uc(); }
+      }
+      o.yilan = uzak(b);
+    }
+    const kq = g.m.parca('kuyruk1'); if (kq) { const r = kq.getBounds(); o.jaguar = uzak({ x0: r.x - cr.left, x1: r.x + r.width - cr.left, y1: r.y + r.height - cr.top }); }
+    o.kayma = g.kuyrukD ? [+g.kuyrukD.x.toFixed(1), +g.kuyrukD.y.toFixed(1)] : [0, 0];
+    g.kuyrukOlc = o;
+  }
+  /* ayakSigdir(g): both paws over the summit block's face (audit 7, K1), measured on the drawn pose every frame: the lower
+     legs' boxes (shin + paw) in plate px; wider than the face less 4 px a side -> the jaguar shrinks once (soles stay on the
+     face's line); then the paws' middle is put on the face's middle. g.ayakOlc is what the shot tool reports */
+  function ayakSigdir(g) {
+    const B = g.T.blok, xs = [];
+    for (const n of ['bacak_on_alt', 'bacak_arka_alt']) {
+      const d = g.m.parca(n); if (!d) return; const b = d.getBounds(); if (!(b.width > 0)) return;
+      xs.push(g.plate.toLocal({ x: b.x, y: b.y }).x, g.plate.toLocal({ x: b.x + b.width, y: b.y }).x);
+    }
+    const x0 = Math.min(...xs), x1 = Math.max(...xs);
+    if (!B) { g.ayakOlc = { x0: +x0.toFixed(1), x1: +x1.toFixed(1), blok: null, olcek: +g.mk.toFixed(3) }; return; }   // measured only (Fifth, Night)
+    const gen = B[1] - B[0] - 8;
+    if (x1 - x0 > gen + 0.5 && !g.daraldi) {
+      g.daraldi = true; g.mk *= gen / (x1 - x0);
+      g.m.view.scale.set(Math.sign(g.m.view.scale.x) * g.mk, g.mk); g.m.view.y = g.ayak[1] - AYAK_Y * g.mk; return;
+    }
+    g.m.view.x += (B[0] + B[1]) / 2 - (x0 + x1) / 2;
+    g.ayakOlc = { x0: +x0.toFixed(1), x1: +x1.toFixed(1), blok: [B[0], B[1]], olcek: +g.mk.toFixed(3) };
+  }
+  const salla = (g, guc, sn) => { g.sallaT = sn; g.sallaD = sn; g.sallaG = guc; };
+  const tw = (g, sn, fn, ease) => (g.atla ? Promise.resolve() : S.tween(sn, (e, k) => { if (!g.atla && !g.yok) fn(e, k); }, ease || S.ease.out));
+  const bek = (g, sn) => (g.atla ? Promise.resolve() : S.wait(sn));
+  // the painted title slams in (overshoot), a ring and sparks; then the painted count runs with the shell's count
+  async function adGir(g) {
+    if (g.atla) return;
+    ses('mult_show', { tier: 3 }); const k = g.adK;
+    const f = g.adSlam || 1.9; tw(g, 0.32, (e, q) => { g.ad.alpha = Math.min(1, q * 4); g.ad.scale.set(k * (f - (f - 1) * e)); }, S.ease.back);
+    await bek(g, 0.2); if (g.atla) return;
+    salla(g, 7, 0.3); const p = g.ad.position;
+    S.Efekt.sokHalkasi(p.x, p.y, { katman: g.ui, yaricap: 420 * g.uiK, renk: g.G.ton, sure: 0.5 });
+    S.Efekt.patlat('isilti', p.x, p.y, { katman: g.ui, adet: 14, alan: [300 * g.uiK, 40 * g.uiK], renk: [0xffffff, g.G.ton] });
+  }
+  async function sayiGir(g) {
+    if (g.atla) return;
+    g.sayi.kur('1'); sayiDiz(g);
+    tw(g, 0.22, (e, q) => { g.sayiV.alpha = Math.min(1, q * 3); g.sayiV.scale.set(g.uiK * (1.4 - 0.4 * e)); }, S.ease.back);
+    let son = '';
+    await g.ctx.say((v, bitti) => {
+      if (g.atla || g.yok) return;
+      const t = String(v); if (t === son) return; son = t; g.sayi.kur(t); sayiDiz(g);
+      const sv = g.sayi.view; sv.scale.set(1.25); S.tween(0.16, e => { if (!sv.destroyed) sv.scale.set(1.25 - 0.25 * e); }, S.ease.out);
+      if (bitti) { ses('count_end', { tier: 2 }); S.Efekt.sokHalkasi(g.sayiV.x, g.sayiV.y, { katman: g.ui, yaricap: 160 * g.uiK, renk: 0xffe08a, sure: 0.4 }); }
+      else ses('count_tick', { vol: 0.6, semis: Math.min(12, v) });
+    });
+  }
+  // the held last frame (also what a tap or ctx.hizli jumps to)
+  function sonKare(g) {
+    g.atla = true;
+    SAHNE[g.kind].son(g);
+    g.ad.alpha = 1; g.ad.scale.set(g.adK || 1);
+    g.sayi.kur(String(g.n)); sayiDiz(g); g.sayi.view.scale.set(1); g.sayiV.alpha = 1; g.sayiV.scale.set(g.uiK || 1);
+    g.zoom = 1.05; g.sallaT = 0;
+    g.ayakKoy(g.G.ayak[0], g.G.ayak[1]); g.m.view.tint = 0xffffff; g.m.tepki(g.G.poz || 'bonus');
+  }
+  async function bonusGiris(ctx) {
+    if (gir) girisYokEt(gir);
+    const g = gir = girisKur(ctx); SO.sayac.giris = SO.sayac.giris || {}; SO.sayac.giris[g.kind] = (SO.sayac.giris[g.kind] || 0) + 1;
+    g.bitti = new Promise(r => { g.coz = r; });
+    ctx.atla(() => { if (g.yok || g.tamam) return; SO.sayac.girisAtla = (SO.sayac.girisAtla || 0) + 1; sonKare(g); g.tamam = true; g.coz(); });
+    if (ctx.hizli) { sonKare(g); g.tamam = true; g.coz(); ctx.say(() => {}); return g.bitti; }
+    (async () => {
+      try { await SAHNE[g.kind].akis(g); } catch (e) { console.warn('bonus intro', e); }
+      if (g.tamam || g.yok) return;
+      await bek(g, 0.15);
+      if (g.tamam || g.yok) return;
+      sonKare(g); g.tamam = true; g.coz();
+    })();
+    return g.bitti;
+  }
+  // the way out (<= 1.2 s): the bonus look is set under the scene, then the camera flies into the board while the scene fades
+  async function bonusGirisBitti(o) {
+    const g = gir, kind = (o && o.kind) || (g && g.kind) || (st && st.bonus) || 'fifth', e = (st && st.ft) || { kind, spins: g ? g.n : 0, rings: 0 };
+    SO.sayac.gecis++; if (st) st.girisGecti = true;
+    gecisOrta(true, kind, e);
+    const B = BONUS[kind] || BONUS.fifth, gece = kind === 'night';
+    S.Efekt.gecis.renk(B.ton, { guc: gece ? 0.32 : 0.14, vinyet: gece ? 0.55 : 0.35, sure: 0.5 });
+    if (!g) return;
+    g.atla = true;
+    if (o && o.hizli) { girisYokEt(g); return; }
+    ses('bonus_out', { tier: 2, vol: 0.7 });
+    const z0 = g.zoom;
+    await S.tween(0.75, (k, q) => { if (g.yok) return; g.zoom = z0 + 0.4 * k; g.kok.alpha = 1 - S.ease.in(q); }, S.ease.quadIn, { ambient: true });
+    girisYokEt(g);
+  }
+  function girisYokEt(g) {
+    if (!g || g.yok) return; g.yok = true; g.atla = true;
+    if (g.dur) g.dur();
+    for (const em of g.emit) { try { em.yokEt(); } catch (e) {} }
+    for (const h of g.handle) { try { h.kapat(0); } catch (e) {} }
+    try { g.m.yokEt(); } catch (e) {}
+    try { g.sayi.yokEt(); } catch (e) {}
+    if (!g.kok.destroyed) g.kok.destroy({ children: true });
+    if (gir === g) gir = null;
+    if (tps === g) tps = null;
+    if (g.coz && !g.tamam) { g.tamam = true; g.coz(); }
+  }
+  // =====================================================================================================================
+  // 5b. the bonus total scene (ui-core 0.3.3: oyun.sayimSahnesi / oyun.sayimSahnesiBitti; denetim3 red 5: the kit's total card is
+  //     the "amateur" card). The same plate, set piece and jaguar as the bonus's own intro, in its held, lit frame: the jaguar
+  //     raises both paws (giris_gunes), the painted TOTAL WIN title in the bonus's material slams in above the kit's amount line.
+  //     The kit writes the amount (and MAX WIN when capped); the stage never paints money. Capped: no title of ours (the kit's
+  //     MAX WIN stands there), golden rays turn behind the jaguar and the plate flashes. Way in <= 1.1 s (autoplay 0.8 s);
+  //     a tap (ctx.atla) or ctx.hizli jumps to the held frame. Way out (sayimSahnesiBitti): the base look is set under the
+  //     scene, then it fades with a push-in (0.7 s).
+  // =====================================================================================================================
+  /* the capped total: gold light on the jaguar, which stands on the temple top like in every other total scene (denetim5 Y3: the
+     sun disk behind it covered the temple, the jaguar read as floating in the sky; denetim4 (b): the blurred ray ring before it).
+     No set piece behind the figure: a soft additive gold halo (it lights the stone, never hides it), a warm plate and sparks */
+  function tavanKur(g) {
+    const p = kuklaNokta(g, 'govde') || { x: g.ayak[0], y: g.ayak[1] - 120 };
+    const hale = sprite(S.Efekt.doku('yumusak')); hale.blendMode = 'add'; hale.tint = 0xffc050; hale.scale.set(6); hale.alpha = 0.45; hale.position.set(p.x, p.y);
+    g.arka.addChild(hale); g.tavan = { hale, p };
+    g.bg.tint = 0xfff0c8;
+    const em = S.Efekt.yayici('isilti', { katman: g.fx, x: p.x, y: p.y, oran: 10, alan: [260, 200], renk: [0xffffff, 0xffd070] }); em.baslat(); g.emit.push(em);
+  }
+  function sayimSahnesi(tur, ctx) {
+    if (tur !== 'bonustotal') return Promise.resolve();
+    if (tps) girisYokEt(tps);
+    const g = tps = girisKur(ctx, true); SO.sayac.toplamSahne = (SO.sayac.toplamSahne || 0) + 1;
+    SAHNE[g.kind].son(g); g.flas.alpha = 0; g.bg.tint = 0xffffff; g.m.view.tint = 0xffffff;
+    g.m.tepki(g.T.poz || 'giris_gunes');                                                 // both paws up: the bonus is won
+    g.ad.visible = !ctx.capped;
+    if (ctx.capped) tavanKur(g);
+    g.bitti = new Promise(r => { g.coz = r; });
+    const tut = () => { g.atla = true; g.kok.alpha = 1; g.flas.alpha = 0; g.zoom = 1.05; g.golge.alpha = 0.5; g.ad.alpha = 1; g.ad.scale.set(g.adK || 1); if (!g.tamam) { g.tamam = true; g.coz(); } };
+    ctx.atla(() => { if (g.yok || g.tamam) return; SO.sayac.toplamAtla = (SO.sayac.toplamAtla || 0) + 1; tut(); });
+    // the count is over: a ring of the bonus's light around the amount line, sparks, a short shake
+    ctx.sayim((v, bitti) => {
+      if (!bitti || g.yok || ctx.hizli) return;
+      const f = SO.serbest || { x: 0, w: 1280 }, x = f.x + f.w / 2, y = g.ayY || 500, u = g.uiK || 1;
+      salla(g, 5, 0.3);
+      S.Efekt.sokHalkasi(x, y, { katman: g.ui, yaricap: 300 * u, renk: g.G.ton, sure: 0.5 });
+      S.Efekt.patlat('isilti', x, y, { katman: g.ui, adet: 16, alan: [320 * u, 30 * u], renk: [0xffffff, g.G.ton] });
+    });
+    if (ctx.hizli) { tut(); return g.bitti; }
+    (async () => {
+      const k = ctx.otomatik ? 0.7 : 1;
+      g.zoom = 1.16;                                                                       // opaque at once: a flash of the bonus's light covers the cut
+      g.flas.tint = g.G.ton; g.flas.alpha = 0.7; tw(g, 0.3 * k, e => { g.flas.alpha = 0.7 * (1 - e); }, S.ease.out);
+      tw(g, 1.1 * k, e => { g.zoom = 1.16 - 0.11 * e; }, S.ease.out);
+      tw(g, 0.45 * k, e => { g.golge.alpha = 0.5 * e; });
+      await bek(g, 0.3 * k); if (g.atla) return;
+      if (ctx.capped) {
+        ses('core_up', { tier: 4, semis: 4 }); salla(g, 9, 0.4);
+        g.flas.tint = 0xffffff; g.flas.alpha = 0.8; tw(g, 0.5, e => { g.flas.alpha = 0.8 * (1 - e); }, S.ease.out);
+        const p = g.tavan.p; S.Efekt.sokHalkasi(p.x, p.y, { katman: g.fx, yaricap: 300, renk: 0xffd070, sure: 0.5 });
+        S.Efekt.patlat('koz', p.x, p.y, { katman: g.fx, adet: 30, alan: [260, 80], hiz: [140, 420], olcek: [0.2, 0.5] });
+      } else await adGir(g);
+      await bek(g, 0.4 * k);
+      if (g.tamam || g.yok) return;
+      tut();
+    })();
+    return g.bitti;
+  }
+  async function sayimSahnesiBitti(tur, o) {
+    if (tur !== 'bonustotal') return;
+    const g = tps, kind = (o && o.kind) || (g && g.kind) || (st && st.bonus) || 'fifth';
+    SO.sayac.gecis++; if (st) st.toplamGecti = true;
+    gecisOrta(false, kind, { kind, rings: 0 });
+    S.Efekt.renkKatmani().sifirla(0.5);
+    if (!g) return;
+    g.atla = true;
+    if (o && o.hizli) { girisYokEt(g); return; }
+    ses('bonus_out', { tier: 2, vol: 0.7 });
+    const z0 = g.zoom;
+    await S.tween(0.7, (k, q) => { if (g.yok) return; g.zoom = z0 + 0.35 * k; g.kok.alpha = 1 - S.ease.in(q); }, S.ease.quadIn, { ambient: true });
+    girisYokEt(g);
+  }
+  // a point of the puppet (part-local) in plate coordinates
+  const kuklaNokta = (g, part, lx, ly) => { const q = g.m.nokta(part, lx || 0, ly || 0); return q ? g.fx.toLocal(g.m.view.toGlobal(q)) : null; };
+
+  const SAHNE = {
+    // ---------------- Fifth Sun: the fifth sun is born behind the summit ----------------
+    fifth: {
+      kur(g) {
+        const P = PX();
+        g.bg.tint = g.G.karanlik;
+        g.gunes = new P.Container(); g.gunes.position.set(640, 560); g.arka.addChild(g.gunes);
+        const maske = new P.Graphics().rect(-200, -400, 1680, 762).fill(0xffffff); g.arka.addChild(maske); g.gunes.mask = maske;   // only above the summit line
+        g.gHale = sprite(S.Efekt.doku('yumusak')); g.gHale.blendMode = 'add'; g.gHale.tint = 0xffc060; g.gHale.scale.set(13); g.gHale.alpha = 0.5;
+        g.gCekirdek = sprite(S.Efekt.doku('yumusak')); g.gCekirdek.blendMode = 'add'; g.gCekirdek.tint = 0xfff4d0; g.gCekirdek.scale.set(5.5); g.gCekirdek.alpha = 0.7;
+        g.gIsin = boyla(sprite('isinlar'), 900, 900); g.gIsin.blendMode = 'add'; g.gIsin.alpha = 0; g.gIsin.tint = 0xffd070;
+        g.gunes.addChild(g.gHale, g.gIsin, g.gCekirdek);
+        g.m.view.tint = 0x403040;
+      },
+      adim(g, dt, t) { if (g.gIsin) g.gIsin.rotation = 0.12 * t; if (g.gunes) g.gunes.scale.set(1 + 0.015 * Math.sin(t * 4)); },
+      async akis(g) {
+        g.zoom = 1.12;
+        tw(g, 2.6, e => { g.zoom = 1.12 - 0.07 * e; }, S.ease.inOut);                         // the camera pulls back as the sun climbs
+        tw(g, 1.0, e => { g.gunes.y = 560 - 220 * e; }, S.ease.out);
+        tw(g, 1.0, e => { g.bg.tint = renkKaristir(g.G.karanlik, 0xc08070, e); g.m.view.tint = renkKaristir(0x403040, 0xb08070, e); }, S.ease.lin);
+        await bek(g, 0.1); if (g.atla) return;
+        g.m.tepki('giris_gunes');                     // both paws up to the sun, the ruby high (no hop: the crest stays in the window)
+        await bek(g, 0.62); if (g.atla) return;
+        // the heart's fire flies from the raised paw into the sun
+        const from = kuklaNokta(g, 'kalp'), to = { x: 640, y: 330 };
+        ses('heart_throw', { tier: 2 });
+        if (from) { const sp = sprite('heart'); sp.scale.set(0.9); await S.Efekt.uc(from, to, { katman: g.fx, sprite: sp, sure: 0.38, yay: 60, renk: 0xff3050, olcekSon: 1.6, patlama: { adet: 10 } }).catch(() => {}); if (!sp.destroyed) sp.destroy(); }
+        if (g.atla) return;
+        // ignition
+        ses('core_up', { tier: 4, semis: 4 }); salla(g, 9, 0.4);
+        g.flas.alpha = 0.85; tw(g, 0.5, e => { g.flas.alpha = 0.85 * (1 - e); }, S.ease.out);
+        S.Efekt.sokHalkasi(640, 330, { katman: g.fx, yaricap: 520, renk: 0xffd070, sure: 0.6 });
+        S.Efekt.patlat('koz', 640, 340, { katman: g.fx, adet: 34, alan: [260, 60], hiz: [140, 420], olcek: [0.2, 0.5] });
+        tw(g, 0.5, e => { g.gIsin.alpha = e; g.gIsin.scale.set(900 / g.gIsin.texture.width * (0.6 + 0.6 * e)); g.gCekirdek.scale.set(5.5 + 4 * e); g.gHale.alpha = 0.5 + 0.4 * e; g.bg.tint = renkKaristir(0xc08070, 0xffffff, e); g.m.view.tint = renkKaristir(0xb08070, 0xffffff, e); });
+        const em = S.Efekt.yayici('isilti', { katman: g.fx, x: 640, y: 300, oran: 10, alan: [420, 160], renk: [0xffffff, 0xffd070] }); em.baslat(); g.emit.push(em);
+        await bek(g, 0.3); if (g.atla) return;
+        await adGir(g); await bek(g, 0.25); if (g.atla) return;
+        await sayiGir(g);
+      },
+      son(g) {
+        g.gunes.y = 340; g.gIsin.alpha = 1; g.gIsin.scale.set(900 / g.gIsin.texture.width * 1.2); g.gCekirdek.scale.set(9.5); g.gHale.alpha = 0.9; g.bg.tint = 0xffffff; g.flas.alpha = 0;
+        if (!g.emit.length) { const em = S.Efekt.yayici('isilti', { katman: g.fx, x: 640, y: 300, oran: 10, alan: [420, 160], renk: [0xffffff, 0xffd070] }); em.baslat(); g.emit.push(em); }
+      },
+    },
+    // ---------------- Feathered Serpent: the serpent rises out of the storm and strikes; the jaguar roars back ----------------
+    serpent: {
+      kur(g) {
+        const P = PX();
+        g.bg.tint = g.G.karanlik; g.m.view.scale.x = -g.mk;                                       // the jaguar faces the serpent (right)
+        g.m.view.tint = 0x406050;                                                                // stands on the temple roof
+        // the serpent (same painted parts as on the board): body anchored at its bottom centre, head + jaw on the neck pivot
+        /* 3 Dec audit (the tail sank behind the bar, the neck ended like a cut pipe): the body's foot is anchored BEYOND the right
+           window edge and the coil leans in from there, above the bar; the head sits over the body's top end (YILAN_BAS) */
+        /* portrait (audit 2: only broken coil arcs showed at the narrow window's right edge): the whole serpent, smaller, rises out
+           of the jungle canopy right of the temple (masked at the canopy line, so it never comes up from behind the bar) */
+        const Y = g.port ? { ax: 628, ay: 580, rot: -0.3, k: 0.5, basR: 0.25, zemin: 578 } : { ax: 1330, ay: 600, rot: -0.785, k: 1.15, basR: 0.6 };
+        g.yY = Y; g.yx = Y.ax; g.yCik = [g.port ? 320 : 640, 0];   // enters from the right window edge (audit 3: rising from below read as coming out of the bar)
+        const y = g.yilan = { v: new P.Container() }; y.v.position.set(Y.ax + g.yCik[0], Y.ay + g.yCik[1]); y.v.rotation = Y.rot; y.v.scale.set(Y.k); g.orta.addChildAt(y.v, 0);
+        if (Y.zemin) { const m = new P.Graphics().rect(-400, -400, 2080, Y.zemin + 400).fill(0xffffff); g.orta.addChild(m); y.v.mask = m; }
+        y.govde = boyla(sprite('yilan_govde', 0.5, 1), 138.7, 518);
+        const bx = -69.35, by = -518, piv0 = { x: bx - 121.3 + 0.945 * 197.2, y: by - 58.1 + 0.382 * 169.8 }, piv = { x: piv0.x + YILAN_BAS.x, y: piv0.y + YILAN_BAS.y };
+        y.bas = new P.Container(); y.bas.position.set(piv.x, piv.y); y.bas.rotation = g.yY.basR;
+        const basS = boyla(sprite('yilan_bas', 0, 0), 197.2, 169.8); basS.position.set(-0.945 * 197.2, -0.382 * 169.8);
+        y.cene = new P.Container(); y.cene.position.set(bx - 136.3 + 0.94 * 158.9 - piv0.x, by + 63.9 + 0.275 * 62.2 - piv0.y);
+        const ceneS = boyla(sprite('yilan_cene', 0, 0), 158.9, 62.2); ceneS.position.set(-0.94 * 158.9, -0.275 * 62.2); y.cene.addChild(ceneS);
+        y.bas.addChild(y.cene, basS); y.v.addChild(y.govde, y.bas); y.v.tint = 0x2a5a48;
+        g.yildirim = 0;
+      },
+      adim(g, dt, t) {
+        const y = g.yilan; if (y) { y.govde.skew.x = 0.05 * Math.sin(t * 3.1); if (!g.vurdu) y.bas.rotation = g.yY.basR + 0.06 * Math.sin(t * 2.2); }
+        // lightning: two quick flashes after each strike call
+        if (g.yildirim > 0) { g.yildirim = Math.max(0, g.yildirim - dt); const f = g.yildirim; g.flas.tint = 0xb0ffe0; g.flas.alpha = f > 0.22 ? 0.55 * (f - 0.22) / 0.13 : f > 0.12 ? 0 : 0.4 * f / 0.12; }
+      },
+      async akis(g) {
+        g.zoom = 1.0;
+        tw(g, 2.4, e => { g.zoom = 1 + 0.07 * e; }, S.ease.inOut);                                // slow push toward the clash
+        g.yildirim = 0.35; ses('serpent_in', { tier: 3 }); salla(g, 4, 0.25);
+        tw(g, 0.5, e => { g.bg.tint = renkKaristir(g.G.karanlik, 0x9fd8c0, e); }, S.ease.lin);
+        const y = g.yilan;
+        const Y = g.yY, r0 = Y.basR;
+        await tw(g, 0.75, e => { y.v.position.set(Y.ax + g.yCik[0] * (1 - e), Y.ay + g.yCik[1] * (1 - e)); y.v.tint = renkKaristir(0x2a5a48, 0xffffff, e); }, S.ease.out);
+        if (g.atla) return;
+        // rear back, then strike toward the jaguar: jaw wide, feathers fly
+        await tw(g, 0.18, e => { y.bas.rotation = r0 - 0.22 * e; y.v.x = g.yx + 20 * e; }, S.ease.inOut); if (g.atla) return;
+        g.vurdu = true; ses('serpent_strike', { tier: 3 }); g.yildirim = 0.35;
+        tw(g, 0.16, e => { y.bas.rotation = r0 - 0.22 + 0.32 * e; y.cene.rotation = 0.45 * e; y.v.x = g.yx + 20 - 90 * e; }, S.ease.quadIn);
+        await bek(g, 0.1); if (g.atla) return;
+        { const q = g.fx.toLocal(y.bas.toGlobal({ x: -150, y: 20 })); S.Efekt.patlat('isilti', q.x, q.y, { katman: g.fx, adet: 22, alan: [160, 120], renk: [0xffffff, 0x40e0a0], hiz: [80, 260] }); }
+        // the jaguar roars back (head up, jaw wide), the light turns full jade
+        g.m.oyna('roar'); salla(g, 7, 0.35);                                              // the clip itself sounds the roar
+        tw(g, 0.4, e => { g.bg.tint = renkKaristir(0x9fd8c0, 0xffffff, e); g.m.view.tint = renkKaristir(0x406050, 0xffffff, e); });
+        tw(g, 0.4, e => { y.cene.rotation = 0.45 * (1 - 0.6 * e); y.v.x = g.yx - 70 + 70 * e; y.bas.rotation = r0 + 0.1 - 0.14 * e; }, S.ease.out);
+        g.m.tepki('giris_savas');
+        const em = S.Efekt.yayici('isilti', { katman: g.fx, x: 820, y: 360, oran: 9, alan: [500, 300], renk: [0xc0fff0, 0x40e0a0] }); em.baslat(); g.emit.push(em);
+        await bek(g, 0.3); if (g.atla) return;
+        await adGir(g); await bek(g, 0.25); if (g.atla) return;
+        await sayiGir(g);
+      },
+      son(g) {
+        const y = g.yilan; y.v.position.set(g.yY.ax, g.yY.ay); y.v.rotation = g.yY.rot; y.v.tint = 0xffffff; y.bas.rotation = g.yY.basR - 0.04; y.cene.rotation = 0.18; g.vurdu = false;
+        g.bg.tint = 0xffffff; g.flas.alpha = 0; g.yildirim = 0;
+        if (!g.emit.length) { const em = S.Efekt.yayici('isilti', { katman: g.fx, x: 820, y: 360, oran: 9, alan: [500, 300], renk: [0xc0fff0, 0x40e0a0] }); em.baslat(); g.emit.push(em); }
+      },
+    },
+    // ---------------- Night of the Jaguar: eyes in the dark, the moon shows the jaguar, it leaps and roars ----------------
+    night: {
+      kur(g) {
+        const P = PX();
+        g.bg.tint = g.G.karanlik; g.m.view.tint = 0x0c0818;
+        g.ay = sprite(S.Efekt.doku('yumusak')); g.ay.blendMode = 'add'; g.ay.tint = 0xd8d0ff; g.ay.position.set(640, 165); g.ay.scale.set(11); g.ay.alpha = 0.1; g.arka.addChild(g.ay);
+        // two glowing eyes where the jaguar's eyes are (eyelid parts), drawn over the dark puppet
+        g.gozler = new P.Container(); g.fx.addChild(g.gozler);
+        for (const part of ['kapak_sol', 'kapak_sag']) {
+          const q = kuklaNokta(g, part, 0, 4) || { x: 640, y: 250 }, e = new P.Container(); e.position.set(q.x, q.y);
+          const h = sprite(S.Efekt.doku('yumusak')); h.blendMode = 'add'; h.tint = 0xffc020; h.scale.set(0.6, 0.34); h.alpha = 0.85;
+          const c = sprite(S.Efekt.doku('yumusak')); c.blendMode = 'add'; c.tint = 0xfff6a0; c.scale.set(0.22, 0.11);
+          e.addChild(h, c); g.gozler.addChild(e);
+        }
+        g.gozler.alpha = 0;
+      },
+      async akis(g) {
+        g.zoom = 1.1; ses('step_sink', { vol: 0.6 });
+        tw(g, 2.8, e => { g.zoom = 1.1 - 0.06 * e; }, S.ease.inOut);
+        // the eyes open in the dark, blink once
+        await tw(g, 0.25, e => { g.gozler.alpha = e; }); if (g.atla) return;
+        await bek(g, 0.15); if (g.atla) return;
+        await tw(g, 0.12, e => { g.gozler.scale.y = 1 - 0.9 * Math.sin(Math.PI * e); }, S.ease.lin); if (g.atla) return;
+        // the moon comes out of the cloud: the night turns violet, the jaguar is seen on the summit
+        ses('bird_call', { vol: 0.5, pan: 0.5 });
+        tw(g, 0.7, e => { g.ay.alpha = 0.1 + 0.75 * e; g.bg.tint = renkKaristir(g.G.karanlik, 0xd0c8ff, e); g.m.view.tint = renkKaristir(0x0c0818, 0x8070b0, e); g.gozler.alpha = 1 - e; }, S.ease.inOut);
+        await bek(g, 0.25); if (g.atla) return;
+        // the roar at the moon from the summit (audit 2: the leap left the stone and the crest left the window)
+        g.m.oyna('roar');                                                                  // the clip itself sounds the roar
+        await bek(g, 0.6); if (g.atla) return;
+        for (const x of [505, 775]) { const em = S.Efekt.yayici('koz', { katman: g.fx, x, y: 325, oran: 16, alan: [14, 6], hiz: [60, 160], olcek: [0.14, 0.3], renk: [0xffd080, 0xff6a20] }); em.baslat(); g.emit.push(em); S.Efekt.sokHalkasi(x, 320, { katman: g.fx, yaricap: 90, renk: 0xffa040, sure: 0.4 }); }
+        tw(g, 0.5, e => { g.bg.tint = renkKaristir(0xd0c8ff, 0xffffff, e); g.m.view.tint = renkKaristir(0x8070b0, 0xffffff, e); });
+        await bek(g, 0.25); if (g.atla) return;
+        salla(g, 9, 0.4);
+        S.Efekt.sokHalkasi(640, 165, { katman: g.fx, yaricap: 380, renk: 0xc8b8ff, sure: 0.6 });
+        g.flas.tint = 0xc8b8ff; g.flas.alpha = 0.35; tw(g, 0.45, e => { g.flas.alpha = 0.35 * (1 - e); }, S.ease.out);
+        await adGir(g); await bek(g, 0.2); if (g.atla) return;          // 12 spins count ~0.8 s: the frame holds by ~3 s
+        await sayiGir(g);
+      },
+      son(g) {
+        g.ay.alpha = 0.85; g.bg.tint = 0xffffff; g.gozler.alpha = 0; g.flas.alpha = 0;
+        if (!g.emit.length) for (const x of [505, 775]) { const em = S.Efekt.yayici('koz', { katman: g.fx, x, y: 325, oran: 16, alan: [14, 6], hiz: [60, 160], olcek: [0.14, 0.3], renk: [0xffd080, 0xff6a20] }); em.baslat(); g.emit.push(em); }
+      },
+    },
+  };
+
+  Object.assign(SO, { ogeler, yukle, yerlestir, oynat, slam, skip, hiz, bosta, basla, kutu, OLAY, sesYolla, kabukSes, bonusGiris, bonusGirisBitti, sayimSahnesi, sayimSahnesiBitti });
   // live getters (Object.assign would copy the values of the moment: null before yukle)
   Object.defineProperties(SO, { tahta: { get: () => tahta }, maskot: { get: () => maskot }, durum: { get: () => durum }, komp: { get: () => komp }, disk: { get: () => disk }, yilan: { get: () => yilan }, __arka: { get: () => arka } });
   root.SahneOyun = SO;

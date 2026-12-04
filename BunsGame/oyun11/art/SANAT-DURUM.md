@@ -63,3 +63,16 @@ Bu aşama 12 çağrı **0,611 $** (semboller 2 × ~0,059, maskot 3 × ~0,059, ar
 - Bonus amblemlerinin üst/alt kenarı sayfa kenarına 1 px değiyor (daire 1 px düzleşmiş olabilir, gözle fark edilmedi).
 - fg-3x4'te sağ omuzdaki çete faresi kenara yakın (%97); fg-16x9'da taç üst kenara değiyor (tam yükseklik kuralı gereği).
 - webp dokuların kit yükleyicisiyle yüklenmesi denenmedi.
+
+## 2 Aralık 2026 gece düzeltmesi (sahibin kırmızı bayrağı: boru suyu, "kask + taç", kayıkçı fare; bonus giriş sahneleri)
+- Yeni üretim 8 çağrı **0,261 $** (`art/gen/spend.jsonl`): giriş plakaları `giris_race/court/king` (16:9, medium, karaktersiz, K2 karesi
+  referans, 3 × ~0,038), boyalı adlar `ad_race/ad_court/ad_king` + `free_spins` (1536×512 şeffaf, logo referans, 4 × ~0,0245),
+  `zincir_halka` (zincir + kelepçeli halka, 0,048). Yazımlar gözle kontrol edildi: RAT RACE, SEWER COURT, KING OF THE DRAINS, FREE SPINS.
+  Oyunun toplamı **1,211 $** / 1,85 $ (kalan ~0,64 $). Çöpe giden üretim yok.
+  Denetim turu ve bonus toplam sahnesi (2 Ara gece): yeni görsel üretilmedi (yığın = var olan `coins`, düğüm kodla, toplam sahnesi giriş sanatı).
+- Kesim: `python art/giris-kes.py` → `game/assets/art/giris/{race,court,king}.webp` (1536×864), `ad_*.webp`, `free_spins.webp`;
+  `game/assets/art/sahne/{zincir,halka}.webp` (bağlı parçalara göre). Halkanın tutma noktası (220, 534) / 441×575.
+- Kaldırılanlar (oyunda kullanılmıyor): `sahne/stream.webp` (dış yüzeyden akan su), `sahne/boat.webp` (kayıkçı fare).
+- Maskot yeniden boyanmadı: "kask" lamba kafesiydi (bkz. `SEF-NOTLARI.md`). Anatomi sayımı `qa/kanit/anatomi.md`.
+- 2. denetim (3 Ara): plakadaki boyalı paralar silindi (`build.py para_sil`, yalnız `scene()` koşuldu: `sahne/arka_*.jpg`, `arka_yakin.webp`).
+  Harcama yok; toplam hâlâ 1,211 $.

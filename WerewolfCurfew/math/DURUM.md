@@ -21,7 +21,7 @@ Tabanda bonus: Curfew Bell 1/298 (ort. 93,8×), Full Moon 1/8.001 (286×), Unhin
 
 ## Mystery Moon
 Paylar (yayın ağırlıklarında birebir): **boş %25 · Curfew Bell %33 · Full Moon %34 · Unhinged %8** (`mysterySharesExact` true).
-Boş sonuçta BONUS sayısı tabanın doğal 0–2 dağılımı: 0/1/2 = %73,04 / %23,52 / %3,45 (doğal %73,26 / %23,44 / %3,30), zorla 2 yok.
+**2 Aralık güncel:** her Mystery spininde 1.–2. makarada birer BONUS; boş = tam 2 BONUS (aşağıdaki tablo eski derlemenin; güncel sayılar `math/MYSTERY-2SUTUN.md`).
 **En üst sonuç tabanı** (`node studio-kit/orkestra/araclar/mystery-taban.js publish 300`, `report.json` → `modes.mystery.resultFloor`):
 | Sonuç | ort. | en düşük | p10 | medyan | fiyat (300×) altı |
 |---|---:|---:|---:|---:|---:|
@@ -44,3 +44,5 @@ Curfew Bell 12 spin, ay sıfırlanmaz · Full Moon 12 spin, ay ×25, yapışkan 
 - Studio'nun kendi risk hesabı ve "Volatility" etiketi (yalnız yerel taklit). Full Moon ve Mystery'de P(≥5.000×) %0,38 / %0,43 (sıkı %1 içinde).
 - Full Moon turlarının ~%0,1'i 0 öder (12 spin hatsız); kural ihlali değil, sahne "0" toplam kartını göstermeli.
 - Sahne/RGS ile uçtan uca oynatma bu ajanda yapılmadı (birleştirme ajanı). `game/demo-pack.js` yazıldı (mod başına 3.000–6.000 kimlik).
+
+Mystery 2 sütun: bitti (2 Aralık 2026; ayrıntı `math/MYSTERY-2SUTUN.md`; verify "All checks passed.", Mystery RTP %96,22, diğer modların tabloları bayt bayt aynı).

@@ -19,7 +19,9 @@
    join on every tumble, every free spin's opening drop holds a cluster, and the bonus pays at least T.fs.king.floor).
    3 or more BONUS in a free spin add spins. Big Squeak is a mode of its own: ONE spin, the knot starts with a mystery
    number of rats (T.squeak), the opening drop always holds a cluster. Mystery Grate: one spin in which 3, 4 or 5 BONUS land
-   (exact published shares T.mystery, never empty), then that bonus. The round ends when it reaches the max win.
+   (exact published shares T.mystery, never empty), then that bonus; columns 1 and 2 always hold a BONUS (owner rule, 2 Dec
+   2026: two BONUS in view, then the other reels hold the tension), the rest land on columns 3-7. The round ends when it
+   reaches the max win.
 
    Layered ids ("katmanli kimlikler"): id = k * KATMAN_BOYU + n belongs to layer k of katmanlar(mode), whose EXACT natural
    probability math/run.js writes into the table. base / ante: dogal (0-2 BONUS on the opening drop), race (3), court (4),
@@ -159,6 +161,12 @@
     for (let i = 0; i < k; i++) { const j = i + Math.floor(rng() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
     return a.slice(0, k).sort((x, y) => x - y);
   }
+  // Mystery Grate only: columns 0 and 1 always hold a BONUS, the other k - 2 BONUS columns are drawn uniformly from columns 2-6
+  function mysteryCols(rng, k) {
+    const a = [2, 3, 4, 5, 6], m = k - 2;
+    for (let i = 0; i < m; i++) { const j = i + Math.floor(rng() * (a.length - i)); const x = a[i]; a[i] = a[j]; a[j] = x; }
+    return [0, 1].concat(a.slice(0, m).sort((x, y) => x - y));
+  }
   // fills the empty cells of column c from the bottom up; returns the new tokens top to bottom
   function fillCol(rng, b, c, P, clump) {
     const o = c * ROWS, s = [];
@@ -293,7 +301,7 @@
     }
     let cols;
     if (mode === 'base' || mode === 'ante') cols = pickCols(rng, drawScat(rng, mode, L.lo, L.hi));
-    else if (mode === 'mystery') { ev.push({ type: 'mystery', kind: L.ad, name: BONUS[L.ad], bonusCount: L.lo }); cols = pickCols(rng, L.lo); }
+    else if (mode === 'mystery') { ev.push({ type: 'mystery', kind: L.ad, name: BONUS[L.ad], bonusCount: L.lo }); cols = mysteryCols(rng, L.lo); }
     else cols = pickCols(rng, mode === 'court' ? T.need[1] : T.need[0]);
     const r = playSpin(ctx, ev, { phase: 'base', gameType: 'basegame', cols, knot: { rats: 1 }, per: 1, before: 0, sure: false });
     if (r.capped) { total.v = T.wincap; total.capped = true; ev.push({ type: 'wincap', win: T.wincap }); }
@@ -310,7 +318,7 @@
   const _reset = () => { TAB = {}; for (const m in MODES) MODES[m].cost = T.cost[m]; };
   const API = {
     T, COLS, ROWS, CELLS, MINC, REG, TOK, SYMBOLS: TOK, MODES, BONUS, KINDS, WINCAP, KATMAN_BOYU, LADDER: T.ladder, PAYTABLE: T.pay,
-    katmanlar, katmanOf, kindFor, multOf, payOf: (sym, n) => payOf(REG.indexOf(sym), n), scatTable, playRound, _reset,
+    katmanlar, katmanOf, kindFor, multOf, mysteryCols, payOf: (sym, n) => payOf(REG.indexOf(sym), n), scatTable, playRound, _reset,
   };
   root.Motor = API;                                // the template's global name (game/oyun.js reads root.Motor)
   root.RatKnotworkEngine = API;

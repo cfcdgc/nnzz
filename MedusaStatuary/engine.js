@@ -24,8 +24,9 @@
      A bonus ends when the count runs out or no cell is left to spin.
    One Glance (menu, one spin): the paid spin lands a whole row of WILDs (rows 2-4), so it always pays; its respins play out
    as in the base game, with bigger plinths and no BONUS.
-   Mystery Stare (menu): one spin whose BONUS symbols decide: fewer than 3 = no bonus (the count comes from the base game's
-   natural 0-2 odds), 3 = Stone Garden, 4 = Gorgon Glare, 5 = Unveiled; the shares are exact and published.
+   Mystery Stare (menu): one spin whose BONUS symbols decide: 2 = no bonus, 3 = Stone Garden, 4 = Gorgon Glare, 5 = Unveiled;
+   the shares are exact and published. Every Mystery spin, the empty one too, lands a BONUS on columns 1 and 2 (owner rule,
+   2 Dec 2026: two BONUS in view, then the other reels hold the tension); the extra BONUS of a bonus land on columns 3-6.
    Max win 10,000x: the round ends there.                                                                                  */
 (function (root) {
   'use strict';
@@ -62,7 +63,7 @@
     glanceRows: [1, 2, 3],                          // One Glance: the WILD row is one of these (rows 2-4 on screen)
     combine: 'sum',                                 // statues of one run: 'sum' or 'product' of their plinths
     petrify: 'one',                                 // 'one' = Medusa turns ONE fresh symbol of every paying run to stone
-    mystery: { kinds: ['none', 'garden', 'glare', 'unveiled'], p: [0.25, 0.33, 0.34, 0.08] },
+    mystery: { kinds: ['none', 'garden', 'glare', 'unveiled'], p: [0.25, 0.33, 0.34, 0.08], emptyBonus: 2 },   // empty = 2 BONUS (columns 1-2)
   };
 
   // ---------------- configuration ----------------
@@ -136,6 +137,12 @@
   }
   // 0, 1 or 2 BONUS with the natural odds of the no-bonus layer
   function lowScatters(rng, q) { const d = scatterDist(q), x = rng() * (d[0] + d[1] + d[2]); return x < d[0] ? 0 : x < d[0] + d[1] ? 1 : 2; }
+  // Mystery Stare only: columns 0 and 1 always show a BONUS; the other n - 2 BONUS columns are drawn uniformly from columns 2-5
+  function mysteryCols(rng, n) {
+    const a = [2, 3, 4, 5], k = n - 2;
+    for (let i = 0; i < k; i++) { const j = i + Math.floor(rng() * (a.length - i)); const t = a[i]; a[i] = a[j]; a[j] = t; }
+    return [0, 1].concat(a.slice(0, k).sort((x, y) => x - y));
+  }
 
   // ---------------- wins ----------------
   const isWild = t => t === 'W';
@@ -290,8 +297,8 @@
     const ev = lite ? null : [], total = { v: 0, capped: false };
     const q = scatterRate(mode);
     // the paid spin: a base round (spin + respins) with n BONUS columns; then the bonus it starts, if any
-    const baseRound = (n, state, wildRow) => {
-      const r = playBoard(ctx, ev, total, { state, respins: 0, scatters: pickCols(rng, n), wildRow });
+    const baseRound = (n, state, wildRow, cols) => {
+      const r = playBoard(ctx, ev, total, { state, respins: 0, scatters: cols || pickCols(rng, n), wildRow });
       total.v += r.win; ctx.stat.baseWin = r.win; ctx.stat.baseSteps = r.steps;
       if (r.capped) { total.capped = true; if (ev) ev.push({ type: 'wincap', win: WINCAP }); return; }
       if (ev && r.win > 0) ev.push({ type: 'spinEnd', win: r.win, steps: r.steps });
@@ -311,7 +318,8 @@
     } else if (mode === 'mystery') {
       const kind = S[st].key;
       if (ev) ev.push({ type: 'mystery', kind, index: st, shares: T.mystery.p.slice() });
-      baseRound(kind === 'none' ? lowScatters(rng, T.scatter.base) : SCATTERS_OF[kind], 'base');
+      const n = kind === 'none' ? T.mystery.emptyBonus : SCATTERS_OF[kind];
+      baseRound(n, 'base', undefined, mysteryCols(rng, n));
     } else if (mode === 'garden' || mode === 'glare') {
       baseRound(SCATTERS_OF[mode], 'base');
     } else {
@@ -327,7 +335,7 @@
 
   const API = { T, playRound, MODES, BONUS_NAMES, REG, RANK, TOP, PAYTABLE: T.pay, LADDER: T.ladder, MYSTERY: T.mystery, WINCAP,
     COLS, ROWS, N: COLS, CELLS, STEP, KATMAN_BOYU, STRATA, strataFor, stratumOf, strataShares, katmanlar, scatterDist, scatterRate, isSpin,
-    lineWins, lineCell, lineLen, retune, KIND_BY_SCATTERS, SCATTERS_OF, SYMBOLS: REG.concat(['W', 'S']) };
+    lineWins, lineCell, lineLen, retune, mysteryCols, KIND_BY_SCATTERS, SCATTERS_OF, SYMBOLS: REG.concat(['W', 'S']) };
   root.Motor = API;
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

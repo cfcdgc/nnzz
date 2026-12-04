@@ -1,13 +1,13 @@
 # Ses denetimi: ses
 
-**Sonuç: SARI** · 52 olay, 3 müzik, 262 dosya · kırmızı 0, sarı 19 · mp3 2159 KB, webm 1728 KB
+**Sonuç: SARI** · 51 olay, 3 müzik, 256 dosya · kırmızı 0, sarı 18 · mp3 2132 KB, webm 1706 KB
 
 > Bu rapor **ölçümdür**; sesin güzel olup olmadığını söyleyemez. **Bu dosyaları kimse kulakla dinlemedi.** Dinlemek için aynı klasördeki `dinle.html`.
 
 ## Kırmızı (paketlenemez): 0
 - yok
 
-## Sarı (bak, gerekçesini yaz): 19
+## Sarı (bak, gerekçesini yaz): 18
 - `spin_start` · çekimlerin vuruş sayısı farklı: 1/4/3 (tek vuruş ile takırtı aynı olay gibi durmaz)
 - `col_stop` · çekim süreleri çok farklı: 0.11 - 0.38 sn (aynı olay gibi durmayabilir)
 - `cluster_mark / cluster_mark.webm` · saf ton: enerjinin %99'i tek frekansta (kayıt değil bip gibi)
@@ -24,7 +24,6 @@
 - `antic_miss` · çekimlerin vuruş sayısı farklı: 3/2/1 (tek vuruş ile takırtı aynı olay gibi durmaz)
 - `slam_stop / slam_stop.webm` · saf ton: enerjinin %98'i tek frekansta (kayıt değil bip gibi)
 - `slam_stop / slam_stop.mp3` · saf ton: enerjinin %98'i tek frekansta (kayıt değil bip gibi)
-- `boat_paddle` · çekimlerin vuruş sayısı farklı: 1/2/4 (tek vuruş ile takırtı aynı olay gibi durmaz)
 - `retrigger` · 2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
 - `floor_up` · 1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)
 
@@ -65,7 +64,6 @@
 | antic_loop | reel | 1 | 4.25 | -20.5 (-16.0) |  |  | %0.0 | %55.9 | %0.1 | 347 |
 | antic_miss | land | 3 | 0.82 | -15.2 (-15.0) | 0.3 | 0.471 | %8.5 | %9.1 | %7.1 | 918 |
 | slam_stop | land | 3 | 0.26 | -19.2 (-18) | 1.7 | 0.94 | %10.2 | %20.9 | %34.6 | 1103 |
-| boat_paddle | reel | 3 | 1.12 | -22.6 (-22) | 1.16 | 0.735 | %9.5 | %26.9 | %8.0 | 982 |
 | water_splash | land | 3 | 0.74 | -22.5 (-22) | 0.83 | 0.58 | %0.0 | %0.1 | %27.8 | 2360 |
 | bonus_trigger | big | 2 | 1.65 | -11.6 (-11.0) | 0.08 | 0.483 | %3.6 | %6.2 | %26.0 | 1638 |
 | bonus_wipe | big | 2 | 1.87 | -12.0 (-12) | 0.05 | 0.72 | %21.7 | %17.5 | %10.1 | 955 |

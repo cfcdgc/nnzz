@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
-  A.surum = '0.3.0';
+  A.surum = '0.3.6';
   const MINFS = 9;                 // smallest text on screen, CSS px (Engine review + owner)
   const doc = root.document;
 
@@ -125,27 +125,44 @@
       // the atlas arrived: numbers are painted again in place. The DOM is NOT rebuilt (that wiped a brand opening still playing in intro-brand)
       const im = new Image(); im.onload = () => { atlas = j; rootEl.querySelectorAll('[data-ui]').forEach(e => { e._t = undefined; }); renderBar(); for (const n of Object.keys(ui.open_)) S[n].render(ui.open_[n]); relayout(); }; im.src = base(j.image);
     }).catch(e => violate('skin "' + skin.ad + '": rakamAtlasi could not be loaded (' + e.message + ')'));
-    function paint(text, use) {
+    /* 0.3.6 (BG30 audit, "$2.4 1"): a finished amount is set with proportional spacing from the glyphs' ink (rakam.json "ink":
+       [left, width], kits/tools/rakam-murekkep.py): each glyph's box shrinks to ink + gap (gap = the median adv - ink of the digits),
+       never grows, and the ink sits in the middle of it. While a number counts it keeps the fixed (tabular) spacing, so it does
+       not shiver; the switch lands on the count's final hit. An atlas without "ink" (Burst, older skins) is set as before. */
+    let aralik;
+    function inkAralik() {
+      if (aralik !== undefined) return aralik;
+      const d = '0123456789'.split('').map(c => atlas.glyphs[c]).filter(g => g && g.ink && g.adv !== undefined).map(g => g.adv - g.ink[1]).sort((a, b) => a - b);
+      return (aralik = d.length ? (d[(d.length - 1) >> 1] + d[d.length >> 1]) / 2 : null);
+    }
+    function paint(text, use, oransal) {
       if (!atlas || (atlas.use && use && !atlas.use.includes(use))) return null;
-      const L = atlas.line; let out = '';
+      const L = atlas.line, gap = oransal ? inkAralik() : null; let out = '';
       for (const ch of String(text)) {
         const g = atlas.glyphs[ch]; if (!g) return null;
-        const adv = g.adv === undefined ? g.w : g.adv, m = ((adv - (g.w || 0)) / 2 / L).toFixed(4);
+        const adv = g.adv === undefined ? g.w : g.adv; let m = '0 ' + ((adv - (g.w || 0)) / 2 / L).toFixed(4) + 'em';
         if (!g.w) { out += '<i style="width:' + (adv / L).toFixed(4) + 'em"></i>'; continue; }
+        if (gap !== null && g.ink && g.ink[1] + gap < adv) {
+          const kutu = g.ink[1] + gap, sol = kutu / 2 - g.ink[0] - g.ink[1] / 2;
+          m = '0 ' + ((kutu - g.w - sol) / L).toFixed(4) + 'em 0 ' + (sol / L).toFixed(4) + 'em';      // top right bottom left
+        }
         const pos = (-g.x / L).toFixed(4) + 'em ' + (-g.y / L).toFixed(4) + 'em', size = (atlas.width / L).toFixed(4) + 'em ' + (atlas.height / L).toFixed(4) + 'em', url = 'url(' + base(atlas.image) + ')';
         out += atlas.mode === 'mask'
-          ? '<i style="width:' + (g.w / L).toFixed(4) + 'em;margin:0 ' + m + 'em;-webkit-mask-image:' + url + ';mask-image:' + url + ';-webkit-mask-position:' + pos + ';mask-position:' + pos + ';-webkit-mask-size:' + size + ';mask-size:' + size + '"></i>'
-          : '<i style="width:' + (g.w / L).toFixed(4) + 'em;margin:0 ' + m + 'em;background-image:' + url + ';background-position:' + pos + ';background-size:' + size + '"></i>';
+          ? '<i style="width:' + (g.w / L).toFixed(4) + 'em;margin:' + m + ';-webkit-mask-image:' + url + ';mask-image:' + url + ';-webkit-mask-position:' + pos + ';mask-position:' + pos + ';-webkit-mask-size:' + size + ';mask-size:' + size + '"></i>'
+          : '<i style="width:' + (g.w / L).toFixed(4) + 'em;margin:' + m + ';background-image:' + url + ';background-position:' + pos + ';background-size:' + size + '"></i>';
       }
       return '<span class="ui-num' + (atlas.mode === 'mask' ? ' ui-num--mask' : '') + '" aria-hidden="true">' + out + '</span>';
     }
     // puts an amount (or any short number text) into an element: painted when the atlas covers it, live text otherwise
     function num(e, text, use) {
-      if (!e || e._t === text) return e;
+      // 0.3.6: a moment amount (big win, bonus total) is proportional once it no longer counts; the bar and prices stay tabular
+      const oransal = use === 'moment' && !!atlas && !(e && e.closest && e.closest('.is-counting'));
+      if (!e || (e._t === text && e._o === oransal)) return e;
+      e._o = oransal;
       // a value that changes gets .is-bump for a moment (the skin animates it)
       if (e._t !== undefined && e._t !== '' && text !== '' && !o.hareketsiz && e.classList.contains('ui-value')) { e.classList.add('is-bump'); clearTimeout(e._b); e._b = setTimeout(() => e.classList.remove('is-bump'), 320); }
       e._t = text;
-      const p = paint(text, use);
+      const p = paint(text, use, oransal);
       if (p) { e.innerHTML = p; e.setAttribute('aria-label', text); e.classList.add('is-painted'); }
       else { e.textContent = text; e.removeAttribute('aria-label'); e.classList.remove('is-painted'); }
       return e;
@@ -349,21 +366,29 @@
 
     // bonus intro card: data { id, name, rule, spins, art }
     S.bonusintro = { moment: true, card: true,
-      build: () => el('div', 'bonusintro', { cls: 'ui-moment', hidden: true }, el('div', 'bonusintro-panel', { cls: 'ui-card' }, [el('span', 'bonusintro-art'), el('h2', 'bonusintro-name', { fit: true }), el('p', 'bonusintro-rule'),
-        el('div', 'bonusintro-spins', null, [el('b', 'bonusintro-spins-value'), el('span', 'bonusintro-spins-label', { html: T('bonus.spins') })]), btn('bonusintro-go', { act: 'continue', data: { of: 'bonusintro' } }, 'bonus.start')])),
+      build: () => el('div', 'bonusintro', { cls: 'ui-moment', hidden: true }, [el('div', 'bonusintro-panel', { cls: 'ui-card' }, [el('span', 'bonusintro-art'), el('h2', 'bonusintro-name', { fit: true }), el('p', 'bonusintro-rule'),
+        el('div', 'bonusintro-spins', null, [el('b', 'bonusintro-spins-value'), el('span', 'bonusintro-spins-label', { html: T('bonus.spins') })]), btn('bonusintro-go', { act: 'continue', data: { of: 'bonusintro' } }, 'bonus.start')]),
+        // 0.3.1: the game's own intro scene (oyun.bonusGiris): the card steps aside, this full-size tap layer stays; its hint shows once the scene is ready
+        el('div', 'bonusintro-tap', { act: 'continue', data: { of: 'bonusintro' } }, el('span', 'bonusintro-hint', { html: T('win.tap') }))]),
       render(d) {
         q('bonusintro').dataset.id = d.id || ''; const art = q('bonusintro-art'); art.textContent = ''; if (d.art) art.append(img(d.art)); art.hidden = !d.art;
         q('bonusintro-name').textContent = d.name; q('bonusintro-rule').innerHTML = d.rule || ''; num(q('bonusintro-spins-value'), String(d.spins), 'moment'); q('bonusintro-spins').hidden = !d.spins || !!o.burst;      // 0.3.0: a Burst special round has no free-spin count
         q('bonusintro').classList.toggle('is-counting', !!d.counting);      // the shell counts the spins up (0.2.3); the skin pops the number when it stops
+        q('bonusintro').classList.toggle('is-sahne', !!d.sahne); q('bonusintro').classList.toggle('is-hazir', !!d.hazir);      // 0.3.1: the game's own scene, and its held frame
       } };
 
     // bonus total card: data { id, name, amount, mult, capped }
     S.bonustotal = { moment: true, card: true,
-      build: () => el('div', 'bonustotal', { cls: 'ui-moment', hidden: true }, el('div', 'bonustotal-panel', { cls: 'ui-card' }, [el('div', 'bonustotal-name', { fit: true }), el('div', 'bonustotal-title'),
-        el('div', 'bonustotal-amount', { fit: true }), el('div', 'bonustotal-mult'), btn('bonustotal-go', { act: 'continue', data: { of: 'bonustotal' } }, 'bonus.continue')])),
+      build: () => el('div', 'bonustotal', { cls: 'ui-moment', hidden: true }, [el('div', 'bonustotal-panel', { cls: 'ui-card' }, [el('div', 'bonustotal-name', { fit: true }), el('div', 'bonustotal-title'),
+        el('div', 'bonustotal-amount', { fit: true }), el('div', 'bonustotal-mult'), btn('bonustotal-go', { act: 'continue', data: { of: 'bonustotal' } }, 'bonus.continue')]),
+        // 0.3.3: the game's own count scene (oyun.sayimSahnesi): the card's box steps aside, the amount stays as text, this tap layer covers the screen
+        el('div', 'bonustotal-tap', { act: 'continue', data: { of: 'bonustotal' } }, el('span', 'bonustotal-hint', { html: T('win.tap') }))]),
       render(d) {
         q('bonustotal').dataset.id = d.id || ''; q('bonustotal').classList.toggle('is-max', !!d.capped); q('bonustotal').classList.toggle('is-counting', !!d.counting);
-        q('bonustotal-name').textContent = d.name || ''; title(q('bonustotal-title'), d.capped ? 'win.max' : 'win.total');
+        // 0.3.3: scene mode (is-sahne) and its step: giris (the way in: no amount yet), say (counting), hazir (held: the hint shows)
+        const bt = q('bonustotal'); bt.classList.toggle('is-sahne', !!d.sahne); bt.classList.toggle('is-giris', d.asama === 'giris'); bt.classList.toggle('is-hazir', d.asama === 'hazir');
+        if (d.yer) bt.style.setProperty('--ui-sahne-y', String(d.yer)); else bt.style.removeProperty('--ui-sahne-y');
+        q('bonustotal-name').textContent = d.name || ''; title(q('bonustotal-title'), d.capped && !d.counting ? 'win.max' : 'win.total');      // 0.3.4: MAX WIN once the count reached it
         num(q('bonustotal-amount'), tutar(d.amount, d.exact), 'moment'); q('bonustotal-mult').textContent = carpan(d.mult);
       } };
 
@@ -440,8 +465,9 @@
       cls('is-bonus', st.bonus); cls('is-spinning', st.spinning); cls('is-auto', st.auto > 0); cls('is-turbo1', st.turbo === 1); cls('is-turbo2', st.turbo === 2);
       cls('is-muted', st.muted); cls('is-feature', st.feature); cls('is-locked', st.locked); cls('is-replay', st.replay); cls('is-social', T.social); cls('has-win', st.win > 0);
       cls('no-buy', f.buy === false); cls('no-turbo', f.turbo === false); cls('no-auto', f.auto === false); cls('is-burst', !!o.burst);
-      num(q('bar-balance-value'), kes(st.balance), 'bar'); num(q('bar-win-value'), st.win > 0 ? tutar(st.win, st.winExact) : '', 'bar');
-      num(q('bar-total-value'), tutar(st.total || 0, st.totalExact), 'bar');
+      // 0.3.2: winGizli / totalGizli: the field is empty while a count card shows the amount (the card is the only amount on screen)
+      num(q('bar-balance-value'), kes(st.balance), 'bar'); num(q('bar-win-value'), !st.winGizli && st.win > 0 ? tutar(st.win, st.winExact) : '', 'bar');
+      num(q('bar-total-value'), st.totalGizli ? '' : tutar(st.total || 0, st.totalExact), 'bar');
       /* 0.2.5: while a sticky mode is on (ante, Mystery, a one-spin buy kept on) BET shows what one spin really costs
          (base bet x mode cost = st.feature.cost, the same amount the balance drops by); off: the base bet again */
       /* 0.3.0 (Burst): with the player's choice (st.secim) BET shows what the next round really costs (the choice's mode cost x the base bet;

@@ -11,7 +11,7 @@
   'use strict';
   const E = root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares)
-  const SLUG = 'octopus-underhand', AD = 'Octopus Underhand', SURUM = '0.1.0';
+  const SLUG = 'octopus-underhand', AD = 'Octopus Underhand', SURUM = '0.2.0';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? Number(R[id].rtp).toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100;
@@ -97,6 +97,11 @@
         if (Q.get('patla') === '1') throw new Error('the stage broke on purpose (test switch)');
         try { await SO.oynat(round, h, ctx); } catch (e) { kayit.hata = String(e && e.stack || e); throw e; }
       },
+      // ui-core 0.3.1: the game's own bonus intro scene (sahne-oyun.js §5); the kit keeps only the tap layer, the hint and the count
+      bonusGiris(ctx) { kayit.giris = (kayit.giris || []).concat([{ kind: ctx.kind, spins: ctx.spins, hizli: !!ctx.hizli, sosyal: !!ctx.sosyal }]); return SO.bonusGiris(ctx); },
+      bonusGirisBitti(o) { return SO.bonusGirisBitti(o); },
+      sayimSahnesi(tur, ctx) { kayit.toplam = (kayit.toplam || []).concat([{ tur, kind: ctx && ctx.kind, hizli: !!(ctx && ctx.hizli), capped: !!(ctx && ctx.capped) }]); return SO.sayimSahnesi(tur, ctx); },
+      sayimSahnesiBitti(tur, o) { return SO.sayimSahnesiBitti(tur, o); },
       slam() { kayit.slam++; SO.slam(); },
       skip() { kayit.skip++; SO.skip(); },
       hiz(carpan, durum, quick) { kayit.hiz.push([carpan, durum, !!quick]); SO.hiz(carpan, durum, quick); },

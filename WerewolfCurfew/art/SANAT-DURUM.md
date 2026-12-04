@@ -71,3 +71,31 @@ b1_uzak, b2_on, f1_efekt, t2_logo, n1_bonus, k3_fg34, k4_fg169, k5_bg34, k6_bg16
 - Sahne hareketi: parçalar kodla oynatılmadı (birleştirme ajanının işi); kesim, pivot ve katman sırası yalnız durağan önizlemede.
 - Dikey düzen yalnız öneri (`layout.json` → `port`, `art/out/sahne_port.png`): grup ölçeği 0,867, hücre 76.
 - Kapak ızgara testinin cevabı (sahip bakmadı). Kit barının gerçek görünümü (önizlemede yer tutucu kutu).
+
+## Düzeltme turu 2 Aralık 2026 gecesi (v0.2.0)
+- **Maskot v2 (zorunlu yeniden boyama):** `art/gen/raw/m4_tam.png` (tek parça bütün figür: baş, gövde, iki kol, sağ el kapı direğinde,
+  sol el göğüs önünde; takke ve ekose aynı) → aynı figürden parça sayfası `m5_parcalar.png` → `art/tools/maskot_v2.py kes`:
+  `maskot/{torso,armR,handR,handR_open,armL,handL}.webp` + `v2.json` (eklemler). Baş parçaları (m1) aynı. Eski parçalar
+  (`forearm`, `hand`, `hand_open`, `hole_rim`, `shoulders`, `parcalar.json`, `fx/hole_rim`) oyundan çıktı → `art/eski-maskot-v1/`.
+  Anatomi sayımı `qa/kanit/anatomi.md`.
+- **Bonus girişi sahneleri:** plakalar `g1_bell`, `g2_full`, `g3_unh` (1536×864, yazısız) → `giris/bg_*.webp`; boyalı adlar `n2_adlar`
+  (CURFEW BELL / FULL MOON / UNHINGED / FREE SPINS, logo harf stili) → `giris/ad_*.webp`; boyalı rakamlar `n3_rakam` (0–9) →
+  `giris/rakam.webp` + `rakam.json` (`art/tools/giris.py`). Çan `fx/bell`, aylar `fx/moon_p4_full` / `moon_p5_blood`, kapı kalasları
+  kapı çerçevesinin kendi tahta direklerinden kesilir (yeni görsel değil). Klasör 736 KB.
+- **Harcama (`art/gen/spend.jsonl`, 27 çağrı):** bu tur 7 görsel 0,322 $; oyunun toplamı **1,380 $ / 1,85 $**.
+
+## Bağımsız denetim düzeltmesi (2 Aralık gecesi)
+- **Unhinged kapısı:** `t3_kapi_unh` (boyalı ahşap kapı, ref `g3_unh`) → `art/tools/kapi_unh.py` kapı boşluğu şekline kesip 3 dikey +
+  2 yatay pürüzlü çatlakla 12 parçaya böler → `giris/kapi_0..11.webp` + `kapi.json` (önizleme `art/out/kapi_unh_onizleme.jpg`).
+  Eski "kapı" (çerçeve direğinin iki kopyası) kalktı.
+- **WILD şeridi:** `t4_wild_serit` (kalın WILD yazılı şerit, ref `ref_W`) → `sym/W.webp`, `sym/W_medallion.webp`, `sym/c/W_medallion.webp`.
+- **Çan asılı:** `bg_bell` plakasından kesilen `giris/bell_kiris.webp`, `giris/bell_pervaz.webp` (yeni görsel değil).
+- **Elle düzeltmeler** (asıllar `art/denetim-oncesi/`): `board/frame.webp` yüzen ada silindi; `maskot/torso.webp` alt 56 px yumuşak bitiş.
+- **Harcama:** bu tur 2 görsel 0,100 $; oyunun toplamı **1,480 $ / 1,85 $** (29 çağrı).
+
+## 2. denetim düzeltmesi (3 Aralık)
+- **Unhinged ön katmanı:** `giris/unh_on.webp` + `unh_on.json`, `bg_unh` plakasından kesildi (`art/tools/unh_on.py`, yeni görsel değil).
+- **Full Moon tabelasız:** `t5_full_tabelasiz` (ref `ref_full_tabela`, 0,054 $) → `giris/bg_full.webp` yalnız tabela alanı
+  (`art/tools/full_tabelasiz.py`, asıl `art/denetim-oncesi/giris/bg_full.webp`).
+- **WILD şeridi büyük:** `art/tools/wild_serit.py` (aynı `t4_wild_serit`, 252 px, 1,12 boy).
+- **Harcama:** bu tur 1 görsel 0,054 $; oyunun toplamı **1,535 $ / 1,85 $** (30 çağrı).

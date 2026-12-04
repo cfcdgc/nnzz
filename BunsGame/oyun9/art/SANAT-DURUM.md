@@ -70,3 +70,23 @@ logo_v1 0,0289 · logo_v2 0,0291 · bonus_v1 0,0344 · maskot_parca_v1 0,0614 ·
 - WILD'daki cinin kulağı sivri (kukla ve kapakta saç altında); tutarsızlık sayılırsa WILD yeniden üretilmeli.
 - Lamba `lamba_v3` kare kutuya yakın; "çaydanlık" riski düştü ama sahiplik/hakem gözüyle sınanmadı.
 - Kapak ızgara testi sahibe gösterilmedi.
+
+## 8. Düzeltme turu 2 Aralık gece (Front v2, `DUZELTME-2aralik-gece.md`)
+- **Bonus giriş sahneleri** (`game/assets/art/giris/`, 780 KB, araç `art/tools/giris.py`, istemler `art/gen/istem/giris_*_v1.txt`, `rakam_v1.txt`):
+  `bg_three` (pembe tiyatro, üç spot konisi), `bg_master` (altın kasa, açık kapı, kaide), `bg_unbottled` (kızıl patlama, duman hortumu,
+  uçan kapak), 1600×900. Boyanmış adlar `ad_three` (THREE WISHES), `ad_master` (MASTER WISH), `ad_unbottled` (UNBOTTLED),
+  `ad_freespins` (FREE SPINS); yazım gözle doğru, kenarlar temiz. Boyanmış rakam seti `rakam.webp` + `rakam.json` (kit atlas biçimi, 0–9,
+  pirinç sarısı; kesim noktaları sütun profilinin en düşük yerinden).
+- **Cinin kuyruğu (bağımsız denetim sonrası):** `tail2` ve `tail3` gizli; `tail1`'in ucundan lambanın ağzına kodla çizilen tek parça duman
+  şeridi gelir (`sahne-oyun.js` `kuyrukKur(kukla, uc)`: kübik eğri, gövdede kalın, ağızda ağız açıklığı kadar incelir; turkuaz dolgu,
+  macenta gölge, iki yanda mürekkep). Yatayda kaynak emziğin ağzı (`AGIZ`), dikeyde lambanın kapak topuzu: topuzun bir kopyası
+  (`sar.kapak`, lamba dokusunun alt karesi) şeridin üstüne çizilir, duman kapağın altından çıkar; mühürler topuzun iki yanına alındı.
+  Kaynaksız `dumanBuyuk`/`dumanKucuk` bulutları kaldırıldı.
+- **Küçük lamba** (`game/assets/art/giris/lamba_kucuk.webp` 640×339 + `.json` ağız/kapak/ayak noktaları, istem `kucuk_lamba_v1.txt`,
+  oyunun lambası referans): üç giriş sahnesinde cin bu lambadan çıkar; lamba bar çizgisinin hemen üstündeki zemine oturur,
+  "Tap to continue" bölgesinin sağında kalır. Unbottled'da kamera boyalı hortumun ayağını lambanın açık tepesine getirir.
+- **Boyanmış kazanç başlıkları** (`game/assets/art/baslik/{big,mega,epic,max}.webp`, 900 px, istem `basliklar_v1.txt`, araç
+  `art/tools/tur2.py`): `oyun.basliklar`; kitin jenerik patlama/şerit/ışın çizimleri ve parçacıkları bu oyunda gizli (`index.html`),
+  kartın arkasında sahnenin kendisi oynar (cin tepkisi, emzikten jeton çeşmesi).
+- Harcama: giris_three 0,0297 · giris_master 0,0294 · giris_unbottled 0,0295 · giris_ad 0,0429 · rakam 0,0225 · kucuk_lamba 0,0605 ·
+  basliklar 0,0429 = **0,257 $**. **Toplam 1,099 $** (`spend.jsonl`, 28 kayıt; tavan 1,85). ElevenLabs 0 kredi (mevcut sesler).

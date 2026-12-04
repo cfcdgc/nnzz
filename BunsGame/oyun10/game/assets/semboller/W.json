@@ -63,6 +63,31 @@
    "z": 5
   },
   {
+   "name": "rozetK",
+   "parent": "kart",
+   "x": 62,
+   "y": -163,
+   "size": [
+    59.4,
+    60.9
+   ],
+   "pivot": [
+    1,
+    0
+   ],
+   "z": 4,
+   "tex": "rozet",
+   "hide": true
+  },
+  {
+   "name": "sayiK",
+   "parent": "rozetK",
+   "slot": true,
+   "x": -29.7,
+   "y": 30.45,
+   "z": 5
+  },
+  {
    "name": "y1",
    "parent": "kart",
    "x": -60,

@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-02T02:46:04.218Z",
+  "checkedAt": "2026-12-02T12:28:12.404Z",
   "fullVerification": true,
-  "engineSha256": "472f5c1b857854f113a84c51bfc5d7c8cda3ce6b647b366a329fea581960843c",
+  "engineSha256": "055145ca095375ce24cea5bc748b7fe3a40a94cdf9762aeb3cb027106d4f92c1",
   "rtpBand": [
     96.685,
     96.695
@@ -208,73 +208,88 @@
     },
     "mysterylamp": {
       "passed": true,
-      "books": 85764,
-      "engineSamples": 1293,
-      "rtp": 96.68999,
+      "books": 85801,
+      "engineSamples": 1294,
+      "mysteryFirstTwo": {
+        "books": 85801,
+        "withTwoOnReels12": 85801,
+        "bonusCountByResult": {
+          "three": {
+            "3": 40296
+          },
+          "master": {
+            "4": 25505
+          },
+          "unbottled": {
+            "5": 20000
+          }
+        }
+      },
+      "rtp": 96.689969,
       "hitPct": 100,
-      "sdX": 578.796,
+      "sdX": 580.555,
       "maxWin": 5000,
-      "maxWinOneIn": 240,
+      "maxWinOneIn": 243,
       "layers": [
         {
           "ad": "three",
-          "pct": 59.999994,
+          "pct": 60.000001,
           "want": 60
         },
         {
           "ad": "master",
-          "pct": 31.999998,
+          "pct": 32,
           "want": 32
         },
         {
           "ad": "unbottled",
-          "pct": 8.000007,
+          "pct": 7.999998,
           "want": 8
         }
       ],
       "bonuses": {
         "three": {
-          "meanWinX": 96.1498,
+          "meanWinX": 95.5112,
           "oneIn": 1.66,
-          "minRoundX": 0.32
+          "minRoundX": 0.04
         },
         "master": {
-          "meanWinX": 289.394,
+          "meanWinX": 289.0149,
           "oneIn": 3.12,
-          "minRoundX": 17.75
+          "minRoundX": 13.87
         },
         "unbottled": {
-          "meanWinX": 1741.4646,
-          "oneIn": 12.49,
+          "meanWinX": 1748.6825,
+          "oneIn": 12.5,
           "minRoundX": 450
         }
       },
       "mystery": {
         "three": {
-          "minX": 0.32,
-          "q10X": 37.44,
-          "medianX": 80.06,
-          "belowPricePct": 98.298
+          "minX": 0.04,
+          "q10X": 37.6,
+          "medianX": 79.44,
+          "belowPricePct": 98.378
         },
         "master": {
-          "minX": 17.75,
-          "q10X": 123.85,
-          "medianX": 244.09,
-          "belowPricePct": 65.236
+          "minX": 13.87,
+          "q10X": 124.38,
+          "medianX": 245.08,
+          "belowPricePct": 65.318
         },
         "unbottled": {
           "minX": 450,
-          "q10X": 494.3,
-          "medianX": 1354.48,
+          "q10X": 496.04,
+          "medianX": 1360.06,
           "belowPricePct": 0
         }
       },
       "examples": {
         "three": 1,
-        "maxWin": 49302,
+        "maxWin": 75768,
         "master": 10000001,
         "unbottled": 20000001,
-        "floor": 20000008
+        "floor": 20000004
       },
       "errors": []
     }
