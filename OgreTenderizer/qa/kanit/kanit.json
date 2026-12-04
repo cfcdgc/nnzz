@@ -1,0 +1,53 @@
+{
+ "tarih": "2026-12-04T15:33:36.754Z",
+ "marka": "aw",
+ "parcalar": {
+  "denetim": {
+   "gecti": true,
+   "dosya": "qa/kanit/klip-denetim.txt"
+  },
+  "serit": {
+   "gecti": true,
+   "serit": 22,
+   "sayfa": "qa/kanit/serit.jpg"
+  },
+  "maskot": {
+   "gecti": true,
+   "durum": [
+    "idle",
+    "tap",
+    "sniff",
+    "glance",
+    "chuckle",
+    "spin",
+    "anticipate",
+    "slice",
+    "react_small",
+    "react_big",
+    "weigh",
+    "levelUp",
+    "bonus",
+    "chop",
+    "sad"
+   ],
+   "sayfa": "qa/kanit/maskot.jpg"
+  },
+  "gecis": {
+   "gecti": true,
+   "kare": 12,
+   "araMs": 80,
+   "kimlik": 10000004,
+   "sayfa": "qa/kanit/gecis.jpg"
+  },
+  "hareket": {
+   "gecti": true,
+   "rapor": "qa/kanit/hareket.txt",
+   "harita": "qa/kanit/hareket/map.png"
+  },
+  "olcum": {
+   "gecti": true,
+   "rapor": "qa/kanit/olcum.md",
+   "not": "statistics against the 3-star range: a measure, not a verdict (placeholder art)"
+  }
+ }
+}

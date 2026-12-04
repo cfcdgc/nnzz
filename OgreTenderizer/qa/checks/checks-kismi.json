@@ -1,0 +1,157 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-12-04T14:46:10.583Z",
+  "sure": 8,
+  "tam": false,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "yer"
+  ],
+  "sayi": 35,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "53108602189a8db0d1f28d3b96851f397b04154b5d5d982da4315d66a40358ef"
+ },
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"aw\",\"aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
+  "pass": true,
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: test ids found by the engine": {
+  "pass": true,
+  "note": "{\"kayip\":1,\"kazanc\":6,\"kurus\":5,\"sayim\":4537,\"buyuk\":3373,\"bonus\":10000004,\"bonusBuyuk\":10000001,\"uzun\":10000002,\"maks\":12854,\"satir\":5,\"tartim\":1,\"dozen\":1,\"sifir\":2289,\"ban\":30000075,\"bos\":1,\"myMarket\":10000001,\"chop\":1}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - H1.win: reaches 12.657 % into the neighbour cell |   - S.win: reaches 12.97 % into the neighbour cell |   - land: H1 and H2 move alike (0.872 > 0.85) |   - land: H1 and H3 move alike (0.991 > 0.85)"
+ },
+ "kurulum: every engine symbol has a definition": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: ogre assembly: arms behind the torso (under the fur), hands on their arms, head parts on the head, two arms, nothing loose": {
+  "pass": true,
+  "note": "[true,true,\"torso\",\"torso\",\"torso\",\"armR\",\"armL\",\"head\",\"head\",2,[]]"
+ },
+ "kurulum: every sound the handlers play is in a pack with files (50 names)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+  "pass": true,
+  "note": "[\"oyun\",\"aw\",\"ui/\"]"
+ },
+ "acilis: balance and bet come from the RGS": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the rail frame lies inside the free area the shell reports": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":519.3423176271484,\"y\":16.056367548542113,\"w\":660.7839288158478,\"h\":583.3186324514579,\"olcek\":1.010372979840746,\"hucre\":88.91282222598564,\"satir\":5,\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"maskot\":{\"x\":6.386499845124476,\"y\":145.36341212802,\"w\":562.2807114252226,\"h\":470.73131654464345},\"maskotDinlen\":{\"x\":4,\"y\":139.24258995441278"
+ },
+ "acilis: the board is large: the rail frame alone takes at least 30 % of the window": {
+  "pass": true,
+  "note": "41.8 %"
+ },
+ "acilis: a full board of symbol actors (6 x 5)": {
+  "pass": true,
+  "note": "30"
+ },
+ "acilis: idle life: every symbol loops its idle clip, the ogre is in its idle state": {
+  "pass": true,
+  "note": "[30,31,\"idle\"]"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,61]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "yer: 16:9: rail frame alone >= 74 % of the height (81.0 %)": {
+  "pass": true,
+  "note": "{\"x\":519.3423176271484,\"y\":16.056367548542113,\"w\":660.7839288158478,\"h\":583.3186324514579,\"olcek\":1.010372979840746,\"hucre\":88.91282222598564,\"satir\":5,\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"maskot\":{\"x\":6.458025358932147,\"y\":145.1325900290936,\"w\":562.2524304154442,\"h\":470.92030337631167},\"maskotDinlen\":{\"x\":4,\"y\":139.24258995441278,\"w\":5"
+ },
+ "yer: 16:9: the cell is at least 88 px (88.9)": {
+  "pass": true,
+  "note": "88.91282222598564"
+ },
+ "yer: 16:9: the ogre at rest is seen large: >= 55 % of the height (66.4 %), his box on screen": {
+  "pass": true,
+  "note": "{\"x\":4,\"y\":139.24258995441278,\"w\":569.9024585385487,\"h\":478.2776317633577}"
+ },
+ "yer: 16:9: the ogre stands beside the board: left of it, mirrored to face it, in front of the rail, his rest figure off the symbol opening (0.9 px)": {
+  "pass": true,
+  "note": "{\"md\":{\"x\":4,\"y\":139.24258995441278,\"w\":569.9024585385487,\"h\":478.2776317633577},\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"ayna\":true,\"on\":true}"
+ },
+ "yer: 16:9: the frame ends above the bar (4.0 px)": {
+  "pass": true,
+  "note": "{\"alt\":599.375,\"bar\":603.375}"
+ },
+ "yer: 16:9: the logo sits top left, about 20 % of the width": {
+  "pass": true,
+  "note": "{\"x\":14.358840272037359,\"y\":15.948433083891906,\"w\":259.61425481082915,\"h\":172.55169663184404}"
+ },
+ "yer: the bar sits on a dark, calm floor band (luminance < 40, it spans the bar) and the frame art ends above the bar": {
+  "pass": true,
+  "note": "{\"zeminKoyu\":{\"gorunur\":true,\"alfa\":1,\"isik\":19,\"kaplar\":false,\"b\":[-4,533,1284,611]},\"zeminKoyuAlt\":{\"gorunur\":true,\"alfa\":0.8,\"isik\":19,\"kaplar\":false,\"b\":[-4,611,1284,728]},\"birlikteKaplar\":true,\"bar\":{\"x\":222,\"y\":603,\"r\":1058,\"b\":716},\"cerceveAlt\":599,\"barUst\":603}"
+ },
+ "yer: 9:16: the rail frame stays on the screen and above the bar": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":10.800000000000011,\"y\":520.7565516176649,\"w\":611.5242800337389,\"h\":539.8338113025663,\"olcek\":0.9350524159537292,\"hucre\":82.28461260392817,\"satir\":5,\"acik\":{\"x\":62.14372816001929,\"y\":590.9789880557898,\"w\":508.6685142788287,\"h\":426.3839016749005},\"maskot\":{\"x\":29.928204769254165,\"y\":300.3192762423722,\"w\":661.2463330275417,\"h\":557.5767841823622},\"maskotDinlen\":{\"x\":24.370505705451706,\"y\""
+ },
+ "yer: 9:16: the logo is above the frame": {
+  "pass": true,
+  "note": "{\"logo\":{\"x\":156.52250445752085,\"y\":21.55788582748333,\"w\":406.95499108495824,\"h\":270.48119609485104},\"kutu\":{\"x\":10.800000000000011,\"y\":520.7565516176649,\"w\":611.5242800337389,\"h\":539.8338113025663,\"olcek\":0.9350524159537292,\"hucre\":82.28461260392817,\"satir\":5,\"acik\":{\"x\":62.14372816001929,\"y\":590.9789880557898,\"w\":508.6685142788287,\"h\":426.3839016749005},\"maskot\":{\"x\":29.928204769254165,\"y\":300.3"
+ },
+ "yer: 9:16: the ogre stands behind the rail, his head over the beam, under the logo and on the screen": {
+  "pass": true,
+  "note": "{\"mp\":{\"x\":24.370505705451706,\"y\":297.54582777738074,\"w\":671.2589885890966,\"h\":563.3387864048738},\"logo\":{\"x\":156.52250445752085,\"y\":21.55788582748333,\"w\":406.95499108495824,\"h\":270.48119609485104},\"y\":520.7565516176649}"
+ },
+ "yer: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

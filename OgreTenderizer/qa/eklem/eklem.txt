@@ -1,0 +1,4 @@
+ogre: 163 poses, 0 red, 3 yellow (11489 ms)
+  yellow uzuv-govdeye-yapisik         torso>armL                 sniff@0.3s  value 18.8  (36 moment(s); clips: sniff,weigh,levelUp,react_big,bonus)
+  yellow uzuv-govdeye-yapisik         torso>armR                 react_big@0.3s  value 18.4  (27 moment(s); clips: levelUp,react_big,bonus)
+  yellow kesik-kenar-govde-ustunde    torso>head                 bonus@1.733s  value 0.434 part head  (14 moment(s); clips: levelUp,react_big,bonus)

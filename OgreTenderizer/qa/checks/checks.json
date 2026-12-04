@@ -1,0 +1,781 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-12-04T15:49:07.449Z",
+  "sure": 420,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "yer",
+   "kurallar",
+   "tur",
+   "sayim",
+   "bonus",
+   "satir",
+   "ilk30",
+   "tartim",
+   "dozen",
+   "gizli",
+   "mystery",
+   "chop",
+   "sifir",
+   "skip",
+   "slam",
+   "turbo",
+   "otomatik",
+   "bet",
+   "kart",
+   "alim",
+   "ante",
+   "replay",
+   "social",
+   "buyuk",
+   "maks",
+   "para",
+   "boyut",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 184,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "53108602189a8db0d1f28d3b96851f397b04154b5d5d982da4315d66a40358ef"
+ },
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"aw\",\"aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
+  "pass": true,
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: test ids found by the engine": {
+  "pass": true,
+  "note": "{\"kayip\":1,\"kazanc\":6,\"kurus\":5,\"sayim\":4537,\"buyuk\":3373,\"bonus\":10000004,\"bonusBuyuk\":10000001,\"uzun\":10000002,\"maks\":12854,\"satir\":5,\"tartim\":1,\"dozen\":1,\"sifir\":2289,\"ban\":30000075,\"bos\":1,\"myMarket\":10000001,\"chop\":1}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - H1.win: reaches 12.657 % into the neighbour cell |   - S.win: reaches 12.97 % into the neighbour cell |   - land: H1 and H2 move alike (0.872 > 0.85) |   - land: H1 and H3 move alike (0.991 > 0.85)"
+ },
+ "kurulum: every engine symbol has a definition": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: ogre assembly: arms behind the torso (under the fur), hands on their arms, head parts on the head, two arms, nothing loose": {
+  "pass": true,
+  "note": "[true,true,\"torso\",\"torso\",\"torso\",\"armR\",\"armL\",\"head\",\"head\",2,[]]"
+ },
+ "kurulum: every sound the handlers play is in a pack with files (50 names)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+  "pass": true,
+  "note": "[\"oyun\",\"aw\",\"ui/\"]"
+ },
+ "acilis: balance and bet come from the RGS": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the rail frame lies inside the free area the shell reports": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":519.3423176271484,\"y\":16.056367548542113,\"w\":660.7839288158478,\"h\":583.3186324514579,\"olcek\":1.010372979840746,\"hucre\":88.91282222598564,\"satir\":5,\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"maskot\":{\"x\":6.521348303067384,\"y\":144.9620059909152,\"w\":562.2274114118316,\"h\":471.0542788087651},\"maskotDinlen\":{\"x\":4,\"y\":139.2425899544127"
+ },
+ "acilis: the board is large: the rail frame alone takes at least 30 % of the window": {
+  "pass": true,
+  "note": "41.8 %"
+ },
+ "acilis: a full board of symbol actors (6 x 5)": {
+  "pass": true,
+  "note": "30"
+ },
+ "acilis: idle life: every symbol loops its idle clip, the ogre is in its idle state": {
+  "pass": true,
+  "note": "[30,31,\"idle\"]"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,61]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "yer: 16:9: rail frame alone >= 74 % of the height (81.0 %)": {
+  "pass": true,
+  "note": "{\"x\":519.3423176271484,\"y\":16.056367548542113,\"w\":660.7839288158478,\"h\":583.3186324514579,\"olcek\":1.010372979840746,\"hucre\":88.91282222598564,\"satir\":5,\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"maskot\":{\"x\":6.430885905320565,\"y\":145.21343473997766,\"w\":562.2631586810326,\"h\":470.85527163644247},\"maskotDinlen\":{\"x\":4,\"y\":139.24258995441278,\"w\":"
+ },
+ "yer: 16:9: the cell is at least 88 px (88.9)": {
+  "pass": true,
+  "note": "88.91282222598564"
+ },
+ "yer: 16:9: the ogre at rest is seen large: >= 55 % of the height (66.4 %), his box on screen": {
+  "pass": true,
+  "note": "{\"x\":4,\"y\":139.24258995441278,\"w\":569.9024585385487,\"h\":478.2776317633577}"
+ },
+ "yer: 16:9: the ogre stands beside the board: left of it, mirrored to face it, in front of the rail, his rest figure off the symbol opening (0.9 px)": {
+  "pass": true,
+  "note": "{\"md\":{\"x\":4,\"y\":139.24258995441278,\"w\":569.9024585385487,\"h\":478.2776317633577},\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"ayna\":true,\"on\":true}"
+ },
+ "yer: 16:9: the frame ends above the bar (4.0 px)": {
+  "pass": true,
+  "note": "{\"alt\":599.375,\"bar\":603.375}"
+ },
+ "yer: 16:9: the logo sits top left, about 20 % of the width": {
+  "pass": true,
+  "note": "{\"x\":14.278641367410106,\"y\":15.910889870929854,\"w\":259.77465262008366,\"h\":172.65830446870206}"
+ },
+ "yer: the bar sits on a dark, calm floor band (luminance < 40, it spans the bar) and the frame art ends above the bar": {
+  "pass": true,
+  "note": "{\"zeminKoyu\":{\"gorunur\":true,\"alfa\":1,\"isik\":19,\"kaplar\":false,\"b\":[-4,533,1284,611]},\"zeminKoyuAlt\":{\"gorunur\":true,\"alfa\":0.8,\"isik\":19,\"kaplar\":false,\"b\":[-4,611,1284,728]},\"birlikteKaplar\":true,\"bar\":{\"x\":222,\"y\":603,\"r\":1058,\"b\":716},\"cerceveAlt\":599,\"barUst\":603}"
+ },
+ "yer: 9:16: the rail frame stays on the screen and above the bar": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":10.800000000000011,\"y\":520.7565516176649,\"w\":611.5242800337389,\"h\":539.8338113025663,\"olcek\":0.9350524159537292,\"hucre\":82.28461260392817,\"satir\":5,\"acik\":{\"x\":62.14372816001929,\"y\":590.9789880557898,\"w\":508.6685142788287,\"h\":426.3839016749005},\"maskot\":{\"x\":29.57813166704443,\"y\":300.71800302488157,\"w\":661.3677005400224,\"h\":557.3107493334102},\"maskotDinlen\":{\"x\":24.370505705451706,\"y\""
+ },
+ "yer: 9:16: the logo is above the frame": {
+  "pass": true,
+  "note": "{\"logo\":{\"x\":156.52250445752085,\"y\":21.55788582748333,\"w\":406.95499108495824,\"h\":270.48119609485104},\"kutu\":{\"x\":10.800000000000011,\"y\":520.7565516176649,\"w\":611.5242800337389,\"h\":539.8338113025663,\"olcek\":0.9350524159537292,\"hucre\":82.28461260392817,\"satir\":5,\"acik\":{\"x\":62.14372816001929,\"y\":590.9789880557898,\"w\":508.6685142788287,\"h\":426.3839016749005},\"maskot\":{\"x\":29.57813166704443,\"y\":300.71"
+ },
+ "yer: 9:16: the ogre stands behind the rail, his head over the beam, under the logo and on the screen": {
+  "pass": true,
+  "note": "{\"mp\":{\"x\":24.370505705451706,\"y\":297.54582777738074,\"w\":671.2589885890966,\"h\":563.3387864048738},\"logo\":{\"x\":156.52250445752085,\"y\":21.55788582748333,\"w\":406.95499108495824,\"h\":270.48119609485104},\"y\":520.7565516176649}"
+ },
+ "yer: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (21 img, 0 background pictures)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the pay table shows amounts for the bet (36 cells)": {
+  "pass": true,
+  "note": "[\"$28.00\",\"$10.50\",\"$4.20\",\"$1.75\",\"$17.50\",\"$7.00\"]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: losing spin: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: losing spin: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
+ },
+ "tur: winning spin: hooks in order, the round total reaches the shell": {
+  "pass": true,
+  "note": "[[\"spinStart\",\"win\",\"spinEnd\",\"final\"],105,105]"
+ },
+ "tur: winning spin: end-round sent once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,999050000,\"$1.05\"]"
+ },
+ "tur: the board shows the book's board": {
+  "pass": true,
+  "note": "[[\"H2\",\"L4\",\"L1\",\"L2\",\"L3\"],[\"L3\",\"L5\",\"L2\",\"L1\",\"L3\"],[\"H3\",\"L2\",\"L5\",\"L2\",\"L1\"],[\"H1\",\"H3\",\"L1\",\"L2\",\"L4\"],[\"L3\",\"L2\",\"L3\",\"L2\",\"L2\"],[\"L2\",\"H4\",\"L2\",\"L5\",\"L2\"]]"
+ },
+ "tur: the brass scale shows the book's level after the spin (a base spin weighs nothing)": {
+  "pass": true,
+  "note": "0"
+ },
+ "tur: every winning line was sliced on the stage": {
+  "pass": true,
+  "note": "{\"tur\":2,\"olay\":{\"reveal\":2,\"finalWin\":2,\"lines\":1,\"spinWin\":1},\"kutlama\":0,\"gecis\":0,\"satir\":3,\"atis\":0,\"kesim\":0,\"tartim\":0,\"seviye\":0,\"bostaHal\":0,\"yapiskan\":0,\"bostaAtis\":0,\"bonusSay\":[0],\"hatSonme\":1}"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.105)": {
+  "pass": true,
+  "note": "$0.105"
+ },
+ "tur: sub-cent balance shown in 2 decimals, cut ($1,000.00, RGS 1000.005)": {
+  "pass": true,
+  "note": "[\"$1,000.00\",\"$0.10\",true]"
+ },
+ "sayim: sub-cent big win: the big-win card opens": {
+  "pass": true,
+  "note": "bigwin"
+ },
+ "sayim: big-win card count to $3.685: 2 decimals mid-count, the exact amount at the end": {
+  "pass": true,
+  "note": "{\"n\":30,\"kosan\":29,\"bas\":[\"$0.00\",\"$0.28\",\"$0.53\"],\"ara\":[\"$2.89\",\"$3.02\"],\"son\":[\"$3.68\",\"$3.685\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+ },
+ "sayim: bar WIN count to $3.685: 2 decimals mid-count, the spin total and the end exact": {
+  "pass": true,
+  "note": "{\"n\":7,\"kosan\":6,\"bas\":[\"$0.00\",\"$1.43\",\"$2.08\"],\"ara\":[\"$2.96\",\"$3.44\"],\"son\":[\"$3.61\",\"$3.685\"],\"kotu\":[],\"geri\":[],\"ust\":[]}"
+ },
+ "sayim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
+  "pass": true,
+  "note": "bonusintro"
+ },
+ "bonus: bonus card: name and spins from the game": {
+  "pass": true,
+  "note": "[\"Market Day\",\"10\"]"
+ },
+ "bonus: bonus runs in the bonus look (stage flag set after the transition)": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: bar is in bonus mode during the free spins": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final": {
+  "pass": true,
+  "note": "[1,16,1,\"final\"]"
+ },
+ "bonus: bonus total card got the bonus win; the round total is the book's": {
+  "pass": true,
+  "note": "[1450,false,1450]"
+ },
+ "bonus: two transitions (in and out); the stage is back in the base look": {
+  "pass": true,
+  "note": "[2,null,null]"
+ },
+ "bonus: balance after the bonus = RGS": {
+  "pass": true,
+  "note": "1013500000"
+ },
+ "bonus: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: retrigger: the shell is told the added spins": {
+  "pass": true,
+  "note": "[true,3]"
+ },
+ "satir: cleavers: every cleaver of the book is chopped in on the stage with its own value label (x3 x2)": {
+  "pass": true,
+  "note": "{\"bek\":[[1,4,\"x3\"],[3,2,\"x2\"]],\"etk\":[[1,4,\"x3\"],[3,2,\"x2\"]],\"atis\":1}"
+ },
+ "satir: cleavers: the round pays the book": {
+  "pass": true,
+  "note": "105"
+ },
+ "satir: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "ilk30: first 30 s: the ogre chops a cleaver into the rail while the player waits (3.9 s)": {
+  "pass": true,
+  "note": "{\"tur\":0,\"olay\":{},\"kutlama\":0,\"gecis\":0,\"satir\":0,\"atis\":0,\"kesim\":0,\"tartim\":0,\"seviye\":0,\"bostaHal\":1,\"yapiskan\":0,\"bostaAtis\":1,\"bonusSay\":[]}"
+ },
+ "ilk30: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tartim: Weigh-In: every weigh-in and level-up of the book is played (13 / 3); the scale only climbs (0 1 2 3) and ends at the book's level": {
+  "pass": true,
+  "note": "[13,3,0,3]"
+ },
+ "tartim: Weigh-In: each level's +3 spins reach the shell as a retrigger; the total is the book's": {
+  "pass": true,
+  "note": "[true,4540,4540]"
+ },
+ "tartim: Weigh-In: the scale is back to empty after the bonus": {
+  "pass": true,
+  "note": "0"
+ },
+ "tartim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "dozen: Butcher's Dozen: the most sticky cleavers on the board = the book's (2); the scale never below Heavy (2) in the bonus; total = book": {
+  "pass": true,
+  "note": "[2,true,18685,18755]"
+ },
+ "dozen: Butcher's Dozen: the sticky cleavers are cleared after the bonus": {
+  "pass": true,
+  "note": "0"
+ },
+ "dozen: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "gizli: Ogre's Banquet: the rail drops a sixth row, the board is 6 x 6 during the bonus": {
+  "pass": true,
+  "note": "6"
+ },
+ "gizli: Ogre's Banquet: with 6 rows the rail still fits the free area above the bar": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":519.3423176271484,\"y\":16.056367548542113,\"w\":660.7839288158478,\"h\":583.3186324514579,\"olcek\":1.010372979840746,\"hucre\":74.09401852165469,\"satir\":6,\"acik\":{\"x\":574.8218979502037,\"y\":91.93537833458214,\"w\":549.6429010333658,\"h\":460.73007880738015},\"maskot\":{\"x\":6.329189329991124,\"y\":148.86830371741357,\"w\":562.303390951693,\"h\":467.2603235624946},\"maskotDinlen\":{\"x\":4,\"y\":139.2425899544127"
+ },
+ "gizli: Ogre's Banquet plays its own music (hidden)": {
+  "pass": true,
+  "note": ""
+ },
+ "gizli: Ogre's Banquet from Mystery: no Mystery card; 5+ BONUS land; the bonus card names it; total >= the 300x floor; 1 overtime spin(s) shown; the board is 5 rows again": {
+  "pass": true,
+  "note": "[false,true,\"banquet\",49650,true,true,49755,5]"
+ },
+ "gizli: balance after Ogre's Banquet = RGS": {
+  "pass": true,
+  "note": "100197550000"
+ },
+ "gizli: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "mystery: blank Mystery: the Mystery card never opens, hooks.mystery is never called, no bonus follows": {
+  "pass": true,
+  "note": "[0,false,false]"
+ },
+ "mystery: blank Mystery: BONUS counted on the board = the book's (the 2 of reels 1-2)": {
+  "pass": true,
+  "note": "[[2],2,2]"
+ },
+ "mystery: blank Mystery: with 2 BONUS on screen the reels still turning slow down (anticipation)": {
+  "pass": true,
+  "note": "1"
+ },
+ "mystery: blank Mystery: no win plaque in the middle of the board (no card, no big-win moment)": {
+  "pass": true,
+  "note": ""
+ },
+ "mystery: balance after a blank Mystery = RGS": {
+  "pass": true,
+  "note": "700000000"
+ },
+ "mystery: Mystery -> Market Day: no Mystery card; 3 BONUS land; the bonus card names Market Day": {
+  "pass": true,
+  "note": "[0,false,3,3,\"market\"]"
+ },
+ "mystery: balance after Mystery -> Market Day = RGS": {
+  "pass": true,
+  "note": "9828850000"
+ },
+ "mystery: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "chop: One Chop: one play in mode \"chop\"; 3 cleavers chopped in; the scale jumps to the book's level; it pays the book": {
+  "pass": true,
+  "note": "[[\"chop\"],3,true,1,2100]"
+ },
+ "chop: One Chop: the level the scale jumped to (Heavy)": {
+  "pass": true,
+  "note": ""
+ },
+ "chop: balance after One Chop = RGS": {
+  "pass": true,
+  "note": "99921000000"
+ },
+ "chop: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "sifir: Market Day with a 0 bonus: the total card got 0, it read $0.00, the round total = the buy spin's own win": {
+  "pass": true,
+  "note": "[0,\"$0.00\",0]"
+ },
+ "sifir: balance after a 0 Market Day = RGS": {
+  "pass": true,
+  "note": "99900000000"
+ },
+ "sifir: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
+  "pass": true,
+  "note": "{\"r\":true,\"ms\":281,\"fsSpin\":2}"
+ },
+ "skip: skip: the total card shows the FULL bonus win": {
+  "pass": true,
+  "note": "[true,11040,\"$110.40\"]"
+ },
+ "skip: skip: the board shows the bonus's last board and the scale its last level": {
+  "pass": true,
+  "note": "[[[\"H2\",\"L4\",\"L5\",\"H3\",\"L5\"],[\"H4\",\"L4\",\"L4\",\"L5\",\"L5\"],[\"H4\",\"H4\",\"H4\",\"L5\",\"L5\"],[\"L4\",\"H4\",\"L4\",\"L4\",\"H2\"],[\"L4\",\"L5\",\"L5\",\"H2\",\"H3\"],[\"L5\",\"L4\",\"H4\",\"L4\",\"H4\"]],3]"
+ },
+ "skip: skip: the payout is not reduced": {
+  "pass": true,
+  "note": "1109750000"
+ },
+ "skip: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: the spin ends at once (the stage is told once)": {
+  "pass": true,
+  "note": "{\"tam\":2036,\"kisa\":355,\"slam\":1}"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: turbo: the stage is told the speed and the spin is shorter": {
+  "pass": true,
+  "note": "{\"normal\":1997,\"hizli\":485,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three spins, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bet: the feature menu has switches (ante, the one-spin buy, Mystery)": {
+  "pass": true,
+  "note": "[\"fresh\",\"chop\",\"mystery\"]"
+ },
+ "bet: fresh (3x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"fresh\",\"$3.00\",\"$3.00\",[\"fresh:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: chop (100x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"chop\",\"$100.00\",\"$100.00\",[\"chop:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: mystery (300x) at base 1.00: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$1.00\",\"mystery\",\"$300.00\",\"$300.00\",[\"mystery:1000000\"],null,\"$1.00\"]"
+ },
+ "bet: fresh (3x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"fresh\",\"$0.60\",\"$0.60\",[\"fresh:200000\"],null,\"$0.20\"]"
+ },
+ "bet: chop (100x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"chop\",\"$20.00\",\"$20.00\",[\"chop:200000\"],null,\"$0.20\"]"
+ },
+ "bet: mystery (300x) at base 0.20: BET before / on / after a spin / switched off; the play is sent at the base bet": {
+  "pass": true,
+  "note": "[\"$0.20\",\"mystery\",\"$60.00\",\"$60.00\",[\"mystery:200000\"],null,\"$0.20\"]"
+ },
+ "bet: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kart: 1280x720 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: 1280x720 bonusintro: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":99821}"
+ },
+ "kart: 1280x720 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":60.48,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 1280x720 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":60.48,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 1280x720 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":93383}"
+ },
+ "kart: 1280x720 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":37120,\"oran\":0.556,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":26240,\"oran\":0.531,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":117}"
+ },
+ "kart: 1280x720 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":128917,\"ornek\":[]}"
+ },
+ "kart: 720x1280 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: 720x1280 bonusintro: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":150387}"
+ },
+ "kart: 720x1280 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":54.08,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 720x1280 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":54.08,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 720x1280 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":146040}"
+ },
+ "kart: 720x1280 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":38520,\"oran\":0.555,\"acik\":0,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":14760,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":215}"
+ },
+ "kart: 720x1280 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":176464,\"ornek\":[]}"
+ },
+ "kart: 390x844 bonusintro: the game's own intro scene is on (kit card in scene mode, the scene drawn)": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: 390x844 bonusintro: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":36513}"
+ },
+ "kart: 390x844 bonustotal: the game's own total scene is on (kit card in scene mode, no CONTINUE button)": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":40.56,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 390x844 bonustotal: the amount is text of at least 9 px inside the line the scene kept clear for it": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"fs\":40.56,\"tasma\":0,\"kutu\":false}"
+ },
+ "kart: 390x844 bonustotal: nothing outside the card is brighter with the card than without it": {
+  "pass": true,
+  "note": "{\"onde\":0.00008,\"n\":36513}"
+ },
+ "kart: 390x844 bigwin: the bar strip is dimmed like the band above it (no undimmed strip at the bottom)": {
+  "pass": true,
+  "note": "{\"alt\":{\"n\":15600,\"oran\":0.552,\"acik\":0.0002,\"onde\":0,\"ornek\":[]},\"ust\":{\"n\":7995,\"oran\":0.53,\"acik\":0,\"onde\":0,\"ornek\":[]},\"zoneB\":161}"
+ },
+ "kart: 390x844 bigwin: nothing outside the card is brighter with the card than without it (stage and shell effects stay behind the dim)": {
+  "pass": true,
+  "note": "{\"onde\":0,\"n\":55015,\"ornek\":[]}"
+ },
+ "kart: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "alim: feature menu: the game's cards with prices = bet x cost": {
+  "pass": true,
+  "note": "[true,[\"fresh:toggle\",\"chop:toggle\",\"market:buy\",\"dozen:buy\",\"mystery:toggle\"],[\"$3.00\",\"$100.00\",\"$100.00\",\"$300.00\",\"$300.00\"]]"
+ },
+ "alim: confirmation before anything is bought": {
+  "pass": true,
+  "note": "[true,\"$100.00\",0]"
+ },
+ "alim: bought bonus: one play in mode \"market\" at the base bet, played on the stage": {
+  "pass": true,
+  "note": "[[\"market:1000000\"],[\"market\"],true]"
+ },
+ "alim: bought bonus: balance = 1000 - 100 + payout": {
+  "pass": true,
+  "note": "937650000"
+ },
+ "alim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "ante: Fresh Cuts switched on: it stays on and nothing is played yet": {
+  "pass": true,
+  "note": "[\"fresh\",0]"
+ },
+ "ante: every spin is played in mode \"fresh\" without asking again": {
+  "pass": true,
+  "note": "[\"fresh\",\"fresh\"]"
+ },
+ "ante: one tap switches it off; the next spin is a base spin": {
+  "pass": true,
+  "note": "[null,\"base\"]"
+ },
+ "ante: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays; six rows": {
+  "pass": true,
+  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+ },
+ "replay: replay: the recorded round is played on the stage, no wallet call": {
+  "pass": true,
+  "note": "[[105],0,0,[[\"H2\",\"L4\",\"L1\",\"L2\",\"L3\"],[\"L3\",\"L5\",\"L2\",\"L1\",\"L3\"],[\"H3\",\"L2\",\"L5\",\"L2\",\"L1\"],[\"H1\",\"H3\",\"L1\",\"L2\",\"L4\"],[\"L3\",\"L2\",\"L3\",\"L2\",\"L2\"],[\"L2\",\"H4\",\"L2\",\"L5\",\"L2\"]]]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 9 symbols, 36 rows and amounts, every picture loaded": {
+  "pass": true,
+  "note": "{\"normal\":[\"how:2/0/0\",\"pay:9/9/36\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:2/0/0\",\"pay:9/9/36\",\"feat:10/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+ },
+ "social: social: the game's own texts (83: modes, bonus names and rules, rules how/pay/feat, panels, Mystery) use no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":468,\"sozluk\":186,\"oyun\":69},\"not\":[]}"
+ },
+ "social: social: no warning from the shell (restricted words in any game text)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social XGC: balance and play amount in GC, no \"$\"": {
+  "pass": true,
+  "note": "[\"1,000.05 GC\",\"1.00 GC\"]"
+ },
+ "social: social: the game's mode names are used (Fresh Cuts first)": {
+  "pass": true,
+  "note": "Fresh Cuts"
+ },
+ "social: social: a bonus round showed its intro and total cards (read for the scan)": {
+  "pass": true,
+  "note": ""
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social scan control: in the normal mode the same scan finds restricted words (41, e.g. buy, bet, paytable, paid, total bet)": {
+  "pass": true,
+  "note": ""
+ },
+ "social: social: every visible text in bar, spin, buy menu, 5 confirm dialogs, rules (all tabs), settings, autoplay, play amount, bonus cards, replay (1654 texts) has no restricted phrase": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: social: no restricted phrase in hidden DOM texts either": {
+  "pass": true,
+  "note": "[]"
+ },
+ "buyuk: big win: the shell's card opens for a 31.5x round": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
+  "pass": true,
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"lines\":1,\"spinWin\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"satir\":3,\"atis\":1,\"kesim\":0,\"tartim\":0,\"seviye\":0,\"bostaHal\":0,\"yapiskan\":0,\"bostaAtis\":0,\"bonusSay\":[0],\"hatSonme\":1}"
+ },
+ "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
+  "pass": true,
+  "note": "[false,1030500000,\"$31.50\"]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maks: max win: a natural round reaches it; the stage tells the shell (wincap), the total is the cap": {
+  "pass": true,
+  "note": "[true,true,2500000,124700000000]"
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "para: BTC: balance and bet with 6 decimals (12.345678 BTC / 0.001000 BTC), after a spin the balance is the RGS balance cut to 6 decimals, the win exact (0.001050 BTC)": {
+  "pass": true,
+  "note": "{\"bal0\":\"12.345678 BTC\",\"bet0\":\"0.001000 BTC\",\"win\":\"0.001050 BTC\",\"bek\":\"0.001050 BTC\",\"bal\":\"12.345728 BTC\",\"rgs\":12345728}"
+ },
+ "para: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"port\",\"hucre\":45,\"kutu\":[6,388,331,292],\"free\":[0,0,390,683]}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":27,\"kutu\":[163,1,201,178],\"free\":[0,0,400,180]}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":133,\"kutu\":[779,24,991,875],\"free\":[0,0,1920,905]}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the composition follows the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"layout\":\"land\",\"hucre\":89,\"kutu\":[519,16,661,583],\"free\":[0,0,1280,603]}"
+ },
+ "boyut: a spin still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+  "pass": true,
+  "note": "[null,1,1000050000]"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0]"
+ },
+ "temizlik: after six rounds: only the ambient particles are alive (no round particle left), awake actors bounded (30 symbols + the ogre)": {
+  "pass": true,
+  "note": "{\"parcacik\":20,\"etkin\":4,\"uyanik\":24}"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":600,\"ort\":21.05,\"fps\":47.5,\"p95\":28.4,\"enKotu\":49}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

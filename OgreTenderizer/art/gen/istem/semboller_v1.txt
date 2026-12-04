@@ -1,0 +1,23 @@
+A clean game-asset sprite sheet of 12 slot machine symbols for the slot game "Ogre Tenderizer" (a giant ogre's butcher smokehouse; symbols hang on a meat rail), on a fully TRANSPARENT background. The attached image is only a style reference cropped from the game board: match its painting style, materials, colours and letter design exactly, but paint every symbol fresh, complete and bigger, without the chains behind them.
+
+LAYOUT: a strict invisible grid of 4 columns x 3 rows of equal square cells. Exactly one symbol per cell, centred, filling about 86% of its cell, with clear empty transparent space between neighbouring symbols so each one can be cut out on its own. No symbol touches or overlaps another. No grid lines, no tiles, no boxes, no backgrounds, no frames behind the symbols, no chains, no drop shadow on the ground, no labels or captions.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: fat rounded toy-like forms, big simple shapes, saturated colour, glossy highlights, soft but crisp shading, warm smoky rim light, a thin dark outline around each symbol. Not photorealistic. No blood, no gore, no animal heads. Each symbol must read instantly at 60 pixels: one single object, one dominant colour, a silhouette different from every other symbol.
+
+ROW 1 (left to right):
+1. "10": fat chunky glossy enamel "10" like an old butcher-shop sign letter, royal blue, with a small dark iron S-hook on top.
+2. "J": same letter style, lime green, small iron S-hook on top.
+3. "Q": same letter style, violet, small iron S-hook on top.
+4. "K": same letter style, tangerine orange, small iron S-hook on top.
+ROW 2:
+5. "A": same letter style, mustard yellow, small iron S-hook on top.
+6. HAM: a fat glossy ham-pink cured ham leg with a round white bone knob and criss-cross brown twine, tilted.
+7. SAUSAGE: a fat coil of glossy bright-red sausage links twisted together, round silhouette.
+8. GOOSE: a whole plump honey-glazed smoked goose, shiny golden amber, legs tied with white paper frills, no head.
+ROW 3:
+9. KEG: a squat little wooden smoke keg painted mint-teal with two dark iron bands, puffing a fat round white smoke cloud from its bung.
+10. WILD: the ogre's huge square steel cleaver with a ham-pink wooden handle chopped diagonally into a round end-grain butcher-block medallion, and a dark ribbon across the bottom with the word "WILD" in bold pale letters.
+11. BONUS: a fat glowing golden brass scale weight with a ring handle on top, on a round deep-red medallion with golden rays, and a cream ribbon across the bottom with the word "BONUS".
+12. PRIME CUT: a chunky smoked prime meat chop with a big white bone, deep crimson-mahogany glossy glaze, a shiny golden prize-ribbon rosette pinned on it and a few golden sparkles around it.
+
+TEXT RULES: the only text anywhere is 10, J, Q, K, A, "WILD" and "BONUS". No other letters, numbers, watermarks or signatures.

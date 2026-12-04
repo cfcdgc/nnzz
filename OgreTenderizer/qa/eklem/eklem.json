@@ -1,0 +1,96 @@
+{
+ "oyun": "OgreTenderizer",
+ "tarih": "2026-12-04T15:20:02.718Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "ogre",
+   "capa": {
+    "torso": null,
+    "armR": "torso",
+    "handR": "armR",
+    "armL": "torso",
+    "handL": "armL",
+    "head": "torso",
+    "jaw": "head",
+    "cap": "head"
+   },
+   "gomulu": {
+    "armR": 0.74,
+    "armL": 0.813
+   },
+   "cerceve": [
+    584,
+    426
+   ],
+   "olcek": 0.6688,
+   "ms": 11489,
+   "anSayisi": 163,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 3,
+   "bulgular": [
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "sniff",
+     "an": 0.3,
+     "eklem": "torso>armL",
+     "deger": 18.8,
+     "anSayisi": 36,
+     "klipler": [
+      "sniff",
+      "weigh",
+      "levelUp",
+      "react_big",
+      "bonus"
+     ]
+    },
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "react_big",
+     "an": 0.3,
+     "eklem": "torso>armR",
+     "deger": 18.4,
+     "anSayisi": 27,
+     "klipler": [
+      "levelUp",
+      "react_big",
+      "bonus"
+     ]
+    },
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-govde-ustunde",
+     "klip": "bonus",
+     "an": 1.733,
+     "eklem": "torso>head",
+     "parca": "head",
+     "deger": 0.434,
+     "anSayisi": 14,
+     "klipler": [
+      "levelUp",
+      "react_big",
+      "bonus"
+     ],
+     "arka": 0,
+     "ust": 30
+    }
+   ]
+  }
+ ]
+}

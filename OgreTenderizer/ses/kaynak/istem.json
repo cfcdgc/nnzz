@@ -1,0 +1,806 @@
+{
+ "meta": {
+  "note": "Werewolf Curfew (AW27) game sound pack. A village square at night; the board is a barricaded oak inn door with an old werewolf innkeeper locked inside (claws punch through the planks, a moon window fills phase by phase). Dark-epic with humour, AW room (long, dark, wet). UI sounds come from the AW kit (ui_*). No ambience bed (Vampire Teller 'constant hissing'). Tools: ses/araclar (copy of studio-kit/kits/ses/araclar).",
+  "pack": "werewolf-curfew",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no hiss, no wind, no noise, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "note": "Ogre Tenderizer (AW37) game sound pack. A giant ogre's mint-tiled butcher smokehouse in a snowy mountain pass; the board is his iron meat rail with six chains and hooks, he slings cleavers onto the hooks, slices the winning lines and throws prime cuts onto a brass dial scale. Dark-epic with humour, AW room. UI sounds from the AW kit (ui_*). No ambience bed.",
+ "pack": "ogre-tenderizer",
+ "events": {
+  "reel_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "Heavy iron meat hooks and chains rattling once along an iron rail, loud and close: a quick metallic rattle and clank.",
+    "A big iron trolley wheel rolling a short way along an iron rail with chains swinging, loud and close: a quick rumble and clink.",
+    "A bunch of iron meat hooks shaken once on a rail, loud and close: a short jangling clank.",
+    "A heavy iron chain dragged a short way over an iron bar, loud and close: a quick rattle."
+   ]
+  },
+  "reel_stop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "t": [
+    "A heavy cut of meat on an iron hook swinging to a stop against a chain, loud and close: one firm meaty thud with a short chain clink.",
+    "A big ham hung onto an iron hook, loud and close: a firm soft thud and a short iron clink.",
+    "A heavy slab of meat dropped onto a wooden butcher block, loud and close: one firm meaty thump.",
+    "A thick string of sausages slapped onto a wooden counter, loud and close: a firm floppy thud.",
+    "A heavy iron hook dropped onto a wooden block, loud and close: a firm thud and short metal clink."
+   ]
+  },
+  "bonus_land_1": {
+   "role": "land",
+   "s": 0.8,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.4,
+   "send": 0.3,
+   "t": [
+    "A heavy brass scale weight set down on a brass weighing pan, loud and close: one clear ringing brass dong.",
+    "A big brass weight dropped onto a brass pan, close: a full bright brass clang ringing for a moment.",
+    "A heavy brass weight placed on a brass scale, close: one warm ringing bell-like dong."
+   ]
+  },
+  "bonus_land_2": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "send": 0.34,
+   "alias": {
+    "of": "bonus_land_1",
+    "semis": 4,
+    "vol": 1.05
+   }
+  },
+  "bonus_land_3": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.7,
+   "send": 0.4,
+   "alias": {
+    "of": "bonus_land_1",
+    "semis": 7,
+    "vol": 1.1
+   }
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4.0,
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "t": [
+    "A tense trembling tremolo of low violins and violas on one held minor chord in the middle register, clearly audible, getting no louder, constant and even, clean orchestral recording."
+   ]
+  },
+  "cleaver_thunk": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0.4,
+   "t": [
+    "A heavy steel cleaver chopped hard into a thick wooden butcher block, loud and close: one deep meaty thunk.",
+    "A big butcher cleaver slammed into a wooden chopping block, loud and close: a hard woody chunk with a short metal ring.",
+    "A heavy cleaver thrown into a thick wooden post, loud and close: a firm thunk and a short quiver.",
+    "A butcher cleaver chopping through a thick bone onto a block, loud and close: one hard crunchy chop."
+   ]
+  },
+  "cleaver_ring": {
+   "role": "multiplier",
+   "s": 0.9,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.35,
+   "tonal": true,
+   "series": {
+    "step": 2,
+    "max": 10,
+    "reset": 1.5
+   },
+   "t": [
+    "A big steel cleaver blade ringing after a hard strike, close and clear: a bright metallic shing that rings out.",
+    "A large steel knife blade struck against a sharpening steel, close: a long bright metallic ring.",
+    "A heavy steel blade quivering after being stuck into wood, close: a ringing metallic twang."
+   ]
+  },
+  "cleaver_whoosh": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.3,
+   "t": [
+    "A heavy cleaver swung fast through the air, loud and close: one deep whoosh.",
+    "A big butcher knife thrown spinning through the air, close: a fast whirring whoosh.",
+    "A heavy steel blade swung hard, close: a quick swoosh."
+   ]
+  },
+  "line_slice": {
+   "role": "win",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.3,
+   "t": [
+    "A big butcher knife sliced fast across a cutting board, loud and close: a quick sharp swish and a steel shing.",
+    "A long carving knife drawn fast across a sharpening steel, loud and close: one bright scraping shing.",
+    "A cleaver sliced fast through a slab of meat onto a board, loud and close: a quick wet swish and a knock.",
+    "A big knife slicing through a ham in one stroke, close: a quick sharp slice and a soft thud."
+   ]
+  },
+  "spin_bang": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A heavy wooden mallet banging once on an iron rail, loud and close: one hard clang with a short ring.",
+    "A big meat tenderizer hammer striking an iron beam, loud and close: one hard metallic bang.",
+    "A heavy iron mallet hitting an iron bar, close: a firm clank."
+   ]
+  },
+  "weigh_drop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "t": [
+    "A slab of raw meat dropped onto a brass weighing pan, loud and close: a juicy slap and a short brass ring.",
+    "A small ham thrown onto a brass scale pan, close: a soft meaty thud and a brass clink.",
+    "A pork chop slapped onto a metal tray, loud and close: one wet slap with a short metallic ring.",
+    "A fat sausage dropped onto a brass dish, close: a soft floppy slap and a bright clink."
+   ]
+  },
+  "needle_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "peaky": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "t": [
+    "A brass weighing scale needle swinging and ticking once, close-up: one small mechanical click with a spring twang.",
+    "An old brass dial scale clicking once, close-up: one crisp metallic tick.",
+    "A small brass ratchet clicking one notch, close-up: one firm click."
+   ]
+  },
+  "level_up": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.36,
+   "t": [
+    "A brass weighing pan clanking down hard and a bright brass shop bell ringing with a rising brass chord, close and clear.",
+    "A big brass bell rung once with a triumphant short tuba and accordion chord, close and clear.",
+    "A brass scale slamming down with a ringing bell and a quick rising xylophone run, close and clear."
+   ]
+  },
+  "feast_gong": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.0,
+    0.4
+   ],
+   "t": [
+    "A huge brass gong struck once with a deep ringing swell and a big hearty monster belly laugh, no words, clear."
+   ]
+  },
+  "letter_drop": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "t": [
+    "A wooden sign letter falling off an iron hook and clattering on a stone floor, loud and close: a woody clatter and bounce.",
+    "A painted wooden block dropped onto stone and bouncing twice, close: a hollow woody clack clack.",
+    "A small wooden board slipping off a nail and clattering down, close: a woody rattle."
+   ],
+   "peaky": true
+  },
+  "scale_jump": {
+   "role": "multiplier",
+   "s": 1.4,
+   "n": 2,
+   "p": 1,
+   "cap": 1,
+   "body": 0.6,
+   "send": 0.36,
+   "t": [
+    "The back of a heavy cleaver slammed onto a brass weighing pan, then a spring boing and a needle whirring up, close and clear.",
+    "A heavy brass scale hit hard: a big clang, a springy boing and a fast rising whirr, close and clear."
+   ]
+  },
+  "prime_cut": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.35,
+   "tonal": true,
+   "series": {
+    "step": 2,
+    "max": 10,
+    "reset": 1.5
+   },
+   "t": [
+    "A small sparkling magical chime with a soft bright shimmer, close and clear.",
+    "A quick bright glockenspiel twinkle of two notes, close and clear.",
+    "A tiny prize bell ding with a sparkling shimmer, close and clear."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.3,
+   "t": [
+    "A short cheeky tuba and pizzicato string flourish of three notes with a bright xylophone note on top, close and clear.",
+    "A short playful accordion and pizzicato flourish ending on a bright note, close and clear.",
+    "A short bouncy oompah tuba and woodblock flourish of three notes, close and clear."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "t": [
+    "A rising cheeky accordion and xylophone flourish ending on a bright chord with a cymbal tap, close and clear.",
+    "A short jolly oompah brass flourish with tuba and trumpet ending on a bright chord, close and clear.",
+    "A rising pizzicato strings and glockenspiel run ending on a bright major chord, close and clear."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.8,
+   "t": [
+    "A short triumphant oompah brass fanfare with tuba, trumpets and timpani ending on a big chord, close and clear.",
+    "A short jolly orchestral fanfare with brass, accordion and a cymbal crash, close and clear.",
+    "A big comic brass fanfare with tuba and timpani hits ending on a bright chord, close and clear."
+   ]
+  },
+  "sym_low": {
+   "role": "win",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.04,
+   "body": 0.2,
+   "t": [
+    "A short bright xylophone chord over a firm wooden knock, ringing for half a second, close and clear.",
+    "A wooden sign swinging on an iron S-hook with a bright marimba note, close and clear.",
+    "A short bright plucked harp chord over a firm woody knock, close and clear.",
+    "A bright glockenspiel note over a small iron hook clink, close and clear."
+   ]
+  },
+  "sym_ham": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A big ham slapped with a hand, loud and close: a firm juicy smack with a short meaty wobble.",
+    "A whole cured ham dropped onto a wooden block, loud and close: a deep soft thud.",
+    "A heavy ham patted twice, close: two firm meaty pats."
+   ],
+   "peaky": true
+  },
+  "sym_sausage": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A string of sausages snapped like a whip, loud and close: a quick floppy crack.",
+    "A coil of sausages flopping onto a wooden table, close: a soft springy slap and wobble.",
+    "A fat sausage link stretched and released, close: a rubbery boing."
+   ],
+   "peaky": true
+  },
+  "sym_goose": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A sizzling glazed roast goose on a hot pan, close: a short juicy sizzle and crackle.",
+    "A comic cartoon goose honk, short and wobbly, loud and close.",
+    "Hot fat crackling and sizzling for a moment, close: a quick crisp sizzle."
+   ]
+  },
+  "sym_keg": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A small wooden keg bung popped out with a puff of steam, loud and close: a pop and a soft hiss.",
+    "A cork popped from a wooden cask with a quick steamy whoosh, close.",
+    "A small wooden barrel knocked once and puffing a cloud of smoke, close: a hollow knock and a short puff."
+   ]
+  },
+  "sym_wild": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A heavy steel cleaver pulled out of a wooden block with a ringing shing, loud and close.",
+    "A big cleaver sharpened with one long stroke on a steel, close: a bright ringing scrape.",
+    "A huge cleaver chopped into wood with a deep thunk and a ringing blade, close."
+   ]
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "peaky": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "t": [
+    "A single small brass coin set down on a wooden counter, close-up: one firm bright click.",
+    "A small iron weight set down on a brass tray, close-up: one firm click.",
+    "One wooden butcher token set down on a counter, close-up: one firm click."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "t": [
+    "A cash register drawer of brass coins jingling with a bright music box playing a fast repeating run of notes, clearly audible, constant and even, clean recording."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36,
+   "t": [
+    "An old brass shop cash register ringing its bell with a firm drawer slam, loud and close.",
+    "A heavy cleaver slammed into a block with a bright shop bell ring, loud and close.",
+    "A brass shop bell rung once over a firm wooden counter knock, loud and close."
+   ]
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A jolly triumphant orchestral fanfare with oompah brass, tuba, timpani and a ringing shop bell, ending with a short hearty monster laugh, no words.",
+    "A big comic orchestral fanfare with brass, accordion, timpani and a cymbal crash, ending with a short monster chuckle, no words."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A bigger triumphant orchestral fanfare with timpani rolls, oompah brass, a wordless male choir and ringing bells.",
+    "A grand jolly orchestral fanfare with tuba, trumpets, timpani, wordless choir and a big cymbal crash."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.45
+   ],
+   "t": [
+    "An epic triumphant orchestral victory fanfare with timpani, full wordless choir, brass, ringing bells and a huge cymbal crash.",
+    "An epic comic orchestral victory fanfare with oompah brass, timpani rolls, full wordless choir and a huge gong."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.0,
+    0.4
+   ],
+   "t": [
+    "A colossal triumphant orchestral finale with wordless choir, brass, timpani, a huge gong and ringing bells, then a hearty monster belly laugh, no words."
+   ]
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A big orchestral hit with timpani and brass, then three heavy brass weights ringing one after another.",
+    "A big orchestral hit with low brass and timpani and a ringing brass bell, then a short monster growl, no words."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A rising orchestral swell of low strings and timpani roll building to a big jolly brass chord with a ringing shop bell.",
+    "A building orchestral swell with tuba, accordion and timpani roll rising to a big bright chord."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "A heavy cleaver set down on a wooden block, then a satisfied monster grunt and a soft ending brass chord, no words."
+   ]
+  },
+  "total_card": {
+   "role": "win",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.7,
+   "t": [
+    "A triumphant orchestral chord with oompah brass, timpani and a ringing shop bell, close and clear.",
+    "A jolly brass and accordion chord with a cymbal swell and a bright bell, close and clear."
+   ]
+  },
+  "mystery_card": {
+   "role": "win",
+   "s": 1.5,
+   "n": 1,
+   "p": 3,
+   "need": 1,
+   "body": 0.6,
+   "t": [
+    "A mysterious harp glissando and a celesta reveal chord with a short drum hit, close and clear."
+   ]
+  },
+  "bonus_card": {
+   "role": "win",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.6,
+   "t": [
+    "A heavy wooden shop door flung open with a bright brass chord and a shop bell jingling, close and clear.",
+    "A bright brass fanfare chord with a jingling shop bell, close and clear."
+   ]
+  },
+  "fs_spin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "A big iron meat hook swung once along a rail with a short airy whoosh, loud and close.",
+    "One heavy iron chain swinging with a quick whoosh and clink, loud and close.",
+    "A heavy cleaver tapped once on an iron rail with a short airy whoosh, close."
+   ]
+  },
+  "retrigger": {
+   "role": "win",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.6,
+   "t": [
+    "Three brass scale weights ringing one after another with a short jolly brass chord, close and clear.",
+    "A bright brass bell strike and a quick rising tuba flourish, close and clear."
+   ]
+  },
+  "expand": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.45
+   ],
+   "t": [
+    "Heavy iron chains rattling and dropping a long way, then a big iron rail clanking into place with a deep boom."
+   ]
+  },
+  "laugh": {
+   "role": "voice",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A huge cartoon ogre laughing a deep hearty belly laugh, loud and close, no words.",
+    "A big monster giving a booming jolly laugh, short, loud and close, no words.",
+    "A giant laughing a deep rumbling ho-ho-ho, close, no words."
+   ]
+  },
+  "grunt": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A huge cartoon ogre grunting with effort, one short deep grunt, close-up, no words.",
+    "A big monster giving a pleased deep rumbling hum, short, close-up, no words.",
+    "A giant growling hungrily, a short deep throaty rumble, close-up, no words."
+   ]
+  },
+  "chuckle": {
+   "role": "voice",
+   "s": 1.4,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A big cartoon ogre chuckling slyly, a short deep raspy chuckle, close-up, no words.",
+    "A giant monster snickering mischievously, short, close-up, no words.",
+    "A deep gravelly cartoon chuckle, short, close-up, no words."
+   ]
+  },
+  "sniff": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A big monster sniffing food loudly through its nose twice, close-up, no words.",
+    "A huge creature taking a long greedy sniff, close-up, no words."
+   ]
+  },
+  "huff": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A big monster snorting through its nose in disappointment, one short huff, close-up, no words.",
+    "A huge creature giving a grumpy sigh, short, close-up, no words."
+   ]
+  },
+  "roar": {
+   "role": "voice",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.45
+   ],
+   "t": [
+    "A huge cartoon ogre roaring with joy, a big booming roar, loud and close, no words.",
+    "A giant monster bellowing a triumphant roar, loud and close, no words."
+   ]
+  },
+  "chain_creak": {
+   "role": "land",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "db": -22,
+   "t": [
+    "A heavy iron meat hook swinging slowly on a chain, one long squeaky creak.",
+    "An iron chain with a heavy ham swinging, a slow creak and clink.",
+    "A rusty iron hook rocking on a rail, one long creak."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental cheeky dark comic folk groove at 112 BPM in 4/4, minor key: a fat oompah tuba bass on every beat, a stomping kick and a meat-cleaver-like woodblock clap on the backbeat, a sly accordion melody, plucked double bass and pizzicato strings, a little glockenspiel. A grinning ogre butcher at work in his smokehouse, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 40000,
+   "bpm": 112,
+   "beats": 4,
+   "maxLoop": 45
+  },
+  "bonus": {
+   "t": "Instrumental fast jolly dark folk market romp at 140 BPM in 4/4, minor key: driving oompah tuba and stomping drums, a fast accordion and fiddle melody, pizzicato strings, glockenspiel runs and a brass bell on the first beat of every second bar. A busy noisy butcher market day, exciting and comic, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 140,
+   "beats": 4,
+   "maxLoop": 35
+  },
+  "hidden": {
+   "t": "Instrumental grand warm feasting theme at 124 BPM in 4/4, major key: a wordless male choir chanting, big drums, tuba and trombones, a jolly fiddle and accordion melody, ringing bells on the first beat of every bar. A giant ogre banquet, golden, triumphant and greedy, steady level from the first bar to the last, no intro, no outro, no fade, no vocals with words.",
+   "ms": 18000,
+   "bpm": 124,
+   "beats": 4,
+   "maxLoop": 22
+  }
+ }
+}

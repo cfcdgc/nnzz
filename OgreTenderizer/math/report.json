@@ -1,0 +1,1096 @@
+{
+  "game": "ogre_tenderizer",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T09:22:27.482Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 25000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.3426,
+      "hitOneIn": 2.919,
+      "winBelowCostPct": 19.86,
+      "maxWin": 25000,
+      "maxWinOneIn": 5778906,
+      "maxWinNatural": {
+        "found": 703,
+        "searched": 2200000
+      },
+      "tilt": -0.00592,
+      "naturalRtp": 96.958,
+      "books": 347235,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9963343654,
+          "oneIn": 1.00368,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.4591,
+          "tableShare": 0.9963343654,
+          "meanWinX": 0.4558
+        },
+        {
+          "ad": "market",
+          "firstId": 10000001,
+          "probability": 0.003349581248,
+          "oneIn": 298.545,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 6719,
+          "published": 21719,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 95.3964,
+          "tableShare": 0.003349581248,
+          "meanWinX": 94.5664
+        },
+        {
+          "ad": "dozen",
+          "firstId": 20000001,
+          "probability": 0.0002496310278,
+          "oneIn": 4005.91,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3454,
+          "published": 15454,
+          "maxWinRoundsFound": 92,
+          "naturalMeanX": 283.5702,
+          "tableShare": 0.0002496310279,
+          "meanWinX": 280.2242
+        },
+        {
+          "ad": "banquet",
+          "firstId": 30000001,
+          "probability": 0.00006642229103,
+          "oneIn": 15055.2,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 9000,
+          "keptFromSearch": 4062,
+          "published": 10062,
+          "maxWinRoundsFound": 610,
+          "naturalMeanX": 1834.2593,
+          "tableShare": 0.00006642229086,
+          "meanWinX": 1827.0608
+        }
+      ],
+      "bonuses": {
+        "market": {
+          "name": "Market Day",
+          "oneIn": 298.545,
+          "meanWinX": 94.2009,
+          "meanSpins": 17.88,
+          "retriggerPct": 11.14,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 15.514,
+            "meanLevelUps": 2.42,
+            "endLevelPct": {
+              "Scraps": 2.001,
+              "Light": 15.597,
+              "Heavy": 36.632,
+              "Monster": 32.016,
+              "Banquet": 11.678,
+              "Feast": 2.076
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 97.999,
+              "Heavy": 82.402,
+              "Monster": 45.77,
+              "Banquet": 13.754,
+              "Feast": 2.076
+            },
+            "winShareByLevelPct": {
+              "Scraps": 3.01,
+              "Light": 10.32,
+              "Heavy": 20.14,
+              "Monster": 28.29,
+              "Banquet": 26.15,
+              "Feast": 12.09
+            }
+          },
+          "pAtLeast5000xPct": 0.0061,
+          "maxWinPct": 0.0001
+        },
+        "dozen": {
+          "name": "Butcher's Dozen",
+          "oneIn": 4005.91,
+          "meanWinX": 279.8975,
+          "meanSpins": 15.644,
+          "retriggerPct": 9.7,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 2.193,
+          "weighIn": {
+            "meanPrimeCuts": 7.624,
+            "meanLevelUps": 0.707,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 36.3,
+              "Monster": 56.911,
+              "Banquet": 6.59,
+              "Feast": 0.199
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 63.7,
+              "Banquet": 6.788,
+              "Feast": 0.199
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 23.61,
+              "Monster": 54.65,
+              "Banquet": 20.25,
+              "Feast": 1.5
+            }
+          },
+          "pAtLeast5000xPct": 0.3816,
+          "maxWinPct": 0.0148
+        },
+        "banquet": {
+          "name": "Ogre's Banquet",
+          "oneIn": 15055.2,
+          "meanWinX": 1826.7853,
+          "meanSpins": 17.621,
+          "retriggerPct": 10.92,
+          "floorSpinsPct": 0.866,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 10.166,
+            "meanLevelUps": 0.672,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 32.784,
+              "Feast": 67.216
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 100,
+              "Banquet": 100,
+              "Feast": 67.216
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 48.51,
+              "Feast": 51.49
+            }
+          },
+          "pAtLeast5000xPct": 4.3685,
+          "maxWinPct": 0.1999
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 970.626,
+        "withLineMultAtLeast250Pct": 2.9,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 17.98,
+        "oneIn": 5.56173
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 259.906,
+        "atLeast100xOneIn": 970.626,
+        "atLeast1000xOneIn": 12745
+      },
+      "risk": {
+        "stdDevBet": 28.896,
+        "stdDevPerCost": 28.896,
+        "pAtLeast5000x": 0.000004059,
+        "pAtLeast10000x": 0.000001054,
+        "etlOver40xCost": 0.4982,
+        "cvar1pctBet": 60.7,
+        "cvar1pctPerCost": 60.73
+      },
+      "seconds": 82,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.456,
+            "belowPricePct": 99.999
+          },
+          "market": {
+            "minX": 0,
+            "p10X": 10.6,
+            "medianX": 44,
+            "meanX": 94.566,
+            "belowPricePct": 93.9774
+          },
+          "dozen": {
+            "minX": 1.05,
+            "p10X": 24.05,
+            "medianX": 97.55,
+            "meanX": 280.224,
+            "belowPricePct": 79.4503
+          },
+          "banquet": {
+            "minX": 301,
+            "p10X": 555,
+            "medianX": 1294.5,
+            "meanX": 1827.061,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "fresh": {
+      "cost": 3,
+      "label": "Fresh Cuts",
+      "rtp": 96.22,
+      "hitRate": 0.3486,
+      "hitOneIn": 2.868,
+      "winBelowCostPct": 30.66,
+      "maxWin": 25000,
+      "maxWinOneIn": 1169336,
+      "maxWinNatural": {
+        "found": 710,
+        "searched": 2200000
+      },
+      "tilt": -0.0009,
+      "naturalRtp": 96.327,
+      "books": 347299,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9824570416,
+          "oneIn": 1.01786,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.4566,
+          "tableShare": 0.9824570416,
+          "meanWinX": 0.4563
+        },
+        {
+          "ad": "market",
+          "firstId": 10000001,
+          "probability": 0.01605321963,
+          "oneIn": 62.2928,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 6821,
+          "published": 21821,
+          "maxWinRoundsFound": 3,
+          "naturalMeanX": 95.4838,
+          "tableShare": 0.01605321963,
+          "meanWinX": 95.3606
+        },
+        {
+          "ad": "dozen",
+          "firstId": 20000001,
+          "probability": 0.001175095677,
+          "oneIn": 850.995,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3480,
+          "published": 15480,
+          "maxWinRoundsFound": 75,
+          "naturalMeanX": 282.7796,
+          "tableShare": 0.001175095677,
+          "meanWinX": 282.2815
+        },
+        {
+          "ad": "banquet",
+          "firstId": 30000001,
+          "probability": 0.0003146431048,
+          "oneIn": 3178.2,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 9000,
+          "keptFromSearch": 3998,
+          "published": 9998,
+          "maxWinRoundsFound": 632,
+          "naturalMeanX": 1830.8734,
+          "tableShare": 0.0003146431047,
+          "meanWinX": 1829.7867
+        }
+      ],
+      "bonuses": {
+        "market": {
+          "name": "Market Day",
+          "oneIn": 62.2928,
+          "meanWinX": 95.0095,
+          "meanSpins": 17.899,
+          "retriggerPct": 10.97,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 15.564,
+            "meanLevelUps": 2.429,
+            "endLevelPct": {
+              "Scraps": 1.81,
+              "Light": 15.601,
+              "Heavy": 36.699,
+              "Monster": 31.845,
+              "Banquet": 11.862,
+              "Feast": 2.184
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 98.19,
+              "Heavy": 82.59,
+              "Monster": 45.891,
+              "Banquet": 14.046,
+              "Feast": 2.184
+            },
+            "winShareByLevelPct": {
+              "Scraps": 3.02,
+              "Light": 10.1,
+              "Heavy": 19.7,
+              "Monster": 27.59,
+              "Banquet": 27.54,
+              "Feast": 12.05
+            }
+          },
+          "pAtLeast5000xPct": 0.0076,
+          "maxWinPct": 0.0003
+        },
+        "dozen": {
+          "name": "Butcher's Dozen",
+          "oneIn": 850.995,
+          "meanWinX": 281.9703,
+          "meanSpins": 15.67,
+          "retriggerPct": 10.09,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 2.205,
+          "weighIn": {
+            "meanPrimeCuts": 7.638,
+            "meanLevelUps": 0.707,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 36.383,
+              "Monster": 56.674,
+              "Banquet": 6.77,
+              "Feast": 0.173
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 63.617,
+              "Banquet": 6.943,
+              "Feast": 0.173
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 23.76,
+              "Monster": 54.49,
+              "Banquet": 20.28,
+              "Feast": 1.47
+            }
+          },
+          "pAtLeast5000xPct": 0.3878,
+          "maxWinPct": 0.0124
+        },
+        "banquet": {
+          "name": "Ogre's Banquet",
+          "oneIn": 3178.2,
+          "meanWinX": 1829.5188,
+          "meanSpins": 17.662,
+          "retriggerPct": 11.56,
+          "floorSpinsPct": 0.927,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 10.265,
+            "meanLevelUps": 0.678,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 32.243,
+              "Feast": 67.757
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 100,
+              "Banquet": 100,
+              "Feast": 67.757
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 47.3,
+              "Feast": 52.7
+            }
+          },
+          "pAtLeast5000xPct": 4.3746,
+          "maxWinPct": 0.2101
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 645.696,
+        "withLineMultAtLeast250Pct": 9.17,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 18.075,
+        "oneIn": 5.5326
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 67.3574,
+        "atLeast100xOneIn": 207.656,
+        "atLeast1000xOneIn": 2648.48
+      },
+      "risk": {
+        "stdDevBet": 62.991,
+        "stdDevPerCost": 20.997,
+        "pAtLeast5000x": 0.00001954,
+        "pAtLeast10000x": 0.00000491,
+        "etlOver40xCost": 0.625,
+        "cvar1pctBet": 229.7,
+        "cvar1pctPerCost": 76.56
+      },
+      "seconds": 109.2,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.456,
+            "belowPricePct": 100
+          },
+          "market": {
+            "minX": 0,
+            "p10X": 10.65,
+            "medianX": 44.35,
+            "meanX": 95.361,
+            "belowPricePct": 93.8439
+          },
+          "dozen": {
+            "minX": 0.7,
+            "p10X": 24,
+            "medianX": 99.3,
+            "meanX": 282.281,
+            "belowPricePct": 79.0802
+          },
+          "banquet": {
+            "minX": 302,
+            "p10X": 560,
+            "medianX": 1286.5,
+            "meanX": 1829.787,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "chop": {
+      "cost": 100,
+      "label": "One Chop",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 81.19,
+      "maxWin": 25000,
+      "maxWinOneIn": 34431,
+      "maxWinNatural": {
+        "found": 103,
+        "searched": 5000000
+      },
+      "tilt": 0.06709,
+      "naturalRtp": 87.598,
+      "books": 208308,
+      "layers": [
+        {
+          "ad": "chop",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 200000,
+          "search": 5000000,
+          "keepX": 3000,
+          "keptFromSearch": 8308,
+          "published": 208308,
+          "maxWinRoundsFound": 103,
+          "naturalMeanX": 87.5979,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xCostOneIn": 4614.14,
+        "withLineMultAtLeast250Pct": 99.88,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 100,
+        "oneIn": 1
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.85025,
+        "atLeast100xOneIn": 5.3157,
+        "atLeast1000xOneIn": 77.7343
+      },
+      "risk": {
+        "stdDevBet": 383.785,
+        "stdDevPerCost": 3.838,
+        "pAtLeast5000x": 0.0008865,
+        "pAtLeast10000x": 0.0002167,
+        "etlOver40xCost": 0.0984,
+        "cvar1pctBet": 2657.6,
+        "cvar1pctPerCost": 26.58
+      },
+      "seconds": 21.4,
+      "chopZeroPayPct": 0
+    },
+    "market": {
+      "cost": 100,
+      "label": "Market Day",
+      "rtp": 96.22,
+      "hitRate": 0.9998,
+      "hitOneIn": 1,
+      "winBelowCostPct": 75.8,
+      "maxWin": 25000,
+      "maxWinOneIn": 1381230,
+      "maxWinNatural": {
+        "found": 4,
+        "searched": 6000000
+      },
+      "tilt": 0.01646,
+      "naturalRtp": 95.013,
+      "books": 38560,
+      "layers": [
+        {
+          "ad": "market",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 25000,
+          "search": 6000000,
+          "keepX": 1500,
+          "keptFromSearch": 13560,
+          "published": 38560,
+          "maxWinRoundsFound": 4,
+          "naturalMeanX": 95.0126,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "market": {
+          "name": "Market Day",
+          "oneIn": 1,
+          "meanWinX": 95.8775,
+          "meanSpins": 17.921,
+          "retriggerPct": 11.1,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 15.586,
+            "meanLevelUps": 2.433,
+            "endLevelPct": {
+              "Scraps": 2.015,
+              "Light": 15.309,
+              "Heavy": 36.037,
+              "Monster": 32.851,
+              "Banquet": 11.537,
+              "Feast": 2.252
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 97.985,
+              "Heavy": 82.676,
+              "Monster": 46.639,
+              "Banquet": 13.788,
+              "Feast": 2.252
+            },
+            "winShareByLevelPct": {
+              "Scraps": 3.07,
+              "Light": 10.1,
+              "Heavy": 19.49,
+              "Monster": 28.49,
+              "Banquet": 26.91,
+              "Feast": 11.94
+            }
+          },
+          "pAtLeast5000xPct": 0.0065,
+          "maxWinPct": 0.0001
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 105215,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 17.794,
+        "oneIn": 5.61997
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.30646,
+        "atLeast100xOneIn": 4.13569,
+        "atLeast1000xOneIn": 142.091
+      },
+      "risk": {
+        "stdDevBet": 187.924,
+        "stdDevPerCost": 1.879,
+        "pAtLeast5000x": 0.00006508,
+        "pAtLeast10000x": 0.000009504,
+        "etlOver40xCost": 0.0077,
+        "cvar1pctBet": 1365.4,
+        "cvar1pctPerCost": 13.65
+      },
+      "seconds": 241.5
+    },
+    "dozen": {
+      "cost": 300,
+      "label": "Butcher's Dozen",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 78.96,
+      "maxWin": 25000,
+      "maxWinOneIn": 6761,
+      "maxWinNatural": {
+        "found": 139,
+        "searched": 1000000
+      },
+      "tilt": 0.01565,
+      "naturalRtp": 94.625,
+      "books": 35814,
+      "layers": [
+        {
+          "ad": "dozen",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 30000,
+          "search": 1000000,
+          "keepX": 4000,
+          "keptFromSearch": 5814,
+          "published": 35814,
+          "maxWinRoundsFound": 139,
+          "naturalMeanX": 283.8754,
+          "tableShare": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "dozen": {
+          "name": "Butcher's Dozen",
+          "oneIn": 1,
+          "meanWinX": 288.3377,
+          "meanSpins": 15.688,
+          "retriggerPct": 9.92,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 2.209,
+          "weighIn": {
+            "meanPrimeCuts": 7.66,
+            "meanLevelUps": 0.713,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 35.947,
+              "Monster": 56.97,
+              "Banquet": 6.912,
+              "Feast": 0.171
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 64.053,
+              "Banquet": 7.083,
+              "Feast": 0.171
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 24.12,
+              "Monster": 54.11,
+              "Banquet": 20.33,
+              "Feast": 1.44
+            }
+          },
+          "pAtLeast5000xPct": 0.4182,
+          "maxWinPct": 0.0148
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 18.493,
+        "oneIn": 5.40745
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.07376,
+        "atLeast100xOneIn": 2.00212,
+        "atLeast1000xOneIn": 18.3088
+      },
+      "risk": {
+        "stdDevBet": 792.603,
+        "stdDevPerCost": 2.642,
+        "pAtLeast5000x": 0.004182,
+        "pAtLeast10000x": 0.001062,
+        "etlOver40xCost": 0.0433,
+        "cvar1pctBet": 5984.3,
+        "cvar1pctPerCost": 19.95
+      },
+      "seconds": 47.4
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Cut",
+      "rtp": 96.22,
+      "hitRate": 0.8127,
+      "hitOneIn": 1.23,
+      "winBelowCostPct": 63.65,
+      "maxWin": 25000,
+      "maxWinOneIn": 3588,
+      "maxWinNatural": {
+        "found": 533,
+        "searched": 1420000
+      },
+      "tilt": 0.06349,
+      "naturalRtp": 91.707,
+      "books": 70071,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.25,
+          "oneIn": 4,
+          "sims": 20000,
+          "search": 20000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 20000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.3166,
+          "tableShare": 0.25,
+          "meanWinX": 0.3175
+        },
+        {
+          "ad": "market",
+          "firstId": 10000001,
+          "probability": 0.33,
+          "oneIn": 3.0303,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 1000,
+          "keptFromSearch": 3973,
+          "published": 18973,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 95.1547,
+          "tableShare": 0.33,
+          "meanWinX": 98.0592
+        },
+        {
+          "ad": "dozen",
+          "firstId": 20000001,
+          "probability": 0.34,
+          "oneIn": 2.94118,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 3495,
+          "published": 18495,
+          "maxWinRoundsFound": 102,
+          "naturalMeanX": 285.2409,
+          "tableShare": 0.34,
+          "meanWinX": 305.9245
+        },
+        {
+          "ad": "banquet",
+          "firstId": 30000001,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "sims": 10000,
+          "search": 200000,
+          "keepX": 9000,
+          "keptFromSearch": 2603,
+          "published": 12603,
+          "maxWinRoundsFound": 431,
+          "naturalMeanX": 1833.2529,
+          "tableShare": 0.08,
+          "meanWinX": 1902.5845
+        }
+      ],
+      "bonuses": {
+        "market": {
+          "name": "Market Day",
+          "oneIn": 3.0303,
+          "meanWinX": 97.7544,
+          "meanSpins": 17.971,
+          "retriggerPct": 11.44,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 15.651,
+            "meanLevelUps": 2.446,
+            "endLevelPct": {
+              "Scraps": 1.824,
+              "Light": 15.135,
+              "Heavy": 36.382,
+              "Monster": 32.283,
+              "Banquet": 12.046,
+              "Feast": 2.33
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 98.176,
+              "Heavy": 83.041,
+              "Monster": 46.659,
+              "Banquet": 14.375,
+              "Feast": 2.33
+            },
+            "winShareByLevelPct": {
+              "Scraps": 2.89,
+              "Light": 10.07,
+              "Heavy": 19.52,
+              "Monster": 27.9,
+              "Banquet": 27.51,
+              "Feast": 12.12
+            }
+          },
+          "pAtLeast5000xPct": 0.0068,
+          "maxWinPct": 0
+        },
+        "dozen": {
+          "name": "Butcher's Dozen",
+          "oneIn": 2.94118,
+          "meanWinX": 305.6634,
+          "meanSpins": 15.74,
+          "retriggerPct": 10.35,
+          "floorSpinsPct": 0,
+          "meanStickyCleavers": 2.234,
+          "weighIn": {
+            "meanPrimeCuts": 7.717,
+            "meanLevelUps": 0.722,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 35.345,
+              "Monster": 57.308,
+              "Banquet": 7.155,
+              "Feast": 0.192
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 64.655,
+              "Banquet": 7.346,
+              "Feast": 0.192
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 23.34,
+              "Monster": 53.28,
+              "Banquet": 21.65,
+              "Feast": 1.73
+            }
+          },
+          "pAtLeast5000xPct": 0.4795,
+          "maxWinPct": 0.0219
+        },
+        "banquet": {
+          "name": "Ogre's Banquet",
+          "oneIn": 12.5,
+          "meanWinX": 1902.3343,
+          "meanSpins": 17.672,
+          "retriggerPct": 11.52,
+          "floorSpinsPct": 0.902,
+          "meanStickyCleavers": 0,
+          "weighIn": {
+            "meanPrimeCuts": 10.229,
+            "meanLevelUps": 0.678,
+            "endLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 32.19,
+              "Feast": 67.81
+            },
+            "reachLevelPct": {
+              "Scraps": 100,
+              "Light": 100,
+              "Heavy": 100,
+              "Monster": 100,
+              "Banquet": 100,
+              "Feast": 67.81
+            },
+            "winShareByLevelPct": {
+              "Scraps": 0,
+              "Light": 0,
+              "Heavy": 0,
+              "Monster": 0,
+              "Banquet": 47.46,
+              "Feast": 52.54
+            }
+          },
+          "pAtLeast5000xPct": 4.8473,
+          "maxWinPct": 0.2555
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "line multiplier = cleavers on the line x the scale level of that spin"
+      },
+      "signatureEvent": {
+        "name": "the ogre chops at least one cleaver into the opening spin",
+        "pct": 17.931,
+        "oneIn": 5.57702
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.53952,
+        "atLeast100xOneIn": 2.99321,
+        "atLeast1000xOneIn": 13.2682
+      },
+      "risk": {
+        "stdDevBet": 956.264,
+        "stdDevPerCost": 3.188,
+        "pAtLeast5000x": 0.005531,
+        "pAtLeast10000x": 0.001515,
+        "etlOver40xCost": 0.0678,
+        "cvar1pctBet": 7067.2,
+        "cvar1pctPerCost": 23.56
+      },
+      "seconds": 72.3,
+      "mysteryShares": {
+        "none": 0.25,
+        "market": 0.33,
+        "dozen": 0.34,
+        "banquet": 0.08
+      },
+      "mysteryFirstTwo": {
+        "books": 70071,
+        "withTwoOnReels12": 70071,
+        "bonusCountByResult": {
+          "none": {
+            "2": 20000
+          },
+          "market": {
+            "3": 18973
+          },
+          "dozen": {
+            "4": 18495
+          },
+          "banquet": {
+            "5": 12603
+          }
+        }
+      },
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.318,
+            "belowPricePct": 100
+          },
+          "market": {
+            "minX": 0,
+            "p10X": 10.7,
+            "medianX": 44.75,
+            "meanX": 98.059,
+            "belowPricePct": 93.5591
+          },
+          "dozen": {
+            "minX": 1.05,
+            "p10X": 24.45,
+            "medianX": 103.2,
+            "meanX": 305.925,
+            "belowPricePct": 77.9567
+          },
+          "banquet": {
+            "minX": 300,
+            "p10X": 568,
+            "medianX": 1330,
+            "meanX": 1902.585,
+            "belowPricePct": 0
+          }
+        }
+      }
+    }
+  },
+  "mergedFrom": {
+    "builtAt": "2026-12-04T09:09:07.978Z",
+    "rebuilt": [
+      "base",
+      "fresh",
+      "market",
+      "mystery"
+    ]
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "mysterySharesExact": true,
+    "chopAlwaysPays": true,
+    "signatureEventBase": true,
+    "mysteryFirstTwoReels": true,
+    "mysteryTopFloor": true
+  }
+}
