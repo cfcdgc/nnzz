@@ -1,10 +1,14 @@
-# Alligator Distillery v1.0.0 (BG45, BunsGame oyun 15): yükleme notu
+# Alligator Distillery v1.0.1 (BG45, BunsGame oyun 15): yükleme notu
 
-**4 Ara onaya gönderildi** (`bunsgame/alligator-distillery`, Math v1 + Front v1: düzeltilmiş yerleşim + yeni karşılama kartı; Only on Stake,
-%7,5 Guaranteed; Studio 311,7 MB matematiği kabul etti; kapak gradyanı #3a9a52, başlık ALLIGATOR/DISTILLERY genişlik 2). Sonuç bekleniyor.
+**Front v2 (v1.0.1, 4 Ara):** sahip timsahta kopuk el gördü (önkollar kollukların arkasındaydı, yalnız eller görünüyordu). Önkollar
+kollukların önüne alındı; camın içine üçüncü ateş ışığı (durağan blok %12 sınırındaydı → %6,1). Yalnız ön yüz değişti: `game/assets/maskot.json`,
+`game/sahne-oyun.js`, `game/oyun.js` (sürüm 1.0.1); araçlarda `tools/anim-gen.js`, `tools/ayar.json`. **Matematik v1 aynı, yeniden yüklenmez.**
+Studio'ya yalnız `AlligatorDistillery-v1.0.1-frontend.zip` (Front v2); `release/v1.0.0/frontend`'e göre değişen 3 dosya: `assets/maskot.json`, `oyun.js`, `sahne-oyun.js`.
+Önce: **4 Ara onaya gönderildi** (`bunsgame/alligator-distillery`, Math v1 + Front v1; Only on Stake, %7,5 Guaranteed; Studio 311,7 MB
+matematiği kabul etti; kapak gradyanı #3a9a52, başlık ALLIGATOR/DISTILLERY genişlik 2).
 
-Paket: `release/v1.0.0/` (`frontend/`, `math/`, `store-art/` ve üçünün zipi; ayrıntı `manifest.json`). Studio'ya yükleme ve incelemeye
-gönderme şefin işiydi (4 Ara yapıldı). Bu ajan yüklemedi, göndermedi.
+Paket: `release/v1.0.1/` (`frontend/`, `math/`, `store-art/` ve üçünün zipi; ayrıntı `manifest.json`). Studio'ya yükleme ve incelemeye
+gönderme şefin işi. Bu ajan yüklemedi, göndermedi.
 
 ## Ne yüklenecek
 - **Matematik** (`math/`): `index.json` + 6 mod için `lookUpTable_<mod>_0.csv` ve `books_<mod>.jsonl.zst`. RTP her modda %96,69,
@@ -39,7 +43,7 @@ ui-core 0.4.0 + buns görünümü 3.3.0; `game/ui`, `game/sahne`, `game/ses`, `g
   ($0.055, büyük kazanç kartı $2.655). Social tarama temiz (816 metin), XGC/XSC'de "$" yok. Kurallar ödeme tablosu 70 hücre.
 - `tools/ui-olcum.js`: buns, 10 boyut, 820 kontrol, 0 hata. Kit kabuk-test (oyunun kopyasıyla): popout 112/112 (400×225, 640×360 dahil).
 - `tools/kanit.js`: 6/6 (klip denetimi ihlal yok; şeritler; maskot; geçiş; boşta hareket; renk ölçümü).
-  Boşta 4 sn'de hiç kıpırdamayan blok %5,9; bar dışı en kötü 1 sn %11,8 (sınır %12).
+  Boşta bar dışı en kötü 1 sn durağan blok %6,1 (sınır %12). Timsahın 11 klibi dikeyde tam boy: `qa/maskot/uc-pozlar-720x1280.jpg`.
 - Yerleşim (şef 4 Ara düzeltmesi): pencere ekran boyuna göre ölçeklenir. 1280×720'de taban 7×6 hücre **84 px** (önce 57), 7×7 ~73,
   7×8 **64 px**; Pressure Boil'da kapak kalkarken pencere 0,5 sn'de yumuşakça uzaklaşır. Fıçı çerçevesi var olan sanattan dilimlenerek
   her boya kurulur. Telefon 390×844 hücre 44 px (önce 33), popout 400×225 25 px (önce 16). checks: taban ≥ 84 px, One Jug 7×8 ≥ 60 px.

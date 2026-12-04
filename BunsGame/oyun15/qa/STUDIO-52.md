@@ -3,7 +3,7 @@
 **Oyun:** Alligator Distillery (BunsGame, BG45), `BunsGame/oyun15`, ön yüz 1.0.0, ui-core 0.4.0 + buns 3.3.0.
 **Liste kaynağı:** `studio-kit/arastirma/ONAY-SONUCLARI-2026-12-03.md` (Rat Knotwork'ten okunan liste). Belge 52 maddenin 42 satırını
 veriyor (alt maddeler ayrılınca); adı olmayan maddeler için AI review istemindeki eşleri sonda.
-**Yöntem:** kod + tam davranış koşusu `qa/checks/checks.json` (gerçek sahne, sahte RGS; tam koşu 2026-12-04 18:02 UTC, **205 kontrol, 0 hata**), kitin
+**Yöntem:** kod + tam davranış koşusu `qa/checks/checks.json` (gerçek sahne, sahte RGS; tam koşu 2026-12-04 18:46 UTC, **205 kontrol, 0 hata**), kitin
 kabuk-test'i (`studio-kit/kits/ui-core/qa/kabuk/ozet-buns.txt`, 479/479; `game/ui` ve `game/rgs` dosyaları kit ve oyun14 ile SHA-256'da
 bayt bayt aynı), `qa/ui-olcum/buns/`, `qa/ses/`. oyun15'in `checks.js`'inde `inceleme` ve `popout` grupları yok. Ayrıntı `qa/AI-REVIEW.md`.
 **Durum:** *hazır* = kod ve koşu kanıtlıyor · *kişi* = Studio'da ya da gözle/telefonla bakılmalı · *risk* = bilinen sorun.
@@ -16,7 +16,7 @@ bayt bayt aynı), `qa/ui-olcum/buns/`, `qa/ses/`. oyun15'in `checks.js`'inde `in
 |---|---|---|---|---|
 | 1 | PreChecks | RGS ile kimlik doğrulama | hazır | grup `acilis` "balance and bet come from the RGS" (tam koşu 205/0) |
 | 2 | PreChecks | Geçersiz `rgs_url`'de doğru hata | hazır | kit `launch.js` (oyun14'te [274] koşuldu); kabuk-test `acilis` "invalid launch: fatal card", `hata` "authenticate fails" |
-| 3 | PreChecks | Bet düğmesi play isteği gönderir | hazır | grup `tur` (tam koşu 205/0); 15 olay türünün işleyicisi `sahne-oyun.js:637` |
+| 3 | PreChecks | Bet düğmesi play isteği gönderir | hazır | grup `tur` (tam koşu 205/0); 15 olay türünün işleyicisi `sahne-oyun.js:641` |
 | 4 | PreChecks | Stake Engine Loader içermez | hazır | `game/`'de loader / "powered by stake" yok; açılış kitin giriş ekranı |
 | 5 | Uyum | Benzersiz ad, yasak terim yok | hazır | "Alligator Distillery" |
 | 6 | Uyum | Uygunsuz içerik yok | kişi | moonshine (alkol) teması, timsahın sırtında çifte tüfek; resimlere kişi bakmalı |

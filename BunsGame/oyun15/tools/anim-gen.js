@@ -318,7 +318,11 @@ function mParts() {
   // secondary motion (never keyed): hat, tail
   Object.assign(by('hat'), { spring: { stiffness: 140, damping: 8, gain: 0.8, rotGain: 1, max: 10 }, dir: -90, len: 200, arc: [-12, 12] });
   Object.assign(by('tail'), { spring: { stiffness: 60, damping: 5.5, gain: 0.9, rotGain: 0.9, max: 9 }, dir: 20, len: 330, arc: [-14, 14] });
-  // safe arcs: the arms stay under the sleeves, nothing swings over the face
+  // the forearms are drawn bent UP from the elbow (hand at shoulder height): they must lie IN FRONT of the sleeves, the elbow end
+  // on the cuff, so the whole forearm shows from cuff to hand (behind the sleeve only the hand showed, floating; owner 4 Dec)
+  for (const n of ['clawL', 'clawR']) by(n).z = 4.5;
+  for (const n of ['clawTip', 'jarSlot']) if (by(n)) by(n).z = 4.6;
+  // safe arcs: the arms turn at the shoulder and the elbow only, nothing swings over the face
   const arcs = { head: [-12, 12], jaw: [-16, 2], sleeveL: [-16, 24], clawL: [-26, 12], sleeveR: [-36, 12], clawR: [-28, 16], legL: [-6, 6], legR: [-6, 6] };
   for (const n in arcs) if (by(n)) by(n).arc = arcs[n];
   return P;

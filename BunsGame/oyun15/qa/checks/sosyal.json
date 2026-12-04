@@ -1,9 +1,9 @@
 {
- "tarih": "2026-12-04T17:56:49.887Z",
+ "tarih": "2026-12-04T18:40:42.707Z",
  "kit": "0.4.0",
  "say": {
   "oyun": 64,
-  "ekran": 752,
+  "ekran": 750,
   "kit": {
    "dom": 15,
    "ekran": 524,
@@ -18,10 +18,10 @@
   "confirm": 304,
   "rules": 266,
   "kart": 36,
-  "round": 62,
+  "round": 60,
   "replay": 18
  },
  "bulunan": [],
  "dolar": [],
- "metinler": 816
+ "metinler": 814
 }

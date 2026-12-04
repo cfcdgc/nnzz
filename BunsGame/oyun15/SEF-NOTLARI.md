@@ -127,3 +127,15 @@ Derleme kayıtları: `math/build-ilk.log` (ilk tam derleme: paket 320,3 MB, tek 
 - checks'e iki madde: 1280×720 taban hücre ≥ 84 px, One Jug 7×8 hücre ≥ 60 px.
 - karar: ajan — Çerçeve inceldiği için ateş ışığı sağ sütun ve alt bantta durağan kalıyordu (bar dışı en kötü 1 sn %12,4); çerçeve ışığına
   sağ sütun ve alt bant için iki gezen parıltı eklendi: %11,8 (sınır %12).
+
+## Sahip 4 Ara: kopuk el (Front v2 = release v1.0.1)
+- Görülen: izleyicinin solundaki el burnun yanında havada, kavanozlu el omzun arkasında, ikisinde de önkol yok. Neden: önkol
+  parçaları (`clawL`, `clawR`) dirsekten YUKARI bükülü çizilmiş (el omuz hizasında), ama kollukların ARKASINDA (z 3,5 < 4) duruyordu;
+  önkol kolluğun arkasına gizleniyor, yalnız el dışarıda kalıyordu. Bu dinlenme pozunda bile vardı; eklem aracı bağlantı noktasını
+  denetlediği için görmedi (uç nokta kolluk ağzında, doğru yerde).
+- karar: ajan — Önkollar kollukların ÖNÜNE alındı (z 4,5; `tools/anim-gen.js` `mParts`): dirsek ucu kolluk ağzında, önkol oradan
+  ele kadar görünür. Hareketler aynı kaldı (omuzdan ve dirsekten döner). 11 klibin hepsi dikey 720×1280'de 6 anda tam boy çekilip
+  gözle bakıldı, bonus girişindeki aynalı timsah da; her elin önkolu görünüyor. Uç pozlar `qa/maskot/uc-pozlar-720x1280.jpg`.
+- karar: ajan — Durağan blok yeniden ölçülünce %12,0–12,4 çıktı (sınırda; en kötü pencerede camın sol yarısı duruyordu). Camın içine
+  birincinin aynası olan üçüncü bir ateş ışığı eklendi (camın bir yarısı hiç ışıksız kalmaz), çerçeve üst bandına ters yönde bir parıltı,
+  çarpan levhasının ışığına dikey salınım: bar dışı en kötü 1 sn **%5,7–6,1** (iki koşu).

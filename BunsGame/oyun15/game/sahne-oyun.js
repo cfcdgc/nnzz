@@ -216,7 +216,7 @@
     const pm = new PX.Graphics().rect(HOLE.x, HOLE.y, HOLE.w, HOLE.h).fill(0xffffff); pen.addChild(pm, komp.parlak); komp.parlak.mask = pm;
     // the fire under the still shows through the amber glass: two warm pools wander behind the symbols (only the glass between them lights)
     { const fm = new PX.Graphics().rect(HOLE.x, HOLE.y, HOLE.w, HOLE.h).fill(0xffffff), fk = new PX.Container(); fk.mask = fm; pen.addChild(fm, fk);
-      komp.ates = [0xffa040, 0xffd070].map((tn, i) => { const g = new PX.Sprite(S.doku.al('glow')); g.anchor.set(0.5); g.blendMode = 'add'; g.tint = tn; g.alpha = 0.5; g.width = g.height = HOLE.w * (0.8 - 0.15 * i); fk.addChild(g); return g; }); }
+      komp.ates = [0xffa040, 0xffd070, 0xffb860].map((tn, i) => { const g = new PX.Sprite(S.doku.al('glow')); g.anchor.set(0.5); g.blendMode = 'add'; g.tint = tn; g.alpha = i === 2 ? 0.42 : 0.5; g.width = g.height = HOLE.w * [0.8, 0.65, 0.6][i]; fk.addChild(g); return g; }); }
     komp.tahtaKap = new PX.Container(); pen.addChild(komp.tahtaKap);
     // the lid: a riveted copper plate whose hinge bar rides on the top of the open rows; masked to the window, so above the
     // window it slides up behind the still's header
@@ -229,7 +229,7 @@
     cerceve = new PX.Container(); cerceve.label = 'cerceve';
     const cs = new PX.Container(); cs.scale.set(BK); cerceve.addChild(cs); cerceve.__s = cs;
     { const ym = new PX.Sprite(); cerceve.__ym = ym; const yk = new PX.Container(); cerceve.addChild(ym, yk); yk.mask = ym;
-      cerceve.__isik = [0xffb466, 0xffe0a8, 0xff9a52, 0xffd08a, 0xffb070, 0xffb070, 0xffc47e].map((tn, i) => { const g = new PX.Sprite(S.doku.al('glow')); g.anchor.set(0.5); g.blendMode = 'add'; g.tint = tn; g.alpha = [0.34, 0.26, 0.3, 0.32, 0.32, 0.32, 0.3][i]; g.width = g.height = 680 * [0.7, 0.55, 0.6, 0.5, 0.45, 0.45, 0.45][i]; yk.addChild(g); return g; }); }
+      cerceve.__isik = [0xffb466, 0xffe0a8, 0xff9a52, 0xffd08a, 0xffb070, 0xffb070, 0xffc47e, 0xffd08a].map((tn, i) => { const g = new PX.Sprite(S.doku.al('glow')); g.anchor.set(0.5); g.blendMode = 'add'; g.tint = tn; g.alpha = [0.34, 0.26, 0.3, 0.32, 0.32, 0.32, 0.3, 0.3][i]; g.width = g.height = 680 * [0.7, 0.55, 0.6, 0.5, 0.45, 0.45, 0.45, 0.45][i]; yk.addChild(g); return g; }); }
     komp.maskotKap = new PX.Container(); komp.addChild(komp.maskotKap);
     komp.buhar = new PX.Container(); komp.addChild(komp.buhar);
     komp.olcerKap = new PX.Container(); komp.addChild(komp.olcerKap);
@@ -448,7 +448,7 @@
     const idle = Math.sin(t * 2 * Math.PI / 1.9) * 0.6 + Math.sin(t * 7.3) * 0.25;      // the needle never quite rests (live pressure)
     o.ibre.rotation = (o.aci + tit + idle) * Math.PI / 180;
     if (o.parilti) { const a = t * 2 * Math.PI / 5.2, r = 78 * (o.k || 0.5); o.parilti.position.set(Math.cos(a) * r, Math.sin(a) * r * 0.8); }
-    if (o.plakaIsik) { const w = o.plakaSpr.texture.width; o.plakaIsik.position.set(w * 0.42 * Math.sin(t * 2 * Math.PI / 3.1), 0); }
+    if (o.plakaIsik) { const w = o.plakaSpr.texture.width; o.plakaIsik.position.set(w * 0.42 * Math.sin(t * 2 * Math.PI / 3.1), o.plakaSpr.texture.height * 0.22 * Math.sin(t * 2 * Math.PI / 1.7)); }
     const sic = Math.min(1, durum.pressure / 12); o.parla.alpha = 0.12 * sic + 0.25 * o.titre + 0.05 * Math.sin(t * 3) * sic;
   }
   function olcerKur0(pressure) { durum.pressure = pressure; olcer.hedef = olcer.aci = ibreAci(pressure); olcer.hiz = 0; olcer.sayi.kur(proofOf(pressure)); plakaSigdir(); }
@@ -571,13 +571,17 @@
     if (arka) arkaYasa(t);
     olcerYasa(dt, t); kralSalla(t);
     if (logo) { const k = 1 + 0.02 * Math.sin(t * 2 * Math.PI / 4.4); logo.spr.scale.set(logo.olcek * k * (logo.pop || 1), logo.olcek / k * (logo.pop || 1)); logo.spr.rotation = 0.012 * Math.sin(t * 2 * Math.PI / 6); }
-    if (komp && komp.ates) { const vy = vrUst(), vh = vrBoy(); komp.ates.forEach((g, i) => g.position.set(HOLE.x + HOLE.w * (0.5 + 0.45 * Math.sin(t * 2 * Math.PI / (5.3 + 1.9 * i) + i * 2.4)), vy + vh * (0.55 + 0.4 * Math.sin(t * 2 * Math.PI / (3.9 + 1.1 * i) + i)))); }
+    if (komp && komp.ates) { const vy = vrUst(), vh = vrBoy(); komp.ates.forEach((g, i) => i === 2
+      // the third fire mirrors the first across the window, so one half of the glass is never left without moving light (still-block rule)
+      ? g.position.set(HOLE.x + HOLE.w * (0.5 - 0.45 * Math.sin(t * 2 * Math.PI / 5.3)), vy + vh * (0.5 + 0.4 * Math.sin(t * 2 * Math.PI / 3.3 + 2.2)))
+      : g.position.set(HOLE.x + HOLE.w * (0.5 + 0.45 * Math.sin(t * 2 * Math.PI / (5.3 + 1.9 * i) + i * 2.4)), vy + vh * (0.55 + 0.4 * Math.sin(t * 2 * Math.PI / (3.9 + 1.1 * i) + i)))); }
     if (kapak && kapak.isik) { const sp = kapak.spr, h = sp.height; kapak.ym.position.copyFrom(sp.position); kapak.ym.scale.copyFrom(sp.scale); kapak.ym.rotation = sp.rotation;
       kapak.isik.forEach((g, i) => g.position.set(HOLE.x + HOLE.w * (0.5 + 0.46 * Math.sin(t * 2 * Math.PI / (4.6 + 1.5 * i) + i * 2.2)), sp.y - h * (0.18 + 0.12 * i + 0.1 * Math.sin(t * 2 * Math.PI / (3.3 + i) + i)))); }
     if (cerceve && cerceve.__isik && lay) { const FW = lay.fr.w, FH = lay.fr.h; cerceve.__isik.forEach((g, i) => {
       if (i === 3) g.position.set(FW * (0.5 + 0.45 * Math.sin(t * 2 * Math.PI / 4.4)), FH * (0.06 + 0.04 * Math.sin(t * 2 * Math.PI / 2.9)));          // the porthole and header band
       else if (i === 4) g.position.set(FW * (0.05 + 0.03 * Math.sin(t * 2 * Math.PI / 3.1)), FH * (0.5 + 0.4 * Math.sin(t * 2 * Math.PI / 4.2 + 1)));  // the left column
       else if (i === 5) g.position.set(FW * (0.95 - 0.03 * Math.sin(t * 2 * Math.PI / 3.3)), FH * (0.5 + 0.4 * Math.sin(t * 2 * Math.PI / 3.8 + 2.4)));  // the right column
+      else if (i === 7) g.position.set(FW * (0.5 - 0.45 * Math.sin(t * 2 * Math.PI / 3.7 + 0.9)), FH * (0.05 + 0.03 * Math.sin(t * 2 * Math.PI / 2.3)));  // the header band, the other way
       else if (i === 6) g.position.set(FW * (0.5 + 0.42 * Math.sin(t * 2 * Math.PI / 3.6 + 0.7)), FH * (0.95 - 0.03 * Math.sin(t * 2 * Math.PI / 2.7)));  // the bottom band
       else g.position.set(FW * (0.5 + 0.4 * Math.sin(t * 2 * Math.PI / (6.8 + 1.7 * i) + i * 2.1)), FH * (0.5 + 0.42 * Math.sin(t * 2 * Math.PI / (4.9 + 1.3 * i) + i * 1.3))); }); }
     if (komp && komp.parlak) { const u = (t % 10) / 10; komp.parlak.position.set(HOLE.x - 120 + (HOLE.w + 240) * u, vrUst() + vrBoy() / 2); }

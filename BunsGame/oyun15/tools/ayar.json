@@ -1,7 +1,7 @@
 {
   "ad": "Alligator Distillery",
   "slug": "alligator-distillery",
-  "surum": "1.0.0",
+  "surum": "1.0.1",
   "marka": "buns",
   "port": 9000,
   "pakete": ["assets/art/semboller", "assets/art/bonus", "assets/art/glif"]

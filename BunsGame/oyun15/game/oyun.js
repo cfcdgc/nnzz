@@ -10,7 +10,7 @@
   'use strict';
   const E = root.AlligatorDistilleryEngine || root.Motor, PK = root.OYUN_PAKET || null, Q = new URLSearchParams(root.location.search);
   const MARKA = 'buns';                  // the brand of game/ui/ (tools/kit-kur.js installs it; tools/checks.js compares the two)
-  const SLUG = 'alligator-distillery', AD = 'Alligator Distillery', SURUM = '1.0.0';
+  const SLUG = 'alligator-distillery', AD = 'Alligator Distillery', SURUM = '1.0.1';
   const R = (PK && PK.report && PK.report.modes) || {};
   const rtp = id => (R[id] ? R[id].rtp.toFixed(2) + '%' : '');
   const maks = E.WINCAP / 100, T = E.T, FS = T.fs;

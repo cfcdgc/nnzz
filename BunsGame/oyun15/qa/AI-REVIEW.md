@@ -4,7 +4,7 @@
 (`game/ui/SURUM.json`). `engine.js` = `game/engine.js` (SHA-256 `94e4c150…`, `math/report.json` `engineSha256` ile aynı).
 **Yöntem:** istemin Part 3 listesi (41 numaralı madde + "Also worth checking" + 20 mod sınırı). Kanıt üç kaynaktan: kod okuması, oyunun
 gerçek sahnesiyle sahte RGS üzerinde tam davranış koşusu `qa/checks/checks.json` (`node tools/checks.js`, gruplar aşağıda "grup X";
-tam koşu 2026-12-04 18:02 UTC: **205 kontrol, 0 hata**) ve kitin kendi testi `studio-kit/kits/ui-core/qa/kabuk/ozet-buns.txt`
+tam koşu 2026-12-04 18:46 UTC: **205 kontrol, 0 hata**) ve kitin kendi testi `studio-kit/kits/ui-core/qa/kabuk/ozet-buns.txt`
 (kabuk-test, buns, 4 Ara 10:51, **479/479**, popout 112/112).
 **Kit kanıtı neden geçerli:** `game/rgs/{client,launch,money}.js` ve `game/ui/{kabuk,arayuz,metin}.js` + `arayuz.css` SHA-256'ları
 oyun14 (Peacock Limelight) kopyalarıyla ve `studio-kit/kits/ui-core` ile **bayt bayt aynı** (kabuk `380020fd…`, arayuz `ccded1dc…`,
@@ -46,7 +46,7 @@ Ek maddeler: 20 mod sınırı PASS (6 mod), yalnız statik dosya PASS, kazançla
 |---|---|---|---|
 | 181 | Authenticates on launch | PASS | kit `rgs/client.js` `/wallet/authenticate`, host yalnız `rgs_url`'den (`launch.js:22` şemasızsa `https://`); grup `acilis` "balance and bet come from the RGS" (tam koşu 205/0) |
 | 274 | Invalid rgs_url | PASS | `launch.js` bayt bayt oyun14'teki (orada `rgs_url=example.com` koşuldu, PASS); kabuk-test `acilis` "invalid launch: fatal card", `hata` "authenticate fails: fatal card instead of the game"; oyunda sabit host yok (`http(s)://` yalnız `launch.js:22,24`) |
-| 183 | Bet sends play | PASS | grup `tur` "losing spin: one play request" (tam koşu 205/0); motorun 15 olay türünün hepsinin işleyicisi `sahne-oyun.js:637` `OLAY` (reveal, tumble, win, boil, heat, jug, mystery, spinEnd, fsTrigger, fsSpin, retrigger, topUp, wincap, fsEnd, finalWin); grup `ses` "every engine event type has a handler" |
+| 183 | Bet sends play | PASS | grup `tur` "losing spin: one play request" (tam koşu 205/0); motorun 15 olay türünün hepsinin işleyicisi `sahne-oyun.js:641` `OLAY` (reveal, tumble, win, boil, heat, jug, mystery, spinEnd, fsTrigger, fsSpin, retrigger, topUp, wincap, fsEnd, finalWin); grup `ses` "every engine event type has a handler" |
 | 275 | No Stake Engine loader | PASS | `game/`'de "powered by stake / engine-loader" yok (yalnız iki kod yorumu: `engine.js:2`, `ui/metin.js:185`); açılış kitin kendi giriş ekranı |
 | 213 | Title | PASS | "Alligator Distillery" (`index.html:6`, `oyun.js:13`): Gates of / Bonanza / Megaways / Rush / Olympus / Kraken / RTP yok |
 | 217 | Offensive content | NEEDS A HUMAN | kaçak içki (moonshine) imbiği teması: "XXX Jug", "Revenue Cap", "Hundred Proof"; timsahın sırtında askılı çifte tüfek (kapak `store/fg-*.png`, TASARIM §6). Kan, cinsellik, çocuk yok; alkol + silah kişide |
