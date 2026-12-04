@@ -1,0 +1,68 @@
+{
+ "oyun": "KrampusHamper",
+ "tarih": "2026-12-04T17:46:48.394Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "krampus",
+   "capa": {
+    "torso": null,
+    "chain": "torso",
+    "upR": "torso",
+    "handR": "torso",
+    "upL": "torso",
+    "furL": "torso",
+    "furR": "torso",
+    "head": "torso",
+    "jaw": "head",
+    "browL": "head",
+    "browR": "head",
+    "handL": "upL",
+    "birch": "handR"
+   },
+   "gomulu": {
+    "birch": 0.041
+   },
+   "cerceve": [
+    584,
+    582
+   ],
+   "olcek": 0.8691,
+   "ms": 11716,
+   "anSayisi": 131,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 1,
+   "bulgular": [
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-arka-planda",
+     "klip": "bonus",
+     "an": 0.167,
+     "eklem": "torso>handR",
+     "parca": "torso",
+     "deger": 0.651,
+     "anSayisi": 2,
+     "klipler": [
+      "bonus"
+     ],
+     "arka": 78,
+     "ust": 0
+    }
+   ]
+  }
+ ]
+}

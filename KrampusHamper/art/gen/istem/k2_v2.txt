@@ -1,0 +1,22 @@
+The attached image is the previous draft of the main screen of the slot game "KRAMPUS HAMPER". Keep its art style, its colours, its logo, Krampus (horns, yellow goat eyes, grin, long red tongue, chain, leather straps over his shoulders), the blood-red wicker hamper with black iron bands and frosted rim, the parchment "x5" tag, the ice cave, and the exact contents and order of all 48 symbols. Repaint it as one new finished 16:9 image with these corrections. No betting bar, no buttons, no HUD, no interface panels.
+
+CORRECTION 1 - A NARROWER HAMPER WITH SQUARE CELLS, ENDING HIGHER. In the draft the hamper is too wide and reaches too low. Make the whole hamper about 20% narrower:
+- The hamper's outer frame now spans only x 25% to 75% of the image width and runs from y 15% (top of the frosted rim) down to y 86% (bottom of the lower iron band). Below y 86% there is only the cave floor.
+- The 8-column by 6-row symbol grid inside uses SQUARE cells, about 72 by 72 pixels each in a 1280 by 720 image. Every symbol fills about 88% of its square cell, so neighbouring symbols almost touch. Same flat, very dark soot-black lining with only faint column seams; no tiles, no boxes behind the symbols.
+- Krampus keeps his place: his head and shoulders rise behind the top rim slightly right of centre, his shoulders and upper arms stay hidden behind the rim. His forearms are covered in shaggy black fur up to the wrist and his hands are dark grey-black with long black claws (not human-looking hands): one hand grips the top-left part of the rim, the other reaches over the top-right corner of the rim and pinches the "2x" coal in the top row between two claws.
+
+CORRECTION 2 - A CALMER BACKGROUND. The heaps of stolen presents at the far left and far right become smaller, lower, softer and more blurred, half buried in snow and mist, so they do not compete with the board. Keep the pale luminous frost-blue ice walls and soft icicles; the background stays clearly brighter and simpler than the hamper.
+
+CORRECTION 3 - THE FLOOR. The bottom 14% of the image is the calm, dark blue-grey frozen cave floor with a little snow, a few scattered glowing coal lumps and the broken candy cane, darker than the background but never black.
+
+Grid, row by row from the top, left to right (unchanged):
+Row 1: A, SOLDIER, 10, K, GIFT, J, COAL "2x", STOCKING
+Row 2: GIFT, Q, BIRCH, J, A, COAL "1x", 10, K
+Row 3: K, STOCKING, GINGER, GINGER, Q, BELL, A, 10
+Row 4: J, 10, GINGER, GINGER, COAL "5x", SOLDIER, Q, GIFT
+Row 5: COAL "1x", BELL, GINGER, K, 10, J, HAMPER, A
+Row 6: Q, A, SOLDIER, 10, BIRCH, K, STOCKING, Q
+
+STYLE REMINDER: chunky, full-volume stylized cartoon painting, fat rounded toy-like forms, saturated colour, soft but crisp shading, thin dark outline, big simple shapes. Not photorealistic.
+
+TEXT RULES: the only words or numbers in the image are the logo "KRAMPUS HAMPER", the word "BONUS", the tag labels "x5" and "x10", the coal values "1x", "2x", "5x", and the symbol glyphs 10, J, Q, K, A. No other letters, numbers, labels, watermarks or UI.

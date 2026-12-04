@@ -1,0 +1,51 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and >4 kHz share > 0.20",
+ "kirmizi": 0,
+ "donguler": {
+  "antic_loop / antic_loop.mp3": {
+   "sn": 4.5,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.0,
+   "ust4k": 0.0,
+   "merkez_hz": 563,
+   "rms_db": -17.9,
+   "kirmizi": false
+  },
+  "count_loop / count_loop.mp3": {
+   "sn": 3.5,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.001,
+   "ust4k": 0.0,
+   "merkez_hz": 243,
+   "rms_db": -16.1,
+   "kirmizi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 34.41,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.012,
+   "ust4k": 0.003,
+   "merkez_hz": 467,
+   "rms_db": -16.4,
+   "kirmizi": false
+  },
+  "music:bonus / music_bonus.mp3": {
+   "sn": 13.83,
+   "duzluk": 0.019,
+   "duzluk_p90": 0.062,
+   "ust4k": 0.005,
+   "merkez_hz": 323,
+   "rms_db": -14.7,
+   "kirmizi": false
+  },
+  "music:hidden / music_hidden.mp3": {
+   "sn": 26.21,
+   "duzluk": 0.012,
+   "duzluk_p90": 0.028,
+   "ust4k": 0.001,
+   "merkez_hz": 283,
+   "rms_db": -15.4,
+   "kirmizi": false
+  }
+ }
+}

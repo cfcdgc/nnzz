@@ -1,0 +1,16 @@
+{
+  "ad": "Krampus Hamper",
+  "slug": "krampus-hamper",
+  "surum": "1.0.0",
+  "marka": "aw",
+  "port": 8900,
+  "pakete": [
+    "assets/art/sym",
+    "assets/art/amblem",
+    "assets/art/fx",
+    "assets/art/logo",
+    "assets/art/giris",
+    "assets/art/bg"
+  ],
+  "magaza": "store"
+}

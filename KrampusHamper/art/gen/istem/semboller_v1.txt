@@ -1,0 +1,28 @@
+A clean game-asset sprite sheet of 16 slot machine symbols for the slot game "Krampus Hamper", on a fully TRANSPARENT background. The attached image is only a style reference cropped from the game board: match its painting style, materials, colours and letter design, but paint every symbol fresh, complete, bigger and cleaner.
+
+LAYOUT: a strict invisible grid of 4 columns x 4 rows of equal square cells. Exactly one symbol per cell, centred, filling about 86% of its cell, with clear empty transparent space between neighbouring symbols so each one can be cut out on its own. No symbol touches or overlaps another. No grid lines, no tiles, no boxes, no backgrounds, no frames behind the symbols, no shadow on the ground, no labels or captions.
+
+STYLE: chunky, full-volume stylized cartoon painting like a top-tier cartoon slot studio: fat rounded toy-like forms, big simple shapes, saturated colour, glossy highlights, soft but crisp shading, cool frosty rim light, a thin dark outline around each symbol. Not photorealistic. Each symbol must read instantly at 60 pixels: one single object, one dominant colour, a silhouette different from every other symbol. No dark object without a bright rim.
+
+ROW 1 (left to right):
+1. "10": fat, chunky, rounded "10" made of glossy hard candy glazed with ice, a cracked frost crust and a little snow on top, icy cyan blue.
+2. "J": same letter style, poison lime green.
+3. "Q": same letter style, royal purple.
+4. "K": same letter style, blood red.
+ROW 2:
+5. "A": same letter style, gold.
+6. SOLDIER: a cracked wooden nutcracker toy soldier, full figure, royal blue coat, gold buttons, tall black hat with a gold badge, big white beard, wide scared eyes, one arm snapped off with a splintered stump.
+7. GIFT: a stolen present, a fat emerald green box with a huge gold ribbon bow, one corner torn open.
+8. STOCKING: a bulging crimson felt Christmas stocking with a fluffy white fur cuff and a little gold bell.
+ROW 3:
+9. BIRCH: a fat bundle of pale cream birch switches with black bark marks, tied in the middle with a violet ribbon bow.
+10. GINGER: a chunky caramel-orange gingerbread man with white icing trim and three red buttons, a big bite missing from his head, scared face.
+11. BELL: a big shiny brass cow bell with a red velvet strap, glowing gold rays behind it, and a red ribbon across the bottom with the word "BONUS" in bold cream letters.
+12. HAMPER: a small fat wicker basket, blood red lacquer, black iron bands with rivets, a little frost on the rim, and a blank curled parchment tag tied to its front with red string (the tag face is empty, no writing).
+ROW 4:
+13. COAL: a round black lump of coal with bright orange-yellow glowing cracks and tiny sparks, a smooth flat front face left plain for a number (no number painted).
+14. HOT COAL: the same coal shape but burning hotter, with bright magenta-purple glowing cracks and purple sparks, front face plain (no number).
+15. WHITE COAL: the same coal shape burning white-hot, icy blue-white glowing cracks and white sparks, front face plain (no number).
+16. TAG: a big curled parchment luggage tag with a red wax seal stamped with a small goat-horn emblem, tied with a twist of red string, its face left blank for a number (no writing).
+
+TEXT RULES: the only text anywhere is 10, J, Q, K, A and "BONUS". No other letters, numbers, watermarks or signatures.
