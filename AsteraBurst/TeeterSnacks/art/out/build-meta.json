@@ -1,0 +1,76 @@
+{
+ "cabinet": {
+  "w": 1014,
+  "h": 1078
+ },
+ "tab_goldrow": {
+  "w": 268,
+  "h": 224,
+  "cardTop": 38
+ },
+ "tab_candy": {
+  "w": 269,
+  "h": 224,
+  "cardTop": 39
+ },
+ "tab_soda": {
+  "w": 264,
+  "h": 224,
+  "cardTop": 38
+ },
+ "tab_chips": {
+  "w": 267,
+  "h": 224,
+  "cardTop": 38
+ },
+ "canopy": {
+  "w": 1536,
+  "h": 417
+ },
+ "girlScale": 0.6,
+ "head": {
+  "w": 327,
+  "h": 355,
+  "neckX": 191.5
+ },
+ "girl_torso": {
+  "w": 429,
+  "h": 599
+ },
+ "girl_armL": {
+  "w": 180,
+  "h": 526
+ },
+ "girl_armR": {
+  "w": 179,
+  "h": 526
+ },
+ "girl_legL": {
+  "w": 229,
+  "h": 610
+ },
+ "girl_legR": {
+  "w": 238,
+  "h": 609
+ },
+ "girl_head_calm": {
+  "w": 327,
+  "h": 355
+ },
+ "girl_head_blink": {
+  "w": 327,
+  "h": 355
+ },
+ "girl_head_wince": {
+  "w": 327,
+  "h": 355
+ },
+ "girl_head_joy": {
+  "w": 327,
+  "h": 355
+ },
+ "girl_head_wow": {
+  "w": 327,
+  "h": 355
+ }
+}

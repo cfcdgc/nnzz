@@ -1,0 +1,385 @@
+{
+ "meta": {
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise.",
+   "ambience": "Steady, even, no music, no voice, no sudden events, loopable."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     80,
+     4200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6200
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     5200
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5600
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.8
+   },
+   "voice": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1,
+   "dark": 6000,
+   "lowcut": 160,
+   "level": 0.7,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "pack": "teeter-snacks",
+  "note": "Teeter Snacks (AsteraBurst): an old snack machine at a rainy night gas station; a girl kicks it. UI sounds come from the AsteraBurst kit (ui_*). Budget <= 4000 credits. No constant hiss (no rain bed, no tube hum). Nobody has listened to these by ear."
+ },
+ "events": {
+  "coin_in": {
+   "role": "reel",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A heavy coin pushed into the slot of an old steel vending machine: a solid clunk and a short rattle rolling down inside. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A coin dropping into a vending machine: a firm knock on the slot and a quick tumbling rattle in a hollow cabinet. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A token falling through a coin mechanism: thick clack, then two small rolling knocks inside a box. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "Coin into an arcade cabinet slot: one round clunk and a short hollow rattle, close. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "key_beep": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A chunky plastic keypad button pressed on an old vending machine: a firm plastic click with a short electronic beep. A low soft rubber button thump with a short warm low beep at 600 Hz. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient.",
+    "Pressing a big rubber key on a machine keypad: soft plastic click plus a quick low electronic chirp. A low soft rubber button thump with a short warm low beep at 600 Hz. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient.",
+    "Old vending machine button: a hard plastic clack and a short buzzy beep. A low soft rubber button thump with a short warm low beep at 600 Hz. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient.",
+    "A keypad key pressed firmly: a thick plastic tick and a brief two-tone electronic blip. A low soft rubber button thump with a short warm low beep at 600 Hz. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient."
+   ]
+  },
+  "motor_spin": {
+   "role": "reel",
+   "s": 0.9,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A small electric motor in a vending machine turning a metal coil: a short whirring grind ending with a clunk. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "Vending machine spiral turning: a geared motor whir rising, a ratchet click, stop. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A coil motor of a snack machine: a buzzy mechanical whirr with plastic rubbing, short. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "teeter_creak": {
+   "role": "reel",
+   "s": 0.8,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A plastic snack bag tipping on the edge of a metal shelf: slow crinkly creak and a wobbling rustle. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A candy box teetering on a wire coil: a squeaky plastic creak rocking back and forth. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A packet leaning over a shelf lip: crinkle, a tiny squeak of plastic on metal, crinkle. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "Snack wrapper wobbling, about to fall: soft crackle and a thin metal coil creak, tense. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "stuck_sigh": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A snack package getting caught on a metal coil and stopping: a dull plastic thunk and a short squeak. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient.",
+    "A candy bar jamming against a vending machine glass: a muted knock and a crinkle, then still. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient.",
+    "A bag of chips hanging stuck: a soft crunchy bump and a tiny spring twang. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient."
+   ]
+  },
+  "lip_clack": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A small cardboard snack box bumping off a plastic shelf edge: a light hollow clack. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker.",
+    "A candy bar hitting a plastic ledge as it falls: one quick tok. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker.",
+    "A packet glancing off a shelf rim: a short plastic knock with a crinkle. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker."
+   ]
+  },
+  "drop_thunk": {
+   "role": "land",
+   "s": 0.6,
+   "n": 5,
+   "p": 1,
+   "t": [
+    "A bag of chips falling into the steel bottom tray of a vending machine: a solid crinkly thunk. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A candy bar dropping into a vending machine bin: a firm thud with a paper rustle. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A small snack box landing in a metal tray: a hollow boxy thump. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A foil snack packet falling into a vending machine: a heavy crinkle-thud. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A soda bottle of plastic dropping into a machine tray: a round plastic bonk and a short roll. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "stamp": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A loud hard wooden block knock with a paper slap, very loud and close, punchy, full-scale, energy in the mid-range 400-3000 Hz.",
+    "A rubber stamp hitting a cardboard box hard: one loud dry knock, mid-range, very loud and close, punchy, full-scale."
+   ]
+  },
+  "kick_hit": {
+   "role": "land",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A sneaker kicking the side of a heavy steel vending machine: a big hollow metal boom with a rattle. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker.",
+    "A foot kicking a metal cabinet hard: a deep clang-thud and things shaking inside. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker.",
+    "Kicking a vending machine: a heavy sheet-metal bang with a short reverberant shudder. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker."
+   ]
+  },
+  "glass_rattle": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "The glass front of a vending machine rattling in its frame after a hit: a short shivering rattle. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low wooden-sounding rattle, not glassy.",
+    "A loose glass pane buzzing in a metal frame: quick rattling chatter. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low wooden-sounding rattle, not glassy.",
+    "A display window of a machine shaking: thin rattle of glass and plastic, short. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low wooden-sounding rattle, not glassy."
+   ]
+  },
+  "box_wobble": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A plastic box rocking on a metal roof: a steady series of five dull wooden knocks, each one equally loud, low-mid, close."
+   ]
+  },
+  "shoe_squeak": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A sneaker squeaking on wet concrete: one short rubber squeak. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A basketball shoe pivoting on a wet floor: quick squeak. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer.",
+    "A rubber sole sliding on a damp tile: a short chirpy squeak. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "ticket_chime": {
+   "role": "multiplier",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A golden ticket popping out of a snack: a bright magical chime chord with a paper flutter. Low warm marimba and soft bell tones, mellow and dark, no sparkle, no glitter, no high bells.",
+    "A lucky prize revealed: sparkling bell chord and a quick paper flap, warm. Low warm marimba and soft bell tones, mellow and dark, no sparkle, no glitter, no high bells."
+   ]
+  },
+  "dump_run": {
+   "role": "reel",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A vending machine spiral motor stuck running: grinding on and on while snacks thump down one after another. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A jammed snack machine coil turning nonstop, packets falling with crinkly thuds in a row. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "box_crash": {
+   "role": "big",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A plastic sign box tumbling off a roof and smashing on concrete, then many plastic pieces skittering and rolling for a second: a dense, noisy, continuous crash, muffled, low-mid."
+   ]
+  },
+  "night_alarm": {
+   "role": "big",
+   "s": 1.6,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "An old vending machine going haywire: a loud electric buzzer alarm and relays clicking on and off. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer."
+   ]
+  },
+  "snack_rain": {
+   "role": "big",
+   "s": 2.2,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A vending machine emptying itself: a constant dense rumbling clatter of boxes sliding and tumbling, one continuous wall of sound at the same loudness for the whole length, muffled and low-mid, no single hit, no bright crinkle."
+   ]
+  },
+  "shake_rumble": {
+   "role": "big",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A steel cabinet full of boxes being shaken hard: a steady continuous loud rattling rumble for the whole length, dense, muffled, low-mid, no single hit."
+   ]
+  },
+  "shake_start": {
+   "role": "multiplier",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "An arcade \"here we go\" stinger: a fat drum hit and a rising horn swell. A punchy mid-range brass and organ stab with a short rising whoosh, energy in 200-2000 Hz, no sub bass, clearly audible on a phone speaker.",
+    "A cartoon machine powering up for a shake: a thumping hit and a brassy rising stab. A punchy mid-range brass and organ stab with a short rising whoosh, energy in 200-2000 Hz, no sub bass, clearly audible on a phone speaker."
+   ]
+  },
+  "tube_tick": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "vol": 0.6,
+   "t": [
+    "A fluorescent tube flickering: a quick electric tick and a short buzz. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low electrical hum-buzz, not a click.",
+    "A failing neon light: two fast crackling ticks. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low electrical hum-buzz, not a click.",
+    "A flicker of an old shop light: a brief zap and click. Dark, muffled and low-mid like through a thick steel cabinet; no high frequencies, no hiss, no sizzle, no metallic shimmer. A low electrical hum-buzz, not a click."
+   ]
+  },
+  "gum_pop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A bubble gum bubble popping: a soft round pop with a sticky snap. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker.",
+    "Chewing gum bubble bursting close to the mouth: a light wet pop. Rounded and sustained with a fat body, evenly loud for its whole length, compressed, no single sharp spike, no click transient. Very loud, close and full-scale, heavy punchy low-mid body, clearly audible on a phone speaker."
+   ]
+  },
+  "car_pass": {
+   "role": "win",
+   "s": 3.5,
+   "n": 3,
+   "p": 3,
+   "body": 0,
+   "t": [
+    "A car driving slowly past on a wet road at night, tires swishing through water, passing from one side to the other, distant and calm.",
+    "A distant car passing on a rainy street: soft engine and wet tire swish fading in and out."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 2,
+   "n": 3,
+   "p": 2,
+   "loop": [
+    0.2,
+    1.8
+   ],
+   "t": [
+    "A steady fast run of coins tumbling into a metal tray, lively and even, warm and loopable."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A cash register drawer closing. A warm low cash register ding with a solid wooden clunk, mellow and dark, loud and close, no sparkle, no high bells.",
+    "A vending machine payout finishing. A warm low cash register ding with a solid wooden clunk, mellow and dark, loud and close, no sparkle, no high bells."
+   ]
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "An arcade machine level-up hit: a bright upward synth blip over a punchy thump.",
+    "A rising arcade arpeggio ending on a warm chord hit, short."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 1.8,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A huge arcade jackpot fanfare: bright brass hit, bells and a cascade of coins, joyful, ending cleanly."
+   ]
+  },
+  "coin_select": {
+   "role": "reel",
+   "p": 2,
+   "alias": {
+    "of": "coin_in",
+    "semis": 3,
+    "vol": 0.5
+   }
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Late night lo-fi hip hop loop for an empty rainy gas station: dusty drums, warm electric piano chords, soft bass, relaxed and slightly mischievous, 84 bpm, no vocals, seamless loop.",
+   "ms": 32000,
+   "bpm": 84,
+   "beats": 4,
+   "maxLoop": 32
+  }
+ }
+}

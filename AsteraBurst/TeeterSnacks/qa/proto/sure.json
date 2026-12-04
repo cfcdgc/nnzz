@@ -1,0 +1,150 @@
+{
+  "olculdu": "2026-12-04T09:23:55.201Z",
+  "not": "seconds from VEND to the round end, from the prototype timeline over natural rounds (stand-in RGS draws layers by their exact probability); windowOk = % rounds whose readable approach (spiral starts -> outcome certain) is >= 0.5 s; near = % rounds with a visible near miss (snack hangs after leaning > 30 deg, or the roof box rocks)",
+  "modlar": {
+    "goldrow1": {
+      "n": 2000,
+      "median": 2.51,
+      "p90": 2.7,
+      "max": 4.2,
+      "windowOk": 100,
+      "near": 96.9
+    },
+    "goldrow1-turbo": {
+      "n": 2000,
+      "median": 1.13,
+      "p90": 1.21,
+      "max": 1.9,
+      "windowOk": 100,
+      "near": 97.3
+    },
+    "goldrow3": {
+      "n": 2000,
+      "median": 3.42,
+      "p90": 3.61,
+      "max": 5.08,
+      "windowOk": 100,
+      "near": 100
+    },
+    "goldrow5": {
+      "n": 2000,
+      "median": 4.32,
+      "p90": 4.51,
+      "max": 5.95,
+      "windowOk": 100,
+      "near": 100
+    },
+    "candy1": {
+      "n": 2000,
+      "median": 2.55,
+      "p90": 3.06,
+      "max": 4.23,
+      "windowOk": 100,
+      "near": 85.8
+    },
+    "candy1-turbo": {
+      "n": 2000,
+      "median": 1.15,
+      "p90": 1.34,
+      "max": 1.9,
+      "windowOk": 100,
+      "near": 86.1
+    },
+    "candy3": {
+      "n": 2000,
+      "median": 3.49,
+      "p90": 4.09,
+      "max": 5.11,
+      "windowOk": 100,
+      "near": 99.9
+    },
+    "candy5": {
+      "n": 2000,
+      "median": 4.4,
+      "p90": 5.06,
+      "max": 7.66,
+      "windowOk": 100,
+      "near": 100
+    },
+    "soda1": {
+      "n": 2000,
+      "median": 2.63,
+      "p90": 3.3,
+      "max": 7.18,
+      "windowOk": 100,
+      "near": 68.3
+    },
+    "soda1-turbo": {
+      "n": 2000,
+      "median": 1.18,
+      "p90": 1.48,
+      "max": 1.9,
+      "windowOk": 100,
+      "near": 69.2
+    },
+    "soda3": {
+      "n": 2000,
+      "median": 3.62,
+      "p90": 4.29,
+      "max": 5.13,
+      "windowOk": 100,
+      "near": 96.8
+    },
+    "soda5": {
+      "n": 2000,
+      "median": 4.52,
+      "p90": 5.18,
+      "max": 6.02,
+      "windowOk": 100,
+      "near": 99.7
+    },
+    "soda5-turbo": {
+      "n": 2000,
+      "median": 2.03,
+      "p90": 2.33,
+      "max": 2.7,
+      "windowOk": 100,
+      "near": 99.9
+    },
+    "chips1": {
+      "n": 2000,
+      "median": 3.01,
+      "p90": 3.88,
+      "max": 4.23,
+      "windowOk": 100,
+      "near": 33.8
+    },
+    "chips1-turbo": {
+      "n": 2000,
+      "median": 1.36,
+      "p90": 1.74,
+      "max": 1.9,
+      "windowOk": 100,
+      "near": 33.7
+    },
+    "chips3": {
+      "n": 2000,
+      "median": 4.03,
+      "p90": 4.76,
+      "max": 5.13,
+      "windowOk": 100,
+      "near": 72.5
+    },
+    "chips5": {
+      "n": 2000,
+      "median": 4.92,
+      "p90": 5.67,
+      "max": 6.03,
+      "windowOk": 100,
+      "near": 87.6
+    },
+    "shake": {
+      "n": 300,
+      "median": 4.69,
+      "p90": 5.02,
+      "max": 5.45,
+      "windowOk": 100,
+      "near": 100
+    }
+  }
+}

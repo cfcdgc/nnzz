@@ -1,0 +1,76 @@
+{
+ "tarih": "2026-12-04T15:56:40.820Z",
+ "marka": "burst-ab",
+ "parcalar": {
+  "denetim": {
+   "gecti": true,
+   "dosya": "qa/kanit/denetim.json",
+   "sonuc": {
+    "kare": 269,
+    "hareketliKare": 80,
+    "enBuyukSicramaOran": 0.048,
+    "ornek": [
+     [
+      590,
+      342.39583333333337,
+      500,
+      531.3333333333333,
+      0,
+      0
+     ],
+     [
+      590.820348509925,
+      325.626315723095,
+      531.5612000192692,
+      564.8723685538101,
+      0,
+      0
+     ],
+     [
+      594.9733252743297,
+      315.84102348642904,
+      549.977684780874,
+      584.4429530271422,
+      0,
+      0
+     ]
+    ],
+    "gecti": true
+   }
+  },
+  "serit": {
+   "gecti": true,
+   "kare": 36,
+   "sayfa": "qa/kanit/serit.jpg"
+  },
+  "gecis": {
+   "gecti": true,
+   "kare": 12,
+   "araMs": 230,
+   "kimlik": 20000001,
+   "sayfa": "qa/kanit/gecis.jpg"
+  },
+  "maskot": {
+   "gecti": true,
+   "kare": [
+    "1-dinlenme",
+    "2-izliyor",
+    "3-yuzunu-burusturuyor",
+    "4-tekme-temas",
+    "5-sevinc",
+    "6-omuz"
+   ],
+   "sayfa": "qa/kanit/maskot.jpg"
+  },
+  "hareket": {
+   "gecti": true,
+   "rapor": "qa/kanit/hareket.txt",
+   "harita": "qa/kanit/hareket/map.png"
+  },
+  "olcum": {
+   "gecti": false,
+   "rapor": "qa/kanit/olcum.md",
+   "not": "statistics against the 3-star range: a measure, not a verdict"
+  }
+ }
+}
