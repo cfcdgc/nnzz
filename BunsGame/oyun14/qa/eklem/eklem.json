@@ -1,0 +1,69 @@
+{
+ "oyun": "oyun14",
+ "tarih": "2026-12-04T14:52:14.641Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "maskot",
+   "capa": {
+    "govde": null,
+    "bas": "govde",
+    "ustR": "govde",
+    "onR": "ustR",
+    "ustL": "govde",
+    "onL": "ustL",
+    "uylF": "govde",
+    "incF": "uylF",
+    "uylN": "govde",
+    "incN": "uylN"
+   },
+   "gomulu": {
+    "bas": 0.093,
+    "ustL": 1.04,
+    "uylF": 0.336,
+    "incF": 0.192,
+    "uylN": 0.478,
+    "incN": 0.203
+   },
+   "cerceve": [
+    578,
+    584
+   ],
+   "olcek": 0.3959,
+   "ms": 6002,
+   "anSayisi": 84,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 1,
+   "bulgular": [
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "spin",
+     "an": 0.167,
+     "eklem": "govde>uylN",
+     "deger": 18,
+     "anSayisi": 6,
+     "klipler": [
+      "spin",
+      "anticipate",
+      "react_small"
+     ]
+    }
+   ]
+  }
+ ]
+}

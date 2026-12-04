@@ -1,0 +1,8 @@
+publish/
+release/
+qa/
+art/gen/raw/
+ses/kaynak/ham/
+ses/kaynak/ret-sentez/
+*.zip
+*.log

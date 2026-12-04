@@ -1,0 +1,226 @@
+{
+ "name": "K",
+ "size": [
+  200,
+  200
+ ],
+ "parts": [
+  {
+   "name": "g",
+   "tex": "K",
+   "size": [
+    173.4,
+    162.5
+   ],
+   "pivot": [
+    0.5,
+    1
+   ],
+   "x": 0,
+   "y": 81.3,
+   "rot": 0,
+   "z": 2
+  },
+  {
+   "name": "isik",
+   "type": "shimmer",
+   "parent": "g",
+   "over": "g",
+   "x": 0,
+   "y": -100,
+   "rot": 20,
+   "size": [
+    52,
+    300
+   ],
+   "z": 8
+  },
+  {
+   "name": "y1",
+   "parent": "g",
+   "x": 62,
+   "y": -140,
+   "size": [
+    30,
+    30
+   ],
+   "z": 9,
+   "aux": true,
+   "hide": true,
+   "blend": "add",
+   "ph": {
+    "shape": "star",
+    "color": "#fff4c4",
+    "points": 4,
+    "inner": 0.32
+   }
+  },
+  {
+   "name": "y2",
+   "parent": "g",
+   "x": -50,
+   "y": -170,
+   "size": [
+    22,
+    22
+   ],
+   "z": 9,
+   "aux": true,
+   "hide": true,
+   "blend": "add",
+   "ph": {
+    "shape": "star",
+    "color": "#ffffff",
+    "points": 4,
+    "inner": 0.32
+   }
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.44,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.4,
+      "amount": 0.13,
+      "rebound": 0.6
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 3.4,
+   "loop": true,
+   "build": [
+    [
+     "shimmerSweep",
+     {
+      "part": "isik",
+      "at": 1.8,
+      "dur": 0.5,
+      "peak": 0.5
+     }
+    ]
+   ],
+   "tracks": {
+    "g": {
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.7,
+       1.012
+      ],
+      [
+       3.4,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "win": {
+   "dur": 1.15,
+   "tracks": {
+    "g": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       0.93,
+       "sine"
+      ],
+      [
+       0.34,
+       1.07,
+       "out"
+      ],
+      [
+       0.5,
+       1,
+       "sine"
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       0.2,
+       1.04,
+       "sine"
+      ],
+      [
+       0.34,
+       0.97,
+       "out"
+      ],
+      [
+       0.5,
+       1,
+       "sine"
+      ]
+     ],
+     "y": [
+      [
+       0,
+       0
+      ],
+      [
+       0.2,
+       3,
+       "sine"
+      ],
+      [
+       0.36,
+       -17,
+       "out"
+      ],
+      [
+       0.6,
+       0,
+       "quadIn"
+      ]
+     ]
+    }
+   },
+   "build": [
+    [
+     "jiggle",
+     {
+      "at": 0.28,
+      "dur": 0.78,
+      "amount": 0.12,
+      "waves": 4
+     }
+    ],
+    [
+     "tintFlash",
+     {
+      "at": 0.3,
+      "dur": 0.4,
+      "color": "#fff0b0"
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "y1",
+      "at": 0.32,
+      "dur": 0.42,
+      "scale": 1.5,
+      "spin": 90
+     }
+    ]
+   ]
+  }
+ }
+}

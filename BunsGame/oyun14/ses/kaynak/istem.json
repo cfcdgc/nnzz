@@ -1,0 +1,714 @@
+{
+ "meta": {
+  "note": "Peacock Limelight (BG43, BunsGame) game sound pack. World: a 1920s art-deco cabaret stage in purple and teal; a peacock showgirl in a sequined corset and cream gloves sits on a swing and fans her tail; her tail feathers fly onto the reels as WILD multipliers, the Limelight lamp above the board grows. Velvet curtains, sequins, champagne coupes, pearls, a vintage ribbon microphone, theatre spotlights, swing jazz. UI sounds are NOT here (brand set ui_* comes from kits/bunsgame-ui/ses). Synthesised raw takes (sentez.py): spin_start, reel_stop, anticipation, anticipation_end, land_letter, land_high, spot_land, count_tick. Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). Event names are the contract with game/sahne-oyun.js (SESLER) and the symbol clips.",
+  "pack": "peacock-limelight",
+  "brand": "buns",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  },
+  "suffix": {
+   "reel": "Real foley recording, close microphone, clear, very short, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Real foley recording, close microphone, clear, very short, dry, no reverb, no echo, no music, no voice, no background noise.",
+   "win": "Real foley recording, close microphone, clear and full, short, dry, no reverb, no voice, no background noise.",
+   "multiplier": "Real foley recording, close microphone, clear and full, starts instantly on the hit, dry, no reverb, no voice, no background noise.",
+   "big": "Punchy cartoon film sound design, clear and full, starts instantly, no voice, no speech, no singing, no crowd.",
+   "voice": "One single cartoon bird character voice, close microphone, clear, dry, no words, no speech, no music, no background noise.",
+   "ambience": "Seamless loop, steady and even, soft and low, no music, no voice, no sudden events, no hiss, no wind."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     150,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   },
+   "land": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     7000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.5
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.6
+   },
+   "voice": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.6
+   },
+   "big": {
+    "maxHigh": 0.5,
+    "maxSub": 0.6
+   }
+  }
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "s": 0.4,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "gap": 0.08
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.35,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4,
+   "n": 2,
+   "p": 2,
+   "loop": true,
+   "cap": 1,
+   "db": -25,
+   "duck": [
+    3,
+    0.7
+   ]
+  },
+  "anticipation_end": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cap": 1
+  },
+  "land_letter": {
+   "role": "land",
+   "s": 0.2,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "db": -19
+  },
+  "land_high": {
+   "role": "land",
+   "s": 0.36,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -18
+  },
+  "spot_land": {
+   "role": "land",
+   "s": 0.45,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.06,
+   "db": -16
+  },
+  "count_tick": {
+   "role": "win",
+   "s": 0.22,
+   "n": 4,
+   "p": 1,
+   "body": 0,
+   "db": -18,
+   "tonal": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   }
+  },
+  "fan_open": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "peaky": true,
+   "character": {
+    "centroid": [
+     100,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.88
+   },
+   "t": [
+    "A large ostrich-feather fan snapped open in one fast sweep: a full soft feathery whoosh ending in a light flutter, close-up.",
+    "A big peacock spreading its tail feathers in one motion: a rustling feathery fwoosh and a soft quiver of quills, close-up.",
+    "A burlesque dancer flicking open two big feather fans: a quick airy rush of feathers and a soft clack of the fan sticks, close-up."
+   ]
+  },
+  "feather_throw": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.06,
+   "t": [
+    "A single long feather flung through the air: a quick soft airy swish, close-up.",
+    "A peacock tail feather thrown like a dart: a short fast feathery whoosh, close-up.",
+    "A long plume whipped through the air: one quick soft swoosh with a light flutter, close-up.",
+    "A feather quill flicked fast past the microphone: a short airy zip, close-up."
+   ]
+  },
+  "feather_stick": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "db": -20,
+   "peaky": true,
+   "character": {
+    "centroid": [
+     100,
+     6500
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.88
+   },
+   "t": [
+    "A feather quill stuck into a velvet cushion: one soft muffled thup with a tiny quiver, close-up.",
+    "A dart with a feather tail hitting a padded velvet board: one soft thock, close-up.",
+    "A long feather landing on a sequined cushion: one soft papery pat and a tiny sequin rattle, close-up.",
+    "A quill pen stabbed into a cork board covered with velvet: one short soft thunk, close-up."
+   ]
+  },
+  "gold_feather": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "character": {
+    "centroid": [
+     150,
+     8500
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.7
+   },
+   "t": [
+    "A golden feather lands and glints: a soft feathery thup followed by a warm sparkling glass chime shimmer, close-up.",
+    "A shining gold plume touches down: a soft whump and a bright crystal wind chime sparkle, warm and full, close-up."
+   ]
+  },
+  "mult_stamp": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.35,
+   "t": [
+    "A loud brass hotel desk bell hit hard once: one bright full ding with a warm ring, close-up.",
+    "A big brass gong tapped firmly once: one loud warm bong with a bright shimmer, close-up.",
+    "A vibraphone and a small cymbal hit together once, loud, bright and full, ringing briefly."
+   ]
+  },
+  "mult_big": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.6,
+   "t": [
+    "A huge brass gong hit softly once with a big felt mallet and a shimmer of small bells: full, warm and bright, close-up.",
+    "A big orchestra cymbal and a timpani hit together once, short, full and bright, with a warm ring."
+   ]
+  },
+  "limelight_up": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "t": [
+    "A big old theatre spotlight switched on: a heavy clunk and an electric hum rising quickly in pitch, warm, close-up.",
+    "A carbon arc stage lamp igniting: a crackling buzz that swells and brightens, then settles, close-up.",
+    "An old theatre lamp warming up fast: a heavy switch clack and a rising bright electric whir, close-up."
+   ]
+  },
+  "spot_on": {
+   "role": "win",
+   "s": 0.6,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3,
+   "peaky": true,
+   "t": [
+    "A big metal theatre spotlight switched on: a loud bright metallic clack followed by a full warm electric hum swelling, close-up.",
+    "A heavy metal light switch thrown with force and a big lamp buzzing to life: loud clank and a full rising hum, close-up.",
+    "A stage spotlight iris opened fast: a loud metallic shing and a warm humming glow, close-up."
+   ]
+  },
+  "bow_sweep": {
+   "role": "big",
+   "s": 1.2,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "duck": [
+    1.2,
+    0.7
+   ],
+   "character": {
+    "maxHigh": 0.5,
+    "maxSub": 0.9
+   },
+   "t": [
+    "A huge feathered tail swept across a wooden stage in one long move: a big rushing whoosh of feathers ending in a soft thump, close-up.",
+    "A long heavy velvet train dragged fast across a stage floor with feathers: a big swooping swish and a soft landing, close-up."
+   ]
+  },
+  "curtain_open": {
+   "role": "big",
+   "s": 1.2,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "t": [
+    "Heavy red velvet theatre curtains pulled open fast on brass rings: a deep fabric swoosh and a rattle of curtain rings, close-up.",
+    "A big stage curtain swept aside: a long heavy cloth whoosh with sliding metal rings, close-up."
+   ]
+  },
+  "curtain_close": {
+   "role": "big",
+   "s": 1.2,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "peaky": true,
+   "t": [
+    "Heavy velvet theatre curtains drawn shut on brass rings: a deep fabric swish and rings sliding to a stop, close-up.",
+    "A big stage curtain dropped down fast: a heavy cloth whump and a soft thud on the floor, close-up."
+   ]
+  },
+  "sym_coupe": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3,
+   "t": [
+    "A champagne cork popped and the wine fizzing into a crystal coupe: a soft pop then a bright bubbly fizz, close-up.",
+    "Two crystal champagne coupes clinked together: one clear ringing clink and a soft fizz, close-up.",
+    "Champagne poured into a tall glass tower: a lively fizzing splash and a glass ting, close-up."
+   ]
+  },
+  "sym_glove": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3,
+   "character": {
+    "centroid": [
+     200,
+     10500
+    ],
+    "maxHigh": 0.62,
+    "maxSub": 0.5
+   }
+  },
+  "sym_necklace": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3,
+   "character": {
+    "centroid": [
+     200,
+     10500
+    ],
+    "maxHigh": 0.62,
+    "maxSub": 0.5
+   },
+   "t": [
+    "A long pearl necklace swung and poured into a crystal dish: a cascading soft rattle of pearls, close-up.",
+    "A string of glass beads and a crystal pendant swinging: a delicate tinkling shimmer, close-up.",
+    "A diamond pendant on a chain dropped into a velvet box: a light jingle and a soft pat, close-up."
+   ]
+  },
+  "sym_mic": {
+   "role": "win",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3
+  },
+  "peacock_call": {
+   "role": "voice",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "group": "voice",
+   "t": [
+    "A cheerful cartoon peacock showgirl gives one short proud call, a musical bird squawk going up, playful and bright.",
+    "A cute cartoon peacock lets out a short happy 'ka-ah' call, bright and showy.",
+    "A flirty cartoon bird diva gives one short sung coo going up and down, playful."
+   ]
+  },
+  "giggle": {
+   "role": "voice",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "group": "voice",
+   "t": [
+    "A cute cartoon bird giggles a short bubbly trill of delight, high and playful.",
+    "A flirty cartoon peacock chuckles a short warm cooing giggle.",
+    "A happy cartoon bird lets out a short trilling chirp of laughter."
+   ]
+  },
+  "kiss": {
+   "role": "voice",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "cool": 1.5,
+   "turbo": false,
+   "group": "voice",
+   "character": {
+    "centroid": [
+     100,
+     5600
+    ],
+    "maxHigh": 0.38,
+    "maxSub": 0.6
+   },
+   "t": [
+    "A cartoon character blows one loud playful air kiss: a single 'mwah' kiss smack, no words.",
+    "One short cartoon kiss smack sound with a tiny cute sparkle, close-up.",
+    "A flirty cartoon blown kiss: one wet smack and a soft breathy puff, close-up."
+   ]
+  },
+  "sigh": {
+   "role": "voice",
+   "s": 0.9,
+   "n": 2,
+   "p": 3,
+   "cool": 3,
+   "turbo": false,
+   "group": "voice",
+   "t": [
+    "A cute cartoon bird gives one short disappointed sigh-coo going down, soft.",
+    "A cartoon peacock diva lets out one short pouty 'hmph' coo, soft and comic."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.08,
+   "t": [
+    "A few crystal champagne glasses clinked together and a soft bright chime: short and pleasant, close-up.",
+    "A few pearls dropped into a wooden bowl with a soft warm vibraphone note, close-up.",
+    "A vibraphone plays two quick bright cheerful notes over a light glass clink."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.1,
+   "body": 0.45,
+   "character": {
+    "centroid": [
+     200,
+     8000
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.5
+   },
+   "t": [
+    "A jazzy vibraphone rising three notes with a soft brushed cymbal swell and a glass clink, warm and cheerful.",
+    "A small brass section plays one short happy cabaret stab with a cymbal tap, bright and warm.",
+    "A tinkling piano glissando up and a champagne cork pop, cheerful and short."
+   ]
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.4,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.2,
+   "body": 0.7,
+   "t": [
+    "A short swing big band brass fanfare hit with a drum fill and a cymbal crash, bright, warm and full.",
+    "A cabaret orchestra plays one short triumphant 'ta-daa' with trumpets, drums and a glittering chime.",
+    "A jazzy brass flourish with a snare roll and a shimmering cymbal, short, full and joyful."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.4,
+   "db": -14,
+   "character": {
+    "centroid": [
+     200,
+     7600
+    ],
+    "maxHigh": 0.5,
+    "maxSub": 0.5
+   },
+   "t": [
+    "An old brass cash register bell ding with a drawer sliding open and a soft coin rattle, warm and full, close-up.",
+    "A big brass stage bell struck once with a shower of coins on a tray, bright and warm, close-up.",
+    "A drum rimshot and a brass cymbal choke, one short cheerful button ending."
+   ]
+  },
+  "retrigger": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.4,
+   "t": [
+    "A spotlight clack and a quick bright harp glissando rising with a soft cymbal swell, exciting and short.",
+    "A theatre bell rings twice with a quick snare roll and a cymbal hit, bright, short."
+   ]
+  },
+  "floor_topup": {
+   "role": "win",
+   "s": 1.2,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.5,
+   "t": [
+    "A heavy brass cash drawer slammed shut and a cascade of coins poured into it, full and warm, close-up.",
+    "A heavy cloth bag of big brass coins thumped down on a wooden counter: one full warm thud and a short low jingle, close-up."
+   ]
+  },
+  "bonus_enter": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.45
+   ],
+   "t": [
+    "A grand cabaret stage reveal: a drum roll building fast into a big swing brass fanfare and a cymbal crash, bright and exciting.",
+    "Theatre curtains swoosh open into a big band 'ta-da' with trumpets, a harp sweep and a cymbal, glamorous and exciting."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A sparkling harp glissando and a soft drum roll rising into a warm brass chord with chimes, glamorous and dreamy.",
+    "A swing band vamp: brushed drums, an upright bass walk and a muted trumpet rising into a bright chord, glamorous."
+   ]
+  },
+  "bonus_exit": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2,
+    0.6
+   ],
+   "body": 0.4,
+   "t": [
+    "A big band plays a short final cadence 'ba-da-bam' with a cymbal crash and a long warm brass chord, applause-free.",
+    "Theatre curtains swish closed over a warm brass chord and a soft cymbal roll ending."
+   ]
+  },
+  "bonus_card": {
+   "role": "big",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.3,
+   "duck": [
+    1,
+    0.7
+   ],
+   "db": -14,
+   "peaky": true,
+   "t": [
+    "A quick snare drum roll and a cymbal hit with a sparkle chime, short and bright.",
+    "A spotlight clack and a bright brass stab with a glittering chime, short."
+   ]
+  },
+  "total_card": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "body": 0.5,
+   "db": -13,
+   "t": [
+    "A swing band final hit: brass chord, drum fill and cymbal crash with a coin shower, bright, full and joyful.",
+    "A big brass 'ta-daa' with timpani and glittering chimes, triumphant and short."
+   ]
+  },
+  "bigwin_1": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    3,
+    0.45
+   ],
+   "t": [
+    "A swing big band bursts into a bright brassy fanfare with a driving drum beat and a shower of coins, exciting, keeps going.",
+    "A glamorous cabaret orchestra plays an upbeat brassy celebration with cymbals, chimes and coins pouring, exciting."
+   ]
+  },
+  "bigwin_2": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    4,
+    0.4
+   ],
+   "body": 1.0,
+   "t": [
+    "A bigger swing band celebration: soaring trumpets, pounding drums, cymbal crashes and a cascade of coins, more and more exciting."
+   ]
+  },
+  "bigwin_3": {
+   "role": "big",
+   "s": 5.0,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5,
+    0.35
+   ],
+   "body": 1.2,
+   "t": [
+    "An epic cabaret showstopper: full orchestra and big band, timpani rolls, soaring brass and huge cymbal crashes with a flood of coins and sparkles, triumphant."
+   ]
+  },
+  "bigwin_max": {
+   "role": "big",
+   "s": 5.5,
+   "n": 1,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    5.5,
+    0.3
+   ],
+   "body": 1.4,
+   "t": [
+    "The grand finale of a glamorous show: a huge triumphant orchestra and big band climax, timpani, gong, soaring brass, cymbals and an avalanche of coins and sparkles, the biggest moment."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Sultry, playful 1920s cabaret swing instrumental for a glamorous peacock burlesque show on an art-deco stage: brushed swing drums, walking upright bass, a sly muted trumpet melody, a smoky clarinet, stride piano and soft vibraphone. Flirty and elegant, relaxed groove. 112 BPM, 4/4, D minor with jazzy chords. Steady energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop, no vocals.",
+   "ms": 30000,
+   "bpm": 112,
+   "beats": 4,
+   "maxLoop": 26
+  },
+  "bonus": {
+   "t": "Up-tempo big band swing showstopper instrumental, the grand finale of a glamorous peacock cabaret revue: driving swing drums with ride cymbal, a fast walking bass, punchy brass section riffs, soaring trumpet lead, stride piano and glittering vibraphone. Exciting, bold and joyful. 144 BPM, 4/4, F major. Full energy from the very first bar, no intro, no build-up, no breakdown, no outro, no fade out; a seamless loop, no vocals.",
+   "ms": 26000,
+   "bpm": 144,
+   "beats": 4,
+   "maxLoop": 23
+  }
+ }
+}
