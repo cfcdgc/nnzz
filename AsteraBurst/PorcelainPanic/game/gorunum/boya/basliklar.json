@@ -1,0 +1,27 @@
+{
+ "big": {
+  "src": "boya/baslik-big.webp",
+  "w": 1594,
+  "h": 416
+ },
+ "mega": {
+  "src": "boya/baslik-mega.webp",
+  "w": 2084,
+  "h": 416
+ },
+ "epic": {
+  "src": "boya/baslik-epic.webp",
+  "w": 1783,
+  "h": 416
+ },
+ "max": {
+  "src": "boya/baslik-max.webp",
+  "w": 1850,
+  "h": 408
+ },
+ "total": {
+  "src": "boya/baslik-total.webp",
+  "w": 2189,
+  "h": 416
+ }
+}

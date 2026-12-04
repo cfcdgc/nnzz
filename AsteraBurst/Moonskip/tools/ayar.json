@@ -1,0 +1,12 @@
+{
+  "ad": "Moonskip",
+  "slug": "moonskip",
+  "surum": "1.0.0",
+  "marka": "burst",
+  "port": 8920,
+  "maskot": false,
+  "magaza": "art/store",
+  "tanimlar": [
+    "game/sahne-oyun.js"
+  ]
+}

@@ -1,0 +1,153 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ses - sesleri dinle</title><style>
+body{font:15px/1.4 system-ui,sans-serif;background:#16121c;color:#eee;margin:0;padding:16px;max-width:960px}h1{font-size:20px;margin:0 0 4px}
+section{border-top:1px solid #3a3046;padding:8px 0}h2{font-size:15px;margin:0 0 4px;color:#f3cf7e}small{color:#9a90a8}
+button{font:inherit;background:#2a2234;color:#eee;border:1px solid #5a4a6a;border-radius:6px;padding:5px 10px;margin:3px 6px 3px 0;cursor:pointer}
+button.on{background:#f3cf7e;color:#16121c}.k{color:#ff8a8a}.s{color:#f0c850}span.i{color:#9a90a8;font-size:12px;margin-right:10px}</style></head><body>
+<h1>ses: her ses, her çekim</h1>
+<p><small>Bir düğmeye basın; aynı düğme durdurur. Kırmızı / sarı satırlar ölçümün bulduğu sorunlar. Aynı olayın çekimleri birbirine benzemeli ama aynı olmamalı. <b>Henüz kimse dinlemedi.</b></small></p>
+<section><h2>pin <small>land</small></h2>
+<button data-f="pin.mp3">&#9654; pin.mp3</button><span class="i">0.30 sn, -18 dB</span>
+<button data-f="pin_2.mp3">&#9654; pin_2.mp3</button><span class="i">0.31 sn, -18 dB</span>
+<button data-f="pin_3.mp3">&#9654; pin_3.mp3</button><span class="i">0.20 sn, -19 dB</span>
+<button data-f="pin_4.mp3">&#9654; pin_4.mp3</button><span class="i">0.33 sn, -16 dB</span>
+<div class="s">çekimler arası seviye farkı 4.0 dB</div>
+</section>
+<section><h2>launch <small>reel</small></h2>
+<button data-f="launch.mp3">&#9654; launch.mp3</button><span class="i">0.56 sn, -16 dB</span>
+<button data-f="launch_2.mp3">&#9654; launch_2.mp3</button><span class="i">0.80 sn, -16 dB</span>
+<button data-f="launch_3.mp3">&#9654; launch_3.mp3</button><span class="i">0.33 sn, -16 dB</span>
+</section>
+<section><h2>lever <small>reel</small></h2>
+<button data-f="lever.mp3">&#9654; lever.mp3</button><span class="i">0.20 sn, -16 dB</span>
+<button data-f="lever_2.mp3">&#9654; lever_2.mp3</button><span class="i">0.56 sn, -18 dB</span>
+<button data-f="lever_3.mp3">&#9654; lever_3.mp3</button><span class="i">0.34 sn, -18 dB</span>
+<button data-f="lever_4.mp3">&#9654; lever_4.mp3</button><span class="i">0.45 sn, -18 dB</span>
+<button data-f="lever_5.mp3">&#9654; lever_5.mp3</button><span class="i">0.55 sn, -19 dB</span>
+<div class="s">çekim süreleri çok farklı: 0.13 - 0.54 sn (aynı olay gibi durmayabilir)</div>
+<div class="s">çekimlerin vuruş sayısı farklı: 1/4/2/3/4 (tek vuruş ile takırtı aynı olay gibi durmaz)</div>
+</section>
+<section><h2>punch <small>land</small></h2>
+<button data-f="punch.mp3">&#9654; punch.mp3</button><span class="i">0.41 sn, -16 dB</span>
+<button data-f="punch_2.mp3">&#9654; punch_2.mp3</button><span class="i">0.39 sn, -16 dB</span>
+<button data-f="punch_3.mp3">&#9654; punch_3.mp3</button><span class="i">0.47 sn, -16 dB</span>
+</section>
+<section><h2>tulip_in <small>land</small></h2>
+<button data-f="tulip_in.mp3">&#9654; tulip_in.mp3</button><span class="i">0.40 sn, -19 dB</span>
+<button data-f="tulip_in_2.mp3">&#9654; tulip_in_2.mp3</button><span class="i">0.39 sn, -19 dB</span>
+<button data-f="tulip_in_3.mp3">&#9654; tulip_in_3.mp3</button><span class="i">0.35 sn, -18 dB</span>
+<button data-f="tulip_in_4.mp3">&#9654; tulip_in_4.mp3</button><span class="i">0.27 sn, -16 dB</span>
+<div class="s">çekimler arası seviye farkı 3.2 dB</div>
+</section>
+<section><h2>pocket_low <small>land</small></h2>
+<button data-f="pocket_low.mp3">&#9654; pocket_low.mp3</button><span class="i">0.34 sn, -16 dB</span>
+<button data-f="pocket_low_2.mp3">&#9654; pocket_low_2.mp3</button><span class="i">0.47 sn, -16 dB</span>
+<button data-f="pocket_low_3.mp3">&#9654; pocket_low_3.mp3</button><span class="i">0.34 sn, -16 dB</span>
+</section>
+<section><h2>pocket_out <small>land</small></h2>
+<button data-f="pocket_out.mp3">&#9654; pocket_out.mp3</button><span class="i">0.46 sn, -18 dB</span>
+<button data-f="pocket_out_2.mp3">&#9654; pocket_out_2.mp3</button><span class="i">0.27 sn, -18 dB</span>
+<button data-f="pocket_out_3.mp3">&#9654; pocket_out_3.mp3</button><span class="i">0.48 sn, -17 dB</span>
+</section>
+<section><h2>pocket_mid <small>win</small></h2>
+<button data-f="pocket_mid.mp3">&#9654; pocket_mid.mp3</button><span class="i">0.70 sn, -14 dB</span>
+<button data-f="pocket_mid_2.mp3">&#9654; pocket_mid_2.mp3</button><span class="i">0.66 sn, -14 dB</span>
+<button data-f="pocket_mid_3.mp3">&#9654; pocket_mid_3.mp3</button><span class="i">0.71 sn, -14 dB</span>
+<button data-f="pocket_mid_4.mp3">&#9654; pocket_mid_4.mp3</button><span class="i">0.42 sn, -14 dB</span>
+<button data-f="pocket_mid_5.mp3">&#9654; pocket_mid_5.mp3</button><span class="i">0.87 sn, -14 dB</span>
+</section>
+<section><h2>pocket_high <small>win</small></h2>
+<button data-f="pocket_high.mp3">&#9654; pocket_high.mp3</button><span class="i">0.49 sn, -14 dB</span>
+<button data-f="pocket_high_2.mp3">&#9654; pocket_high_2.mp3</button><span class="i">0.52 sn, -13 dB</span>
+<button data-f="pocket_high_3.mp3">&#9654; pocket_high_3.mp3</button><span class="i">0.93 sn, -13 dB</span>
+</section>
+<section><h2>reel_spin <small>reel</small></h2>
+<button data-f="reel_spin.mp3">&#9654; reel_spin.mp3</button><span class="i">3.50 sn, -18 dB</span>
+</section>
+<section><h2>reel_stop <small>reel</small></h2>
+<button data-f="reel_stop.mp3">&#9654; reel_stop.mp3</button><span class="i">0.20 sn, -18 dB</span>
+<button data-f="reel_stop_2.mp3">&#9654; reel_stop_2.mp3</button><span class="i">0.42 sn, -17 dB</span>
+<button data-f="reel_stop_3.mp3">&#9654; reel_stop_3.mp3</button><span class="i">0.20 sn, -18 dB</span>
+<span class="s">DC kayması tepe değerin %1.1&#x27;i</span> 
+</section>
+<section><h2>reach <small>win</small></h2>
+<button data-f="reach.mp3">&#9654; reach.mp3</button><span class="i">2.00 sn, -13 dB</span>
+<button data-f="reach_2.mp3">&#9654; reach_2.mp3</button><span class="i">1.75 sn, -13 dB</span>
+<div class="s">2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)</div>
+</section>
+<section><h2>reach_win <small>multiplier</small></h2>
+<button data-f="reach_win.mp3">&#9654; reach_win.mp3</button><span class="i">0.33 sn, -13 dB</span>
+<button data-f="reach_win_2.mp3">&#9654; reach_win_2.mp3</button><span class="i">1.00 sn, -13 dB</span>
+<div class="s">2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)</div>
+<div class="s">çekim süreleri çok farklı: 0.32 - 1.00 sn (aynı olay gibi durmayabilir)</div>
+</section>
+<section><h2>three_same <small>win</small></h2>
+<button data-f="three_same.mp3">&#9654; three_same.mp3</button><span class="i">0.59 sn, -15 dB</span>
+<button data-f="three_same_2.mp3">&#9654; three_same_2.mp3</button><span class="i">1.12 sn, -13 dB</span>
+<button data-f="three_same_3.mp3">&#9654; three_same_3.mp3</button><span class="i">1.48 sn, -13 dB</span>
+</section>
+<section><h2>fever_hit <small>big</small></h2>
+<button data-f="fever_hit.mp3">&#9654; fever_hit.mp3</button><span class="i">1.78 sn, -11 dB</span>
+<button data-f="fever_hit_2.mp3">&#9654; fever_hit_2.mp3</button><span class="i">1.96 sn, -11 dB</span>
+</section>
+<section><h2>kakuhen_hit <small>big</small></h2>
+<button data-f="kakuhen_hit.mp3">&#9654; kakuhen_hit.mp3</button><span class="i">1.40 sn, -13 dB</span>
+<button data-f="kakuhen_hit_2.mp3">&#9654; kakuhen_hit_2.mp3</button><span class="i">3.00 sn, -11 dB</span>
+</section>
+<section><h2>mult_up <small>multiplier</small></h2>
+<button data-f="mult_up.mp3">&#9654; mult_up.mp3</button><span class="i">0.78 sn, -13 dB</span>
+<div class="s">1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)</div>
+</section>
+<section><h2>gold_ball <small>multiplier</small></h2>
+<button data-f="gold_ball.mp3">&#9654; gold_ball.mp3</button><span class="i">0.54 sn, -14 dB</span>
+<div class="s">1 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)</div>
+</section>
+<section><h2>kick <small>big</small></h2>
+<button data-f="kick.mp3">&#9654; kick.mp3</button><span class="i">0.49 sn, -14 dB</span>
+</section>
+<section><h2>jackpot <small>big</small></h2>
+<button data-f="jackpot.mp3">&#9654; jackpot.mp3</button><span class="i">3.28 sn, -11 dB</span>
+</section>
+<section><h2>mask_on <small>land</small></h2>
+<button data-f="mask_on.mp3">&#9654; mask_on.mp3</button><span class="i">0.27 sn, -15 dB</span>
+<button data-f="mask_on_2.mp3">&#9654; mask_on_2.mp3</button><span class="i">0.21 sn, -17 dB</span>
+<span class="s">DC kayması tepe değerin %1.0&#x27;i</span> 
+<button data-f="mask_on_3.mp3">&#9654; mask_on_3.mp3</button><span class="i">0.27 sn, -15 dB</span>
+</section>
+<section><h2>topup <small>big</small></h2>
+<button data-f="topup.mp3">&#9654; topup.mp3</button><span class="i">0.89 sn, -12 dB</span>
+</section>
+<section><h2>bonus_intro <small>big</small></h2>
+<button data-f="bonus_intro.mp3">&#9654; bonus_intro.mp3</button><span class="i">0.89 sn, -11 dB</span>
+</section>
+<section><h2>bonus_outro <small>big</small></h2>
+<button data-f="bonus_outro.mp3">&#9654; bonus_outro.mp3</button><span class="i">1.35 sn, -11 dB</span>
+</section>
+<section><h2>bigwin <small>big</small></h2>
+<button data-f="bigwin.mp3">&#9654; bigwin.mp3</button><span class="i">2.29 sn, -11 dB</span>
+<button data-f="bigwin_2.mp3">&#9654; bigwin_2.mp3</button><span class="i">1.95 sn, -15 dB</span>
+</section>
+<section><h2>tier_up <small>big</small></h2>
+<button data-f="tier_up.mp3">&#9654; tier_up.mp3</button><span class="i">0.36 sn, -13 dB</span>
+</section>
+<section><h2>max_win <small>big</small></h2>
+<button data-f="max_win.mp3">&#9654; max_win.mp3</button><span class="i">2.52 sn, -12 dB</span>
+</section>
+<section><h2>count_loop <small>win</small></h2>
+<button data-f="count_loop.mp3">&#9654; count_loop.mp3</button><span class="i">3.50 sn, -13 dB</span>
+</section>
+<section><h2>count_end <small>win</small></h2>
+<button data-f="count_end.mp3">&#9654; count_end.mp3</button><span class="i">0.54 sn, -15 dB</span>
+<button data-f="count_end_2.mp3">&#9654; count_end_2.mp3</button><span class="i">0.48 sn, -14 dB</span>
+<div class="s">2 çekim var, en az 3 gerekir (sık çalan ses tekrar eder)</div>
+</section>
+<section><h2>music:base <small>music</small></h2>
+<button data-f="music_base.mp3">&#9654; music_base.mp3</button><span class="i">40.50 sn, -18 dB</span>
+</section>
+<section><h2>music:bonus <small>music</small></h2>
+<button data-f="music_bonus.mp3">&#9654; music_bonus.mp3</button><span class="i">32.59 sn, -16 dB</span>
+</section>
+<section><h2>music:gizli <small>music</small></h2>
+<button data-f="music_gizli.mp3">&#9654; music_gizli.mp3</button><span class="i">28.50 sn, -16 dB</span>
+</section>
+<script>let cur=null,btn=null;document.addEventListener("click",ev=>{const b=ev.target.closest("button[data-f]");if(!b)return;if(cur){cur.pause();btn.classList.remove("on");if(btn===b){cur=null;btn=null;return;}}cur=new Audio("../"+b.dataset.f);btn=b;b.classList.add("on");cur.onended=()=>{b.classList.remove("on");cur=null;btn=null;};cur.play();});</script></body></html>

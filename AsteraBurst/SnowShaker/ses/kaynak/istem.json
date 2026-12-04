@@ -1,0 +1,342 @@
+{
+ "meta": {
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise.",
+   "ambience": "Steady, even, no music, no voice, no sudden events, loopable."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     80,
+     4200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6200
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     5200
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5600
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.8
+   },
+   "voice": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.0,
+   "dark": 6000,
+   "lowcut": 160,
+   "level": 0.7,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "pack": "snow-shaker",
+  "note": "Snow Shaker (AsteraBurst): shaking a big snow globe; flakes light the windows of a tiny town. UI sounds come from the AsteraBurst kit (ui_*). Budget 300 credits: no music. Nobody has listened to these by ear.",
+  "note2": "Round 2 (3 Dec 2026): first master rejected many takes (thin, faint, too bright for the brand gate). Generic win sounds reuse raw takes that passed the same gate in Porcelain Panic / Knife Assistant; rare look-alikes are aliases; the rest reworded warmer and louder."
+ },
+ "events": {
+  "shake": {
+   "role": "reel",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy glass globe full of water shaken: a full low watery slosh and a dull wooden knock, loud and close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "window": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A small warm light switching on: a soft round marimba note with a gentle felt mallet, loud and close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A cosy little lamp lighting up: a warm low glockenspiel note softened with felt, round and full. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ],
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12,
+     14
+    ],
+    "max": 19,
+    "reset": 1.5
+   }
+  },
+  "gold_flake": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A golden flake falling: a soft warm rising harp glissando with a round low body. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "gold_land": {
+   "role": "multiplier",
+   "p": 2,
+   "alias": {
+    "of": "gold_flake",
+    "semis": 7
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "chime": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A small clock tower chiming twice: two warm round bronze bell dongs with a full low ring. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "gust": {
+   "role": "win",
+   "s": 0.8,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A cold gust of wind inside a snow globe: a short whoosh of air with swirling snow hiss."
+   ]
+  },
+  "glass_tink": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "window",
+    "semis": 12,
+    "vol": 0.6
+   }
+  },
+  "star_rise": {
+   "role": "big",
+   "s": 1.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A golden star rising: a warm swelling harp and string crescendo with a deep body, building. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "star": {
+   "role": "big",
+   "s": 1.4,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A golden star blazing: a big warm orchestral chord with bells, brass and a deep timpani roll. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "wind_key": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "window",
+    "semis": -5,
+    "vol": 0.8
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "select_shake": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "shake",
+    "semis": 4,
+    "vol": 0.5
+   }
+  },
+  "stamp": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy wooden stamp hitting a table: a deep warm thud with a short wood knock."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "count_up": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A single warm glockenspiel note with a soft sleigh bell, short and bright."
+   ],
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "max": 24,
+    "reset": 1.2
+   },
+   "odunc": "raw takes from ses"
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 2.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A continuous rolling glockenspiel and sleigh bell pattern, steady and even without pauses, warm and loopable."
+   ],
+   "loop": [
+    0.2,
+    1.8
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "One final warm glockenspiel chord with sleigh bells, loud and full."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 0.6,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A rising bright celesta sweep ending on a warm chime, short and exciting."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A short happy jingle of sleigh bells over a warm pluck, small and clean."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A happy rising run of glockenspiel notes with sleigh bells and a low pluck."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "total": {
+   "role": "big",
+   "s": 1.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A warm festive chord of bells, celesta and soft brass, full and joyful, ending cleanly."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 1.6,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A huge triumphant festive fanfare of brass, church bells and timpani, joyful and full, ending cleanly."
+   ]
+  },
+  "blizzard": {
+   "role": "big",
+   "s": 1.2,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A blizzard rising: a big low roaring whoosh of wind with a deep swelling drone, ending cleanly. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "music_box": {
+   "role": "big",
+   "s": 1.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A music box starting to play: a few delicate tinkling notes of a gentle waltz, warm and magical."
+   ]
+  },
+  "amb": {
+   "role": "ambience",
+   "s": 2.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A cosy room on a winter night: a soft crackling fireplace and a faint wind outside, steady and even."
+   ],
+   "loop": [
+    0.2,
+    2.3
+   ]
+  }
+ },
+ "music": {}
+}

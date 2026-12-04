@@ -1,0 +1,173 @@
+{
+ "ground_y": 700,
+ "order": [
+  "bull-leg-far-hind",
+  "bull-leg-far-front",
+  "bull-tail",
+  "bull-leg-near-hind",
+  "bull-leg-near-front",
+  "bull-body",
+  "bull-head-determined"
+ ],
+ "parts": {
+  "bull-head-determined": {
+   "pos": [
+    720,
+    -60
+   ],
+   "pivot": [
+    60,
+    260
+   ],
+   "size": [
+    506,
+    493
+   ]
+  },
+  "bull-head-dazed": {
+   "pos": [
+    720,
+    -55
+   ],
+   "pivot": [
+    60,
+    255
+   ],
+   "size": [
+    489,
+    488
+   ]
+  },
+  "bull-head-joy": {
+   "pos": [
+    720,
+    -84
+   ],
+   "pivot": [
+    60,
+    284
+   ],
+   "size": [
+    480,
+    517
+   ]
+  },
+  "bull-head-furious": {
+   "pos": [
+    720,
+    -91
+   ],
+   "pivot": [
+    60,
+    291
+   ],
+   "size": [
+    647,
+    524
+   ]
+  },
+  "bull-head-steam": {
+   "pos": [
+    720,
+    -60
+   ],
+   "pivot": [
+    60,
+    260
+   ],
+   "size": [
+    561,
+    493
+   ]
+  },
+  "bull-leg-far-hind": {
+   "pos": [
+    143,
+    257
+   ],
+   "cx": 255,
+   "pivot": [
+    112,
+    105
+   ],
+   "size": [
+    225,
+    443
+   ]
+  },
+  "bull-leg-far-front": {
+   "pos": [
+    555,
+    264
+   ],
+   "cx": 640,
+   "pivot": [
+    85,
+    105
+   ],
+   "size": [
+    170,
+    436
+   ]
+  },
+  "bull-tail": {
+   "pos": [
+    -212,
+    90
+   ],
+   "pivot": [
+    349,
+    32
+   ],
+   "size": [
+    369,
+    211
+   ]
+  },
+  "bull-leg-near-hind": {
+   "pos": [
+    67,
+    248
+   ],
+   "cx": 185,
+   "pivot": [
+    118,
+    105
+   ],
+   "size": [
+    236,
+    452
+   ]
+  },
+  "bull-leg-near-front": {
+   "pos": [
+    488,
+    258
+   ],
+   "cx": 575,
+   "pivot": [
+    87,
+    105
+   ],
+   "size": [
+    175,
+    442
+   ]
+  },
+  "bull-body": {
+   "pos": [
+    0,
+    0
+   ],
+   "pivot": [
+    406,
+    300
+   ],
+   "size": [
+    812,
+    486
+   ]
+  }
+ },
+ "note": "pos = top-left in body space (body top-left = 0,0); pivot in part pixels; each head has its own pos (bottom-left anchored)"
+}

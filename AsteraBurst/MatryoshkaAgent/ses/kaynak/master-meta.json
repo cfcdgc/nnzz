@@ -1,0 +1,3099 @@
+{
+ "files": {
+  "deal.mp3": {
+   "event": "deal",
+   "take": 1,
+   "raw": "deal_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.275,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2688,
+   "sha256": "33d7f092badae0bbe968e77fd72a1f784d2b44af8930ba57d45ec667be87cee1",
+   "loud": -15.49,
+   "goal": -15.0,
+   "truePeak": -2.2,
+   "gain": 13.69,
+   "loop": null,
+   "low": 0.0016,
+   "body": 0.0903,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.5 dB"
+   ]
+  },
+  "deal.webm": {
+   "event": "deal",
+   "take": 1,
+   "raw": "deal_2.mp3",
+   "fmt": "webm",
+   "dur": 0.275,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2367,
+   "sha256": "b9dba21deb2bbe353fe5b14befc695ed5cfd5750a8e2681ff54f3edfbe973aa3",
+   "loud": -15.55,
+   "goal": -15.0,
+   "truePeak": -2.09,
+   "gain": 13.69,
+   "loop": null,
+   "low": 0.0016,
+   "body": 0.0934,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.5 dB"
+   ]
+  },
+  "deal_2.mp3": {
+   "event": "deal",
+   "take": 2,
+   "raw": "deal_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.36,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3264,
+   "sha256": "fa6702699b351f5733687baf6c6634e5a4c365bc8d7e80f58f88fc74b564f325",
+   "loud": -15.44,
+   "goal": -15.0,
+   "truePeak": -3.26,
+   "gain": 1.56,
+   "loop": null,
+   "low": 0.0541,
+   "body": 0.1131,
+   "bodyMix": null,
+   "notes": [
+    "50 ms before the hit cut"
+   ]
+  },
+  "deal_2.webm": {
+   "event": "deal",
+   "take": 2,
+   "raw": "deal_3.mp3",
+   "fmt": "webm",
+   "dur": 0.36,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2764,
+   "sha256": "a1c41ff730551dcc64633f22325f35776af53ca4bbbfd3594f2f9b29881c0a93",
+   "loud": -15.21,
+   "goal": -15.0,
+   "truePeak": -2.27,
+   "gain": 1.56,
+   "loop": null,
+   "low": 0.0537,
+   "body": 0.1136,
+   "bodyMix": null,
+   "notes": [
+    "50 ms before the hit cut"
+   ]
+  },
+  "deal_3.mp3": {
+   "event": "deal",
+   "take": 3,
+   "raw": "deal_4.mp3",
+   "fmt": "mp3",
+   "dur": 0.23,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2304,
+   "sha256": "fa816484858a572830dffef48de4cd8fda529d51d922523ae7eb37592d835a82",
+   "loud": -17.84,
+   "goal": -15.0,
+   "truePeak": -2.58,
+   "gain": 4.14,
+   "loop": null,
+   "low": 0.4184,
+   "body": 0.4613,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "2.4 dB under the goal (peak bound)"
+   ]
+  },
+  "deal_3.webm": {
+   "event": "deal",
+   "take": 3,
+   "raw": "deal_4.mp3",
+   "fmt": "webm",
+   "dur": 0.23,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 1846,
+   "sha256": "74a8197a1915dedaf772f1e8f51d14d8fa45027f3342b864783989f33ed57e11",
+   "loud": -17.53,
+   "goal": -15.0,
+   "truePeak": -2.01,
+   "gain": 4.14,
+   "loop": null,
+   "low": 0.4132,
+   "body": 0.4755,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "2.4 dB under the goal (peak bound)"
+   ]
+  },
+  "shell_open.mp3": {
+   "event": "shell_open",
+   "take": 1,
+   "raw": "shell_open_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.275,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2688,
+   "sha256": "f90520b3a5d3995ed562342eb684e33b92357bbb50ec847b6bf44b4c2010d011",
+   "loud": -15.15,
+   "goal": -15.0,
+   "truePeak": -4.05,
+   "gain": -2.68,
+   "loop": null,
+   "low": 0.0034,
+   "body": 0.0041,
+   "bodyMix": null,
+   "notes": []
+  },
+  "shell_open.webm": {
+   "event": "shell_open",
+   "take": 1,
+   "raw": "shell_open_2.mp3",
+   "fmt": "webm",
+   "dur": 0.275,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2410,
+   "sha256": "a527c84e9c4d99a27f298398a2a6e0c53507dead9a9d550cc688e81dee063449",
+   "loud": -15.77,
+   "goal": -15.0,
+   "truePeak": -5.03,
+   "gain": -2.68,
+   "loop": null,
+   "low": 0.0038,
+   "body": 0.0048,
+   "bodyMix": null,
+   "notes": []
+  },
+  "shell_open_2.mp3": {
+   "event": "shell_open",
+   "take": 2,
+   "raw": "shell_open_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.41,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3840,
+   "sha256": "c50b034f09bc799c5275c22d578aab3d1c17430ccc0d226b07257b9e73d46fa1",
+   "loud": -15.94,
+   "goal": -15.0,
+   "truePeak": -2.65,
+   "gain": 2.72,
+   "loop": null,
+   "low": 0.4165,
+   "body": 0.5136,
+   "bodyMix": null,
+   "notes": []
+  },
+  "shell_open_2.webm": {
+   "event": "shell_open",
+   "take": 2,
+   "raw": "shell_open_3.mp3",
+   "fmt": "webm",
+   "dur": 0.41,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 3025,
+   "sha256": "3ea05c2f09a09dd94e48d95ce50f7dbc6f3ae36c2a1c5381e834f6ca5f3a4897",
+   "loud": -15.44,
+   "goal": -15.0,
+   "truePeak": -2.37,
+   "gain": 2.72,
+   "loop": null,
+   "low": 0.4128,
+   "body": 0.5212,
+   "bodyMix": null,
+   "notes": []
+  },
+  "shell_open_3.mp3": {
+   "event": "shell_open",
+   "take": 3,
+   "raw": "shell_open_4.mp3",
+   "fmt": "mp3",
+   "dur": 0.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2112,
+   "sha256": "31c7767281ad568a6aa0797a1a1fb2f5c68e8015479f5461fb60a884b07d85d6",
+   "loud": -19.0,
+   "goal": -15.0,
+   "truePeak": -2.51,
+   "gain": 3.19,
+   "loop": null,
+   "low": 0.0913,
+   "body": 0.2481,
+   "bodyMix": null,
+   "notes": [
+    "88 ms before the hit cut",
+    "limited 6.0 dB",
+    "3.4 dB under the goal (peak bound)"
+   ]
+  },
+  "shell_open_3.webm": {
+   "event": "shell_open",
+   "take": 3,
+   "raw": "shell_open_4.mp3",
+   "fmt": "webm",
+   "dur": 0.2,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 1869,
+   "sha256": "7025fd15b4e1f5ff5b9005e39e49c88641e71b4ac6535693f0c9f61165dabbdf",
+   "loud": -18.93,
+   "goal": -15.0,
+   "truePeak": -2.23,
+   "gain": 3.19,
+   "loop": null,
+   "low": 0.0968,
+   "body": 0.2772,
+   "bodyMix": null,
+   "notes": [
+    "88 ms before the hit cut",
+    "limited 6.0 dB",
+    "3.4 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank.mp3": {
+   "event": "plate_blank",
+   "take": 1,
+   "raw": "plate_blank.mp3",
+   "fmt": "mp3",
+   "dur": 0.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2112,
+   "sha256": "e33fee55df79035bfab5bdb570acf0c761d71309dc426347f4181f971229b822",
+   "loud": -18.43,
+   "goal": -15.0,
+   "truePeak": -2.36,
+   "gain": 4.62,
+   "loop": null,
+   "low": 0.2483,
+   "body": 0.7187,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped",
+    "limited 6.0 dB",
+    "3.0 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank.webm": {
+   "event": "plate_blank",
+   "take": 1,
+   "raw": "plate_blank.mp3",
+   "fmt": "webm",
+   "dur": 0.2,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2164,
+   "sha256": "e8c225fc7ce12124c416bbf9d9155b801f26128e1141b62cc12de7085ec7d60f",
+   "loud": -18.04,
+   "goal": -15.0,
+   "truePeak": -2.33,
+   "gain": 4.62,
+   "loop": null,
+   "low": 0.2589,
+   "body": 0.7058,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped",
+    "limited 6.0 dB",
+    "3.0 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_2.mp3": {
+   "event": "plate_blank",
+   "take": 2,
+   "raw": "plate_blank_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.23,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2304,
+   "sha256": "966917418b729ce73631001d9cc8b5865503416cc9e8476fe34594eb1170c235",
+   "loud": -16.87,
+   "goal": -15.0,
+   "truePeak": -2.22,
+   "gain": 16.11,
+   "loop": null,
+   "low": 0.0132,
+   "body": 0.1538,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped",
+    "limited 6.0 dB",
+    "1.4 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_2.webm": {
+   "event": "plate_blank",
+   "take": 2,
+   "raw": "plate_blank_2.mp3",
+   "fmt": "webm",
+   "dur": 0.23,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 2032,
+   "sha256": "34e28024538f946786221bf375206fdc14e482ad7dbf5cee41be52874dae97ce",
+   "loud": -17.19,
+   "goal": -15.0,
+   "truePeak": -2.42,
+   "gain": 15.73,
+   "loop": null,
+   "low": 0.0139,
+   "body": 0.1595,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped",
+    "limited 6.0 dB",
+    "1.4 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_3.mp3": {
+   "event": "plate_blank",
+   "take": 3,
+   "raw": "plate_blank_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.215,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2112,
+   "sha256": "a8c2cbf2778f00999b38e6d3b4ee8951f8b46b061477452d73132b7af33f6a76",
+   "loud": -18.65,
+   "goal": -15.0,
+   "truePeak": -2.38,
+   "gain": 3.57,
+   "loop": null,
+   "low": 0.5683,
+   "body": 0.3314,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "3.2 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_3.webm": {
+   "event": "plate_blank",
+   "take": 3,
+   "raw": "plate_blank_3.mp3",
+   "fmt": "webm",
+   "dur": 0.215,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 1756,
+   "sha256": "83bae4369a4755330157cf146f5ce002ea623730aaeaaa9139dac68ceb54b731",
+   "loud": -18.43,
+   "goal": -15.0,
+   "truePeak": -2.06,
+   "gain": 3.57,
+   "loop": null,
+   "low": 0.553,
+   "body": 0.3486,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "3.2 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_4.mp3": {
+   "event": "plate_blank",
+   "take": 4,
+   "raw": "plate_blank_4.mp3",
+   "fmt": "mp3",
+   "dur": 0.215,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 2112,
+   "sha256": "334652eb940d4c8c9835fa1a16158778f10325d2ffdea57710d8ca70d01eda97",
+   "loud": -16.97,
+   "goal": -15.0,
+   "truePeak": -2.27,
+   "gain": 4.27,
+   "loop": null,
+   "low": 0.0237,
+   "body": 0.6038,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "1.6 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_blank_4.webm": {
+   "event": "plate_blank",
+   "take": 4,
+   "raw": "plate_blank_4.mp3",
+   "fmt": "webm",
+   "dur": 0.215,
+   "ch": 1,
+   "kbps": 48,
+   "bytes": 1893,
+   "sha256": "7d4136e7b4ece1adeb70abbd035fc1eaf9e0c6c4090b737bb77f78bc07db6b83",
+   "loud": -16.69,
+   "goal": -15.0,
+   "truePeak": -2.22,
+   "gain": 4.27,
+   "loop": null,
+   "low": 0.0252,
+   "body": 0.5973,
+   "bodyMix": null,
+   "notes": [
+    "limited 6.0 dB",
+    "1.6 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_small.mp3": {
+   "event": "plate_small",
+   "take": 1,
+   "raw": "plate_small.mp3",
+   "fmt": "mp3",
+   "dur": 0.43,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 5760,
+   "sha256": "1172c1ca74457eab1e4d9cc9845720db75e73f8c89d28e2011e682d405cef1d0",
+   "loud": -13.47,
+   "goal": -13.0,
+   "truePeak": -3.44,
+   "gain": -7.01,
+   "loop": null,
+   "low": 0.0645,
+   "body": 0.0497,
+   "bodyMix": [
+    0.0003,
+    0.0506
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.1%"
+   ]
+  },
+  "plate_small.webm": {
+   "event": "plate_small",
+   "take": 1,
+   "raw": "plate_small.mp3",
+   "fmt": "webm",
+   "dur": 0.43,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 4275,
+   "sha256": "5d8230feccc3a040c705c54dfca64753b40f837bd9ede1b59be5c57d12c8501c",
+   "loud": -13.04,
+   "goal": -13.0,
+   "truePeak": -3.25,
+   "gain": -7.01,
+   "loop": null,
+   "low": 0.0651,
+   "body": 0.0504,
+   "bodyMix": [
+    0.0003,
+    0.0506
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.1%"
+   ]
+  },
+  "plate_small_2.mp3": {
+   "event": "plate_small",
+   "take": 2,
+   "raw": "plate_small_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.6,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 7776,
+   "sha256": "ccb8cf02f6c506e3533b46205cc3251d678a08fc79b012343917f1f5433f0c31",
+   "loud": -13.67,
+   "goal": -13.0,
+   "truePeak": -2.71,
+   "gain": 12.6,
+   "loop": null,
+   "low": 0.0872,
+   "body": 0.0776,
+   "bodyMix": [
+    0.0002,
+    0.0763
+   ],
+   "notes": [
+    "ringing at the cut, faded",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.6%"
+   ]
+  },
+  "plate_small_2.webm": {
+   "event": "plate_small",
+   "take": 2,
+   "raw": "plate_small_2.mp3",
+   "fmt": "webm",
+   "dur": 0.6,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 6894,
+   "sha256": "dd8c00ba54ccbc6781010aede262bc27aa71631ea70389f775132a2ecd65287f",
+   "loud": -13.29,
+   "goal": -13.0,
+   "truePeak": -2.32,
+   "gain": 12.6,
+   "loop": null,
+   "low": 0.0896,
+   "body": 0.0782,
+   "bodyMix": [
+    0.0002,
+    0.0763
+   ],
+   "notes": [
+    "ringing at the cut, faded",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.6%"
+   ]
+  },
+  "plate_small_3.mp3": {
+   "event": "plate_small",
+   "take": 3,
+   "raw": "plate_small_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.28,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 4032,
+   "sha256": "b5099a9181c7d3298acb1290e2b6012560377ddbbc289b0b5ea150438b4e666c",
+   "loud": -16.01,
+   "goal": -13.0,
+   "truePeak": -2.49,
+   "gain": 0.02,
+   "loop": null,
+   "low": 0.1434,
+   "body": 0.0809,
+   "bodyMix": [
+    0.0004,
+    0.0709
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.1%",
+    "limited 4.0 dB",
+    "2.5 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_small_3.webm": {
+   "event": "plate_small",
+   "take": 3,
+   "raw": "plate_small_3.mp3",
+   "fmt": "webm",
+   "dur": 0.28,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 3079,
+   "sha256": "d64ca20d2d7bdfedb970373af96761d77045400726807938dc5239c7a5e22075",
+   "loud": -15.99,
+   "goal": -13.0,
+   "truePeak": -2.39,
+   "gain": -0.52,
+   "loop": null,
+   "low": 0.1405,
+   "body": 0.0783,
+   "bodyMix": [
+    0.0004,
+    0.0709
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.1%",
+    "limited 4.0 dB",
+    "2.5 dB under the goal (peak bound)"
+   ]
+  },
+  "plate_mid.mp3": {
+   "event": "plate_mid",
+   "take": 1,
+   "raw": "plate_mid_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.44,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 6048,
+   "sha256": "b7815810a6d50d952d61a5b51227469668cd166069d7a8d36f93d1cd8129d20d",
+   "loud": -13.46,
+   "goal": -13.0,
+   "truePeak": -3.64,
+   "gain": -4.23,
+   "loop": null,
+   "low": 0.007,
+   "body": 0.0823,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped"
+   ]
+  },
+  "plate_mid.webm": {
+   "event": "plate_mid",
+   "take": 1,
+   "raw": "plate_mid_2.mp3",
+   "fmt": "webm",
+   "dur": 0.44,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 5278,
+   "sha256": "38fc3ac32eab842fe81d276a97b0a4e69316ec23716ee57031d68d718d079480",
+   "loud": -12.93,
+   "goal": -13.0,
+   "truePeak": -2.92,
+   "gain": -4.23,
+   "loop": null,
+   "low": 0.0065,
+   "body": 0.0806,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped"
+   ]
+  },
+  "plate_big.mp3": {
+   "event": "plate_big",
+   "take": 1,
+   "raw": "plate_big.mp3",
+   "fmt": "mp3",
+   "dur": 0.345,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3264,
+   "sha256": "4fb3f96e34f5a8300fd4e276a9082a54d764ed68d8e62d4d96eb59505c49df27",
+   "loud": -13.66,
+   "goal": -13.0,
+   "truePeak": -2.89,
+   "gain": -3.45,
+   "loop": null,
+   "low": 0.432,
+   "body": 0.4027,
+   "bodyMix": null,
+   "notes": []
+  },
+  "plate_big.webm": {
+   "event": "plate_big",
+   "take": 1,
+   "raw": "plate_big.mp3",
+   "fmt": "webm",
+   "dur": 0.345,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3152,
+   "sha256": "b26195e85f804d75700d76b3af48572f4218ce3c620eb4e3a4ee1f46f416b433",
+   "loud": -13.36,
+   "goal": -13.0,
+   "truePeak": -2.38,
+   "gain": -3.62,
+   "loop": null,
+   "low": 0.44,
+   "body": 0.3942,
+   "bodyMix": null,
+   "notes": []
+  },
+  "plate_big_2.mp3": {
+   "event": "plate_big",
+   "take": 2,
+   "raw": "plate_big_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.88,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 7488,
+   "sha256": "2a60a8581896f58c4ed390819a4eaca993085fe57b7d94885596f40cdfb9311a",
+   "loud": -13.42,
+   "goal": -13.0,
+   "truePeak": -3.07,
+   "gain": -2.83,
+   "loop": null,
+   "low": 0.0071,
+   "body": 0.0478,
+   "bodyMix": null,
+   "notes": []
+  },
+  "plate_big_2.webm": {
+   "event": "plate_big",
+   "take": 2,
+   "raw": "plate_big_2.mp3",
+   "fmt": "webm",
+   "dur": 0.88,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 7949,
+   "sha256": "2d8ee2e78eb69472a94759a8a2f06c59fc9e28492d7b2bd30ee9008fa2bd6ae9",
+   "loud": -13.03,
+   "goal": -13.0,
+   "truePeak": -2.44,
+   "gain": -2.83,
+   "loop": null,
+   "low": 0.0071,
+   "body": 0.048,
+   "bodyMix": null,
+   "notes": []
+  },
+  "plate_big_3.mp3": {
+   "event": "plate_big",
+   "take": 3,
+   "raw": "plate_big_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.88,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 11232,
+   "sha256": "a790bb9d0eb9f5b2c97661b4dcb333fc36b15f31d38069c4657b993b86e4df8f",
+   "loud": -13.44,
+   "goal": -13.0,
+   "truePeak": -5.19,
+   "gain": -4.36,
+   "loop": null,
+   "low": 0.0983,
+   "body": 0.861,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded"
+   ]
+  },
+  "plate_big_3.webm": {
+   "event": "plate_big",
+   "take": 3,
+   "raw": "plate_big_3.mp3",
+   "fmt": "webm",
+   "dur": 0.88,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 6899,
+   "sha256": "20c6977a180f150be01fce5108d89d452229e893870b8d6158eff0da9ecfd5ad",
+   "loud": -13.04,
+   "goal": -13.0,
+   "truePeak": -5.13,
+   "gain": -4.36,
+   "loop": null,
+   "low": 0.1018,
+   "body": 0.8558,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded"
+   ]
+  },
+  "double_agent.mp3": {
+   "event": "double_agent",
+   "take": 1,
+   "raw": "double_agent.mp3",
+   "fmt": "mp3",
+   "dur": 0.41,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 3840,
+   "sha256": "57e90bbc92cc561cedb85827ece84cf2ff5e8f893dc90d08bb43bca3d714eeb0",
+   "loud": -15.83,
+   "goal": -13.0,
+   "truePeak": -2.2,
+   "gain": 6.61,
+   "loop": null,
+   "low": 0.7744,
+   "body": 0.1382,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.4 dB under the goal (peak bound)"
+   ]
+  },
+  "double_agent.webm": {
+   "event": "double_agent",
+   "take": 1,
+   "raw": "double_agent.mp3",
+   "fmt": "webm",
+   "dur": 0.41,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 4133,
+   "sha256": "ffd77e93d46828bb5d8a1dad35478f3ff457750cf1bb14c156b269fc3e5d215e",
+   "loud": -15.44,
+   "goal": -13.0,
+   "truePeak": -2.05,
+   "gain": 6.61,
+   "loop": null,
+   "low": 0.7771,
+   "body": 0.1354,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.4 dB under the goal (peak bound)"
+   ]
+  },
+  "double_agent_2.mp3": {
+   "event": "double_agent",
+   "take": 2,
+   "raw": "double_agent_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.215,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 3168,
+   "sha256": "7521357b73d0503c365637500719dc3e00f3082253bc11cd8bed202c456f78cd",
+   "loud": -15.5,
+   "goal": -13.0,
+   "truePeak": -2.55,
+   "gain": 0.86,
+   "loop": null,
+   "low": 0.3696,
+   "body": 0.1745,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.0 dB under the goal (peak bound)"
+   ]
+  },
+  "double_agent_2.webm": {
+   "event": "double_agent",
+   "take": 2,
+   "raw": "double_agent_2.mp3",
+   "fmt": "webm",
+   "dur": 0.215,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 2479,
+   "sha256": "1d7211eb4749a69e15b35b2eed3af1027ffd8a48ae23744598b4fb02769faab8",
+   "loud": -15.38,
+   "goal": -13.0,
+   "truePeak": -2.27,
+   "gain": 0.58,
+   "loop": null,
+   "low": 0.3706,
+   "body": 0.1816,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.0 dB under the goal (peak bound)"
+   ]
+  },
+  "file_up.mp3": {
+   "event": "file_up",
+   "take": 1,
+   "raw": "file_up_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.235,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 3456,
+   "sha256": "0541f5a6491ffa88954e2e17fbcd1473a7bc103379a8db4e10beae904092396f",
+   "loud": -16.29,
+   "goal": -13.0,
+   "truePeak": -2.92,
+   "gain": -0.25,
+   "loop": null,
+   "low": 0.2968,
+   "body": 0.3477,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.0 dB under the goal (peak bound)"
+   ]
+  },
+  "file_up.webm": {
+   "event": "file_up",
+   "take": 1,
+   "raw": "file_up_2.mp3",
+   "fmt": "webm",
+   "dur": 0.235,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 3261,
+   "sha256": "37d33823c422055ba114a9130a53925df3b59c7b34033b3674d9a58763697aac",
+   "loud": -16.27,
+   "goal": -13.0,
+   "truePeak": -2.5,
+   "gain": -0.66,
+   "loop": null,
+   "low": 0.2797,
+   "body": 0.3636,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "2.0 dB under the goal (peak bound)"
+   ]
+  },
+  "file_stamp.mp3": {
+   "event": "file_stamp",
+   "take": 1,
+   "raw": "file_stamp.mp3",
+   "fmt": "mp3",
+   "dur": 0.29,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 4320,
+   "sha256": "c33a782164ef847ca56e87d9b9f241d4aacf9219fe00b57f87e83df865479b64",
+   "loud": -16.03,
+   "goal": -13.0,
+   "truePeak": -2.54,
+   "gain": -1.36,
+   "loop": null,
+   "low": 0.3325,
+   "body": 0.0521,
+   "bodyMix": [
+    0.0366,
+    0.0554
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 3.7% -> 5.5%",
+    "limited 4.0 dB",
+    "1.7 dB under the goal (peak bound)"
+   ]
+  },
+  "file_stamp.webm": {
+   "event": "file_stamp",
+   "take": 1,
+   "raw": "file_stamp.mp3",
+   "fmt": "webm",
+   "dur": 0.29,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 2991,
+   "sha256": "967815d72e8bc49ee3094829442234368283fdb756da3004efda3f2040b5d435",
+   "loud": -16.39,
+   "goal": -13.0,
+   "truePeak": -2.26,
+   "gain": -1.9,
+   "loop": null,
+   "low": 0.3479,
+   "body": 0.051,
+   "bodyMix": [
+    0.0366,
+    0.0554
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 3.7% -> 5.5%",
+    "limited 4.0 dB",
+    "1.7 dB under the goal (peak bound)"
+   ]
+  },
+  "file_stamp_2.mp3": {
+   "event": "file_stamp",
+   "take": 2,
+   "raw": "file_stamp_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.375,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 5184,
+   "sha256": "61db1167a9e50107edb3a2b449c66de4ca8defb025b270f913ede0ba925af8b5",
+   "loud": -15.77,
+   "goal": -13.0,
+   "truePeak": -2.97,
+   "gain": -2.58,
+   "loop": null,
+   "low": 0.1156,
+   "body": 0.0724,
+   "bodyMix": [
+    0.0092,
+    0.0597
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.9% -> 6.0%",
+    "limited 3.0 dB"
+   ]
+  },
+  "file_stamp_2.webm": {
+   "event": "file_stamp",
+   "take": 2,
+   "raw": "file_stamp_3.mp3",
+   "fmt": "webm",
+   "dur": 0.375,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 3904,
+   "sha256": "b87f253aa0b297c8c63312f10fa84bc228825694b2ad2dadad3aa328c16527c7",
+   "loud": -13.96,
+   "goal": -13.0,
+   "truePeak": -2.33,
+   "gain": -0.82,
+   "loop": null,
+   "low": 0.1209,
+   "body": 0.0772,
+   "bodyMix": [
+    0.0092,
+    0.0597
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.9% -> 6.0%",
+    "limited 3.0 dB"
+   ]
+  },
+  "microfilm.mp3": {
+   "event": "microfilm",
+   "take": 1,
+   "raw": "microfilm.mp3",
+   "fmt": "mp3",
+   "dur": 1.0,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 12672,
+   "sha256": "07eda1bbd4bdc26fcc29133a1fd3648f348fff7b2f17c9f245d8d02f8ca494a3",
+   "loud": -13.52,
+   "goal": -13.0,
+   "truePeak": -4.4,
+   "gain": -6.41,
+   "loop": null,
+   "low": 0.1012,
+   "body": 0.0794,
+   "bodyMix": [
+    0.0028,
+    0.0789
+   ],
+   "notes": [
+    "ringing at the cut, faded",
+    "body (thump) mixed in: 150-300 Hz 0.3% -> 7.9%"
+   ]
+  },
+  "microfilm.webm": {
+   "event": "microfilm",
+   "take": 1,
+   "raw": "microfilm.mp3",
+   "fmt": "webm",
+   "dur": 1.0,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 10009,
+   "sha256": "6e4619b4c7a49f6147a11633e5e335c90f052d5d18afb5fe7e0b2142e7ca60f6",
+   "loud": -13.0,
+   "goal": -13.0,
+   "truePeak": -4.34,
+   "gain": -6.41,
+   "loop": null,
+   "low": 0.101,
+   "body": 0.081,
+   "bodyMix": [
+    0.0028,
+    0.0789
+   ],
+   "notes": [
+    "ringing at the cut, faded",
+    "body (thump) mixed in: 150-300 Hz 0.3% -> 7.9%"
+   ]
+  },
+  "microfilm_2.mp3": {
+   "event": "microfilm",
+   "take": 2,
+   "raw": "microfilm_2.mp3",
+   "fmt": "mp3",
+   "dur": 1.0,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 12672,
+   "sha256": "ffae216557ed616ad54c6cb6f024e09f23ed5513fb3838a3beb738d310c36887",
+   "loud": -18.0,
+   "goal": -13.0,
+   "truePeak": -2.54,
+   "gain": 0.21,
+   "loop": null,
+   "low": 0.0006,
+   "body": 0.4689,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded",
+    "limited 4.0 dB",
+    "3.4 dB under the goal (peak bound)"
+   ]
+  },
+  "microfilm_2.webm": {
+   "event": "microfilm",
+   "take": 2,
+   "raw": "microfilm_2.mp3",
+   "fmt": "webm",
+   "dur": 1.0,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 12643,
+   "sha256": "67741348d7d4cd335e7da5fddb5efdf73e091159d6613362a7347a8c55257427",
+   "loud": -16.93,
+   "goal": -13.0,
+   "truePeak": -2.32,
+   "gain": 0.59,
+   "loop": null,
+   "low": 0.0008,
+   "body": 0.4579,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded",
+    "limited 4.0 dB",
+    "3.4 dB under the goal (peak bound)"
+   ]
+  },
+  "microfilm_3.mp3": {
+   "event": "microfilm",
+   "take": 3,
+   "raw": "microfilm_3.mp3",
+   "fmt": "mp3",
+   "dur": 1.0,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 8448,
+   "sha256": "311064fd3bab5e89d22a12e60b84beaa1e04190d0f4f5dbcc8d547054c9d8c9d",
+   "loud": -13.41,
+   "goal": -13.0,
+   "truePeak": -5.51,
+   "gain": -8.29,
+   "loop": null,
+   "low": 0.0002,
+   "body": 0.7224,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded"
+   ]
+  },
+  "microfilm_3.webm": {
+   "event": "microfilm",
+   "take": 3,
+   "raw": "microfilm_3.mp3",
+   "fmt": "webm",
+   "dur": 1.0,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 9441,
+   "sha256": "84c443396afb93cf823c55413afef55b3c1197fb6b668c937d7a567113501710",
+   "loud": -13.04,
+   "goal": -13.0,
+   "truePeak": -6.31,
+   "gain": -8.29,
+   "loop": null,
+   "low": 0.0004,
+   "body": 0.7261,
+   "bodyMix": null,
+   "notes": [
+    "ringing at the cut, faded"
+   ]
+  },
+  "trigger.mp3": {
+   "event": "trigger",
+   "take": 1,
+   "raw": "trigger.mp3",
+   "fmt": "mp3",
+   "dur": 1.6,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 23184,
+   "sha256": "064632b9386ead8580c31bac114cecab9b44d9421a3797f572b9c9c7fb308e8c",
+   "loud": -11.72,
+   "goal": -11.0,
+   "truePeak": -2.47,
+   "gain": -1.21,
+   "loop": null,
+   "low": 0.7116,
+   "body": 0.1194,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.8 dB"
+   ]
+  },
+  "trigger.webm": {
+   "event": "trigger",
+   "take": 1,
+   "raw": "trigger.mp3",
+   "fmt": "webm",
+   "dur": 1.6,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 15729,
+   "sha256": "108b28872abd98a22b8b98fb10ebbb8beaf038a70d9b3abb5dd7295c50c3944b",
+   "loud": -11.79,
+   "goal": -11.0,
+   "truePeak": -2.4,
+   "gain": -1.68,
+   "loop": null,
+   "low": 0.707,
+   "body": 0.1154,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.8 dB"
+   ]
+  },
+  "special_in.mp3": {
+   "event": "special_in",
+   "take": 1,
+   "raw": "special_in.mp3",
+   "fmt": "mp3",
+   "dur": 1.075,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 9024,
+   "sha256": "0d42077b2198f09c354a3570cb6b7563497b0bc908308d5d07920321e8ce71b5",
+   "loud": -14.79,
+   "goal": -11.0,
+   "truePeak": -2.38,
+   "gain": 0.21,
+   "loop": null,
+   "low": 0.2145,
+   "body": 0.0737,
+   "bodyMix": [
+    0.0307,
+    0.065
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 3.1% -> 6.5%",
+    "limited 3.0 dB",
+    "3.5 dB under the goal (peak bound)"
+   ]
+  },
+  "special_in.webm": {
+   "event": "special_in",
+   "take": 1,
+   "raw": "special_in.mp3",
+   "fmt": "webm",
+   "dur": 1.075,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 10858,
+   "sha256": "7afc6bf9ba69f0bdb1707fc12a5667594a42f17c33f08223ea14ae6a95b523b0",
+   "loud": -14.49,
+   "goal": -11.0,
+   "truePeak": -2.04,
+   "gain": 0.21,
+   "loop": null,
+   "low": 0.231,
+   "body": 0.073,
+   "bodyMix": [
+    0.0307,
+    0.065
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 3.1% -> 6.5%",
+    "limited 3.0 dB",
+    "3.5 dB under the goal (peak bound)"
+   ]
+  },
+  "special_in_2.mp3": {
+   "event": "special_in",
+   "take": 2,
+   "raw": "special_in_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.745,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 11424,
+   "sha256": "4de1e859df1e02a1ca90bbf9e11aa58b6fed54cf71bd22c87f806b9d9cc34535",
+   "loud": -14.86,
+   "goal": -11.0,
+   "truePeak": -2.49,
+   "gain": -0.93,
+   "loop": null,
+   "low": 0.0199,
+   "body": 0.139,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "3.1 dB under the goal (peak bound)"
+   ]
+  },
+  "special_in_2.webm": {
+   "event": "special_in",
+   "take": 2,
+   "raw": "special_in_2.mp3",
+   "fmt": "webm",
+   "dur": 0.745,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 6408,
+   "sha256": "ab01bdfc32f36364d4d5892114150eef7bd1f30979efd5624765af2cd665fe96",
+   "loud": -14.94,
+   "goal": -11.0,
+   "truePeak": -2.41,
+   "gain": -1.46,
+   "loop": null,
+   "low": 0.0201,
+   "body": 0.1353,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "3.1 dB under the goal (peak bound)"
+   ]
+  },
+  "special_out.mp3": {
+   "event": "special_out",
+   "take": 1,
+   "raw": "special_out.mp3",
+   "fmt": "mp3",
+   "dur": 0.87,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 13104,
+   "sha256": "14a76fa287ee4ce54d4e7f8e70f032296352d586ec1936342eea0c3a3ad51a80",
+   "loud": -11.73,
+   "goal": -11.0,
+   "truePeak": -2.11,
+   "gain": -3.84,
+   "loop": null,
+   "low": 0.2714,
+   "body": 0.1588,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.6 dB"
+   ]
+  },
+  "special_out.webm": {
+   "event": "special_out",
+   "take": 1,
+   "raw": "special_out.mp3",
+   "fmt": "webm",
+   "dur": 0.87,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 8140,
+   "sha256": "b98c4146ef2bdbdc501f20bc1e51ed85f52fd6bbd6a6a877fd6ab12a1bc712a7",
+   "loud": -12.08,
+   "goal": -11.0,
+   "truePeak": -2.18,
+   "gain": -4.58,
+   "loop": null,
+   "low": 0.2726,
+   "body": 0.1603,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.6 dB"
+   ]
+  },
+  "redsquare.mp3": {
+   "event": "redsquare",
+   "take": 1,
+   "raw": "redsquare.mp3",
+   "fmt": "mp3",
+   "dur": 1.77,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 25536,
+   "sha256": "fcadd482c658ec5b8eda68f0e9b53c1e13167362c19be0cc578293aada5a2fab",
+   "loud": -11.39,
+   "goal": -11.0,
+   "truePeak": -3.31,
+   "gain": -3.8,
+   "loop": null,
+   "low": 0.1453,
+   "body": 0.1619,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped"
+   ]
+  },
+  "redsquare.webm": {
+   "event": "redsquare",
+   "take": 1,
+   "raw": "redsquare.mp3",
+   "fmt": "webm",
+   "dur": 1.77,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 22495,
+   "sha256": "6d476aabfdb33cd893da1e33b64f989ca9534214d371b13583edf8da9ad33b33",
+   "loud": -11.03,
+   "goal": -11.0,
+   "truePeak": -2.81,
+   "gain": -3.8,
+   "loop": null,
+   "low": 0.1476,
+   "body": 0.1608,
+   "bodyMix": null,
+   "notes": [
+    "end click dropped"
+   ]
+  },
+  "redsquare_2.mp3": {
+   "event": "redsquare",
+   "take": 2,
+   "raw": "redsquare_2.mp3",
+   "fmt": "mp3",
+   "dur": 1.905,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 27552,
+   "sha256": "e9210eaf6e86d2c3ddbcdde73389b45af446c489bebcbe74d81b3131676f639b",
+   "loud": -11.36,
+   "goal": -11.0,
+   "truePeak": -2.24,
+   "gain": -3.81,
+   "loop": null,
+   "low": 0.0049,
+   "body": 0.0645,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.7 dB"
+   ]
+  },
+  "redsquare_2.webm": {
+   "event": "redsquare",
+   "take": 2,
+   "raw": "redsquare_2.mp3",
+   "fmt": "webm",
+   "dur": 1.905,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 22390,
+   "sha256": "966cf9943d19bbc1641edd6f1f0df43f8c6aec65d1d03e01864e964def704ff8",
+   "loud": -10.97,
+   "goal": -11.0,
+   "truePeak": -2.13,
+   "gain": -3.81,
+   "loop": null,
+   "low": 0.005,
+   "body": 0.0643,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.7 dB"
+   ]
+  },
+  "title_in.mp3": {
+   "event": "title_in",
+   "take": 1,
+   "raw": "title_in.mp3",
+   "fmt": "mp3",
+   "dur": 0.2,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 3168,
+   "sha256": "d4a9f9df22a0a587f027b0b3cdf922eb7296f3f3da11245b5972476baaea06a3",
+   "loud": -17.23,
+   "goal": -13.0,
+   "truePeak": -2.36,
+   "gain": -0.94,
+   "loop": null,
+   "low": 0.0018,
+   "body": 0.2703,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "3.0 dB under the goal (peak bound)"
+   ]
+  },
+  "title_in.webm": {
+   "event": "title_in",
+   "take": 1,
+   "raw": "title_in.mp3",
+   "fmt": "webm",
+   "dur": 0.2,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 2897,
+   "sha256": "3eb7ab1acf14ab7a9e7db764dc34c45c5b7c3f7fbfc9317f1dbc24eff59d77bd",
+   "loud": -16.78,
+   "goal": -13.0,
+   "truePeak": -2.12,
+   "gain": -0.88,
+   "loop": null,
+   "low": 0.0022,
+   "body": 0.2718,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "3.0 dB under the goal (peak bound)"
+   ]
+  },
+  "title_in_2.mp3": {
+   "event": "title_in",
+   "take": 2,
+   "raw": "title_in_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.285,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 4032,
+   "sha256": "2c07f66a8f0173d9c8677a2b361141e122c79d957e95a01d7c985bcb73c7503e",
+   "loud": -13.36,
+   "goal": -13.0,
+   "truePeak": -3.98,
+   "gain": -5.63,
+   "loop": null,
+   "low": 0.2419,
+   "body": 0.0605,
+   "bodyMix": null,
+   "notes": []
+  },
+  "title_in_2.webm": {
+   "event": "title_in",
+   "take": 2,
+   "raw": "title_in_2.mp3",
+   "fmt": "webm",
+   "dur": 0.285,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 3003,
+   "sha256": "0f5fe8a178a730b251f9ada0eb754a55add1e195e876c574289a93058670c1a7",
+   "loud": -12.98,
+   "goal": -13.0,
+   "truePeak": -3.57,
+   "gain": -5.63,
+   "loop": null,
+   "low": 0.2472,
+   "body": 0.058,
+   "bodyMix": null,
+   "notes": []
+  },
+  "title_out.mp3": {
+   "event": "title_out",
+   "take": 1,
+   "raw": "title_out.mp3",
+   "fmt": "mp3",
+   "dur": 0.625,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 8352,
+   "sha256": "40fc3376ed6a742cf54ff05414665fc38a3bb85053dd8383703a536dcfe3709a",
+   "loud": -14.76,
+   "goal": -13.0,
+   "truePeak": -2.64,
+   "gain": 0.41,
+   "loop": null,
+   "low": 0.0004,
+   "body": 0.063,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "0.9 dB under the goal (peak bound)"
+   ]
+  },
+  "title_out.webm": {
+   "event": "title_out",
+   "take": 1,
+   "raw": "title_out.mp3",
+   "fmt": "webm",
+   "dur": 0.625,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 6691,
+   "sha256": "79db69ac9cf9dec873a1a321773512f2904b39b1e2296bc8f91088e46bc9c731",
+   "loud": -14.4,
+   "goal": -13.0,
+   "truePeak": -2.19,
+   "gain": 0.33,
+   "loop": null,
+   "low": 0.0004,
+   "body": 0.0628,
+   "bodyMix": null,
+   "notes": [
+    "limited 4.0 dB",
+    "0.9 dB under the goal (peak bound)"
+   ]
+  },
+  "title_out_2.mp3": {
+   "event": "title_out",
+   "take": 2,
+   "raw": "title_out_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.81,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 10368,
+   "sha256": "a82b95651de593d0ec226e0784c28d9e1ba5a9a1f36234ab53e20543d4d40c9e",
+   "loud": -13.36,
+   "goal": -13.0,
+   "truePeak": -5.22,
+   "gain": -7.9,
+   "loop": null,
+   "low": 0.0474,
+   "body": 0.0492,
+   "bodyMix": [
+    0.0132,
+    0.0504
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 1.3% -> 5.0%"
+   ]
+  },
+  "title_out_2.webm": {
+   "event": "title_out",
+   "take": 2,
+   "raw": "title_out_2.mp3",
+   "fmt": "webm",
+   "dur": 0.81,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 9116,
+   "sha256": "11655a6565fcfa272b5c6da3fa864c8d8192dccd0be8dfc76f497bf1c664c06b",
+   "loud": -13.1,
+   "goal": -13.0,
+   "truePeak": -4.07,
+   "gain": -7.9,
+   "loop": null,
+   "low": 0.0476,
+   "body": 0.0506,
+   "bodyMix": [
+    0.0132,
+    0.0504
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 1.3% -> 5.0%"
+   ]
+  },
+  "title_out_3.mp3": {
+   "event": "title_out",
+   "take": 3,
+   "raw": "title_out_3.mp3",
+   "fmt": "mp3",
+   "dur": 1.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 9984,
+   "sha256": "eff2d9fa1d59e6be750ae3940c62d7314294b49e1605dc4bf852118259687cbe",
+   "loud": -13.48,
+   "goal": -13.0,
+   "truePeak": -3.27,
+   "gain": -2.62,
+   "loop": null,
+   "low": 0.2437,
+   "body": 0.0944,
+   "bodyMix": null,
+   "notes": []
+  },
+  "title_out_3.webm": {
+   "event": "title_out",
+   "take": 3,
+   "raw": "title_out_3.mp3",
+   "fmt": "webm",
+   "dur": 1.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 11532,
+   "sha256": "70ee44c2087587a32c12ef5a234452c32b71b5034ed4110320a7d46bcf9c169b",
+   "loud": -12.96,
+   "goal": -13.0,
+   "truePeak": -2.68,
+   "gain": -2.62,
+   "loop": null,
+   "low": 0.2419,
+   "body": 0.0952,
+   "bodyMix": null,
+   "notes": []
+  },
+  "doll_win.mp3": {
+   "event": "doll_win",
+   "take": 1,
+   "raw": "doll_win.mp3",
+   "fmt": "mp3",
+   "dur": 0.465,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 6336,
+   "sha256": "dbd9c5584999363555e58fc917750906d860cde0d233c91842c338b942d302cb",
+   "loud": -13.73,
+   "goal": -13.0,
+   "truePeak": -2.55,
+   "gain": 16.07,
+   "loop": null,
+   "low": 0.0653,
+   "body": 0.0517,
+   "bodyMix": [
+    0.0003,
+    0.0516
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.2%",
+    "limited 2.7 dB"
+   ]
+  },
+  "doll_win.webm": {
+   "event": "doll_win",
+   "take": 1,
+   "raw": "doll_win.mp3",
+   "fmt": "webm",
+   "dur": 0.465,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 4412,
+   "sha256": "10d6d7025b3299304c0bb84ec77f1123d79834f740953d0721974b9524db145b",
+   "loud": -13.31,
+   "goal": -13.0,
+   "truePeak": -2.31,
+   "gain": 16.07,
+   "loop": null,
+   "low": 0.0666,
+   "body": 0.0524,
+   "bodyMix": [
+    0.0003,
+    0.0516
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.2%",
+    "limited 2.7 dB"
+   ]
+  },
+  "doll_win_2.mp3": {
+   "event": "doll_win",
+   "take": 2,
+   "raw": "doll_win_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.565,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 4992,
+   "sha256": "4e332f1a3bc8eb547da9322e6729cb8f50ea710063a286ab937f6274a73685a3",
+   "loud": -13.65,
+   "goal": -13.0,
+   "truePeak": -2.73,
+   "gain": -6.98,
+   "loop": null,
+   "low": 0.0887,
+   "body": 0.0723,
+   "bodyMix": [
+    0.0002,
+    0.0728
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.3%"
+   ]
+  },
+  "doll_win_2.webm": {
+   "event": "doll_win",
+   "take": 2,
+   "raw": "doll_win_2.mp3",
+   "fmt": "webm",
+   "dur": 0.565,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 5970,
+   "sha256": "404c6a5b4cbcea7d78e4afc4718780440c6f4c1ce32249b907c49b812dad33d6",
+   "loud": -13.26,
+   "goal": -13.0,
+   "truePeak": -2.09,
+   "gain": -6.98,
+   "loop": null,
+   "low": 0.0872,
+   "body": 0.0718,
+   "bodyMix": [
+    0.0002,
+    0.0728
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.3%"
+   ]
+  },
+  "doll_win_3.mp3": {
+   "event": "doll_win",
+   "take": 3,
+   "raw": "doll_win_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.575,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 7488,
+   "sha256": "10960c701728021bd4337fc401d364cef07aef41f261d96b530479fdd10bbec2",
+   "loud": -13.75,
+   "goal": -13.0,
+   "truePeak": -2.45,
+   "gain": 9.56,
+   "loop": null,
+   "low": 0.0847,
+   "body": 0.0732,
+   "bodyMix": [
+    0.0001,
+    0.0734
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.3%",
+    "limited 3.9 dB"
+   ]
+  },
+  "doll_win_3.webm": {
+   "event": "doll_win",
+   "take": 3,
+   "raw": "doll_win_3.mp3",
+   "fmt": "webm",
+   "dur": 0.575,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 7403,
+   "sha256": "7643084e24b2c2f178de5b4665e88282c4b692450622707a6b2f18968c8d6273",
+   "loud": -13.31,
+   "goal": -13.0,
+   "truePeak": -2.13,
+   "gain": 9.56,
+   "loop": null,
+   "low": 0.0845,
+   "body": 0.0708,
+   "bodyMix": [
+    0.0001,
+    0.0734
+   ],
+   "notes": [
+    "end click dropped",
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.3%",
+    "limited 3.9 dB"
+   ]
+  },
+  "doll_win_4.mp3": {
+   "event": "doll_win",
+   "take": 4,
+   "raw": "doll_win_4.mp3",
+   "fmt": "mp3",
+   "dur": 0.57,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 7488,
+   "sha256": "121727e992de59b4aa5983a4ac9cebfe15dea495a2cafc80f602d507586456dd",
+   "loud": -13.61,
+   "goal": -13.0,
+   "truePeak": -2.51,
+   "gain": -1.2,
+   "loop": null,
+   "low": 0.0001,
+   "body": 0.0809,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.6 dB"
+   ]
+  },
+  "doll_win_4.webm": {
+   "event": "doll_win",
+   "take": 4,
+   "raw": "doll_win_4.mp3",
+   "fmt": "webm",
+   "dur": 0.57,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 7614,
+   "sha256": "9619d46375d70064975d8b0a19ad9b0d6444b7a841305e100d24bb4f01932f92",
+   "loud": -13.13,
+   "goal": -13.0,
+   "truePeak": -2.02,
+   "gain": -1.2,
+   "loop": null,
+   "low": 0.0001,
+   "body": 0.0808,
+   "bodyMix": null,
+   "notes": [
+    "limited 0.6 dB"
+   ]
+  },
+  "doll_win_big.mp3": {
+   "event": "doll_win_big",
+   "take": 1,
+   "raw": "doll_win_big.mp3",
+   "fmt": "mp3",
+   "dur": 1.07,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 13536,
+   "sha256": "1e369ddae690d3cf41638a7a211f69e27a673715096c416e3631b16c0bbe0fc1",
+   "loud": -13.45,
+   "goal": -13.0,
+   "truePeak": -3.43,
+   "gain": -4.55,
+   "loop": null,
+   "low": 0.0621,
+   "body": 0.0585,
+   "bodyMix": [
+    0.0002,
+    0.0583
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.8%"
+   ]
+  },
+  "doll_win_big.webm": {
+   "event": "doll_win_big",
+   "take": 1,
+   "raw": "doll_win_big.mp3",
+   "fmt": "webm",
+   "dur": 1.07,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 12163,
+   "sha256": "fdfdf6d325604b9231b9c4f575a88291f0569dc9da825edc73f27a704c0af592",
+   "loud": -12.97,
+   "goal": -13.0,
+   "truePeak": -2.54,
+   "gain": -4.55,
+   "loop": null,
+   "low": 0.0613,
+   "body": 0.0581,
+   "bodyMix": [
+    0.0002,
+    0.0583
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 5.8%"
+   ]
+  },
+  "doll_win_big_2.mp3": {
+   "event": "doll_win_big",
+   "take": 2,
+   "raw": "doll_win_big_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.685,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 8928,
+   "sha256": "af0e365b35151d2f51d9d6ca92919c07c19b7d891c65aaa8c9eef29608466214",
+   "loud": -13.48,
+   "goal": -13.0,
+   "truePeak": -3.17,
+   "gain": -0.48,
+   "loop": null,
+   "low": 0.0895,
+   "body": 0.0828,
+   "bodyMix": [
+    0.0001,
+    0.0795
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.9%",
+    "limited 0.6 dB"
+   ]
+  },
+  "doll_win_big_2.webm": {
+   "event": "doll_win_big",
+   "take": 2,
+   "raw": "doll_win_big_2.mp3",
+   "fmt": "webm",
+   "dur": 0.685,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 8085,
+   "sha256": "458972884b2a51e326137f66a0d2789e8dd6a14864a0d84f33455679a36c7c03",
+   "loud": -13.06,
+   "goal": -13.0,
+   "truePeak": -2.16,
+   "gain": -0.48,
+   "loop": null,
+   "low": 0.0887,
+   "body": 0.082,
+   "bodyMix": [
+    0.0001,
+    0.0795
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.9%",
+    "limited 0.6 dB"
+   ]
+  },
+  "doll_win_big_3.mp3": {
+   "event": "doll_win_big",
+   "take": 3,
+   "raw": "doll_win_big_3.mp3",
+   "fmt": "mp3",
+   "dur": 1.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 9984,
+   "sha256": "1afcd6d3b3eab45a94305538b6f3f86823771284e64cae590c96a06e52938dbd",
+   "loud": -13.42,
+   "goal": -13.0,
+   "truePeak": -6.18,
+   "gain": -5.84,
+   "loop": null,
+   "low": 0.0003,
+   "body": 0.4051,
+   "bodyMix": null,
+   "notes": []
+  },
+  "doll_win_big_3.webm": {
+   "event": "doll_win_big",
+   "take": 3,
+   "raw": "doll_win_big_3.mp3",
+   "fmt": "webm",
+   "dur": 1.2,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 11993,
+   "sha256": "4f5e58c382bdcd659b0f3f1694f2728ba5442796753d8011db6ab5fb22862209",
+   "loud": -12.98,
+   "goal": -13.0,
+   "truePeak": -5.95,
+   "gain": -5.84,
+   "loop": null,
+   "low": 0.0005,
+   "body": 0.4086,
+   "bodyMix": null,
+   "notes": []
+  },
+  "bigwin.mp3": {
+   "event": "bigwin",
+   "take": 1,
+   "raw": "bigwin.mp3",
+   "fmt": "mp3",
+   "dur": 1.405,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 20496,
+   "sha256": "8b268d38ef9e4b22533a0cc4c73eacb1366fed9dd019d8d37376afbc1fc14528",
+   "loud": -11.31,
+   "goal": -11.0,
+   "truePeak": -3.43,
+   "gain": -5.42,
+   "loop": null,
+   "low": 0.1047,
+   "body": 0.1078,
+   "bodyMix": null,
+   "notes": []
+  },
+  "bigwin.webm": {
+   "event": "bigwin",
+   "take": 1,
+   "raw": "bigwin.mp3",
+   "fmt": "webm",
+   "dur": 1.405,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 16810,
+   "sha256": "178f8e1b2c2184a6430f9297f570031ba84005b8f6f5560172416ca36caed61a",
+   "loud": -11.06,
+   "goal": -11.0,
+   "truePeak": -3.17,
+   "gain": -5.42,
+   "loop": null,
+   "low": 0.1076,
+   "body": 0.1086,
+   "bodyMix": null,
+   "notes": []
+  },
+  "bigwin_2.mp3": {
+   "event": "bigwin",
+   "take": 2,
+   "raw": "bigwin_2.mp3",
+   "fmt": "mp3",
+   "dur": 1.76,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 25536,
+   "sha256": "9bc418503bd7fcf987121391345f5875887534eec371a8da65f82aa4a3749cb9",
+   "loud": -11.43,
+   "goal": -11.0,
+   "truePeak": -3.32,
+   "gain": -4.35,
+   "loop": null,
+   "low": 0.062,
+   "body": 0.0473,
+   "bodyMix": null,
+   "notes": []
+  },
+  "bigwin_2.webm": {
+   "event": "bigwin",
+   "take": 2,
+   "raw": "bigwin_2.mp3",
+   "fmt": "webm",
+   "dur": 1.76,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 22180,
+   "sha256": "147a5f10121e826bc6fe03396aa63f8d406f19471d937c52da13b7f0e07e042f",
+   "loud": -10.99,
+   "goal": -11.0,
+   "truePeak": -2.91,
+   "gain": -4.35,
+   "loop": null,
+   "low": 0.0628,
+   "body": 0.0464,
+   "bodyMix": null,
+   "notes": []
+  },
+  "count_loop.mp3": {
+   "event": "count_loop",
+   "take": 1,
+   "raw": "count_loop.mp3",
+   "fmt": "mp3",
+   "dur": 4.25,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 51840,
+   "sha256": "65f4a0aeb3ca8f523f33a6a6a06475a56af973e757112c24c88c5e895fb6d93c",
+   "loud": -19.58,
+   "goal": -13.0,
+   "truePeak": -2.4,
+   "gain": -2.35,
+   "loop": [
+    0.25,
+    4.0
+   ],
+   "low": 0.0001,
+   "body": 0.0004,
+   "bodyMix": null,
+   "notes": [
+    "seam step 2.9 level -3.0 spec 0.2 -> crossfaded",
+    "6.1 dB under the goal (peak bound)"
+   ]
+  },
+  "count_loop.webm": {
+   "event": "count_loop",
+   "take": 1,
+   "raw": "count_loop.mp3",
+   "fmt": "webm",
+   "dur": 4.25,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 47067,
+   "sha256": "6df83e0473d70afb9da1d26462a2bb0c5dc0866a3e858cf5ad43f2c2bf2c0106",
+   "loud": -19.14,
+   "goal": -13.0,
+   "truePeak": -2.1,
+   "gain": -2.35,
+   "loop": [
+    0.25,
+    4.0
+   ],
+   "low": 0.0001,
+   "body": 0.0004,
+   "bodyMix": null,
+   "notes": [
+    "seam step 2.9 level -3.0 spec 0.2 -> crossfaded",
+    "6.1 dB under the goal (peak bound)"
+   ]
+  },
+  "count_end.mp3": {
+   "event": "count_end",
+   "take": 1,
+   "raw": "count_end_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.8,
+   "ch": 2,
+   "kbps": 96,
+   "bytes": 10368,
+   "sha256": "503ee0df07e128a62bd15c4c871270e3d00b574a848c6c48361add52ede7b3de",
+   "loud": -13.45,
+   "goal": -13.0,
+   "truePeak": -4.59,
+   "gain": -8.83,
+   "loop": null,
+   "low": 0.0916,
+   "body": 0.0798,
+   "bodyMix": [
+    0.0005,
+    0.0786
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.9%"
+   ]
+  },
+  "count_end.webm": {
+   "event": "count_end",
+   "take": 1,
+   "raw": "count_end_2.mp3",
+   "fmt": "webm",
+   "dur": 0.8,
+   "ch": 2,
+   "kbps": 64,
+   "bytes": 8643,
+   "sha256": "6cd384ff2f3efe7c03c7aa87872c34bc0c7b6e79d0b0f3c62e54d0633788d3f3",
+   "loud": -12.98,
+   "goal": -13.0,
+   "truePeak": -3.76,
+   "gain": -8.83,
+   "loop": null,
+   "low": 0.0908,
+   "body": 0.0784,
+   "bodyMix": [
+    0.0005,
+    0.0786
+   ],
+   "notes": [
+    "body (thump) mixed in: 150-300 Hz 0.0% -> 7.9%"
+   ]
+  },
+  "tier_up.mp3": {
+   "event": "tier_up",
+   "take": 1,
+   "raw": "tier_up.mp3",
+   "fmt": "mp3",
+   "dur": 0.69,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 5952,
+   "sha256": "b0529d7c0e960bbf63545e4a190ea51980d29094de257d8963ec1b0d37b5d69e",
+   "loud": -11.74,
+   "goal": -11.0,
+   "truePeak": -2.58,
+   "gain": 2.41,
+   "loop": null,
+   "low": 0.4463,
+   "body": 0.4411,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.9 dB"
+   ]
+  },
+  "tier_up.webm": {
+   "event": "tier_up",
+   "take": 1,
+   "raw": "tier_up.mp3",
+   "fmt": "webm",
+   "dur": 0.69,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 5359,
+   "sha256": "e627b02f71e0252a7ee9c0aa345856b71cc135ba521e44d2f359a7a845feb8b4",
+   "loud": -11.63,
+   "goal": -11.0,
+   "truePeak": -2.34,
+   "gain": 2.09,
+   "loop": null,
+   "low": 0.4405,
+   "body": 0.4418,
+   "bodyMix": null,
+   "notes": [
+    "limited 2.9 dB"
+   ]
+  },
+  "tier_up_2.mp3": {
+   "event": "tier_up",
+   "take": 2,
+   "raw": "tier_up_2.mp3",
+   "fmt": "mp3",
+   "dur": 0.515,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 8064,
+   "sha256": "3bb87e06e3709e9df00f11d71b7fc6915875b2f3cd33a35e4d5438ccedb714c8",
+   "loud": -13.66,
+   "goal": -11.0,
+   "truePeak": -2.35,
+   "gain": 4.5,
+   "loop": null,
+   "low": 0.0018,
+   "body": 0.1548,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "2.5 dB under the goal (peak bound)"
+   ]
+  },
+  "tier_up_2.webm": {
+   "event": "tier_up",
+   "take": 2,
+   "raw": "tier_up_2.mp3",
+   "fmt": "webm",
+   "dur": 0.515,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 6084,
+   "sha256": "fd9237cdb2026588f63be0b05e369d4933fb8f2c15165a186ed55d8058240333",
+   "loud": -14.59,
+   "goal": -11.0,
+   "truePeak": -2.16,
+   "gain": 3.47,
+   "loop": null,
+   "low": 0.0019,
+   "body": 0.1733,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "2.5 dB under the goal (peak bound)"
+   ]
+  },
+  "tier_up_3.mp3": {
+   "event": "tier_up",
+   "take": 3,
+   "raw": "tier_up_3.mp3",
+   "fmt": "mp3",
+   "dur": 0.63,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 5568,
+   "sha256": "8783f6bbc143b50e10b97c1d95ecaa0bb5b4f7a30525b12cc11fa0ca702e9ebf",
+   "loud": -13.58,
+   "goal": -11.0,
+   "truePeak": -2.43,
+   "gain": 4.01,
+   "loop": null,
+   "low": 0.3325,
+   "body": 0.2934,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "2.1 dB under the goal (peak bound)"
+   ]
+  },
+  "tier_up_3.webm": {
+   "event": "tier_up",
+   "take": 3,
+   "raw": "tier_up_3.mp3",
+   "fmt": "webm",
+   "dur": 0.63,
+   "ch": 1,
+   "kbps": 64,
+   "bytes": 4998,
+   "sha256": "65bc343dcd715445a101fa0c504908bf6452d02306e5f48f43d6568e75a08e4a",
+   "loud": -13.67,
+   "goal": -11.0,
+   "truePeak": -2.29,
+   "gain": 3.49,
+   "loop": null,
+   "low": 0.3299,
+   "body": 0.2911,
+   "bodyMix": null,
+   "notes": [
+    "limited 3.0 dB",
+    "2.1 dB under the goal (peak bound)"
+   ]
+  },
+  "max_win.mp3": {
+   "event": "max_win",
+   "take": 1,
+   "raw": "max_win.mp3",
+   "fmt": "mp3",
+   "dur": 2.175,
+   "ch": 2,
+   "kbps": 112,
+   "bytes": 31248,
+   "sha256": "2283a65348f4ceeb6123de58e707abbae5a7c882c4d2fec9cabcf03c1706ee6d",
+   "loud": -11.34,
+   "goal": -11.0,
+   "truePeak": -3.5,
+   "gain": -5.43,
+   "loop": null,
+   "low": 0.1764,
+   "body": 0.0987,
+   "bodyMix": null,
+   "notes": []
+  },
+  "max_win.webm": {
+   "event": "max_win",
+   "take": 1,
+   "raw": "max_win.mp3",
+   "fmt": "webm",
+   "dur": 2.175,
+   "ch": 2,
+   "kbps": 80,
+   "bytes": 20271,
+   "sha256": "7322b8013e39fa85d5514563fcffab090f0bff9ab3f5d0457e4bb392c257604e",
+   "loud": -11.06,
+   "goal": -11.0,
+   "truePeak": -2.94,
+   "gain": -5.43,
+   "loop": null,
+   "low": 0.1778,
+   "body": 0.0996,
+   "bodyMix": null,
+   "notes": []
+  }
+ },
+ "tracks": {
+  "base": {
+   "webm": {
+    "file": "music_base",
+    "fmt": "webm",
+    "raw": "music_base.mp3",
+    "bpm": 96,
+    "beats": 4,
+    "loop": [
+     0.25,
+     27.75
+    ],
+    "dur": 27.5,
+    "gain": 1.0,
+    "bytes": 355654,
+    "loud": -16.58,
+    "truePeak": -2.06,
+    "seam": {
+     "step": 0.004814111371530071,
+     "level": 19.153526165648586,
+     "levelRef": 8.14080621539223,
+     "spec": 0.6069804999011863
+    },
+    "notes": [
+     "11 bars of 4/4 at 96.0 BPM (27.5 s), start 0.05 s, similarity 0.915 (best 0.924)",
+     "0.6 dB under the goal (peak bound)"
+    ]
+   },
+   "mp3": {
+    "file": "music_base",
+    "fmt": "mp3",
+    "raw": "music_base.mp3",
+    "bpm": 96,
+    "beats": 4,
+    "loop": [
+     0.25,
+     27.75
+    ],
+    "dur": 27.5,
+    "gain": 1.0,
+    "bytes": 392784,
+    "loud": -17.02,
+    "truePeak": -2.77,
+    "seam": {
+     "step": 0.004814111371530071,
+     "level": 19.153526165648586,
+     "levelRef": 8.14080621539223,
+     "spec": 0.6069804999011863
+    },
+    "notes": [
+     "11 bars of 4/4 at 96.0 BPM (27.5 s), start 0.05 s, similarity 0.915 (best 0.924)",
+     "0.6 dB under the goal (peak bound)"
+    ]
+   },
+   "main": {
+    "file": "music_base",
+    "fmt": "webm",
+    "raw": "music_base.mp3",
+    "bpm": 96,
+    "beats": 4,
+    "loop": [
+     0.25,
+     27.75
+    ],
+    "dur": 27.5,
+    "gain": 1.0,
+    "bytes": 355654,
+    "loud": -16.58,
+    "truePeak": -2.06,
+    "seam": {
+     "step": 0.004814111371530071,
+     "level": 19.153526165648586,
+     "levelRef": 8.14080621539223,
+     "spec": 0.6069804999011863
+    },
+    "notes": [
+     "11 bars of 4/4 at 96.0 BPM (27.5 s), start 0.05 s, similarity 0.915 (best 0.924)",
+     "0.6 dB under the goal (peak bound)"
+    ]
+   }
+  },
+  "bonus": {
+   "webm": {
+    "file": "music_bonus",
+    "fmt": "webm",
+    "raw": "music_bonus.mp3",
+    "bpm": 124,
+    "beats": 4,
+    "loop": [
+     0.25,
+     19.60483
+    ],
+    "dur": 19.355,
+    "gain": 1.0,
+    "bytes": 217313,
+    "loud": -16.69,
+    "truePeak": -2.35,
+    "seam": {
+     "step": 0.2272345552381867,
+     "level": 3.5583963520899395,
+     "levelRef": 6.500059650674453,
+     "spec": 0.4526516878702512
+    },
+    "notes": [
+     "10 bars of 4/4 at 124.0 BPM (19.4 s), start 0.06 s, similarity 0.917 (best 0.917)"
+    ]
+   },
+   "mp3": {
+    "file": "music_bonus",
+    "fmt": "mp3",
+    "raw": "music_bonus.mp3",
+    "bpm": 124,
+    "beats": 4,
+    "loop": [
+     0.25,
+     19.60483
+    ],
+    "dur": 19.355,
+    "gain": 1.0,
+    "bytes": 278880,
+    "loud": -17.42,
+    "truePeak": -3.14,
+    "seam": {
+     "step": 0.2272345552381867,
+     "level": 3.5583963520899395,
+     "levelRef": 6.500059650674453,
+     "spec": 0.4526516878702512
+    },
+    "notes": [
+     "10 bars of 4/4 at 124.0 BPM (19.4 s), start 0.06 s, similarity 0.917 (best 0.917)"
+    ]
+   },
+   "main": {
+    "file": "music_bonus",
+    "fmt": "webm",
+    "raw": "music_bonus.mp3",
+    "bpm": 124,
+    "beats": 4,
+    "loop": [
+     0.25,
+     19.60483
+    ],
+    "dur": 19.355,
+    "gain": 1.0,
+    "bytes": 217313,
+    "loud": -16.69,
+    "truePeak": -2.35,
+    "seam": {
+     "step": 0.2272345552381867,
+     "level": 3.5583963520899395,
+     "levelRef": 6.500059650674453,
+     "spec": 0.4526516878702512
+    },
+    "notes": [
+     "10 bars of 4/4 at 124.0 BPM (19.4 s), start 0.06 s, similarity 0.917 (best 0.917)"
+    ]
+   }
+  },
+  "gizli": {
+   "webm": {
+    "file": "music_gizli",
+    "fmt": "webm",
+    "raw": "music_gizli.mp3",
+    "bpm": 112,
+    "beats": 4,
+    "loop": [
+     0.25,
+     21.78625
+    ],
+    "dur": 21.536,
+    "gain": 1.0,
+    "bytes": 236918,
+    "loud": -17.17,
+    "truePeak": -2.0,
+    "seam": {
+     "step": 0.3220318111390646,
+     "level": -1.9671833221248995,
+     "levelRef": 8.846927402298387,
+     "spec": 0.16184611407655872
+    },
+    "notes": [
+     "10 bars of 4/4 at 111.4 BPM (21.5 s), start 0.02 s, similarity 0.832 (best 0.849)",
+     "0.7 dB under the goal (peak bound)"
+    ]
+   },
+   "mp3": {
+    "file": "music_gizli",
+    "fmt": "mp3",
+    "raw": "music_gizli.mp3",
+    "bpm": 112,
+    "beats": 4,
+    "loop": [
+     0.25,
+     21.78625
+    ],
+    "dur": 21.536,
+    "gain": 1.0,
+    "bytes": 309456,
+    "loud": -17.12,
+    "truePeak": -2.62,
+    "seam": {
+     "step": 0.3220318111390646,
+     "level": -1.9671833221248995,
+     "levelRef": 8.846927402298387,
+     "spec": 0.16184611407655872
+    },
+    "notes": [
+     "10 bars of 4/4 at 111.4 BPM (21.5 s), start 0.02 s, similarity 0.832 (best 0.849)",
+     "0.7 dB under the goal (peak bound)"
+    ]
+   },
+   "main": {
+    "file": "music_gizli",
+    "fmt": "webm",
+    "raw": "music_gizli.mp3",
+    "bpm": 112,
+    "beats": 4,
+    "loop": [
+     0.25,
+     21.78625
+    ],
+    "dur": 21.536,
+    "gain": 1.0,
+    "bytes": 236918,
+    "loud": -17.17,
+    "truePeak": -2.0,
+    "seam": {
+     "step": 0.3220318111390646,
+     "level": -1.9671833221248995,
+     "levelRef": 8.846927402298387,
+     "spec": 0.16184611407655872
+    },
+    "notes": [
+     "10 bars of 4/4 at 111.4 BPM (21.5 s), start 0.02 s, similarity 0.832 (best 0.849)",
+     "0.7 dB under the goal (peak bound)"
+    ]
+   }
+  }
+ },
+ "rejected": [
+  {
+   "t": "2026-12-01T09:13:41Z",
+   "event": "deal",
+   "take": 1,
+   "raw": "deal.mp3",
+   "why": "too peaky: 4.7 dB under the level even after 6 dB of limiting (a spike with no body)",
+   "moved": "deal__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:13:52Z",
+   "event": "deal",
+   "take": 4,
+   "raw": "deal_4.mp3",
+   "why": "too peaky: 4.3 dB under the level even after 6 dB of limiting (a spike with no body)",
+   "moved": "deal_4__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:13:53Z",
+   "event": "shell_open",
+   "take": 1,
+   "raw": "shell_open.mp3",
+   "why": "off brand: centroid 4145 Hz outside 100-3600 Hz",
+   "moved": "shell_open__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:13:59Z",
+   "event": "shell_open",
+   "take": 3,
+   "raw": "shell_open_3.mp3",
+   "why": "off brand: centroid 4656 Hz outside 100-3600 Hz",
+   "moved": "shell_open_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:00Z",
+   "event": "shell_open",
+   "take": 4,
+   "raw": "shell_open_4.mp3",
+   "why": "too faint (peak -42 dBFS)",
+   "moved": "shell_open_4__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:01Z",
+   "event": "shell_open",
+   "take": 5,
+   "raw": "shell_open_5.mp3",
+   "why": "too faint (peak -32 dBFS)",
+   "moved": "shell_open_5__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:02Z",
+   "event": "plate_blank",
+   "take": 1,
+   "raw": "plate_blank.mp3",
+   "why": "too peaky: 3.6 dB under the level even after 6 dB of limiting (a spike with no body)",
+   "moved": "plate_blank__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:02Z",
+   "event": "plate_blank",
+   "take": 2,
+   "raw": "plate_blank_2.mp3",
+   "why": "too faint after the low cut (needs +28 dB)",
+   "moved": "plate_blank_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:03Z",
+   "event": "plate_blank",
+   "take": 3,
+   "raw": "plate_blank_3.mp3",
+   "why": "too faint after the low cut (needs +22 dB)",
+   "moved": "plate_blank_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:05Z",
+   "event": "plate_small",
+   "take": 1,
+   "raw": "plate_small.mp3",
+   "why": "too peaky: 5.5 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_small__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:06Z",
+   "event": "plate_small",
+   "take": 2,
+   "raw": "plate_small_2.mp3",
+   "why": "too peaky: 8.5 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_small_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:14Z",
+   "event": "plate_mid",
+   "take": 1,
+   "raw": "plate_mid.mp3",
+   "why": "off brand: centroid 5109 Hz outside 200-4800 Hz",
+   "moved": "plate_mid__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:15Z",
+   "event": "plate_mid",
+   "take": 2,
+   "raw": "plate_mid_2.mp3",
+   "why": "too peaky: 3.8 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_mid_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:16Z",
+   "event": "plate_mid",
+   "take": 3,
+   "raw": "plate_mid_3.mp3",
+   "why": "too faint after the low cut (needs +21 dB)",
+   "moved": "plate_mid_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:17Z",
+   "event": "plate_big",
+   "take": 1,
+   "raw": "plate_big.mp3",
+   "why": "too faint (peak -40 dBFS)",
+   "moved": "plate_big__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:18Z",
+   "event": "plate_big",
+   "take": 2,
+   "raw": "plate_big_2.mp3",
+   "why": "off brand: centroid 9252 Hz outside 200-4800 Hz",
+   "moved": "plate_big_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:19Z",
+   "event": "plate_big",
+   "take": 3,
+   "raw": "plate_big_3.mp3",
+   "why": "off brand: centroid 136 Hz outside 200-4800 Hz",
+   "moved": "plate_big_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:20Z",
+   "event": "double_agent",
+   "take": 1,
+   "raw": "double_agent.mp3",
+   "why": "too peaky: 4.4 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "double_agent__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:21Z",
+   "event": "double_agent",
+   "take": 2,
+   "raw": "double_agent_2.mp3",
+   "why": "too peaky: 6.8 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "double_agent_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:22Z",
+   "event": "double_agent",
+   "take": 3,
+   "raw": "double_agent_3.mp3",
+   "why": "too peaky: 6.3 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "double_agent_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:23Z",
+   "event": "file_up",
+   "take": 1,
+   "raw": "file_up.mp3",
+   "why": "too faint after the low cut (needs +24 dB)",
+   "moved": "file_up__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:24Z",
+   "event": "file_up",
+   "take": 2,
+   "raw": "file_up_2.mp3",
+   "why": "too peaky: 5.9 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:25Z",
+   "event": "file_up",
+   "take": 3,
+   "raw": "file_up_3.mp3",
+   "why": "off brand: centroid 6294 Hz outside 120-5000 Hz",
+   "moved": "file_up_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:26Z",
+   "event": "file_up",
+   "take": 4,
+   "raw": "file_up_4.mp3",
+   "why": "too peaky: 7.9 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up_4__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:37Z",
+   "event": "file_stamp",
+   "take": 2,
+   "raw": "file_stamp_2.mp3",
+   "why": "too faint (peak -39 dBFS)",
+   "moved": "file_stamp_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:38Z",
+   "event": "file_stamp",
+   "take": 3,
+   "raw": "file_stamp_3.mp3",
+   "why": "too peaky: 4.7 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_stamp_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:45Z",
+   "event": "microfilm",
+   "take": 2,
+   "raw": "microfilm_2.mp3",
+   "why": "off brand: centroid 10389 Hz outside 200-4800 Hz",
+   "moved": "microfilm_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:46Z",
+   "event": "microfilm",
+   "take": 3,
+   "raw": "microfilm_3.mp3",
+   "why": "too peaky: 4.8 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "microfilm_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:48Z",
+   "event": "trigger",
+   "take": 1,
+   "raw": "trigger.mp3",
+   "why": "off brand: centroid 7113 Hz outside 120-4200 Hz",
+   "moved": "trigger__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:49Z",
+   "event": "trigger",
+   "take": 2,
+   "raw": "trigger_2.mp3",
+   "why": "off brand: centroid 9499 Hz outside 120-4200 Hz",
+   "moved": "trigger_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:57Z",
+   "event": "special_in",
+   "take": 2,
+   "raw": "special_in_2.mp3",
+   "why": "sub only: 95% of the energy under 150 Hz (a phone speaker plays nothing)",
+   "moved": "special_in_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:58Z",
+   "event": "special_out",
+   "take": 1,
+   "raw": "special_out.mp3",
+   "why": "off brand: 79% of the energy under 150 Hz (limit 75%)",
+   "moved": "special_out__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:14:59Z",
+   "event": "special_out",
+   "take": 2,
+   "raw": "special_out_2.mp3",
+   "why": "off brand: 83% of the energy under 150 Hz (limit 75%)",
+   "moved": "special_out_2__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:15:21Z",
+   "event": "title_in",
+   "take": 3,
+   "raw": "title_in_3.mp3",
+   "why": "off brand: centroid 5129 Hz outside 200-4800 Hz",
+   "moved": "title_in_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:15:22Z",
+   "event": "title_out",
+   "take": 1,
+   "raw": "title_out.mp3",
+   "why": "sub only: 100% of the energy under 150 Hz (a phone speaker plays nothing)",
+   "moved": "title_out__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:16:18Z",
+   "event": "count_end",
+   "take": 1,
+   "raw": "count_end.mp3",
+   "why": "off brand: centroid 7734 Hz outside 200-4800 Hz",
+   "moved": "count_end__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:16:37Z",
+   "event": "tier_up",
+   "take": 3,
+   "raw": "tier_up_3.mp3",
+   "why": "too peaky: 5.0 dB under the level even after 3 dB of limiting (a spike with no body)",
+   "moved": "tier_up_3__1.mp3"
+  },
+  {
+   "t": "2026-12-01T09:18:55Z",
+   "event": "deal",
+   "take": 1,
+   "raw": "deal.mp3",
+   "why": "too peaky: 4.8 dB under the level even after 6 dB of limiting (a spike with no body)",
+   "moved": "deal__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:07Z",
+   "event": "shell_open",
+   "take": 1,
+   "raw": "shell_open.mp3",
+   "why": "too faint after the low cut (needs +44 dB)",
+   "moved": "shell_open__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:23Z",
+   "event": "shell_open",
+   "take": 5,
+   "raw": "shell_open_5.mp3",
+   "why": "off brand: 88% of the energy under 150 Hz (limit 75%)",
+   "moved": "shell_open_5__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:24Z",
+   "event": "plate_blank",
+   "take": 1,
+   "raw": "plate_blank.mp3",
+   "why": "too peaky: 4.8 dB under the level even after 6 dB of limiting (a spike with no body)",
+   "moved": "plate_blank__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:25Z",
+   "event": "plate_blank",
+   "take": 2,
+   "raw": "plate_blank_2.mp3",
+   "why": "too faint after the low cut (needs +23 dB)",
+   "moved": "plate_blank_2__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:31Z",
+   "event": "plate_small",
+   "take": 1,
+   "raw": "plate_small.mp3",
+   "why": "too peaky: 10.7 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_small__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:43Z",
+   "event": "plate_mid",
+   "take": 1,
+   "raw": "plate_mid.mp3",
+   "why": "too peaky: 5.7 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_mid__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:19:49Z",
+   "event": "plate_mid",
+   "take": 3,
+   "raw": "plate_mid_3.mp3",
+   "why": "too peaky: 11.2 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_mid_3__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:20:21Z",
+   "event": "double_agent",
+   "take": 3,
+   "raw": "double_agent_3.mp3",
+   "why": "too faint after the low cut (needs +27 dB)",
+   "moved": "double_agent_3__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:20:22Z",
+   "event": "file_up",
+   "take": 1,
+   "raw": "file_up.mp3",
+   "why": "too peaky: 6.0 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:20:35Z",
+   "event": "file_up",
+   "take": 3,
+   "raw": "file_up_3.mp3",
+   "why": "too peaky: 5.4 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up_3__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:20:36Z",
+   "event": "file_up",
+   "take": 4,
+   "raw": "file_up_4.mp3",
+   "why": "too faint (peak -34 dBFS)",
+   "moved": "file_up_4__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:20:52Z",
+   "event": "file_stamp",
+   "take": 2,
+   "raw": "file_stamp_2.mp3",
+   "why": "too faint after the low cut (needs +23 dB)",
+   "moved": "file_stamp_2__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:21:49Z",
+   "event": "trigger",
+   "take": 2,
+   "raw": "trigger_2.mp3",
+   "why": "sub only: 94% of the energy under 150 Hz (a phone speaker plays nothing)",
+   "moved": "trigger_2__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:22:19Z",
+   "event": "special_out",
+   "take": 2,
+   "raw": "special_out_2.mp3",
+   "why": "too peaky: 8.2 dB under the level even after 3 dB of limiting (a spike with no body)",
+   "moved": "special_out_2__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:22:59Z",
+   "event": "title_in",
+   "take": 3,
+   "raw": "title_in_3.mp3",
+   "why": "off brand: centroid 160 Hz outside 200-4800 Hz",
+   "moved": "title_in_3__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:26:09Z",
+   "event": "count_end",
+   "take": 1,
+   "raw": "count_end.mp3",
+   "why": "too faint (peak -31 dBFS)",
+   "moved": "count_end__2.mp3"
+  },
+  {
+   "t": "2026-12-01T09:31:40Z",
+   "event": "plate_blank",
+   "take": 1,
+   "raw": "plate_blank.mp3",
+   "why": "too faint after the low cut (needs +25 dB)",
+   "moved": "plate_blank__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:13Z",
+   "event": "plate_mid",
+   "take": 1,
+   "raw": "plate_mid.mp3",
+   "why": "too peaky: 9.4 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "plate_mid__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:20Z",
+   "event": "plate_mid",
+   "take": 3,
+   "raw": "plate_mid_3.mp3",
+   "why": "off brand: centroid 8535 Hz outside 200-4800 Hz",
+   "moved": "plate_mid_3__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:34Z",
+   "event": "double_agent",
+   "take": 3,
+   "raw": "double_agent_3.mp3",
+   "why": "too faint after the low cut (needs +20 dB)",
+   "moved": "double_agent_3__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:35Z",
+   "event": "file_up",
+   "take": 1,
+   "raw": "file_up.mp3",
+   "why": "too peaky: 3.6 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:47Z",
+   "event": "file_up",
+   "take": 3,
+   "raw": "file_up_3.mp3",
+   "why": "too peaky: 3.8 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up_3__3.mp3"
+  },
+  {
+   "t": "2026-12-01T09:32:49Z",
+   "event": "file_up",
+   "take": 4,
+   "raw": "file_up_4.mp3",
+   "why": "too peaky: 8.1 dB under the level even after 4 dB of limiting (a spike with no body)",
+   "moved": "file_up_4__3.mp3"
+  }
+ ]
+}

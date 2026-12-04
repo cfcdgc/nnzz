@@ -1,0 +1,910 @@
+{
+  "game": "matryoshka_agent",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-01T08:16:16.408Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "rsFloorRule": 720,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "1 doll",
+      "dolls": 1,
+      "rtp": 96.22,
+      "hitRate": 0.4915,
+      "hitOneIn": 2.03,
+      "maxWin": 10000,
+      "maxWinOneIn": 4903566,
+      "maxWinNaturalRounds": 524,
+      "tilt": 0.0025,
+      "naturalRtp": 96,
+      "books": 181000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.99514351,
+          "oneIn": 1,
+          "naturalMeanX": 0.4516,
+          "maxWinRounds": 0,
+          "tableShare": 0.99514351
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.004734946017,
+          "oneIn": 211.2,
+          "naturalMeanX": 96.1763,
+          "maxWinRounds": 0,
+          "tableShare": 0.004734946017
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.000004183982657,
+          "oneIn": 239006.73,
+          "naturalMeanX": 2240.4942,
+          "maxWinRounds": 121,
+          "tableShare": 0.000004183982641
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.0001109101428,
+          "oneIn": 9016.31,
+          "naturalMeanX": 295.1714,
+          "maxWinRounds": 8,
+          "tableShare": 0.0001109101427
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 2.398572431e-7,
+          "oneIn": 4169146.56,
+          "naturalMeanX": 2497.6904,
+          "maxWinRounds": 152,
+          "tableShare": 2.398572312e-7
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00000621,
+          "oneIn": 161030.6,
+          "naturalMeanX": 2014.5942,
+          "maxWinRounds": 243,
+          "tableShare": 0.000006209999981
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 211.01,
+          "oneInDolls": 211,
+          "meanWinX": 96.0617
+        },
+        "redsquare": {
+          "oneIn": 94039.41,
+          "oneInDolls": 94039.4,
+          "meanWinX": 2005.9367
+        },
+        "deepcover": {
+          "oneIn": 8996.85,
+          "oneInDolls": 8996.9,
+          "meanWinX": 294.1524
+        }
+      },
+      "specialOneInDolls": 205.9,
+      "bigWins": {
+        "atLeast100xOneIn": 645,
+        "plateShare": 0.0583,
+        "multiplierShare": 0.9417,
+        "x10DollShare": 0.9146
+      },
+      "redSquare": {
+        "min": 745.5,
+        "p10": 1023,
+        "median": 1354.5,
+        "mean": 1879.08,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 14.173,
+        "stdDevPerCost": 14.173,
+        "pAtLeast5000x": 9.519e-7,
+        "pAtLeast10000x": 2.039e-7,
+        "etlOver40xCost": 0.48,
+        "cvar1pctBet": 58.6,
+        "cvar1pctPerCost": 58.59
+      },
+      "seconds": 63.1
+    },
+    "x5": {
+      "cost": 5,
+      "label": "5 dolls",
+      "dolls": 5,
+      "rtp": 96.22,
+      "hitRate": 0.9661,
+      "hitOneIn": 1.04,
+      "maxWin": 10000,
+      "maxWinOneIn": 1057681,
+      "maxWinNaturalRounds": 469,
+      "tilt": 0.0313,
+      "naturalRtp": 94.68,
+      "books": 131000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 50000,
+          "probability": 0.9759522623,
+          "oneIn": 1.02,
+          "naturalMeanX": 2.2397,
+          "maxWinRounds": 0,
+          "tableShare": 0.9759522623
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.0234403626,
+          "oneIn": 42.66,
+          "naturalMeanX": 96.8212,
+          "maxWinRounds": 0,
+          "tableShare": 0.0234403626
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.00002071281705,
+          "oneIn": 48279.29,
+          "naturalMeanX": 2228.4515,
+          "maxWinRounds": 113,
+          "tableShare": 0.00002071281708
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.0005544136782,
+          "oneIn": 1803.71,
+          "naturalMeanX": 300.2383,
+          "maxWinRounds": 9,
+          "tableShare": 0.0005544136781
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 0.000001198989859,
+          "oneIn": 834035.41,
+          "naturalMeanX": 2511.438,
+          "maxWinRounds": 138,
+          "tableShare": 0.000001198989935
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00003104961436,
+          "oneIn": 32206.52,
+          "naturalMeanX": 2022.2578,
+          "maxWinRounds": 209,
+          "tableShare": 0.00003104961438
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 42.62,
+          "oneInDolls": 213.1,
+          "meanWinX": 96.6069
+        },
+        "redsquare": {
+          "oneIn": 18881.83,
+          "oneInDolls": 94409.1,
+          "meanWinX": 2020.7594
+        },
+        "deepcover": {
+          "oneIn": 1799.81,
+          "oneInDolls": 8999.1,
+          "meanWinX": 303.1631
+        }
+      },
+      "specialOneInDolls": 207.9,
+      "bigWins": {
+        "atLeast100xOneIn": 125,
+        "plateShare": 0.0651,
+        "multiplierShare": 0.9349,
+        "x10DollShare": 0.9065
+      },
+      "redSquare": {
+        "min": 757.5,
+        "p10": 1026,
+        "median": 1365,
+        "mean": 1908.55,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 31.965,
+        "stdDevPerCost": 6.393,
+        "pAtLeast5000x": 0.000005452,
+        "pAtLeast10000x": 9.455e-7,
+        "etlOver40xCost": 0.2069,
+        "cvar1pctBet": 193.8,
+        "cvar1pctPerCost": 38.76
+      },
+      "seconds": 51
+    },
+    "x10": {
+      "cost": 10,
+      "label": "10 dolls",
+      "dolls": 10,
+      "rtp": 96.22,
+      "hitRate": 0.9989,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 463250,
+      "maxWinNaturalRounds": 548,
+      "tilt": 0.0406,
+      "naturalRtp": 94.63,
+      "books": 111000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 30000,
+          "probability": 0.9524828183,
+          "oneIn": 1.05,
+          "naturalMeanX": 4.5079,
+          "maxWinRounds": 0,
+          "tableShare": 0.9524828183
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.04630328593,
+          "oneIn": 21.6,
+          "naturalMeanX": 99.5542,
+          "maxWinRounds": 0,
+          "tableShare": 0.04630328593
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.00004091538628,
+          "oneIn": 24440.68,
+          "naturalMeanX": 2251.9944,
+          "maxWinRounds": 154,
+          "tableShare": 0.00004091538646
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.001108484889,
+          "oneIn": 902.13,
+          "naturalMeanX": 302.9529,
+          "maxWinRounds": 7,
+          "tableShare": 0.001108484889
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 0.000002397239087,
+          "oneIn": 417146.54,
+          "naturalMeanX": 2509.3938,
+          "maxWinRounds": 141,
+          "tableShare": 0.00000239723933
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00006209826464,
+          "oneIn": 16103.51,
+          "naturalMeanX": 2025.0063,
+          "maxWinRounds": 246,
+          "tableShare": 0.00006209826464
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 21.58,
+          "oneInDolls": 215.8,
+          "meanWinX": 97.4536
+        },
+        "redsquare": {
+          "oneIn": 9486.77,
+          "oneInDolls": 94867.7,
+          "meanWinX": 2035.9273
+        },
+        "deepcover": {
+          "oneIn": 900.19,
+          "oneInDolls": 9001.9,
+          "meanWinX": 305.5655
+        }
+      },
+      "specialOneInDolls": 210.5,
+      "bigWins": {
+        "atLeast100xOneIn": 61,
+        "plateShare": 0.0756,
+        "multiplierShare": 0.9244,
+        "x10DollShare": 0.8918
+      },
+      "redSquare": {
+        "min": 754.5,
+        "p10": 1024.5,
+        "median": 1362,
+        "mean": 1896.22,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 45.016,
+        "stdDevPerCost": 4.502,
+        "pAtLeast5000x": 0.00001072,
+        "pAtLeast10000x": 0.000002159,
+        "etlOver40xCost": 0.0861,
+        "cvar1pctBet": 282.4,
+        "cvar1pctPerCost": 28.24
+      },
+      "seconds": 41.3
+    },
+    "base_ante": {
+      "cost": 1.5,
+      "label": "1 doll, Double Agents",
+      "dolls": 1,
+      "rtp": 96.22,
+      "hitRate": 0.4915,
+      "hitOneIn": 2.03,
+      "maxWin": 10000,
+      "maxWinOneIn": 3671632,
+      "maxWinNaturalRounds": 515,
+      "tilt": -0.0092,
+      "naturalRtp": 96.99,
+      "books": 181000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.99221401,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.6516,
+          "maxWinRounds": 0,
+          "tableShare": 0.99221401
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.007598915303,
+          "oneIn": 131.6,
+          "naturalMeanX": 95.826,
+          "maxWinRounds": 0,
+          "tableShare": 0.007598915302
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.000006714697427,
+          "oneIn": 148927.04,
+          "naturalMeanX": 2215.2057,
+          "maxWinRounds": 125,
+          "tableShare": 0.000006714697403
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.0001737741913,
+          "oneIn": 5754.59,
+          "naturalMeanX": 298.3412,
+          "maxWinRounds": 9,
+          "tableShare": 0.0001737741912
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 3.758087169e-7,
+          "oneIn": 2660928.17,
+          "naturalMeanX": 2499.5517,
+          "maxWinRounds": 144,
+          "tableShare": 3.758087309e-7
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00000621,
+          "oneIn": 161030.6,
+          "naturalMeanX": 2015.5003,
+          "maxWinRounds": 237,
+          "tableShare": 0.000006210000035
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 131.48,
+          "oneInDolls": 131.5,
+          "meanWinX": 94.7425
+        },
+        "redsquare": {
+          "oneIn": 75185.64,
+          "oneInDolls": 75185.6,
+          "meanWinX": 1984.9272
+        },
+        "deepcover": {
+          "oneIn": 5742.18,
+          "oneInDolls": 5742.2,
+          "meanWinX": 294.4725
+        }
+      },
+      "specialOneInDolls": 128.4,
+      "bigWins": {
+        "atLeast100xOneIn": 405,
+        "plateShare": 0.0585,
+        "multiplierShare": 0.9415,
+        "x10DollShare": 0.9117
+      },
+      "redSquare": {
+        "min": 774,
+        "p10": 1021.5,
+        "median": 1353,
+        "mean": 1858.79,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 17.009,
+        "stdDevPerCost": 11.339,
+        "pAtLeast5000x": 0.000001273,
+        "pAtLeast10000x": 2.724e-7,
+        "etlOver40xCost": 0.4453,
+        "cvar1pctBet": 86.4,
+        "cvar1pctPerCost": 57.61
+      },
+      "seconds": 11.9
+    },
+    "x5_ante": {
+      "cost": 7.5,
+      "label": "5 dolls, Double Agents",
+      "dolls": 5,
+      "rtp": 96.22,
+      "hitRate": 0.9671,
+      "hitOneIn": 1.03,
+      "maxWin": 10000,
+      "maxWinOneIn": 811410,
+      "maxWinNaturalRounds": 531,
+      "tilt": 0.0099,
+      "naturalRtp": 95.73,
+      "books": 131000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 50000,
+          "probability": 0.9616715648,
+          "oneIn": 1.04,
+          "naturalMeanX": 3.2369,
+          "maxWinRounds": 0,
+          "tableShare": 0.9616715648
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.03739391776,
+          "oneIn": 26.74,
+          "naturalMeanX": 97.9856,
+          "maxWinRounds": 0,
+          "tableShare": 0.03739391776
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.00003304272168,
+          "oneIn": 30263.85,
+          "naturalMeanX": 2253.6092,
+          "maxWinRounds": 119,
+          "tableShare": 0.00003304272159
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.0008685468044,
+          "oneIn": 1151.35,
+          "naturalMeanX": 300.5192,
+          "maxWinRounds": 5,
+          "tableShare": 0.0008685468045
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 0.000001878342565,
+          "oneIn": 532384.25,
+          "naturalMeanX": 2495.7665,
+          "maxWinRounds": 150,
+          "tableShare": 0.000001878342573
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00003104961436,
+          "oneIn": 32206.52,
+          "naturalMeanX": 2023.752,
+          "maxWinRounds": 257,
+          "tableShare": 0.0000310496146
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 26.72,
+          "oneInDolls": 133.6,
+          "meanWinX": 95.5505
+        },
+        "redsquare": {
+          "oneIn": 15158.3,
+          "oneInDolls": 75791.5,
+          "meanWinX": 2017.1105
+        },
+        "deepcover": {
+          "oneIn": 1148.86,
+          "oneInDolls": 5744.3,
+          "meanWinX": 297.7961
+        }
+      },
+      "specialOneInDolls": 130.5,
+      "bigWins": {
+        "atLeast100xOneIn": 80,
+        "plateShare": 0.0652,
+        "multiplierShare": 0.9348,
+        "x10DollShare": 0.8987
+      },
+      "redSquare": {
+        "min": 757.5,
+        "p10": 1026,
+        "median": 1356,
+        "mean": 1889.45,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 38.194,
+        "stdDevPerCost": 5.093,
+        "pAtLeast5000x": 0.000006904,
+        "pAtLeast10000x": 0.000001232,
+        "etlOver40xCost": 0.1291,
+        "cvar1pctBet": 245.1,
+        "cvar1pctPerCost": 32.68
+      },
+      "seconds": 14.1
+    },
+    "x10_ante": {
+      "cost": 15,
+      "label": "10 dolls, Double Agents",
+      "dolls": 10,
+      "rtp": 96.22,
+      "hitRate": 0.9991,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 369310,
+      "maxWinNaturalRounds": 508,
+      "tilt": 0.0257,
+      "naturalRtp": 95.23,
+      "books": 111000,
+      "layers": [
+        {
+          "ad": "masa",
+          "firstId": 1,
+          "sims": 30000,
+          "probability": 0.9248121985,
+          "oneIn": 1.08,
+          "naturalMeanX": 6.48,
+          "maxWinRounds": 0,
+          "tableShare": 0.9248121985
+        },
+        {
+          "ad": "safehouse",
+          "firstId": 10000001,
+          "sims": 25000,
+          "probability": 0.0733208755,
+          "oneIn": 13.64,
+          "naturalMeanX": 101.9775,
+          "maxWinRounds": 0,
+          "tableShare": 0.0733208755
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 20000001,
+          "sims": 8000,
+          "probability": 0.00006478918036,
+          "oneIn": 15434.68,
+          "naturalMeanX": 2261.0163,
+          "maxWinRounds": 135,
+          "tableShare": 0.00006478918041
+        },
+        {
+          "ad": "deepcover",
+          "firstId": 30000001,
+          "sims": 25000,
+          "probability": 0.001736283668,
+          "oneIn": 575.94,
+          "naturalMeanX": 307.8182,
+          "maxWinRounds": 9,
+          "tableShare": 0.001736283668
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 40000001,
+          "sims": 8000,
+          "probability": 0.000003754933529,
+          "oneIn": 266316.3,
+          "naturalMeanX": 2499.3558,
+          "maxWinRounds": 141,
+          "tableShare": 0.000003754933337
+        },
+        {
+          "ad": "redsquare",
+          "firstId": 50000001,
+          "sims": 15000,
+          "probability": 0.00006209826464,
+          "oneIn": 16103.51,
+          "naturalMeanX": 2006.9453,
+          "maxWinRounds": 223,
+          "tableShare": 0.00006209826507
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 13.63,
+          "oneInDolls": 136.3,
+          "meanWinX": 97.0228
+        },
+        "redsquare": {
+          "oneIn": 7654.54,
+          "oneInDolls": 76545.4,
+          "meanWinX": 2021.2528
+        },
+        "deepcover": {
+          "oneIn": 574.7,
+          "oneInDolls": 5747,
+          "meanWinX": 304.8918
+        }
+      },
+      "specialOneInDolls": 133,
+      "bigWins": {
+        "atLeast100xOneIn": 38,
+        "plateShare": 0.075,
+        "multiplierShare": 0.925,
+        "x10DollShare": 0.8847
+      },
+      "redSquare": {
+        "min": 754.5,
+        "p10": 1026,
+        "median": 1359,
+        "mean": 1894.71,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": null,
+      "risk": {
+        "stdDevBet": 54.201,
+        "stdDevPerCost": 3.613,
+        "pAtLeast5000x": 0.00001373,
+        "pAtLeast10000x": 0.000002708,
+        "etlOver40xCost": 0.0496,
+        "cvar1pctBet": 346.2,
+        "cvar1pctPerCost": 23.08
+      },
+      "seconds": 20.7
+    },
+    "safehouse": {
+      "cost": 100,
+      "label": "Safehouse",
+      "dolls": 8,
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 70499,
+      "maxWinNaturalRounds": 241,
+      "tilt": -0.0143,
+      "naturalRtp": 96.69,
+      "books": 115000,
+      "layers": [
+        {
+          "ad": "safehouse",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9991171412,
+          "oneIn": 1,
+          "naturalMeanX": 94.7923,
+          "maxWinRounds": 0,
+          "tableShare": 0.9991171412
+        },
+        {
+          "ad": "safehouse_rs",
+          "firstId": 10000001,
+          "sims": 15000,
+          "probability": 0.0008828588069,
+          "oneIn": 1132.68,
+          "naturalMeanX": 2246.2961,
+          "maxWinRounds": 241,
+          "tableShare": 0.0008828588016
+        }
+      ],
+      "specialRounds": {
+        "safehouse": {
+          "oneIn": 1,
+          "oneInDolls": null,
+          "meanWinX": 94.455
+        },
+        "redsquare": {
+          "oneIn": 1132.68,
+          "oneInDolls": null,
+          "meanWinX": 1999.1767
+        }
+      },
+      "specialOneInDolls": null,
+      "bigWins": {
+        "atLeast100xOneIn": 3,
+        "plateShare": 0.0593,
+        "multiplierShare": 0.9407,
+        "x10DollShare": 0.9099
+      },
+      "redSquare": {
+        "min": 790.5,
+        "p10": 1026,
+        "median": 1350,
+        "mean": 1872.45,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": {
+        "min": 4.7,
+        "p10": 26.3,
+        "median": 63,
+        "mean": 96.22,
+        "belowPricePct": 70.463,
+        "price": 100
+      },
+      "risk": {
+        "stdDevBet": 125.006,
+        "stdDevPerCost": 1.25,
+        "pAtLeast5000x": 0.00007465,
+        "pAtLeast10000x": 0.00001418,
+        "etlOver40xCost": 0.0064,
+        "cvar1pctBet": 790.7,
+        "cvar1pctPerCost": 7.91
+      },
+      "seconds": 11.8
+    },
+    "deepcover": {
+      "cost": 300,
+      "label": "Deep Cover",
+      "dolls": 8,
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 3434,
+      "maxWinNaturalRounds": 315,
+      "tilt": -0.1223,
+      "naturalRtp": 101.12,
+      "books": 115000,
+      "layers": [
+        {
+          "ad": "deepcover",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9978420401,
+          "oneIn": 1,
+          "naturalMeanX": 298.5813,
+          "maxWinRounds": 25,
+          "tableShare": 0.99784204
+        },
+        {
+          "ad": "deepcover_rs",
+          "firstId": 10000001,
+          "sims": 15000,
+          "probability": 0.002157959902,
+          "oneIn": 463.4,
+          "naturalMeanX": 2507.7586,
+          "maxWinRounds": 290,
+          "tableShare": 0.00215796002
+        }
+      ],
+      "specialRounds": {
+        "deepcover": {
+          "oneIn": 1,
+          "oneInDolls": null,
+          "meanWinX": 284.4603
+        },
+        "redsquare": {
+          "oneIn": 463.49,
+          "oneInDolls": null,
+          "meanWinX": 1946.5269
+        }
+      },
+      "specialOneInDolls": null,
+      "bigWins": {
+        "atLeast100xOneIn": 1,
+        "plateShare": 0.0371,
+        "multiplierShare": 0.9629,
+        "x10DollShare": 0.9679
+      },
+      "redSquare": {
+        "min": 781.5,
+        "p10": 1023,
+        "median": 1338,
+        "mean": 1802.37,
+        "belowPricePct": 0,
+        "price": 300
+      },
+      "buy": {
+        "min": 71.3,
+        "p10": 121.4,
+        "median": 195.2,
+        "mean": 288.66,
+        "belowPricePct": 76.1473,
+        "price": 300
+      },
+      "risk": {
+        "stdDevBet": 443.474,
+        "stdDevPerCost": 1.478,
+        "pAtLeast5000x": 0.001386,
+        "pAtLeast10000x": 0.0002912,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 3885.6,
+        "cvar1pctPerCost": 12.95
+      },
+      "seconds": 14
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdInBand": true,
+    "baseSpecialRate": true,
+    "buysAlwaysWin": true,
+    "redSquareFloor": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "ad": "Matryoshka Agent",
+  "slug": "matryoshka-agent",
+  "surum": "0.1.0",
+  "marka": "burst",
+  "port": 8740,
+  "tanimlar": [
+    "game/sahne-oyun.js"
+  ]
+}

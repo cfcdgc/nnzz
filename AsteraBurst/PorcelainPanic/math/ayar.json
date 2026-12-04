@@ -1,0 +1,20 @@
+{
+  "oyun": "porcelain_panic",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 20000,
+    "katman": { "durdu": 200000, "taht": 40000, "taht100": 30000, "tahtTepe": 50000 },
+    "mod": {}
+  },
+  "paket": { "varsayilan": 3000, "angry": 6000, "calm": 6000, "raging": 6000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "angry",
+  "tabanIsabet": 3,
+  "tabanStd": [10, 20],
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

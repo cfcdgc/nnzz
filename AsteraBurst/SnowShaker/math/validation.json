@@ -1,0 +1,346 @@
+{
+  "checkedAt": "2026-12-03T01:06:23.534Z",
+  "fullVerification": true,
+  "engineSha256": "e1024157518ce34f95a2ccf3fbc0faaf1611cdd7c61965f8b48bcf135d475f46",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "light": {
+      "passed": true,
+      "books": 320000,
+      "engineSamples": 753,
+      "rtp": 96.22001,
+      "hitPct": 99.974287,
+      "maxWin": 25000,
+      "maxWinOneIn": 2433631,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "pct": 99.090909,
+          "want": 99.090909
+        },
+        {
+          "ad": "yildiz",
+          "pct": 0.827272,
+          "want": 0.827273
+        },
+        {
+          "ad": "yildiz100",
+          "pct": 0.063636,
+          "want": 0.063636
+        },
+        {
+          "ad": "yildizTepe",
+          "pct": 0.018181,
+          "want": 0.018182
+        }
+      ],
+      "bonuses": {
+        "x5": {
+          "meanWinX": 7.393,
+          "oneIn": 231.31
+        },
+        "x25": {
+          "meanWinX": 36.8408,
+          "oneIn": 759.61
+        },
+        "x10": {
+          "meanWinX": 14.7593,
+          "oneIn": 379.76
+        },
+        "x100": {
+          "meanWinX": 147.2803,
+          "oneIn": 1571.42
+        },
+        "x1000": {
+          "meanWinX": 1473.6877,
+          "oneIn": 5512.45
+        },
+        "x25000": {
+          "meanWinX": 25000,
+          "oneIn": 2433631.37
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 3219,
+        "taht_x5": 10000001,
+        "taht_x25": 10000003,
+        "taht_x10": 10000012,
+        "taht_x100": 20000001,
+        "taht_x1000": 30000001,
+        "taht_x25000": 30000225,
+        "maxWin": 30000225
+      },
+      "errors": []
+    },
+    "hard": {
+      "passed": true,
+      "books": 320000,
+      "engineSamples": 773,
+      "rtp": 96.219994,
+      "hitPct": 99.563423,
+      "maxWin": 25000,
+      "maxWinOneIn": 2443616,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "pct": 99.230769,
+          "want": 99.230769
+        },
+        {
+          "ad": "yildiz",
+          "pct": 0.699999,
+          "want": 0.7
+        },
+        {
+          "ad": "yildiz100",
+          "pct": 0.053846,
+          "want": 0.053846
+        },
+        {
+          "ad": "yildizTepe",
+          "pct": 0.015384,
+          "want": 0.015385
+        }
+      ],
+      "bonuses": {
+        "x5": {
+          "meanWinX": 7.6716,
+          "oneIn": 280.99
+        },
+        "x10": {
+          "meanWinX": 15.4963,
+          "oneIn": 437.98
+        },
+        "x25": {
+          "meanWinX": 38.2288,
+          "oneIn": 863.53
+        },
+        "x100": {
+          "meanWinX": 153.5801,
+          "oneIn": 1857.14
+        },
+        "x1000": {
+          "meanWinX": 1531.0738,
+          "oneIn": 6515.89
+        },
+        "x25000": {
+          "meanWinX": 25000,
+          "oneIn": 2663942.32
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 83,
+        "taht_x5": 10000001,
+        "taht_x10": 10000003,
+        "taht_x25": 10000006,
+        "taht_x100": 20000001,
+        "taht_x1000": 30000001,
+        "maxWin": 30000179,
+        "taht_x25000": 30000415
+      },
+      "errors": []
+    },
+    "wild": {
+      "passed": true,
+      "books": 320000,
+      "engineSamples": 825,
+      "rtp": 96.220003,
+      "hitPct": 96.143747,
+      "maxWin": 25000,
+      "maxWinOneIn": 2096060,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "pct": 99.375,
+          "want": 99.375
+        },
+        {
+          "ad": "yildiz",
+          "pct": 0.568749,
+          "want": 0.56875
+        },
+        {
+          "ad": "yildiz100",
+          "pct": 0.043749,
+          "want": 0.04375
+        },
+        {
+          "ad": "yildizTepe",
+          "pct": 0.012499,
+          "want": 0.0125
+        }
+      ],
+      "bonuses": {
+        "x10": {
+          "meanWinX": 15.5183,
+          "oneIn": 526.62
+        },
+        "x5": {
+          "meanWinX": 7.9194,
+          "oneIn": 362.17
+        },
+        "x25": {
+          "meanWinX": 42.6668,
+          "oneIn": 973.19
+        },
+        "x100": {
+          "meanWinX": 158.9978,
+          "oneIn": 2285.71
+        },
+        "x1000": {
+          "meanWinX": 1532.3806,
+          "oneIn": 8020.05
+        },
+        "x25000": {
+          "meanWinX": 25000,
+          "oneIn": 3199984.81
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 15,
+        "taht_x10": 10000001,
+        "taht_x5": 10000002,
+        "taht_x25": 10000009,
+        "taht_x100": 20000001,
+        "maxWin": 20003167,
+        "taht_x1000": 30000001,
+        "taht_x25000": 30000083
+      },
+      "errors": []
+    },
+    "blizzard": {
+      "passed": true,
+      "books": 320000,
+      "engineSamples": 1790,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "maxWin": 25000,
+      "maxWinOneIn": 34315,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "pct": 95.833333,
+          "want": 95.833333
+        },
+        {
+          "ad": "yildiz",
+          "pct": 4,
+          "want": 4
+        },
+        {
+          "ad": "yildiz100",
+          "pct": 0.145833,
+          "want": 0.145833
+        },
+        {
+          "ad": "yildizTepe",
+          "pct": 0.020833,
+          "want": 0.020833
+        }
+      ],
+      "bonuses": {
+        "x3": {
+          "meanWinX": 255.7033,
+          "oneIn": 85.5
+        },
+        "x5": {
+          "meanWinX": 429.8183,
+          "oneIn": 182.6
+        },
+        "x2": {
+          "meanWinX": 178.4975,
+          "oneIn": 43.8
+        },
+        "x10": {
+          "meanWinX": 838.3876,
+          "oneIn": 685.76
+        },
+        "x50": {
+          "meanWinX": 3577.9406,
+          "oneIn": 4800.09
+        }
+      },
+      "examples": {
+        "win": 1,
+        "maxWin": 13482,
+        "taht_x3": 10000001,
+        "taht_x5": 10000002,
+        "taht_x2": 10000003,
+        "taht_x10": 20000001,
+        "taht_x50": 30000001
+      },
+      "errors": []
+    },
+    "music": {
+      "passed": true,
+      "books": 320000,
+      "engineSamples": 5890,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "maxWin": 25000,
+      "maxWinOneIn": 4908,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "pct": 91.666666,
+          "want": 91.666667
+        },
+        {
+          "ad": "yildiz",
+          "pct": 7.999999,
+          "want": 8
+        },
+        {
+          "ad": "yildiz100",
+          "pct": 0.291666,
+          "want": 0.291667
+        },
+        {
+          "ad": "yildizTepe",
+          "pct": 0.041666,
+          "want": 0.041667
+        }
+      ],
+      "bonuses": {
+        "x2": {
+          "meanWinX": 486.8054,
+          "oneIn": 21.92
+        },
+        "x3": {
+          "meanWinX": 726.4972,
+          "oneIn": 42.46
+        },
+        "x5": {
+          "meanWinX": 1231.8666,
+          "oneIn": 92.31
+        },
+        "x10": {
+          "meanWinX": 2313.6721,
+          "oneIn": 342.9
+        },
+        "x50": {
+          "meanWinX": 8858.4426,
+          "oneIn": 2400.14
+        }
+      },
+      "examples": {
+        "win": 1,
+        "maxWin": 21886,
+        "taht_x2": 10000001,
+        "taht_x3": 10000002,
+        "taht_x5": 10000025,
+        "taht_x10": 20000001,
+        "taht_x50": 30000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

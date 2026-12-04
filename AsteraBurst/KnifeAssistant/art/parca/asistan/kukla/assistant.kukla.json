@@ -1,0 +1,275 @@
+{
+ "name": "assistant",
+ "size": [
+  520,
+  1074
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "rot": 0,
+   "size": [
+    186.5,
+    717.5
+   ],
+   "pivot": [
+    0.5013,
+    0.4878
+   ],
+   "z": 0,
+   "tex": "assistant_body"
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": 0.0,
+   "y": -310.0,
+   "rot": 0,
+   "size": [
+    173.0,
+    223.5
+   ],
+   "pivot": [
+    0.5477,
+    0.9202
+   ],
+   "z": -1,
+   "tex": "assistant_head"
+  },
+  {
+   "name": "plume",
+   "parent": "head",
+   "x": 23.15,
+   "y": -185.42,
+   "rot": 8,
+   "size": [
+    163.0,
+    161.0
+   ],
+   "pivot": [
+    0.6269,
+    0.9811
+   ],
+   "z": -2,
+   "tex": "assistant_plume"
+  },
+  {
+   "name": "upperArmL",
+   "parent": "body",
+   "x": -58.0,
+   "y": -275.0,
+   "rot": 147,
+   "size": [
+    58.0,
+    142.5
+   ],
+   "pivot": [
+    0.5043,
+    0.1399
+   ],
+   "z": -3,
+   "tex": "assistant_upperArmL"
+  },
+  {
+   "name": "forearmL",
+   "parent": "upperArmL",
+   "x": 0.0,
+   "y": 109.89,
+   "rot": 180,
+   "size": [
+    64.5,
+    191.0
+   ],
+   "pivot": [
+    0.5155,
+    0.9088
+   ],
+   "z": -4,
+   "tex": "assistant_forearmL"
+  },
+  {
+   "name": "cuffL",
+   "parent": "forearmL",
+   "x": 0.0,
+   "y": -96.61,
+   "rot": 0,
+   "size": [
+    52.5,
+    39.0
+   ],
+   "pivot": [
+    0.5403,
+    0.5564
+   ],
+   "z": 2,
+   "tex": "assistant_cuffL"
+  },
+  {
+   "name": "upperArmR",
+   "parent": "body",
+   "x": 57.0,
+   "y": -275.0,
+   "rot": 213,
+   "size": [
+    59.0,
+    143.0
+   ],
+   "pivot": [
+    0.5085,
+    0.1399
+   ],
+   "z": -3,
+   "tex": "assistant_upperArmR"
+  },
+  {
+   "name": "forearmR",
+   "parent": "upperArmR",
+   "x": 0.0,
+   "y": 109.89,
+   "rot": 180,
+   "size": [
+    65.0,
+    191.0
+   ],
+   "pivot": [
+    0.4692,
+    0.9088
+   ],
+   "z": -4,
+   "tex": "assistant_forearmR"
+  },
+  {
+   "name": "cuffR",
+   "parent": "forearmR",
+   "x": 0.0,
+   "y": -96.61,
+   "rot": 0,
+   "size": [
+    52.5,
+    39.0
+   ],
+   "pivot": [
+    0.5403,
+    0.5564
+   ],
+   "z": 2,
+   "tex": "assistant_cuffR"
+  },
+  {
+   "name": "ankleCuff",
+   "parent": "body",
+   "x": -2.25,
+   "y": 272.5,
+   "rot": 0,
+   "size": [
+    84.0,
+    46.0
+   ],
+   "pivot": [
+    0.5179,
+    0.5359
+   ],
+   "z": 2,
+   "tex": "assistant_ankleCuff"
+  },
+  {
+   "name": "freeArmKnife",
+   "parent": "body",
+   "x": 52.0,
+   "y": -270.0,
+   "rot": 0,
+   "size": [
+    158.5,
+    228.5
+   ],
+   "pivot": [
+    0.1107,
+    0.9022
+   ],
+   "z": -3,
+   "tex": "assistant_freeArmKnife",
+   "hide": true
+  },
+  {
+   "name": "freeArmHip",
+   "parent": "body",
+   "x": -53.0,
+   "y": -270.0,
+   "rot": -34,
+   "size": [
+    157.5,
+    171.0
+   ],
+   "pivot": [
+    0.9468,
+    0.1026
+   ],
+   "z": -3,
+   "tex": "assistant_freeArmHip",
+   "hide": true
+  },
+  {
+   "name": "head_brow",
+   "parent": "body",
+   "x": 0.0,
+   "y": -310.0,
+   "rot": 0,
+   "size": [
+    171.5,
+    225.0
+   ],
+   "pivot": [
+    0.5379,
+    0.9203
+   ],
+   "z": -1,
+   "tex": "assistant_head_brow",
+   "hide": true
+  },
+  {
+   "name": "head_closeshave",
+   "parent": "body",
+   "x": 0.0,
+   "y": -310.0,
+   "rot": 0,
+   "size": [
+    173.0,
+    225.5
+   ],
+   "pivot": [
+    0.5043,
+    0.9203
+   ],
+   "z": -1,
+   "tex": "assistant_head_closeshave",
+   "hide": true
+  },
+  {
+   "name": "head_wink",
+   "parent": "body",
+   "x": 0.0,
+   "y": -310.0,
+   "rot": 0,
+   "size": [
+    169.5,
+    225.5
+   ],
+   "pivot": [
+    0.5472,
+    0.9203
+   ],
+   "z": -1,
+   "tex": "assistant_head_wink",
+   "hide": true
+  }
+ ],
+ "note": "rest pose; textures at 2x of design units; root = body pivot; arc/spring/clips are the scene agent's job",
+ "states_hint": {
+  "rest": "cuffed V pose (body, head, plume, upperArmL/R, forearmL/R, cuffL/R, ankleCuff)",
+  "faces": "head = calm (rest); swap -> head_brow / head_closeshave / head_wink (same neck pivot; show one, hide head)",
+  "death_wheel": "hide upperArm*, forearm*, cuff*, ankleCuff; show freeArmKnife + freeArmHip (she stands free with a knife)"
+ }
+}

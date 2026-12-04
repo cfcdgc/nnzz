@@ -1,0 +1,27 @@
+{
+  "oyun": "matryoshka_agent",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 20000,
+    "katman": { "masa": 100000, "safehouse": 25000, "safehouse_rs": 8000, "deepcover": 25000, "deepcover_rs": 8000, "redsquare": 15000 },
+    "mod": {
+      "x5": { "masa": 50000 }, "x5_ante": { "masa": 50000 },
+      "x10": { "masa": 30000 }, "x10_ante": { "masa": 30000 },
+      "safehouse": { "safehouse": 100000, "safehouse_rs": 15000 },
+      "deepcover": { "deepcover": 100000, "deepcover_rs": 15000 }
+    }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "base_ante": 6000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 3,
+  "tabanStd": [10, 16],
+  "tetikBandi": [150, 400],
+  "kirmiziTaban": 300,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

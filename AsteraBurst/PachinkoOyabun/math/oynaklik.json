@@ -1,0 +1,50 @@
+{
+  "olcu": "std = sqrt(sum w*p^2 / sum w - mean^2), p = payoutMultiplier / 100 (x the base bet), lookUpTable_<mode>_0.csv",
+  "tabanMod": "medium",
+  "bant": [
+    10,
+    16
+  ],
+  "modes": {
+    "low": {
+      "cost": 1,
+      "std": 6.926,
+      "stdPerCost": 6.926
+    },
+    "medium": {
+      "cost": 1,
+      "std": 13.045,
+      "stdPerCost": 13.045
+    },
+    "high": {
+      "cost": 1,
+      "std": 25.156,
+      "stdPerCost": 25.156
+    },
+    "low_ante": {
+      "cost": 1.5,
+      "std": 12.039,
+      "stdPerCost": 8.026
+    },
+    "medium_ante": {
+      "cost": 1.5,
+      "std": 17.067,
+      "stdPerCost": 11.378
+    },
+    "high_ante": {
+      "cost": 1.5,
+      "std": 33.407,
+      "stdPerCost": 22.271
+    },
+    "fever": {
+      "cost": 100,
+      "std": 101.089,
+      "stdPerCost": 1.011
+    },
+    "kakuhen": {
+      "cost": 300,
+      "std": 335.448,
+      "stdPerCost": 1.118
+    }
+  }
+}

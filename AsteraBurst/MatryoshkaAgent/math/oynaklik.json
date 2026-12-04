@@ -1,0 +1,41 @@
+{
+  "olcu": "lookup std = sqrt(sum w*p^2 / sum w - mean^2), p = payoutMultiplier / 100 (x base bet)",
+  "tabanBandi": [
+    10,
+    16
+  ],
+  "modlar": {
+    "base": {
+      "std": 14.173,
+      "stdPerCost": 14.173
+    },
+    "x5": {
+      "std": 31.965,
+      "stdPerCost": 6.393
+    },
+    "x10": {
+      "std": 45.016,
+      "stdPerCost": 4.502
+    },
+    "base_ante": {
+      "std": 17.009,
+      "stdPerCost": 11.339
+    },
+    "x5_ante": {
+      "std": 38.194,
+      "stdPerCost": 5.093
+    },
+    "x10_ante": {
+      "std": 54.201,
+      "stdPerCost": 3.613
+    },
+    "safehouse": {
+      "std": 125.006,
+      "stdPerCost": 1.25
+    },
+    "deepcover": {
+      "std": 443.474,
+      "stdPerCost": 1.478
+    }
+  }
+}

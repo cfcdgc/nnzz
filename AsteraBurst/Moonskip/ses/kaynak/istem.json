@@ -1,0 +1,362 @@
+{
+ "meta": {
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise.",
+   "ambience": "Steady, even, no music, no voice, no sudden events, loopable."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     80,
+     4200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6200
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     5200
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5600
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.8
+   },
+   "voice": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.0,
+   "dark": 6000,
+   "lowcut": 160,
+   "level": 0.7,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "pack": "moonskip",
+  "note": "Moonskip (AsteraBurst): skipping a stone across a moonlit lake of lily pads to a temple bell. UI sounds come from the AsteraBurst kit (ui_*). Budget 300 credits: no music. Nobody has listened to these by ear.",
+  "note2": "Round 2 (3 Dec 2026): first master rejected many takes (thin, faint, too bright for the brand gate). Generic win sounds reuse raw takes that passed the same gate in Porcelain Panic / Knife Assistant; rare look-alikes are aliases; the rest reworded warmer and louder."
+ },
+ "events": {
+  "throw": {
+   "role": "reel",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A small heavy stone thrown hard: a full low whoosh of air with a soft wrist flick, loud and close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "skip": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A flat stone skipping on a pond: a loud round wet plop with a little splash, mid-range, full. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A stone bouncing off calm water: a clear loud plunk and a short splash with body. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ],
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     5,
+     7,
+     9,
+     12
+    ],
+    "max": 14,
+    "reset": 1.5
+   }
+  },
+  "lily": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A stone bouncing on a big floating leaf: a loud soft wooden-like tap with a wet slap, mid-range. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright.",
+    "A pebble landing on a wet lily pad: a round leathery thump with a small splash, loud and close. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "gold_lily": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A magical golden lily flower opening on a pond: a warm bright chime with a soft shimmer and a low hum.",
+    "A glowing golden water flower bursting into light: a sparkling bell chord with a warm body."
+   ]
+  },
+  "reeds": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "throw",
+    "semis": -3,
+    "vol": 0.7
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "wave": {
+   "role": "win",
+   "s": 0.7,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A small wave rolling on a pond lifting a stone: a soft watery slosh, short."
+   ]
+  },
+  "rock": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "skip",
+    "semis": -7
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "sink": {
+   "role": "win",
+   "s": 0.8,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A stone sinking into a deep pond: a deep round plunk and a few bubbles rising, low and clear."
+   ]
+  },
+  "lantern": {
+   "role": "multiplier",
+   "p": 2,
+   "alias": {
+    "of": "gold_lily",
+    "semis": -5
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "bell_run": {
+   "role": "win",
+   "s": 0.8,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A stone gliding fast over calm water toward a bell: a long smooth rising whoosh, airy and bright."
+   ]
+  },
+  "bell": {
+   "role": "big",
+   "s": 1.4,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A big bronze temple bell struck once: a loud clear bong with a rich mid-range ring that slowly fades. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "stretch": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "lily",
+    "semis": 7
+   }
+  },
+  "stamp": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy wooden stamp hitting a table: a deep warm thud with a short wood knock."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "count_up": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A single warm marimba note with a soft bell on top, short and bright."
+   ],
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "max": 24,
+    "reset": 1.2
+   },
+   "odunc": "raw takes from ses"
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 2.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A continuous rolling marimba and soft chime pattern, steady and even without pauses, warm and loopable."
+   ],
+   "loop": [
+    0.2,
+    1.8
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "One final warm marimba chord with a soft bell on top, loud and full."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 0.6,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A rising bright harp sweep ending on a warm chime, short and exciting."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A short happy chime of two soft bells over a warm pluck, small and clean."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A happy rising run of three warm bells with a soft low pluck underneath."
+   ],
+   "odunc": "raw takes from ses"
+  },
+  "total": {
+   "role": "big",
+   "s": 1.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A warm celebratory chord of bells, harp and soft brass, full and joyful, ending cleanly."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 1.6,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A huge triumphant fanfare chord of brass, bells and a deep gong, joyful and full, ending cleanly."
+   ]
+  },
+  "moon_path": {
+   "role": "big",
+   "s": 1.0,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A magical rising swell of warm strings and a soft choir pad, deep and glowing, ending cleanly. Warm and full mid-range body, loud and close, not thin, not hissy, not sparkly-bright."
+   ]
+  },
+  "lantern_night": {
+   "role": "big",
+   "p": 2,
+   "alias": {
+    "of": "moon_path",
+    "semis": -3
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "select_stone": {
+   "role": "win",
+   "p": 2,
+   "alias": {
+    "of": "skip",
+    "semis": 5,
+    "vol": 0.5
+   },
+   "was": "rejected twice by the brand gate (3 Dec 2026)"
+  },
+  "amb": {
+   "role": "ambience",
+   "s": 2.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A night pond, clearly audible and steady: crickets chirping, frogs croaking now and then, gentle water lapping."
+   ],
+   "loop": [
+    0.2,
+    2.3
+   ]
+  }
+ },
+ "music": {}
+}

@@ -1,0 +1,439 @@
+{
+  "checkedAt": "2026-12-01T08:30:45.271Z",
+  "fullVerification": true,
+  "engineSha256": "eab4bada425bb8f1c5b2c81ce42ef2a50dfde5bdfa4c7fd6af282adb6fb7767e",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "low": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 362,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 321229330,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.897275,
+          "want": 99.897276
+        },
+        {
+          "ad": "fever",
+          "pct": 0.092958,
+          "want": 0.092958
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.009085,
+          "want": 0.009085
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.000014,
+          "want": 0.000014
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.000666,
+          "want": 0.000667
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 84.8958,
+          "oneIn": 1075.7
+        },
+        "kakuhen": {
+          "meanWinX": 274.9811,
+          "oneIn": 8466.72
+        },
+        "jackpot": {
+          "meanWinX": 1238.1351,
+          "oneIn": 150000.39
+        }
+      },
+      "examples": {
+        "win": 1,
+        "fever": 10000001,
+        "kakuhen": 10000001,
+        "maxWin": 30000012,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "medium": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 357,
+      "rtp": 96.22,
+      "hitPct": 94.522192,
+      "maxWin": 10000,
+      "maxWinOneIn": 170418473,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.713796,
+          "want": 99.713797
+        },
+        {
+          "ad": "fever",
+          "pct": 0.264671,
+          "want": 0.264672
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.018169,
+          "want": 0.018169
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.000028,
+          "want": 0.000029
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.003333,
+          "want": 0.003333
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 86.9922,
+          "oneIn": 377.76
+        },
+        "kakuhen": {
+          "meanWinX": 285.6567,
+          "oneIn": 3697.65
+        },
+        "jackpot": {
+          "meanWinX": 1264.3598,
+          "oneIn": 30000.39
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "fever": 10000001,
+        "kakuhen": 10000032,
+        "maxWin": 30000176,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "high": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 1843,
+      "rtp": 96.22,
+      "hitPct": 94.488292,
+      "maxWin": 10000,
+      "maxWinOneIn": 729764,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.91353,
+          "want": 99.91353
+        },
+        {
+          "ad": "fever",
+          "pct": 0.07997,
+          "want": 0.07997
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.005491,
+          "want": 0.005491
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.000008,
+          "want": 0.000009
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.000999,
+          "want": 0.001
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 290.7836,
+          "oneIn": 1250.4
+        },
+        "kakuhen": {
+          "meanWinX": 951.4397,
+          "oneIn": 12274.2
+        },
+        "jackpot": {
+          "meanWinX": 3876.9521,
+          "oneIn": 100000.4
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 25,
+        "fever": 10000001,
+        "kakuhen": 10000069,
+        "maxWin": 10013227,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "low_ante": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 379,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 76438184,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.637405,
+          "want": 99.637406
+        },
+        {
+          "ad": "fever",
+          "pct": 0.329626,
+          "want": 0.329627
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.032249,
+          "want": 0.03225
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.00005,
+          "want": 0.000051
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.000666,
+          "want": 0.000667
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 87.6977,
+          "oneIn": 303.3
+        },
+        "kakuhen": {
+          "meanWinX": 288.865,
+          "oneIn": 2339.86
+        },
+        "jackpot": {
+          "meanWinX": 1273.9749,
+          "oneIn": 150000.39
+        }
+      },
+      "examples": {
+        "win": 1,
+        "fever": 10000001,
+        "kakuhen": 10000034,
+        "maxWin": 30000120,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "medium_ante": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 371,
+      "rtp": 96.22,
+      "hitPct": 94.631092,
+      "maxWin": 10000,
+      "maxWinOneIn": 62480796,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.338571,
+          "want": 99.338572
+        },
+        {
+          "ad": "fever",
+          "pct": 0.615697,
+          "want": 0.615697
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.04233,
+          "want": 0.042331
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.000066,
+          "want": 0.000067
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.003333,
+          "want": 0.003333
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 87.532,
+          "oneIn": 162.35
+        },
+        "kakuhen": {
+          "meanWinX": 292.4934,
+          "oneIn": 1594.45
+        },
+        "jackpot": {
+          "meanWinX": 1276.6294,
+          "oneIn": 30000.4
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "fever": 10000001,
+        "kakuhen": 10000078,
+        "maxWin": 30000026,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "high_ante": {
+      "passed": true,
+      "books": 138000,
+      "engineSamples": 1772,
+      "rtp": 96.22,
+      "hitPct": 94.467159,
+      "maxWin": 10000,
+      "maxWinOneIn": 606504,
+      "layers": [
+        {
+          "ad": "dogal",
+          "pct": 99.799945,
+          "want": 99.799946
+        },
+        {
+          "ad": "fever",
+          "pct": 0.18624,
+          "want": 0.18624
+        },
+        {
+          "ad": "kakuhen",
+          "pct": 0.012794,
+          "want": 0.012794
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.00002,
+          "want": 0.00002
+        },
+        {
+          "ad": "jackpot",
+          "pct": 0.000999,
+          "want": 0.001
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 291.6027,
+          "oneIn": 536.87
+        },
+        "kakuhen": {
+          "meanWinX": 942.6133,
+          "oneIn": 5353.63
+        },
+        "jackpot": {
+          "meanWinX": 3810.9562,
+          "oneIn": 100000.4
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 18,
+        "fever": 10000001,
+        "kakuhen": 10000021,
+        "maxWin": 10000810,
+        "jackpot": 40000001
+      },
+      "errors": []
+    },
+    "fever": {
+      "passed": true,
+      "books": 69000,
+      "engineSamples": 234,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 815392,
+      "layers": [
+        {
+          "ad": "fever",
+          "pct": 96.751218,
+          "want": 96.751219
+        },
+        {
+          "ad": "yukselme",
+          "pct": 3.243671,
+          "want": 3.243671
+        },
+        {
+          "ad": "yukselmeUst",
+          "pct": 0.00511,
+          "want": 0.00511
+        }
+      ],
+      "bonuses": {
+        "fever": {
+          "meanWinX": 86.9025,
+          "oneIn": 1
+        },
+        "kakuhen": {
+          "meanWinX": 286.7973,
+          "oneIn": 30.78
+        }
+      },
+      "examples": {
+        "fever": 1,
+        "kakuhen": 10000001,
+        "maxWin": 20000016
+      },
+      "errors": []
+    },
+    "kakuhen": {
+      "passed": true,
+      "books": 56000,
+      "engineSamples": 245,
+      "rtp": 96.219999,
+      "hitPct": 100,
+      "maxWin": 10000,
+      "maxWinOneIn": 28681,
+      "layers": [
+        {
+          "ad": "kakuhen",
+          "pct": 99.842709,
+          "want": 99.84271
+        },
+        {
+          "ad": "kakuhenUst",
+          "pct": 0.15729,
+          "want": 0.15729
+        }
+      ],
+      "bonuses": {
+        "kakuhen": {
+          "meanWinX": 288.6599,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "kakuhen": 1,
+        "maxWin": 10000021
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

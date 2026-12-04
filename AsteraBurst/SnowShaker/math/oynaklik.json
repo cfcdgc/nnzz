@@ -1,0 +1,29 @@
+{
+  "olcu": "lookup std = sqrt(sum w*p^2 / sum w - mean^2), p = payoutMultiplier / 100 (x base bet)",
+  "tabanBandi": [
+    15,
+    40
+  ],
+  "modlar": {
+    "light": {
+      "std": 27.302,
+      "stdPerCost": 27.302
+    },
+    "hard": {
+      "std": 27.427,
+      "stdPerCost": 27.427
+    },
+    "wild": {
+      "std": 29.498,
+      "stdPerCost": 29.498
+    },
+    "blizzard": {
+      "std": 361.163,
+      "stdPerCost": 3.612
+    },
+    "music": {
+      "std": 743.169,
+      "stdPerCost": 2.477
+    }
+  }
+}

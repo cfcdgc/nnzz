@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "note": "Knife Assistant (AsteraBurst AB1) game sound pack: a night circus knife act. The thrower throws knives into a turning painted wooden wheel with the assistant strapped to it; the crowd reacts. UI sounds come from the AsteraBurst kit (ui_*). Tools: studio-kit/kits/ses/araclar. Cap 6000 credits (orkestra BIRLESTIRME-BRIF).",
+  "pack": "knife-assistant",
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no spoken words, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no music, no spoken words, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     7600
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.92
+   },
+   "land": {
+    "centroid": [
+     100,
+     7200
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.75,
+    "maxTone": 0.92
+   },
+   "win": {
+    "centroid": [
+     200,
+     7000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     7600
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4500
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     250,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.4,
+   "dark": 5200,
+   "lowcut": 150,
+   "level": 0.8,
+   "sendScale": 0.75,
+   "musicSend": 0.05
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  },
+  "note2": "Round 2 (1 Dec 2026): 28 of 85 takes rejected, 22 of them as off brand by centroid (knife, rim, crank and cuff sounds are metal on wood: 5.4-10.6 kHz). The burst brand is brighter than AW (the kit itself widened ui to 5 kHz): centroid limits raised to 7.0-7.6 kHz, those takes measured again; faint, peaky and sub-only takes stay rejected.",
+  "note3": "Round 3 (1 Dec 2026): metal-sounding takes (rim, brake, cuffs) still came back over 7 kHz; reworded to wood, leather and body; faint takes asked again.",
+  "note4": "Round 4 (1 Dec 2026): knife_ping, wheel_stop, applause_up, knife_gold one or two takes short (peaky, faint, sub-only): one more worded take each (n raised; the takes short of n stay rejected).",
+  "note5": "Round 5 (1 Dec 2026): count_loop was 13 dB under its level (a sparse groove, peak bound): asked again as a dense drum roll; cuff_lock is now an alias of death_break (rare, one take only); death_break gets a third take. cuff_lock removed: the stage plays death_break up 4 semitones instead."
+ },
+ "events": {
+  "throw_whoosh": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "t": [
+    "A throwing knife spinning fast through the air past the microphone: a quick whirring swish, loud and close.",
+    "A heavy knife thrown end over end close by: a sharp rotating whoosh, loud.",
+    "A dagger flung hard across a room: a short spinning air swish with a whistle, close.",
+    "A knife hurled past the ear: a fast whirling swoosh that rises and is gone, loud and close."
+   ]
+  },
+  "knife_thud": {
+   "role": "land",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.03,
+   "t": [
+    "A throwing knife sticking into a thick painted wooden board, loud and close: a sharp woody thunk with a short twang of the blade.",
+    "A knife blade hitting and burying itself in a lacquered wooden wheel: one hard woody chock and a quick vibrating blade.",
+    "A dagger thrown into a wooden target, loud and close: a firm thock of wood and a brief blade quiver.",
+    "A heavy knife striking a solid wooden plank and sticking: a crisp woody knock with a springy blade hum.",
+    "A throwing knife stabbing into a hardwood board: a punchy woody thud, the handle wobbling for a moment."
+   ]
+  },
+  "knife_ping": {
+   "role": "land",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A thrown knife glancing off the thick wooden edge of a wheel and dropping onto a wooden stage: a hard woody clack and two bouncing knocks, loud and close.",
+    "A knife bouncing off a lacquered wooden rim: one sharp woody tock, then it tumbles onto wooden boards with a rattle.",
+    "A blade deflected by a wooden board edge: a dry woody crack and a clattering fall on a wooden floor, close.",
+    "A knife hitting the rounded wooden rim of a wheel and spinning off: a woody knock and a whirring tumble onto a wooden stage, loud."
+   ]
+  },
+  "win_small": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "body": 0.35,
+   "t": [
+    "A short bright marimba and glockenspiel flourish going up, a happy circus win sting.",
+    "Three quick rising xylophone notes with a light bell on top, cheerful and short.",
+    "A small calliope organ trill going up with a light bell, a quick playful win sound."
+   ]
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "body": 0.6,
+   "t": [
+    "A rising circus brass stab with a snare roll and a bright cymbal tap, a confident win sting.",
+    "A quick trumpet fanfare figure going up with a tambourine shake, short and cheerful.",
+    "A short calliope organ run up with a big final chord and a bell, festive win sound."
+   ]
+  },
+  "stack_up": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "body": 0.4,
+   "t": [
+    "A second knife slamming into the same wooden spot with a rising ringing chime, a stacking power-up sound.",
+    "A woody knock followed by a quick rising glockenspiel sweep, like a multiplier going up.",
+    "A firm wooden knock followed by a quick rising marimba run, a stacking power-up sound, short."
+   ]
+  },
+  "wheel_spin": {
+   "role": "reel",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A big wooden carnival wheel set spinning: a creak of the axle, then a rhythmic wooden whirr building up.",
+    "A heavy painted wooden wheel pushed into a fast spin on a brass bearing: a rumbling wooden whoosh with a ratchet.",
+    "A large knife-throwing wheel starting to turn: a wooden clunk and a rising rolling whirr."
+   ]
+  },
+  "wheel_stop": {
+   "role": "land",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A heavy wooden wheel bumping to a stop against a wooden brake block: one thick woody thunk with a short creak.",
+    "A big painted wooden wheel halting: a wooden ratchet click and a solid low wooden knock, close.",
+    "A carnival wheel stopping hard: a wooden brake squeak and a firm woody clunk, loud and close.",
+    "A huge wooden wheel creaking to a stop on its axle: a long wooden creak ending in a firm wooden thump, loud and close."
+   ]
+  },
+  "crank": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "t": [
+    "A brass crank handle on a wooden machine turned hard: a quick ratchet clatter, close.",
+    "A wooden lever on a stage machine pulled once: a woody clack and a short creaking ratchet, close.",
+    "A hand crank wound fast: three quick wooden ratchet clicks and a clunk."
+   ]
+  },
+  "throw_gold": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A golden knife thrown through the air with a magical shimmering whoosh and a rising sparkle, close.",
+    "A golden blade thrown with a warm whoosh and a rising harp glissando, close and short.",
+    "A thrown knife whooshing past with a glittering bell shimmer rising, short and bright."
+   ]
+  },
+  "knife_gold": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 4,
+   "p": 2,
+   "body": 0.6,
+   "t": [
+    "A golden knife thudding into a wooden wheel followed by a big magical bell chord ringing out.",
+    "A heavy woody impact and a bright shimmering chime swell, a special treasure moment.",
+    "A knife thudding into a wooden board with a warm rising marimba and bell chord, a treasure moment.",
+    "A knife striking a wooden board with a full warm bell and harp chord swelling, loud and close."
+   ]
+  },
+  "closeshave_hit": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "body": 0.5,
+   "t": [
+    "A knife slamming into a wooden board inches from someone: a loud woody thwack and a sudden tense string stab, close.",
+    "A very close knife hit: a sharp wooden impact and a dramatic rising string swell, close.",
+    "A blade thudding into a wooden board with a sudden brass hit and a short cymbal swell."
+   ]
+  },
+  "assistant_gasp": {
+   "role": "voice",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A young woman gasping in surprise, a short sharp intake of breath, no words.",
+    "A woman letting out a short startled gasp, close, no words.",
+    "A woman taking a quick frightened breath in, then a small relieved exhale, no words."
+   ]
+  },
+  "throw_grunt": {
+   "role": "voice",
+   "s": 0.5,
+   "n": 3,
+   "p": 2,
+   "vol": 0.6,
+   "t": [
+    "A man making a short effort grunt as he throws something, close, no words.",
+    "A short sharp male exhale of effort, a quick hup sound, no words.",
+    "A man giving a brief throwing grunt through the teeth, close, no words."
+   ]
+  },
+  "crowd_ooh": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "body": 0,
+   "t": [
+    "A small theatre audience gasping together, a rising oooh of suspense, no words.",
+    "A circus crowd drawing breath in surprise, a short collective ooh, no words.",
+    "An audience reacting to a close call, a sudden gasp then murmurs, no words."
+   ]
+  },
+  "crowd_applause": {
+   "role": "win",
+   "s": 1.5,
+   "n": 3,
+   "p": 2,
+   "body": 0.2,
+   "t": [
+    "A theatre audience bursting into short warm applause and a few cheers, no words.",
+    "A circus crowd clapping and whistling for a moment, lively, no words.",
+    "A short round of enthusiastic applause in a big tent, claps and a cheer, no words."
+   ]
+  },
+  "applause_up": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 5,
+   "p": 2,
+   "t": [
+    "A small crowd clapping on the beat with a big drum hit at the end, loud and close.",
+    "Rhythmic hand claps from an audience getting louder with a snare drum roll, punchy, loud.",
+    "A quick burst of loud rhythmic clapping with a rising tom drum, close.",
+    "An excited audience clapping fast together, loud claps with a single bass drum hit, close.",
+    "A circus band drum fill with the crowd clapping along, short and loud."
+   ]
+  },
+  "knives_pull": {
+   "role": "reel",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "Knives pulled out of a thick wooden board one by one: woody creaks and wooden knocks, close.",
+    "Knives yanked from a wooden target and dropped into a case: scraping wood and clattering handles.",
+    "Pulling blades out of a painted wooden wheel: three fast wooden squeaks and a clatter, close."
+   ]
+  },
+  "act_trigger": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A circus snare drum roll ending in a big cymbal crash and a gasp of brass, a dramatic reveal.",
+    "A sudden dramatic orchestral hit with a timpani roll and a ringing bell, a special act begins."
+   ]
+  },
+  "act_title": {
+   "role": "win",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "body": 0.4,
+   "t": [
+    "A short ringmaster style brass fanfare announcing a new act, bright and theatrical.",
+    "A quick circus trumpet call with a drum hit, announcing a show moment."
+   ]
+  },
+  "act_blindfold": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A tense circus snare drum roll building up with a low brass note, suspense before a blindfolded trick.",
+    "A suspenseful drum roll on a snare with a rising string tremolo, theatrical."
+   ]
+  },
+  "act_fire": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A big whoosh of fire igniting around a wooden wheel, crackling flames and a dramatic brass stab.",
+    "Torches bursting into flame all at once with a roaring whoosh and a timpani hit."
+   ]
+  },
+  "act_death": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A dark dramatic orchestral sting with a big gong and a choir-like swell, ominous and theatrical.",
+    "A sinister circus organ chord with a heavy timpani hit and a ringing bell, dramatic, clear."
+   ]
+  },
+  "fire_ignite": {
+   "role": "win",
+   "s": 1.2,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A ring of fire catching with a roaring whoosh and crackling flames, close.",
+    "Flames bursting up around a wooden ring with a big whoosh and crackle."
+   ]
+  },
+  "death_break": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "Thick leather straps ripping open and wooden buckles dropping onto a wooden stage: loud tearing and woody thuds.",
+    "Heavy leather restraints snapping loose from a wooden board: a sharp leather crack and wooden clatter, close.",
+    "Wooden shackles cracking open and falling onto a wooden stage: a loud woody snap and two heavy thuds, close."
+   ]
+  },
+  "taban_stamp": {
+   "role": "big",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A heavy golden stamp slammed down on a wooden table with a bright brass chord, a reward moment.",
+    "A big wooden mallet hit with a ringing gong and a shimmering bell, a guaranteed prize sound."
+   ]
+  },
+  "act_total": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A circus brass finale chord with a cymbal crash and applause starting, a big closing moment.",
+    "A short triumphant fanfare ending with a drum hit and bells, the end of a show act."
+   ]
+  },
+  "bigwin": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "A big circus fanfare with trumpets, a drum roll and cymbals, joyful and grand, a huge win celebration.",
+    "A triumphant brass and calliope organ celebration with snare rolls and crashing cymbals, very festive."
+   ]
+  },
+  "tier_up": {
+   "role": "win",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "body": 0.5,
+   "t": [
+    "A rising brass stab with a cymbal swell, stepping up to a bigger win.",
+    "A quick upward trumpet run ending on a bright chord, a level-up sound."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "loop": [
+    0.25,
+    3.75
+   ],
+   "t": [
+    "A continuous fast circus snare drum roll with a steady tambourine shake and cymbal shimmer, loud, dense and even from start to end, loopable, no melody."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 1.2,
+   "n": 2,
+   "p": 3,
+   "body": 0.6,
+   "t": [
+    "A final drum hit with a bright bell chord and short applause, the end of a counting.",
+    "A cymbal hit and a ringing bell chord closing a win count, short."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3,
+    0.6
+   ],
+   "t": [
+    "An enormous circus finale: full brass fanfare, timpani, crashing cymbals and a roaring cheering crowd, the biggest win."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental vintage night-circus waltz at 108 BPM in 3/4, minor key: a calliope organ melody, pizzicato strings, a tuba bass on the downbeat, brushed snare and a glockenspiel. Elegant, mysterious and a little dangerous, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 36000,
+   "bpm": 108,
+   "beats": 3,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Instrumental fast circus galop at 152 BPM in 2/4: driving snare and tom drums, a racing trumpet and clarinet melody, oom-pah tuba and bright cymbal hits. Thrilling, daring, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 152,
+   "beats": 4,
+   "maxLoop": 28
+  },
+  "gizli": {
+   "t": "Instrumental dark grand circus theme at 120 BPM in a minor key: a sinister calliope organ, heavy timpani and tom drums, low brass stabs, string tremolo and a tolling bell. Dramatic and ominous, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 120,
+   "beats": 4,
+   "maxLoop": 28
+  }
+ }
+}

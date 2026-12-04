@@ -1,0 +1,491 @@
+{
+ "meta": {
+  "note": "Porcelain Panic (AsteraBurst) game sound pack. A bull charges down an antique porcelain shop: shelves of cobalt-and-white china burst, gold vases explode, a shopkeeper auntie with a broom. UI sounds come from the AsteraBurst kit (ui_*). Tools: kits/ses/araclar. Nobody has listened to these by ear.",
+  "pack": "porcelain-panic",
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, full-bodied, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no music, no spoken words, no background noise."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     80,
+     4200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     6200
+    ],
+    "maxHigh": 0.45,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     5200
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5600
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.8
+   },
+   "voice": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.0,
+   "dark": 6000,
+   "lowcut": 160,
+   "level": 0.7,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "note2": "Round 2 (2 Dec 2026): 29 of 94 takes rejected (bright porcelain/coins over 5.2 kHz, faint hooves, sub-only throne swell, peaky stamps). Reworded: wooden floor hooves, heavy warm coins, wood/rubber stamps, mid-range throne swell.",
+  "note3": "Round 3: hoof (too faint twice) reworded to coconut/wooden clops; coin and stamp to heavier wooden/ceramic hits.",
+  "note4": "Round 4: coin takes made longer (a short jingle with body), two more hoof wordings.",
+  "note5": "Round 5: broom (red: 2 takes) and the short events re-worded toward loud mid-range hits.",
+  "note6": "Round 6: stamp takes 2-3 reworded (loud cartoon thumps). Stamp marked peaky (a thump is short by nature); two earlier peaky takes put back from ham/ret."
+ },
+ "events": {
+  "door_burst": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy wooden shop door slammed open by a charging animal: a loud wooden crash with a small brass shop bell jangling.",
+    "A wooden door bursting open with a big thump, glass panes rattling and a little doorbell ringing wildly.",
+    "A shop door kicked open: a deep wooden bang, a rattle of hinges and a tinkling bell above the door."
+   ]
+  },
+  "crash_cups": {
+   "role": "land",
+   "s": 0.9,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "t": [
+    "A wooden shelf of china teacups smashed by a heavy body: a loud crunchy porcelain shatter with a wooden crack underneath.",
+    "Several porcelain teacups and saucers crashing onto a stone floor at once: a full ceramic smash with a heavy thud.",
+    "A tray of china cups knocked off a shelf: a big ceramic crash, shards skittering, a wooden thump under it.",
+    "A heavy impact into a cupboard of teacups: a deep wooden bang and a burst of breaking porcelain.",
+    "Porcelain teacups exploding against a floor: a sharp loud ceramic shatter with body and a short rattle of pieces."
+   ]
+  },
+  "crash_plates": {
+   "role": "land",
+   "s": 0.9,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "t": [
+    "A tall stack of china dinner plates smashed to the floor: a loud heavy ceramic crash with a deep thud.",
+    "A wooden plate rack knocked over: plates breaking one after another in a fast heavy cascade of porcelain.",
+    "Heavy porcelain plates shattering on a marble floor: a big crunchy smash with a full low impact.",
+    "A shelf of plates rammed hard: a wooden crack and a loud burst of breaking china."
+   ]
+  },
+  "crash_vases": {
+   "role": "land",
+   "s": 1.0,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.04,
+   "t": [
+    "A tall porcelain vase smashed by a heavy impact: a deep hollow ceramic boom breaking into a loud shatter.",
+    "A big ceramic vase knocked off a pedestal: a hollow resonant crack and a heavy crash of thick porcelain pieces.",
+    "Two tall china vases colliding and breaking: a full deep ceramic smash with a hollow ring.",
+    "A large blue and white vase exploding against a floor: a loud heavy shatter with a low thump."
+   ]
+  },
+  "crash_imperial": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "body": 0.4,
+   "t": [
+    "A precious ornate porcelain urn smashed: a deep hollow ceramic boom, a big shatter and a warm metallic gold ring after it.",
+    "A heavy thick porcelain vase breaking on a wooden floor: a deep full low crash with a warm resonant hum, not bright.",
+    "A big ornate porcelain vase smashed: a loud full ceramic crash with a warm ringing gong tail, mid tones."
+   ]
+  },
+  "gallop_loop": {
+   "role": "reel",
+   "s": 3,
+   "n": 1,
+   "p": 1,
+   "loop": [
+    0.25,
+    2.75
+   ],
+   "t": [
+    "A heavy bull galloping fast on a polished marble floor: steady thunderous hoof beats in an even rhythm, continuous, loopable."
+   ]
+  },
+  "hoof": {
+   "role": "land",
+   "s": 0.6,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A loud wooden clop: two coconut shell halves knocked hard on a wooden table, a horse hoof sound effect, close and loud.",
+    "A loud hollow wooden clop like a horse hoof on a wooden bridge, single, close and full.",
+    "A horse stamping on a wooden floor: two loud heavy clops with a woody body, close.",
+    "A big horse hoof thumping a wooden stage floor once: a loud full woody thud, close."
+   ]
+  },
+  "snort": {
+   "role": "voice",
+   "s": 0.9,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "An angry bull snorting hard through its nose: a loud forceful huff of air.",
+    "A big bull blowing steam from its nostrils: two short powerful snorts.",
+    "A cartoonish stubborn bull huffing angrily: a deep nasal snort with a growl.",
+    "A bull exhaling hard through flared nostrils, a loud gusty puff and a low grunt."
+   ]
+  },
+  "bellow": {
+   "role": "voice",
+   "s": 1.4,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big bull bellowing with excitement: a loud deep moo-roar.",
+    "A determined bull letting out a short powerful bellow, deep and full.",
+    "A charging bull roaring: a long low bellowing moo with force."
+   ]
+  },
+  "bell": {
+   "role": "land",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "tonal": true,
+   "t": [
+    "A small brass cowbell on a collar jingling twice, warm and round.",
+    "A big brass cowbell clanking once, deep, hollow and warm.",
+    "A little cowbell shaken once hard: a hollow metallic clank with a short ring.",
+    "A heavy brass bell on a running animal's neck: two warm low clanks."
+   ]
+  },
+  "coin": {
+   "role": "win",
+   "s": 0.7,
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "body": 0,
+   "t": [
+    "A single gold coin tossed into a brass bowl: a bright warm clink.",
+    "A heavy coin dropped into a thick ceramic bowl: a loud warm round clink with a low body.",
+    "A small handful of gold coins dropped onto a wooden table: a short warm jingle with body, loud and close.",
+    "Two heavy coins dropping onto a wooden table: a warm clinking knock with body.",
+    "A small pouch of coins plopped onto a wooden counter: a warm full thud with a short jingle, loud."
+   ]
+  },
+  "count_up": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "max": 24,
+    "reset": 1.2
+   },
+   "t": [
+    "A warm wooden marimba note with a small bright bell on top, short and happy.",
+    "A short plucked xylophone note with a soft chime, bright and warm.",
+    "A single warm wooden marimba note, round and loud, short and happy.",
+    "A short warm marimba tap with a tiny bell, rising and happy."
+   ]
+  },
+  "gold_vase": {
+   "role": "multiplier",
+   "s": 1.4,
+   "n": 3,
+   "p": 2,
+   "body": 0.6,
+   "t": [
+    "A magical golden vase bursting: a deep heavy ceramic explosion followed by a rich shimmering cascade of gold sparkles.",
+    "A golden vase shattering: a loud ceramic crash followed by a warm rising magical shimmer of chimes, full mid tones.",
+    "A treasure jar smashed open: a big low crash and a warm rolling jingle of heavy gold coins spilling out."
+   ]
+  },
+  "stamp": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy wooden mallet slammed down on a thick wooden table: one loud full knock with a short woody ring, close.",
+    "A loud punchy cartoon stamp sound effect: a big rubber stamp thumped hard onto paper on a wooden desk, full and loud, close microphone.",
+    "A loud cartoon impact: a heavy wooden mallet thump with a short springy boing after it, full mid tones, close."
+   ],
+   "peaky": true
+  },
+  "crack_slip": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "Hooves stepping onto a cheap plate that cracks: a dull ceramic crunch and a long rubbery skid on a polished floor.",
+    "A cracked plate crunched underfoot followed by a slippery skid and a heavy stumble.",
+    "A dull crack of a chipped plate, then a squeaky slide on marble and a thump."
+   ]
+  },
+  "number_down": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "tonal": true,
+   "t": [
+    "A comic sad trombone slide going down, short, wah-wah.",
+    "A descending cartoon tuba glissando, short and deflating.",
+    "A downward comedic brass slide with a little plop at the end."
+   ]
+  },
+  "banana": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A cartoon banana peel slip: a squeaky skid, a fast whoosh and a heavy slide sideways on a polished floor.",
+    "A heavy animal slipping on a banana peel: a rubbery squeak and a long sliding skid ending in a thump.",
+    "A comic slip and slide: a quick squelch, a squeal of hooves on marble and a sideways swoosh."
+   ]
+  },
+  "auntie_shriek": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A startled elderly woman letting out a short comic high shriek, no words.",
+    "An old lady gasping in surprise with a short squeaky yelp, no words.",
+    "An elderly woman's short cartoonish scream of alarm, no words."
+   ]
+  },
+  "auntie_grunt": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "An annoyed elderly woman huffing and grunting with effort, no words.",
+    "An old lady growling with determination: a short angry harrumph, no words.",
+    "A stern elderly woman letting out a firm indignant hmph, no words."
+   ]
+  },
+  "broom": {
+   "role": "land",
+   "s": 0.7,
+   "n": 4,
+   "p": 2,
+   "t": [
+    "A straw broom swung hard and whacking a big animal: a swish and a solid thwack.",
+    "A broom swatting something big: a fast whoosh and a loud dry bristle smack.",
+    "A straw broom swatting a wooden table hard: a loud crisp swish and a sharp dry whack, close.",
+    "A broom smacking a cushion hard: a fast whoosh and a loud flat thwack with a rustle of straw, close."
+   ]
+  },
+  "tumble": {
+   "role": "land",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A person spun around and tumbling: a fast cartoon whoosh, a spin, then a soft bump onto a pile of cushions.",
+    "A comic tumble: a swirling swoosh, a bonk and a broom clattering on the floor.",
+    "A fast cartoon spin-out: a whirling whoosh and a clatter of a dropped broom on tiles."
+   ]
+  },
+  "stun": {
+   "role": "win",
+   "s": 1.6,
+   "n": 2,
+   "p": 2,
+   "body": 0,
+   "t": [
+    "A big animal bonked and dazed: a hollow cartoon bonk followed by little twinkling stars circling, dizzy.",
+    "A cartoon bonk on the head: a loud hollow wooden knock followed by a short wobbly slide whistle and tiny bells, comic."
+   ]
+  },
+  "cape": {
+   "role": "big",
+   "s": 1.6,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A heavy red cloth cape whipped hard through the air: a loud full fabric snap and whoosh, then a short strummed flamenco guitar chord.",
+    "A big matador cape swirled with a loud cloth flap and a short bold trumpet note."
+   ]
+  },
+  "section_gate": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "Running through a grand archway: a fast whoosh and a warm brass shop bell ringing with a short chime.",
+    "Rushing through a shop doorway: a warm brass bell jingling twice with a fast whoosh, mid tones, loud.",
+    "A fast swoosh through a doorway and a cheerful two-note brass horn with a bell."
+   ]
+  },
+  "throne_in": {
+   "role": "big",
+   "s": 2.2,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2,
+    0.5
+   ],
+   "t": [
+    "A cinematic slow motion moment: a long airy whoosh rising in pitch, a warm choir 'aah' swell and a heartbeat, full mid tones.",
+    "A dramatic rising orchestral string swell with a whoosh and a bright cymbal roll building up, slow motion feeling."
+   ]
+  },
+  "ming_smash": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A gigantic precious porcelain vase exploding in slow motion: a colossal deep ceramic boom, a huge shatter and a ringing gong tail.",
+    "An enormous ancient vase smashed: a massive deep crash of porcelain, a gong hit and a rain of tinkling shards."
+   ]
+  },
+  "bigwin": {
+   "role": "big",
+   "s": 3,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A short triumphant Spanish style win fanfare with trumpets, castanets, timpani and a cymbal crash.",
+    "A bold victorious paso doble brass fanfare with a drum roll ending on a big hit."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 4,
+   "n": 1,
+   "p": 2,
+   "loop": [
+    0.25,
+    3.75
+   ],
+   "t": [
+    "A continuous rolling marimba and wood block pattern with soft bells and castanets, playing steadily without pauses, warm, full and even, loopable."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "One final warm marimba chord with a soft brass bell on top, loud and full, mellow.",
+    "A final happy xylophone and wood block flourish ending on one warm chord, loud and close."
+   ]
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 1,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A punchy brass section hit with a snare drum, loud and bright mid tones.",
+    "A loud short trumpet fanfare stab with a snare drum hit, full mid tones.",
+    "A loud orchestral brass and timpani hit, bright and full, mid range."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A huge orchestral Spanish finale hit with a gong, brass, castanets and timpani, ringing out."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental playful comic Spanish-flavoured orchestral at 108 BPM in a major key, 4/4: plucked pizzicato strings, castanets, a cheeky clarinet and muted trumpet melody, tuba bass, light snare. Mischievous, bouncy and warm, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 34000,
+   "bpm": 108,
+   "beats": 4,
+   "maxLoop": 32
+  },
+  "bonus": {
+   "t": "Instrumental fast heroic paso doble at 132 BPM in a minor key, 4/4: bold trumpets, castanets, flamenco guitar strums, driving snare and timpani, stomping and thrilling like a stampede. Steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 132,
+   "beats": 4,
+   "maxLoop": 28
+  }
+ }
+}

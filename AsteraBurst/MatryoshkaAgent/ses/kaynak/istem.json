@@ -1,0 +1,388 @@
+{
+ "meta": {
+  "note": "Matryoshka Agent (AsteraBurst AB3) game sound pack. A Cold War safehouse: lacquered wooden nesting dolls on a green felt table, enamel value plates, a case file and microfilm. UI sounds come from the AsteraBurst kit (ui_*). Tools: kits/ses/araclar. Nobody has listened to these by ear.",
+  "pack": "matryoshka-agent",
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no music, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     300,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "room": {
+   "secs": 1.1,
+   "dark": 6000,
+   "lowcut": 180,
+   "level": 0.75,
+   "sendScale": 0.6,
+   "musicSend": 0.04,
+   "low": [
+    200,
+    2
+   ],
+   "high": [
+    9000,
+    -1
+   ]
+  },
+  "note2": "Round 2 (1 Dec 2026): 37 of 64 takes rejected (too peaky short knocks, faint, off-brand bright). Short knocks reworded to full-bodied, resonant, louder hits; land centroid limit widened to 4.8 kHz (a twisted wooden lid squeaks).",
+  "note3": "Round 3 (1 Dec 2026): plate_blank 1/3, plate_small 2/3 (frequent: red), count_loop 9 dB too quiet; new wordings: bigger, longer, body.",
+  "note4": "Round 4: plate_blank n 4 (two more heavy dull prompts); count_loop reworded to a continuous roll (the ticking take was 9 dB under the goal, peak bound)."
+ },
+ "events": {
+  "deal": {
+   "role": "land",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "t": [
+    "A row of heavy hollow wooden dolls thumped down one after another on a padded wooden table, loud: deep full woody knocks with a little rattle inside, half a second.",
+    "A row of wooden nesting dolls placed on a card table covered in green felt, loud and close: four muffled wooden thuds in quick succession.",
+    "Hollow wooden figurines stood up on a felt tabletop one by one, loud and close: soft hollow knocks.",
+    "Four heavy wooden canisters set down firmly on a felt table, loud: full round hollow thuds with body."
+   ]
+  },
+  "shell_open": {
+   "role": "land",
+   "s": 0.6,
+   "n": 5,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.03,
+   "t": [
+    "A big lacquered wooden doll pulled open firmly: a deep hollow wooden pop with a short resonant body, loud and full.",
+    "Two halves of a hollow wooden doll pulled apart: a quick woody scrape and a soft hollow pop, loud and close.",
+    "A large wooden box lid yanked off: a full hollow wooden thunk with a soft rattle inside, loud.",
+    "A heavy wooden nesting doll split in two: a loud round hollow pop like a cork from a wooden bottle, full-bodied.",
+    "Two thick wooden halves separated with a firm tug: a warm hollow knock and a short wooden rumble, loud."
+   ]
+  },
+  "plate_blank": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A heavy wooden puck dropped on a thick felt table: one full soft thud with body, loud.",
+    "A big wooden spool dropped onto a carpeted wooden floor: a loud round hollow thump lasting half a second.",
+    "A heavy leather pouch dropped on a wooden table: one loud full dull thud with body, half a second.",
+    "A large wooden block set down hard on a wooden floor: a loud deep round knock with a short low rumble."
+   ]
+  },
+  "plate_small": {
+   "role": "win",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A brass doorbell button pressed: a short warm two-tone ding with a soft wooden knock, loud and clear.",
+    "A metal badge dropped on an oak table: a solid knock followed by a soft ringing note for half a second.",
+    "A small handbell tapped once on a wooden counter: a warm clear ding with a knock, loud, half a second."
+   ]
+  },
+  "plate_mid": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy enamel medal placed hard on a wooden desk: a full knock with a warm ringing metal tone lasting a second.",
+    "A brass service bell struck firmly on an oak desk: a loud warm ring with a solid knock under it.",
+    "A heavy metal coin dropped onto a wooden drum: a loud deep knock with a warm metallic ring."
+   ]
+  },
+  "plate_big": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A big gold medal slammed onto a heavy wooden desk: a deep full thump and a warm bright ringing chime for a second, loud.",
+    "A heavy gold plaque dropped on an oak table: a weighty boom and a rich shimmering ring, loud.",
+    "A large brass gong plate struck softly with a mallet: a warm deep hit and a ringing golden tail, loud."
+   ]
+  },
+  "double_agent": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy rubber stamp slammed onto a thick dossier on a wooden desk: a loud deep thump with body and a short paper slap.",
+    "A heavy book dropped flat on a wooden desk: one loud deep full thud.",
+    "A judge gavel banged once on a wooden block: a loud deep wooden knock with a short boom."
+   ]
+  },
+  "file_up": {
+   "role": "multiplier",
+   "s": 0.5,
+   "n": 4,
+   "p": 2,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12
+    ],
+    "max": 24,
+    "reset": 1.2
+   },
+   "t": [
+    "A thick cardboard file folder slapped shut on a wooden desk: one loud full papery thump.",
+    "A thick hardcover book closed firmly on a wooden desk: one loud full papery clap with a thud.",
+    "A cardboard box lid pressed down on a box: a loud round papery thump.",
+    "A heavy ring binder snapped shut: a loud clack with a papery thud."
+   ]
+  },
+  "file_stamp": {
+   "role": "multiplier",
+   "s": 0.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A heavy brass office stamp pressed onto paper with a metal clunk, loud and close.",
+    "A heavy cast iron office stamp pressed hard onto a paper pad on a desk: a loud solid clunk with a deep thud.",
+    "A big metal hole punch pressed down on a stack of paper: one loud firm metallic chunk with a thud."
+   ]
+  },
+  "microfilm": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A small metal film canister lid popped open, followed by a short mysterious glassy shimmer.",
+    "A brass film canister twisted open with a soft click, then a warm low mysterious synth swell with a gentle chime, one second.",
+    "A small metal capsule popped open, followed by a soft glowing vibraphone shimmer, warm and low."
+   ]
+  },
+  "trigger": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A deep dramatic orchestral hit with timpani and low brass, then a short dark string swell, cinematic spy reveal.",
+    "A big dark brass and drum stab with a low boom and a tense string rise, cinematic."
+   ]
+  },
+  "special_in": {
+   "role": "big",
+   "s": 1.8,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A heavy steel vault door unlocking with a clunk and swinging open with a deep boom.",
+    "A heavy steel safe door unlocked: a loud metallic clunk, hinges creaking, and a big hollow boom with mid tones."
+   ]
+  },
+  "special_out": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A steel door slammed shut: a loud metallic clang with a heavy thud and a lock clicking, full mid tones.",
+    "A heavy metal cabinet door closed hard: a loud clang and two bolts clacking home."
+   ]
+  },
+  "redsquare": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A grand orchestral fanfare stab with a deep church-like bell and timpani roll, triumphant and huge.",
+    "A huge triumphant brass and choir-like chord with a deep bell strike and cymbal swell."
+   ]
+  },
+  "title_in": {
+   "role": "win",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A fast whoosh into one sharp cinematic snare and brass hit.",
+    "A quick air sweep ending on a punchy orchestral stab.",
+    "A short whoosh into a punchy low tom drum and brass stab, warm."
+   ]
+  },
+  "title_out": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A warm orchestral brass hit with a ringing glockenspiel tail, full mid tones.",
+    "A warm brass chord stab with a shimmering glockenspiel ring after it.",
+    "A punchy timpani hit followed by a bright celesta sparkle."
+   ]
+  },
+  "doll_win": {
+   "role": "win",
+   "s": 0.7,
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.05,
+   "t": [
+    "A warm wooden marimba note with a bright small bell on top: a short happy reward chime.",
+    "Two quick rising xylophone notes on wooden bars: a short cheerful ding.",
+    "A soft glockenspiel and wood block blip: a short bright reward sound.",
+    "A short warm vibraphone note with a little sparkle: a gentle reward chime."
+   ]
+  },
+  "doll_win_big": {
+   "role": "win",
+   "s": 1.2,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A fast rising wooden marimba run ending on a bright bell chord.",
+    "A quick upward xylophone flourish ending in a ringing celesta chord.",
+    "A rising vibraphone arpeggio ending on a warm brass hit."
+   ]
+  },
+  "bigwin": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A short triumphant orchestral win fanfare with brass, timpani and a cymbal crash.",
+    "A big celebratory brass and string fanfare with bells, short and bold."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 4.0,
+   "n": 1,
+   "p": 2,
+   "loop": [
+    0.25,
+    3.75
+   ],
+   "t": [
+    "A continuous rolling marimba and wood block pattern with soft bells, playing steadily without pauses, warm, full and even, loopable."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "One final warm bell ding with a soft wooden thump under it, mellow.",
+    "A last warm chime with a short low thud under it."
+   ]
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 1.0,
+   "n": 3,
+   "p": 3,
+   "t": [
+    "A punchy brass hit with a timpani strike.",
+    "A short bold orchestral stab with a cymbal tap.",
+    "A short full brass chord stab with a timpani hit, warm."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.0,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A huge orchestral finale hit with a gong, brass and timpani, ringing out."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental cool Cold War spy jazz at 96 BPM in a minor key, 4/4: a walking upright bass, brushed drums, a muted trumpet melody, vibraphone chords and a hint of balalaika. Tense, stylish safehouse mood, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 36000,
+   "bpm": 96,
+   "beats": 4,
+   "maxLoop": 34
+  },
+  "bonus": {
+   "t": "Instrumental tense spy thriller at 124 BPM in a minor key, 4/4: driving snare, staccato strings, a twangy surf guitar riff, low brass stabs and vibraphone. Urgent and exciting, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 124,
+   "beats": 4,
+   "maxLoop": 28
+  },
+  "gizli": {
+   "t": "Instrumental grand triumphant march at 112 BPM in a minor key, 4/4: big brass, timpani, snare rolls, a fast balalaika tremolo melody and deep bells. Victorious and huge, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 30000,
+   "bpm": 112,
+   "beats": 4,
+   "maxLoop": 28
+  }
+ }
+}

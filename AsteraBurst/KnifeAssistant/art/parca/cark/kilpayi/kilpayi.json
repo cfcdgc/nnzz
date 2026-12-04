@@ -1,0 +1,95 @@
+{
+ "note": "px of the assistant rig textures; offsets are from the assistant body pivot (rig root); segment k centred on k*45 deg clockwise from 12 o clock",
+ "band_offset_from_body_pivot": [
+  -638,
+  -1490
+ ],
+ "band_size": [
+  1277,
+  2383
+ ],
+ "d1": 26,
+ "d2": 128,
+ "segments": {
+  "0": {
+   "offset_from_body_pivot": [
+    -471,
+    -1433
+   ],
+   "size": [
+    944,
+    1102
+   ]
+  },
+  "1": {
+   "offset_from_body_pivot": [
+    137,
+    -1138
+   ],
+   "size": [
+    443,
+    1070
+   ]
+  },
+  "2": {
+   "offset_from_body_pivot": [
+    125,
+    -117
+   ],
+   "size": [
+    160,
+    211
+   ]
+  },
+  "3": {
+   "offset_from_body_pivot": [
+    114,
+    52
+   ],
+   "size": [
+    122,
+    419
+   ]
+  },
+  "4": {
+   "offset_from_body_pivot": [
+    -218,
+    302
+   ],
+   "size": [
+    437,
+    555
+   ]
+  },
+  "5": {
+   "offset_from_body_pivot": [
+    -242,
+    54
+   ],
+   "size": [
+    122,
+    466
+   ]
+  },
+  "6": {
+   "offset_from_body_pivot": [
+    -288,
+    -119
+   ],
+   "size": [
+    158,
+    216
+   ]
+  },
+  "7": {
+   "offset_from_body_pivot": [
+    -580,
+    -1140
+   ],
+   "size": [
+    443,
+    1070
+   ]
+  }
+ }
+}

@@ -1,0 +1,49 @@
+{
+  "oyun": "snow_shaker",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.22,
+  "bant": [
+    96.15,
+    96.3
+  ],
+  "stakeBandi": [
+    96.0,
+    96.7
+  ],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 20000,
+    "katman": {
+      "yildizsiz": 200000,
+      "yildiz": 40000,
+      "yildiz100": 30000,
+      "yildizTepe": 50000
+    },
+    "mod": {}
+  },
+  "paket": {
+    "varsayilan": 3000,
+    "light": 6000,
+    "hard": 6000,
+    "wild": 6000
+  },
+  "tiltSiniri": 0.25,
+  "maksKazanc": {
+    "zorunlu": true,
+    "enSeyrek": 10000000
+  },
+  "tabanMod": "hard",
+  "tabanIsabet": 3,
+  "tabanStd": [
+    15,
+    40
+  ],
+  "risk": {
+    "p5000x": 0.01,
+    "p10000x": 0.002,
+    "etl40": 0.8,
+    "cvarMaliyet": 700,
+    "enCokMaliyet": 1000,
+    "tabanSapma": 0.6
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mod": "base",
+  "std": 13.452,
+  "bant": [
+    10,
+    16
+  ],
+  "formul": "std = sqrt(sum(w*p^2)/sum(w) - mean^2), p = payoutMultiplier/100, publish/lookUpTable_base_0.csv",
+  "kaynak": "math/report.json",
+  "builtAt": "2026-12-01T08:16:43.867Z"
+}

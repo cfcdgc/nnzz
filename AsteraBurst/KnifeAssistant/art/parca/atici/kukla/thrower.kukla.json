@@ -1,0 +1,206 @@
+{
+ "name": "thrower",
+ "size": [
+  862,
+  889
+ ],
+ "parts": [
+  {
+   "name": "body",
+   "parent": null,
+   "x": 0.0,
+   "y": 0.0,
+   "rot": 0,
+   "size": [
+    305.0,
+    474.0
+   ],
+   "pivot": [
+    0.4918,
+    0.5274
+   ],
+   "z": 0,
+   "tex": "thrower_body"
+  },
+  {
+   "name": "coatTail",
+   "parent": "body",
+   "x": -5.0,
+   "y": -20.0,
+   "rot": 0,
+   "size": [
+    333.5,
+    260.5
+   ],
+   "pivot": [
+    0.4348,
+    0.0576
+   ],
+   "z": -6,
+   "tex": "thrower_coatTail"
+  },
+  {
+   "name": "head",
+   "parent": "body",
+   "x": 0.0,
+   "y": -211.0,
+   "rot": 0,
+   "size": [
+    157.5,
+    218.0
+   ],
+   "pivot": [
+    0.5921,
+    0.9298
+   ],
+   "z": -1,
+   "tex": "thrower_head"
+  },
+  {
+   "name": "head_focus",
+   "parent": "body",
+   "x": 0.0,
+   "y": -211.0,
+   "rot": 0,
+   "size": [
+    156.5,
+    218.0
+   ],
+   "pivot": [
+    0.5879,
+    0.9319
+   ],
+   "z": -1,
+   "tex": "thrower_head_focus",
+   "hide": true
+  },
+  {
+   "name": "head_delight",
+   "parent": "body",
+   "x": 0.0,
+   "y": -211.0,
+   "rot": 0,
+   "size": [
+    153.0,
+    220.5
+   ],
+   "pivot": [
+    0.549,
+    0.9299
+   ],
+   "z": -1,
+   "tex": "thrower_head_delight",
+   "hide": true
+  },
+  {
+   "name": "head_blindfold",
+   "parent": "body",
+   "x": 0.0,
+   "y": -211.0,
+   "rot": 0,
+   "size": [
+    160.5,
+    217.5
+   ],
+   "pivot": [
+    0.528,
+    0.9319
+   ],
+   "z": -1,
+   "tex": "thrower_head_blindfold",
+   "hide": true
+  },
+  {
+   "name": "wheelUpper",
+   "parent": "body",
+   "x": -75.0,
+   "y": -162.5,
+   "rot": 48,
+   "size": [
+    88.0,
+    244.0
+   ],
+   "pivot": [
+    0.5057,
+    0.1355
+   ],
+   "z": -3,
+   "tex": "thrower_wheelUpper"
+  },
+  {
+   "name": "wheelFore",
+   "parent": "wheelUpper",
+   "x": 0.0,
+   "y": 195.2,
+   "rot": 187,
+   "size": [
+    105.0,
+    338.5
+   ],
+   "pivot": [
+    0.6024,
+    0.9138
+   ],
+   "z": -4,
+   "tex": "thrower_wheelFore"
+  },
+  {
+   "name": "throwUpper",
+   "parent": "body",
+   "x": 84.0,
+   "y": -167.5,
+   "rot": -135,
+   "size": [
+    88.5,
+    247.0
+   ],
+   "pivot": [
+    0.5028,
+    0.1372
+   ],
+   "z": -3,
+   "tex": "thrower_throwUpper"
+  },
+  {
+   "name": "fanHand",
+   "parent": "throwUpper",
+   "x": 0.0,
+   "y": 197.6,
+   "rot": 146,
+   "size": [
+    171.0,
+    323.0
+   ],
+   "pivot": [
+    0.7325,
+    0.9235
+   ],
+   "z": -4,
+   "tex": "thrower_fanHand"
+  },
+  {
+   "name": "throwFore",
+   "parent": "throwUpper",
+   "x": 0.0,
+   "y": 197.6,
+   "rot": 146,
+   "size": [
+    86.5,
+    362.5
+   ],
+   "pivot": [
+    0.4566,
+    0.9215
+   ],
+   "z": -4,
+   "tex": "thrower_throwFore",
+   "hide": true
+  }
+ ],
+ "note": "rest pose; textures at 2x of design units; root = body pivot; arc/spring/clips are the scene agent's job",
+ "states_hint": {
+  "rest": "wheel arm grips the rim handle (wheelUpper + wheelFore), throwing arm raised with the fan of knives (throwUpper + fanHand)",
+  "throw": "at the wind-up hide fanHand, show throwFore (knife in hand); the thrown knife sprite leaves the hand at release",
+  "faces": "head = grin (rest); swap -> head_focus / head_delight / head_blindfold (Blindfold Act)"
+ }
+}

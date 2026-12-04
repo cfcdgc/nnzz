@@ -1,0 +1,28 @@
+A game-asset sprite sheet for the pachinko game shown in the reference image, painted in exactly the same chunky full-volume stylized cartoon style, same lighting (magenta and cyan neon rim light, soft volume shading, crisp highlights), same thin dark contour on every object. Fully TRANSPARENT background. Every item is a separate, complete, unclipped object with a wide empty transparent gap around it; nothing touches or overlaps anything else; no shadows on the ground, no backdrop, no frames, no labels, no grid lines, no text, no numbers.
+
+Lay the items out in four loose rows, left to right:
+
+ROW 1 (top) — balls and tulip:
+- one big mirror-polished SILVER pachinko ball, a perfect sphere with a bright white highlight, a cyan reflection on one side and a magenta reflection on the other;
+- the same silver ball with a short white motion streak trailing up behind it;
+- one GOLD pachinko ball (the secret bonus ball): glossy deep gold with a warm white glint and a faint glowing halo, clearly different from the silver;
+- the red START TULIP catcher CLOSED: a fat glossy red plastic flower-shaped pocket with its two petals pressed shut, on a short chrome stem;
+- the same red start tulip OPEN: both petals spread wide like a mouth, a soft glow inside.
+
+ROW 2 — pins and pockets:
+- a small group of seven brass pachinko pins in a staggered diagonal pattern, seen from the front: each pin a thin shiny brass nail with a round head, cyan and magenta highlights;
+- three EMPTY pocket plaques side by side with gaps between them, each a blank rounded tablet with a chrome lip on top and nothing written on it: (a) brushed silver steel, (b) glowing cyan enamel, (c) hot-magenta neon glass with a thin gold rim and an inner glow. The three must be instantly distinct by colour and material.
+
+ROW 3 — digital reel boxes (each a small rounded glowing rectangle like a light inside a slot-machine reel, blank, no symbols):
+- unlit dark violet box (off);
+- glowing cyan box;
+- glowing hot-magenta box;
+- glowing lime-green box;
+- glowing gold box with tiny sparkles (the matching "fever" state).
+
+ROW 4 (bottom) — the yakuza oyabun from the reference image, the same man with the same face, slicked black pompadour, red oni mask pushed up on his forehead, gold tooth, purple shirt, dark jacket, koi and wave tattoos (pictures only, no lettering):
+- his HEAD only, expression 1: cocky menacing grin, one eyebrow raised, looking down;
+- his HEAD only, expression 2: furious-delighted roar, mouth wide open, eyes wide, eyebrows shooting up (reaction to a big win);
+- his upper body from the waist up, side three-quarter view, in the THUMP pose: leaning forward, his tattooed right arm thrust forward with the fist out as if punching a glass pane, the other hand clenched at his side. Each hand has exactly five fingers.
+
+All items share the same light direction and scale family; balls are drawn large (about one tenth of the image height) so their shading is clear. Absolutely no writing, no Japanese characters, no kanji, no numbers anywhere.

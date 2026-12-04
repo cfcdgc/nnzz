@@ -1,0 +1,211 @@
+{
+ "note": "units = px of these textures; angle 0 = 12 o clock, clockwise; wheel centre = centre of rim.png and face_full.png",
+ "rim_px": 1500,
+ "rim_inner_r": 598.0,
+ "face_r": 614.0,
+ "face_px": 1230,
+ "outer_ring": {
+  "r0": 454.4,
+  "r1": 614.0,
+  "wedges": 16,
+  "colors": [
+   "ivory",
+   "emerald"
+  ],
+  "step_deg": 22.5
+ },
+ "middle_ring": {
+  "r0": 307.0,
+  "r1": 454.4,
+  "wedges": 12,
+  "colors": [
+   "sapphire",
+   "violet"
+  ],
+  "step_deg": 30.0
+ },
+ "inner_field_r": 307.0,
+ "sprites": {
+  "inner_field": {
+   "offset": [
+    304,
+    304
+   ],
+   "size": [
+    622,
+    622
+   ],
+   "pivot_px": [
+    311.0,
+    311.0
+   ]
+  },
+  "wedge_outer_ivory": {
+   "offset_in_face": [
+    492,
+    0
+   ],
+   "size": [
+    246,
+    172
+   ],
+   "pivot_px": [
+    123.0,
+    615.0
+   ],
+   "use": "wedge k = even, rotation = k*22.5 deg about pivot (wheel centre)"
+  },
+  "wedge_outer_emerald": {
+   "offset_in_face": [
+    492,
+    0
+   ],
+   "size": [
+    246,
+    172
+   ],
+   "pivot_px": [
+    123.0,
+    615.0
+   ],
+   "use": "wedge k = odd, rotation = k*22.5 deg about pivot (wheel centre)"
+  },
+  "wedge_outer_flash": {
+   "offset_in_face": [
+    492,
+    0
+   ],
+   "size": [
+    246,
+    172
+   ],
+   "pivot_px": [
+    123.0,
+    615.0
+   ],
+   "blend": "add"
+  },
+  "wedge_mid_sapphire": {
+   "offset_in_face": [
+    495,
+    158
+   ],
+   "size": [
+    240,
+    163
+   ],
+   "pivot_px": [
+    120.0,
+    457.0
+   ],
+   "use": "wedge k = even, rotation = k*30 deg about pivot (wheel centre)"
+  },
+  "wedge_mid_violet": {
+   "offset_in_face": [
+    495,
+    158
+   ],
+   "size": [
+    240,
+    163
+   ],
+   "pivot_px": [
+    120.0,
+    457.0
+   ],
+   "use": "wedge k = odd, rotation = k*30 deg about pivot (wheel centre)"
+  },
+  "wedge_mid_flash": {
+   "offset_in_face": [
+    495,
+    158
+   ],
+   "size": [
+    240,
+    163
+   ],
+   "pivot_px": [
+    120.0,
+    457.0
+   ],
+   "blend": "add"
+  },
+  "sep_mid": {
+   "offset_in_face": [
+    298,
+    298
+   ],
+   "size": [
+    634,
+    634
+   ],
+   "pivot_px": [
+    317.0,
+    317.0
+   ],
+   "radius": 307.0
+  },
+  "sep_outer": {
+   "offset_in_face": [
+    151,
+    151
+   ],
+   "size": [
+    928,
+    928
+   ],
+   "pivot_px": [
+    464.0,
+    464.0
+   ],
+   "radius": 454.4
+  },
+  "sep_face": {
+   "offset_in_face": [
+    0,
+    0
+   ],
+   "size": [
+    1230,
+    1230
+   ],
+   "pivot_px": [
+    615.0,
+    615.0
+   ],
+   "radius": 610.0
+  },
+  "face_full": {
+   "size": [
+    1230,
+    1230
+   ],
+   "pivot_px": [
+    615.0,
+    615.0
+   ]
+  },
+  "ticks_outer": {
+   "size": [
+    1230,
+    1230
+   ],
+   "pivot_px": [
+    615.0,
+    615.0
+   ],
+   "note": "full-face sized, rotate with the face"
+  },
+  "ticks_mid": {
+   "size": [
+    1230,
+    1230
+   ],
+   "pivot_px": [
+    615.0,
+    615.0
+   ],
+   "note": "full-face sized, rotate with the face"
+  }
+ }
+}

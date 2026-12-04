@@ -1,0 +1,951 @@
+{
+  "game": "pachinko_oyabun",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-01T08:27:21.009Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "modes": {
+    "low": {
+      "cost": 1,
+      "label": "Low",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 321229331,
+      "tilt": -0.0531,
+      "naturalRtp": 96.95,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.998972757,
+          "oneIn": 1,
+          "naturalMeanX": 0.8462,
+          "maxWinRounds": 0,
+          "tableShare": 0.998972757
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.0009295802239,
+          "oneIn": 1075.75,
+          "naturalMeanX": 96.4723,
+          "maxWinRounds": 0,
+          "tableShare": 0.0009295802238
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.00009085295291,
+          "oneIn": 11006.8,
+          "naturalMeanX": 283.2005,
+          "maxWinRounds": 0,
+          "tableShare": 0.00009085295292
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 1.431281065e-7,
+          "oneIn": 6986747.92,
+          "naturalMeanX": 2302.5408,
+          "maxWinRounds": 87,
+          "tableShare": 1.431281141e-7
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.000006666648889,
+          "oneIn": 150000.4,
+          "naturalMeanX": 1265.7675,
+          "maxWinRounds": 0,
+          "tableShare": 0.0000066666489
+        }
+      ],
+      "winAtLeastCostOneIn": 4.28,
+      "minPayX": 0.45,
+      "bonuses": {
+        "fever": {
+          "oneIn": 1075.71,
+          "meanWinX": 84.8959
+        },
+        "kakuhen": {
+          "oneIn": 8466.72,
+          "meanWinX": 274.9811
+        },
+        "jackpot": {
+          "oneIn": 150000.4,
+          "meanWinX": 1238.1351
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 482.4,
+        "medianX": 962.4,
+        "p90X": 2416.8,
+        "maxX": 7228.8,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20011,
+        "minX": 7.04,
+        "p10X": 33.28,
+        "medianX": 67.04,
+        "p90X": 162.88,
+        "maxX": 562.56,
+        "below300xPct": 99.0483,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14630,
+        "minX": 13.6,
+        "p10X": 66.72,
+        "medianX": 184.96,
+        "p90X": 562.24,
+        "maxX": 9999.55,
+        "below300xPct": 71.5195,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 3054,
+        "atLeast1000xOneIn": 157975,
+        "multShareOfBallWin": 0.8483,
+        "shareWithBallMultAtLeast10": 0.9702
+      },
+      "risk": {
+        "stdDevBet": 6.926,
+        "stdDevPerCost": 6.926,
+        "pAtLeast5000x": 5.735e-8,
+        "pAtLeast10000x": 3.113e-9,
+        "etlOver40xCost": 0.1161,
+        "cvar1pctBet": 14.8,
+        "cvar1pctPerCost": 14.78
+      },
+      "seconds": 30
+    },
+    "medium": {
+      "cost": 1,
+      "label": "Medium",
+      "rtp": 96.22,
+      "hitRate": 0.9452,
+      "hitOneIn": 1.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 170418474,
+      "tilt": -0.0058,
+      "naturalRtp": 96.53,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9971379677,
+          "oneIn": 1,
+          "naturalMeanX": 0.6145,
+          "maxWinRounds": 0,
+          "tableShare": 0.9971379677
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.00264671875,
+          "oneIn": 377.83,
+          "naturalMeanX": 97.3243,
+          "maxWinRounds": 0,
+          "tableShare": 0.00264671875
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.0001816944466,
+          "oneIn": 5503.75,
+          "naturalMeanX": 286.1733,
+          "maxWinRounds": 0,
+          "tableShare": 0.0001816944466
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 2.862381603e-7,
+          "oneIn": 3493594.28,
+          "naturalMeanX": 2350.3962,
+          "maxWinRounds": 82,
+          "tableShare": 2.862382014e-7
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.00003333288889,
+          "oneIn": 30000.4,
+          "naturalMeanX": 1268.1453,
+          "maxWinRounds": 0,
+          "tableShare": 0.0000333328889
+        }
+      ],
+      "winAtLeastCostOneIn": 7.76,
+      "minPayX": 0,
+      "bonuses": {
+        "fever": {
+          "oneIn": 377.77,
+          "meanWinX": 86.9922
+        },
+        "kakuhen": {
+          "oneIn": 3697.66,
+          "meanWinX": 285.6568
+        },
+        "jackpot": {
+          "oneIn": 30000.4,
+          "meanWinX": 1264.3598
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 496.8,
+        "medianX": 979.2,
+        "p90X": 2421.6,
+        "maxX": 7418.4,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20034,
+        "minX": 6.56,
+        "p10X": 34.08,
+        "medianX": 68.64,
+        "p90X": 166.08,
+        "maxX": 533.12,
+        "below300xPct": 99.0433,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14674,
+        "minX": 7.84,
+        "p10X": 67.68,
+        "medianX": 190.08,
+        "p90X": 572.96,
+        "maxX": 10000,
+        "below300xPct": 70.0975,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 1072,
+        "atLeast1000xOneIn": 39654,
+        "multShareOfBallWin": 0.8542,
+        "shareWithBallMultAtLeast10": 0.9734
+      },
+      "risk": {
+        "stdDevBet": 13.045,
+        "stdDevPerCost": 13.045,
+        "pAtLeast5000x": 3.984e-7,
+        "pAtLeast10000x": 5.868e-9,
+        "etlOver40xCost": 0.3451,
+        "cvar1pctBet": 42.6,
+        "cvar1pctPerCost": 42.62
+      },
+      "seconds": 25.3
+    },
+    "high": {
+      "cost": 1,
+      "label": "High",
+      "rtp": 96.22,
+      "hitRate": 0.9449,
+      "hitOneIn": 1.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 729764,
+      "tilt": 0.003,
+      "naturalRtp": 95.77,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9991353009,
+          "oneIn": 1,
+          "naturalMeanX": 0.61,
+          "maxWinRounds": 0,
+          "tableShare": 0.9991353009
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.0007997008529,
+          "oneIn": 1250.47,
+          "naturalMeanX": 322.9247,
+          "maxWinRounds": 2,
+          "tableShare": 0.0007997008529
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.00005491173307,
+          "oneIn": 18211.04,
+          "naturalMeanX": 926.0671,
+          "maxWinRounds": 24,
+          "tableShare": 0.00005491173307
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 8.650695578e-8,
+          "oneIn": 11559764.08,
+          "naturalMeanX": 5036.1297,
+          "maxWinRounds": 1089,
+          "tableShare": 8.650702847e-8
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.00000999996,
+          "oneIn": 100000.4,
+          "naturalMeanX": 3873.3295,
+          "maxWinRounds": 454,
+          "tableShare": 0.000009999959984
+        }
+      ],
+      "winAtLeastCostOneIn": 9.09,
+      "minPayX": 0,
+      "bonuses": {
+        "fever": {
+          "oneIn": 1250.4,
+          "meanWinX": 290.7836
+        },
+        "kakuhen": {
+          "oneIn": 12274.21,
+          "meanWinX": 951.4397
+        },
+        "jackpot": {
+          "oneIn": 100000.4,
+          "meanWinX": 3876.9521
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 367.2,
+        "medianX": 3213.6,
+        "p90X": 9999.28,
+        "maxX": 10000,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20014,
+        "minX": 4.16,
+        "p10X": 25.52,
+        "medianX": 212.96,
+        "p90X": 713.04,
+        "maxX": 2821.44,
+        "below300xPct": 67.3429,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14659,
+        "minX": 7.84,
+        "p10X": 67.04,
+        "medianX": 529.12,
+        "p90X": 2332.64,
+        "maxX": 10000,
+        "below300xPct": 32.7151,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 1153,
+        "atLeast1000xOneIn": 13163,
+        "multShareOfBallWin": 0.7709,
+        "shareWithBallMultAtLeast10": 0.7469
+      },
+      "risk": {
+        "stdDevBet": 25.156,
+        "stdDevPerCost": 25.156,
+        "pAtLeast5000x": 0.000004262,
+        "pAtLeast10000x": 0.00000137,
+        "etlOver40xCost": 0.6142,
+        "cvar1pctBet": 63.6,
+        "cvar1pctPerCost": 63.61
+      },
+      "seconds": 22.3
+    },
+    "low_ante": {
+      "cost": 1.5,
+      "label": "Low + Wide Tulip",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 76438185,
+      "tilt": -0.0009,
+      "naturalRtp": 96.24,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9963740586,
+          "oneIn": 1,
+          "naturalMeanX": 1.0225,
+          "maxWinRounds": 0,
+          "tableShare": 0.9963740586
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.00329626863,
+          "oneIn": 303.37,
+          "naturalMeanX": 97.5125,
+          "maxWinRounds": 0,
+          "tableShare": 0.003296268629
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.0003224980472,
+          "oneIn": 3100.79,
+          "naturalMeanX": 290.4203,
+          "maxWinRounds": 0,
+          "tableShare": 0.0003224980471
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 5.08057618e-7,
+          "oneIn": 1968280.69,
+          "naturalMeanX": 2419.2975,
+          "maxWinRounds": 103,
+          "tableShare": 5.080576017e-7
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.000006666648889,
+          "oneIn": 150000.4,
+          "naturalMeanX": 1275.8542,
+          "maxWinRounds": 0,
+          "tableShare": 0.000006666648918
+        }
+      ],
+      "winAtLeastCostOneIn": 7.61,
+      "minPayX": 0.45,
+      "bonuses": {
+        "fever": {
+          "oneIn": 303.31,
+          "meanWinX": 87.6977
+        },
+        "kakuhen": {
+          "oneIn": 2339.87,
+          "meanWinX": 288.865
+        },
+        "jackpot": {
+          "oneIn": 150000.4,
+          "meanWinX": 1273.975
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 496.8,
+        "medianX": 986.4,
+        "p90X": 2428.8,
+        "maxX": 7168.8,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20048,
+        "minX": 7.84,
+        "p10X": 33.76,
+        "medianX": 68.48,
+        "p90X": 168.32,
+        "maxX": 644.96,
+        "below300xPct": 98.9218,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14638,
+        "minX": 12.16,
+        "p10X": 68.32,
+        "medianX": 194.72,
+        "p90X": 592.64,
+        "maxX": 9999.55,
+        "below300xPct": 69.7856,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 827,
+        "atLeast1000xOneIn": 58886,
+        "multShareOfBallWin": 0.8387,
+        "shareWithBallMultAtLeast10": 0.9697
+      },
+      "risk": {
+        "stdDevBet": 12.039,
+        "stdDevPerCost": 8.026,
+        "pAtLeast5000x": 1.984e-7,
+        "pAtLeast10000x": 1.308e-8,
+        "etlOver40xCost": 0.2475,
+        "cvar1pctBet": 45.7,
+        "cvar1pctPerCost": 30.43
+      },
+      "seconds": 18
+    },
+    "medium_ante": {
+      "cost": 1.5,
+      "label": "Medium + Wide Tulip",
+      "rtp": 96.22,
+      "hitRate": 0.9463,
+      "hitOneIn": 1.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 62480797,
+      "tilt": 0.0032,
+      "naturalRtp": 96.06,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9933857199,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.6773,
+          "maxWinRounds": 0,
+          "tableShare": 0.9933857199
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.00615697326,
+          "oneIn": 162.42,
+          "naturalMeanX": 97.9591,
+          "maxWinRounds": 0,
+          "tableShare": 0.00615697326
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.0004233070723,
+          "oneIn": 2362.35,
+          "naturalMeanX": 285.3434,
+          "maxWinRounds": 0,
+          "tableShare": 0.0004233070722
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 6.668703414e-7,
+          "oneIn": 1499541.87,
+          "naturalMeanX": 2346.6717,
+          "maxWinRounds": 96,
+          "tableShare": 6.668703615e-7
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.00003333288889,
+          "oneIn": 30000.4,
+          "naturalMeanX": 1276.0825,
+          "maxWinRounds": 0,
+          "tableShare": 0.00003333288886
+        }
+      ],
+      "winAtLeastCostOneIn": 7.61,
+      "minPayX": 0,
+      "bonuses": {
+        "fever": {
+          "oneIn": 162.36,
+          "meanWinX": 87.5321
+        },
+        "kakuhen": {
+          "oneIn": 1594.46,
+          "meanWinX": 292.4935
+        },
+        "jackpot": {
+          "oneIn": 30000.4,
+          "meanWinX": 1276.6295
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 496.8,
+        "medianX": 988.8,
+        "p90X": 2476.8,
+        "maxX": 8848.8,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20093,
+        "minX": 7.36,
+        "p10X": 34.72,
+        "medianX": 68.8,
+        "p90X": 167.2,
+        "maxX": 658.72,
+        "below300xPct": 99.0698,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14657,
+        "minX": 13.76,
+        "p10X": 68.48,
+        "medianX": 194.4,
+        "p90X": 601.92,
+        "maxX": 10000,
+        "below300xPct": 69.307,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 466,
+        "atLeast1000xOneIn": 24166,
+        "multShareOfBallWin": 0.8412,
+        "shareWithBallMultAtLeast10": 0.9769
+      },
+      "risk": {
+        "stdDevBet": 17.067,
+        "stdDevPerCost": 11.378,
+        "pAtLeast5000x": 3.321e-7,
+        "pAtLeast10000x": 1.6e-8,
+        "etlOver40xCost": 0.4468,
+        "cvar1pctBet": 81.6,
+        "cvar1pctPerCost": 54.39
+      },
+      "seconds": 27
+    },
+    "high_ante": {
+      "cost": 1.5,
+      "label": "High + Wide Tulip",
+      "rtp": 96.22,
+      "hitRate": 0.9447,
+      "hitOneIn": 1.06,
+      "maxWin": 10000,
+      "maxWinOneIn": 606505,
+      "tilt": -0.0033,
+      "naturalRtp": 96.66,
+      "books": 138000,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9979994568,
+          "oneIn": 1,
+          "naturalMeanX": 0.6901,
+          "maxWinRounds": 0,
+          "tableShare": 0.9979994568
+        },
+        {
+          "ad": "fever",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.001862401112,
+          "oneIn": 536.94,
+          "naturalMeanX": 323.1839,
+          "maxWinRounds": 3,
+          "tableShare": 0.001862401112
+        },
+        {
+          "ad": "kakuhen",
+          "firstId": 20000001,
+          "sims": 10000,
+          "probability": 0.0001279405945,
+          "oneIn": 7816.13,
+          "naturalMeanX": 939.2822,
+          "maxWinRounds": 21,
+          "tableShare": 0.0001279405945
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 30000001,
+          "sims": 4000,
+          "probability": 2.015553094e-7,
+          "oneIn": 4961417.31,
+          "naturalMeanX": 4933.5924,
+          "maxWinRounds": 1057,
+          "tableShare": 2.01555327e-7
+        },
+        {
+          "ad": "jackpot",
+          "firstId": 40000001,
+          "sims": 4000,
+          "probability": 0.00000999996,
+          "oneIn": 100000.4,
+          "naturalMeanX": 3817.791,
+          "maxWinRounds": 419,
+          "tableShare": 0.00000999995997
+        }
+      ],
+      "winAtLeastCostOneIn": 27.21,
+      "minPayX": 0,
+      "bonuses": {
+        "fever": {
+          "oneIn": 536.87,
+          "meanWinX": 291.6027
+        },
+        "kakuhen": {
+          "oneIn": 5353.63,
+          "meanWinX": 942.6134
+        },
+        "jackpot": {
+          "oneIn": 100000.4,
+          "meanWinX": 3810.9562
+        }
+      },
+      "jackpot": {
+        "rounds": 4000,
+        "minX": 300,
+        "p10X": 376.8,
+        "medianX": 3195.6,
+        "p90X": 9998.52,
+        "maxX": 10000,
+        "below300xPct": 0,
+        "zeroPct": 0
+      },
+      "feverDist": {
+        "rounds": 20029,
+        "minX": 3.12,
+        "p10X": 25.12,
+        "medianX": 212.88,
+        "p90X": 713.6,
+        "maxX": 2728.48,
+        "below300xPct": 67.5069,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 14633,
+        "minX": 6,
+        "p10X": 69.84,
+        "medianX": 522.8,
+        "p90X": 2274.8,
+        "maxX": 10000,
+        "below300xPct": 33.4396,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 521,
+        "atLeast1000xOneIn": 5954,
+        "multShareOfBallWin": 0.7622,
+        "shareWithBallMultAtLeast10": 0.7753
+      },
+      "risk": {
+        "stdDevBet": 33.407,
+        "stdDevPerCost": 22.271,
+        "pAtLeast5000x": 0.000006912,
+        "pAtLeast10000x": 0.000001649,
+        "etlOver40xCost": 0.5427,
+        "cvar1pctBet": 107.9,
+        "cvar1pctPerCost": 71.9
+      },
+      "seconds": 25
+    },
+    "fever": {
+      "cost": 100,
+      "label": "Fever",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 815392,
+      "tilt": -0.0293,
+      "naturalRtp": 96.82,
+      "books": 69000,
+      "layers": [
+        {
+          "ad": "fever",
+          "firstId": 1,
+          "sims": 50000,
+          "probability": 0.9675121897,
+          "oneIn": 1.03,
+          "naturalMeanX": 86.6698,
+          "maxWinRounds": 0,
+          "tableShare": 0.9675121897
+        },
+        {
+          "ad": "yukselme",
+          "firstId": 10000001,
+          "sims": 15000,
+          "probability": 0.03243671009,
+          "oneIn": 30.83,
+          "naturalMeanX": 395.9012,
+          "maxWinRounds": 0,
+          "tableShare": 0.0324367101
+        },
+        {
+          "ad": "yukselmeUst",
+          "firstId": 20000001,
+          "sims": 4000,
+          "probability": 0.00005110020916,
+          "oneIn": 19569.39,
+          "naturalMeanX": 2434.2263,
+          "maxWinRounds": 96,
+          "tableShare": 0.00005110020785
+        }
+      ],
+      "winAtLeastCostOneIn": 3.56,
+      "minPayX": 6.56,
+      "bonuses": {
+        "fever": {
+          "oneIn": 1,
+          "meanWinX": 86.9026
+        },
+        "kakuhen": {
+          "oneIn": 30.78,
+          "meanWinX": 286.7973
+        }
+      },
+      "jackpot": null,
+      "feverDist": {
+        "rounds": 69000,
+        "minX": 5.92,
+        "p10X": 33.76,
+        "medianX": 68.48,
+        "p90X": 165.6,
+        "maxX": 686.88,
+        "below300xPct": 98.9913,
+        "zeroPct": 0
+      },
+      "kakuhenDist": {
+        "rounds": 19000,
+        "minX": 11.2,
+        "p10X": 67.68,
+        "medianX": 188.96,
+        "p90X": 593.28,
+        "maxX": 9981.44,
+        "below300xPct": 69.9914,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "atLeast1000xOneIn": 686,
+        "multShareOfBallWin": 0.8023,
+        "shareWithBallMultAtLeast10": 0.9889
+      },
+      "risk": {
+        "stdDevBet": 101.089,
+        "stdDevPerCost": 1.011,
+        "pAtLeast5000x": 0.000006591,
+        "pAtLeast10000x": 0.000001226,
+        "etlOver40xCost": 0.0009,
+        "cvar1pctBet": 736,
+        "cvar1pctPerCost": 7.36
+      },
+      "seconds": 39.1
+    },
+    "kakuhen": {
+      "cost": 300,
+      "label": "Kakuhen",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 28681,
+      "tilt": 0.0158,
+      "naturalRtp": 95.65,
+      "books": 56000,
+      "layers": [
+        {
+          "ad": "kakuhen",
+          "firstId": 1,
+          "sims": 50000,
+          "probability": 0.9984270959,
+          "oneIn": 1,
+          "naturalMeanX": 283.6666,
+          "maxWinRounds": 0,
+          "tableShare": 0.9984270958
+        },
+        {
+          "ad": "kakuhenUst",
+          "firstId": 10000001,
+          "sims": 6000,
+          "probability": 0.001572904074,
+          "oneIn": 635.77,
+          "naturalMeanX": 2365.3159,
+          "maxWinRounds": 133,
+          "tableShare": 0.001572904205
+        }
+      ],
+      "winAtLeastCostOneIn": 3.32,
+      "minPayX": 10.08,
+      "bonuses": {
+        "kakuhen": {
+          "oneIn": 1,
+          "meanWinX": 288.66
+        }
+      },
+      "jackpot": null,
+      "feverDist": null,
+      "kakuhenDist": {
+        "rounds": 56000,
+        "minX": 10.08,
+        "p10X": 68.64,
+        "medianX": 192.48,
+        "p90X": 595.04,
+        "maxX": 10000,
+        "below300xPct": 69.8762,
+        "zeroPct": 0
+      },
+      "bigWins": {
+        "atLeast100xOneIn": 1,
+        "atLeast1000xOneIn": 32,
+        "multShareOfBallWin": 0.9164,
+        "shareWithBallMultAtLeast10": 0.9046
+      },
+      "risk": {
+        "stdDevBet": 335.448,
+        "stdDevPerCost": 1.118,
+        "pAtLeast5000x": 0.0003378,
+        "pAtLeast10000x": 0.00003487,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 2390.4,
+        "cvar1pctPerCost": 7.97
+      },
+      "seconds": 17
+    }
+  },
+  "checks": {
+    "baseStdInBand": true,
+    "featuresAlwaysPay": true,
+    "jackpotFloor": true,
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

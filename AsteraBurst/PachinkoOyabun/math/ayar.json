@@ -1,0 +1,21 @@
+{
+  "oyun": "pachinko_oyabun",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 10000,
+    "katman": { "dogal": 100000, "fever": 20000, "kakuhen": 10000, "kakuhenUst": 4000, "jackpot": 4000, "yukselme": 15000, "yukselmeUst": 4000 },
+    "mod": { "fever": { "fever": 50000 }, "kakuhen": { "kakuhen": 50000, "kakuhenUst": 6000 } }
+  },
+  "paket": { "varsayilan": 3000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 500000000 },
+  "tabanMod": "medium",
+  "tabanIsabet": 20,
+  "tabanStd": [10, 16],
+  "jackpotTaban": 30000,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

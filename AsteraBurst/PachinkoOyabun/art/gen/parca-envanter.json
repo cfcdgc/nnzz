@@ -1,0 +1,550 @@
+{
+ "meta": {
+  "govde_dikey_pencere": [
+   [
+    116,
+    272,
+    903,
+    1184
+   ]
+  ],
+  "govde_genis_pencere": [
+   [
+    137,
+    322,
+    1398,
+    1063
+   ]
+  ],
+  "ekran_pencereler": [
+   [
+    58,
+    57,
+    188,
+    200
+   ],
+   [
+    216,
+    57,
+    346,
+    200
+   ],
+   [
+    374,
+    57,
+    503,
+    200
+   ]
+  ]
+ },
+ "boyut": {
+  "arayuz/amblem_fever.png": [
+   492,
+   505
+  ],
+  "arayuz/amblem_genis_lale.png": [
+   503,
+   505
+  ],
+  "arayuz/amblem_kakuhen.png": [
+   499,
+   505
+  ],
+  "arayuz/kart_fever.png": [
+   495,
+   531
+  ],
+  "arayuz/kart_jackpot.png": [
+   499,
+   531
+  ],
+  "arayuz/kart_kakuhen.png": [
+   495,
+   537
+  ],
+  "arayuz/panel_kakuhen_altin_top.png": [
+   471,
+   469
+  ],
+  "arayuz/panel_lale_makara.png": [
+   472,
+   469
+  ],
+  "arayuz/panel_risk_cep.png": [
+   470,
+   469
+  ],
+  "arka/bg_16x9.jpg": [
+   2048,
+   1152
+  ],
+  "arka/bg_9x16.jpg": [
+   1152,
+   2048
+  ],
+  "arka/bg_fever_16x9.jpg": [
+   2048,
+   1152
+  ],
+  "arka/bg_fever_9x16.jpg": [
+   1152,
+   2048
+  ],
+  "arka/bg_kakuhen_16x9.jpg": [
+   2048,
+   1152
+  ],
+  "arka/bg_kakuhen_9x16.jpg": [
+   1152,
+   2048
+  ],
+  "arka/fener_kirmizi.png": [
+   314,
+   579
+  ],
+  "arka/fener_lila.png": [
+   317,
+   580
+  ],
+  "arka/fener_magenta.png": [
+   314,
+   581
+  ],
+  "arka/isik_jackpot_16x9.png": [
+   1920,
+   1080
+  ],
+  "arka/isik_jackpot_9x16.png": [
+   1080,
+   1920
+  ],
+  "arka/neon_boynuz_sag.png": [
+   150,
+   169
+  ],
+  "arka/neon_boynuz_sol.png": [
+   146,
+   169
+  ],
+  "arka/neon_halka.png": [
+   260,
+   239
+  ],
+  "arka/neon_ok.png": [
+   307,
+   211
+  ],
+  "arka/neon_simsek.png": [
+   193,
+   262
+  ],
+  "arka/neon_yildiz.png": [
+   270,
+   250
+  ],
+  "arka/sis.png": [
+   1024,
+   256
+  ],
+  "arka/yagmur.png": [
+   512,
+   512
+  ],
+  "efekt/cam_halka.png": [
+   512,
+   512
+  ],
+  "efekt/civi_isik.png": [
+   128,
+   128
+  ],
+  "k2/k2_bas_kukre.png": [
+   323,
+   397
+  ],
+  "k2/k2_bas_sirit.png": [
+   326,
+   383
+  ],
+  "k2/k2_civi.png": [
+   380,
+   160
+  ],
+  "k2/k2_durtme.png": [
+   735,
+   411
+  ],
+  "kukla/bacak_tekme.png": [
+   888,
+   304
+  ],
+  "kukla/bas_fever.png": [
+   298,
+   394
+  ],
+  "kukla/bas_gergin.png": [
+   307,
+   432
+  ],
+  "kukla/bas_kahkaha.png": [
+   309,
+   432
+  ],
+  "kukla/bas_ofke.png": [
+   305,
+   432
+  ],
+  "kukla/bas_sirit.png": [
+   310,
+   432
+  ],
+  "kukla/govde.png": [
+   663,
+   824
+  ],
+  "kukla/govde_kol_agzi.png": [
+   127,
+   163
+  ],
+  "kukla/kol_alt_kol.png": [
+   496,
+   273
+  ],
+  "kukla/kol_alt_yumruk.png": [
+   491,
+   181
+  ],
+  "kukla/kol_ust_kol.png": [
+   263,
+   352
+  ],
+  "kukla/kol_ust_yumruk.png": [
+   384,
+   218
+  ],
+  "logo/logo.png": [
+   1517,
+   836
+  ],
+  "makine/bolme.png": [
+   73,
+   169
+  ],
+  "makine/cam_yansima_dikey.png": [
+   787,
+   912
+  ],
+  "makine/cam_yansima_genis.png": [
+   1261,
+   741
+  ],
+  "makine/cep_cam.png": [
+   261,
+   154
+  ],
+  "makine/cep_celik.png": [
+   257,
+   161
+  ],
+  "makine/cep_neon.png": [
+   260,
+   155
+  ],
+  "makine/civi.png": [
+   38,
+   65
+  ],
+  "makine/civi_zemin_dikey.jpg": [
+   1024,
+   1536
+  ],
+  "makine/civi_zemin_genis.jpg": [
+   1536,
+   902
+  ],
+  "makine/ekran_cerceve.png": [
+   565,
+   253
+  ],
+  "makine/govde_dikey.png": [
+   1024,
+   1536
+  ],
+  "makine/govde_dikey_neon.png": [
+   1024,
+   1536
+  ],
+  "makine/govde_genis.png": [
+   1536,
+   1424
+  ],
+  "makine/govde_genis_neon.png": [
+   1536,
+   1424
+  ],
+  "makine/kol_kadran.png": [
+   372,
+   243
+  ],
+  "makine/kol_taban.png": [
+   236,
+   241
+  ],
+  "makine/kutu_altin.png": [
+   210,
+   151
+  ],
+  "makine/kutu_beyaz.png": [
+   277,
+   196
+  ],
+  "makine/kutu_cam.png": [
+   209,
+   151
+  ],
+  "makine/kutu_kapali.png": [
+   210,
+   151
+  ],
+  "makine/kutu_kirmizi.png": [
+   276,
+   197
+  ],
+  "makine/kutu_mavi.png": [
+   276,
+   196
+  ],
+  "makine/kutu_mor.png": [
+   208,
+   151
+  ],
+  "makine/kutu_yesil.png": [
+   219,
+   151
+  ],
+  "makine/lale_acik.png": [
+   274,
+   205
+  ],
+  "makine/lale_govde.png": [
+   270,
+   237
+  ],
+  "makine/lale_kapali.png": [
+   163,
+   217
+  ],
+  "makine/lale_yaprak_sag.png": [
+   218,
+   231
+  ],
+  "makine/lale_yaprak_sol.png": [
+   219,
+   230
+  ],
+  "makine/ray.png": [
+   965,
+   85
+  ],
+  "makine/tepsi.png": [
+   800,
+   265
+  ],
+  "rakam/atlas_cam.png": [
+   1687,
+   173
+  ],
+  "rakam/atlas_celik.png": [
+   1630,
+   167
+  ],
+  "rakam/atlas_neon.png": [
+   1661,
+   175
+  ],
+  "rakam/cam_0.png": [
+   147,
+   165
+  ],
+  "rakam/cam_1.png": [
+   112,
+   160
+  ],
+  "rakam/cam_2.png": [
+   130,
+   161
+  ],
+  "rakam/cam_3.png": [
+   120,
+   164
+  ],
+  "rakam/cam_4.png": [
+   136,
+   163
+  ],
+  "rakam/cam_5.png": [
+   118,
+   163
+  ],
+  "rakam/cam_6.png": [
+   134,
+   163
+  ],
+  "rakam/cam_7.png": [
+   127,
+   162
+  ],
+  "rakam/cam_8.png": [
+   140,
+   163
+  ],
+  "rakam/cam_9.png": [
+   129,
+   162
+  ],
+  "rakam/cam_K.png": [
+   141,
+   161
+  ],
+  "rakam/cam_dot.png": [
+   84,
+   84
+  ],
+  "rakam/cam_x.png": [
+   113,
+   118
+  ],
+  "rakam/celik_0.png": [
+   136,
+   156
+  ],
+  "rakam/celik_1.png": [
+   107,
+   155
+  ],
+  "rakam/celik_2.png": [
+   123,
+   155
+  ],
+  "rakam/celik_3.png": [
+   119,
+   157
+  ],
+  "rakam/celik_4.png": [
+   132,
+   157
+  ],
+  "rakam/celik_5.png": [
+   118,
+   156
+  ],
+  "rakam/celik_6.png": [
+   128,
+   159
+  ],
+  "rakam/celik_7.png": [
+   129,
+   155
+  ],
+  "rakam/celik_8.png": [
+   131,
+   158
+  ],
+  "rakam/celik_9.png": [
+   127,
+   157
+  ],
+  "rakam/celik_K.png": [
+   136,
+   155
+  ],
+  "rakam/celik_dot.png": [
+   80,
+   80
+  ],
+  "rakam/celik_x.png": [
+   108,
+   113
+  ],
+  "rakam/neon_0.png": [
+   144,
+   167
+  ],
+  "rakam/neon_1.png": [
+   110,
+   164
+  ],
+  "rakam/neon_2.png": [
+   126,
+   164
+  ],
+  "rakam/neon_3.png": [
+   119,
+   167
+  ],
+  "rakam/neon_4.png": [
+   134,
+   165
+  ],
+  "rakam/neon_5.png": [
+   116,
+   166
+  ],
+  "rakam/neon_6.png": [
+   132,
+   167
+  ],
+  "rakam/neon_7.png": [
+   126,
+   165
+  ],
+  "rakam/neon_8.png": [
+   132,
+   166
+  ],
+  "rakam/neon_9.png": [
+   127,
+   166
+  ],
+  "rakam/neon_K.png": [
+   145,
+   164
+  ],
+  "rakam/neon_dot.png": [
+   82,
+   84
+  ],
+  "rakam/neon_x.png": [
+   112,
+   118
+  ],
+  "top/iz_altin.png": [
+   96,
+   384
+  ],
+  "top/iz_gumus.png": [
+   64,
+   256
+  ],
+  "top/top_altin.png": [
+   199,
+   196
+  ],
+  "top/top_altin_hale.png": [
+   256,
+   256
+  ],
+  "top/top_gumus.png": [
+   170,
+   170
+  ],
+  "top/top_iz.png": [
+   250,
+   208
+  ],
+  "top/top_parlama.png": [
+   128,
+   128
+  ]
+ }
+}

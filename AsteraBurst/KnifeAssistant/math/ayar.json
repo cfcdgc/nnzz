@@ -1,0 +1,25 @@
+{
+  "oyun": "knife_assistant",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.15,
+  "sims": {
+    "varsayilan": 40000,
+    "katman": { "sade": 300000, "kilpayi": 30000, "blindfold": 60000, "fire": 40000, "death": 30000 },
+    "mod": {
+      "x10": { "sade": 200000, "blindfold": 40000 },
+      "x10_ante": { "sade": 200000, "blindfold": 40000 },
+      "blindfold": { "sade": 200000, "kilpayi": 40000 },
+      "firewheel": { "sade": 200000, "kilpayi": 40000 }
+    }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "x5": 4000, "x10": 4000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 3.334,
+  "tabanStd": [10, 16],
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000 }
+}

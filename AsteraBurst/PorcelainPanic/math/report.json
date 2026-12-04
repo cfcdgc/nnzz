@@ -1,0 +1,407 @@
+{
+  "game": "porcelain_panic",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-01T20:41:28.896Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "modes": {
+    "calm": {
+      "cost": 1,
+      "label": "Calm",
+      "rtp": 96.22,
+      "hitRate": 0.8889,
+      "hitOneIn": 1.12,
+      "maxWin": 10000,
+      "maxWinOneIn": 8079022,
+      "maxWinNaturalRounds": 422,
+      "tilt": -0.0144,
+      "naturalRtp": 96.9,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "durdu",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9933690779,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.7466,
+          "maxWinRounds": 0,
+          "tableShare": 0.9933690779
+        },
+        {
+          "ad": "taht",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.006431994441,
+          "oneIn": 155.47,
+          "naturalMeanX": 18.8795,
+          "maxWinRounds": 0,
+          "tableShare": 0.006431994442
+        },
+        {
+          "ad": "taht100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0001856658189,
+          "oneIn": 5386.02,
+          "naturalMeanX": 423.0944,
+          "maxWinRounds": 2,
+          "tableShare": 0.000185665819
+        },
+        {
+          "ad": "tahtTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.00001326184421,
+          "oneIn": 75404.29,
+          "naturalMeanX": 2059.9981,
+          "maxWinRounds": 420,
+          "tableShare": 0.00001326184226
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "teacups": 1,
+          "plates": 1.88,
+          "vases": 4.69,
+          "imperial": 17.79,
+          "throne": 150.81
+        },
+        "grandVaseOneIn": {
+          "x3": 271,
+          "x5": 507,
+          "x10": 1296,
+          "x100": 5386,
+          "x500": 75404
+        }
+      },
+      "throneShareOfRtp": 0.2345,
+      "bigWins": {
+        "atLeast100xOneIn": 3970,
+        "throneShare": 1
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.45,
+        "mean": 0.96,
+        "belowPricePct": 74.799,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 12.198,
+        "stdDevPerCost": 12.198,
+        "pAtLeast5000x": 7.393e-7,
+        "pAtLeast10000x": 1.238e-7,
+        "etlOver40xCost": 0.1404,
+        "cvar1pctBet": 26,
+        "cvar1pctPerCost": 25.99
+      },
+      "seconds": 8.8
+    },
+    "angry": {
+      "cost": 1,
+      "label": "Angry",
+      "rtp": 96.22,
+      "hitRate": 0.8263,
+      "hitOneIn": 1.21,
+      "maxWin": 10000,
+      "maxWinOneIn": 1490329,
+      "maxWinNaturalRounds": 2029,
+      "tilt": -0.0092,
+      "naturalRtp": 96.85,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "durdu",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9946291779,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.6916,
+          "maxWinRounds": 0,
+          "tableShare": 0.9946291779
+        },
+        {
+          "ad": "taht",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.00520969747,
+          "oneIn": 191.95,
+          "naturalMeanX": 29.3389,
+          "maxWinRounds": 0,
+          "tableShare": 0.00520969747
+        },
+        {
+          "ad": "taht100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0001503830197,
+          "oneIn": 6649.69,
+          "naturalMeanX": 644.1475,
+          "maxWinRounds": 49,
+          "tableShare": 0.0001503830194
+        },
+        {
+          "ad": "tahtTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.00001074164427,
+          "oneIn": 93095.62,
+          "naturalMeanX": 2873.0463,
+          "maxWinRounds": 1980,
+          "tableShare": 0.00001074164134
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "teacups": 1,
+          "plates": 2.67,
+          "vases": 8.78,
+          "imperial": 36.29,
+          "throne": 186.19
+        },
+        "grandVaseOneIn": {
+          "x3": 337,
+          "x5": 624,
+          "x10": 1571,
+          "x100": 6650,
+          "x500": 93096
+        }
+      },
+      "throneShareOfRtp": 0.2894,
+      "bigWins": {
+        "atLeast100xOneIn": 2812,
+        "throneShare": 0.9934
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.34,
+        "mean": 0.96,
+        "belowPricePct": 79.622,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 18.033,
+        "stdDevPerCost": 18.033,
+        "pAtLeast5000x": 0.000002512,
+        "pAtLeast10000x": 6.71e-7,
+        "etlOver40xCost": 0.2145,
+        "cvar1pctBet": 33.9,
+        "cvar1pctPerCost": 33.86
+      },
+      "seconds": 8.6
+    },
+    "raging": {
+      "cost": 1,
+      "label": "Raging",
+      "rtp": 96.22,
+      "hitRate": 0.7677,
+      "hitOneIn": 1.3,
+      "maxWin": 10000,
+      "maxWinOneIn": 369845,
+      "maxWinNaturalRounds": 10431,
+      "tilt": -0.003,
+      "naturalRtp": 96.56,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "durdu",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9981319891,
+          "oneIn": 1,
+          "naturalMeanX": 0.7155,
+          "maxWinRounds": 0,
+          "tableShare": 0.9981319891
+        },
+        {
+          "ad": "taht",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.00181197059,
+          "oneIn": 551.89,
+          "naturalMeanX": 86.2704,
+          "maxWinRounds": 12,
+          "tableShare": 0.00181197059
+        },
+        {
+          "ad": "taht100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0000523043057,
+          "oneIn": 19118.88,
+          "naturalMeanX": 1484.4722,
+          "maxWinRounds": 828,
+          "tableShare": 0.00005230430564
+        },
+        {
+          "ad": "tahtTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.000003736021835,
+          "oneIn": 267664.39,
+          "naturalMeanX": 4674.8679,
+          "maxWinRounds": 9591,
+          "tableShare": 0.000003736023328
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "teacups": 1,
+          "plates": 3.83,
+          "vases": 16.98,
+          "imperial": 85.43,
+          "throne": 535.35
+        },
+        "grandVaseOneIn": {
+          "x3": 973,
+          "x5": 1779,
+          "x10": 4503,
+          "x100": 19119,
+          "x500": 267670
+        }
+      },
+      "throneShareOfRtp": 0.2592,
+      "bigWins": {
+        "atLeast100xOneIn": 2294,
+        "throneShare": 0.929
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.24,
+        "mean": 0.96,
+        "belowPricePct": 83.0053,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 25.65,
+        "stdDevPerCost": 25.65,
+        "pAtLeast5000x": 0.000006481,
+        "pAtLeast10000x": 0.000002704,
+        "etlOver40xCost": 0.2713,
+        "cvar1pctBet": 39.9,
+        "cvar1pctPerCost": 39.88
+      },
+      "seconds": 8.7
+    },
+    "stampede": {
+      "cost": 100,
+      "label": "Stampede",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 17979,
+      "maxWinNaturalRounds": 2363,
+      "tilt": 0.0129,
+      "naturalRtp": 95.88,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "durdu",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.7757566957,
+          "oneIn": 1.29,
+          "naturalMeanX": 48.756,
+          "maxWinRounds": 0,
+          "tableShare": 0.7757566954
+        },
+        {
+          "ad": "taht",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.2175160052,
+          "oneIn": 4.6,
+          "naturalMeanX": 223.4029,
+          "maxWinRounds": 0,
+          "tableShare": 0.2175160054
+        },
+        {
+          "ad": "taht100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.005606082609,
+          "oneIn": 178.38,
+          "naturalMeanX": 873.5542,
+          "maxWinRounds": 16,
+          "tableShare": 0.005606082576
+        },
+        {
+          "ad": "tahtTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.001121216522,
+          "oneIn": 891.89,
+          "naturalMeanX": 4072.2363,
+          "maxWinRounds": 2347,
+          "tableShare": 0.001121216664
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "teacups": 1,
+          "plates": 1,
+          "vases": 1.04,
+          "imperial": 1.5,
+          "throne": 4.46
+        },
+        "grandVaseOneIn": {
+          "x2": 7,
+          "x3": 16,
+          "x5": 50,
+          "x10": 178,
+          "x50": 892
+        }
+      },
+      "throneShareOfRtp": 0.6061,
+      "bigWins": {
+        "atLeast100xOneIn": 4,
+        "throneShare": 0.8823
+      },
+      "dist": {
+        "min": 0.83,
+        "p10": 19.67,
+        "median": 49.48,
+        "mean": 96.22,
+        "belowPricePct": 76.6881,
+        "price": 100
+      },
+      "risk": {
+        "stdDevBet": 216.46,
+        "stdDevPerCost": 2.165,
+        "pAtLeast5000x": 0.0003279,
+        "pAtLeast10000x": 0.00005562,
+        "etlOver40xCost": 0.0354,
+        "cvar1pctBet": 1496.2,
+        "cvar1pctPerCost": 14.96
+      },
+      "seconds": 13.3
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdInBand": true,
+    "buysAlwaysWin": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

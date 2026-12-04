@@ -1,0 +1,10 @@
+{
+  "ad": "Porcelain Panic",
+  "slug": "porcelain-panic",
+  "surum": "1.0.2",
+  "marka": "burst",
+  "port": 8780,
+  "tanimlar": [
+    "game/sahne-oyun.js"
+  ]
+}

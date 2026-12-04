@@ -1,0 +1,12 @@
+{
+  "ad": "Snow Shaker",
+  "slug": "snow-shaker",
+  "surum": "1.0.0",
+  "marka": "burst",
+  "port": 8930,
+  "maskot": false,
+  "magaza": "art/store",
+  "tanimlar": [
+    "game/sahne-oyun.js"
+  ]
+}

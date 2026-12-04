@@ -1,0 +1,511 @@
+{
+ "meta": {
+  "note": "Pachinko Oyabun (AsteraBurst AB2) game sound pack. A yakuza pachinko parlour: steel balls on brass nails, chrome cups, a plastic Start tulip, a digital light display, a punch on thick glass, a boot into a steel cabinet. Real foley first, never pure beeps. No ambience loop (no broadband hiss: the rain is only seen). Tools: kits/ses/araclar (ses-uret.js -> ses-master.py -> ses-denetim.py). t = one sentence per take, s = seconds, n = takes.",
+  "pack": "pachinko-oyabun",
+  "brand": "burst",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.55,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "land": "Real foley recording, close microphone, short, dry, no music, no voice, no background noise.",
+   "reel": "Close recording, dry, no music, no voice, no background noise.",
+   "win": "Bright but with a warm low body, short room, no voice, no background noise.",
+   "multiplier": "Bright with a warm low body, short room, no voice, no background noise.",
+   "big": "Big and full with a deep low body, no voice, no background noise."
+  },
+  "character": {
+   "land": {
+    "centroid": [
+     180,
+     5200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6,
+    "maxTone": 0.9
+   },
+   "reel": {
+    "centroid": [
+     180,
+     5200
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   },
+   "win": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "multiplier": {
+    "centroid": [
+     150,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.6,
+    "maxTone": 0.95
+   },
+   "big": {
+    "centroid": [
+     100,
+     4500
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.7,
+    "maxTone": 0.95
+   }
+  },
+  "note2": "Round 2 (1 Dec 2026): 42 of 68 takes rejected: metal ticks came back at 6-12 kHz (pin, launch, lever: event character widened to 7.5 kHz, prompts moved to heavier, duller hits), drums came back sub-only (prompts now ask for a punchy mid-range body, a snare or a wooden hit on top). Reworded takes are asked again; kept takes keep their raw files.",
+  "note3": "Round 3 (1 Dec 2026): ten events still short (pin, launch, lever, punch, tulip_in, pocket_out, pocket_mid, three_same, kick, mask_on). More candidate takes with new wording (n up to 8); pocket_mid and three_same get the metal character (centroid up to 7.5 kHz: bells and clinks are bright by nature).",
+  "note4": "Round 4 (1 Dec 2026): seven events one or two takes short. Lever and tulip get a brighter character (ratchet clicks and hard plastic are bright by nature, up to 9.5 kHz); new takes ask for loud, full, slightly longer hits (faint and peaky takes were the rest of the rejections).",
+  "note5": "Round 5 (1 Dec 2026): tulip_in and pocket_mid still at 2 takes: three more full-bodied prompts each."
+ },
+ "events": {
+  "pin": {
+   "role": "land",
+   "s": 0.5,
+   "n": 8,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.03,
+   "vol": 0.55,
+   "t": [
+    "A heavy steel ball knocking a thick brass nail once: one dull short metallic knock.",
+    "A ball bearing bouncing off a brass peg in a wooden board: a single low wooden-metal tock.",
+    "A steel marble hitting a thick metal rod once: a short muted clunk with a little ring.",
+    "A small steel ball dropping onto a brass stud: one soft dull tap with body.",
+    "A pachinko ball glancing off a pin: a short low metallic plink, not bright.",
+    "A marble tapping a wooden peg with a metal cap: one short clear tock with body.",
+    "A pachinko ball hitting a nail: one muted metallic knock, close, with a short wooden resonance.",
+    "A steel ball bouncing once on a brass pin in a cabinet: one plain tick with a small low thump."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     7500
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "launch": {
+   "role": "reel",
+   "s": 0.8,
+   "n": 6,
+   "p": 1,
+   "t": [
+    "A spring plunger thumps a steel ball up a curved metal rail: a firm spring thud and a short low rolling rumble.",
+    "A pachinko launcher shoots a steel ball: a short spring thwack and a fast rolling whirr on metal.",
+    "A spring-loaded arcade shooter fires a heavy ball: a muffled spring knock and a rolling rumble going up.",
+    "A plastic and metal shooter flicks a ball: a dull spring click and a quick rolling sound along a rail.",
+    "A loud spring-loaded launcher fires a heavy steel ball up a metal track: a full spring boing and a rolling rumble, close.",
+    "An arcade ball shooter: a loud thick spring snap followed by a ball rolling quickly over metal, mid-range."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     7500
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "lever": {
+   "role": "reel",
+   "s": 0.7,
+   "n": 7,
+   "p": 1,
+   "t": [
+    "A heavy chrome lever turned by hand: three low mechanical clunks of a ratchet, dull and solid.",
+    "A thick spring-loaded handle twisted: a deep mechanical ratchet with a wooden knock.",
+    "A big round knob turned against a heavy spring: a low clicking ratchet and a soft spring groan.",
+    "A heavy arcade lever pulled: a deep plastic ratchet, three dull clicks.",
+    "A metal knob on a machine turned slowly: a low grinding ratchet, solid and close.",
+    "A loud metal ratchet handle cranked once: a crisp burst of clicks with a solid clunk at the end.",
+    "Turning a big chrome crank: a loud ratcheting clatter, close."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     9500
+    ],
+    "maxHigh": 0.55,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "punch": {
+   "role": "land",
+   "s": 0.7,
+   "n": 8,
+   "p": 1,
+   "t": [
+    "A fist pounds the glass front of an arcade cabinet: a loud mid-range thump, the glass panel rattles in its metal frame.",
+    "A heavy hand bangs a thick glass window in a metal machine: a punchy knock with a short glassy rattle, loud and close.",
+    "A strong fist hits a glass cabinet door: a solid wooden-like bang and a quick rattle of the frame, loud.",
+    "A fist hits the side of a wooden arcade cabinet: one loud solid thump, close and dry.",
+    "Someone bangs a heavy machine front with the flat of a hand: a loud mid-range slap and a rattle.",
+    "A loud knock of a fist on a thick plexiglass panel: a punchy hollow thud, close.",
+    "A loud heavy thump of a fist on a wooden table, close and full, with a short rattle.",
+    "A fist slams a thick glass counter: a loud dull bang with a little glass ring, close and full."
+   ]
+  },
+  "tulip_in": {
+   "role": "land",
+   "s": 0.7,
+   "n": 9,
+   "p": 1,
+   "t": [
+    "A steel ball drops into a small plastic cup and two plastic flaps clack open: a plop and a quick double clack.",
+    "A steel ball lands in a small hard plastic cup: a bright hollow plastic clack and a little spring click.",
+    "A ball falls into a plastic catcher and two plastic flaps tap shut: a hollow knock and two small clacks, not bright.",
+    "A ball plops into a little plastic cup: one round hollow plastic knock, mid-range.",
+    "A steel ball drops into a plastic cup: a loud hollow plastic clunk, full and close.",
+    "A marble falls into a hard plastic funnel and rattles once: a loud short plastic knock.",
+    "A ball drops into a plastic toy bucket: a loud round hollow knock with a short rattle, full body.",
+    "A steel ball lands in a hard plastic bowl: one loud hollow pock, warm and close.",
+    "A marble plops into a plastic cup on a table: a loud full knock, mid-range."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     7500
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "pocket_low": {
+   "role": "land",
+   "s": 0.6,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A steel ball drops into a small metal cup: one dull hollow clunk.",
+    "A steel ball rolls into a metal cup: a low round clunk, muted.",
+    "A steel marble falls into a metal slot: one muted clank with a short roll."
+   ]
+  },
+  "pocket_out": {
+   "role": "land",
+   "s": 0.7,
+   "n": 6,
+   "p": 1,
+   "t": [
+    "A steel ball falls through a hole into a metal chute and rolls away: a hollow thunk fading down a tube.",
+    "A steel ball drops down a hole in a wooden board: a hollow wooden knock and a short roll inside, mid-range.",
+    "A marble falls into an empty metal pipe: one hollow knock and a fading roll.",
+    "A steel ball falls through a hole into a wooden box: one hollow knock and a quick roll, mid-range, clear.",
+    "A steel ball drops into a wooden drawer and rolls a little: a loud hollow wooden thunk with a short roll.",
+    "A ball falls down a metal pipe: a loud hollow clank and a rolling rumble fading, mid-range."
+   ]
+  },
+  "pocket_mid": {
+   "role": "win",
+   "s": 1.0,
+   "n": 11,
+   "p": 1,
+   "body": 0.35,
+   "t": [
+    "A steel ball drops into a cup and a cheerful arcade bell rings once, warm and round, with a soft drum knock.",
+    "A ball lands in a pocket: a mid-range clunk and a short two-note marimba chime, warm.",
+    "A marble clunks into a slot and a small brass bell dings over a snare tap.",
+    "A ball lands in a cup and a small bell rings once over a hand clap, warm and mid-range.",
+    "A marble drops into a slot and a short xylophone two-note chime plays, bright but warm.",
+    "A steel ball clunks into a cup and a brass bell rings out clearly, loud, warm and sustained.",
+    "A ball lands in a pocket: a solid clunk followed by a ringing three-note glockenspiel, loud and full.",
+    "A cheerful loud ding of a hotel desk bell after a soft clunk, ringing out for a moment.",
+    "A ball lands with a solid clunk and a warm marimba chord rings out, loud and full.",
+    "A loud cheerful ding-dong of a doorbell chime after a soft knock, warm and sustained.",
+    "A solid clunk and a ringing brass bell, loud, warm, lasting a moment."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     7500
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "pocket_high": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "body": 0.45,
+   "t": [
+    "A ball drops in and a neon sign buzzes on, then a bright brass bell and a snare hit, loud and punchy.",
+    "A big pocket win: a heavy clunk, a bright triple bell and a crisp snare and tom hit, loud.",
+    "A pocket lights up: an electric zap, a rising marimba chime and a punchy tom drum hit, loud."
+   ]
+  },
+  "reel_spin": {
+   "role": "reel",
+   "s": 3.0,
+   "n": 1,
+   "p": 1,
+   "loop": [
+    0.25,
+    2.75
+   ],
+   "t": [
+    "A pachinko machine's digital light display running, loud and close: a steady fast mechanical whirr with bright rhythmic clicking, even and loopable."
+   ]
+  },
+  "reel_stop": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A digital display window locks into place: one firm electronic thunk with a click.",
+    "A spinning light box stops: a short solid clack with a soft low thump.",
+    "A rotating light box in a machine clicks to a stop: one solid plastic clack with a soft thud.",
+    "An arcade display panel snaps still: a short punchy mechanical stop."
+   ]
+  },
+  "reach": {
+   "role": "win",
+   "s": 2.0,
+   "n": 2,
+   "p": 2,
+   "body": 0.3,
+   "t": [
+    "A tense rising arcade riser: fast snare rolls and a climbing synth tone building up for two seconds, mid-range and bright.",
+    "Pachinko reach tension: quick taiko rolls and a rising electric whine getting faster."
+   ]
+  },
+  "reach_win": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A rubber stamp slams down and a bright chime rings: a punchy stamp with a sparkle.",
+    "A heavy stamp hit followed by a short rising bell, warm and bright.",
+    "A quick punchy hand clap hit and a ringing marimba ding, like a bonus being stamped, warm."
+   ]
+  },
+  "three_same": {
+   "role": "win",
+   "s": 1.5,
+   "n": 4,
+   "p": 2,
+   "body": 0.4,
+   "t": [
+    "Three bright marimba notes in a row over a punchy snare, a lucky light flashing feel, warm.",
+    "A quick ascending three-note brass fanfare with a tom drum under it, mid-range.",
+    "Three quick bell dings rising in pitch over a hand clap, cheerful, mid-range.",
+    "A short ascending three-note xylophone run with a snare hit, bright and clear."
+   ],
+   "character": {
+    "centroid": [
+     180,
+     7500
+    ],
+    "maxHigh": 0.42,
+    "maxSub": 0.6,
+    "maxTone": 0.92
+   }
+  },
+  "fever_hit": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "Pachinko fever starts: a burst of electric guitar and taiko drums, sirens and bells, an explosive short fanfare.",
+    "A huge arcade fanfare: brass hits, taiko drums and a crowd of bells, three seconds of celebration."
+   ]
+  },
+  "kakuhen_hit": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A golden power-up: a bright gong strike, a rising shimmer of bells and a triumphant brass hit with snare.",
+    "A bigger second level of fever: a dramatic gong, ringing gold bells and a heavy drum roll ending in a hit."
+   ]
+  },
+  "mult_up": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 2,
+   "series": {
+    "step": 2,
+    "max": 12,
+    "reset": 1.2
+   },
+   "t": [
+    "A neon counter clicks up one step: a warm electric blip with a wooden knock, mid-range.",
+    "A multiplier sign lights up a notch: a short rising zap with a soft thump.",
+    "A glowing number steps up: a short marimba pop over a snare tap."
+   ]
+  },
+  "gold_ball": {
+   "role": "multiplier",
+   "s": 1.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A golden ball appears: a warm round chime of small bells, mid-range, soft.",
+    "A sparkle of gold: a soft marimba arpeggio over a gentle hand bell."
+   ]
+  },
+  "kick": {
+   "role": "big",
+   "s": 0.9,
+   "n": 4,
+   "p": 3,
+   "t": [
+    "A boot kicks a steel arcade cabinet hard: a loud metallic bang, the cabinet rattles and steel balls clatter inside, mid-range.",
+    "A hard kick into a metal machine: a big clang like a metal door slammed, rattling balls, loud and bright.",
+    "A boot kicks a metal locker door: a loud clang with rattle, bright and close.",
+    "A hard kick against a steel cabinet: a loud metallic bang and a short shaking rattle, mid-range."
+   ]
+  },
+  "jackpot": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A massive jackpot fanfare: bright brass section, snare rolls, ringing bells and a cascade of steel balls pouring onto metal."
+   ]
+  },
+  "mask_on": {
+   "role": "land",
+   "s": 0.8,
+   "n": 5,
+   "p": 2,
+   "t": [
+    "A wooden mask pulled down over a face: a quick cloth whoosh and a sharp lacquered wood clack, mid-range.",
+    "A fast whoosh ending in two hard wooden knocks, like a theatre mask snapped on.",
+    "A wooden mask snapped onto a face: a short swish and one sharp wooden clack.",
+    "A loud fast whoosh of a coat and a heavy wooden clack, close and full.",
+    "A swish of fabric and a loud hollow wooden knock like a mask hitting a table."
+   ]
+  },
+  "topup": {
+   "role": "big",
+   "s": 1.5,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A heavy stack of coins slammed on a table with a bright bell: a confident payout hit."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A neon sign blazes on with an electric swell and a big taiko hit: a short dramatic intro.",
+    "Lights switch on in a parlour: a rising electric whoosh into a crisp snare and bell hit, bright."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "Neon lights powering down: a falling electric swell ending in a soft wooden knock, mid-range.",
+    "A machine winding down: a descending whirr and a gentle final thump."
+   ]
+  },
+  "bigwin": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A flood of steel pachinko balls pouring into a metal tray with warm bells and a brass fanfare.",
+    "A big win celebration: a cascade of rattling steel balls, cheering bells and taiko drums."
+   ]
+  },
+  "tier_up": {
+   "role": "big",
+   "s": 1.2,
+   "n": 2,
+   "p": 3,
+   "t": [
+    "A bigger win step: a punchy snare and tom hit with a bright rising bell, mid-range.",
+    "A punchy brass stab over a crisp snare, one level up, warm."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "The biggest possible win: a giant gong, huge brass fanfare and an avalanche of steel balls with sirens."
+   ]
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3.0,
+   "n": 1,
+   "p": 2,
+   "loop": [
+    0.25,
+    2.75
+   ],
+   "body": 0.25,
+   "t": [
+    "A steady stream of steel balls pouring into a metal tray, even and continuous, loopable."
+   ]
+  },
+  "count_end": {
+   "role": "win",
+   "s": 1.0,
+   "n": 2,
+   "p": 2,
+   "body": 0.35,
+   "t": [
+    "The last steel balls drop into a full tray followed by a warm bell.",
+    "A tray of balls settles with a final clunk and a bright ding."
+   ]
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental loop for a neon yakuza pachinko parlour at night: laid-back Japanese city pop groove at 100 bpm, funky bass, electric piano, a shamisen riff, light taiko accents, cool and confident, no vocals.",
+   "ms": 45000,
+   "bpm": 100,
+   "beats": 4,
+   "maxLoop": 40
+  },
+  "bonus": {
+   "t": "Instrumental loop for a pachinko fever round: energetic J-rock at 140 bpm, driving taiko drums, electric guitar riffs, shamisen lead, bright and euphoric, no vocals.",
+   "ms": 40000,
+   "bpm": 140,
+   "beats": 4,
+   "maxLoop": 36
+  },
+  "gizli": {
+   "t": "Instrumental loop for a yakuza boss jackpot: triumphant epic at 120 bpm, huge taiko ensemble, brass section, shakuhachi melody over electric guitars, majestic, no vocals.",
+   "ms": 36000,
+   "bpm": 120,
+   "beats": 4,
+   "maxLoop": 32
+  }
+ }
+}

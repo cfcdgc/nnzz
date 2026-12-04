@@ -1,0 +1,847 @@
+{
+  "game": "knife_assistant",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-01T08:16:43.867Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 10000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "1 knife",
+      "knives": 1,
+      "act": null,
+      "ante": false,
+      "rtp": 96.22,
+      "hitRate": 0.4651,
+      "hitOneIn": 2.15,
+      "maxWin": 10000,
+      "maxWinOneIn": 2795035,
+      "maxWinNaturalRounds": 473,
+      "tilt": 0.0002,
+      "naturalRtp": 96.21,
+      "books": 460000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 0.9968500606,
+          "oneIn": 1,
+          "naturalMeanX": 0.5852,
+          "maxWinRounds": 0,
+          "tableShare": 0.9968500606
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.0001196363636,
+          "oneIn": 8358.66,
+          "naturalMeanX": 255.9413,
+          "maxWinRounds": 0,
+          "tableShare": 0.000119636343
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.002818181818,
+          "oneIn": 354.84,
+          "naturalMeanX": 96.0863,
+          "maxWinRounds": 2,
+          "tableShare": 0.002818181816
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.0002,
+          "oneIn": 5000,
+          "naturalMeanX": 294.6709,
+          "maxWinRounds": 16,
+          "tableShare": 0.0001999999997
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.00001212121212,
+          "oneIn": 82500,
+          "naturalMeanX": 1515.7769,
+          "maxWinRounds": 455,
+          "tableShare": 0.0000121212118
+        }
+      ],
+      "roundsWithAct": 0.0030303,
+      "acts": {
+        "blindfold": {
+          "oneIn": 354.84,
+          "oneInKnives": 354.8,
+          "meanWinX": 95.8421,
+          "minX": 22.7,
+          "p10X": 47.3,
+          "medianX": 80.7,
+          "p90X": 151
+        },
+        "fire": {
+          "oneIn": 5000,
+          "oneInKnives": 5000,
+          "meanWinX": 291.4644,
+          "minX": 97.8,
+          "p10X": 168.4,
+          "medianX": 250.4,
+          "p90X": 410.3
+        },
+        "death": {
+          "oneIn": 82500,
+          "oneInKnives": 82500,
+          "meanWinX": 1265.874,
+          "minX": 385,
+          "p10X": 615,
+          "medianX": 925,
+          "p90X": 1812.5
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 839,
+        "multShareOfKnifeWin": 0.7834,
+        "shareWithKnifeMultAtLeast10": 0.9495
+      },
+      "risk": {
+        "stdDevBet": 13.452,
+        "stdDevPerCost": 13.452,
+        "pAtLeast5000x": 0.000001183,
+        "pAtLeast10000x": 3.578e-7,
+        "etlOver40xCost": 0.374,
+        "cvar1pctBet": 44.7,
+        "cvar1pctPerCost": 44.72
+      },
+      "seconds": 99.1
+    },
+    "x5": {
+      "cost": 5,
+      "label": "5 knives",
+      "knives": 5,
+      "act": null,
+      "ante": false,
+      "rtp": 96.22,
+      "hitRate": 0.9491,
+      "hitOneIn": 1.05,
+      "maxWin": 10000,
+      "maxWinOneIn": 474987,
+      "maxWinNaturalRounds": 494,
+      "tilt": -0.0032,
+      "naturalRtp": 96.33,
+      "books": 460000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 0.9843713629,
+          "oneIn": 1.02,
+          "naturalMeanX": 2.9262,
+          "maxWinRounds": 0,
+          "tableShare": 0.9843713629
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.0005686714916,
+          "oneIn": 1758.48,
+          "naturalMeanX": 257.5754,
+          "maxWinRounds": 0,
+          "tableShare": 0.0005686714923
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.01399980943,
+          "oneIn": 71.43,
+          "naturalMeanX": 100.0223,
+          "maxWinRounds": 3,
+          "tableShare": 0.01399980944
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.0009995516106,
+          "oneIn": 1000.45,
+          "naturalMeanX": 296.7041,
+          "maxWinRounds": 18,
+          "tableShare": 0.0009995516111
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.00006060459139,
+          "oneIn": 16500.4,
+          "naturalMeanX": 1530.0308,
+          "maxWinRounds": 473,
+          "tableShare": 0.00006060459118
+        }
+      ],
+      "roundsWithAct": 0.01506,
+      "acts": {
+        "blindfold": {
+          "oneIn": 71.37,
+          "oneInKnives": 356.9,
+          "meanWinX": 97.2423,
+          "minX": 23.3,
+          "p10X": 47.4,
+          "medianX": 81.2,
+          "p90X": 151.9
+        },
+        "fire": {
+          "oneIn": 1000.41,
+          "oneInKnives": 5002.1,
+          "meanWinX": 289.7623,
+          "minX": 100.3,
+          "p10X": 168,
+          "medianX": 250.3,
+          "p90X": 413.3
+        },
+        "death": {
+          "oneIn": 16500.4,
+          "oneInKnives": 82502,
+          "meanWinX": 1269.1986,
+          "minX": 387.5,
+          "p10X": 617.5,
+          "medianX": 930,
+          "p90X": 1810
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 161,
+        "multShareOfKnifeWin": 0.7809,
+        "shareWithKnifeMultAtLeast10": 0.9545
+      },
+      "risk": {
+        "stdDevBet": 31.119,
+        "stdDevPerCost": 6.224,
+        "pAtLeast5000x": 0.000005916,
+        "pAtLeast10000x": 0.000002105,
+        "etlOver40xCost": 0.1345,
+        "cvar1pctBet": 161.5,
+        "cvar1pctPerCost": 32.29
+      },
+      "seconds": 54.8
+    },
+    "x10": {
+      "cost": 10,
+      "label": "10 knives",
+      "knives": 10,
+      "act": null,
+      "ante": false,
+      "rtp": 96.22,
+      "hitRate": 0.9964,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 227573,
+      "maxWinNaturalRounds": 530,
+      "tilt": -0.01,
+      "naturalRtp": 96.47,
+      "books": 340000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9690305904,
+          "oneIn": 1.03,
+          "naturalMeanX": 5.8866,
+          "maxWinRounds": 0,
+          "tableShare": 0.9690305903
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.001076280915,
+          "oneIn": 929.13,
+          "naturalMeanX": 258.9744,
+          "maxWinRounds": 0,
+          "tableShare": 0.001076280915
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 40000,
+          "probability": 0.02777394022,
+          "oneIn": 36,
+          "naturalMeanX": 103.6012,
+          "maxWinRounds": 2,
+          "tableShare": 0.02777394026
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.001997982963,
+          "oneIn": 500.5,
+          "naturalMeanX": 300.6733,
+          "maxWinRounds": 19,
+          "tableShare": 0.001997982966
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.0001212055099,
+          "oneIn": 8250.45,
+          "naturalMeanX": 1530.634,
+          "maxWinRounds": 509,
+          "tableShare": 0.0001212055156
+        }
+      ],
+      "roundsWithAct": 0.0298931,
+      "acts": {
+        "blindfold": {
+          "oneIn": 35.93,
+          "oneInKnives": 359.3,
+          "meanWinX": 97.4576,
+          "minX": 24,
+          "p10X": 47.7,
+          "medianX": 81.3,
+          "p90X": 153.7
+        },
+        "fire": {
+          "oneIn": 500.44,
+          "oneInKnives": 5004.4,
+          "meanWinX": 288.4187,
+          "minX": 98.8,
+          "p10X": 166.9,
+          "medianX": 249.7,
+          "p90X": 413.2
+        },
+        "death": {
+          "oneIn": 8250.45,
+          "oneInKnives": 82504.5,
+          "meanWinX": 1262.8946,
+          "minX": 382.5,
+          "p10X": 612.5,
+          "medianX": 922.5,
+          "p90X": 1775
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 76,
+        "multShareOfKnifeWin": 0.7752,
+        "shareWithKnifeMultAtLeast10": 0.9592
+      },
+      "risk": {
+        "stdDevBet": 42.409,
+        "stdDevPerCost": 4.241,
+        "pAtLeast5000x": 0.000008951,
+        "pAtLeast10000x": 0.000004394,
+        "etlOver40xCost": 0.0674,
+        "cvar1pctBet": 234,
+        "cvar1pctPerCost": 23.4
+      },
+      "seconds": 52.2
+    },
+    "base_ante": {
+      "cost": 1.5,
+      "label": "1 knife, Gold Knives",
+      "knives": 1,
+      "act": null,
+      "ante": true,
+      "rtp": 96.22,
+      "hitRate": 0.4681,
+      "hitOneIn": 2.14,
+      "maxWin": 10000,
+      "maxWinOneIn": 983953,
+      "maxWinNaturalRounds": 528,
+      "tilt": 0.0066,
+      "naturalRtp": 95.87,
+      "books": 460000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 0.992738,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.5843,
+          "maxWinRounds": 0,
+          "tableShare": 0.992738
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.0001191428571,
+          "oneIn": 8393.29,
+          "naturalMeanX": 253.9503,
+          "maxWinRounds": 0,
+          "tableShare": 0.0001191428855
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.006642857143,
+          "oneIn": 150.54,
+          "naturalMeanX": 97.2092,
+          "maxWinRounds": 3,
+          "tableShare": 0.006642857143
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.0004714285714,
+          "oneIn": 2121.21,
+          "naturalMeanX": 293.3993,
+          "maxWinRounds": 17,
+          "tableShare": 0.0004714285709
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.00002857142857,
+          "oneIn": 35000,
+          "naturalMeanX": 1530.7677,
+          "maxWinRounds": 508,
+          "tableShare": 0.00002857142813
+        }
+      ],
+      "roundsWithAct": 0.00714286,
+      "acts": {
+        "blindfold": {
+          "oneIn": 150.54,
+          "oneInKnives": 150.5,
+          "meanWinX": 97.1768,
+          "minX": 23.2,
+          "p10X": 47.6,
+          "medianX": 81,
+          "p90X": 152.3
+        },
+        "fire": {
+          "oneIn": 2121.21,
+          "oneInKnives": 2121.2,
+          "meanWinX": 290.5802,
+          "minX": 101.6,
+          "p10X": 168,
+          "medianX": 249.5,
+          "p90X": 411.7
+        },
+        "death": {
+          "oneIn": 35000,
+          "oneInKnives": 35000,
+          "meanWinX": 1277.304,
+          "minX": 362.5,
+          "p10X": 615,
+          "medianX": 927.5,
+          "p90X": 1817.5
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 365,
+        "multShareOfKnifeWin": 0.8383,
+        "shareWithKnifeMultAtLeast10": 0.9781
+      },
+      "risk": {
+        "stdDevBet": 20.706,
+        "stdDevPerCost": 13.804,
+        "pAtLeast5000x": 0.000003037,
+        "pAtLeast10000x": 0.000001016,
+        "etlOver40xCost": 0.5197,
+        "cvar1pctBet": 88.7,
+        "cvar1pctPerCost": 59.16
+      },
+      "seconds": 22.7
+    },
+    "x5_ante": {
+      "cost": 7.5,
+      "label": "5 knives, Gold Knives",
+      "knives": 5,
+      "act": null,
+      "ante": true,
+      "rtp": 96.22,
+      "hitRate": 0.9503,
+      "hitOneIn": 1.05,
+      "maxWin": 10000,
+      "maxWinOneIn": 254554,
+      "maxWinNaturalRounds": 507,
+      "tilt": 0.0304,
+      "naturalRtp": 95.35,
+      "books": 460000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 300000,
+          "probability": 0.9642352482,
+          "oneIn": 1.04,
+          "naturalMeanX": 2.9104,
+          "maxWinRounds": 0,
+          "tableShare": 0.9642352482
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.0005570388549,
+          "oneIn": 1795.21,
+          "naturalMeanX": 255.0393,
+          "maxWinRounds": 0,
+          "tableShare": 0.0005570388243
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 60000,
+          "probability": 0.0327102117,
+          "oneIn": 30.57,
+          "naturalMeanX": 100.1979,
+          "maxWinRounds": 1,
+          "tableShare": 0.0327102117
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.00235465227,
+          "oneIn": 424.69,
+          "naturalMeanX": 299.9033,
+          "maxWinRounds": 18,
+          "tableShare": 0.002354652262
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.0001428489798,
+          "oneIn": 7000.4,
+          "naturalMeanX": 1533.5849,
+          "maxWinRounds": 488,
+          "tableShare": 0.0001428489838
+        }
+      ],
+      "roundsWithAct": 0.0352077,
+      "acts": {
+        "blindfold": {
+          "oneIn": 30.51,
+          "oneInKnives": 152.6,
+          "meanWinX": 98.3454,
+          "minX": 22,
+          "p10X": 47.9,
+          "medianX": 82.3,
+          "p90X": 154.9
+        },
+        "fire": {
+          "oneIn": 424.64,
+          "oneInKnives": 2123.2,
+          "meanWinX": 293.5436,
+          "minX": 100.2,
+          "p10X": 168.2,
+          "medianX": 250.9,
+          "p90X": 416.2
+        },
+        "death": {
+          "oneIn": 7000.4,
+          "oneInKnives": 35002,
+          "meanWinX": 1280.8196,
+          "minX": 390,
+          "p10X": 620,
+          "medianX": 935,
+          "p90X": 1817.5
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 69,
+        "multShareOfKnifeWin": 0.8277,
+        "shareWithKnifeMultAtLeast10": 0.9803
+      },
+      "risk": {
+        "stdDevBet": 44.497,
+        "stdDevPerCost": 5.933,
+        "pAtLeast5000x": 0.00001118,
+        "pAtLeast10000x": 0.000003928,
+        "etlOver40xCost": 0.1243,
+        "cvar1pctBet": 242.2,
+        "cvar1pctPerCost": 32.29
+      },
+      "seconds": 45.1
+    },
+    "x10_ante": {
+      "cost": 15,
+      "label": "10 knives, Gold Knives",
+      "knives": 10,
+      "act": null,
+      "ante": true,
+      "rtp": 96.22,
+      "hitRate": 0.9967,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 144329,
+      "maxWinNaturalRounds": 512,
+      "tilt": 0.0277,
+      "naturalRtp": 95.56,
+      "books": 340000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9297914583,
+          "oneIn": 1.08,
+          "naturalMeanX": 5.8808,
+          "maxWinRounds": 0,
+          "tableShare": 0.9297914581
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 30000,
+          "probability": 0.001032698876,
+          "oneIn": 968.34,
+          "naturalMeanX": 260.0186,
+          "maxWinRounds": 0,
+          "tableShare": 0.001032698917
+        },
+        {
+          "ad": "blindfold",
+          "firstId": 20000001,
+          "sims": 40000,
+          "probability": 0.06418707786,
+          "oneIn": 15.58,
+          "naturalMeanX": 104.632,
+          "maxWinRounds": 0,
+          "tableShare": 0.06418707793
+        },
+        {
+          "ad": "fire",
+          "firstId": 30000001,
+          "sims": 40000,
+          "probability": 0.004703087433,
+          "oneIn": 212.63,
+          "naturalMeanX": 306.8469,
+          "maxWinRounds": 19,
+          "tableShare": 0.00470308745
+        },
+        {
+          "ad": "death",
+          "firstId": 40000001,
+          "sims": 30000,
+          "probability": 0.0002856775538,
+          "oneIn": 3500.45,
+          "naturalMeanX": 1535.4588,
+          "maxWinRounds": 493,
+          "tableShare": 0.000285677569
+        }
+      ],
+      "roundsWithAct": 0.0691758,
+      "acts": {
+        "blindfold": {
+          "oneIn": 15.51,
+          "oneInKnives": 155.1,
+          "meanWinX": 99.6489,
+          "minX": 23.4,
+          "p10X": 47.8,
+          "medianX": 82.8,
+          "p90X": 158.5
+        },
+        "fire": {
+          "oneIn": 212.57,
+          "oneInKnives": 2125.7,
+          "meanWinX": 293.9587,
+          "minX": 101.2,
+          "p10X": 167.9,
+          "medianX": 250.6,
+          "p90X": 419.3
+        },
+        "death": {
+          "oneIn": 3500.45,
+          "oneInKnives": 35004.5,
+          "meanWinX": 1276.1981,
+          "minX": 385,
+          "p10X": 617.5,
+          "medianX": 927.5,
+          "p90X": 1805
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 33,
+        "multShareOfKnifeWin": 0.8198,
+        "shareWithKnifeMultAtLeast10": 0.9827
+      },
+      "risk": {
+        "stdDevBet": 62.977,
+        "stdDevPerCost": 4.198,
+        "pAtLeast5000x": 0.00002936,
+        "pAtLeast10000x": 0.000006929,
+        "etlOver40xCost": 0.0659,
+        "cvar1pctBet": 346.7,
+        "cvar1pctPerCost": 23.11
+      },
+      "seconds": 49.4
+    },
+    "blindfold": {
+      "cost": 100,
+      "label": "Blindfold Act",
+      "knives": null,
+      "act": "blindfold",
+      "ante": false,
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 33371,
+      "maxWinNaturalRounds": 480,
+      "tilt": -0.0078,
+      "naturalRtp": 96.34,
+      "books": 240000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9975028106,
+          "oneIn": 1,
+          "naturalMeanX": 92.8681,
+          "maxWinRounds": 0,
+          "tableShare": 0.9975028107
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.002497189374,
+          "oneIn": 400.45,
+          "naturalMeanX": 1481.8019,
+          "maxWinRounds": 480,
+          "tableShare": 0.002497189311
+        }
+      ],
+      "roundsWithAct": 1,
+      "acts": {
+        "blindfold": {
+          "oneIn": 1,
+          "oneInKnives": null,
+          "meanWinX": 96.22,
+          "minX": 21.5,
+          "p10X": 47.5,
+          "medianX": 80.7,
+          "p90X": 150.9
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 3,
+        "multShareOfKnifeWin": 0.8703,
+        "shareWithKnifeMultAtLeast10": 1
+      },
+      "risk": {
+        "stdDevBet": 135.116,
+        "stdDevPerCost": 1.351,
+        "pAtLeast5000x": 0.0002164,
+        "pAtLeast10000x": 0.00002997,
+        "etlOver40xCost": 0.0195,
+        "cvar1pctBet": 653.9,
+        "cvar1pctPerCost": 6.54
+      },
+      "seconds": 30.5
+    },
+    "firewheel": {
+      "cost": 300,
+      "label": "Fire Wheel",
+      "knives": null,
+      "act": "fire",
+      "ante": false,
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 10000,
+      "maxWinOneIn": 2406,
+      "maxWinNaturalRounds": 3333,
+      "tilt": -0.064,
+      "naturalRtp": 96.83,
+      "books": 240000,
+      "layers": [
+        {
+          "ad": "sade",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.995011235,
+          "oneIn": 1.01,
+          "naturalMeanX": 277.971,
+          "maxWinRounds": 0,
+          "tableShare": 0.9950112366
+        },
+        {
+          "ad": "kilpayi",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.004988764987,
+          "oneIn": 200.45,
+          "naturalMeanX": 2787.9504,
+          "maxWinRounds": 3333,
+          "tableShare": 0.00498876336
+        }
+      ],
+      "roundsWithAct": 1,
+      "acts": {
+        "fire": {
+          "oneIn": 1,
+          "oneInKnives": null,
+          "meanWinX": 288.66,
+          "minX": 94.5,
+          "p10X": 167.4,
+          "medianX": 248.9,
+          "p90X": 410.4
+        }
+      },
+      "deathFloorShare": 0,
+      "bigWins": {
+        "atLeast100xOneIn": 1,
+        "multShareOfKnifeWin": 0.9377,
+        "shareWithKnifeMultAtLeast10": 1
+      },
+      "risk": {
+        "stdDevBet": 300.271,
+        "stdDevPerCost": 1.001,
+        "pAtLeast5000x": 0.0009525,
+        "pAtLeast10000x": 0.0004157,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 1924.6,
+        "cvar1pctPerCost": 6.42
+      },
+      "seconds": 27.8
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdBand": true,
+    "boughtActsAlwaysPay": true,
+    "deathAtLeast300x": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

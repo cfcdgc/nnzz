@@ -1,0 +1,484 @@
+{
+  "game": "snow_shaker",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-03T00:54:06.136Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 25000,
+  "simsScale": 1,
+  "modes": {
+    "light": {
+      "cost": 1,
+      "label": "Light",
+      "rtp": 96.22,
+      "hitRate": 0.9997,
+      "hitOneIn": 1,
+      "maxWin": 25000,
+      "maxWinOneIn": 2433631,
+      "maxWinNaturalRounds": 113,
+      "tilt": -0.1091,
+      "naturalRtp": 99.37,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9909090909,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.4962,
+          "maxWinRounds": 0,
+          "tableShare": 0.9909090908
+        },
+        {
+          "ad": "yildiz",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.008272727273,
+          "oneIn": 120.88,
+          "naturalMeanX": 15.2252,
+          "maxWinRounds": 0,
+          "tableShare": 0.008272727304
+        },
+        {
+          "ad": "yildiz100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0006363636364,
+          "oneIn": 1571.43,
+          "naturalMeanX": 149.1619,
+          "maxWinRounds": 0,
+          "tableShare": 0.0006363636529
+        },
+        {
+          "ad": "yildizTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.0001818181818,
+          "oneIn": 5500,
+          "naturalMeanX": 1546.1142,
+          "maxWinRounds": 113,
+          "tableShare": 0.0001818182777
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "star": 110
+        },
+        "topEventOneIn": {
+          "x5": 231,
+          "x10": 380,
+          "x25": 760,
+          "x100": 1571,
+          "x1000": 5512,
+          "x25000": 2433631
+        }
+      },
+      "topEventShareOfRtp": 0.5099,
+      "bigWins": {
+        "atLeast100xOneIn": 1199,
+        "topEventShare": 0.999
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0.08,
+        "median": 0.3,
+        "mean": 0.96,
+        "belowPricePct": 88.861,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 27.302,
+        "stdDevPerCost": 27.302,
+        "pAtLeast5000x": 0.000001428,
+        "pAtLeast10000x": 4.849e-7,
+        "etlOver40xCost": 0.3893,
+        "cvar1pctBet": 50.3,
+        "cvar1pctPerCost": 50.26
+      },
+      "seconds": 8.7
+    },
+    "hard": {
+      "cost": 1,
+      "label": "Hard",
+      "rtp": 96.22,
+      "hitRate": 0.9956,
+      "hitOneIn": 1,
+      "maxWin": 25000,
+      "maxWinOneIn": 2443616,
+      "maxWinNaturalRounds": 133,
+      "tilt": -0.0548,
+      "naturalRtp": 98.42,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9923076923,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.548,
+          "maxWinRounds": 0,
+          "tableShare": 0.9923076923
+        },
+        {
+          "ad": "yildiz",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.007,
+          "oneIn": 142.86,
+          "naturalMeanX": 15.7549,
+          "maxWinRounds": 0,
+          "tableShare": 0.006999999988
+        },
+        {
+          "ad": "yildiz100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0005384615385,
+          "oneIn": 1857.14,
+          "naturalMeanX": 155.1106,
+          "maxWinRounds": 0,
+          "tableShare": 0.0005384615339
+        },
+        {
+          "ad": "yildizTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.0001538461538,
+          "oneIn": 6500,
+          "naturalMeanX": 1603.0384,
+          "maxWinRounds": 133,
+          "tableShare": 0.0001538461456
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "star": 130
+        },
+        "topEventOneIn": {
+          "x5": 281,
+          "x10": 438,
+          "x25": 864,
+          "x100": 1857,
+          "x1000": 6516,
+          "x25000": 2663942
+        }
+      },
+      "topEventShareOfRtp": 0.4511,
+      "bigWins": {
+        "atLeast100xOneIn": 1390,
+        "topEventShare": 0.9985
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0.06,
+        "median": 0.29,
+        "mean": 0.96,
+        "belowPricePct": 86.549,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 27.427,
+        "stdDevPerCost": 27.427,
+        "pAtLeast5000x": 0.000001849,
+        "pAtLeast10000x": 6.126e-7,
+        "etlOver40xCost": 0.3493,
+        "cvar1pctBet": 46.5,
+        "cvar1pctPerCost": 46.46
+      },
+      "seconds": 8
+    },
+    "wild": {
+      "cost": 1,
+      "label": "Wild",
+      "rtp": 96.22,
+      "hitRate": 0.9614,
+      "hitOneIn": 1.04,
+      "maxWin": 25000,
+      "maxWinOneIn": 2096060,
+      "maxWinNaturalRounds": 186,
+      "tilt": 0.0486,
+      "naturalRtp": 91.56,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.99375,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.5636,
+          "maxWinRounds": 0,
+          "tableShare": 0.99375
+        },
+        {
+          "ad": "yildiz",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.0056875,
+          "oneIn": 175.82,
+          "naturalMeanX": 15.9913,
+          "maxWinRounds": 0,
+          "tableShare": 0.005687499967
+        },
+        {
+          "ad": "yildiz100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.0004375,
+          "oneIn": 2285.71,
+          "naturalMeanX": 155.7372,
+          "maxWinRounds": 1,
+          "tableShare": 0.0004374999962
+        },
+        {
+          "ad": "yildizTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.000125,
+          "oneIn": 8000,
+          "naturalMeanX": 1571.5556,
+          "maxWinRounds": 185,
+          "tableShare": 0.0001249999956
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "star": 160
+        },
+        "topEventOneIn": {
+          "x5": 362,
+          "x10": 527,
+          "x25": 973,
+          "x100": 2286,
+          "x1000": 8020,
+          "x25000": 3199985
+        }
+      },
+      "topEventShareOfRtp": 0.3779,
+      "bigWins": {
+        "atLeast100xOneIn": 1203,
+        "topEventShare": 0.8534
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0.02,
+        "median": 0.19,
+        "mean": 0.96,
+        "belowPricePct": 88.1483,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 29.498,
+        "stdDevPerCost": 29.498,
+        "pAtLeast5000x": 0.000003014,
+        "pAtLeast10000x": 0.000001179,
+        "etlOver40xCost": 0.3731,
+        "cvar1pctBet": 51.5,
+        "cvar1pctPerCost": 51.53
+      },
+      "seconds": 6.8
+    },
+    "blizzard": {
+      "cost": 100,
+      "label": "Blizzard",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 25000,
+      "maxWinOneIn": 34315,
+      "maxWinNaturalRounds": 1155,
+      "tilt": 0.0064,
+      "naturalRtp": 95.56,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9583333333,
+          "oneIn": 1.04,
+          "naturalMeanX": 87.895,
+          "maxWinRounds": 3,
+          "tableShare": 0.9583333333
+        },
+        {
+          "ad": "yildiz",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.04,
+          "oneIn": 25,
+          "naturalMeanX": 234.238,
+          "maxWinRounds": 8,
+          "tableShare": 0.04
+        },
+        {
+          "ad": "yildiz100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.001458333333,
+          "oneIn": 685.71,
+          "naturalMeanX": 833.3548,
+          "maxWinRounds": 45,
+          "tableShare": 0.001458333334
+        },
+        {
+          "ad": "yildizTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.0002083333333,
+          "oneIn": 4800,
+          "naturalMeanX": 3560.6777,
+          "maxWinRounds": 1099,
+          "tableShare": 0.0002083333446
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "star": 24
+        },
+        "topEventOneIn": {
+          "x2": 44,
+          "x3": 86,
+          "x5": 183,
+          "x10": 686,
+          "x50": 4800
+        }
+      },
+      "topEventShareOfRtp": 0.1183,
+      "bigWins": {
+        "atLeast100xOneIn": 5,
+        "topEventShare": 0.1505
+      },
+      "dist": {
+        "min": 2.41,
+        "p10": 11.78,
+        "median": 36.01,
+        "mean": 96.22,
+        "belowPricePct": 80.6719,
+        "price": 100
+      },
+      "risk": {
+        "stdDevBet": 361.163,
+        "stdDevPerCost": 3.612,
+        "pAtLeast5000x": 0.0007704,
+        "pAtLeast10000x": 0.0001952,
+        "etlOver40xCost": 0.0863,
+        "cvar1pctBet": 2360.6,
+        "cvar1pctPerCost": 23.61
+      },
+      "seconds": 29.4
+    },
+    "music": {
+      "cost": 300,
+      "label": "Music Box",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 25000,
+      "maxWinOneIn": 4909,
+      "maxWinNaturalRounds": 5261,
+      "tilt": -0.0221,
+      "naturalRtp": 97.8,
+      "books": 320000,
+      "layers": [
+        {
+          "ad": "yildizsiz",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9166666667,
+          "oneIn": 1.09,
+          "naturalMeanX": 249.6655,
+          "maxWinRounds": 14,
+          "tableShare": 0.9166666666
+        },
+        {
+          "ad": "yildiz",
+          "firstId": 10000001,
+          "sims": 40000,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "naturalMeanX": 674.4735,
+          "maxWinRounds": 37,
+          "tableShare": 0.0799999999
+        },
+        {
+          "ad": "yildiz100",
+          "firstId": 20000001,
+          "sims": 30000,
+          "probability": 0.002916666667,
+          "oneIn": 342.86,
+          "naturalMeanX": 2356.6634,
+          "maxWinRounds": 249,
+          "tableShare": 0.002916666655
+        },
+        {
+          "ad": "yildizTepe",
+          "firstId": 30000001,
+          "sims": 50000,
+          "probability": 0.0004166666667,
+          "oneIn": 2400,
+          "naturalMeanX": 8926.612,
+          "maxWinRounds": 4961,
+          "tableShare": 0.0004166668547
+        }
+      ],
+      "reach": {
+        "reachOneIn": {
+          "star": 12
+        },
+        "topEventOneIn": {
+          "x2": 22,
+          "x3": 42,
+          "x5": 92,
+          "x10": 343,
+          "x50": 2400
+        }
+      },
+      "topEventShareOfRtp": 0.2186,
+      "bigWins": {
+        "atLeast100xOneIn": 2,
+        "topEventShare": 0.2364
+      },
+      "dist": {
+        "min": 8.89,
+        "p10": 44.45,
+        "median": 130.81,
+        "mean": 288.66,
+        "belowPricePct": 78.0246,
+        "price": 300
+      },
+      "risk": {
+        "stdDevBet": 743.169,
+        "stdDevPerCost": 2.477,
+        "pAtLeast5000x": 0.003329,
+        "pAtLeast10000x": 0.0009472,
+        "etlOver40xCost": 0.0409,
+        "cvar1pctBet": 5510.3,
+        "cvar1pctPerCost": 18.37
+      },
+      "seconds": 16.6
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "baseStdInBand": true,
+    "buysAlwaysWin": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}
