@@ -1,0 +1,478 @@
+{
+ "hatId": 1,
+ "olcum": {
+  "giris_garden": {
+   "bekleyen": "bonusintro",
+   "ad": "Stone Garden",
+   "spins": "3",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "garden",
+    "ad": "giris/ad_garden",
+    "spins": 3,
+    "heykel": 2
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 676,
+     "ust": 14,
+     "sag": 31,
+     "alt": 209,
+     "n": 94
+    },
+    "ad": {
+     "sol": 75,
+     "ust": 9,
+     "sag": 633,
+     "alt": 525,
+     "n": 94
+    },
+    "sayac": {
+     "sol": 203,
+     "ust": 191,
+     "sag": 766,
+     "alt": 415,
+     "n": 94
+    },
+    "heykel0": {
+     "sol": 154,
+     "ust": 329,
+     "sag": 1009,
+     "alt": 188,
+     "n": 94
+    },
+    "heykel1": {
+     "sol": 451,
+     "ust": 329,
+     "sag": 713,
+     "alt": 187,
+     "n": 94
+    },
+    "cikis:medusa": {
+     "sol": 683,
+     "ust": 28,
+     "sag": 32,
+     "alt": 225,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 79,
+     "ust": 55,
+     "sag": 638,
+     "alt": 537,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 213,
+     "ust": 201,
+     "sag": 771,
+     "alt": 426,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 155,
+     "ust": 348,
+     "sag": 1011,
+     "alt": 187,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 452,
+     "ust": 346,
+     "sag": 714,
+     "alt": 190,
+     "n": 12
+    }
+   },
+   "pencere": "1280x720"
+  },
+  "giris_glare": {
+   "bekleyen": "bonusintro",
+   "ad": "Gorgon Glare",
+   "spins": "3",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "glare",
+    "ad": "giris/ad_glare",
+    "spins": 3,
+    "heykel": 5
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 671,
+     "ust": 0,
+     "sag": 31,
+     "alt": 210,
+     "n": 97
+    },
+    "ad": {
+     "sol": 22,
+     "ust": 40,
+     "sag": 581,
+     "alt": 456,
+     "n": 97
+    },
+    "sayac": {
+     "sol": 201,
+     "ust": 255,
+     "sag": 766,
+     "alt": 349,
+     "n": 97
+    },
+    "heykel0": {
+     "sol": 84,
+     "ust": 351,
+     "sag": 1121,
+     "alt": 237,
+     "n": 97
+    },
+    "heykel1": {
+     "sol": 203,
+     "ust": 376,
+     "sag": 1002,
+     "alt": 212,
+     "n": 97
+    },
+    "heykel2": {
+     "sol": 315,
+     "ust": 378,
+     "sag": 877,
+     "alt": 187,
+     "n": 97
+    },
+    "heykel3": {
+     "sol": 440,
+     "ust": 376,
+     "sag": 765,
+     "alt": 212,
+     "n": 97
+    },
+    "heykel4": {
+     "sol": 559,
+     "ust": 351,
+     "sag": 646,
+     "alt": 237,
+     "n": 97
+    },
+    "cikis:medusa": {
+     "sol": 684,
+     "ust": 23,
+     "sag": 31,
+     "alt": 227,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 79,
+     "ust": 60,
+     "sag": 638,
+     "alt": 471,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 213,
+     "ust": 266,
+     "sag": 771,
+     "alt": 360,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 89,
+     "ust": 363,
+     "sag": 1122,
+     "alt": 238,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 207,
+     "ust": 389,
+     "sag": 1004,
+     "alt": 212,
+     "n": 12
+    },
+    "cikis:heykel2": {
+     "sol": 320,
+     "ust": 392,
+     "sag": 879,
+     "alt": 188,
+     "n": 12
+    },
+    "cikis:heykel3": {
+     "sol": 445,
+     "ust": 386,
+     "sag": 766,
+     "alt": 215,
+     "n": 12
+    },
+    "cikis:heykel4": {
+     "sol": 563,
+     "ust": 361,
+     "sag": 648,
+     "alt": 240,
+     "n": 12
+    }
+   },
+   "pencere": "1280x720"
+  },
+  "giris_unveiled": {
+   "bekleyen": "bonusintro",
+   "ad": "Unveiled",
+   "spins": "4",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "unveiled",
+    "ad": "giris/ad_unveiled",
+    "spins": 4,
+    "heykel": 6
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 671,
+     "ust": 1,
+     "sag": 31,
+     "alt": 222,
+     "n": 104
+    },
+    "ad": {
+     "sol": 68,
+     "ust": 46,
+     "sag": 626,
+     "alt": 517,
+     "n": 104
+    },
+    "sayac": {
+     "sol": 201,
+     "ust": 196,
+     "sag": 766,
+     "alt": 408,
+     "n": 104
+    },
+    "heykel0": {
+     "sol": 81,
+     "ust": 421,
+     "sag": 1135,
+     "alt": 189,
+     "n": 104
+    },
+    "heykel1": {
+     "sol": 180,
+     "ust": 420,
+     "sag": 1036,
+     "alt": 188,
+     "n": 104
+    },
+    "heykel2": {
+     "sol": 279,
+     "ust": 420,
+     "sag": 937,
+     "alt": 187,
+     "n": 104
+    },
+    "heykel3": {
+     "sol": 378,
+     "ust": 420,
+     "sag": 838,
+     "alt": 187,
+     "n": 104
+    },
+    "heykel4": {
+     "sol": 477,
+     "ust": 420,
+     "sag": 739,
+     "alt": 187,
+     "n": 104
+    },
+    "heykel5": {
+     "sol": 576,
+     "ust": 420,
+     "sag": 640,
+     "alt": 188,
+     "n": 104
+    },
+    "cikis:medusa": {
+     "sol": 683,
+     "ust": 20,
+     "sag": 31,
+     "alt": 228,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 79,
+     "ust": 55,
+     "sag": 638,
+     "alt": 530,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 210,
+     "ust": 208,
+     "sag": 769,
+     "alt": 419,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 82,
+     "ust": 430,
+     "sag": 1135,
+     "alt": 187,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 181,
+     "ust": 432,
+     "sag": 1036,
+     "alt": 187,
+     "n": 12
+    },
+    "cikis:heykel2": {
+     "sol": 280,
+     "ust": 430,
+     "sag": 938,
+     "alt": 187,
+     "n": 12
+    },
+    "cikis:heykel3": {
+     "sol": 379,
+     "ust": 429,
+     "sag": 839,
+     "alt": 188,
+     "n": 12
+    },
+    "cikis:heykel4": {
+     "sol": 478,
+     "ust": 429,
+     "sag": 740,
+     "alt": 190,
+     "n": 12
+    },
+    "cikis:heykel5": {
+     "sol": 576,
+     "ust": 429,
+     "sag": 641,
+     "alt": 189,
+     "n": 12
+    }
+   },
+   "pencere": "1280x720"
+  },
+  "hat": {
+   "once": 72.46,
+   "temiz": 76.56,
+   "sn": {
+    "0": {
+     "parlaklik": 78.5,
+     "karartilan": 0,
+     "iz": 0,
+     "etiket": 0,
+     "kazanan": 0,
+     "heykel": 0
+    },
+    "1": {
+     "parlaklik": 76.64,
+     "karartilan": 0,
+     "iz": 0,
+     "etiket": 0,
+     "kazanan": 0,
+     "heykel": 0
+    },
+    "3": {
+     "parlaklik": 76.67,
+     "karartilan": 0,
+     "iz": 0,
+     "etiket": 0,
+     "kazanan": 0,
+     "heykel": 0
+    }
+   },
+   "oran3_temiz": 1.001,
+   "oran3_once": 1.058,
+   "sondur": 2,
+   "sonen": 1
+  },
+  "mystery": {
+   "once": 72.47,
+   "kare": 48,
+   "enDusuk": 55.82,
+   "enDusukYuzde": 77,
+   "seri": [
+    72.48,
+    72.55,
+    72.48,
+    73.3,
+    82.28,
+    77.83,
+    78.24,
+    74.13,
+    72.95,
+    76.01,
+    77.94,
+    72.9,
+    74.19,
+    73.46,
+    69.39,
+    69.52,
+    71.45,
+    70.35,
+    65.85,
+    65.75,
+    66.82,
+    62.74,
+    62.65,
+    63.74,
+    64.15,
+    66.57,
+    64.37,
+    63.97,
+    76.49,
+    76.49,
+    76.52,
+    78.86,
+    78.67,
+    93.1,
+    86.37,
+    78.79,
+    78.24,
+    78.05,
+    78.08,
+    76.59,
+    73.31,
+    75.46,
+    73.32,
+    72.29,
+    72.19,
+    55.82,
+    56.95,
+    64.48
+   ]
+  }
+ },
+ "giris_garden": 10000001,
+ "giris_glare": 20000001,
+ "giris_unveiled": 30000001,
+ "mysteryId": 20000001,
+ "maskot": {
+  "kutu": [
+   343.07097791798094,
+   3.36142847970477,
+   911.8132519727197,
+   600.0135715202953
+  ],
+  "kareler": {
+   "idle": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\idle.jpg",
+   "spin": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\spin.jpg",
+   "anticipate": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\anticipate.jpg",
+   "petrify": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\petrify.jpg",
+   "react_small": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\react_small.jpg",
+   "react_big": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\react_big.jpg",
+   "sad": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\sad.jpg",
+   "bonus": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\bonus.jpg",
+   "multiplier": "C:\\Users\\cifci\\Desktop\\fizzlab\\asteraworks\\MedusaStatuary\\qa\\kanit\\kanit03\\maskot\\multiplier.jpg"
+  }
+ },
+ "hatalar": []
+}

@@ -1,0 +1,6 @@
+Anatomy count (every pose, real game frames 1280x720, counted by eye on 1:1 crops):
+idle / spin / anticipate / petrify / react_small / react_big / sad / bonus / multiplier: 2 arms, 2 hands, both attached at the shoulders.
+Reaching hand rests on the frame's top-right corner (react_big: raised beside the head; bonus: points at the top-right cell). Other hand on the hip.
+12 snakes in every pose, all rooted on the head (petrify: snakes 00 and 08 stretch down-left, roots stay on the head). No floating part.
+The body ends under the skirt in the snake tail: it runs left behind the frame pillar (masked at the pillar, no sky gap) and coils out at the lower right.
+Phone and bonus intro scenes: no board pillar, so the long tail is swapped for the tail tip (tailEnd, made from her own tail paint since 3 Dec, no seam) that runs left and curls up; no column, no cut end.

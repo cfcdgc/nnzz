@@ -1,0 +1,368 @@
+{
+ "hatId": 1,
+ "olcum": {
+  "giris_garden": {
+   "bekleyen": "bonusintro",
+   "ad": "Stone Garden",
+   "spins": "3",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "garden",
+    "ad": "giris/ad_garden",
+    "spins": 3,
+    "heykel": 2
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 39,
+     "ust": 45,
+     "sag": 10,
+     "alt": 931,
+     "n": 94
+    },
+    "ad": {
+     "sol": 68,
+     "ust": 19,
+     "sag": 68,
+     "alt": 1319,
+     "n": 94
+    },
+    "sayac": {
+     "sol": 136,
+     "ust": 236,
+     "sag": 143,
+     "alt": 1161,
+     "n": 94
+    },
+    "heykel0": {
+     "sol": 115,
+     "ust": 870,
+     "sag": 446,
+     "alt": 414,
+     "n": 94
+    },
+    "heykel1": {
+     "sol": 446,
+     "ust": 870,
+     "sag": 115,
+     "alt": 413,
+     "n": 94
+    },
+    "cikis:medusa": {
+     "sol": 47,
+     "ust": 61,
+     "sag": 10,
+     "alt": 949,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 72,
+     "ust": 92,
+     "sag": 72,
+     "alt": 1334,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 151,
+     "ust": 250,
+     "sag": 151,
+     "alt": 1176,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 117,
+     "ust": 895,
+     "sag": 448,
+     "alt": 413,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 448,
+     "ust": 893,
+     "sag": 117,
+     "alt": 415,
+     "n": 12
+    }
+   },
+   "pencere": "390x844"
+  },
+  "giris_glare": {
+   "bekleyen": "bonusintro",
+   "ad": "Gorgon Glare",
+   "spins": "3",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "glare",
+    "ad": "giris/ad_glare",
+    "spins": 3,
+    "heykel": 5
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 33,
+     "ust": 28,
+     "sag": 7,
+     "alt": 932,
+     "n": 97
+    },
+    "ad": {
+     "sol": 14,
+     "ust": 57,
+     "sag": 14,
+     "alt": 1272,
+     "n": 97
+    },
+    "sayac": {
+     "sol": 135,
+     "ust": 281,
+     "sag": 143,
+     "alt": 1113,
+     "n": 97
+    },
+    "heykel0": {
+     "sol": 73,
+     "ust": 906,
+     "sag": 511,
+     "alt": 410,
+     "n": 97
+    },
+    "heykel1": {
+     "sol": 294,
+     "ust": 906,
+     "sag": 290,
+     "alt": 410,
+     "n": 97
+    },
+    "heykel2": {
+     "sol": 515,
+     "ust": 906,
+     "sag": 69,
+     "alt": 410,
+     "n": 97
+    },
+    "heykel3": {
+     "sol": 194,
+     "ust": 832,
+     "sag": 411,
+     "alt": 522,
+     "n": 97
+    },
+    "heykel4": {
+     "sol": 415,
+     "ust": 833,
+     "sag": 190,
+     "alt": 522,
+     "n": 97
+    },
+    "cikis:medusa": {
+     "sol": 49,
+     "ust": 56,
+     "sag": 10,
+     "alt": 951,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 72,
+     "ust": 78,
+     "sag": 72,
+     "alt": 1288,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 151,
+     "ust": 297,
+     "sag": 151,
+     "alt": 1129,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 76,
+     "ust": 928,
+     "sag": 518,
+     "alt": 413,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 297,
+     "ust": 927,
+     "sag": 297,
+     "alt": 413,
+     "n": 12
+    },
+    "cikis:heykel2": {
+     "sol": 518,
+     "ust": 926,
+     "sag": 76,
+     "alt": 415,
+     "n": 12
+    },
+    "cikis:heykel3": {
+     "sol": 197,
+     "ust": 852,
+     "sag": 418,
+     "alt": 524,
+     "n": 12
+    },
+    "cikis:heykel4": {
+     "sol": 418,
+     "ust": 849,
+     "sag": 197,
+     "alt": 527,
+     "n": 12
+    }
+   },
+   "pencere": "390x844"
+  },
+  "giris_unveiled": {
+   "bekleyen": "bonusintro",
+   "ad": "Unveiled",
+   "spins": "4",
+   "hazir": true,
+   "sahne": true,
+   "giris": {
+    "kind": "unveiled",
+    "ad": "giris/ad_unveiled",
+    "spins": 4,
+    "heykel": 6
+   },
+   "gecisMs": 600,
+   "uc": {
+    "medusa": {
+     "sol": 33,
+     "ust": 29,
+     "sag": 10,
+     "alt": 946,
+     "n": 104
+    },
+    "ad": {
+     "sol": 61,
+     "ust": 75,
+     "sag": 61,
+     "alt": 1268,
+     "n": 104
+    },
+    "sayac": {
+     "sol": 137,
+     "ust": 239,
+     "sag": 143,
+     "alt": 1158,
+     "n": 104
+    },
+    "heykel0": {
+     "sol": 75,
+     "ust": 921,
+     "sag": 516,
+     "alt": 414,
+     "n": 104
+    },
+    "heykel1": {
+     "sol": 296,
+     "ust": 920,
+     "sag": 296,
+     "alt": 413,
+     "n": 104
+    },
+    "heykel2": {
+     "sol": 516,
+     "ust": 920,
+     "sag": 75,
+     "alt": 414,
+     "n": 104
+    },
+    "heykel3": {
+     "sol": 85,
+     "ust": 763,
+     "sag": 527,
+     "alt": 607,
+     "n": 104
+    },
+    "heykel4": {
+     "sol": 306,
+     "ust": 763,
+     "sag": 306,
+     "alt": 606,
+     "n": 104
+    },
+    "heykel5": {
+     "sol": 527,
+     "ust": 763,
+     "sag": 85,
+     "alt": 606,
+     "n": 104
+    },
+    "cikis:medusa": {
+     "sol": 47,
+     "ust": 52,
+     "sag": 10,
+     "alt": 953,
+     "n": 12
+    },
+    "cikis:ad": {
+     "sol": 72,
+     "ust": 89,
+     "sag": 72,
+     "alt": 1331,
+     "n": 12
+    },
+    "cikis:sayac": {
+     "sol": 147,
+     "ust": 253,
+     "sag": 147,
+     "alt": 1172,
+     "n": 12
+    },
+    "cikis:heykel0": {
+     "sol": 76,
+     "ust": 941,
+     "sag": 518,
+     "alt": 413,
+     "n": 12
+    },
+    "cikis:heykel1": {
+     "sol": 297,
+     "ust": 940,
+     "sag": 297,
+     "alt": 413,
+     "n": 12
+    },
+    "cikis:heykel2": {
+     "sol": 518,
+     "ust": 939,
+     "sag": 76,
+     "alt": 415,
+     "n": 12
+    },
+    "cikis:heykel3": {
+     "sol": 86,
+     "ust": 781,
+     "sag": 528,
+     "alt": 606,
+     "n": 12
+    },
+    "cikis:heykel4": {
+     "sol": 307,
+     "ust": 779,
+     "sag": 307,
+     "alt": 606,
+     "n": 12
+    },
+    "cikis:heykel5": {
+     "sol": 528,
+     "ust": 779,
+     "sag": 86,
+     "alt": 608,
+     "n": 12
+    }
+   },
+   "pencere": "390x844"
+  }
+ },
+ "giris_garden": 10000001,
+ "giris_glare": 20000001,
+ "giris_unveiled": 30000001,
+ "hatalar": []
+}

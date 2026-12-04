@@ -1,0 +1,681 @@
+{
+ "tarih": "2026-12-04T10:08:55.042Z",
+ "kok": "game",
+ "kit": "0.3.7",
+ "gecen": 112,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "grup": "paneller",
+   "ad": "400x225: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "400x225: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 400x225: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 400x225: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "400x225: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "400x225: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "400x225: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "640x360: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "640x360: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 640x360: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 640x360: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "640x360: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "640x360: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "640x360: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "320x180: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "320x180: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 320x180: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 320x180: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "320x180: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "320x180: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 320x180: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "320x180: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "480x270: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "480x270: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 480x270: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 480x270: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "480x270: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "480x270: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 480x270: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "480x270: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "560x315: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "560x315: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 560x315: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 560x315: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "560x315: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "560x315: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 560x315: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "560x315: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "800x450: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "800x450: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 800x450: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 800x450: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "800x450: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "800x450: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 800x450: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "800x450: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "225x400: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "225x400: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"4\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 225x400: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 225x400: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "225x400: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"2\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "225x400: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 225x400: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "225x400: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "paneller",
+   "ad": "360x640: the window size took effect, the page does not scroll",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "paneller",
+   "ad": "360x640: a mouse click on the bar's feature button opens the menu",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"1\",\"dugme\":8,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "feature menu 360x640: a mouse click on the second-row BUY (Gorgon Glare) opens the confirmation",
+   "pass": true,
+   "not": "ok"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "confirmation 360x640: a mouse click on Cancel closes it, nothing is played",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "360x640: a mouse click on the menu button opens the settings",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "settings 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "360x640: a mouse click on Game rules opens the rules",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "paneller",
+   "ad": "game rules 360x640: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "grup": "paneller",
+   "ad": "360x640: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: loads, the bar and the board are up, nothing scrolls",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: a mouse click on SPIN plays one round",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: the spin settles, balance = RGS",
+   "pass": true,
+   "not": "{\"bal\":1002950000,\"exp\":1002950000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: bar BUY -> Stone Garden BUY -> confirm, all by mouse",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: the bought bonus played to the end (mode garden, balance = RGS)",
+   "pass": true,
+   "not": "{\"modes\":[\"base\",\"garden\"],\"bal\":994500000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360 buy: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: a mouse click on SPIN starts a base round that triggers Stone Garden",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: the bonus ends, balance = RGS",
+   "pass": true,
+   "not": "{\"bal\":1000550000,\"exp\":1000550000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360 bonus: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "replay card 640x360: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360: a mouse click on the replay button plays the recorded round, no wallet call",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "640x360 replay: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: loads, the bar and the board are up, nothing scrolls",
+   "pass": true,
+   "not": "[0,0]"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: a mouse click on SPIN plays one round",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: the spin settles, balance = RGS",
+   "pass": true,
+   "not": "{\"bal\":1002950000,\"exp\":1002950000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: bar BUY -> Stone Garden BUY -> confirm, all by mouse",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: the bought bonus played to the end (mode garden, balance = RGS)",
+   "pass": true,
+   "not": "{\"modes\":[\"base\",\"garden\"],\"bal\":994500000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225 buy: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: a mouse click on SPIN starts a base round that triggers Stone Garden",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: the bonus ends, balance = RGS",
+   "pass": true,
+   "not": "{\"bal\":1000550000,\"exp\":1000550000}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225 bonus: no page error",
+   "pass": true,
+   "not": "0 errors"
+  },
+  {
+   "grup": "oyun",
+   "ad": "replay card 400x225: inside the screen, nothing clipped, every button reachable and on top, text >= 9 px",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":1,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225: a mouse click on the replay button plays the recorded round, no wallet call",
+   "pass": true,
+   "not": ""
+  },
+  {
+   "grup": "oyun",
+   "ad": "400x225 replay: no page error",
+   "pass": true,
+   "not": "0 errors"
+  }
+ ]
+}

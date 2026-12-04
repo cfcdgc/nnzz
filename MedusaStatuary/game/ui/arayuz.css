@@ -285,8 +285,16 @@
 .ui [data-ui="buy-item-desc"] { font-size: var(--ui-fs-small); line-height: 1.15; flex: 1 0 auto; }
 .ui [data-ui="buy-item-price"] { font-size: var(--ui-fs-head); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .ui [data-ui="buy-item-action"] { width: 100%; padding: 0 .3em; font-size: var(--ui-fs-small); }
-.ui [data-fit="1"] [data-ui="buy-item-art"], .ui [data-fit="2"] [data-ui="buy-item-art"], .ui [data-fit="1"] [data-ui="buy-sub"], .ui [data-fit="2"] [data-ui="buy-sub"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-item-art"], .ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-sub"] { display: none; }
 .ui [data-fit="2"] { --ui-panel-gap: 3px; --ui-panel-pad: 4px; }
+/* 0.3.7: the last two steps (arayuz.js fitPanel). 3: the menu keeps name, price and button (the confirmation and the rules carry the
+   description), every gap at its smallest; 4: the same, and the body scrolls ([data-ui-scroll="y"] set by fitPanel) */
+.ui :is([data-fit="3"], [data-fit="4"]) { --ui-panel-gap: 2px; --ui-panel-pad: 4px; --ui-gap-s: 2px; }
+.ui :is([data-fit="3"], [data-fit="4"]) :is([data-ui="buy-item-desc"], [data-ui="buy-item-vol"], [data-ui="auto-pick"]) { display: none; }
+.ui [data-fit="4"] > [data-ui-scroll="y"] { flex: 1 1 auto; min-height: 0; }
+.ui [data-fit="4"] > [data-ui-scroll="y"], .ui :is(.ui-panel, .ui-card)[data-fit="4"][data-ui-scroll="y"] { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; pointer-events: auto; }
+.ui .ui-card[data-fit="4"][data-ui-scroll="y"] { justify-content: flex-start; }
 .ui--port [data-ui="buy-list"] { grid-template-columns: minmax(0, 1fr); }
 .ui--port [data-ui="buy-item"] { display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--u) * 31); grid-template-areas: "art name price" "art vol action" "art desc action";
   column-gap: var(--ui-panel-gap); row-gap: 2px; text-align: left; align-items: center; padding: calc(var(--ui-panel-gap) * .7); }
@@ -316,7 +324,7 @@
 .ui [data-ui="confirm-question"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="confirm-money"] { display: flex; flex-direction: column; gap: .3em; text-align: left; }
 .ui [data-ui="confirm-price"] { font-size: var(--ui-fs-head); }
-.ui [data-fit="1"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-desc"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-art"], .ui :is([data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-desc"] { display: none; }
 .ui--mini [data-ui="confirm-art"] { display: none; }
 
 /* ---------- replay card ---------- */
@@ -449,7 +457,7 @@
 .ui [data-ui="bonusintro-spins-label"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="bonustotal-title"] { font-size: var(--ui-fs-head); font-weight: 700; }
 .ui [data-ui="bonustotal-amount"] { font-size: calc(var(--ui-fs-moment) * .8); }
-.ui [data-fit="1"] [data-ui="bonusintro-art"], .ui [data-fit="2"] [data-ui="bonusintro-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="bonusintro-art"] { display: none; }
 .ui [data-ui="mystery-panel"] { width: min(100%, calc(var(--u) * 110)); }
 .ui [data-ui="mystery-cards"] { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ui-panel-gap); width: 100%; }
 .ui [data-ui="mystery-card"] { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--ui-gap-s); }
@@ -457,7 +465,7 @@
 .ui [data-ui="mystery-card-art"] > img { max-height: 100%; object-fit: contain; }
 .ui [data-ui="mystery-card-name"] { font-size: var(--ui-fs-small); font-weight: 700; line-height: 1.1; }
 .ui [data-ui="mystery-card-share"] { font-size: var(--ui-fs-head); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ui [data-fit="1"] [data-ui="mystery-card-art"], .ui [data-fit="2"] [data-ui="mystery-card-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="mystery-card-art"] { display: none; }
 .ui--port [data-ui="mystery-panel"] { width: 100%; }
 .ui--port [data-ui="mystery-cards"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ui--mini .ui-card { width: min(100%, 340px); }

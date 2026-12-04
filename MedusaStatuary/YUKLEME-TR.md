@@ -1,6 +1,19 @@
 # Medusa Statuary — yükleme notu (AsteraWorks, AW31)
 
-> **Durum (3 Aralık 2026, düzeltme ajanı): v0.2.2 = Math v2 · Front v4.** Paket `release/v0.2.2/` hazır, kit ui-core 0.3.6.
+> **Durum (4 Aralık 2026, popout ajanı): v0.2.3 hazır, yalnız Front.** Paket `release/v0.2.3/`, kit ui-core **0.3.7** (studio-kit `a770255`,
+> çekirdek 0.3.7 = `52026d9`). Studio'da Front'un yeni sürümü olarak yüklenir; Math v0.2.2 / v0.2.1 ile bayt bayt aynı (= Studio Math v2), yüklenmez.
+>
+> **v0.2.3 (yalnız Popout S/L düzeltmesi):** Engine Support aynı gece BG30 Octopus'a "The game does not function correctly in Popout S/L mode"
+> açtı; bizim ölçümümüzde Medusa'da da kısa yatay pencerede panel taşması vardı. Kit 0.3.7: sığmayan panel önce açıklama/oynaklık satırını gizler
+> (`data-fit=3`), son çare gövdeyi kaydırır (`data-fit=4`); büyük ekranda değişen yok. Ön yüzde değişen 5 dosya: `ui/arayuz.js`, `ui/arayuz.css`
+> (0.3.7) ve `sahne/kukla.js`, `sahne/efekt.js`, `rgs/money.js` (içerik aynı, yalnız satır sonu CRLF → LF; `kit-kur --tam` git'ten alınan kiti
+> kopyaladı). Matematik, sanat, oynanış, sahne kodu değişmedi.
+> Testler (4 Ara): `checks.js` 116/116 (sosyal tarama temiz) · `ui-olcum aw` 820/0 · kit `kabuk-test popout --gorunum aw` 112/112 ·
+> yeni `tools/popout.js` (gerçek oyun, gerçek fare tıklaması) 112/112: 400×225, 640×360, 320×180, 480×270, 560×315, 800×450, 225×400, 360×640'ta
+> alım menüsü, ikinci sıradaki BUY → onay, ayarlar, kurallar; 640×360 ve 400×225'te yükleme, spin, alım (Stone Garden), tabandan bonus, replay.
+> Kanıt `qa/popout-5aralik.jpg`.
+>
+> **Önceki durum (3 Aralık 2026): v0.2.2 = Math v2 · Front v3** (Studio'daki gerçek numara; bu satır eskiden "Front v4" diyordu). Kit ui-core 0.3.6.
 >
 > **v0.2.2 (yalnız ön yüz, 3. tur denetim):** Unveiled girişinde kaideler zemine oturur (masaüstü: levhanın mermer zemininde,
 > ölçülü; telefon: levhanın kendi mermer kenarından iki basamaklı teras), bütün girişlerde kaide altında temas gölgesi, masaüstü
@@ -35,7 +48,7 @@ tahtayı sarar. Kurallar ve kararlar `TASARIM.md`, ajan kararları `SEF-NOTLARI.
   sütunlar ~%35 kararır.
 
 ## Paket
-- Komut: `python tools/package-release.py` (önce `--kuru`) → `release/v0.2.2/`. Bütün kapılar yeşil.
+- Komut: `python tools/package-release.py` (önce `--kuru`) → `release/v0.2.3/`. Bütün kapılar yeşil.
 
 | Parça | Dosya | Boyut | Zip |
 |---|---:|---:|---:|

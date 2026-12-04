@@ -1,0 +1,57 @@
+[sira] AW31-kanit: waiting for a free slot (0 s)
+[sira] AW31-kanit: waiting for a free slot (30 s)
+[sira] AW31-kanit: waiting for a free slot (60 s)
+[sira] AW31-kanit: waiting for a free slot (90 s)
+[sira] AW31-kanit: waiting for a free slot (120 s)
+[sira] AW31-kanit: waiting for a free slot (150 s)
+[sira] AW31-kanit: waiting for a free slot (180 s)
+[sira] AW31-kanit: waiting for a free slot (210 s)
+[sira] AW31-kanit: waiting for a free slot (240 s)
+[sira] AW31-kanit: waiting for a free slot (270 s)
+[sira] AW31-kanit: waiting for a free slot (300 s)
+[sira] AW31-kanit: waiting for a free slot (330 s)
+[sira] AW31-kanit: waiting for a free slot (360 s)
+[sira] AW31-kanit: waiting for a free slot (390 s)
+[sira] AW31-kanit: waiting for a free slot (420 s)
+[sira] AW31-kanit: waiting for a free slot (450 s)
+[sira] AW31-kanit: waiting for a free slot (480 s)
+[sira] AW31-kanit: waiting for a free slot (510 s)
+[sira] AW31-kanit: waiting for a free slot (540 s)
+[sira] AW31-kanit: waiting for a free slot (570 s)
+[sira] AW31-kanit: running
+kanit: denetim ...
+PASS: no violations
+
+warnings (1):
+  - medusa.bonus: reaches 16.597 % into the neighbour cell
+states of medusa: idle (base) p0, spin p1, anticipate (held) p2, petrify p2, react_small p1, react_big p3, sad p1, bonus p3, multiplier p2
+
+kanit: denetim ok
+kanit: serit ...
+kanit: serit ok
+kanit: maskot ...
+kanit: maskot ok
+kanit: gecis ...
+kanit: gecis ok
+kanit: hareket ...
+  blocks (40px) that never moved in the whole run: 57.6%
+  still blocks per 1 s window: best 43.8%  median 54.6%  worst 64.8%
+  pixels changing per 1 s window: median 16.2%
+  outside the control bar (11% of the screen): still blocks in the worst 1 s window 60.2%
+kanit: hareket ok
+kanit: olcum ...
+| arka plan − tahta parlaklığı | 23.3 | -27.8–23.6 | 16.4 | aralıkta |  |
+| arka plan / tahta doygunluğu | 0.727 | 0.68–1.243 | 0.792 | aralıkta |  |
+| arka plan / tahta ayrıntısı | 0.744 | 0.464–0.933 | 0.533 | aralıkta |  |
+| bar bölgesinde çok parlak piksel payı | 0.038 | 0.003–0.117 | 0.02 | aralıkta |  |
+| bar bölgesi parlaklığı | 50.1 | 33.8–135.8 | 76.4 | aralıkta |  |
+| boşta hareket eden ekran payı | 0.383 | 0.092–0.541 | 0.035 | iyi (zayıf sinyal) | zayıf sinyal |
+| boşta hareket eden arka plan payı | 0.312 | 0.036–0.49 | 0.021 | iyi (zayıf sinyal) | zayıf sinyal |
+| renklilik | 82.3 | 38.4–104.5 | 57.6 | aralıkta |  |
+
+Kırmızı bayrak sayısı: 0. Ayırt edici ölçü: yok. Zayıf sinyal: boşta hareket eden ekran payı, boşta hareket eden arka plan payı.
+Not: bu ölçüler çizim kalitesini ve kusurları görmez; K4 kusur avı ve K6 sahip onayı yine gerekir.
+Uppercut+Phantom (en çok 3★ alan iki stüdyo): boşta neredeyse durağan; arka plan tahtadan parlak, soluk ve sade (oyun kitabı).
+kanit: olcum ok
+{"denetim":true,"serit":true,"maskot":true,"gecis":true,"hareket":true,"olcum":true}
+EXITN 0

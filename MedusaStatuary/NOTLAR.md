@@ -71,6 +71,16 @@ Rastgele spin döngüsü yok: test turları `kimlikBul` ile motordan bulunur, sa
 - Ders (denetim 3): bir figürü arka plan levhasındaki zemine oturtmak için ayağın yeri levha biriminde (u, v) ölçülmeli ve
   levhanın ölçeği/itişiyle birlikte hesaplanmalı; pencere oranıyla (`altY - bant`) konan ayak, en/boy değişince havada kalır.
 
+## Son durum (4 Aralık 2026, v0.2.3, Popout S/L)
+kit ui-core 0.3.7 (git worktree'den, `kit-kur.js aw --tam --ikinci yok`) · checks 116/116 · ui-olcum 820/0 · kabuk-test popout (aw) 112/112 ·
+`tools/popout.js` 112/112 · paket `release/v0.2.3/` (ön yüz 413 / 10,1 MB; matematik v0.2.2 ile aynı) · kanıt `qa/popout-5aralik.jpg`.
+- `tools/popout.js`: kitin popout ölçüsü gerçek oyunda (panel ekranda, kesik yok, her düğme üstte ve tıklanabilir, yazı ≥ 9 px) + yalnız gerçek
+  fare tıklamasıyla oynanış. `--kok <eski game/ kopyası> --ek <ad>` eski kiti aynı testle ölçer. Tek ek: kayan kurallar sayfasından uzun
+  paragraf (320×180) kaydırılarak okunur, kesik sayılmaz.
+- Ders: kit worktree'si git'ten LF ile gelir; eski kopya CRLF'ydi. `kit-kur --tam` içerik aynı olsa da 3 dosyayı (kukla/efekt/money) değiştirir;
+  Studio farkında onlar da görünür. `KITS_KOK` verilmezse oyunun araçları çalışma klasöründeki (yarım) kiti bulur; testlerde mutlaka ver.
+- Ders: makine doluyken test kuyruğu 30 dk'yı aşıyor ve araç "no free test slot" ile düşüyor; `CDP_SLOT_WAIT=7200000` ile koş.
+
 ## Son durum (3 Aralık 2026, v0.2.2)
 check 116/116 · kanıt 6/6 · ui-olcum 820/0 (kit 0.3.6 aynı) · kırpım v4 `orkestra/kanit03/AW31-kirpim-v4/` (332 = 332) ·
 paket `release/v0.2.2/` (ön yüz 413 / 10,1 MB, matematik v0.2.1 ile aynı) · yeni görsel yok.

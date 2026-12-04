@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
-  A.surum = '0.3.6';
+  A.surum = '0.3.7';
   const MINFS = 9;                 // smallest text on screen, CSS px (Engine review + owner)
   const doc = root.document;
 
@@ -225,7 +225,7 @@
 
     // feature menu: data { bet, canBetUp, canBetDown, items: [{ id, kind: 'buy'|'toggle', name, desc, vol 1-5, price, art, on, low, disabled }] }
     S.buy = { modal: true, dismiss: true,
-      build: () => sheet('buy', 'ui-panel--wide', [head('buy', 'buy.title', stepper('buy-bet', 'betDown', 'betUp')), el('p', 'buy-sub', { cls: 'ui-small', html: T('buy.sub') }), el('div', 'buy-list')]),
+      build: () => sheet('buy', 'ui-panel--wide', [head('buy', 'buy.title', stepper('buy-bet', 'betDown', 'betUp')), el('p', 'buy-sub', { cls: 'ui-small', html: T('buy.sub') }), el('div', 'buy-list', { 'data-ui-govde': true })]),
       render(d) {
         num(q('buy-bet-value'), kes(d.bet), 'price');
         q('buy-bet-minus').disabled = !d.canBetDown; q('buy-bet-plus').disabled = !d.canBetUp;
@@ -264,7 +264,7 @@
 
     // replay card: data { mode, bet, costMultiplier, payoutMultiplier (hundredths), done }; amounts are never rounded
     S.replay = { modal: true,
-      build: () => sheet('replay', '', [el('h2', 'replay-title', { cls: 'ui-title', html: T('rp.title') }), el('div', 'replay-rows'),
+      build: () => sheet('replay', '', [el('h2', 'replay-title', { cls: 'ui-title', html: T('rp.title') }), el('div', 'replay-rows', { 'data-ui-govde': true }),
         el('div', 'replay-btns', { cls: 'ui-btns' }, btn('replay-start', { act: 'replayStart' })), el('p', 'replay-note', { html: T('rp.note') })]),
       render(d) {
         const full = v => fmt(v, { full: true }), cost = M.cost(d.bet, d.costMultiplier), win = M.payout(d.bet, d.payoutMultiplier);
@@ -282,7 +282,7 @@
     const toggle = (name, key) => el('button', name + '-toggle', { cls: 'ui-toggle', act: 'set', data: { key }, role: 'switch' });
     const range = (name, key) => el('input', name + '-range', { type: 'range', min: '0', max: '100', step: '1', 'data-key': key, 'aria-label': T('set.' + key) });
     S.settings = { modal: true, dismiss: true,
-      build: () => sheet('settings', '', [head('settings', 'set.title'), el('div', 'settings-rows', null, [
+      build: () => sheet('settings', '', [head('settings', 'set.title'), el('div', 'settings-rows', { 'data-ui-govde': true }, [
         row('settings-sound', 'set.sound', toggle('settings-sound', 'sound')),
         row('settings-music', 'set.music', range('settings-music', 'music')),
         row('settings-sfx', 'set.sfx', range('settings-sfx', 'sfx')),
@@ -397,7 +397,7 @@
     // card .is-lit (the light is on it), .is-picked / .is-out / .is-blank, .is-top (the drawn card is the top outcome);
     // card root .is-rolling (light running), .is-open-result, .is-top-result, .is-blank-result
     S.mystery = { moment: true, card: true,
-      build: () => el('div', 'mystery', { cls: 'ui-moment', hidden: true }, el('div', 'mystery-panel', { cls: 'ui-card' }, [el('h2', 'mystery-title', { html: T('my.title') }), el('div', 'mystery-cards'),
+      build: () => el('div', 'mystery', { cls: 'ui-moment', hidden: true }, el('div', 'mystery-panel', { cls: 'ui-card' }, [el('h2', 'mystery-title', { html: T('my.title') }), el('div', 'mystery-cards', { 'data-ui-govde': true }),
         el('p', 'mystery-result'), btn('mystery-go', { act: 'continue', data: { of: 'mystery' } }, 'bonus.continue')])),
       render(d) {
         const box = q('mystery-cards'), key = JSON.stringify(d.outcomes.map(c => [c.id, c.name, c.share, c.art, !!c.blank]));
@@ -423,7 +423,7 @@
 
     // autoplay picker: data { counts: [10, 25, ...], selected, stopOnBonus }
     S.auto = { modal: true, dismiss: true,
-      build: () => sheet('auto', '', [head('auto', 'auto.title'), el('p', 'auto-pick', { cls: 'ui-small', html: T('auto.pick') }), el('div', 'auto-grid', { cls: 'ui-grid' }),
+      build: () => sheet('auto', '', [head('auto', 'auto.title'), el('p', 'auto-pick', { cls: 'ui-small', html: T('auto.pick') }), el('div', 'auto-grid', { cls: 'ui-grid', 'data-ui-govde': true }),
         el('label', 'auto-stop', null, [h('input', { type: 'checkbox', 'data-ui': 'auto-stop-box', 'data-key': 'autoStopBonus' }), el('span', 'auto-stop-label', { html: T('auto.stopBonus') })]),
         el('div', 'auto-btns', { cls: 'ui-btns' }, btn('auto-start', { act: 'autoStart' }, 'auto.go'))]),
       render(d) {
@@ -434,7 +434,7 @@
 
     // bet picker: data { levels: [atomic], current }
     S.bet = { modal: true, dismiss: true,
-      build: () => sheet('bet', '', [head('bet', 'bet.choose'), el('div', 'bet-grid', { cls: 'ui-grid' })]),
+      build: () => sheet('bet', '', [head('bet', 'bet.choose'), el('div', 'bet-grid', { cls: 'ui-grid', 'data-ui-govde': true })]),
       render(d) {
         const g = q('bet-grid'); g.textContent = '';
         for (const v of d.levels) g.append(el('button', 'bet-level', { cls: v === d.current ? 'is-on' : '', act: 'betLevel', data: { value: v } }, num(h('span', { 'data-ui-fit': '' }), kes(v), 'price')));
@@ -600,9 +600,17 @@
       if (e.classList.contains('is-painted') && e.scrollWidth > e.clientWidth + 1) { e.textContent = e._kisaOn ? e._kisa : e._t; if (!e._kisaOn) e.removeAttribute('aria-label'); e.classList.remove('is-painted'); e.style.fontSize = ''; shrink(e); }
     }
     const fitTexts = scope => { if (scope) scope.querySelectorAll('[data-ui-fit]').forEach(fitText); };
-    // a panel that does not fit steps down its density (data-fit 0 -> 2: art and secondary lines go, gaps tighten); text never goes below 9 px
+    /* a panel that does not fit steps down its density (data-fit 0 -> 2: art and secondary lines go, gaps tighten); text never goes below 9 px.
+       0.3.7 (Stake review, BG32, 3 Dec: a pop-out window cut the second row of BUY buttons): two more steps, so nothing is ever cut.
+       3: the feature menu drops the lines the confirmation and the rules repeat (description, volatility), gaps tighten again;
+       4 (last resort): the panel's body ([data-ui-govde]: the feature list, the settings rows, the grids; else the panel itself)
+       scrolls ([data-ui-scroll="y"], touch pan-y) while the head and the buttons stay in place. */
     function fitPanel(p) {
-      for (let d = 0; d <= 2; d++) { p.dataset.fit = d; fitTexts(p); if (p.scrollHeight <= p.clientHeight + 1 && p.scrollWidth <= p.clientWidth + 1) break; }
+      if (p._kaydir) { p._kaydir.removeAttribute('data-ui-scroll'); p._kaydir.scrollTop = 0; p._kaydir = null; }
+      for (let d = 0; d <= 4; d++) {
+        if (d === 4) { const g = p.querySelector(':scope > [data-ui-govde]') || p; if (!g.hasAttribute('data-ui-scroll')) { g.setAttribute('data-ui-scroll', 'y'); p._kaydir = g; } }
+        p.dataset.fit = d; fitTexts(p); if (p.scrollHeight <= p.clientHeight + 1 && p.scrollWidth <= p.clientWidth + 1) break;
+      }
     }
     function fitScreen(name) { const s = S[name]; if (!s || s.el.hidden) return; const p = s.el.querySelector('.ui-panel, .ui-card'); if (p) fitPanel(p); else fitTexts(s.el); }
     function relayout() {
