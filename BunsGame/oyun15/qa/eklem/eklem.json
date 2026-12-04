@@ -1,0 +1,54 @@
+{
+ "oyun": "oyun15",
+ "tarih": "2026-12-04T17:32:49.973Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "gator",
+   "capa": {
+    "torso": null,
+    "tail": "torso",
+    "legL": "torso",
+    "legR": "torso",
+    "sleeveL": "torso",
+    "clawL": "sleeveL",
+    "sleeveR": "torso",
+    "clawR": "sleeveR",
+    "head": "torso",
+    "jaw": "torso",
+    "hat": "head"
+   },
+   "gomulu": {
+    "tail": 0.017,
+    "legL": 0.156,
+    "legR": 0.196,
+    "clawL": 0.328,
+    "clawR": 0.657
+   },
+   "cerceve": [
+    543,
+    584
+   ],
+   "olcek": 0.4558,
+   "ms": 4813,
+   "anSayisi": 108,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 0,
+   "bulgular": []
+  }
+ ]
+}

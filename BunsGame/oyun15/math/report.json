@@ -1,0 +1,1214 @@
+{
+  "game": "bunsgame_game15_alligator_distillery",
+  "studio": "BunsGame",
+  "builtAt": "2026-12-04T10:44:43.657Z",
+  "targetRtp": 96.69,
+  "rtpBand": [
+    96.685,
+    96.695
+  ],
+  "wincap": 5000,
+  "simsScale": 1,
+  "engineSha256": "94e4c15039ad7464db6a2e336ccf4da18efbfda107f51acb29ebadb29f64b411",
+  "tuning": {
+    "wincap": 500000,
+    "weight": {
+      "base": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H5": 90,
+        "H4": 80,
+        "H3": 70,
+        "H2": 60,
+        "H1": 45,
+        "W": 26
+      },
+      "jug": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H5": 90,
+        "H4": 80,
+        "H3": 70,
+        "H2": 60,
+        "H1": 45,
+        "W": 30
+      },
+      "boil": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H5": 90,
+        "H4": 80,
+        "H3": 70,
+        "H2": 60,
+        "H1": 45,
+        "W": 26
+      },
+      "bayou": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H5": 90,
+        "H4": 80,
+        "H3": 70,
+        "H2": 60,
+        "H1": 45,
+        "W": 22
+      },
+      "hundred": {
+        "L1": 130,
+        "L2": 130,
+        "L3": 120,
+        "L4": 120,
+        "L5": 110,
+        "H5": 90,
+        "H4": 80,
+        "H3": 70,
+        "H2": 60,
+        "H1": 45,
+        "W": 22
+      }
+    },
+    "clump": {
+      "base": 0.402,
+      "jug": 0.605,
+      "boil": 0.39,
+      "bayou": 0.42,
+      "hundred": 0.3
+    },
+    "pay": {
+      "L1": [
+        10,
+        15,
+        20,
+        30,
+        50,
+        120,
+        400
+      ],
+      "L2": [
+        10,
+        15,
+        20,
+        30,
+        60,
+        150,
+        450
+      ],
+      "L3": [
+        10,
+        20,
+        25,
+        40,
+        70,
+        180,
+        500
+      ],
+      "L4": [
+        15,
+        20,
+        30,
+        45,
+        80,
+        200,
+        600
+      ],
+      "L5": [
+        15,
+        25,
+        35,
+        50,
+        100,
+        250,
+        700
+      ],
+      "H5": [
+        20,
+        30,
+        45,
+        70,
+        140,
+        350,
+        1000
+      ],
+      "H4": [
+        25,
+        40,
+        60,
+        90,
+        180,
+        450,
+        1200
+      ],
+      "H3": [
+        30,
+        50,
+        75,
+        110,
+        220,
+        600,
+        1500
+      ],
+      "H2": [
+        40,
+        60,
+        100,
+        150,
+        300,
+        800,
+        2000
+      ],
+      "H1": [
+        60,
+        100,
+        150,
+        250,
+        500,
+        1200,
+        3000
+      ]
+    },
+    "sizeFrom": [
+      5,
+      6,
+      7,
+      8,
+      10,
+      13,
+      17
+    ],
+    "ladder": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75,
+      100,
+      150,
+      200,
+      250,
+      500
+    ],
+    "per": {
+      "base": 2,
+      "boil": 2,
+      "bayou": 2,
+      "hundred": 2,
+      "jug": 1
+    },
+    "top": {
+      "base": 21,
+      "boil": 21,
+      "bayou": 21,
+      "hundred": 21,
+      "jug": 21
+    },
+    "scat": {
+      "base": [
+        1000000,
+        330000,
+        46000,
+        720,
+        26,
+        1.4,
+        0.14,
+        0.016
+      ],
+      "ante": [
+        1000000,
+        420000,
+        110000,
+        14300,
+        445,
+        22,
+        2,
+        0.2
+      ],
+      "fs": [
+        4000,
+        1500,
+        260,
+        40,
+        2,
+        0,
+        0,
+        0
+      ]
+    },
+    "need": [
+      3,
+      4,
+      5
+    ],
+    "fs": {
+      "boil": {
+        "spins": 10
+      },
+      "bayou": {
+        "spins": 12,
+        "heat": 1
+      },
+      "hundred": {
+        "spins": 10,
+        "pressure": 4,
+        "heat": 1,
+        "floor": 40500
+      }
+    },
+    "retrigger": 3,
+    "jug": {
+      "pressure": 2,
+      "floor": 1200
+    },
+    "maxSpins": 30,
+    "maxSteps": 60,
+    "mystery": {
+      "boil": 0.6,
+      "bayou": 0.32,
+      "hundred": 0.08
+    },
+    "cost": {
+      "base": 1,
+      "ante": 2,
+      "onejug": 60,
+      "fullboil": 104,
+      "bayouproof": 305,
+      "mystery": 270
+    }
+  },
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.69,
+      "hitRate": 0.8357,
+      "hitOneIn": 1.2,
+      "maxWin": 5000,
+      "maxWinOneIn": 3453248,
+      "maxWinRounds": 483,
+      "tilt": -0.0039,
+      "naturalRtp": 96.929,
+      "books": 186659,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 150000,
+          "search": 3000000,
+          "keepX": 30,
+          "kept": 48,
+          "probability": 0.999457013,
+          "oneIn": 1,
+          "naturalMeanX": 0.9103,
+          "maxWinRounds": 0,
+          "tableShare": 0.999457013
+        },
+        {
+          "ad": "boil",
+          "firstId": 10000001,
+          "sims": 15000,
+          "search": 300000,
+          "keepX": 500,
+          "kept": 5589,
+          "probability": 0.0005229716929,
+          "oneIn": 1912.15,
+          "naturalMeanX": 100.3486,
+          "maxWinRounds": 141,
+          "tableShare": 0.000522971692
+        },
+        {
+          "ad": "bayou",
+          "firstId": 20000001,
+          "sims": 8000,
+          "search": 150000,
+          "keepX": 1500,
+          "kept": 344,
+          "probability": 0.00001888508891,
+          "oneIn": 52951.83,
+          "naturalMeanX": 293.7687,
+          "maxWinRounds": 0,
+          "tableShare": 0.000018885088
+        },
+        {
+          "ad": "hundred",
+          "firstId": 30000001,
+          "sims": 8000,
+          "search": 8000,
+          "keepX": null,
+          "kept": 0,
+          "probability": 0.000001130199936,
+          "oneIn": 884799.2,
+          "naturalMeanX": 1291.7546,
+          "maxWinRounds": 342,
+          "tableShare": 0.000001130203
+        }
+      ],
+      "bonuses": {
+        "boil": {
+          "oneIn": 1912.15,
+          "rounds": 20287,
+          "meanWinX": 99.2749,
+          "roundMeanX": 99.881,
+          "roundSdX": 220.25,
+          "minX": 0.9,
+          "q10X": 20.7,
+          "medianX": 58,
+          "q90X": 179.45,
+          "q99X": 762.2,
+          "maxX": 5000,
+          "pBelowCost": 0.00014,
+          "floorShare": 0,
+          "retriggerShare": 0.4073,
+          "growth": {
+            "notchAtLeastOne": 0.9962,
+            "notchMean": 8.59,
+            "notch8OrMore": 0.5925,
+            "heatAtLeastOne": 0,
+            "heatMean": 0
+          }
+        },
+        "bayou": {
+          "oneIn": 52951.83,
+          "rounds": 8327,
+          "meanWinX": 292.7401,
+          "roundMeanX": 293.238,
+          "roundSdX": 219.58,
+          "minX": 10,
+          "q10X": 95.05,
+          "medianX": 234.7,
+          "q90X": 561.6,
+          "q99X": 1088.85,
+          "maxX": 3298.05,
+          "pBelowCost": 0,
+          "floorShare": 0,
+          "retriggerShare": 0.4739,
+          "growth": {
+            "notchAtLeastOne": 0.9997,
+            "notchMean": 8.534,
+            "notch8OrMore": 0.588,
+            "heatAtLeastOne": 1,
+            "heatMean": 37.251
+          }
+        },
+        "hundred": {
+          "oneIn": 884796.41,
+          "rounds": 8000,
+          "meanWinX": 1288.0547,
+          "roundMeanX": 1288.446,
+          "roundSdX": 1187.88,
+          "minX": 405,
+          "q10X": 405.15,
+          "medianX": 821.6,
+          "q90X": 2982.2,
+          "q99X": 5000,
+          "maxX": 5000,
+          "pBelowCost": 0,
+          "floorShare": 0.22035,
+          "retriggerShare": 0.4036,
+          "growth": {
+            "notchAtLeastOne": 0.9967,
+            "notchMean": 5.415,
+            "notch8OrMore": 0.1847,
+            "heatAtLeastOne": 1,
+            "heatMean": 26.548
+          }
+        }
+      },
+      "pressureBoilOnOpeningSpin": 0.4435,
+      "pressureBoil2OnOpeningSpin": 0.0957,
+      "multAtLeast": {
+        "x10": 3280,
+        "x100": 56703.2,
+        "x250": 243683.3
+      },
+      "floorToppedUpOneIn": 4015393.6,
+      "retriggerOneIn": 4495.8,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 1642,
+          "multiplierShareOfWin": 0.8757
+        },
+        "atLeast50x": {
+          "oneIn": 3082.6,
+          "multiplierShareOfWin": 0.9035
+        },
+        "atLeast100x": {
+          "oneIn": 6771.5,
+          "multiplierShareOfWin": 0.9327
+        },
+        "atLeast500x": {
+          "oneIn": 77197.3,
+          "multiplierShareOfWin": 0.9791
+        },
+        "atLeast1000x": {
+          "oneIn": 229502.8,
+          "multiplierShareOfWin": 0.9871
+        }
+      },
+      "risk": {
+        "stdDevBet": 6.17,
+        "stdDevPerCost": 6.17,
+        "pAtLeast5000x": 2.896e-7,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0553,
+        "cvar1pctBet": 14,
+        "cvar1pctPerCost": 13.97
+      },
+      "seconds": 618.4,
+      "spinsWithoutBonus": {
+        "payX": 0.9082,
+        "hitRate": 0.8356,
+        "winnerMedianX": 0.7,
+        "winnerQ90X": 2.4,
+        "winnerQ99X": 6.3,
+        "winnerMaxX": 52.4
+      },
+      "bookBytes": 64710024,
+      "bytesPerBook": 346.7
+    },
+    "ante": {
+      "cost": 2,
+      "label": "Swamp Fire",
+      "rtp": 96.69,
+      "hitRate": 0.8364,
+      "hitOneIn": 1.2,
+      "maxWin": 5000,
+      "maxWinOneIn": 185676,
+      "maxWinRounds": 537,
+      "tilt": 0.0027,
+      "naturalRtp": 96.484,
+      "books": 186845,
+      "layers": [
+        {
+          "ad": "dogal",
+          "firstId": 1,
+          "sims": 150000,
+          "search": 3000000,
+          "keepX": 30,
+          "kept": 32,
+          "probability": 0.990439219,
+          "oneIn": 1.01,
+          "naturalMeanX": 0.899,
+          "maxWinRounds": 0,
+          "tableShare": 0.9904392189
+        },
+        {
+          "ad": "boil",
+          "firstId": 10000001,
+          "sims": 15000,
+          "search": 300000,
+          "keepX": 500,
+          "kept": 5759,
+          "probability": 0.009257046295,
+          "oneIn": 108.03,
+          "naturalMeanX": 100.76,
+          "maxWinRounds": 148,
+          "tableShare": 0.00925704627
+        },
+        {
+          "ad": "bayou",
+          "firstId": 20000001,
+          "sims": 8000,
+          "search": 150000,
+          "keepX": 1500,
+          "kept": 375,
+          "probability": 0.0002880689232,
+          "oneIn": 3471.39,
+          "naturalMeanX": 298.6915,
+          "maxWinRounds": 0,
+          "tableShare": 0.00028806892
+        },
+        {
+          "ad": "hundred",
+          "firstId": 30000001,
+          "sims": 8000,
+          "search": 8000,
+          "keepX": null,
+          "kept": 0,
+          "probability": 0.00001566577065,
+          "oneIn": 63833.44,
+          "naturalMeanX": 1308.0531,
+          "maxWinRounds": 389,
+          "tableShare": 0.000015665908
+        }
+      ],
+      "bonuses": {
+        "boil": {
+          "oneIn": 108.03,
+          "rounds": 20464,
+          "meanWinX": 100.4842,
+          "roundMeanX": 101.079,
+          "roundSdX": 225.45,
+          "minX": 1.2,
+          "q10X": 21.15,
+          "medianX": 58.5,
+          "q90X": 175.1,
+          "q99X": 789.55,
+          "maxX": 5000,
+          "pBelowCost": 0.00033,
+          "floorShare": 0,
+          "retriggerShare": 0.4167,
+          "growth": {
+            "notchAtLeastOne": 0.9968,
+            "notchMean": 8.654,
+            "notch8OrMore": 0.6046,
+            "heatAtLeastOne": 0,
+            "heatMean": 0
+          }
+        },
+        "bayou": {
+          "oneIn": 3471.39,
+          "rounds": 8351,
+          "meanWinX": 298.5616,
+          "roundMeanX": 299.066,
+          "roundSdX": 226.76,
+          "minX": 11.6,
+          "q10X": 95.05,
+          "medianX": 237.7,
+          "q90X": 573.95,
+          "q99X": 1188.7,
+          "maxX": 4183.95,
+          "pBelowCost": 0,
+          "floorShare": 0,
+          "retriggerShare": 0.4783,
+          "growth": {
+            "notchAtLeastOne": 0.9996,
+            "notchMean": 8.605,
+            "notch8OrMore": 0.5918,
+            "heatAtLeastOne": 1,
+            "heatMean": 37.459
+          }
+        },
+        "hundred": {
+          "oneIn": 63832.88,
+          "rounds": 8000,
+          "meanWinX": 1310.009,
+          "roundMeanX": 1310.408,
+          "roundSdX": 1229.94,
+          "minX": 405,
+          "q10X": 405.15,
+          "medianX": 819.3,
+          "q90X": 3143.2,
+          "q99X": 5000,
+          "maxX": 5000,
+          "pBelowCost": 0,
+          "floorShare": 0.21951,
+          "retriggerShare": 0.4258,
+          "growth": {
+            "notchAtLeastOne": 0.9964,
+            "notchMean": 5.416,
+            "notch8OrMore": 0.1823,
+            "heatAtLeastOne": 1,
+            "heatMean": 26.631
+          }
+        }
+      },
+      "pressureBoilOnOpeningSpin": 0.4393,
+      "pressureBoil2OnOpeningSpin": 0.0961,
+      "multAtLeast": {
+        "x10": 185.3,
+        "x100": 3305.5,
+        "x250": 13631.4
+      },
+      "floorToppedUpOneIn": 290794,
+      "retriggerOneIn": 249.9,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 112.9,
+          "multiplierShareOfWin": 0.8836
+        },
+        "atLeast50x": {
+          "oneIn": 174.9,
+          "multiplierShareOfWin": 0.9028
+        },
+        "atLeast100x": {
+          "oneIn": 384.3,
+          "multiplierShareOfWin": 0.932
+        },
+        "atLeast500x": {
+          "oneIn": 4329.2,
+          "multiplierShareOfWin": 0.9788
+        },
+        "atLeast1000x": {
+          "oneIn": 12854.2,
+          "multiplierShareOfWin": 0.9869
+        }
+      },
+      "risk": {
+        "stdDevBet": 25.591,
+        "stdDevPerCost": 12.796,
+        "pAtLeast5000x": 0.000005386,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.3916,
+        "cvar1pctBet": 105.2,
+        "cvar1pctPerCost": 52.62
+      },
+      "seconds": 627.6,
+      "spinsWithoutBonus": {
+        "payX": 0.9,
+        "hitRate": 0.8349,
+        "winnerMedianX": 0.7,
+        "winnerQ90X": 2.4,
+        "winnerQ99X": 6.25,
+        "winnerMaxX": 48.2
+      },
+      "bookBytes": 65350788,
+      "bytesPerBook": 349.8
+    },
+    "onejug": {
+      "cost": 60,
+      "label": "One Jug",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 2188,
+      "maxWinRounds": 1260,
+      "tilt": 0.0213,
+      "naturalRtp": 94.041,
+      "books": 94649,
+      "layers": [
+        {
+          "ad": "jug",
+          "firstId": 1,
+          "sims": 75000,
+          "search": 3000000,
+          "keepX": 1000,
+          "kept": 20144,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 56.4244,
+          "maxWinRounds": 1260,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {},
+      "pressureBoilOnOpeningSpin": 1,
+      "pressureBoil2OnOpeningSpin": 0.9589,
+      "multAtLeast": {
+        "x10": 2.9,
+        "x100": 34.7,
+        "x250": 83.4
+      },
+      "floorToppedUpOneIn": 3.5,
+      "retriggerOneIn": null,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 1.9,
+          "multiplierShareOfWin": 0.913
+        },
+        "atLeast50x": {
+          "oneIn": 4.9,
+          "multiplierShareOfWin": 0.9416
+        },
+        "atLeast100x": {
+          "oneIn": 12.2,
+          "multiplierShareOfWin": 0.9643
+        },
+        "atLeast500x": {
+          "oneIn": 76.1,
+          "multiplierShareOfWin": 0.9879
+        },
+        "atLeast1000x": {
+          "oneIn": 139.5,
+          "multiplierShareOfWin": 0.9911
+        }
+      },
+      "risk": {
+        "stdDevBet": 223.552,
+        "stdDevPerCost": 3.726,
+        "pAtLeast5000x": 0.0004571,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.1483,
+        "cvar1pctBet": 1850.4,
+        "cvar1pctPerCost": 30.84
+      },
+      "seconds": 143.6,
+      "buy": {
+        "minX": 12,
+        "q10X": 12,
+        "medianX": 21.15,
+        "q90X": 85.65,
+        "q99X": 678.3,
+        "pBelowCost": 0.83903,
+        "topUpShare": 0.2855
+      },
+      "bookBytes": 31474609,
+      "bytesPerBook": 332.5
+    },
+    "fullboil": {
+      "cost": 104,
+      "label": "Full Boil",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 2570,
+      "maxWinRounds": 594,
+      "tilt": -0.0052,
+      "naturalRtp": 97.04,
+      "books": 26508,
+      "layers": [
+        {
+          "ad": "boil",
+          "firstId": 1,
+          "sims": 16000,
+          "search": 1500000,
+          "keepX": 1000,
+          "kept": 10620,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 100.9221,
+          "maxWinRounds": 594,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "boil": {
+          "oneIn": 1,
+          "rounds": 26508,
+          "meanWinX": 99.9691,
+          "roundMeanX": 100.558,
+          "roundSdX": 218.28,
+          "minX": 0.95,
+          "q10X": 21.2,
+          "medianX": 58.65,
+          "q90X": 179.4,
+          "q99X": 756.8,
+          "maxX": 5000,
+          "pBelowCost": 0.76286,
+          "floorShare": 0,
+          "retriggerShare": 0.4159,
+          "growth": {
+            "notchAtLeastOne": 0.9973,
+            "notchMean": 8.627,
+            "notch8OrMore": 0.5954,
+            "heatAtLeastOne": 0,
+            "heatMean": 0
+          }
+        }
+      },
+      "pressureBoilOnOpeningSpin": 0.3201,
+      "pressureBoil2OnOpeningSpin": 0.0571,
+      "multAtLeast": {
+        "x10": 1.8,
+        "x100": 46,
+        "x250": 155.8
+      },
+      "floorToppedUpOneIn": null,
+      "retriggerOneIn": 2.4,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 1.1,
+          "multiplierShareOfWin": 0.8742
+        },
+        "atLeast50x": {
+          "oneIn": 1.7,
+          "multiplierShareOfWin": 0.8939
+        },
+        "atLeast100x": {
+          "oneIn": 4,
+          "multiplierShareOfWin": 0.925
+        },
+        "atLeast500x": {
+          "oneIn": 54,
+          "multiplierShareOfWin": 0.9777
+        },
+        "atLeast1000x": {
+          "oneIn": 143,
+          "multiplierShareOfWin": 0.986
+        }
+      },
+      "risk": {
+        "stdDevBet": 218.285,
+        "stdDevPerCost": 2.099,
+        "pAtLeast5000x": 0.0003892,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0314,
+        "cvar1pctBet": 1744.2,
+        "cvar1pctPerCost": 16.77
+      },
+      "seconds": 316.5,
+      "bookBytes": 47789808,
+      "bytesPerBook": 1802.8
+    },
+    "bayouproof": {
+      "cost": 305,
+      "label": "Bayou Proof",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 645170,
+      "maxWinRounds": 3,
+      "tilt": 0.0147,
+      "naturalRtp": 96.377,
+      "books": 25918,
+      "layers": [
+        {
+          "ad": "bayou",
+          "firstId": 1,
+          "sims": 25000,
+          "search": 2000000,
+          "keepX": 2000,
+          "kept": 933,
+          "probability": 1,
+          "oneIn": 1,
+          "naturalMeanX": 293.95,
+          "maxWinRounds": 3,
+          "tableShare": 1
+        }
+      ],
+      "bonuses": {
+        "bayou": {
+          "oneIn": 1,
+          "rounds": 25918,
+          "meanWinX": 294.4008,
+          "roundMeanX": 294.905,
+          "roundSdX": 218.78,
+          "minX": 15.8,
+          "q10X": 95.45,
+          "medianX": 239.25,
+          "q90X": 562.9,
+          "q99X": 1102.95,
+          "maxX": 5000,
+          "pBelowCost": 0.64322,
+          "floorShare": 0,
+          "retriggerShare": 0.4817,
+          "growth": {
+            "notchAtLeastOne": 0.9997,
+            "notchMean": 8.548,
+            "notch8OrMore": 0.5898,
+            "heatAtLeastOne": 1,
+            "heatMean": 37.285
+          }
+        }
+      },
+      "pressureBoilOnOpeningSpin": 0.2847,
+      "pressureBoil2OnOpeningSpin": 0.0453,
+      "multAtLeast": {
+        "x10": 1,
+        "x100": 4.2,
+        "x250": 174.4
+      },
+      "floorToppedUpOneIn": null,
+      "retriggerOneIn": 2.1,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 1,
+          "multiplierShareOfWin": 0.9604
+        },
+        "atLeast50x": {
+          "oneIn": 1,
+          "multiplierShareOfWin": 0.9605
+        },
+        "atLeast100x": {
+          "oneIn": 1.1,
+          "multiplierShareOfWin": 0.9618
+        },
+        "atLeast500x": {
+          "oneIn": 7.5,
+          "multiplierShareOfWin": 0.9748
+        },
+        "atLeast1000x": {
+          "oneIn": 66.3,
+          "multiplierShareOfWin": 0.9816
+        }
+      },
+      "risk": {
+        "stdDevBet": 218.777,
+        "stdDevPerCost": 0.717,
+        "pAtLeast5000x": 0.00000155,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 1366.7,
+        "cvar1pctPerCost": 4.48
+      },
+      "seconds": 564.5,
+      "bookBytes": 37091276,
+      "bytesPerBook": 1431.1
+    },
+    "mystery": {
+      "cost": 270,
+      "label": "Mystery Jug",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "maxWin": 5000,
+      "maxWinOneIn": 240,
+      "maxWinRounds": 641,
+      "tilt": 0.0387,
+      "naturalRtp": 95.119,
+      "books": 39740,
+      "layers": [
+        {
+          "ad": "boil",
+          "firstId": 1,
+          "sims": 15000,
+          "search": 400000,
+          "keepX": 1000,
+          "kept": 2733,
+          "probability": 0.6,
+          "oneIn": 1.67,
+          "naturalMeanX": 99.8713,
+          "maxWinRounds": 184,
+          "tableShare": 0.6000000069
+        },
+        {
+          "ad": "bayou",
+          "firstId": 10000001,
+          "sims": 12000,
+          "search": 250000,
+          "keepX": 2000,
+          "kept": 116,
+          "probability": 0.32,
+          "oneIn": 3.13,
+          "naturalMeanX": 291.6756,
+          "maxWinRounds": 0,
+          "tableShare": 0.3200000061
+        },
+        {
+          "ad": "hundred",
+          "firstId": 20000001,
+          "sims": 10000,
+          "search": 10000,
+          "keepX": null,
+          "kept": 0,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "naturalMeanX": 1294.5405,
+          "maxWinRounds": 457,
+          "tableShare": 0.07999998694
+        }
+      ],
+      "bonuses": {
+        "boil": {
+          "oneIn": 1.67,
+          "rounds": 17639,
+          "meanWinX": 101.1797,
+          "roundMeanX": 101.815,
+          "roundSdX": 228.66,
+          "minX": 1,
+          "q10X": 20.6,
+          "medianX": 58,
+          "q90X": 182.2,
+          "q99X": 781.6,
+          "maxX": 5000,
+          "pBelowCost": 0.94631,
+          "floorShare": 0,
+          "retriggerShare": 0.4143,
+          "growth": {
+            "notchAtLeastOne": 0.9968,
+            "notchMean": 8.615,
+            "notch8OrMore": 0.59,
+            "heatAtLeastOne": 0,
+            "heatMean": 0
+          }
+        },
+        "bayou": {
+          "oneIn": 3.12,
+          "rounds": 12101,
+          "meanWinX": 293.7649,
+          "roundMeanX": 294.291,
+          "roundSdX": 217.71,
+          "minX": 7.75,
+          "q10X": 96,
+          "medianX": 237.6,
+          "q90X": 562.65,
+          "q99X": 1081.6,
+          "maxX": 3803.95,
+          "pBelowCost": 0.57426,
+          "floorShare": 0,
+          "retriggerShare": 0.4766,
+          "growth": {
+            "notchAtLeastOne": 0.9999,
+            "notchMean": 8.57,
+            "notch8OrMore": 0.5914,
+            "heatAtLeastOne": 1,
+            "heatMean": 37.261
+          }
+        },
+        "hundred": {
+          "oneIn": 12.5,
+          "rounds": 10000,
+          "meanWinX": 1322.0896,
+          "roundMeanX": 1322.512,
+          "roundSdX": 1233.59,
+          "minX": 405,
+          "q10X": 405.15,
+          "medianX": 826.75,
+          "q90X": 3193.8,
+          "q99X": 5000,
+          "maxX": 5000,
+          "pBelowCost": 0,
+          "floorShare": 0.22506,
+          "retriggerShare": 0.4137,
+          "growth": {
+            "notchAtLeastOne": 0.9974,
+            "notchMean": 5.433,
+            "notch8OrMore": 0.189,
+            "heatAtLeastOne": 1,
+            "heatMean": 26.628
+          }
+        }
+      },
+      "pressureBoilOnOpeningSpin": 0.32,
+      "pressureBoil2OnOpeningSpin": 0.0571,
+      "multAtLeast": {
+        "x10": 1.4,
+        "x100": 6,
+        "x250": 18.6
+      },
+      "floorToppedUpOneIn": 55.5,
+      "retriggerOneIn": 2.3,
+      "bigWins": {
+        "atLeast20x": {
+          "oneIn": 1.1,
+          "multiplierShareOfWin": 0.9544
+        },
+        "atLeast50x": {
+          "oneIn": 1.3,
+          "multiplierShareOfWin": 0.9608
+        },
+        "atLeast100x": {
+          "oneIn": 1.9,
+          "multiplierShareOfWin": 0.9702
+        },
+        "atLeast500x": {
+          "oneIn": 9.2,
+          "multiplierShareOfWin": 0.9887
+        },
+        "atLeast1000x": {
+          "oneIn": 23.5,
+          "multiplierShareOfWin": 0.9938
+        }
+      },
+      "risk": {
+        "stdDevBet": 523.43,
+        "stdDevPerCost": 1.939,
+        "pAtLeast5000x": 0.00417,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0,
+        "cvar1pctBet": 4271.2,
+        "cvar1pctPerCost": 15.82
+      },
+      "seconds": 410.7,
+      "mysteryOutcomes": {
+        "boil": {
+          "bonus": "Full Boil",
+          "bonusSymbols": 3,
+          "share": 0.6,
+          "meanX": 101.81,
+          "minX": 1,
+          "q10X": 20.6,
+          "medianX": 58,
+          "q90X": 182.2,
+          "maxX": 5000,
+          "belowPricePct": 94.631
+        },
+        "bayou": {
+          "bonus": "Bayou Proof",
+          "bonusSymbols": 4,
+          "share": 0.32,
+          "meanX": 294.29,
+          "minX": 7.75,
+          "q10X": 96,
+          "medianX": 237.6,
+          "q90X": 562.65,
+          "maxX": 3803.95,
+          "belowPricePct": 57.426
+        },
+        "hundred": {
+          "bonus": "Hundred Proof",
+          "bonusSymbols": 5,
+          "share": 0.08,
+          "meanX": 1322.51,
+          "minX": 405,
+          "q10X": 405.15,
+          "medianX": 826.75,
+          "q90X": 3193.8,
+          "maxX": 5000,
+          "belowPricePct": 0
+        }
+      },
+      "mysteryFirstTwo": {
+        "books": 39740,
+        "withTwoOnReels12": 39740,
+        "bonusCountByResult": {
+          "boil": {
+            "3": 17639
+          },
+          "bayou": {
+            "4": 12101
+          },
+          "hundred": {
+            "5": 10000
+          }
+        }
+      },
+      "bookBytes": 54454544,
+      "bytesPerBook": 1370.3
+    }
+  },
+  "mergedFrom": {
+    "builtAt": "2026-12-04T10:37:29.512Z",
+    "rebuilt": [
+      "fullboil"
+    ]
+  },
+  "studioVolatility": {
+    "baseStdX": 6.17,
+    "limit": 7.5
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdAtMostLimit": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "oneJugAlwaysPays": true,
+    "oneJugAtLeast20pctOfPrice": true,
+    "pressureBoilAtLeast8pctOfBaseSpins": true,
+    "everyBonusGrows": true,
+    "mysteryShares": true,
+    "mysteryNeverEmpty": true,
+    "mysteryTopNeverBelowPrice": true,
+    "mysteryTopP10AtLeast1_5xPrice": true,
+    "mysteryColumns12AlwaysBonus": true,
+    "hundredProofNeverBelowMysteryPrice": true,
+    "bookSizeWithinBudget": true
+  },
+  "fullBuild": true,
+  "publishMB": 297.2,
+  "seconds": 316.5
+}

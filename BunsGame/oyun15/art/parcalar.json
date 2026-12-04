@@ -1,0 +1,1214 @@
+{
+ "meta": {
+  "game": "Alligator Distillery (BG45, BunsGame oyun15)",
+  "date": "2026-12-04",
+  "style": "Buns cel: thick black ink outline, flat saturated fills, one hard shadow, one hard highlight (K2 locked)",
+  "schema": "parts follow studio-kit/kits/sahne/API-kukla.md (x, y = pivot in parent frame; rot clockwise deg; size design units; pivot 0..1); clips come from tools/anim-gen.js"
+ },
+ "semboller": {
+  "H1": {
+   "label": "XXX JUG",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H1.webp",
+   "measured_fill": 0.895,
+   "bbox": [
+    45,
+    13,
+    212,
+    242
+   ],
+   "parts": [
+    {
+     "name": "puff",
+     "x": 0.0,
+     "y": -122.3,
+     "rot": 0,
+     "size": [
+      63,
+      62
+     ],
+     "pivot": [
+      0.5,
+      0.9
+     ],
+     "z": 1,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H1_puff"
+    },
+    {
+     "name": "jug",
+     "x": 0.0,
+     "y": 104.0,
+     "rot": 0,
+     "size": [
+      169,
+      191
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 2,
+     "tex": "semboller/parca/H1_jug"
+    },
+    {
+     "name": "cork",
+     "x": 0.0,
+     "y": -63.3,
+     "rot": 0,
+     "size": [
+      74,
+      61
+     ],
+     "pivot": [
+      0.5,
+      0.85
+     ],
+     "z": 3,
+     "tex": "semboller/parca/H1_cork"
+    }
+   ]
+  },
+  "H2": {
+   "label": "REVENUE CAP",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H2.webp",
+   "measured_fill": 0.891,
+   "bbox": [
+    14,
+    37,
+    242,
+    220
+   ],
+   "parts": [
+    {
+     "name": "cap",
+     "x": 0.0,
+     "y": 74.0,
+     "rot": 0,
+     "size": [
+      230,
+      185
+     ],
+     "pivot": [
+      0.5,
+      0.9
+     ],
+     "z": 1,
+     "tex": "semboller/parca/H2_cap"
+    },
+    {
+     "name": "badge",
+     "x": 4.6,
+     "y": -18.5,
+     "rot": 0,
+     "size": [
+      69,
+      67
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tex": "semboller/parca/H2_badge"
+    }
+   ]
+  },
+  "H3": {
+   "label": "FIREFLY JAR",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H3.webp",
+   "measured_fill": 0.895,
+   "bbox": [
+    53,
+    13,
+    203,
+    242
+   ],
+   "parts": [
+    {
+     "name": "jar",
+     "x": 0.0,
+     "y": 103.6,
+     "rot": 0,
+     "size": [
+      152,
+      191
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 2,
+     "tex": "semboller/parca/H3_jar"
+    },
+    {
+     "name": "lid",
+     "x": 1.8,
+     "y": -69.4,
+     "rot": 0,
+     "size": [
+      114,
+      57
+     ],
+     "pivot": [
+      0.5,
+      0.8
+     ],
+     "z": 3,
+     "tex": "semboller/parca/H3_lid"
+    },
+    {
+     "name": "fly1",
+     "x": -20.8,
+     "y": -1.3,
+     "rot": 0,
+     "size": [
+      41,
+      39
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 4,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H3_fly1"
+    },
+    {
+     "name": "fly2",
+     "x": 20.8,
+     "y": -11.7,
+     "rot": 0,
+     "size": [
+      37,
+      38
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 4,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H3_fly2"
+    }
+   ]
+  },
+  "H4": {
+   "label": "COPPER PIPE",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H4.webp",
+   "measured_fill": 0.891,
+   "bbox": [
+    14,
+    17,
+    242,
+    238
+   ],
+   "parts": [
+    {
+     "name": "pipe",
+     "x": 0.0,
+     "y": 93.7,
+     "rot": 0,
+     "size": [
+      230,
+      223
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 2,
+     "tex": "semboller/parca/H4_pipe"
+    },
+    {
+     "name": "puff",
+     "x": 71.3,
+     "y": 51.5,
+     "rot": 0,
+     "size": [
+      87,
+      85
+     ],
+     "pivot": [
+      0.2,
+      0.8
+     ],
+     "z": 3,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H4_puff"
+    }
+   ]
+  },
+  "H5": {
+   "label": "CORN",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/H5.webp",
+   "measured_fill": 0.895,
+   "bbox": [
+    20,
+    14,
+    236,
+    243
+   ],
+   "parts": [
+    {
+     "name": "corn",
+     "x": 0.0,
+     "y": 101.2,
+     "rot": 0,
+     "size": [
+      218,
+      230
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 2,
+     "tex": "semboller/parca/H5_corn"
+    },
+    {
+     "name": "pop1",
+     "x": -38.3,
+     "y": -95.7,
+     "rot": 0,
+     "size": [
+      60,
+      51
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 3,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H5_pop1"
+    },
+    {
+     "name": "pop2",
+     "x": 38.3,
+     "y": -89.4,
+     "rot": 0,
+     "size": [
+      58,
+      50
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 3,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/H5_pop2"
+    }
+   ]
+  },
+  "W": {
+   "label": "WILD",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/W.webp",
+   "measured_fill": 0.934,
+   "bbox": [
+    9,
+    9,
+    248,
+    247
+   ],
+   "parts": [
+    {
+     "name": "rays",
+     "x": 0.0,
+     "y": 53.4,
+     "rot": 0,
+     "size": [
+      269,
+      189
+     ],
+     "pivot": [
+      0.5,
+      0.85
+     ],
+     "z": 0,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/W_rays"
+    },
+    {
+     "name": "badge",
+     "x": 0.0,
+     "y": 0.0,
+     "rot": 0,
+     "size": [
+      241,
+      239
+     ],
+     "pivot": [
+      0.5,
+      0.5
+     ],
+     "z": 2,
+     "tex": "semboller/parca/W_badge"
+    }
+   ]
+  },
+  "S": {
+   "label": "BONUS",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/S.webp",
+   "measured_fill": 0.934,
+   "bbox": [
+    10,
+    9,
+    245,
+    248
+   ],
+   "parts": [
+    {
+     "name": "rays",
+     "x": 0.0,
+     "y": 39.2,
+     "rot": 0,
+     "size": [
+      238,
+      168
+     ],
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "z": 0,
+     "tex": "semboller/parca/S_rays"
+    },
+    {
+     "name": "whistle",
+     "x": 0.0,
+     "y": 106.7,
+     "rot": 0,
+     "size": [
+      227,
+      231
+     ],
+     "pivot": [
+      0.5,
+      0.94
+     ],
+     "z": 2,
+     "tex": "semboller/parca/S_whistle"
+    },
+    {
+     "name": "puff",
+     "x": 6.5,
+     "y": -83.5,
+     "rot": 0,
+     "size": [
+      86,
+      85
+     ],
+     "pivot": [
+      0.5,
+      0.95
+     ],
+     "z": 3,
+     "aux": true,
+     "hide": true,
+     "tex": "semboller/parca/S_puff"
+    }
+   ]
+  },
+  "L1": {
+   "label": "10",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L1.webp",
+   "measured_fill": 0.836,
+   "bbox": [
+    20,
+    43,
+    234,
+    213
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 72.2,
+     "rot": 0,
+     "size": [
+      215,
+      172
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L1_glyph"
+    }
+   ]
+  },
+  "L2": {
+   "label": "J",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L2.webp",
+   "measured_fill": 0.828,
+   "bbox": [
+    29,
+    21,
+    228,
+    233
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 90.3,
+     "rot": 0,
+     "size": [
+      202,
+      215
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L2_glyph"
+    }
+   ]
+  },
+  "L3": {
+   "label": "Q",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L3.webp",
+   "measured_fill": 0.832,
+   "bbox": [
+    21,
+    25,
+    234,
+    232
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 87.8,
+     "rot": 0,
+     "size": [
+      215,
+      209
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L3_glyph"
+    }
+   ]
+  },
+  "L4": {
+   "label": "K",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L4.webp",
+   "measured_fill": 0.832,
+   "bbox": [
+    21,
+    29,
+    234,
+    226
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 83.6,
+     "rot": 0,
+     "size": [
+      215,
+      199
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L4_glyph"
+    }
+   ]
+  },
+  "L5": {
+   "label": "A",
+   "size": [
+    256,
+    256
+   ],
+   "fill": 1,
+   "file": "semboller/L5.webp",
+   "measured_fill": 0.832,
+   "bbox": [
+    21,
+    29,
+    234,
+    226
+   ],
+   "parts": [
+    {
+     "name": "glyph",
+     "x": 0.0,
+     "y": 83.6,
+     "rot": 0,
+     "size": [
+      215,
+      199
+     ],
+     "pivot": [
+      0.5,
+      0.92
+     ],
+     "z": 1,
+     "tex": "semboller/parca/L5_glyph"
+    }
+   ]
+  }
+ },
+ "maskot": {
+  "size": [
+   1117,
+   1207
+  ],
+  "base": [
+   0,
+   603
+  ],
+  "units": "design unit = torso px",
+  "preview": "art/maskot-birlesik.png",
+  "parts": [
+   {
+    "name": "torso",
+    "x": -90.2,
+    "y": 295.1,
+    "rot": 0,
+    "size": [
+     536,
+     558
+    ],
+    "pivot": [
+     0.541,
+     0.9677
+    ],
+    "z": 3,
+    "tex": "maskot/torso"
+   },
+   {
+    "name": "tail",
+    "parent": "torso",
+    "x": 130.0,
+    "y": -70.0,
+    "rot": -38,
+    "size": [
+     413,
+     466
+    ],
+    "pivot": [
+     0.1961,
+     0.1737
+    ],
+    "z": 1,
+    "tex": "maskot/tail"
+   },
+   {
+    "name": "legL",
+    "parent": "torso",
+    "x": -85.0,
+    "y": -25.0,
+    "rot": 3,
+    "size": [
+     236,
+     342
+    ],
+    "pivot": [
+     0.678,
+     0.0937
+    ],
+    "z": 2,
+    "tex": "maskot/legL"
+   },
+   {
+    "name": "legR",
+    "parent": "torso",
+    "x": 75.0,
+    "y": -40.0,
+    "rot": -3,
+    "size": [
+     216,
+     341
+    ],
+    "pivot": [
+     0.4074,
+     0.0704
+    ],
+    "z": 2,
+    "tex": "maskot/legR"
+   },
+   {
+    "name": "sleeveL",
+    "parent": "torso",
+    "x": -172.0,
+    "y": -335.0,
+    "rot": 28,
+    "size": [
+     138,
+     257
+    ],
+    "pivot": [
+     0.4974,
+     0.098
+    ],
+    "z": 4,
+    "tex": "maskot/sleeveL"
+   },
+   {
+    "name": "clawL",
+    "parent": "sleeveL",
+    "x": -0.0,
+    "y": 203.8,
+    "rot": -24,
+    "size": [
+     228,
+     241
+    ],
+    "pivot": [
+     0.7886,
+     0.9313
+    ],
+    "z": 3.5,
+    "tex": "maskot/clawL"
+   },
+   {
+    "name": "sleeveR",
+    "parent": "torso",
+    "x": 150.0,
+    "y": -330.0,
+    "rot": -14,
+    "size": [
+     139,
+     254
+    ],
+    "pivot": [
+     0.4974,
+     0.085
+    ],
+    "z": 4,
+    "tex": "maskot/sleeveR"
+   },
+   {
+    "name": "clawR",
+    "parent": "sleeveR",
+    "x": 0.0,
+    "y": 210.2,
+    "rot": 12,
+    "size": [
+     186,
+     297
+    ],
+    "pivot": [
+     0.2481,
+     0.9492
+    ],
+    "z": 3.5,
+    "tex": "maskot/clawR"
+   },
+   {
+    "name": "head",
+    "parent": "torso",
+    "x": 2.0,
+    "y": -440.0,
+    "rot": 0,
+    "size": [
+     510,
+     338
+    ],
+    "pivot": [
+     0.8464,
+     0.7583
+    ],
+    "z": 8,
+    "tex": "maskot/head"
+   },
+   {
+    "name": "jaw",
+    "parent": "head",
+    "x": -70.4,
+    "y": -22.4,
+    "rot": 0,
+    "size": [
+     332,
+     206
+    ],
+    "pivot": [
+     0.8795,
+     0.1085
+    ],
+    "z": 7.5,
+    "tex": "maskot/jaw"
+   },
+   {
+    "name": "jaw_laugh",
+    "parent": "head",
+    "x": -70.4,
+    "y": -22.4,
+    "rot": 0,
+    "size": [
+     337,
+     314
+    ],
+    "pivot": [
+     0.8836,
+     0.0662
+    ],
+    "z": 7.5,
+    "tex": "maskot/jaw_laugh",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "lidA",
+    "parent": "head",
+    "x": -213.6,
+    "y": -195.2,
+    "rot": 0,
+    "size": [
+     64,
+     50
+    ],
+    "pivot": [
+     0.4972,
+     0.0719
+    ],
+    "z": 9,
+    "tex": "maskot/lidA",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "lidB",
+    "parent": "head",
+    "x": -92.0,
+    "y": -158.4,
+    "rot": 0,
+    "size": [
+     85,
+     61
+    ],
+    "pivot": [
+     0.4973,
+     0.0752
+    ],
+    "z": 9,
+    "tex": "maskot/lidB",
+    "aux": true,
+    "hide": true
+   },
+   {
+    "name": "hat",
+    "parent": "head",
+    "x": -124.0,
+    "y": -217.6,
+    "rot": -6,
+    "size": [
+     469,
+     276
+    ],
+    "pivot": [
+     0.5348,
+     0.7218
+    ],
+    "z": 9,
+    "tex": "maskot/hat"
+   },
+   {
+    "name": "clawTip",
+    "parent": "clawL",
+    "slot": true,
+    "x": -136.8,
+    "y": -181.4,
+    "z": 3.6
+   },
+   {
+    "name": "jarSlot",
+    "parent": "clawR",
+    "slot": true,
+    "x": 54.7,
+    "y": -217.4,
+    "z": 3.6
+   },
+   {
+    "name": "mouth",
+    "parent": "head",
+    "slot": true,
+    "x": -360.0,
+    "y": -16.0,
+    "z": 8.1
+   },
+   {
+    "name": "hatTop",
+    "parent": "hat",
+    "slot": true,
+    "x": 0.0,
+    "y": -153.5,
+    "z": 9.1
+   }
+  ],
+  "notes": [
+   "no mesh bending: sleeves sit over the torso shoulder puffs, forearms come out from under the sleeve cuffs, legs and tail hang behind the overalls, the jaw hinges under the head",
+   "z order: tail 1 < legs 2 < torso 3 < forearms 3.5 < sleeves 4 < jaw 7.5 < head 8 < lids/hat 9",
+   "jaw <-> jaw_laugh is the only mouth swap; lidA/lidB only for blinks"
+  ]
+ },
+ "still": {
+  "frame": {
+   "file": "tahta/cerceve.webp",
+   "size": [
+    1024,
+    989
+   ],
+   "hole": [
+    197,
+    197,
+    629,
+    737
+   ],
+   "note": "window hole measured on the alpha (7x8 window)"
+  },
+  "floor": "tahta/zemin.jpg",
+  "lid": {
+   "file": "tahta/kapak.webp",
+   "size": [
+    936,
+    345
+   ],
+   "hinge": "lower edge"
+  },
+  "gauge": {
+   "bezel": [
+    455,
+    540
+   ],
+   "dial": [
+    419,
+    425
+   ],
+   "needle": [
+    84,
+    358
+   ],
+   "needle_pivot": [
+    0.5,
+    0.93
+   ],
+   "bezel_hole_row": [
+    1,
+    70,
+    382,
+    452
+   ]
+  },
+  "parts": [
+   "tahta/wheel.webp",
+   "tahta/plate.webp",
+   "tahta/bellows.webp",
+   "olcer/thermo.webp",
+   "olcer/bulb.webp"
+  ]
+ },
+ "sahne": {
+  "far": "sahne/arka.jpg",
+  "size": [
+   1536,
+   864
+  ],
+  "brightness_V": 180.2,
+  "grades": [
+   "boil",
+   "bayou",
+   "hundred",
+   "mystery"
+  ]
+ },
+ "logo": "logo.webp",
+ "signs": {
+  "full_boil": "bonus/ad_full_boil.webp",
+  "bayou_proof": "bonus/ad_bayou_proof.webp",
+  "hundred_proof": "bonus/ad_hundred_proof.webp",
+  "free_spins": "bonus/ad_free_spins.webp"
+ },
+ "glyphs": {
+  "0": [
+   113,
+   136
+  ],
+  "1": [
+   80,
+   134
+  ],
+  "2": [
+   96,
+   136
+  ],
+  "3": [
+   99,
+   137
+  ],
+  "4": [
+   111,
+   135
+  ],
+  "5": [
+   93,
+   135
+  ],
+  "6": [
+   103,
+   137
+  ],
+  "7": [
+   97,
+   134
+  ],
+  "8": [
+   105,
+   136
+  ],
+  "9": [
+   102,
+   137
+  ],
+  "x": [
+   89,
+   90
+  ],
+  "dot": [
+   57,
+   59
+  ]
+ },
+ "emblems": {
+  "gauge": "bonus/em_gauge.webp",
+  "needle": "bonus/em_needle.webp",
+  "jug": "bonus/em_jug.webp",
+  "whistle": "bonus/em_whistle.webp",
+  "jar": "bonus/em_jar.webp",
+  "wild": "bonus/em_wild.webp",
+  "rays": "bonus/em_rays.webp",
+  "thermo": "bonus/em_thermo.webp",
+  "hundred": "bonus/em_hundred.webp"
+ },
+ "store": {
+  "3x4": {
+   "size": [
+    1224,
+    1632
+   ],
+   "fg_box_pct": [
+    0.2,
+    3.7,
+    99.8,
+    99.9
+   ],
+   "bg_mean_V": 65.4,
+   "fg_transparent_pct": 21.8
+  },
+  "16x9": {
+   "size": [
+    1920,
+    1080
+   ],
+   "fg_box_pct": [
+    31.0,
+    0.3,
+    99.9,
+    99.9
+   ],
+   "bg_mean_V": 70.6,
+   "fg_transparent_pct": 50.3
+  }
+ },
+ "files": [
+  "game/assets/art/bonus/ad_bayou_proof.webp",
+  "game/assets/art/bonus/ad_free_spins.webp",
+  "game/assets/art/bonus/ad_full_boil.webp",
+  "game/assets/art/bonus/ad_hundred_proof.webp",
+  "game/assets/art/bonus/em_gauge.webp",
+  "game/assets/art/bonus/em_hundred.webp",
+  "game/assets/art/bonus/em_jar.webp",
+  "game/assets/art/bonus/em_jug.webp",
+  "game/assets/art/bonus/em_needle.webp",
+  "game/assets/art/bonus/em_rays.webp",
+  "game/assets/art/bonus/em_thermo.webp",
+  "game/assets/art/bonus/em_whistle.webp",
+  "game/assets/art/bonus/em_wild.webp",
+  "game/assets/art/bonus/plaka_bayou.jpg",
+  "game/assets/art/bonus/plaka_boil.jpg",
+  "game/assets/art/bonus/plaka_hundred.jpg",
+  "game/assets/art/efekt/cork.webp",
+  "game/assets/art/efekt/dot.webp",
+  "game/assets/art/efekt/fly1.webp",
+  "game/assets/art/efekt/fly2.webp",
+  "game/assets/art/efekt/glow.webp",
+  "game/assets/art/efekt/glow_green.webp",
+  "game/assets/art/efekt/moon_glow.webp",
+  "game/assets/art/efekt/pop1.webp",
+  "game/assets/art/efekt/pop2.webp",
+  "game/assets/art/efekt/puff.webp",
+  "game/assets/art/efekt/sparkle.webp",
+  "game/assets/art/glif/0.webp",
+  "game/assets/art/glif/1.webp",
+  "game/assets/art/glif/2.webp",
+  "game/assets/art/glif/3.webp",
+  "game/assets/art/glif/4.webp",
+  "game/assets/art/glif/5.webp",
+  "game/assets/art/glif/6.webp",
+  "game/assets/art/glif/7.webp",
+  "game/assets/art/glif/8.webp",
+  "game/assets/art/glif/9.webp",
+  "game/assets/art/glif/dot.webp",
+  "game/assets/art/glif/x.webp",
+  "game/assets/art/logo.webp",
+  "game/assets/art/maskot/clawL.webp",
+  "game/assets/art/maskot/clawR.webp",
+  "game/assets/art/maskot/hat.webp",
+  "game/assets/art/maskot/head.webp",
+  "game/assets/art/maskot/jaw.webp",
+  "game/assets/art/maskot/jaw_laugh.webp",
+  "game/assets/art/maskot/legL.webp",
+  "game/assets/art/maskot/legR.webp",
+  "game/assets/art/maskot/lidA.webp",
+  "game/assets/art/maskot/lidB.webp",
+  "game/assets/art/maskot/sleeveL.webp",
+  "game/assets/art/maskot/sleeveR.webp",
+  "game/assets/art/maskot/tail.webp",
+  "game/assets/art/maskot/torso.webp",
+  "game/assets/art/olcer/bezel.webp",
+  "game/assets/art/olcer/bulb.webp",
+  "game/assets/art/olcer/dial.webp",
+  "game/assets/art/olcer/face.webp",
+  "game/assets/art/olcer/needle.webp",
+  "game/assets/art/olcer/thermo.webp",
+  "game/assets/art/sahne/arka.jpg",
+  "game/assets/art/sahne/arka_bayou.jpg",
+  "game/assets/art/sahne/arka_boil.jpg",
+  "game/assets/art/sahne/arka_hundred.jpg",
+  "game/assets/art/sahne/arka_mystery.jpg",
+  "game/assets/art/sahne/arka_yumusak.jpg",
+  "game/assets/art/sahne/boat.webp",
+  "game/assets/art/sahne/bud.webp",
+  "game/assets/art/sahne/cloudA.webp",
+  "game/assets/art/sahne/cloudB.webp",
+  "game/assets/art/sahne/cloudC.webp",
+  "game/assets/art/sahne/cypressA.webp",
+  "game/assets/art/sahne/cypressB.webp",
+  "game/assets/art/sahne/firefly.webp",
+  "game/assets/art/sahne/frog.webp",
+  "game/assets/art/sahne/lilies.webp",
+  "game/assets/art/sahne/mossA.webp",
+  "game/assets/art/sahne/mossB.webp",
+  "game/assets/art/semboller/H1.webp",
+  "game/assets/art/semboller/H2.webp",
+  "game/assets/art/semboller/H3.webp",
+  "game/assets/art/semboller/H4.webp",
+  "game/assets/art/semboller/H5.webp",
+  "game/assets/art/semboller/L1.webp",
+  "game/assets/art/semboller/L2.webp",
+  "game/assets/art/semboller/L3.webp",
+  "game/assets/art/semboller/L4.webp",
+  "game/assets/art/semboller/L5.webp",
+  "game/assets/art/semboller/S.webp",
+  "game/assets/art/semboller/W.webp",
+  "game/assets/art/semboller/parca/H1_cork.webp",
+  "game/assets/art/semboller/parca/H1_jug.webp",
+  "game/assets/art/semboller/parca/H1_puff.webp",
+  "game/assets/art/semboller/parca/H2_badge.webp",
+  "game/assets/art/semboller/parca/H2_cap.webp",
+  "game/assets/art/semboller/parca/H3_fly1.webp",
+  "game/assets/art/semboller/parca/H3_fly2.webp",
+  "game/assets/art/semboller/parca/H3_jar.webp",
+  "game/assets/art/semboller/parca/H3_lid.webp",
+  "game/assets/art/semboller/parca/H4_pipe.webp",
+  "game/assets/art/semboller/parca/H4_puff.webp",
+  "game/assets/art/semboller/parca/H5_corn.webp",
+  "game/assets/art/semboller/parca/H5_pop1.webp",
+  "game/assets/art/semboller/parca/H5_pop2.webp",
+  "game/assets/art/semboller/parca/L1_glyph.webp",
+  "game/assets/art/semboller/parca/L2_glyph.webp",
+  "game/assets/art/semboller/parca/L3_glyph.webp",
+  "game/assets/art/semboller/parca/L4_glyph.webp",
+  "game/assets/art/semboller/parca/L5_glyph.webp",
+  "game/assets/art/semboller/parca/S_puff.webp",
+  "game/assets/art/semboller/parca/S_rays.webp",
+  "game/assets/art/semboller/parca/S_whistle.webp",
+  "game/assets/art/semboller/parca/W_badge.webp",
+  "game/assets/art/semboller/parca/W_rays.webp",
+  "game/assets/art/tahta/bellows.webp",
+  "game/assets/art/tahta/cerceve.webp",
+  "game/assets/art/tahta/kapak.webp",
+  "game/assets/art/tahta/plate.webp",
+  "game/assets/art/tahta/wheel.webp",
+  "game/assets/art/tahta/zemin.jpg",
+  "store/bg-16x9.png",
+  "store/bg-3x4.png",
+  "store/fg-16x9.png",
+  "store/fg-3x4.png"
+ ]
+}
