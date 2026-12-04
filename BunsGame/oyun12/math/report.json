@@ -1,0 +1,1388 @@
+{
+  "game": "bunsgame_game12_chameleon_showcase",
+  "studio": "BunsGame",
+  "targetRtp": 0.9669,
+  "wincap": 5000,
+  "scale": 1,
+  "engineSha256": "54ac67e9b5f230def52af600628aa2b78240a2ebea8e48135a06a4f4196ac4bf",
+  "tuning": {
+    "wincap": 500000,
+    "weight": {
+      "T": 150,
+      "J": 140,
+      "Q": 130,
+      "K": 120,
+      "A": 110,
+      "P": 62,
+      "S": 54,
+      "H": 46,
+      "C": 38
+    },
+    "pay": {
+      "T": [
+        45,
+        110,
+        265,
+        660,
+        1650
+      ],
+      "J": [
+        45,
+        110,
+        265,
+        660,
+        1650
+      ],
+      "Q": [
+        45,
+        130,
+        310,
+        770,
+        1980
+      ],
+      "K": [
+        65,
+        155,
+        350,
+        880,
+        2200
+      ],
+      "A": [
+        65,
+        155,
+        350,
+        880,
+        2200
+      ],
+      "P": [
+        110,
+        265,
+        660,
+        1760,
+        4400
+      ],
+      "S": [
+        130,
+        330,
+        880,
+        2200,
+        5500
+      ],
+      "H": [
+        175,
+        440,
+        1100,
+        2640,
+        6600
+      ],
+      "C": [
+        220,
+        550,
+        1320,
+        3300,
+        8800
+      ]
+    },
+    "wildMult": 2,
+    "tongue": {
+      "base": [
+        8700,
+        950,
+        300,
+        50
+      ],
+      "smash": [
+        10000,
+        0,
+        0,
+        0
+      ],
+      "lights": [
+        8100,
+        1580,
+        290,
+        30
+      ],
+      "crown": [
+        6000,
+        2800,
+        1000,
+        200
+      ],
+      "blue": [
+        8000,
+        1700,
+        270,
+        30
+      ]
+    },
+    "dia": {
+      "base": 0.06,
+      "ante": 0.06
+    },
+    "smashNeed": 6,
+    "smashRespins": 3,
+    "buyDiamonds": 10,
+    "values": [
+      50,
+      100,
+      200,
+      300,
+      500,
+      1000,
+      2500,
+      5000,
+      10000,
+      25000,
+      50000
+    ],
+    "valueW": {
+      "base": [
+        5000,
+        3000,
+        1200,
+        400,
+        200,
+        80,
+        20,
+        6,
+        2,
+        0.5,
+        0.15
+      ],
+      "buy": [
+        0,
+        5600,
+        2500,
+        900,
+        450,
+        200,
+        60,
+        20,
+        8,
+        2,
+        0.6
+      ]
+    },
+    "respinP": {
+      "base": 0.02,
+      "buy": 0.022
+    },
+    "alarm": [
+      1,
+      2,
+      3,
+      5,
+      10,
+      15,
+      25,
+      50
+    ],
+    "buyAlarm": 1,
+    "jewel": 100000,
+    "bell": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10,
+      12,
+      15,
+      20,
+      25,
+      30,
+      40,
+      50,
+      75,
+      100,
+      150,
+      200,
+      250
+    ],
+    "bellStart": {
+      "crown": 0,
+      "blue": 1
+    },
+    "blueWilds": 3,
+    "bluePrize": 10000,
+    "scat": {
+      "base": [
+        640000,
+        300000,
+        52000,
+        5500,
+        330,
+        10,
+        0.3,
+        0
+      ],
+      "ante": [
+        560000,
+        345000,
+        55500,
+        38500,
+        1000,
+        31,
+        1,
+        0
+      ],
+      "fs": [
+        8200,
+        1600,
+        190,
+        10,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "need": [
+      3,
+      4,
+      5
+    ],
+    "spins": {
+      "lights": 10,
+      "crown": 12,
+      "blue": 10
+    },
+    "retrig": 2,
+    "add": 3,
+    "maxSpins": 25,
+    "mystery": {
+      "p": [
+        0.57,
+        0.35,
+        0.08
+      ]
+    },
+    "cost": {
+      "base": 1,
+      "ante": 2,
+      "onesmash": 70,
+      "lights": 29,
+      "crown": 93,
+      "mystery": 109
+    },
+    "floor": 10900
+  },
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.69,
+      "hitRate": 0.5164,
+      "hitOneIn": 1.94,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinOneIn": 4790530,
+      "maxWinRounds": 3011,
+      "tilt": 0.0053,
+      "naturalRtp": 96.068,
+      "naturalRtpStdErr": 0.398,
+      "weightModel": {
+        "lambda": 0.005320119299860511,
+        "scale": 192062825053310.34
+      },
+      "books": 381734,
+      "bookBytes": 43922267,
+      "bytesPerBook": 115.1,
+      "seconds": 509.4,
+      "strata": [
+        {
+          "key": "none",
+          "naturalShare": 0.9941470594041952,
+          "sims": 300000,
+          "search": 9000000,
+          "keepX": 50,
+          "kept": 3145,
+          "naturalMeanX": 0.7722,
+          "pct": 99.4147059,
+          "oneIn": 1.01,
+          "meanWinX": 0.777
+        },
+        {
+          "key": "lights",
+          "naturalShare": 0.0055119040591966465,
+          "sims": 30000,
+          "search": 2000000,
+          "keepX": 300,
+          "kept": 8145,
+          "naturalMeanX": 28.2691,
+          "pct": 0.5511904,
+          "oneIn": 181.43,
+          "meanWinX": 28.436
+        },
+        {
+          "key": "crown",
+          "naturalShare": 0.0003307142435517988,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "kept": 2179,
+          "naturalMeanX": 90.1677,
+          "pct": 0.0330714,
+          "oneIn": 3023.76,
+          "meanWinX": 90.57
+        },
+        {
+          "key": "blue",
+          "naturalShare": 0.00001032229305631372,
+          "sims": 15000,
+          "search": 200000,
+          "keepX": 2500,
+          "kept": 9193,
+          "naturalMeanX": 714.2987,
+          "pct": 0.0010322,
+          "oneIn": 96877.69,
+          "meanWinX": 717.538
+        }
+      ],
+      "bonuses": {
+        "lights": {
+          "oneIn": 181.43,
+          "rounds": 38022,
+          "meanX": 27.86,
+          "stdDevX": 53.2,
+          "minX": 0,
+          "q10X": 5.05,
+          "q25X": 8.15,
+          "medianX": 14.45,
+          "q75X": 29.2,
+          "q90X": 60.9,
+          "q99X": 206.1,
+          "maxX": 5000,
+          "pBelow10x": 0.33771,
+          "pBelow20x": 0.63208,
+          "pBelow100x": 0.95811,
+          "pAtLeast500x": 0.001267,
+          "pAtLeast1000x": 0.000271,
+          "pAtLeast5000x": 0.000004,
+          "pMaxWin": 0.000009,
+          "maxWinOneIn": 114179.7
+        },
+        "crown": {
+          "oneIn": 3023.76,
+          "rounds": 17135,
+          "meanX": 90.06,
+          "stdDevX": 120.8,
+          "minX": 1.3,
+          "q10X": 19.85,
+          "q25X": 33.25,
+          "medianX": 58.6,
+          "q75X": 106.1,
+          "q90X": 181.1,
+          "q99X": 516.8,
+          "maxX": 5000,
+          "pBelow10x": 0.02112,
+          "pBelow20x": 0.10149,
+          "pBelow100x": 0.7283,
+          "pAtLeast500x": 0.010864,
+          "pAtLeast1000x": 0.002213,
+          "pAtLeast5000x": 0.000005,
+          "pMaxWin": 0.000014,
+          "maxWinOneIn": 69777.4
+        },
+        "blue": {
+          "oneIn": 96877.69,
+          "rounds": 23530,
+          "meanX": 717.09,
+          "stdDevX": 856.8,
+          "minX": 109.3,
+          "q10X": 181.3,
+          "q25X": 258.6,
+          "medianX": 422.4,
+          "q75X": 779.5,
+          "q90X": 1517.65,
+          "q99X": 4999.55,
+          "maxX": 5000,
+          "pBelow10x": 0,
+          "pBelow20x": 0,
+          "pBelow100x": 0,
+          "pAtLeast500x": 0.418019,
+          "pAtLeast1000x": 0.181746,
+          "pAtLeast5000x": 0.009776,
+          "pMaxWin": 0.015087,
+          "maxWinOneIn": 66.3
+        }
+      },
+      "winAtLeastOneIn": {
+        "10x": 66.7,
+        "20x": 197.4,
+        "50x": 764.9,
+        "100x": 2433.7,
+        "150x": 5358.5,
+        "250x": 13383,
+        "500x": 56572.6,
+        "1000x": 230729.3,
+        "2500x": 1300777.2
+      },
+      "multiplierShare": {
+        "ofAllWins": 0.2085,
+        "ofWinsOf100xOrMore": 0.7042,
+        "winsOf100xOrMoreOneIn": 2433.7
+      },
+      "roundsShowingX100OrMoreOneIn": 105463.7,
+      "blueFloorShare": 0,
+      "smashRound": {
+        "oneIn": 62.43,
+        "rounds": 8456,
+        "meanX": 14.23,
+        "stdDevX": 16,
+        "minX": 3,
+        "q10X": 5.5,
+        "q25X": 7.5,
+        "medianX": 11,
+        "q75X": 16,
+        "q90X": 23.5,
+        "q99X": 65,
+        "maxX": 1043,
+        "pBelow10x": 0.42406,
+        "pBelow20x": 0.84867,
+        "pBelow100x": 0.99528,
+        "pAtLeast500x": 0.000172,
+        "pAtLeast1000x": 0.000014,
+        "pAtLeast5000x": 0,
+        "pMaxWin": 0,
+        "maxWinOneIn": null,
+        "rtpSharePct": 23.57,
+        "alarmLevelPct": [
+          96.2899,
+          3.3836,
+          0.2889,
+          0.0339,
+          0.0036,
+          0,
+          0,
+          0
+        ],
+        "fullCaseOneIn": null
+      },
+      "risk": {
+        "stdDevBet": 6.964,
+        "stdDevPerCost": 6.964,
+        "pAtLeast5000x": 2.087e-7,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 2.087e-7,
+        "etlOver40xCost": 0.1648,
+        "cvar1pctBet": 33.3,
+        "cvar1pctPerCost": 33.28
+      },
+      "spinsWithoutBonus": {
+        "payX": 0.7774,
+        "hitRate": 0.5136,
+        "tongueRate": 0.1302,
+        "tongueOneIn": 7.68,
+        "winWithAWildRate": 0.0593,
+        "winOf1xOrMoreOneIn": 5.11
+      },
+      "sessions": [
+        {
+          "bankBets": 100,
+          "sessions": 20000,
+          "spins": 1000,
+          "medianSpinsUntilBust": 701,
+          "curve": {
+            "100": {
+              "bustPct": 0,
+              "q25": 66.2,
+              "median": 83,
+              "q75": 107
+            },
+            "250": {
+              "bustPct": 5.6,
+              "q25": 36.8,
+              "median": 70.2,
+              "q75": 118.6
+            },
+            "500": {
+              "bustPct": 35.98,
+              "q25": 0,
+              "median": 46.1,
+              "q75": 123.2
+            },
+            "1000": {
+              "bustPct": 61.59,
+              "q25": 0,
+              "median": 0,
+              "q75": 105.8
+            }
+          }
+        },
+        {
+          "bankBets": 200,
+          "sessions": 20000,
+          "spins": 1000,
+          "medianSpinsUntilBust": null,
+          "curve": {
+            "100": {
+              "bustPct": 0,
+              "q25": 166.1,
+              "median": 183,
+              "q75": 207.8
+            },
+            "250": {
+              "bustPct": 0,
+              "q25": 138,
+              "median": 170.8,
+              "q75": 217
+            },
+            "500": {
+              "bustPct": 0.76,
+              "q25": 102.1,
+              "median": 156.2,
+              "q75": 229.6
+            },
+            "1000": {
+              "bustPct": 20.31,
+              "q25": 30.7,
+              "median": 126.2,
+              "q75": 239.6
+            }
+          }
+        }
+      ]
+    },
+    "ante": {
+      "cost": 2,
+      "label": "Inside Job",
+      "rtp": 96.69,
+      "hitRate": 0.5302,
+      "hitOneIn": 1.89,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinOneIn": 1242140,
+      "maxWinRounds": 3186,
+      "tilt": -0.0103,
+      "naturalRtp": 97.702,
+      "naturalRtpStdErr": 0.417,
+      "weightModel": {
+        "lambda": -0.01031255340516984,
+        "scale": 64038191358130.45
+      },
+      "books": 381616,
+      "bookBytes": 43871879,
+      "bytesPerBook": 115,
+      "seconds": 523.3,
+      "strata": [
+        {
+          "key": "none",
+          "naturalShare": 0.9604692649835206,
+          "sims": 300000,
+          "search": 9000000,
+          "keepX": 50,
+          "kept": 3129,
+          "naturalMeanX": 0.7744,
+          "pct": 96.0469265,
+          "oneIn": 1.04,
+          "meanWinX": 0.767
+        },
+        {
+          "key": "lights",
+          "naturalShare": 0.03849876803942274,
+          "sims": 30000,
+          "search": 2000000,
+          "keepX": 300,
+          "kept": 8069,
+          "naturalMeanX": 28.4541,
+          "pct": 3.8498768,
+          "oneIn": 25.97,
+          "meanWinX": 28.143
+        },
+        {
+          "key": "crown",
+          "naturalShare": 0.0009999680010239673,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "kept": 2128,
+          "naturalMeanX": 91.9886,
+          "pct": 0.0999968,
+          "oneIn": 1000.03,
+          "meanWinX": 91.202
+        },
+        {
+          "key": "blue",
+          "naturalShare": 0.000031998976032766945,
+          "sims": 15000,
+          "search": 200000,
+          "keepX": 2500,
+          "kept": 9259,
+          "naturalMeanX": 712.9022,
+          "pct": 0.0031999,
+          "oneIn": 31251,
+          "meanWinX": 706.575
+        }
+      ],
+      "bonuses": {
+        "lights": {
+          "oneIn": 25.97,
+          "rounds": 37957,
+          "meanX": 27.56,
+          "stdDevX": 52.3,
+          "minX": 0,
+          "q10X": 4.9,
+          "q25X": 7.95,
+          "medianX": 14.3,
+          "q75X": 28.9,
+          "q90X": 60.1,
+          "q99X": 201.15,
+          "maxX": 5000,
+          "pBelow10x": 0.34174,
+          "pBelow20x": 0.63479,
+          "pBelow100x": 0.95844,
+          "pAtLeast500x": 0.001225,
+          "pAtLeast1000x": 0.000246,
+          "pAtLeast5000x": 0.000004,
+          "pMaxWin": 0.000008,
+          "maxWinOneIn": 132366.5
+        },
+        "crown": {
+          "oneIn": 1000.03,
+          "rounds": 17100,
+          "meanX": 90.68,
+          "stdDevX": 122,
+          "minX": 1.55,
+          "q10X": 19.95,
+          "q25X": 33.5,
+          "medianX": 58.95,
+          "q75X": 106.1,
+          "q90X": 181.95,
+          "q99X": 551,
+          "maxX": 5000,
+          "pBelow10x": 0.02032,
+          "pBelow20x": 0.10062,
+          "pBelow100x": 0.72699,
+          "pAtLeast500x": 0.012276,
+          "pAtLeast1000x": 0.002058,
+          "pAtLeast5000x": 0.000015,
+          "pMaxWin": 0.000023,
+          "maxWinOneIn": 43584.8
+        },
+        "blue": {
+          "oneIn": 31251,
+          "rounds": 23535,
+          "meanX": 706.11,
+          "stdDevX": 855.6,
+          "minX": 111.9,
+          "q10X": 178.65,
+          "q25X": 253.05,
+          "medianX": 407.1,
+          "q75X": 762.9,
+          "q90X": 1499.35,
+          "q99X": 4999.55,
+          "maxX": 5000,
+          "pBelow10x": 0,
+          "pBelow20x": 0,
+          "pBelow100x": 0,
+          "pAtLeast500x": 0.407337,
+          "pAtLeast1000x": 0.175008,
+          "pAtLeast5000x": 0.009897,
+          "pMaxWin": 0.015353,
+          "maxWinOneIn": 65.1
+        }
+      },
+      "winAtLeastOneIn": {
+        "10x": 26.8,
+        "20x": 55.6,
+        "50x": 164.3,
+        "100x": 502.8,
+        "150x": 1098.9,
+        "250x": 3042.9,
+        "500x": 13203.6,
+        "1000x": 57343.9,
+        "2500x": 337206.8
+      },
+      "multiplierShare": {
+        "ofAllWins": 0.4056,
+        "ofWinsOf100xOrMore": 0.7864,
+        "winsOf100xOrMoreOneIn": 502.8
+      },
+      "roundsShowingX100OrMoreOneIn": 35151.2,
+      "blueFloorShare": 0,
+      "smashRound": {
+        "oneIn": 64.42,
+        "rounds": 8550,
+        "meanX": 14.23,
+        "stdDevX": 15.8,
+        "minX": 3,
+        "q10X": 6,
+        "q25X": 7.5,
+        "medianX": 11,
+        "q75X": 16,
+        "q90X": 23.5,
+        "q99X": 64,
+        "maxX": 1345,
+        "pBelow10x": 0.42351,
+        "pBelow20x": 0.84726,
+        "pBelow100x": 0.99603,
+        "pAtLeast500x": 0.000201,
+        "pAtLeast1000x": 0.000021,
+        "pAtLeast5000x": 0,
+        "pMaxWin": 0,
+        "maxWinOneIn": null,
+        "rtpSharePct": 11.42,
+        "alarmLevelPct": [
+          95.9463,
+          3.743,
+          0.2764,
+          0.0297,
+          0.0046,
+          0,
+          0,
+          0
+        ],
+        "fullCaseOneIn": null
+      },
+      "risk": {
+        "stdDevBet": 14.255,
+        "stdDevPerCost": 7.127,
+        "pAtLeast5000x": 8.051e-7,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 8.051e-7,
+        "etlOver40xCost": 0.2393,
+        "cvar1pctBet": 83.4,
+        "cvar1pctPerCost": 41.71
+      },
+      "spinsWithoutBonus": {
+        "payX": 0.7668,
+        "hitRate": 0.5109,
+        "tongueRate": 0.1301,
+        "tongueOneIn": 7.69,
+        "winWithAWildRate": 0.0581,
+        "winOf1xOrMoreOneIn": 5.18
+      },
+      "sessions": [
+        {
+          "bankBets": 200,
+          "sessions": 20000,
+          "spins": 1000,
+          "medianSpinsUntilBust": 587,
+          "curve": {
+            "100": {
+              "bustPct": 0,
+              "q25": 117.5,
+              "median": 163.6,
+              "q75": 231.4
+            },
+            "250": {
+              "bustPct": 16.49,
+              "q25": 47,
+              "median": 138.5,
+              "q75": 255.7
+            },
+            "500": {
+              "bustPct": 44.73,
+              "q25": 0,
+              "median": 61.2,
+              "q75": 267.2
+            },
+            "1000": {
+              "bustPct": 65.13,
+              "q25": 0,
+              "median": 0,
+              "q75": 210.3
+            }
+          }
+        },
+        {
+          "bankBets": 400,
+          "sessions": 20000,
+          "spins": 1000,
+          "medianSpinsUntilBust": null,
+          "curve": {
+            "100": {
+              "bustPct": 0,
+              "q25": 318.5,
+              "median": 363,
+              "q75": 428
+            },
+            "250": {
+              "bustPct": 0,
+              "q25": 255.5,
+              "median": 340.1,
+              "q75": 459.7
+            },
+            "500": {
+              "bustPct": 5.08,
+              "q25": 176.8,
+              "median": 313,
+              "q75": 489.5
+            },
+            "1000": {
+              "bustPct": 29.5,
+              "q25": 0,
+              "median": 245.2,
+              "q75": 518.9
+            }
+          }
+        }
+      ]
+    },
+    "onesmash": {
+      "cost": 70,
+      "label": "One Smash",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "minWin": 20,
+      "maxWin": 5000,
+      "maxWinOneIn": 395597,
+      "maxWinRounds": 15,
+      "tilt": 0.003,
+      "naturalRtp": 96.617,
+      "naturalRtpStdErr": 0.23,
+      "weightModel": {
+        "lambda": 0.0030333593467316107,
+        "scale": 59618461650.250046
+      },
+      "books": 125897,
+      "bookBytes": 7733199,
+      "bytesPerBook": 61.4,
+      "seconds": 91.2,
+      "strata": [
+        {
+          "key": "buy",
+          "naturalShare": 1,
+          "sims": 120000,
+          "search": 6000000,
+          "keepX": 1000,
+          "kept": 6000,
+          "naturalMeanX": 67.6317,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 67.683
+        }
+      ],
+      "bonuses": {},
+      "winAtLeastOneIn": {
+        "10x": 1,
+        "20x": 1,
+        "50x": 1.8,
+        "100x": 7.7,
+        "150x": 19.4,
+        "250x": 64.2,
+        "500x": 209.4,
+        "1000x": 993.2,
+        "2500x": 39353.6
+      },
+      "multiplierShare": {
+        "ofAllWins": 0,
+        "ofWinsOf100xOrMore": 0,
+        "winsOf100xOrMoreOneIn": 7.7
+      },
+      "roundsShowingX100OrMoreOneIn": null,
+      "blueFloorShare": 0,
+      "smashRound": {
+        "oneIn": 1,
+        "rounds": 125897,
+        "meanX": 67.51,
+        "stdDevX": 68.1,
+        "minX": 20,
+        "q10X": 32,
+        "q25X": 38,
+        "medianX": 52,
+        "q75X": 72,
+        "q90X": 112,
+        "q99X": 280,
+        "maxX": 13875,
+        "pBelow10x": 0,
+        "pBelow20x": 0,
+        "pBelow100x": 0.87107,
+        "pAtLeast500x": 0.004775,
+        "pAtLeast1000x": 0.001007,
+        "pAtLeast5000x": 0.000003,
+        "pMaxWin": 0,
+        "maxWinOneIn": null,
+        "rtpSharePct": 99.74,
+        "alarmLevelPct": [
+          0,
+          90.9463,
+          8.023,
+          0.9203,
+          0.0917,
+          0.0173,
+          0.0013,
+          0.0001
+        ],
+        "fullCaseOneIn": null
+      },
+      "risk": {
+        "stdDevBet": 67.61,
+        "stdDevPerCost": 0.966,
+        "pAtLeast5000x": 0.000002528,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 0.000002528,
+        "etlOver40xCost": 0.0007,
+        "cvar1pctBet": 535.5,
+        "cvar1pctPerCost": 7.65
+      },
+      "buys": {
+        "pZeroPay": 0,
+        "minX": 20,
+        "p10X": 32,
+        "medianX": 52,
+        "p90X": 112,
+        "p99X": 280.45,
+        "pAtLeastCost": 0.27715,
+        "pBelow20pctPrice": 0,
+        "pAtLeast250x": 0.01557,
+        "pAtLeast1000x": 0.001007,
+        "pMaxWin": 0.000003
+      }
+    },
+    "lights": {
+      "cost": 29,
+      "label": "Lights Out",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinOneIn": 175405,
+      "maxWinRounds": 25,
+      "tilt": -0.02,
+      "naturalRtp": 97.896,
+      "naturalRtpStdErr": 0.467,
+      "weightModel": {
+        "lambda": -0.019966951012044078,
+        "scale": 43851323190.51896
+      },
+      "books": 75783,
+      "bookBytes": 28628372,
+      "bytesPerBook": 377.8,
+      "seconds": 379,
+      "strata": [
+        {
+          "key": "buy",
+          "naturalShare": 1,
+          "sims": 60000,
+          "search": 4000000,
+          "keepX": 300,
+          "kept": 16014,
+          "naturalMeanX": 28.3899,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 28.04
+        }
+      ],
+      "bonuses": {
+        "lights": {
+          "oneIn": 1,
+          "rounds": 75783,
+          "meanX": 27.53,
+          "stdDevX": 50.8,
+          "minX": 0,
+          "q10X": 4.9,
+          "q25X": 7.95,
+          "medianX": 14.4,
+          "q75X": 29.2,
+          "q90X": 60.2,
+          "q99X": 199.2,
+          "maxX": 5000,
+          "pBelow10x": 0.34106,
+          "pBelow20x": 0.63194,
+          "pBelow100x": 0.95896,
+          "pAtLeast500x": 0.001194,
+          "pAtLeast1000x": 0.000232,
+          "pAtLeast5000x": 0.000003,
+          "pMaxWin": 0.000006,
+          "maxWinOneIn": 175405.3
+        }
+      },
+      "winAtLeastOneIn": {
+        "10x": 1.5,
+        "20x": 2.6,
+        "50x": 7.5,
+        "100x": 24.1,
+        "150x": 52.7,
+        "250x": 176.7,
+        "500x": 834.3,
+        "1000x": 4296.5,
+        "2500x": 37560.2
+      },
+      "multiplierShare": {
+        "ofAllWins": 0.5632,
+        "ofWinsOf100xOrMore": 0.7821,
+        "winsOf100xOrMoreOneIn": 24.1
+      },
+      "roundsShowingX100OrMoreOneIn": null,
+      "blueFloorShare": 0,
+      "smashRound": null,
+      "risk": {
+        "stdDevBet": 50.803,
+        "stdDevPerCost": 1.752,
+        "pAtLeast5000x": 0.000005701,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 0.000005701,
+        "etlOver40xCost": 0.0109,
+        "cvar1pctBet": 347.4,
+        "cvar1pctPerCost": 11.98
+      }
+    },
+    "crown": {
+      "cost": 93,
+      "label": "Crown Room",
+      "rtp": 96.69,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "minWin": 0.45,
+      "maxWin": 5000,
+      "maxWinOneIn": 56847,
+      "maxWinRounds": 47,
+      "tilt": -0.0194,
+      "naturalRtp": 97.528,
+      "naturalRtpStdErr": 0.5,
+      "weightModel": {
+        "lambda": -0.01943826670265783,
+        "scale": 26718190168.894325
+      },
+      "books": 45514,
+      "bookBytes": 18412262,
+      "bytesPerBook": 404.5,
+      "seconds": 273.2,
+      "strata": [
+        {
+          "key": "buy",
+          "naturalShare": 1,
+          "sims": 40000,
+          "search": 2500000,
+          "keepX": 1000,
+          "kept": 5596,
+          "naturalMeanX": 90.7006,
+          "pct": 100,
+          "oneIn": 1,
+          "meanWinX": 89.922
+        }
+      ],
+      "bonuses": {
+        "crown": {
+          "oneIn": 1,
+          "rounds": 45514,
+          "meanX": 89.46,
+          "stdDevX": 119.3,
+          "minX": 0.45,
+          "q10X": 19.75,
+          "q25X": 33.3,
+          "medianX": 58.7,
+          "q75X": 104.2,
+          "q90X": 180.4,
+          "q99X": 511.15,
+          "maxX": 5000,
+          "pBelow10x": 0.02062,
+          "pBelow20x": 0.10278,
+          "pBelow100x": 0.73461,
+          "pAtLeast500x": 0.010738,
+          "pAtLeast1000x": 0.002142,
+          "pAtLeast5000x": 0.000009,
+          "pMaxWin": 0.000018,
+          "maxWinOneIn": 56847.2
+        }
+      },
+      "winAtLeastOneIn": {
+        "10x": 1,
+        "20x": 1.1,
+        "50x": 1.7,
+        "100x": 3.7,
+        "150x": 7.1,
+        "250x": 18.9,
+        "500x": 92.7,
+        "1000x": 466.7,
+        "2500x": 5156.5
+      },
+      "multiplierShare": {
+        "ofAllWins": 0.8959,
+        "ofWinsOf100xOrMore": 0.9399,
+        "winsOf100xOrMoreOneIn": 3.7
+      },
+      "roundsShowingX100OrMoreOneIn": 37.7,
+      "blueFloorShare": 0,
+      "smashRound": null,
+      "risk": {
+        "stdDevBet": 119.324,
+        "stdDevPerCost": 1.283,
+        "pAtLeast5000x": 0.00001759,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 0.00001759,
+        "etlOver40xCost": 0.0022,
+        "cvar1pctBet": 866.8,
+        "cvar1pctPerCost": 9.32
+      }
+    },
+    "mystery": {
+      "cost": 109,
+      "label": "Mystery Case",
+      "rtp": 96.6901,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "minWin": 0,
+      "maxWin": 5000,
+      "maxWinOneIn": 805,
+      "maxWinRounds": 3072,
+      "tilt": 0.0029,
+      "naturalRtp": 96.524,
+      "naturalRtpStdErr": 0.333,
+      "weightModel": {
+        "lambda": 0.0029400715001023413,
+        "scale": 24894031562.825176
+      },
+      "books": 87288,
+      "bookBytes": 37110848,
+      "bytesPerBook": 425.2,
+      "seconds": 167.1,
+      "strata": [
+        {
+          "key": "lights",
+          "naturalShare": 0.57,
+          "sims": 25000,
+          "search": 800000,
+          "keepX": 300,
+          "kept": 3236,
+          "naturalMeanX": 28.8317,
+          "pct": 56.9999983,
+          "oneIn": 1.75,
+          "meanWinX": 28.861
+        },
+        {
+          "key": "crown",
+          "naturalShare": 0.35,
+          "sims": 25000,
+          "search": 500000,
+          "keepX": 1000,
+          "kept": 1090,
+          "naturalMeanX": 90.0573,
+          "pct": 34.9999993,
+          "oneIn": 2.86,
+          "meanWinX": 90.169
+        },
+        {
+          "key": "blue",
+          "naturalShare": 0.08,
+          "sims": 25000,
+          "search": 200000,
+          "keepX": 2500,
+          "kept": 9260,
+          "naturalMeanX": 715.7194,
+          "pct": 8.0000025,
+          "oneIn": 12.5,
+          "meanWinX": 717.28
+        }
+      ],
+      "bonuses": {
+        "lights": {
+          "oneIn": 1.75,
+          "rounds": 28139,
+          "meanX": 28.32,
+          "stdDevX": 54.6,
+          "minX": 0,
+          "q10X": 5.05,
+          "q25X": 8.05,
+          "medianX": 14.55,
+          "q75X": 29.95,
+          "q90X": 62.75,
+          "q99X": 205.45,
+          "maxX": 5000,
+          "pBelow10x": 0.33612,
+          "pBelow20x": 0.62557,
+          "pBelow100x": 0.95675,
+          "pAtLeast500x": 0.001315,
+          "pAtLeast1000x": 0.000303,
+          "pAtLeast5000x": 0.000003,
+          "pMaxWin": 0.000011,
+          "maxWinOneIn": 87941.9
+        },
+        "crown": {
+          "oneIn": 2.86,
+          "rounds": 26040,
+          "meanX": 89.69,
+          "stdDevX": 121.2,
+          "minX": 1.1,
+          "q10X": 19.85,
+          "q25X": 33.1,
+          "medianX": 58.1,
+          "q75X": 104.3,
+          "q90X": 180.3,
+          "q99X": 535.35,
+          "maxX": 5000,
+          "pBelow10x": 0.01889,
+          "pBelow20x": 0.10142,
+          "pBelow100x": 0.73542,
+          "pAtLeast500x": 0.011551,
+          "pAtLeast1000x": 0.002194,
+          "pAtLeast5000x": 0.000006,
+          "pMaxWin": 0.000018,
+          "maxWinOneIn": 55015.1
+        },
+        "blue": {
+          "oneIn": 12.5,
+          "rounds": 33109,
+          "meanX": 716.85,
+          "stdDevX": 859.5,
+          "minX": 112.4,
+          "q10X": 180.75,
+          "q25X": 257.15,
+          "medianX": 420.75,
+          "q75X": 777.7,
+          "q90X": 1513.2,
+          "q99X": 4999.55,
+          "maxX": 5000,
+          "pBelow10x": 0,
+          "pBelow20x": 0,
+          "pBelow100x": 0,
+          "pAtLeast500x": 0.417075,
+          "pAtLeast1000x": 0.181003,
+          "pAtLeast5000x": 0.008946,
+          "pMaxWin": 0.015366,
+          "maxWinOneIn": 65.1
+        }
+      },
+      "winAtLeastOneIn": {
+        "10x": 1.2,
+        "20x": 1.6,
+        "50x": 2.8,
+        "100x": 5,
+        "150x": 7.2,
+        "250x": 12,
+        "500x": 26.2,
+        "1000x": 64.8,
+        "2500x": 261.4
+      },
+      "multiplierShare": {
+        "ofAllWins": 0.8016,
+        "ofWinsOf100xOrMore": 0.844,
+        "winsOf100xOrMoreOneIn": 5
+      },
+      "roundsShowingX100OrMoreOneIn": 84.3,
+      "blueFloorShare": 0,
+      "smashRound": null,
+      "risk": {
+        "stdDevBet": 315.153,
+        "stdDevPerCost": 2.891,
+        "pAtLeast5000x": 0.001242,
+        "pAtLeast10000x": 0,
+        "pMaxWin": 0.001242,
+        "etlOver40xCost": 0.0698,
+        "cvar1pctBet": 2595.2,
+        "cvar1pctPerCost": 23.81
+      },
+      "mysteryOutcomes": [
+        {
+          "key": "lights",
+          "name": "Lights Out",
+          "sirens": 3,
+          "sharePct": 57,
+          "meanX": 28.86,
+          "minX": 0,
+          "p10X": 5.5,
+          "medianX": 15.1,
+          "p90X": 63.35,
+          "belowPricePct": 96.388
+        },
+        {
+          "key": "crown",
+          "name": "Crown Room",
+          "sirens": 4,
+          "sharePct": 35,
+          "meanX": 90.17,
+          "minX": 1.1,
+          "p10X": 20.3,
+          "medianX": 58.6,
+          "p90X": 180.8,
+          "belowPricePct": 76.411
+        },
+        {
+          "key": "blue",
+          "name": "Blue Heart",
+          "sirens": 5,
+          "sharePct": 8,
+          "meanX": 717.28,
+          "minX": 112.4,
+          "p10X": 181.15,
+          "medianX": 421.05,
+          "p90X": 1513.2,
+          "belowPricePct": 0
+        }
+      ]
+    }
+  },
+  "seconds": 1047.8,
+  "checks": {
+    "rtpAt96_69": true,
+    "rtpRange_96_0_96_7": true,
+    "rtpSpreadWithin0_1": true,
+    "baseHitAtLeast35pct": true,
+    "tiltWithinLimit": true,
+    "mysteryShares": true,
+    "oneSmashAlwaysPays20pct": true,
+    "baseStdAtMost7_5": true,
+    "signatureEventAtLeast8pct": true,
+    "mysteryTopNeverBelowPrice": true,
+    "mysteryTopP10AtLeast1_5xPrice": true,
+    "blueNeverBelowFloor": true,
+    "maxCostUnder1000": true,
+    "payoutsWithinCap": true,
+    "p5000xWithinStrict1pct": true,
+    "p10000xWithin0_2pct": true,
+    "naturalMaxWinInEveryMode": true,
+    "baseMaxWinMoreOftenThan1in10M": true,
+    "bookSizeWithinBudget": true
+  },
+  "notes": {
+    "tiltWithinDesignTarget0_03": true
+  },
+  "riskClasses": {
+    "base": {
+      "p5000x": "2.087e-7 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.1648 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "33.28 — inside strict limit (700)",
+      "cvarAbsolute": "33.3 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "6.964 — inside strict limit (50 / 60, unit unconfirmed)"
+    },
+    "ante": {
+      "p5000x": "8.051e-7 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.2393 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "41.71 — inside strict limit (700)",
+      "cvarAbsolute": "83.4 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "7.127 — inside strict limit (50 / 60, unit unconfirmed)"
+    },
+    "onesmash": {
+      "p5000x": "0.000002528 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.0007 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "7.65 — inside strict limit (700)",
+      "cvarAbsolute": "535.5 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "0.966 — inside strict limit (50 / 60, unit unconfirmed)"
+    },
+    "lights": {
+      "p5000x": "0.000005701 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.0109 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "11.98 — inside strict limit (700)",
+      "cvarAbsolute": "347.4 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "1.752 — inside strict limit (50 / 60, unit unconfirmed)"
+    },
+    "crown": {
+      "p5000x": "0.00001759 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.0022 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "9.32 — inside strict limit (700)",
+      "cvarAbsolute": "866.8 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "1.283 — inside strict limit (50 / 60, unit unconfirmed)"
+    },
+    "mystery": {
+      "p5000x": "0.001242 — inside strict limit (0.01 / 0.05)",
+      "p10000x": "0 — inside strict limit (target 0.002 / 0.01)",
+      "etlOver40x": "0.0698 — inside strict limit (0.8 / 0.9)",
+      "cvarPerCost": "23.81 — inside strict limit (700)",
+      "cvarAbsolute": "2595.2 — inside strict limit (20,000 / 50,000)",
+      "stdDevPerCost": "2.891 — inside strict limit (50 / 60, unit unconfirmed)"
+    }
+  },
+  "fullBuild": true
+}

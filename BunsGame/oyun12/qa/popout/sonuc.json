@@ -1,0 +1,247 @@
+{
+ "tarih": "2026-12-04T13:45:59.880Z",
+ "gecen": 48,
+ "kalan": 0,
+ "sonuc": [
+  {
+   "ad": "feature menu 320x180",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 320x180: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[59,147]"
+  },
+  {
+   "ad": "confirmation 320x180",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 320x180",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 320x180",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 320x180",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 400x225",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 400x225: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[73,167]"
+  },
+  {
+   "ad": "confirmation 400x225",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 400x225",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 400x225",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 400x225",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 480x270",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 480x270: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[87,224]"
+  },
+  {
+   "ad": "confirmation 480x270",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 480x270",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 480x270",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 480x270",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 640x360",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 640x360: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[113,261]"
+  },
+  {
+   "ad": "confirmation 640x360",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 640x360",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 640x360",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 640x360",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 800x450",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 800x450: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[554,348]"
+  },
+  {
+   "ad": "confirmation 800x450",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 800x450",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 800x450",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9.2,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 800x450",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 1024x576",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":10.6,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 1024x576: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[678,443]"
+  },
+  {
+   "ad": "confirmation 1024x576",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":13,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 1024x576",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":13,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 1024x576",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":11.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 1024x576",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":13,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 225x400",
+   "pass": true,
+   "not": "{\"fit\":\"4\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 225x400: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[177,356]"
+  },
+  {
+   "ad": "confirmation 225x400",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 225x400",
+   "pass": true,
+   "not": "{\"fit\":\"3\",\"dugme\":11,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 225x400",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 225x400",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 360x640",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":8,\"minFs\":9,\"kotu\":[]}"
+  },
+  {
+   "ad": "feature menu 360x640: a mouse click on Crown Room BUY opens the confirmation",
+   "pass": true,
+   "not": "[278,477]"
+  },
+  {
+   "ad": "confirmation 360x640",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":2,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "settings 360x640",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":11,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "game rules 360x640",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":7,\"minFs\":10.8,\"kotu\":[]}"
+  },
+  {
+   "ad": "autoplay 360x640",
+   "pass": true,
+   "not": "{\"fit\":\"0\",\"dugme\":12,\"minFs\":10.8,\"kotu\":[]}"
+  }
+ ]
+}

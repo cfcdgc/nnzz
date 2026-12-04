@@ -1,0 +1,189 @@
+{
+ "name": "T",
+ "size": [
+  200,
+  200
+ ],
+ "parts": [
+  {
+   "name": "g",
+   "x": 0,
+   "y": 92,
+   "size": [
+    176,
+    164.3
+   ],
+   "pivot": [
+    0.5,
+    1
+   ],
+   "z": 2,
+   "tex": "T"
+  },
+  {
+   "name": "isik",
+   "type": "shimmer",
+   "parent": "g",
+   "over": "g",
+   "x": 0,
+   "y": -90,
+   "rot": 20,
+   "size": [
+    52,
+    300
+   ],
+   "z": 5
+  },
+  {
+   "name": "y1",
+   "parent": "g",
+   "x": 58,
+   "y": -150,
+   "size": [
+    30,
+    30
+   ],
+   "z": 6,
+   "aux": true,
+   "hide": true,
+   "blend": "add",
+   "ph": {
+    "shape": "star",
+    "color": "#fff4c4",
+    "points": 4,
+    "inner": 0.32
+   }
+  },
+  {
+   "name": "y2",
+   "parent": "g",
+   "x": -62,
+   "y": -60,
+   "size": [
+    22,
+    22
+   ],
+   "z": 6,
+   "aux": true,
+   "hide": true,
+   "blend": "add",
+   "ph": {
+    "shape": "star",
+    "color": "#ffffff",
+    "points": 4,
+    "inner": 0.32
+   }
+  }
+ ],
+ "clips": {
+  "land": {
+   "dur": 0.38,
+   "build": [
+    [
+     "squashLand",
+     {
+      "dur": 0.34,
+      "amount": 0.15,
+      "rebound": 0.45
+     }
+    ]
+   ]
+  },
+  "idle": {
+   "dur": 3.2,
+   "loop": true,
+   "build": [
+    [
+     "shimmerSweep",
+     {
+      "part": "isik",
+      "at": 1.4,
+      "dur": 0.5,
+      "peak": 0.55
+     }
+    ]
+   ],
+   "tracks": {
+    "g": {
+     "sy": [
+      [
+       0,
+       1
+      ],
+      [
+       1.6,
+       1.025
+      ],
+      [
+       3.2,
+       1
+      ]
+     ],
+     "sx": [
+      [
+       0,
+       1
+      ],
+      [
+       1.6,
+       1.025
+      ],
+      [
+       3.2,
+       1
+      ]
+     ]
+    }
+   }
+  },
+  "win": {
+   "dur": 1.2,
+   "build": [
+    [
+     "hop",
+     {
+      "at": 0,
+      "dur": 0.78,
+      "height": 28,
+      "squash": 0.15,
+      "anticip": 0.22,
+      "land": 0.24
+     }
+    ],
+    [
+     "shimmerSweep",
+     {
+      "part": "isik",
+      "at": 0.24,
+      "dur": 0.42
+     }
+    ],
+    [
+     "glint",
+     {
+      "part": "y1",
+      "at": 0.34,
+      "dur": 0.4,
+      "scale": 1.4,
+      "spin": 80
+     }
+    ],
+    [
+     "settle",
+     {
+      "at": 0.82,
+      "dur": 0.34,
+      "amount": 0.045
+     }
+    ]
+   ],
+   "events": [
+    [
+     0.3,
+     "sfx",
+     "sym_letter"
+    ]
+   ]
+  }
+ }
+}

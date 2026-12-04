@@ -1,0 +1,33 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and >4 kHz share > 0.20",
+ "kirmizi": 0,
+ "donguler": {
+  "anticipation / anticipation.mp3": {
+   "sn": 4.25,
+   "duzluk": 0.001,
+   "duzluk_p90": 0.018,
+   "ust4k": 0.0,
+   "merkez_hz": 80,
+   "rms_db": -23.7,
+   "kirmizi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 12.5,
+   "duzluk": 0.006,
+   "duzluk_p90": 0.156,
+   "ust4k": 0.002,
+   "merkez_hz": 136,
+   "rms_db": -14.3,
+   "kirmizi": false
+  },
+  "music:bonus / music_bonus.mp3": {
+   "sn": 20.02,
+   "duzluk": 0.107,
+   "duzluk_p90": 0.221,
+   "ust4k": 0.005,
+   "merkez_hz": 158,
+   "rms_db": -12.9,
+   "kirmizi": false
+  }
+ }
+}

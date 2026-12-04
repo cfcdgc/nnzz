@@ -1,0 +1,48 @@
+{
+ "reel": {
+  "centroid": [
+   150,
+   8500
+  ],
+  "maxHigh": 0.45,
+  "maxSub": 0.6,
+  "maxTone": 0.92
+ },
+ "land": {
+  "centroid": [
+   150,
+   6500
+  ],
+  "maxHigh": 0.45,
+  "maxSub": 0.7,
+  "maxTone": 0.9
+ },
+ "win": {
+  "centroid": [
+   200,
+   8500
+  ],
+  "maxHigh": 0.5,
+  "maxSub": 0.5
+ },
+ "multiplier": {
+  "centroid": [
+   150,
+   6500
+  ],
+  "maxHigh": 0.45,
+  "maxSub": 0.6
+ },
+ "voice": {
+  "centroid": [
+   100,
+   5000
+  ],
+  "maxHigh": 0.35,
+  "maxSub": 0.6
+ },
+ "big": {
+  "maxHigh": 0.5,
+  "maxSub": 0.6
+ }
+}

@@ -1,0 +1,19 @@
+{
+  "oyun": "sablon_oyun",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.2,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 60000,
+    "katman": { "dogal": 200000, "bonus": 40000 },
+    "mod": { "bonus": { "bonus": 60000 } }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "ante": 6000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 20,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}
