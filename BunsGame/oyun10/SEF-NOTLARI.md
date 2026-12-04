@@ -164,3 +164,6 @@ makul. (3) Arka plan çizgili duvar kâğıdının ayrıntısını azalt, tahtad
   1:1 ölçümde ~4 px dışarı taşıyordu). Masaüstü rozeti (kartın köşesine biner) değişmedi.
 - karar: ajan (S19) — tutar etiketi ve sayım hattın orta hücresinde, ama WILD kartı olan hücrede değil: hattın aslı olmayan, ortaya en
   yakın hücresi (`etiketHucre`; hat her zaman ödeyen sembolle başlar).
+
+## Popout S/L düzeltmesi (4 Aralık 2026, v0.3.4)
+- karar: ajan — Engine Support Issue (onaydan sonra): "Popout S/L modunda düzgün çalışmıyor". Kit ui-core 0.3.7 git'ten (studio-kit a770255 worktree; çalışma klasöründeki kit 0.4.0 yarımdı) `kit-kur.js buns oyun10 --tam --ikinci yok` ile kuruldu. Değişen: `ui/arayuz.js`, `ui/arayuz.css`, `ui/SURUM.json`; `sahne/efekt.js`, `sahne/kukla.js`, `rgs/money.js` yalnız CRLF→LF (kitle bayt bayt). Oyun kodu, sanat, matematik aynı. Sürüm 0.3.4 (`tools/ayar.json`).

@@ -1,10 +1,13 @@
 # Octopus Underhand (BunsGame, BG30, oyun 10) — yükleme notu
 
-**Durum (3 Aralık 2026, v0.3.3):** paket hazır, **Studio'ya yüklenmedi, incelemeye gönderilmedi, commit edilmedi.** Sahibin kuralı: önce sahip
+**4 Aralık 2026: v0.3.4 — Engine Support Issue "Popout S/L" düzeltmesi; yalnız Front değişti.** Kit ui-core 0.3.6 → 0.3.7 (studio-kit 52026d9, `kit-kur.js buns oyun10 --tam --ikinci yok`): `ui/arayuz.js`, `ui/arayuz.css` (sığmayan menü önce açıklama/oynaklık satırını gizler, son çare gövdeyi kaydırır; 400×225'te alım menüsünün ikinci sırasındaki BUY kesikti). `rgs/money.js`, `sahne/efekt.js`, `sahne/kukla.js` yalnız satır sonu (CRLF→LF, kitle bayt bayt). Oyun kodu, sanat, ses, engine.js, math/, publish/ değişmedi; Math v0.3.3 = Studio Math v2. Kanıt `qa/popout-5aralik.jpg`.
+Testler: `tools/checks.js` tam 161/161 (sosyal tarama temiz), `tools/ui-olcum.js buns` 820/0, kit `kabuk-test popout --gorunum buns` 112/112; gerçek oyunda fare tıklamasıyla 400×225 ve 640×360: alım menüsünün 5 düğmesinin hepsi onayı açar, onay/ayarlar/kurallar tam görünür, yükleme, spin, Riverboat Night alımı + bonus sonuna kadar, replay çalışır (scratchpad `popout-oct.js`; 320×180, 225×400, 270×480, 360×640, 800×450'de kurallar/alım panelinde 1–3 px'lik alt taşma ya da uzun paragrafın kaydırılan kutuda kalması ölçüldü, popout boyutu değil; kitin `ui-olcum` ölçümü bu boyutlarda temiz, eski kitle karşılaştırılmadı). Paket `release/v0.3.4/` (ön yüz 419 dosya, özet `e43e4fe6…498de8a`; Studio farkı 5 yükle / 414 aynı). **Studio'ya yüklenmedi**: Import → Front end panelinde "Publish after upload"/Start upload tıklaması ajanın izin denetiminde reddedildi (4 Ara).
+
+**Önceki durum (3 Aralık 2026, v0.3.3):** paket hazır, **Studio'ya yüklenmedi, incelemeye gönderilmedi, commit edilmedi.** Sahibin kuralı: önce sahip
 Studio'da kendisi oynar, sonra karar verir. Studio adı ve slug: `Octopus Underhand` / `octopus-underhand` (takım `bunsgame`).
 
 ## Paket
-`python tools/package-release.py` → `release/v0.3.3/` (v0.1.0, v0.2.0, v0.3.0–v0.3.2 klasörleri eski). Betik şu kapılar yeşil olmadan paket yazmaz: `math/verify.js` bu motorla geçti,
+`python tools/package-release.py` → `release/v0.3.4/` (v0.1.0, v0.2.0, v0.3.0–v0.3.3 klasörleri eski). Betik şu kapılar yeşil olmadan paket yazmaz: `math/verify.js` bu motorla geçti,
 oyundan yeni tam `tools/checks.js` koşusu, `tools/ui-olcum.js buns` 10 boyutta temiz, `tools/kanit.js` kanıt paketi yeşil, ses denetimi kırmızısız,
 tek marka, `index.html`'in yüklediği her dosya var.
 - `frontend/` → Studio **Front end**: 419 dosya, 8,4 MB; geliştirme dosyaları ve kullanılmayan 36 görsel (eski kol tüpleri vb.) girmedi.

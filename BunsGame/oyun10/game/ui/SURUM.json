@@ -1,13 +1,13 @@
 {
- "tarih": "2026-12-03T02:39:56.132Z",
+ "tarih": "2026-12-04T09:22:34.470Z",
  "marka": "buns",
- "cekirdek": "0.3.6",
+ "cekirdek": "0.3.7",
  "gorunum": "buns",
  "gorunumSurum": "3.2.2",
  "sesPaketi": true,
  "dosyalar": {
-  "arayuz.js": "9bcca5de4120e5445785fc25279f7dd98580d028a4b116191756660211b6086e",
-  "arayuz.css": "08df1875a85a8464868cccfc2dd21e609348df21751d1c30f4412a7c27a95898",
+  "arayuz.js": "69554c35842dba05e545b0e80102d1570aa6ca31642d7d0f280844667e4b4e9b",
+  "arayuz.css": "d56ad044cb813e1761edd0cf9c312e95ebabf678922f6f6e5a97b920d7a31a48",
   "metin.js": "22262009eda6b2407a2a257ea7d02ded10875b7a3bf532ffa6d819777a4abca6",
   "kabuk.js": "a5708cda6c52111b239290dcecec79b36e404d65a69b6a6f2d8b595f53fbf64f",
   "gorunum/boya/baslik-big.webp": "88bd6dae18a1233a094d657300e23c918d80dff15bf1445a433b12c99c869741",
