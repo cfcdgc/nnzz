@@ -159,7 +159,11 @@
     // the 6x7 board exists only while Unbottled runs (its 42 idle actors would otherwise stay awake for nothing)
     sar.tahtaYap = yap; tahta6 = yap(6); tahta7 = null; tahta = tahta6; tahta6.koy(ilkTahta(6));
     // cushion + plinth strip in front of the lamp foot (the bar islands sit on it); mirrored copies + a flat fill reach any window
+    // 6 Dec 2026 (Genie RET "Poor bet UI bar", 3 Dec): the shelf ran on behind the bar (45 % of the bar had scene behind it,
+    // gap 0). In landscape the shelf is now cut 14 css px above the bar; behind the bar only the plain dark backdrop (altDolgu).
+    sar.altDolgu = new PX.Graphics(); arka.addChildAt(sar.altDolgu, arka.getChildIndex(sar.isik) + 1);   // over the wandering wall light
     sar.yakin = new PX.Container(); B.addChild(sar.yakin);
+    sar.yakinMaske = new PX.Graphics(); B.addChild(sar.yakinMaske);
     sar.yakinDolgu = new PX.Graphics(); sar.yakin.addChild(sar.yakinDolgu);
     for (const dx of [-1, 0, 1]) { const s = new PX.Sprite(S.doku.al('bg_near')); s.width = 1280; s.height = 97.3; s.y = NEAR_Y; if (dx) { s.scale.x *= -1; s.x = dx < 0 ? 0 : 2560; } sar.yakin.addChild(s); }
     // the genie: a cut-out puppet leaning on the lamp's right side, her finger on reel 6, her smoke tail down to the spout
@@ -413,6 +417,13 @@
     // the shelf follows the foot when the lamp is stretched for 7 rows
     const ayak = BY + (AYAK - BY) * (yedi ? 7 / 6 : 1); sar.yakin.y = ayak - AYAK;
     sar.yakinDolgu.clear().rect(x0, NEAR_Y + 90, x1 - x0, Math.max(10, y1 - sar.yakin.y - NEAR_Y - 90)).fill(FILL_BOT);
+    // breathing room above the bar (house rule 12 px, bar-nefes.js): the shelf ends 14 css px above the bar's top edge
+    const nefes = 14 / ((Y.k || 1) * s), rafAlt = (K.y + K.h) - nefes; SO.rafAlt = rafAlt;
+    sar.altDolgu.clear();
+    if (!prt) {
+      sar.yakinMaske.clear().rect(x0, y0, x1 - x0, rafAlt - y0).fill(0xffffff); sar.yakin.mask = sar.yakinMaske; sar.yakinMaske.visible = true;
+      sar.altDolgu.rect(x0, rafAlt - 1, x1 - x0, Math.max(10, y1 - rafAlt + 1)).fill(FILL_BOT);
+    } else { sar.yakin.mask = null; sar.yakinMaske.clear(); sar.yakinMaske.visible = false; }
     if (sar.kapak) sar.kapak.visible = prt;
     // portrait: the tall painted wall covers the window; the genie floats over the lamp's shoulder
     port.visible = prt; sar.duvar.visible = !prt; sar.dolgu.visible = !prt;
@@ -784,7 +795,9 @@
     const s = durum.s, m = efekt({ x: BX, y: BY }), sp = efekt({ x: SPOUT[0] - 30, y: SPOUT[1] - 10 }), epic = x >= SO.esikler.epic || st.tavan;
     tepki('react_big', { oncelik: 9 });
     kutlama = { isin: S.Efekt.isinlar(m.x, m.y, { yaricap: 560 * s, renk: 0x7ff3ee, alfa: 0.35, katman: S.katman.sahne }),
-      cesme: S.Efekt.paraCesmesi(sp.x, sp.y, { kazanc: x, sure: 30, doku: 'coin', kenar: null, olcek: [0.15 * s, 0.24 * s] }) };
+      // the coins land and bounce on the shelf, 10 px above its cut: none of them falls over the bet bar
+      cesme: S.Efekt.paraCesmesi(sp.x, sp.y, { kazanc: x, sure: 30, doku: 'coin', kenar: null, olcek: [0.15 * s, 0.24 * s],
+        zemin: SO.rafAlt != null ? efekt({ x: 0, y: SO.rafAlt - 10 }).y : null, sekme: 0.3 }) };
     S.Efekt.sarsinti(epic ? 9 : 5, 0.4);
     try { await kart; } finally { kutlaBitir(); }
   }

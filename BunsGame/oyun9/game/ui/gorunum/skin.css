@@ -404,3 +404,37 @@
 .ui-skin-buns [data-ui="bonusintro-hint"], .ui-skin-buns [data-ui="bonustotal-hint"] { color: var(--ui-ink); background: var(--ui-plate); border-radius: 99px; padding: .3em 1em; font-weight: 700; }
 .ui-skin-buns [data-ui="bonusintro"].is-hazir [data-ui="bonusintro-hint"], .ui-skin-buns [data-ui="bonustotal"].is-hazir [data-ui="bonustotal-hint"] { animation: buns-hint-nabiz 1.6s ease-in-out infinite; }
 @keyframes buns-hint-nabiz { 50% { transform: scale(1.06); } }
+/* ---------- ui-core 0.4.0: living intro cards + living feature emblems ("Hamur": springy, squash and stretch, cream line) ---------- */
+.ui-skin-buns { --ui-sheen: rgba(255, 243, 214, .34); --ui-glow: var(--ui-accent); --hk-nabiz: buns-hk-nabiz; --hk-salinim: buns-hk-salinim; }
+.ui-skin-buns [data-ui="intro"].is-giris4 { --ic-in: buns-ic-in; --ic-ease: cubic-bezier(.3, .7, .4, 1); }
+/* the card: thick cream line, round corners, half-see-through ink, the hard comic shadow, each card a little askew (opposite ways) */
+.ui-skin-buns [data-ui="intro-card"] { background: rgba(43, 37, 53, .8); border: var(--b-line) solid var(--b-cream); border-radius: var(--b-r); box-shadow: var(--b-drop); rotate: -1.5deg; }
+.ui-skin-buns [data-ui="intro-cards"] > [data-ui="intro-card"]:nth-child(even) { rotate: 1.5deg; }
+.ui-skin-buns.ui--port [data-ui="intro-card"] { rotate: -.8deg; } .ui-skin-buns.ui--port [data-ui="intro-cards"] > [data-ui="intro-card"]:nth-child(even) { rotate: .8deg; }
+.ui-skin-buns.ui--mini [data-ui="intro-card"] { border-width: 2px; border-radius: 10px; box-shadow: 2px 3px 0 var(--b-black); }
+.ui-skin-buns [data-ui="intro-card-title"] { color: var(--b-cream); font-weight: 400; text-shadow: 0 2px 0 var(--b-black); }
+.ui-skin-buns[lang="tr"] [data-ui="intro-card-title"] { font-weight: 800; }
+.ui-skin-buns [data-ui="intro-card-text"] { color: #ece4f2; font-weight: 600; }
+.ui-skin-buns [data-ui="intro-card-val"] { color: var(--b-butter); font-weight: 400; text-shadow: 0 2px 0 var(--b-black), 0 -1px 0 var(--b-black), 1px 0 0 var(--b-black), -1px 0 0 var(--b-black); }
+.ui-skin-buns [data-ui="intro-card"][data-tur="maks"] [data-ui="intro-card-art"]::before { content: ""; position: absolute; left: 50%; top: 50%; height: 92%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 224, 138, .45), rgba(255, 224, 138, .1) 60%, transparent 72%); animation: ui-hk-parilti 2.2s ease-in-out infinite; }
+.ui-skin-buns [data-ui="intro-card-row"][data-n="2"] > [data-ui="intro-chip"] { animation-name: buns-chip2; }
+.ui-skin-buns [data-ui="intro-card-row"][data-n="3"] > [data-ui="intro-chip"] { animation-name: buns-chip3; }
+.ui-skin-buns [data-ui="intro-card-row"][data-n="4"] > [data-ui="intro-chip"] { animation-name: buns-chip4; }
+.ui-skin-buns [data-ui="intro-card-row"][data-n="5"] > [data-ui="intro-chip"] { animation-name: buns-chip5; }
+.ui-skin-buns [data-ui="intro"].is-giris4.is-ready [data-ui="intro-continue"] { animation: ui-ic-hint 1.6s ease-in-out infinite, buns-nudge 1.6s var(--b-spring) infinite; padding: 0 1.6em; text-transform: uppercase; }
+@keyframes buns-ic-in { 0% { opacity: 0; transform: translateY(calc(var(--u) * 6)) scale(.92); } 16% { opacity: 1; } 55% { transform: translateY(0) scale(1.03, .94); } 78% { transform: scale(.98, 1.04); } 100% { opacity: 1; transform: none; } }
+@keyframes buns-hk-nabiz { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.06, .96); } 60% { transform: scale(.97, 1.05); } }
+@keyframes buns-hk-salinim { 0%, 100% { transform: rotate(-5deg) scale(1, .98); } 50% { transform: rotate(5deg) scale(1, 1.02); } }
+@keyframes buns-chip2 { 0% { opacity: .6; transform: none; } 20% { opacity: 1; transform: translateY(-12%) scale(1.12, 1.06); } 35% { opacity: 1; transform: scale(1.06, .94); } 50% { opacity: .6; transform: none; } 100% { opacity: .6; transform: none; } }
+@keyframes buns-chip3 { 0% { opacity: .6; transform: none; } 13.33% { opacity: 1; transform: translateY(-12%) scale(1.12, 1.06); } 23.33% { opacity: 1; transform: scale(1.06, .94); } 33.33% { opacity: .6; transform: none; } 100% { opacity: .6; transform: none; } }
+@keyframes buns-chip4 { 0% { opacity: .6; transform: none; } 10% { opacity: 1; transform: translateY(-12%) scale(1.12, 1.06); } 17.5% { opacity: 1; transform: scale(1.06, .94); } 25% { opacity: .6; transform: none; } 100% { opacity: .6; transform: none; } }
+@keyframes buns-chip5 { 0% { opacity: .6; transform: none; } 8% { opacity: 1; transform: translateY(-12%) scale(1.12, 1.06); } 14% { opacity: 1; transform: scale(1.06, .94); } 20% { opacity: .6; transform: none; } 100% { opacity: .6; transform: none; } }
+/* the feature card: springy loops (2-2.6 s), the card under the pointer leans 1 degree and its line thickens, the shadow deepens */
+.ui-skin-buns :is([data-ui="buy"], [data-ui="confirm"]) { --hk-nabiz-t: 1.5s; --hk-parilti-t: 1.6s; --hk-salinim-t: 2.6s; --hk-yuzme-t: 2.6s; --hk-glow-t: 2.6s; }
+.ui-skin-buns [data-ui="buy-item"] { --ui-price-plate: var(--b-butter); }
+.ui-skin-buns [data-ui="buy-item"].is-hover { border-color: var(--b-cream); box-shadow: 0 0 0 max(1px, calc(var(--b-line) * .6)) var(--b-cream), var(--b-drop); rotate: -1deg; }
+.ui-skin-buns.ui--land [data-ui="buy-list"] > [data-ui="buy-item"].is-hover:nth-child(even) { rotate: 1deg; }
+.ui-skin-buns [data-ui="buy-item"].is-on [data-ui="buy-item-glow"] { --ui-glow: var(--b-butter); }
+.ui-skin-buns [data-ui="buy-item-tag"] { background: var(--b-butter); color: var(--b-ink); border: max(1.5px, calc(var(--b-line) * .6)) solid var(--b-ink); border-radius: 99px; left: 2px; top: 2px; rotate: -3deg; font-family: var(--ui-font); }
+.ui-skin-buns [data-ui="buy-item-q"] { color: var(--b-cream); text-shadow: 0 2px 0 var(--b-black), 0 -1px 0 var(--b-black), 2px 0 0 var(--b-black), -2px 0 0 var(--b-black); }

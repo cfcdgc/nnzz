@@ -13,7 +13,23 @@
 
    Sections 1-4 and 7 never touch PIXI: `require('./saat.js'); require('./kukla.js')` works in Node (kanit/klip-denetim.js).
    Channel semantics (the reason nothing can drift): x, y, rot are OFFSETS from the part's rest value; sx, sy, alpha MULTIPLY it.
-   Units: x, y in definition units (the same units as `size`); rot in degrees (positive = clockwise on screen); time in seconds. */
+   Units: x, y in definition units (the same units as `size`); rot in degrees (positive = clockwise on screen); time in seconds.
+
+   v1.1.0, 4 Dec 2026 (Banshee Keening RET: "Keyframe transitions between idle, anticipation, and win celebration states require
+   refined easing curves, crossfades and secondary motion"). Three defaults, all switchable off in the definition; key values,
+   key times and explicit eases of every clip stay exactly as written:
+     egri: 'akici' (default) | 'sine'   a key with the default ease that the motion passes THROUGH (prev < v < next) is no longer a
+                                       dead stop: monotone cubic (Fritsch-Butland) tangents, never overshooting a key. Segments whose
+                                       both ends have zero tangent (turnarounds, first/last key) keep the old sine curve bit for bit.
+     gecis: { min: 0.22 } | false        a state change (tepki, return to idle, queue) crossfades at least `min` s (a state's own
+                                       `fade` is kept); the weight is smootherstep; an INTERRUPTED clip keeps playing (silently)
+                                       under the fade instead of freezing, so a cut never stops the figure dead; a far pose fades
+                                       longer (no part faster than ~400 deg/s in the blend, at most 0.45 s).
+     ikincil: true | { stiffness, damping, gain, rotGain, max } | false
+                                       mascots (definitions with states): every part with a two-sided safe `arc` (min < 0 < max;
+                                       a jaw or lid resting on its stop is left alone) and no `spring` of its own gets a soft
+                                       lagging spring (follow-through, max 4 deg, still clamped to its arc).
+                                       `spring: false` on a part opts it out. Symbols are never touched. */
 (function (root) {
   'use strict';
   const S = root.Sahne = root.Sahne || {};
@@ -44,6 +60,7 @@
     };
   }
   const HOLD = () => 0;                                              // "stay on the previous key, jump at this one"
+  const FLOW = t => 0.5 - 0.5 * Math.cos(Math.PI * t);               // default ease under egri 'akici': Hermite with the keys' tangents
   const fallbackEase = t => 0.5 - 0.5 * Math.cos(Math.PI * t);
   function easeOf(e, warn) {
     const E = S.ease || {};
@@ -198,17 +215,30 @@
   const RIGS = new WeakMap();
   const isKeys = v => Array.isArray(v) && (v.length === 0 || Array.isArray(v[0]) || (v[0] && typeof v[0] === 'object'));
   function rawLayers(v) { if (v == null) return []; if (typeof v === 'number' || typeof v === 'string' || typeof v === 'boolean') return [[[0, v]]]; if (v.layers) return v.layers.slice(); if (isKeys(v)) return [v]; return []; }
-  function compileKeys(raw, kind, rest, warn) {
+  function compileKeys(raw, kind, rest, warn, flow) {
     const keys = raw.map(k => (Array.isArray(k) ? { t: +k[0], v: k[1], e: k[2] } : { t: +k.t, v: k.v, e: k.e }))
-      .map(k => ({ t: k.t, v: kind === 'color' ? (k.v == null ? rest : color(k.v)) : kind === 'num' ? +k.v : k.v, e: kind === 'step' ? HOLD : easeOf(k.e, warn) }));
+      .map(k => ({ t: k.t, v: kind === 'color' ? (k.v == null ? rest : color(k.v)) : kind === 'num' ? +k.v : k.v, e: kind === 'step' ? HOLD : kind === 'num' && k.e == null && flow ? FLOW : easeOf(k.e, warn), m: 0 }));
     keys.sort((a, b) => a.t - b.t);
     if (kind === 'num' && keys.some(k => !isFinite(k.v) || !isFinite(k.t))) warn('a key is not a number');
     return keys;
+  }
+  /* egri 'akici': slopes (value per second) at keys the motion passes through. Only where BOTH neighbouring segments use the default
+     ease; a turnaround (local max/min) keeps slope 0, so no key is ever overshot. cyc: a loop whose last key equals its first. */
+  function flowTangents(keys, cyc) {
+    const n = keys.length; if (n < 3 && !cyc) return;
+    const sl = (a, b) => (b.v - a.v) / ((b.t - a.t) || 1e-9);
+    const fb = (h0, d0, h1, d1) => (d0 * d1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1));
+    for (let i = 1; i < n - 1; i++) { const a = keys[i - 1], k = keys[i], b = keys[i + 1]; if (k.e !== FLOW || b.e !== FLOW) continue;
+      k.m = fb(k.t - a.t, sl(a, k), b.t - k.t, sl(k, b)); }
+    if (cyc && n >= 3 && keys[1].e === FLOW && keys[n - 1].e === FLOW) { const a = keys[n - 2], z = keys[n - 1], b = keys[1], f = keys[0];
+      const m = fb(z.t - a.t, sl(a, z), b.t - f.t, sl(f, b)); f.m = m; z.m = m; }
   }
   function sampleNum(keys, t) {
     const n = keys.length; if (t <= keys[0].t) return keys[0].v; if (t >= keys[n - 1].t) return keys[n - 1].v;
     let i = 1; while (keys[i].t < t) i++;
     const a = keys[i - 1], b = keys[i], span = b.t - a.t; if (span <= 0) return b.v;
+    if (b.e === FLOW && (a.m || b.m)) { const s = (t - a.t) / span, s2 = s * s, s3 = s2 * s;
+      return (2 * s3 - 3 * s2 + 1) * a.v + (s3 - 2 * s2 + s) * span * a.m + (3 * s2 - 2 * s3) * b.v + (s3 - s2) * span * b.m; }
     return a.v + (b.v - a.v) * (b.e === HOLD ? 0 : b.e((t - a.t) / span));
   }
   function sampleColor(keys, t) {
@@ -230,12 +260,14 @@
     for (const [pi, chs] of acc) for (const ch of Object.keys(chs)) {
       const kind = ch in CH ? 'num' : ch === 'tint' ? 'color' : ch === 'visible' || ch === 'tex' ? 'step' : null;
       if (!kind) { w('unknown channel "' + ch + '" on ' + rig.parts[pi].name); continue; }
-      const layers = chs[ch].filter(L => L.length).map(L => compileKeys(L, kind, rig.parts[pi].tint, w));
+      const layers = chs[ch].filter(L => L.length).map(L => compileKeys(L, kind, rig.parts[pi].tint, w, rig.egri === 'akici'));
       if (!layers.length) continue;
       for (const L of layers) maxT = Math.max(maxT, L[L.length - 1].t);
       if (kind === 'num') num.push({ pi, c: CH[ch], add: CH[ch] < 3, layers }); else if (kind === 'color') col.push({ pi, layers }); else stp.push({ pi, kind: ch, layers });
     }
     const dur = raw.dur > 0 ? +raw.dur : Math.max(maxT, 0.001);
+    if (rig.egri === 'akici') for (const tr of num) for (const L of tr.layers) { const f = L[0], z = L[L.length - 1];
+      flowTangents(L, !!raw.loop && raw.loop !== 'pingpong' && f.t <= 1e-6 && Math.abs(z.t - dur) < 1e-6 && Math.abs(z.v - f.v) < 1e-9); }
     if (raw.dur > 0 && maxT > raw.dur + 1e-6) w('keys run to ' + r3(maxT) + ' s but dur is ' + raw.dur + ' s');
     const events = (raw.events || []).map(e => (Array.isArray(e) ? { t: +e[0], type: e[1], name: e[2], data: e[3] } : e)).sort((a, b) => a.t - b.t);
     const loop = raw.loop === 'pingpong' ? 2 : raw.loop ? 1 : 0, lay = raw.layers || {};
@@ -272,7 +304,13 @@
       pending.splice(i, 1); i--;
     }
     for (const p of pending) warn('part ' + p.name + ': parent loop, part dropped');
-    rig = { def, name: def.name || 'kukla', size, base, parts, index, n: parts.length, warnings, fade: def.fade == null ? 0.12 : +def.fade, clips: {}, states: null, initial: null, layers: null, springs: [] };
+    rig = { def, name: def.name || 'kukla', size, base, parts, index, n: parts.length, warnings, fade: def.fade == null ? 0.12 : +def.fade, clips: {}, states: null, initial: null, layers: null, springs: [],
+      egri: def.egri === 'sine' ? 'sine' : 'akici', gecisMin: def.gecis === false ? 0 : def.gecis && def.gecis.min != null ? +def.gecis.min : 0.22 };
+    if (def.states && def.ikincil !== false) {                                 // mascots: soft follow-through on every hinged part
+      const ik = def.ikincil && typeof def.ikincil === 'object' ? def.ikincil : {};
+      for (const p of parts) if (p.arc && p.arc[0] < 0 && p.arc[1] > 0 && !p.spring && p.src.spring !== false && !p.aux)   // a hinge resting on its stop (jaw, lid) is left alone
+        p.spring = { k: ik.stiffness || 90, c: ik.damping == null ? 12 : ik.damping, gain: ik.gain == null ? 0.35 : ik.gain, rotGain: ik.rotGain == null ? 0.55 : ik.rotGain, max: ik.max || 4, oto: true };
+    }
     rig.ctx = { part: n => (n in index ? parts[index[n]] : null), size };
     parts.forEach((p, i) => { if (p.spring) rig.springs.push(i); if (p.type === 'shimmer' && !p.over) p.over = p.parent; });
     rig.order = parts.map((p, i) => i).slice(1).sort((a, b) => parts[a].z - parts[b].z || a - b);       // draw order
@@ -323,6 +361,7 @@
   }
   const localT = c => { const d = c.clip.dur; if (!c.loop) return Math.min(c.t, d); if (c.loop === 2) { const m = c.t % (2 * d); return m > d ? 2 * d - m : m; } return c.t % d; };
   const smooth = k => k * k * (3 - 2 * k);
+  const smoother = k => k * k * k * (k * (k * 6 - 15) + 10);
 
   const AWAKE = new Set(); let tickerOn = false, lastGame = 0, serial = 0;
   function ensureTicker() {
@@ -470,15 +509,24 @@
     // ---- internals
     /* a player = one running clip. Loops live on the ambient clock unless told otherwise (turbo does not speed up idle life). */
     _player(clip, o, res) { const loop = o.loop == null ? clip.loop : (o.loop === 'pingpong' ? 2 : o.loop ? 1 : 0); return { clip, t: (o.faz || 0) * clip.dur, speed: o.hiz == null ? (o.speed == null ? 1 : o.speed) : o.hiz, loop, done: false, res, once: false, clock: o.saat || clip.clock || (loop ? 'ambient' : 'game') }; }
-    _start(clip, o, res) { this._begin(this._player(clip, o, res), o.gecis != null ? o.gecis : (o.fade != null ? o.fade : clip.fade)); this._events0(this.cur); this._compose(0); this._solve(0); this._apply(); this._wake(); }
+    _start(clip, o, res) { const pl = this._player(clip, o, res); let fade = o.gecis != null ? o.gecis : (o.fade != null ? o.fade : clip.fade);
+      if (fade > 0 && this.rig.gecisMin > 0 && this.cur && !o.ek) fade = this._uzak(pl, fade);
+      this._begin(pl, fade); this._events0(this.cur); this._compose(0); this._solve(0); this._apply(); this._wake(); }
     _begin(player, fade) {
       const old = this.cur;
       if (fade > 0) {
-        if (this.fromKind === 0 && old && !old.done && old.loop) { this.fromKind = 2; this.live = old; }       // a live loop keeps moving while it fades out
+        if (this.fromKind === 0 && old && !old.done && (old.loop || this.rig.gecisMin > 0)) { this.fromKind = 2; this.live = old; old.quiet = true; }  // the old clip keeps moving (silently) while it fades out
         else { copyPose(this.C, this.F); this.fromKind = 1; this.live = null; }
         this.fadeT = 0; this.fadeDur = fade;
       } else { this.fromKind = 0; this.live = null; }
       this._endCur(false); this.cur = player;
+    }
+    /* v1.1: a far pose gets a longer crossfade, so no part turns faster than ~400 deg/s or travels faster than 1.2 heights/s
+       under the smootherstep peak (x1.875); never more than 0.45 s */
+    _uzak(pl, fade) {
+      const R = this.rig, T = this.T, cv = this.C.v; sampleClip(R, pl.clip, localT(pl), T, this._goster()); const tv = T.v; let dr = 0, dp = 0;
+      for (let i = 1, o = 6; i < R.n; i++, o += 6) { if (R.parts[i].aux) continue; dr = Math.max(dr, Math.abs(tv[o + 2] - cv[o + 2])); dp = Math.max(dp, Math.hypot(tv[o] - cv[o], tv[o + 1] - cv[o + 1])); }
+      return Math.max(fade, Math.min(0.45, Math.max(1.875 * dr / 400, 1.875 * dp / (1.2 * R.size[1]))));
     }
     _endCur(ok) { const c = this.cur; if (c && c.res) { const r = c.res; c.res = null; r(ok); } }
     _dropState() { const r = this.sreq; this.sreq = null; this.durum = null; if (r && r.res) r.res(false); for (const q of this.queue) if (q.res) q.res(false); this.queue.length = 0; }
@@ -487,7 +535,8 @@
       const clip = this.rig.clips[req.st.clip];
       if (!clip) { if (req.res) req.res(false); this.sreq = null; return; }
       if (req.st.fidgets) this.fn = this._fidgetWait(req.st);
-      this._start(clip, { loop: req.st.loop, hiz: req.st.speed, gecis: fade != null ? fade : req.st.fade }, null);
+      let g = fade != null ? fade : req.st.fade; if (fade == null && req.st.fade == null) g = Math.max(clip.fade, this.rig.gecisMin);   // v1.1: state changes crossfade >= gecis.min
+      this._start(clip, { loop: req.st.loop, hiz: req.st.speed, gecis: g }, null);
       if (req.st.enter && this.sreq === req) { const c = { clip }; for (const e of req.st.enter) this._emit(c, e); }        // once per entry, never per loop cycle
     }
     _fidgetWait(st) { const f = st.fidgets[0], e = (f && f.every) || [5, 10]; return e[0] + this._rnd() * (e[1] - e[0]); }
@@ -507,7 +556,7 @@
     }
     _events0(c) { for (const e of c.clip.events) if (e.t <= 0) this._emit(c, e); }
     _events(c, a, b) {                                                      // fire events with a < time <= b on the unfolded timeline
-      const ev = c.clip.events; if (!ev.length) return;
+      const ev = c.clip.events; if (!ev.length || c.quiet) return;
       if (!c.loop) { for (const e of ev) if (e.t > a && e.t <= b) this._emit(c, e); return; }
       const per = c.clip.dur * (c.loop === 2 ? 2 : 1);
       for (let n = Math.floor(a / per); n <= Math.floor(b / per) && n < Math.floor(a / per) + 4; n++) for (const e of ev) { const te = e.t + n * per; if (te > a && te <= b && (e.t > 0 || n > 0)) this._emit(c, e); }
@@ -547,7 +596,7 @@
     _compose(dt) {
       const R = this.rig, C = this.C, P = this.P, c = this.cur, M = this._goster();
       if (c) sampleClip(R, c.clip, localT(c), C, M); else neutral(R, C, M);
-      if (this.fromKind) { const k = smooth(clamp(this.fadeT / this.fadeDur, 0, 1)); let srcP = this.F; if (this.fromKind === 2) { sampleClip(R, this.live.clip, localT(this.live), this.T, M); srcP = this.T; } blendPose(R, srcP, C, k, C); }
+      if (this.fromKind) { const k = (R.gecisMin > 0 ? smoother : smooth)(clamp(this.fadeT / this.fadeDur, 0, 1)); let srcP = this.F; if (this.fromKind === 2) { sampleClip(R, this.live.clip, localT(this.live), this.T, M); srcP = this.T; } blendPose(R, srcP, C, k, C); }
       copyPose(C, P);
       for (const ov of this.overs) { sampleClip(R, ov.clip, localT(ov), this.T, M); const tv = this.T.v, pv = P.v;
         for (let i = 0, o = 0; i < R.n; i++, o += 6) { pv[o] += tv[o]; pv[o + 1] += tv[o + 1]; pv[o + 2] += tv[o + 2]; pv[o + 3] *= tv[o + 3]; pv[o + 4] *= tv[o + 4]; if (!hidden(R.parts, i, M)) pv[o + 5] *= tv[o + 5]; else pv[o + 5] = Math.max(pv[o + 5], tv[o + 5]);
@@ -582,7 +631,9 @@
         const p = ps[i], q = p.pi * 6; let pa = 1, pb = 0, pc = 0, pd = 1, px = 0, py = 0;
         if (p.pi >= 0) { pa = W[q]; pb = W[q + 1]; pc = W[q + 2]; pd = W[q + 3]; px = W[q + 4]; py = W[q + 5]; }
         const x = p.x + v[o], y = p.y + v[o + 1]; let r = v[o + 2];
-        if (p.spring) r += this._spring(p, this.sp[si++], pa, pb, pc, pd, px, py, x, y, r, dt);
+        if (p.spring) { let d = this._spring(p, this.sp[si++], pa, pb, pc, pd, px, py, x, y, r, dt);
+          if (p.spring.oto && p.arc) { const room = d > 0 ? p.arc[1] - r : r - p.arc[0]; d = room > 0 ? Math.sign(d) * room * Math.tanh(Math.abs(d) / room) : 0; }   // v1.1: an automatic spring eases into the arc, never hits it
+          r += d; }
         if (p.arc) r = clamp(r, p.arc[0], p.arc[1]);
         const sx = (B && B.sx[i] != null ? B.sx[i] : p.sx) * v[o + 3], sy = (B && B.sy[i] != null ? B.sy[i] : p.sy) * v[o + 4], a = (p.rot + r) * DEG, cs = Math.cos(a), sn = Math.sin(a), la = cs * sx, lb = sn * sx, lc = -sn * sy, ld = cs * sy;
         W[o] = pa * la + pc * lb; W[o + 1] = pb * la + pd * lb; W[o + 2] = pa * lc + pc * ld; W[o + 3] = pb * lc + pd * ld; W[o + 4] = pa * x + pc * y + px; W[o + 5] = pb * x + pd * y + py;
@@ -705,7 +756,7 @@
        A key that is not loaded gives null -> the part draws its placeholder (`ph`). */
     dokuCoz(key) { const D = S.doku; if (D && typeof D.var === 'function' && D.var(key)) return D.al(key); const A = root.PIXI && root.PIXI.Assets; return A && A.cache && A.cache.has(key) ? A.cache.get(key) : null; },
     uyanikSayisi: () => AWAKE.size,
-    bezier, Sinif: Kukla,
+    bezier, Sinif: Kukla, surum: '1.1.0',
   };
 
   // ------------------------------------------------------------------ 6. Sahne.Sembol

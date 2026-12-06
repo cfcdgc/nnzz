@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const A = root.Arayuz || (root.Arayuz = {});
-  A.surum = '0.3.6';
+  A.surum = '0.4.0';
   const MINFS = 9;                 // smallest text on screen, CSS px (Engine review + owner)
   const doc = root.document;
 
@@ -223,23 +223,74 @@
       el('div', name + '-field', { cls: 'ui-field' }, [el('span', name + '-label', { cls: 'ui-label', text: T('bar.bet') }), el('b', name + '-value', { cls: 'ui-value', fit: true })]),
       el('button', name + '-plus', { act: up, aria: T('aria.betUp') }, icon('plus'))]);
 
+    /* 0.4.0: moving pictures, computed every frame by the compositor (CSS animations of transform / opacity; never a picture swap).
+       A layer is an <img data-hareket="nabiz|salinim|yuzme|donme|parilti|titreme|yok"> (or a frame strip: one wide picture of n frames,
+       moved by steps); --d is its start, so two layers never breathe in step. Still mode (.ui--still, prefers-reduced-motion) stops all. */
+    const HAREKET = { nabiz: 2400, salinim: 3200, yuzme: 3600, donme: 12000, parilti: 1800, titreme: 240, yok: 0 };
+    const hareketOf = v => (Object.prototype.hasOwnProperty.call(HAREKET, v) ? v : 'nabiz');
+    function katman(k, d, ui2) {
+      const e = h('img', { src: k.src, alt: '', draggable: 'false', 'data-ui': ui2 || 'buy-item-layer', 'data-ui-over': true, 'data-hareket': hareketOf(k.hareket),
+        style: '--x:' + clamp(k.x === undefined ? .5 : +k.x, 0, 1) + ';--y:' + clamp(k.y === undefined ? .5 : +k.y, 0, 1) + ';--s:' + clamp(k.olcek === undefined ? 1 : +k.olcek, .1, 1.6) + ';--d:' + Math.round(d) + 'ms' });
+      e.addEventListener('error', () => e.remove());      // a layer that does not load is left out: the card never shows a broken picture
+      return e;
+    }
+    function serit(k, d, ui2) {      // a frame strip (fps >= 24): n frames side by side in one picture, stepped by a transform
+      const n = Math.max(1, k.n | 0), fps = Math.max(24, +k.fps || 24);
+      return h('span', { 'data-ui': ui2 || 'buy-item-strip', 'data-ui-over': true, 'aria-hidden': 'true', style: 'aspect-ratio:' + (+k.w || 1) + '/' + (+k.h || 1) + ';--n:' + n + ';--t:' + (n / fps).toFixed(3) + 's;--d:' + Math.round(d) + 'ms' },
+        h('i', { style: 'background-image:url("' + String(k.src).replace(/"/g, '%22') + '")' }));
+    }
+    /* the emblem of a feature card (and of its confirmation): the skin's light behind it (buy-item-glow, the game's accent), then the game's
+       layers (amblemKatman) or frame strip (amblemKare), else the emblem breathing (nabiz). Mystery: the game's bonus emblems take turns
+       behind it (0.9 s each, a soft cross-fade; a menu ornament, never a result) and a "?" in front. Ante: the emblem glows (parilti).
+       A one-spin card: nabiz plus a short sheen every 4 s. Cards are out of phase (i). */
+    function amblem(it, i) {
+      const out = [h('span', { 'data-ui': 'buy-item-glow', 'data-ui-over': true, 'aria-hidden': 'true', style: '--d:' + (-(i * 0.37 % 1) * 2400 | 0) + 'ms' })];
+      const ph = n => -(((i * 0.37) + n * 0.29) % 1) * 3000;
+      if (it.tur === 'mystery' && it.dongu && it.dongu.length > 1) {
+        const n = Math.min(5, it.dongu.length);
+        out.push(h('span', { 'data-ui': 'buy-item-cycle', 'data-ui-over': true, 'aria-hidden': 'true', 'data-n': n, style: '--n:' + n }, it.dongu.slice(0, n).map((src, k) =>
+          h('img', { src, alt: '', draggable: 'false', style: '--k:' + k }))));
+      }
+      if (it.kare && it.kare.src) out.push(serit(it.kare, ph(0)));
+      else if (it.katmanlar && it.katmanlar.length) it.katmanlar.slice(0, 3).forEach((k, n) => { if (k && k.src) out.push(katman(k, ph(n) + (+k.gecikme || 0))); });
+      else if (it.art) out.push(katman({ src: it.art, hareket: it.tur === 'ante' ? 'parilti' : 'nabiz' }, ph(0)));
+      if (it.tur === 'tek') out.push(h('i', { 'data-ui-sheen': true, 'aria-hidden': 'true' }));
+      if (it.tur === 'mystery') out.push(h('span', { 'data-ui': 'buy-item-q', 'data-ui-over': true, 'aria-hidden': 'true', text: '?' }));
+      return out;
+    }
+    // 0.4.0: the card under the pointer, the keyboard focus or a touch (kept 600 ms after the touch) is .is-hover
+    let hoverT = 0;
+    const hover = (it, on, ms) => { clearTimeout(hoverT); qa('buy-item').forEach(x => x.classList.toggle('is-hover', on && x === it)); if (on && ms) hoverT = setTimeout(() => it.classList.remove('is-hover'), ms); };
+    rootEl.addEventListener('pointerover', e => { if (e.pointerType === 'touch') return; const it = e.target.closest && e.target.closest('[data-ui="buy-item"]'); if (it) hover(it, true); });
+    rootEl.addEventListener('pointerout', e => { if (e.pointerType === 'touch') return; const it = e.target.closest && e.target.closest('[data-ui="buy-item"]'); if (it && !(e.relatedTarget && it.contains(e.relatedTarget))) hover(it, false); });
+    rootEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'touch') return; const it = e.target.closest && e.target.closest('[data-ui="buy-item"]'); if (it) hover(it, true, 600); });
+    rootEl.addEventListener('focusin', e => { const it = e.target.closest && e.target.closest('[data-ui="buy-item"]'); if (it) hover(it, true); });
+    rootEl.addEventListener('focusout', e => { const it = e.target.closest && e.target.closest('[data-ui="buy-item"]'); if (it && !(e.relatedTarget && it.contains(e.relatedTarget))) hover(it, false); });
+
+    /* 0.4.0 price legibility (KIT-0.4-SPEC §4.4): a card price never goes under 15 px (land), 13 px (portrait), 10 px (mini) and is never
+       cut: the skin narrows it first (is-tight), then the same amount is written in K / M units (kisa: "3M GC", every digit kept) */
+    function fiyatEl(text) { const e = el('b', 'buy-item-price', { fit: true, data: { uiMin: ui.layout === 'land' ? 15 : ui.layout === 'port' ? 13 : 10 } }); e._kisa = kisa(text); return num(e, text, 'price'); }
     // feature menu: data { bet, canBetUp, canBetDown, items: [{ id, kind: 'buy'|'toggle', name, desc, vol 1-5, price, art, on, low, disabled }] }
     S.buy = { modal: true, dismiss: true,
-      build: () => sheet('buy', 'ui-panel--wide', [head('buy', 'buy.title', stepper('buy-bet', 'betDown', 'betUp')), el('p', 'buy-sub', { cls: 'ui-small', html: T('buy.sub') }), el('div', 'buy-list')]),
+      build: () => sheet('buy', 'ui-panel--wide', [head('buy', 'buy.title', stepper('buy-bet', 'betDown', 'betUp')), el('p', 'buy-sub', { cls: 'ui-small', html: T('buy.sub') }), el('div', 'buy-list', { 'data-ui-govde': true })]),
       render(d) {
         num(q('buy-bet-value'), kes(d.bet), 'price');
         q('buy-bet-minus').disabled = !d.canBetDown; q('buy-bet-plus').disabled = !d.canBetUp;
         const list = q('buy-list'), n = d.items.length; list.textContent = '';
         list.dataset.n = n;
+        // 0.4.0: the cards come in one after another only when the menu opens (a bet step redraws the list without it)
+        const giris = q('buy').hidden; list.classList.toggle('is-in', giris); clearTimeout(list._in);
+        if (giris) list._in = setTimeout(() => list.classList.remove('is-in'), 220 + 60 * n + 100);
         list.style.setProperty('--cols', ui.layout === 'mini' ? (n <= 3 ? n : n === 4 ? 2 : Math.ceil(n / 2)) : n);
         for (const it of d.items) {
           const lowNow = it.low && !it.on, label = it.on ? 'buy.off' : lowNow ? 'buy.low' : it.kind === 'toggle' ? 'buy.on' : 'buy.buy';
           const vol = el('span', 'buy-item-vol', { role: 'img', aria: T('vol.label') + ': ' + T('vol.' + it.vol), data: { level: it.vol } }, [1, 2, 3, 4, 5].map(i => h('i', { cls: i <= it.vol ? 'is-on' : '' })));
-          list.append(el('div', 'buy-item', { cls: (it.on ? 'is-on ' : '') + (lowNow ? 'is-low ' : '') + (it.disabled ? 'is-disabled' : ''), data: { id: it.id, kind: it.kind } }, [
-            el('span', 'buy-item-art', null, img(it.art)),
+          list.append(el('div', 'buy-item', { cls: (it.on ? 'is-on ' : '') + (lowNow ? 'is-low ' : '') + (it.disabled ? 'is-disabled' : ''), data: Object.assign({ id: it.id, kind: it.kind }, it.tur ? { tur: it.tur } : {}), style: '--i:' + list.children.length }, [
+            it.etiket ? el('span', 'buy-item-tag', { text: it.etiket, 'data-ui-over': true }) : null,
+            el('span', 'buy-item-art', null, amblem(it, list.children.length)),
             el('h3', 'buy-item-name', { fit: true, text: it.name }), vol,
             el('p', 'buy-item-desc', { text: it.desc }),
-            num(el('b', 'buy-item-price', { fit: true }), kes(it.price), 'price'),
+            fiyatEl(kes(it.price)),
             el('button', 'buy-item-action', { cls: 'ui-btn', act: it.on ? 'featureOff' : it.kind === 'toggle' ? 'featureAsk' : 'buyAsk', data: { id: it.id }, disabled: (lowNow || it.disabled) ? true : undefined }, h('span', { fit: true, html: T(label, { price: kes(it.price) }) }))]));      // 0.3.0: the Burst layer says "PLAY $100.00"
         }
       } };
@@ -253,7 +304,7 @@
           el('div', 'confirm-after-row', { cls: 'ui-kv' }, [el('span', 'confirm-after-label', { text: T('cf.after') }), el('b', 'confirm-after', { fit: true })])]),
         el('div', 'confirm-btns', { cls: 'ui-btns' }, [btn('confirm-cancel', { act: 'confirmCancel' }, 'cf.cancel'), btn('confirm-ok', { act: 'confirmOk' }, 'cf.confirm')])]),
       render(d) {
-        const art = q('confirm-art'); art.textContent = ''; if (d.art) art.append(img(d.art)); art.hidden = !d.art;
+        const art = q('confirm-art'); art.textContent = ''; if (d.art || d.katmanlar || d.kare) art.append(...amblem(d, 0)); art.hidden = !(d.art || d.katmanlar || d.kare);      // 0.4.0: the same living emblem as its card
         q('confirm-name').textContent = d.name; q('confirm-question').innerHTML = T(d.kind === 'toggle' ? 'cf.activate' : 'cf.buy');
         q('confirm-desc').textContent = d.desc || ''; q('confirm-desc').hidden = !d.desc;
         q('confirm-note').innerHTML = d.sticky ? T('cf.sticky') : ''; q('confirm-note').hidden = !d.sticky;
@@ -264,7 +315,7 @@
 
     // replay card: data { mode, bet, costMultiplier, payoutMultiplier (hundredths), done }; amounts are never rounded
     S.replay = { modal: true,
-      build: () => sheet('replay', '', [el('h2', 'replay-title', { cls: 'ui-title', html: T('rp.title') }), el('div', 'replay-rows'),
+      build: () => sheet('replay', '', [el('h2', 'replay-title', { cls: 'ui-title', html: T('rp.title') }), el('div', 'replay-rows', { 'data-ui-govde': true }),
         el('div', 'replay-btns', { cls: 'ui-btns' }, btn('replay-start', { act: 'replayStart' })), el('p', 'replay-note', { html: T('rp.note') })]),
       render(d) {
         const full = v => fmt(v, { full: true }), cost = M.cost(d.bet, d.costMultiplier), win = M.payout(d.bet, d.payoutMultiplier);
@@ -282,7 +333,7 @@
     const toggle = (name, key) => el('button', name + '-toggle', { cls: 'ui-toggle', act: 'set', data: { key }, role: 'switch' });
     const range = (name, key) => el('input', name + '-range', { type: 'range', min: '0', max: '100', step: '1', 'data-key': key, 'aria-label': T('set.' + key) });
     S.settings = { modal: true, dismiss: true,
-      build: () => sheet('settings', '', [head('settings', 'set.title'), el('div', 'settings-rows', null, [
+      build: () => sheet('settings', '', [head('settings', 'set.title'), el('div', 'settings-rows', { 'data-ui-govde': true }, [
         row('settings-sound', 'set.sound', toggle('settings-sound', 'sound')),
         row('settings-music', 'set.music', range('settings-music', 'music')),
         row('settings-sfx', 'set.sfx', range('settings-sfx', 'sfx')),
@@ -338,20 +389,85 @@
       } };
     const markTab = id => qa('rules-tab').forEach(t => { const on = t.dataset.sec === id; t.classList.toggle('is-on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); });
 
-    // intro: data { phase: 'brand'|'game', logo, panels: [{ img, title, text }], progress 0-1, ready }
+    /* intro: data { phase: 'brand'|'game', logo, panels: [{ img, title, text }], progress 0-1, ready, giris? }
+       0.4.0 (owner, 4 Dec: "welcome screen ... biraz daha canlı"): giris = { arka, blur, karart, kartlar: [{ tur: 'ozellik'|'bonuslar'|'maks',
+       baslik, metin, katmanlar: [{ src, hareket, x, y, olcek, gecikme }], kare: { src, w, h, n, fps }, chips: [src], sayi: '10,000', gorsel }] }
+       (the shell builds it from oyun.giris, API.md §2). Then: the game's own background blurred under a dim, the logo, 2-3 equal cards
+       (intro-cards > intro-card) that come in one after another and keep moving, a pulsing continue hint. Without giris the old panels
+       stay (intro-panels > intro-panel, the same names and boxes) and only gain the entry and a floating picture.
+       Entry (after the brand opening, t = 0): background 0-300 ms, logo from 120 ms, card i from 300 + i*140 ms (380 ms; half opacity by
+       ~360 + i*140); its layers start 200 ms after the card is in. A tap while the entry runs and the game is not ready ends the entry (atla). */
+    const KART_IN = (i, n) => 300 + i * 140 + 380 + 200 + (n || 0) - introGecen();
+    // ms since the entry began: a card rebuilt later (the view is rebuilt once the RGS answered: ui.ayar) carries on in step, never starts again
+    const introGecen = () => (ui.introT0 === undefined ? 0 : Math.max(0, (root.performance ? root.performance.now() : Date.now()) - ui.introT0));
+    function introKart(k, i, n) {
+      const t0 = KART_IN(i), tur = ['ozellik', 'bonuslar', 'maks'].includes(k.tur) ? k.tur : 'ozellik';
+      const art = el('span', 'intro-card-art', { 'aria-hidden': 'true' });
+      if (tur === 'bonuslar') {
+        const ch = (k.chips || []).slice(0, 5);
+        art.append(el('span', 'intro-card-row', { 'data-n': ch.length, style: '--n:' + ch.length }, ch.map((src, j) => { const e = h('img', { src, alt: '', draggable: 'false', 'data-ui': 'intro-chip', 'data-ui-over': true, style: '--k:' + j + ';--d:' + Math.round(t0 + j * 600) + 'ms' }); e.addEventListener('error', () => e.remove()); return e; })));
+      } else if (tur === 'maks') {
+        if (k.gorsel) art.append(katman({ src: k.gorsel, hareket: 'parilti' }, t0, 'intro-layer'));
+      } else if (k.kare && k.kare.src) art.append(serit(k.kare, t0, 'intro-strip'));
+      else (k.katmanlar || []).slice(0, 3).forEach((L, j) => { if (L && L.src) art.append(katman(L, t0 + (((i * .37) + j * .29) % 1) * (HAREKET[hareketOf(L.hareket)] || 0) + (+L.gecikme || 0), 'intro-layer')); });
+      const kids = [h('i', { 'data-ui-sheen': true, 'aria-hidden': 'true', style: '--d:' + Math.round(1400 + i * 6000 - introGecen()) + 'ms' }), art, el('h3', 'intro-card-title', { fit: true, text: k.baslik || '' })];
+      if (tur === 'maks') {
+        const val = el('div', 'intro-card-val', null, [num(el('b', 'intro-card-num', { data: { sayi: String(k.sayi || '') } }), String(k.sayi || ''), 'moment'), el('span', 'intro-card-x', { text: '×' })]);
+        kids.push(val);
+      }
+      if (k.metin) kids.push(el('p', 'intro-card-text', { text: k.metin }));
+      return el('div', 'intro-card', { data: { tur, n }, style: '--i:' + i + ';--n:' + n + ';--ic-t:' + Math.round(-introGecen()) + 'ms' }, kids);
+    }
     S.intro = { modal: true, top: true,
       build: () => el('div', 'intro', { hidden: true, act: 'introContinue' }, [el('div', 'intro-brand'), el('div', 'intro-game', null, [
+        el('div', 'intro-bg', { 'aria-hidden': 'true', hidden: true }),
         el('div', 'intro-logo'), el('div', 'intro-panels'),
         el('div', 'intro-foot', null, [el('div', 'intro-progress', { role: 'progressbar' }, el('i', 'intro-progress-fill', { style: 'display:block' })), el('span', 'intro-status', { text: T('intro.loading') }),
-          el('button', 'intro-continue', { act: 'introContinue' }, h('span', { html: T('intro.continue') }))])])]),
+          el('button', 'intro-continue', { act: 'introContinue' }, el('span', 'intro-hint', { html: T('intro.continue') }))])])]),
       render(d) {
-        const e = q('intro'); e.classList.toggle('is-brand', d.phase === 'brand'); e.classList.toggle('is-ready', !!d.ready);
+        const e = q('intro'), g = d.giris && Array.isArray(d.giris.kartlar) && d.giris.kartlar.length ? d.giris : null;
+        e.classList.toggle('is-brand', d.phase === 'brand'); e.classList.toggle('is-ready', !!d.ready); e.classList.toggle('is-giris4', !!g);
+        // the entry starts when the game phase shows (after the brand opening); ui.introT0 is its time origin (tests)
+        if (d.phase !== 'brand' && !e.classList.contains('is-play')) {
+          if (ui.introT0 === undefined) ui.introT0 = root.performance ? root.performance.now() : Date.now();
+          e.classList.add('is-play'); e.style.setProperty('--ic-t', Math.round(-introGecen()) + 'ms');
+        }
         const logo = q('intro-logo'); if (logo._s !== d.logo) { logo._s = d.logo; logo.textContent = ''; if (d.logo) logo.append(img(d.logo)); }
-        const box = q('intro-panels'); if (box._d !== d.panels) { box._d = d.panels; box.textContent = ''; box.style.setProperty('--cols', (d.panels || []).length || 1);
-          for (const p of d.panels || []) box.append(el('div', 'intro-panel', null, [el('span', 'intro-panel-img', null, img(p.img)), el('h3', 'intro-panel-title', { text: p.title }), el('p', 'intro-panel-text', { text: p.text })])); }
+        const bg = q('intro-bg'), arka = g && g.arka ? g.arka : null;
+        if (bg._s !== arka) { bg._s = arka; bg.textContent = ''; bg.hidden = !arka; if (arka) { const b = img(arka); b.addEventListener('error', () => { bg.hidden = true; }); bg.append(b); } }
+        if (g) { e.style.setProperty('--intro-blur', clamp(g.blur === undefined ? 10 : +g.blur || 0, 0, 16) + 'px'); e.style.setProperty('--intro-dim', String(clamp(g.karart === undefined ? .35 : +g.karart || 0, 0, .6))); }
+        const box = e.querySelector('[data-ui="intro-panels"], [data-ui="intro-cards"]'), key = g ? JSON.stringify(g.kartlar) : d.panels;      // the same cards are never rebuilt
+        if (box._d !== key) {
+          box._d = key; box.textContent = '';
+          if (g) {
+            box.dataset.ui = 'intro-cards'; box.setAttribute('data-ui-eski', 'intro-panels');
+            const ks = g.kartlar.slice(0, 3); box.style.setProperty('--cols', ks.length);
+            ks.forEach((k, i) => box.append(introKart(k, i, ks.length)));
+            // a layer that has not come in 1.5 s is left out (the card keeps its title and line)
+            clearTimeout(box._t); box._t = setTimeout(() => box.querySelectorAll('img').forEach(i => { if (!i.complete || !i.naturalWidth) i.remove(); }), 1500);
+          } else {
+            box.dataset.ui = 'intro-panels'; box.removeAttribute('data-ui-eski');
+            box.style.setProperty('--cols', (d.panels || []).length || 1);
+            (d.panels || []).forEach((p, i) => box.append(el('div', 'intro-panel', { data: { n: (d.panels || []).length }, style: '--i:' + i + ';--n:' + (d.panels || []).length + ';--ic-t:' + Math.round(-introGecen()) + 'ms' }, [
+              h('i', { 'data-ui-sheen': true, 'aria-hidden': 'true', style: '--d:' + Math.round(1400 + i * 6000 - introGecen()) + 'ms' }),
+              el('span', 'intro-panel-img', null, p.img ? katman({ src: p.img, hareket: 'yuzme' }, KART_IN(i), 'intro-panel-layer') : null), el('h3', 'intro-panel-title', { text: p.title }), el('p', 'intro-panel-text', { text: p.text })])));
+          }
+        }
+        qa('intro-card-num').forEach(x => num(x, x.dataset.sayi, 'moment'));      // painted once the skin's atlas is there
         q('intro-progress-fill').parentElement.style.setProperty('--p', clamp(d.progress || 0, 0, 1)); q('intro-progress').setAttribute('aria-valuenow', Math.round((d.progress || 0) * 100));
         if (d.status) q('intro-status').textContent = d.status;
       } };
+    // a tap while the entry still runs (and the game is not ready): the entry jumps to its last frame, once
+    ui.introAtla = () => { const e = q('intro'); if (!e || e.hidden || e.classList.contains('is-atla')) return false; e.classList.add('is-atla'); return true; };
+    /* the intro's own fitting (0.4.0 cards): steps until logo, cards and hint fit the window, nothing is ever cut.
+       1 the card line keeps 2 lines; 2 the card line goes; 3 the logo shrinks; 4 the card pictures shrink; 5 the logo goes (320x180) */
+    function fitIntro() {
+      const gm = q('intro-game'), cards = qa('intro-card');
+      const sigar = () => gm.scrollHeight <= gm.clientHeight + 1 && cards.every(c => c.scrollHeight <= c.clientHeight + 1 && c.scrollWidth <= c.clientWidth + 1);
+      gm.classList.add('ui-olc');      // measured without the entry motion (cards still rising)
+      for (let f = 0; f <= 5; f++) { gm.dataset.fit = f; fitTexts(gm); if (sigar()) break; }
+      gm.classList.remove('ui-olc');
+    }
 
     // big win: data { tier: big|mega|epic|max, amount, mult }  (the shell counts: ui.update('bigwin', { amount, tier }))
     S.bigwin = { moment: true,
@@ -397,7 +513,7 @@
     // card .is-lit (the light is on it), .is-picked / .is-out / .is-blank, .is-top (the drawn card is the top outcome);
     // card root .is-rolling (light running), .is-open-result, .is-top-result, .is-blank-result
     S.mystery = { moment: true, card: true,
-      build: () => el('div', 'mystery', { cls: 'ui-moment', hidden: true }, el('div', 'mystery-panel', { cls: 'ui-card' }, [el('h2', 'mystery-title', { html: T('my.title') }), el('div', 'mystery-cards'),
+      build: () => el('div', 'mystery', { cls: 'ui-moment', hidden: true }, el('div', 'mystery-panel', { cls: 'ui-card' }, [el('h2', 'mystery-title', { html: T('my.title') }), el('div', 'mystery-cards', { 'data-ui-govde': true }),
         el('p', 'mystery-result'), btn('mystery-go', { act: 'continue', data: { of: 'mystery' } }, 'bonus.continue')])),
       render(d) {
         const box = q('mystery-cards'), key = JSON.stringify(d.outcomes.map(c => [c.id, c.name, c.share, c.art, !!c.blank]));
@@ -423,7 +539,7 @@
 
     // autoplay picker: data { counts: [10, 25, ...], selected, stopOnBonus }
     S.auto = { modal: true, dismiss: true,
-      build: () => sheet('auto', '', [head('auto', 'auto.title'), el('p', 'auto-pick', { cls: 'ui-small', html: T('auto.pick') }), el('div', 'auto-grid', { cls: 'ui-grid' }),
+      build: () => sheet('auto', '', [head('auto', 'auto.title'), el('p', 'auto-pick', { cls: 'ui-small', html: T('auto.pick') }), el('div', 'auto-grid', { cls: 'ui-grid', 'data-ui-govde': true }),
         el('label', 'auto-stop', null, [h('input', { type: 'checkbox', 'data-ui': 'auto-stop-box', 'data-key': 'autoStopBonus' }), el('span', 'auto-stop-label', { html: T('auto.stopBonus') })]),
         el('div', 'auto-btns', { cls: 'ui-btns' }, btn('auto-start', { act: 'autoStart' }, 'auto.go'))]),
       render(d) {
@@ -434,7 +550,7 @@
 
     // bet picker: data { levels: [atomic], current }
     S.bet = { modal: true, dismiss: true,
-      build: () => sheet('bet', '', [head('bet', 'bet.choose'), el('div', 'bet-grid', { cls: 'ui-grid' })]),
+      build: () => sheet('bet', '', [head('bet', 'bet.choose'), el('div', 'bet-grid', { cls: 'ui-grid', 'data-ui-govde': true })]),
       render(d) {
         const g = q('bet-grid'); g.textContent = '';
         for (const v of d.levels) g.append(el('button', 'bet-level', { cls: v === d.current ? 'is-on' : '', act: 'betLevel', data: { value: v } }, num(h('span', { 'data-ui-fit': '' }), kes(v), 'price')));
@@ -578,16 +694,21 @@
       return t;
     }
     function fitText(e) {
-      if (e._kisaOn) { e._kisaOn = false; const full = e._t; e._t = undefined; num(e, full, 'bar'); }      // back to the full amount, then measure again
-      e.style.fontSize = ''; e.classList.remove('is-tight');
+      if (e._kisaOn) { e._kisaOn = false; const full = e._t; e._t = undefined; num(e, full, e.dataset.ui === 'buy-item-price' ? 'price' : 'bar'); }      // back to the full amount, then measure again
+      e.style.fontSize = ''; e.style.lineHeight = ''; e.classList.remove('is-tight');
       if (!e.offsetParent && e.offsetWidth === 0) return;
       shrink(e);
       if (e._kisa && e._kisa !== e._t && e.scrollWidth > e.clientWidth + 1) {
-        const full = e._t; num(e, e._kisa, 'bar'); e._t = full; e.setAttribute('aria-label', full); e._kisaOn = true;
-        e.style.fontSize = ''; e.classList.remove('is-tight'); shrink(e);
+        // a card price whose painted digits did not fit went back to live text (shrink): its K/M form stays live text too (0.4.0)
+        const full = e._t, live = e.dataset.ui === 'buy-item-price' && !e.classList.contains('is-painted');
+        if (live) e.textContent = e._kisa; else num(e, e._kisa, e.dataset.ui === 'buy-item-price' ? 'price' : 'bar');
+        e._t = full; e.setAttribute('aria-label', full); e._kisaOn = true;
+        e.style.fontSize = ''; e.classList.remove('is-tight'); shrink(e);      // the line box of the first pass stays (0.4.0)
       }
     }
     function shrink(e) {
+      // 0.4.0: an element may keep a larger smallest size (data-ui-min: the card price); painted digits in the mini layout keep the 9 px floor
+      const MINFS = Math.max(9, e.classList.contains('is-painted') && ui.layout === 'mini' ? 9 : +e.dataset.uiMin || 9);
       if (e.getAttribute('data-ui-fit') === 'box') {
         let fs = parseFloat(getComputedStyle(e).fontSize), n = 0;
         while ((e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) && fs > MINFS && n++ < 40) { fs = Math.max(MINFS, fs - .5); e.style.fontSize = fs + 'px'; }
@@ -595,22 +716,37 @@
       }
       const cw = e.clientWidth; let sw = e.scrollWidth;
       if (cw > 0 && sw > cw && !e.classList.contains('is-painted')) { e.classList.add('is-tight'); sw = e.scrollWidth; }
-      if (cw > 0 && sw > cw) { const fs = parseFloat(getComputedStyle(e).fontSize); e.style.fontSize = Math.max(MINFS, Math.floor(fs * cw / sw * 20) / 20) + 'px'; }
+      if (cw > 0 && sw > cw) {
+        const c = getComputedStyle(e), fs = parseFloat(c.fontSize), want = Math.floor(fs * cw / sw * 20) / 20; e.style.fontSize = Math.max(MINFS, want) + 'px';
+        // 0.4.0: a text kept above its fitting size (data-ui-min) keeps the line box it would have had, so the card around it does not grow
+        if (want < MINFS && MINFS > 9 && ui.layout === 'mini' && parseFloat(c.lineHeight)) e.style.lineHeight = (parseFloat(c.lineHeight) / fs * Math.max(9, want)).toFixed(2) + 'px';
+      }
       // a painted number that still does not fit at the smallest size goes back to live text (never cut, never under 9 px)
       if (e.classList.contains('is-painted') && e.scrollWidth > e.clientWidth + 1) { e.textContent = e._kisaOn ? e._kisa : e._t; if (!e._kisaOn) e.removeAttribute('aria-label'); e.classList.remove('is-painted'); e.style.fontSize = ''; shrink(e); }
     }
     const fitTexts = scope => { if (scope) scope.querySelectorAll('[data-ui-fit]').forEach(fitText); };
-    // a panel that does not fit steps down its density (data-fit 0 -> 2: art and secondary lines go, gaps tighten); text never goes below 9 px
+    /* a panel that does not fit steps down its density (data-fit 0 -> 2: art and secondary lines go, gaps tighten); text never goes below 9 px.
+       0.3.7 (Stake review, BG32, 3 Dec: a pop-out window cut the second row of BUY buttons): two more steps, so nothing is ever cut.
+       3: the feature menu drops the lines the confirmation and the rules repeat (description, volatility), gaps tighten again;
+       4 (last resort): the panel's body ([data-ui-govde]: the feature list, the settings rows, the grids; else the panel itself)
+       scrolls ([data-ui-scroll="y"], touch pan-y) while the head and the buttons stay in place. */
     function fitPanel(p) {
-      for (let d = 0; d <= 2; d++) { p.dataset.fit = d; fitTexts(p); if (p.scrollHeight <= p.clientHeight + 1 && p.scrollWidth <= p.clientWidth + 1) break; }
+      if (p._kaydir) { p._kaydir.removeAttribute('data-ui-scroll'); p._kaydir.scrollTop = 0; p._kaydir = null; }
+      p.classList.add('ui-olc');      // 0.4.0: measured without the cards' motion (an entering card is still 3u low; a transform is no layout)
+      for (let d = 0; d <= 4; d++) {
+        if (d === 4) { const g = p.querySelector(':scope > [data-ui-govde]') || p; if (!g.hasAttribute('data-ui-scroll')) { g.setAttribute('data-ui-scroll', 'y'); p._kaydir = g; } }
+        p.dataset.fit = d; fitTexts(p); if (p.scrollHeight <= p.clientHeight + 1 && p.scrollWidth <= p.clientWidth + 1) break;
+      }
+      p.classList.remove('ui-olc');
     }
-    function fitScreen(name) { const s = S[name]; if (!s || s.el.hidden) return; const p = s.el.querySelector('.ui-panel, .ui-card'); if (p) fitPanel(p); else fitTexts(s.el); }
+    function fitScreen(name) { const s = S[name]; if (!s || s.el.hidden) return; if (name === 'intro' && s.el.classList.contains('is-giris4') && !s.el.classList.contains('is-brand')) { fitIntro(); return; } const p = s.el.querySelector('.ui-panel, .ui-card'); if (p) fitPanel(p); else fitTexts(s.el); }
     function relayout() {
       const W = host.clientWidth, H = host.clientHeight; if (!W || !H) return;
       const L = pickLayout(W, H);
       for (const n of ['land', 'port', 'mini']) cls('ui--' + n, L.name === n);
       cls('ui--short', L.short);
       rootEl.style.setProperty('--u', L.u.toFixed(4) + 'px');
+      rootEl.style.setProperty('--ui-h', H + 'px'); rootEl.style.setProperty('--ui-w', W + 'px');      // 0.4.0: the intro cards size by the window
       const changed = ui.layout !== L.name; ui.layout = L.name; ui.u = L.u; ui.short = !!L.short;
       if (changed) for (const n of Object.keys(ui.open_)) S[n].render(ui.open_[n]);      // column counts depend on the layout
       fitTexts(q('bar'));

@@ -31,6 +31,8 @@
 .ui [data-ui-fit="box"] { white-space: normal; }
 .ui .ui-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .ui--still, .ui--still * { transition: none !important; animation: none !important; }
+.ui--still *::before, .ui--still *::after { transition: none !important; animation: none !important; }      /* 0.4.0: the shines and seals live on pseudo-elements */
+.ui .ui-olc :is([data-ui="buy-item"], [data-ui="intro-card"], [data-ui="intro-card-row"], [data-ui="intro-logo"]), .ui .ui-olc[data-ui="intro-game"] [data-ui="intro-cards"] { transform: none !important; }      /* 0.4.0: fitPanel measures the cards where they come to rest */
 
 /* painted number (skin atlas): glyph cells sized in em, so the number scales with font-size and shrinks with data-ui-fit */
 .ui .ui-num { display: inline-flex; align-items: flex-start; white-space: nowrap; line-height: 1; vertical-align: middle; }
@@ -285,8 +287,16 @@
 .ui [data-ui="buy-item-desc"] { font-size: var(--ui-fs-small); line-height: 1.15; flex: 1 0 auto; }
 .ui [data-ui="buy-item-price"] { font-size: var(--ui-fs-head); font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .ui [data-ui="buy-item-action"] { width: 100%; padding: 0 .3em; font-size: var(--ui-fs-small); }
-.ui [data-fit="1"] [data-ui="buy-item-art"], .ui [data-fit="2"] [data-ui="buy-item-art"], .ui [data-fit="1"] [data-ui="buy-sub"], .ui [data-fit="2"] [data-ui="buy-sub"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-item-art"], .ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="buy-sub"] { display: none; }
 .ui [data-fit="2"] { --ui-panel-gap: 3px; --ui-panel-pad: 4px; }
+/* 0.3.7: the last two steps (arayuz.js fitPanel). 3: the menu keeps name, price and button (the confirmation and the rules carry the
+   description), every gap at its smallest; 4: the same, and the body scrolls ([data-ui-scroll="y"] set by fitPanel) */
+.ui :is([data-fit="3"], [data-fit="4"]) { --ui-panel-gap: 2px; --ui-panel-pad: 4px; --ui-gap-s: 2px; }
+.ui :is([data-fit="3"], [data-fit="4"]) :is([data-ui="buy-item-desc"], [data-ui="buy-item-vol"], [data-ui="auto-pick"]) { display: none; }
+.ui [data-fit="4"] > [data-ui-scroll="y"] { flex: 1 1 auto; min-height: 0; }
+.ui [data-fit="4"] > [data-ui-scroll="y"], .ui :is(.ui-panel, .ui-card)[data-fit="4"][data-ui-scroll="y"] { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y;
+  scrollbar-width: thin; pointer-events: auto; }
+.ui .ui-card[data-fit="4"][data-ui-scroll="y"] { justify-content: flex-start; }
 .ui--port [data-ui="buy-list"] { grid-template-columns: minmax(0, 1fr); }
 .ui--port [data-ui="buy-item"] { display: grid; grid-template-columns: auto minmax(0, 1fr) calc(var(--u) * 31); grid-template-areas: "art name price" "art vol action" "art desc action";
   column-gap: var(--ui-panel-gap); row-gap: 2px; text-align: left; align-items: center; padding: calc(var(--ui-panel-gap) * .7); }
@@ -316,7 +326,7 @@
 .ui [data-ui="confirm-question"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="confirm-money"] { display: flex; flex-direction: column; gap: .3em; text-align: left; }
 .ui [data-ui="confirm-price"] { font-size: var(--ui-fs-head); }
-.ui [data-fit="1"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-art"], .ui [data-fit="2"] [data-ui="confirm-desc"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-art"], .ui :is([data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="confirm-desc"] { display: none; }
 .ui--mini [data-ui="confirm-art"] { display: none; }
 
 /* ---------- replay card ---------- */
@@ -372,8 +382,10 @@
 .ui [data-ui="intro-logo"] > img { max-height: 100%; object-fit: contain; }
 .ui [data-ui="intro-panels"] { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ui-panel-gap); width: min(100%, calc(var(--u) * 150)); flex: none; }
 .ui [data-ui="intro-panel"] { display: flex; flex-direction: column; align-items: center; gap: calc(var(--ui-panel-gap) * .5); padding: var(--ui-panel-gap); }
-.ui [data-ui="intro-panel-img"] { width: 100%; height: calc(var(--u) * 26); display: flex; align-items: center; justify-content: center; }
-.ui [data-ui="intro-panel-img"] > img { max-height: 100%; object-fit: contain; }
+.ui [data-ui="intro-panel-img"] { width: 100%; height: calc(var(--u) * 26); position: relative; overflow: hidden; }
+/* 6 Dec 2026 (owner, iPhone): Safari ignores a percentage max-height on an img inside a flex box and drew the card pictures at full
+   height, out of their cards and over the logo. The picture now fills its box absolutely and is fitted with object-fit (every browser). */
+.ui [data-ui="intro-panel-img"] > img, .ui [data-ui="intro-panel-img"] > [data-ui="intro-panel-layer"] { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: contain; }
 .ui [data-ui="intro-panel-title"] { font-size: var(--ui-fs-head); font-weight: 700; line-height: 1.1; }
 .ui [data-ui="intro-panel-text"] { font-size: var(--ui-fs-small); line-height: 1.2; }
 .ui [data-ui="intro-foot"] { display: flex; flex-direction: column; align-items: center; gap: var(--ui-gap-s); width: min(100%, calc(var(--u) * 80)); flex: none; }
@@ -391,6 +403,157 @@
 .ui--mini [data-ui="intro-logo"] { height: calc(var(--u) * 14); }
 .ui--mini [data-ui="intro-panel-img"] { height: calc(var(--u) * 20); }
 .ui--mini [data-ui="intro-panel"] { padding: 3px; }
+
+/* ---------- 0.4.0: living intro cards (oyun.giris) and living feature emblems ----------
+   Every move is a CSS animation of transform / opacity, computed each frame (no picture swap). The skin may rename a move
+   (--hk-<move>: keyframes name, --hk-<move>-t: length) and restyle every part; the core only places them.
+   Still mode (.ui--still: hareket=0 and prefers-reduced-motion) shows the last frame of everything (see the top of this file). */
+.ui [data-ui-sheen] { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 3; border-radius: inherit; }
+.ui [data-ui-sheen]::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 34%; transform: translateX(-160%) skewX(-14deg);
+  background: linear-gradient(90deg, transparent, var(--ui-sheen, rgba(255, 255, 255, .26)), transparent); }
+/* the moves (API.md §2 oyun.giris: nabiz, salinim, yuzme, donme, parilti, titreme, yok); --d = the layer's start (or its phase when negative) */
+.ui [data-hareket="nabiz"] { animation: var(--hk-nabiz, ui-hk-nabiz) var(--hk-nabiz-t, 2.4s) ease-in-out var(--d, 0ms) infinite; }
+.ui [data-hareket="salinim"] { animation: var(--hk-salinim, ui-hk-salinim) var(--hk-salinim-t, 3.2s) ease-in-out var(--d, 0ms) infinite; }
+.ui [data-hareket="yuzme"] { animation: var(--hk-yuzme, ui-hk-yuzme) var(--hk-yuzme-t, 3.6s) ease-in-out var(--d, 0ms) infinite; }
+.ui [data-hareket="donme"] { animation: ui-hk-donme var(--hk-donme-t, 12s) linear var(--d, 0ms) infinite; }
+.ui [data-hareket="parilti"] { animation: var(--hk-parilti, ui-hk-parilti) var(--hk-parilti-t, 1.8s) ease-in-out var(--d, 0ms) infinite; }
+.ui [data-hareket="titreme"] { animation: ui-hk-titreme .24s steps(2, jump-none) var(--d, 0ms) infinite; }
+@keyframes ui-hk-nabiz { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+@keyframes ui-hk-salinim { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes ui-hk-yuzme { 0%, 100% { transform: translateY(calc(var(--u) * -2.5)); } 50% { transform: translateY(calc(var(--u) * 2.5)); } }
+@keyframes ui-hk-donme { to { transform: rotate(360deg); } }
+@keyframes ui-hk-parilti { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes ui-hk-titreme { 0% { transform: translate(calc(var(--u) * -.4), calc(var(--u) * .2)); } 100% { transform: translate(calc(var(--u) * .4), calc(var(--u) * -.2)); } }
+/* a picture layer sits at (x, y) of its box, olcek of its size; a frame strip steps through its n frames (fps >= 24) */
+.ui :is([data-ui="intro-layer"], [data-ui="buy-item-layer"]) { position: absolute; left: calc(var(--x, .5) * 100%); top: calc(var(--y, .5) * 100%); width: calc(var(--s, 1) * 100%); height: calc(var(--s, 1) * 100%);
+  max-width: none; object-fit: contain; translate: -50% -50%; pointer-events: none; }
+.ui :is([data-ui="intro-strip"], [data-ui="buy-item-strip"]) { position: absolute; left: 50%; top: 50%; height: 100%; max-width: 100%; translate: -50% -50%; overflow: hidden; pointer-events: none; }
+.ui :is([data-ui="intro-strip"], [data-ui="buy-item-strip"]) > i { display: block; height: 100%; width: calc(var(--n, 1) * 100%); background-size: 100% 100%; background-repeat: no-repeat;
+  animation: ui-strip var(--t, 1s) steps(var(--n, 1)) var(--d, 0ms) infinite; }
+@keyframes ui-strip { to { transform: translateX(-100%); } }
+@keyframes ui-cyc2 { 0% { opacity: 0; } 12.5% { opacity: 1; } 50% { opacity: 1; } 62.5% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes ui-cyc3 { 0% { opacity: 0; } 8.33% { opacity: 1; } 33.33% { opacity: 1; } 41.67% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes ui-cyc4 { 0% { opacity: 0; } 6.25% { opacity: 1; } 25% { opacity: 1; } 31.25% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes ui-cyc5 { 0% { opacity: 0; } 5% { opacity: 1; } 20% { opacity: 1; } 25% { opacity: 0; } 100% { opacity: 0; } }
+@keyframes ui-chip2 { 0% { opacity: .62; transform: none; } 25% { opacity: 1; transform: scale(1.14); } 50% { opacity: .62; transform: none; } 100% { opacity: .62; transform: none; } }
+@keyframes ui-chip3 { 0% { opacity: .62; transform: none; } 16.67% { opacity: 1; transform: scale(1.14); } 33.33% { opacity: .62; transform: none; } 100% { opacity: .62; transform: none; } }
+@keyframes ui-chip4 { 0% { opacity: .62; transform: none; } 12.5% { opacity: 1; transform: scale(1.14); } 25% { opacity: .62; transform: none; } 100% { opacity: .62; transform: none; } }
+@keyframes ui-chip5 { 0% { opacity: .62; transform: none; } 10% { opacity: 1; transform: scale(1.14); } 20% { opacity: .62; transform: none; } 100% { opacity: .62; transform: none; } }
+@keyframes ui-sheen1 { 0% { transform: translateX(-160%) skewX(-14deg); } 11.67% { transform: translateX(360%) skewX(-14deg); } 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-sheen2 { 0% { transform: translateX(-160%) skewX(-14deg); } 5.83% { transform: translateX(360%) skewX(-14deg); } 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-sheen3 { 0% { transform: translateX(-160%) skewX(-14deg); } 3.89% { transform: translateX(360%) skewX(-14deg); } 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-sheen4 { 0% { transform: translateX(-160%) skewX(-14deg); } 2.92% { transform: translateX(360%) skewX(-14deg); } 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-sheen-buy { 0% { transform: translateX(-160%) skewX(-14deg); } 17.5% { transform: translateX(360%) skewX(-14deg); } 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-ic-in { 0% { opacity: 0; transform: translateY(calc(var(--u) * 6)) scale(.92); } 16% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes ui-ic-logo { 0% { opacity: 0; transform: scale(.86); } 100% { opacity: 1; transform: none; } }
+@keyframes ui-ic-fade { 0% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes ui-ic-zoom { 0% { transform: scale(1.08) translate(0, 0); } 100% { transform: scale(1.16) translate(-1.6%, -1.2%); } }
+@keyframes ui-ic-hint { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+@keyframes ui-ic-shine { 0% { transform: translateX(-160%) skewX(-14deg); } 25%, 100% { transform: translateX(360%) skewX(-14deg); } }
+@keyframes ui-buy-in { 0% { opacity: 0; transform: translateY(calc(var(--u) * 3)); } 100% { opacity: 1; transform: none; } }
+@keyframes ui-glow { 0%, 100% { opacity: .62; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.04); } }
+
+/* the intro: entry (cards, and the old panels too), background, logo, idle cards; a tap before the game is ready ends the entry (is-atla) */
+.ui [data-ui="intro"].is-play :is([data-ui="intro-card"], [data-ui="intro-panel"]) { animation: var(--ic-in, ui-ic-in) .38s var(--ic-ease, cubic-bezier(.2, 1.4, .4, 1)) calc(300ms + var(--i, 0) * 140ms + var(--ic-t, 0ms)) both; }
+.ui [data-ui="intro"].is-play.is-giris4 [data-ui="intro-logo"] { animation: ui-ic-logo .42s cubic-bezier(.2, 1.4, .4, 1) calc(120ms + var(--ic-t, 0ms)) both; }
+.ui [data-ui="intro"].is-play [data-ui="intro-bg"] { animation: ui-ic-fade .3s linear var(--ic-t, 0ms) both; }
+.ui [data-ui="intro"].is-play [data-ui="intro-bg"] > img { animation: ui-ic-zoom 14s ease-in-out calc(300ms + var(--ic-t, 0ms)) infinite alternate; }
+.ui [data-ui="intro"].is-atla :is([data-ui="intro-card"], [data-ui="intro-panel"], [data-ui="intro-logo"], [data-ui="intro-bg"]) { animation: none; }
+.ui :is([data-ui="intro-card"], [data-ui="intro-panel"]) > [data-ui-sheen]::before { animation: ui-sheen3 18s linear var(--d, 1400ms) infinite; }
+.ui :is([data-ui="intro-card"], [data-ui="intro-panel"])[data-n="1"] > [data-ui-sheen]::before { animation-name: ui-sheen1; animation-duration: 6s; }
+.ui :is([data-ui="intro-card"], [data-ui="intro-panel"])[data-n="2"] > [data-ui-sheen]::before { animation-name: ui-sheen2; animation-duration: 12s; }
+.ui :is([data-ui="intro-card"], [data-ui="intro-panel"])[data-n="4"] > [data-ui-sheen]::before { animation-name: ui-sheen4; animation-duration: 24s; }
+.ui [data-ui="intro"].is-giris4.is-ready [data-ui="intro-continue"] { animation: ui-ic-hint 1.6s ease-in-out infinite; }
+.ui [data-ui="intro-bg"] { position: absolute; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.ui [data-ui="intro-bg"] > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; filter: blur(var(--intro-blur, 10px)); transform: scale(1.08); }
+.ui [data-ui="intro-bg"]::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, var(--intro-dim, .35)); }
+.ui [data-ui="intro"].is-giris4 [data-ui="intro-game"] { isolation: isolate; gap: calc(var(--u) * 2.2); }
+.ui [data-ui="intro"].is-giris4 [data-ui="intro-logo"] { height: min(calc(var(--u) * 20), calc(var(--ui-h, 720px) * .22)); }
+.ui [data-ui="intro"].is-giris4 [data-ui="intro-continue"] { font-size: max(12px, var(--ui-fs-head)); }
+.ui [data-ui="intro"].is-giris4 [data-ui="intro-logo"] > img { height: 100%; width: auto; max-width: 92vw; object-fit: contain; }
+.ui [data-ui="intro-cards"] { --ic-w: calc(var(--u) * 34); --ic-gap: calc(var(--u) * 2.6); display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--ic-gap);
+  width: min(92%, calc(var(--u) * 150), calc(var(--cols, 3) * var(--ic-w) + (var(--cols, 3) - 1) * var(--ic-gap))); flex: none; }
+.ui [data-ui="intro-card"] { height: calc(var(--u) * 46); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 1); min-width: 0;
+  padding: calc(var(--u) * 2.2) calc(var(--u) * 1.8) calc(var(--u) * 2.4); text-align: center; }
+.ui [data-ui="intro-card-art"] { flex: 1 1 0; min-height: calc(var(--u) * 6); width: 100%; position: relative; }
+.ui [data-ui="intro-card-title"] { flex: none; width: 100%; font-size: max(12px, var(--ui-fs-head)); font-weight: 700; line-height: 1.1; font-family: var(--ui-font-display); }
+.ui [data-ui="intro-card-text"] { flex: none; width: 100%; font-size: max(12px, var(--ui-fs-small)); line-height: 1.2; }
+.ui [data-ui="intro-card-val"] { flex: none; display: flex; align-items: baseline; justify-content: center; max-width: 100%; overflow: hidden; font-size: calc(var(--ui-fs-title) * 1.3); font-weight: 800; line-height: 1.05;
+  font-family: var(--ui-font-display); font-variant-numeric: tabular-nums; }
+.ui [data-ui="intro-card-val"]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 34%; pointer-events: none; transform: translateX(-160%) skewX(-14deg);
+  background: linear-gradient(90deg, transparent, var(--ui-sheen, rgba(255, 255, 255, .45)), transparent); animation: ui-ic-shine 2.8s ease-in-out 1.6s infinite; }
+.ui [data-ui="intro-card-x"] { font-size: max(9px, .72em); margin-left: .05em; }
+.ui [data-ui="intro-card-row"] { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * .6); }
+.ui [data-ui="intro"].is-play [data-ui="intro-card-row"] { animation: ui-ic-row 6s ease-in-out infinite; }
+@keyframes ui-ic-row { 0%, 100% { transform: translateY(calc(var(--u) * -1.6)); } 50% { transform: translateY(calc(var(--u) * 1.6)); } }      /* the row floats; each chip takes its turn */
+.ui [data-ui="intro-chip"] { flex: 0 1 auto; min-width: 0; height: 64%; max-width: calc((100% - var(--u) * 2.4) / var(--n, 3)); object-fit: contain; opacity: .62; }
+.ui [data-ui="intro-card-row"][data-n] > [data-ui="intro-chip"] { animation: ui-chip3 1.8s ease-in-out var(--d, 0ms) infinite; }
+.ui [data-ui="intro-card-row"][data-n="2"] > [data-ui="intro-chip"] { animation-name: ui-chip2; animation-duration: 1.2s; }
+.ui [data-ui="intro-card-row"][data-n="4"] > [data-ui="intro-chip"] { animation-name: ui-chip4; animation-duration: 2.4s; }
+.ui [data-ui="intro-card-row"][data-n="5"] > [data-ui="intro-chip"] { animation-name: ui-chip5; animation-duration: 3s; }
+.ui [data-ui="intro-card-row"][data-n="1"] > [data-ui="intro-chip"] { animation-name: ui-hk-parilti; animation-duration: 1.8s; }
+/* the intro's fit steps (arayuz.js fitIntro): 1 tighter, 2 no card line, 3 smaller logo, 4 smaller card pictures, 5 no logo */
+.ui [data-ui="intro-game"]:not([data-fit="0"]) [data-ui="intro-cards"] { --ic-gap: calc(var(--u) * 1.4); }
+.ui [data-ui="intro-game"]:not([data-fit="0"]) [data-ui="intro-card"] { padding: calc(var(--u) * 1.2); gap: calc(var(--u) * .6); }
+.ui [data-ui="intro-game"]:is([data-fit="2"], [data-fit="3"], [data-fit="4"], [data-fit="5"]) [data-ui="intro-card-text"] { display: none; }
+.ui [data-ui="intro"].is-giris4 [data-ui="intro-game"]:is([data-fit="3"], [data-fit="4"]) [data-ui="intro-logo"] { height: min(calc(var(--u) * 12), calc(var(--ui-h, 720px) * .13)); }
+.ui [data-ui="intro-game"]:is([data-fit="4"], [data-fit="5"]) [data-ui="intro-card-art"] { flex: 0 1 calc(var(--u) * 6); }
+.ui [data-ui="intro-game"][data-fit="5"] [data-ui="intro-logo"] { display: none; }
+.ui--port [data-ui="intro-cards"] { grid-template-columns: minmax(0, 1fr); grid-auto-rows: calc(var(--ui-h, 844px) * .16); width: min(100%, calc(var(--u) * 100)); --ic-gap: calc(var(--u) * 2); }
+.ui--port [data-ui="intro-card"] { height: auto; display: grid; grid-template-columns: 34% minmax(0, 1fr); grid-template-rows: 1fr auto auto auto 1fr;
+  grid-template-areas: "art ." "art title" "art val" "art text" "art ."; column-gap: calc(var(--u) * 2.4); row-gap: calc(var(--u) * .8); text-align: left; padding: calc(var(--u) * 1.6) calc(var(--u) * 2.4); }
+.ui--port [data-ui="intro-card-art"] { grid-area: art; height: 100%; min-height: 0; }
+.ui--port [data-ui="intro-card-title"] { grid-area: title; }
+.ui--port [data-ui="intro-card-val"] { grid-area: val; justify-content: flex-start; }
+.ui--port [data-ui="intro-card-text"] { grid-area: text; }
+.ui--port [data-ui="intro"].is-giris4 [data-ui="intro-logo"] { height: min(calc(var(--u) * 30), calc(var(--ui-h, 844px) * .18)); }
+.ui--mini [data-ui="intro"].is-giris4 [data-ui="intro-game"] { gap: 3px; }
+.ui--mini [data-ui="intro"].is-giris4 [data-ui="intro-logo"] { height: calc(var(--ui-h, 225px) * .16); }
+.ui--mini [data-ui="intro-cards"] { --ic-gap: 6px; width: min(96%, calc(var(--ui-h, 225px) * .5 * .75 * var(--cols, 3) + 12px)); }
+.ui--mini [data-ui="intro-card"] { height: calc(var(--ui-h, 225px) * .5); padding: 4px; gap: 2px; }
+.ui--mini [data-ui="intro-card-title"] { font-size: var(--ui-fs-head); }
+.ui--mini [data-ui="intro-card-text"] { display: none; }
+.ui--mini [data-ui="intro-card-val"] { font-size: var(--ui-fs-title); }
+
+/* the feature card's emblem (and the confirmation's): light, layers, Mystery's turns, "?", the type badge; hover / focus / touch .is-hover.
+   The boxes are the 0.3.7 boxes (layout unchanged, owner 4 Dec: "ortak tasarımımızın dışına çok çıkma"): everything new is absolute. */
+.ui :is([data-ui="buy-item-art"], [data-ui="confirm-art"]) { position: relative; }
+.ui [data-ui="buy-item-glow"] { position: absolute; left: 50%; top: 50%; height: 150%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, var(--ui-glow, var(--ui-accent)), transparent 72%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ui-glow, var(--ui-accent)) 75%, transparent), color-mix(in srgb, var(--ui-glow, var(--ui-accent)) 42%, transparent) 54%, transparent 74%);
+  animation: ui-glow var(--hk-glow-t, 3s) ease-in-out var(--d, 0ms) infinite; transition: scale var(--ui-t) var(--ui-ease); }
+.ui [data-ui="buy-item-cycle"] { position: absolute; inset: 0; pointer-events: none; }
+.ui [data-ui="buy-item-cycle"] > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; opacity: 0;
+  animation: ui-cyc3 calc(var(--n, 3) * .9s) ease-in-out calc(var(--k, 0) * .9s) infinite backwards; }
+.ui [data-ui="buy-item-cycle"][data-n="2"] > img { animation-name: ui-cyc2; }
+.ui [data-ui="buy-item-cycle"][data-n="4"] > img { animation-name: ui-cyc4; }
+.ui [data-ui="buy-item-cycle"][data-n="5"] > img { animation-name: ui-cyc5; }
+.ui [data-ui="buy-item-cycle"] ~ [data-ui="buy-item-layer"] { --s: .66; --x: .5; --y: .56; }
+.ui [data-ui="buy-item-q"] { position: absolute; right: 6%; top: -8%; z-index: 2; font-size: calc(var(--u) * 5.2); font-weight: 900; line-height: 1.3; pointer-events: none; font-family: var(--ui-font-display); }
+.ui--port [data-ui="buy-item-q"] { font-size: calc(var(--u) * 6); right: -4%; }
+.ui :is([data-ui="buy-item-art"], [data-ui="confirm-art"]) > [data-ui-sheen]::before { animation: ui-sheen-buy 4s linear 1.2s infinite; }
+.ui :is([data-ui="buy-item-art"], [data-ui="confirm-art"]) > [data-ui-sheen] { border-radius: 50%; }
+.ui [data-ui="buy-item-tag"] { position: absolute; left: 0; top: 0; z-index: 4; max-width: 92%; overflow: hidden; white-space: nowrap; pointer-events: none;
+  font-size: max(9px, calc(var(--ui-fs-small) * .82)); font-weight: 800; line-height: 1.1; letter-spacing: .04em; padding: .2em .55em; text-transform: uppercase; }
+.ui--mini [data-ui="buy-item-tag"], .ui :is([data-fit="3"], [data-fit="4"]) [data-ui="buy-item-tag"] { display: none; }
+.ui [data-ui="buy-item"] { transition: transform var(--ui-t) var(--ui-ease); }
+.ui [data-ui="buy-item"].is-hover { transform: translateY(calc(var(--u) * -1)); }
+.ui [data-ui="buy-item"].is-hover [data-ui="buy-item-glow"] { scale: 1.4; }
+.ui [data-ui="confirm-art"] [data-ui="buy-item-glow"] { left: 5%; top: 5%; width: 90%; height: 90%; aspect-ratio: auto; translate: none; }      /* the confirmation panel clips: its light stays inside the picture */
+.ui [data-ui="buy-item"] :is([data-ui="buy-item-layer"], [data-ui="buy-item-strip"]) { transition: scale var(--ui-t) var(--ui-ease); }
+.ui [data-ui="buy-item"].is-hover :is([data-ui="buy-item-layer"], [data-ui="buy-item-strip"]) { scale: 1.08; }
+.ui [data-ui="buy-item"].is-on [data-ui="buy-item-glow"] { animation-duration: 1.8s; }
+.ui [data-ui="buy-list"].is-in > [data-ui="buy-item"] { animation: ui-buy-in .22s var(--ui-ease) calc(var(--i, 0) * 60ms) both; }
+.ui:is(.is-turbo1, .is-turbo2) [data-ui="buy-list"].is-in > [data-ui="buy-item"] { animation-duration: .1s; animation-delay: 0ms; }
+/* 0.4.0 price legibility (KIT-0.4-SPEC §4.4): never under 15 px (land), 13 px (portrait), 10 px (mini); figures tabular */
+.ui [data-ui="buy-item-price"] { font-size: max(15px, var(--ui-fs-head)); font-feature-settings: "tnum" 1; }
+/* the line box stays the 0.3.7 one (1.1 x the layout's body size, which data-fit lowers): a price lifted to its smallest size grows
+   inside its own line, the card around it does not (KIT-0.4-SPEC ölçüt 8, +-2 px) */
+.ui--port [data-ui="buy-item-price"] { font-size: max(13px, var(--ui-fs-body)); line-height: calc(var(--ui-fs-body) * 1.1); }
+.ui--mini [data-ui="buy-item-price"] { font-size: max(10px, var(--ui-fs-body)); line-height: calc(var(--ui-fs-body) * 1.1); }
+/* painted digits (skin numerals drawn as pictures) are full-height numerals: in the mini layout they keep the 0.3.7 size, so the picture line
+   does not push the menu to its next density step (karar: ajan, Buns gc-boyali 400x225) */
+.ui--mini [data-ui="buy-item-price"].is-painted { font-size: var(--ui-fs-body); }
 
 /* ---------- moments ---------- */
 .ui [data-ui="bigwin"] { gap: calc(var(--u) * 1.2); }
@@ -449,7 +612,7 @@
 .ui [data-ui="bonusintro-spins-label"] { font-size: var(--ui-fs-head); }
 .ui [data-ui="bonustotal-title"] { font-size: var(--ui-fs-head); font-weight: 700; }
 .ui [data-ui="bonustotal-amount"] { font-size: calc(var(--ui-fs-moment) * .8); }
-.ui [data-fit="1"] [data-ui="bonusintro-art"], .ui [data-fit="2"] [data-ui="bonusintro-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="bonusintro-art"] { display: none; }
 .ui [data-ui="mystery-panel"] { width: min(100%, calc(var(--u) * 110)); }
 .ui [data-ui="mystery-cards"] { display: grid; grid-template-columns: repeat(var(--cols, 4), minmax(0, 1fr)); gap: var(--ui-panel-gap); width: 100%; }
 .ui [data-ui="mystery-card"] { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: var(--ui-gap-s); }
@@ -457,7 +620,7 @@
 .ui [data-ui="mystery-card-art"] > img { max-height: 100%; object-fit: contain; }
 .ui [data-ui="mystery-card-name"] { font-size: var(--ui-fs-small); font-weight: 700; line-height: 1.1; }
 .ui [data-ui="mystery-card-share"] { font-size: var(--ui-fs-head); font-weight: 700; font-variant-numeric: tabular-nums; }
-.ui [data-fit="1"] [data-ui="mystery-card-art"], .ui [data-fit="2"] [data-ui="mystery-card-art"] { display: none; }
+.ui :is([data-fit="1"], [data-fit="2"], [data-fit="3"], [data-fit="4"]) [data-ui="mystery-card-art"] { display: none; }
 .ui--port [data-ui="mystery-panel"] { width: 100%; }
 .ui--port [data-ui="mystery-cards"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .ui--mini .ui-card { width: min(100%, 340px); }

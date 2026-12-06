@@ -77,3 +77,24 @@ zemin olarak kalsın, tahta tabanı barın üstünde bitsin.
   kapağı resimde uçuyor).
 - karar: ajan (büyük kazanç: boyalı BIG/MEGA/EPIC/MAX başlıkları + sahnenin kendi kutlaması; kitin jenerik patlaması gizli.
   Kart sayarken barın kazancı toplamı gösteriyor: kit davranışı, `orkestra/istekler-kit.md`'ye yazıldı; sayım bitince ikisi aynı).
+
+## Düzeltme turu 6 Aralık (v0.2.2, sahibin telefon ekran görüntüleri + 3 Ara "Poor bet UI bar" reti)
+- karar: sahip (telefonda karşılama kartlarının resimleri kartlardan taşıyordu: Safari flex içinde img'nin yüzde max-height'ını
+  yok sayıyor. `game/ui/arayuz.css` kit 0597b24 ile aynı yama: resim kutusu `position:relative; overflow:hidden`, resim mutlak dolgu
+  + `object-fit:contain`. Ölçüm `node tools/giris-bak.js`, 8 boyut, telefonlar dahil).
+- karar: sahip ("kolları tişörtten çıkmıyor, kağıt tutuşu kolun içinden geçiyor"): `art/maskot/parcalar.json` armL x 40, y 205,
+  rot 26 (kol kolluğun ağzından çıkar), handL rot 6, contract rot -26 (kağıt kalkık kolun dışında sarkar, yumruk çubuğu kavrar);
+  `tools/anim/maskot.py` kontrat yayı en çok 10°. Klipler aynı. Bakış: `python tools/anim/poz-bak.py`, oyunda `node qa/dev/anatomi.js`
+  (9 durum × 3 an, kopuk parça yok; kırpımlara şef kendisi baktı).
+- karar: şef (3 Ara reti "Poor bet UI bar": raf şeridi barın arkasına iniyordu, bar-nefes gap 0 / bar arkası %45,5). Yatayda raf
+  barın 14 css px üstünde kesilir (maske), barın arkasında yalnız düz koyu fon (`altDolgu`); büyük kazanç jetonları rafın üstünde
+  seker (`zemin`). bar-nefes 1280×720 gap 14, bar arkası %0 (PASS); 1920×1080, 1920×990, 800×450 aynı; telefon gap 76.
+- karar: şef (kit 0.3.6 → güncel kit: ui-core 0.4.0 (0.3.7 Popout S/L düzeltmesi dahil, Rat Knotwork issue'su), kukla 1.1.0 (akıcı
+  geçiş, SNAP yok), 0597b24 karşılama yaması; `node tools/kit-kur.js buns`. Paket kapısı oyunun kopyasının güncel kitle bayt bayt
+  aynı olmasını istiyor. Eski kopyalar `art/ui-yedek-6ara`, `art/sahne-yedek-6ara`).
+- karar: sahip ("sabitle", 6 Ara akşam; bonus girişinden ekran görüntüsüyle "abi siz bunu niye yapamıyorsunuz maskotsuz mu
+  yapsak"): kollar ve eller gövdeye SABİT. Parçalar tek resimden kesildiği için kolluk altında boyalı kol kökü yok; her kol
+  dönüşü kesik ya da kağıdı kolun içinden gösteriyordu. `tools/anim/maskot.py`: `FIXED` (armL/armR/handL/handR) hiçbir klipte,
+  nefeste ya da otomatik ikincil harekette dönmez (arc [0,0]). Hayat: süzülme, gövde eğimi, baş, saç, duman kuyruğu, yüz;
+  `contract_wave` artık yalnız kağıdı yumruktan sallar (-8..+3, yay en çok 6; +16'da kağıt bileğe değiyordu). Oyunda 27 anatomi
+  karesi + üç bonus girişi (`qa/dev/giris-film.js`) şefin gözüyle temiz. Studio front v4 (6 Ara ~21:30).

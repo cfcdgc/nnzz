@@ -121,9 +121,20 @@
     const maxBet = id => { const g = gm.find(m => m.mode === id); return g && g.maxBet ? g.maxBet : 0; };
     return (oyun.modlar || []).filter(m => m.tur === 'al' || m.tur === 'acKapa').map(m => {
       const price = M.cost(bet, mult(m.id)), mb = maxBet(m.id);
-      return { id: m.id, kind: m.tur === 'acKapa' ? 'toggle' : 'buy', name: (s.social && m.adSocial) || m.ad || m.id, desc: (s.social && m.cumleSocial) || m.cumle || '',
-        vol: clamp(Math.round(m.oynaklik || 3), 1, 5), price, art: m.amblem || null, on: stickyId === m.id, low: balance < price, disabled: !!(mb && bet > mb) };
+      return Object.assign({ id: m.id, kind: m.tur === 'acKapa' ? 'toggle' : 'buy', name: (s.social && m.adSocial) || m.ad || m.id, desc: (s.social && m.cumleSocial) || m.cumle || '',
+        vol: clamp(Math.round(m.oynaklik || 3), 1, 5), price, art: m.amblem || null, on: stickyId === m.id, low: balance < price, disabled: !!(mb && bet > mb) }, amblemVerisi(oyun, m, s.social));
     });
+  }
+  /* 0.4.0: what the feature card's living emblem needs (arayuz.js amblem): its kind (mystery: the mode of oyun.mystery or id "mystery";
+     ante: ante: true or id "ante"; tek: any other kept-on mode, the one-spin buy; else bonus), the game's own layers (amblemKatman:
+     [{ src, hareket }]) or frame strip (amblemKare: { src, w, h, n, fps >= 24 }), the small type badge (etiket <= 10 letters, etiketSocial)
+     and, for the Mystery card, the bonus emblems it takes turns with (oyun.bonuslar[*].kart || gorsel; never a hidden mode's). */
+  function amblemVerisi(oyun, m, social) {
+    const gizli = new Set((oyun.modlar || []).filter(x => x.tur === 'gizli').map(x => x.id));
+    const tur = m.amblemTur || ((oyun.mystery && oyun.mystery.mod === m.id) || m.id === 'mystery' ? 'mystery' : m.ante || m.id === 'ante' ? 'ante' : m.tur === 'acKapa' ? 'tek' : 'bonus');
+    const et = String((social && m.etiketSocial) || m.etiket || '').trim();
+    return { tur, katmanlar: Array.isArray(m.amblemKatman) && m.amblemKatman.length ? m.amblemKatman : null, kare: m.amblemKare && m.amblemKare.src ? m.amblemKare : null, etiket: et || null,
+      dongu: tur === 'mystery' ? Object.entries(oyun.bonuslar || {}).filter(([id]) => !gizli.has(id)).map(([, b]) => b && (b.kart || b.gorsel)).filter(Boolean) : null };
   }
 
   /* Kabuk.kurallar(oyun, config, bet, { social }) -> data for ui.open('rules', ...). Six sections in a fixed order; the game
@@ -159,12 +170,13 @@
     add('oyun.ad', oyun.ad);
     for (const m of oyun.modlar || []) {
       add('modlar.' + m.id + '.id', String(m.id).replace(/[_-]+/g, ' '));
-      add('modlar.' + m.id + '.ad', sv(m, 'ad')); add('modlar.' + m.id + '.cumle', sv(m, 'cumle'));
+      add('modlar.' + m.id + '.ad', sv(m, 'ad')); add('modlar.' + m.id + '.cumle', sv(m, 'cumle')); add('modlar.' + m.id + '.etiket', sv(m, 'etiket'));
     }
     for (const [id, b] of Object.entries(oyun.bonuslar || {})) { add('bonuslar.' + id + '.ad', sv(b, 'ad')); add('bonuslar.' + id + '.kural', sv(b, 'kural')); }
     if (oyun.secim) { add('secim.etiket', sv(oyun.secim, 'etiket')); (oyun.secim.secenekler || []).forEach((x, i) => { add('secim.' + i + '.etiket', sv(x, 'etiket')); add('secim.' + i + '.anteAd', sv(x, 'anteAd')); }); }
     if (typeof oyun.eylem === 'string') add('eylem', oyun.eylem); else if (oyun.eylem && typeof oyun.eylem === 'object') add('eylem', soc ? oyun.eylem.social || oyun.eylem.en : oyun.eylem.en);
     (oyun.paneller || []).forEach((p, i) => { add('paneller.' + i + '.baslik', sv(p, 'baslik')); add('paneller.' + i + '.metin', sv(p, 'metin')); });
+    ((oyun.giris && oyun.giris.kartlar) || []).forEach((k, i) => { if (k) { add('giris.kartlar.' + i + '.baslik', sv(k, 'baslik')); add('giris.kartlar.' + i + '.metin', sv(k, 'metin')); } });      // 0.4.0
     let K = {};
     try { K = typeof oyun.kurallar === 'function' ? oyun.kurallar({ social: soc, dil: 'en' }) || {} : (oyun.kurallar || {}); } catch (e) { add('kurallar', 'oyun.kurallar threw: ' + (e && e.message)); }
     if (soc && K.social) K = Object.assign({}, K, K.social);
@@ -330,6 +342,22 @@
     const adOf = m => (m ? (S.social && m.adSocial) || m.ad || m.id : '');
     const sos = (obj, alan) => (obj ? (S.social && obj[alan + 'Social']) || obj[alan] || '' : '');
     const hiz = () => HIZLAR[S.turbo] * (S.quick ? 1.5 : 1);
+    /* 0.4.0: the intro cards from oyun.giris (API.md §2). 2-3 cards (4+: the first 3; a single card gets the kit's 'maks' card next to it).
+       'bonuslar': the kit's title "{n} BONUSES" (n = every bonus of oyun.bonuslar, the hidden one too) unless the game gives one, and up to 5
+       bonus emblems; 'maks': the kit's "MAX WIN" and the max win from the one source the rules page uses (Kabuk.kurallar: motor.WINCAP),
+       never a number the game types; 'ozellik': the game's title, line and 1-3 picture layers (or a frame strip). Without oyun.giris: null. */
+    const girisLogo = () => (oyun.giris && oyun.giris.logo) || oyun.logo || null;
+    function girisVeri() {
+      const g = oyun.giris; if (!g || typeof g !== 'object' || !Array.isArray(g.kartlar)) return null;
+      let list = g.kartlar.filter(k => k && typeof k === 'object').slice(0, 3);
+      if (!list.length) return null;
+      if (list.length === 1 && list[0].tur !== 'maks') list = list.concat([{ tur: 'maks' }]);
+      const B = Object.values(oyun.bonuslar || {});
+      return { arka: g.arka || null, blur: g.arkaBulanik, karart: g.arkaKarart, kartlar: list.map(k => k.tur === 'bonuslar'
+        ? { tur: 'bonuslar', baslik: sos(k, 'baslik') || (B.length === 1 ? T('intro.bonusOne') : T('intro.bonusCount', { n: B.length })), metin: sos(k, 'metin'), chips: B.map(b => b && (b.kart || b.gorsel)).filter(Boolean).slice(0, 5) }
+        : k.tur === 'maks' ? { tur: 'maks', baslik: T('intro.maxWin'), sayi: Number(kurallar(oyun, S.config, bet()).maxWin || 0).toLocaleString('en-US'), gorsel: k.gorsel || null, metin: sos(k, 'metin') }
+          : { tur: 'ozellik', baslik: sos(k, 'baslik'), metin: sos(k, 'metin'), katmanlar: Array.isArray(k.katmanlar) && k.katmanlar.length ? k.katmanlar : k.gorsel ? [{ src: k.gorsel, hareket: 'yuzme' }] : null, kare: k.kare && k.kare.src ? k.kare : null }) };
+    }
     const oyunCagir = (ad, ...a) => { try { if (typeof oyun[ad] === 'function') return oyun[ad](...a); } catch (e) { root.console && root.console.error(e); } return undefined; };
     const bosta = () => S.faz === 'oyun' && !S.busy && S.auto === 0 && !S.fatal;
     const toast = (text, warn, ms) => ui.toast(text, { kind: warn ? 'warn' : 'info', ms: ms || (warn ? 4000 : 2400) });
@@ -760,7 +788,7 @@
       const price = fiyat(id);
       if (!karsilar(price, id)) return;
       pending = id; cal('tikla');
-      ui.open('confirm', { id, kind: m.tur === 'acKapa' ? 'toggle' : 'buy', name: adOf(m), desc: sos(m, 'cumle'), art: m.amblem || null, price, balanceAfter: S.balance - price, sticky: m.tur === 'acKapa' });
+      ui.open('confirm', Object.assign({ id, kind: m.tur === 'acKapa' ? 'toggle' : 'buy', name: adOf(m), desc: sos(m, 'cumle'), art: m.amblem || null, price, balanceAfter: S.balance - price, sticky: m.tur === 'acKapa' }, amblemVerisi(oyun, m, S.social)));
     }
     function onayla(d) {
       const id = pending; pending = null; ui.close('confirm');
@@ -873,13 +901,13 @@
           const ac2 = (n, d, yer) => { try { ui.open(n, d); ekle('ekran', gorunurMetin(ui.q(n), 'ekran.' + (yer || n) + ':')); } catch (e) { notlar.push(n + ': ' + (e && e.message)); } ui.close(n); };
           const mn = menu();
           if (mn.items.length) ac2('buy', mn);
-          for (const it of mn.items) ac2('confirm', { id: it.id, kind: it.kind, name: it.name, desc: it.desc, art: it.art, price: it.price, balanceAfter: S.balance - it.price, sticky: it.kind === 'toggle' }, 'confirm.' + it.id);
+          for (const it of mn.items) ac2('confirm', Object.assign({}, it, { balanceAfter: S.balance - it.price, sticky: it.kind === 'toggle' }), 'confirm.' + it.id);
           ac2('settings', ayarVerisi());
           ac2('rules', kurallar(oyun, S.config, bet(), { social: S.social, dil: ui.metin().lang, alimYok: S.J.disabledBuyFeature, ekModlar: SANAL, anteSatir: ANTE_SATIR }));
           kural = kuralKiyas();
           ac2('auto', { counts: OTOMATIK.concat([Infinity]), selected: 10, stopOnBonus: false });
           ac2('bet', { levels: S.levels, current: bet() });
-          ac2('intro', { phase: 'game', logo: oyun.logo || null, panels: (oyun.paneller || []).map(p => ({ img: p.gorsel, title: sos(p, 'baslik'), text: sos(p, 'metin') })), progress: 1, ready: true });
+          ac2('intro', { phase: 'game', logo: girisLogo(), panels: (oyun.paneller || []).map(p => ({ img: p.gorsel, title: sos(p, 'baslik'), text: sos(p, 'metin') })), giris: girisVeri(), progress: 1, ready: true });
           for (const [id, b] of Object.entries(oyun.bonuslar || {})) {
             const name = sos(b, 'ad') || adOf(modOf(id)) || id;
             ac2('bonusintro', { id, name, rule: sos(b, 'kural'), spins: 10, art: null }, 'bonusintro.' + id);
@@ -895,7 +923,7 @@
       const gor = new Set(), bulunan = sosyalBul(hepsi).filter(b => { const k = b.yer + '|' + b.ifade; if (gor.has(k)) return false; gor.add(k); return true; });
       const dolar = [];
       if (coin) {
-        for (const it of hepsi) if (it.metin.includes('$') && !/^(metin|oyun|modlar|bonuslar|paneller|kurallar|basliklar)\./.test(it.yer)) dolar.push({ yer: it.yer, metin: it.metin.slice(0, 140) });
+        for (const it of hepsi) if (it.metin.includes('$') && !/^(metin|oyun|modlar|bonuslar|paneller|giris|kurallar|basliklar)\./.test(it.yer)) dolar.push({ yer: it.yer, metin: it.metin.slice(0, 140) });
         const bal = ui.q('bar-balance-value'), bt = bal ? (bal.getAttribute('aria-label') || bal.textContent).trim() : '';
         if (!/ (GC|SC)$/.test(bt)) dolar.push({ yer: 'bar-balance-value', metin: bt + ' (does not end in GC / SC)' });
       }
@@ -927,7 +955,7 @@
       set(d) { ayarla(d); },
       rules() { ui.close('settings'); cal('ac'); ui.open('rules', kurallar(oyun, S.config, bet(), { social: S.social, dil: ui.metin().lang, alimYok: S.J.disabledBuyFeature, ekModlar: SANAL, anteSatir: ANTE_SATIR })); },
       continue(d) { if (bekleyen && bekleyen.of === 'mystery' && now() < myKilit) return; if (bekleyen && (!d.of || bekleyen.of === d.of)) bekleyen.coz(); },
-      introContinue() { if (markaBitir) markaBitir(); else if (girisHazir && girisDevam) { cal('tikla'); girisDevam(); } },
+      introContinue() { if (markaBitir) markaBitir(); else if (girisHazir && girisDevam) { cal('tikla'); girisDevam(); } else if (ui.introAtla) ui.introAtla(); },      // 0.4.0: not ready yet: the entry jumps to its end
       reload() { if (typeof o.yenile === 'function') o.yenile(); else root.location.reload(); },
       close(d) { if (d.of === 'confirm') pending = null; cal('kapa'); },
     };
@@ -986,7 +1014,7 @@
       if (root.ResizeObserver) { ro = new root.ResizeObserver(() => setTimeout(yerlestir, 0)); ro.observe(host); }
       const paneller = () => (oyun.paneller || []).map(p => ({ img: p.gorsel, title: sos(p, 'baslik'), text: sos(p, 'metin') }));
       bar({ win: 0, locked: true });
-      ui.open('intro', { phase: skin.acilis ? 'brand' : 'game', logo: oyun.logo || null, panels: paneller(), progress: 0, ready: false, status: T(S.replay ? 'rp.loading' : 'load.connecting') });
+      ui.open('intro', { phase: skin.acilis ? 'brand' : 'game', logo: girisLogo(), panels: paneller(), giris: girisVeri(), progress: 0, ready: false, status: T(S.replay ? 'rp.loading' : 'load.connecting') });
 
       // the skin's brand opening plays while the stage and the RGS get ready (a tap ends it)
       const marka = new Promise(res => {
@@ -1051,7 +1079,7 @@
       ui.ayar({ currency: S.currency, social: S.social, dil: S.lang, bayraklar: { buy: satilik, turbo: !S.J.disabledTurbo, superTurbo: !S.J.disabledTurbo && !S.J.disabledSuperTurbo, auto: !S.J.disabledAutoplay } });
       // social mode: EVERY text of the game (mode names and lines, bonus names, panels, rules, its own dictionary, titles) is checked
       if (S.social) for (const b of sosyalBul(oyunMetinleri(oyun, { social: true }))) uyar('social mode: "' + b.ifade + '" in ' + b.yer + (/^modlar\.[^.]+\.id$/.test(b.yer) ? ' (the mode name of the math files: report to the chief before renaming)' : '') + ': ' + b.metin);
-      ui.update('intro', { panels: paneller(), status: T('intro.loading') });
+      ui.update('intro', { panels: paneller(), giris: girisVeri(), status: T('intro.loading') });
       bar({ win: 0, locked: true }); jur();
       if (S.J.displaySessionTimer || S.J.displayRTP || S.J.displayNetPosition) jurT = setInterval(jur, 1000);
 
@@ -1074,9 +1102,9 @@
   }
 
   A.kabuk = {
-    surum: '0.3.0', son: null,
+    surum: '0.4.0', son: null,
     ESIKLER, KADEMELER, OTOMATIK, HIZLAR, KANCALAR, SESLER, SAYIM,
-    baslat, kademe, say, sayim, modKartlari, kurallar, ses, parcacik, mysteryPlan, MYSTERY, oyunMetinleri, sosyalBul,
+    baslat, kademe, say, sayim, modKartlari, amblemVerisi, kurallar, ses, parcacik, mysteryPlan, MYSTERY, oyunMetinleri, sosyalBul,
     // scans the running game (Kabuk.son) for restricted words and '$' in social mode: see sosyalTara in baslat
     sosyalTara: (k, op) => { const i = k && k.sosyalTara ? k : A.kabuk.son; if (!i) throw new Error('Kabuk.sosyalTara: no running game'); return i.sosyalTara(k && k.sosyalTara ? op : k); },
   };

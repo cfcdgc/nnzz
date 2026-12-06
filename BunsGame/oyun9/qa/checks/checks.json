@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-03T06:18:06.993Z",
-  "sure": 182,
+  "tarih": "2026-12-06T20:21:56.419Z",
+  "sure": 155,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -223,7 +223,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":363,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":189,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -243,7 +243,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1969,\"kisa\":401,\"slam\":1}"
+  "note": "{\"tam\":1895,\"kisa\":353,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -255,7 +255,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1907,\"hizli\":432,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1932,\"hizli\":435,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -327,7 +327,7 @@
  },
  "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
   "pass": true,
-  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":465,\"sozluk\":183,\"oyun\":63},\"not\":[]}"
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":465,\"sozluk\":186,\"oyun\":63},\"not\":[]}"
  },
  "social: no page error": {
   "pass": true,
@@ -463,7 +463,7 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":493,\"ort\":33.16,\"fps\":30.2,\"p95\":58,\"enKotu\":119.7}"
+  "note": "{\"kare\":595,\"ort\":25.13,\"fps\":39.8,\"p95\":47.1,\"enKotu\":90.1}"
  },
  "temizlik: no page error": {
   "pass": true,

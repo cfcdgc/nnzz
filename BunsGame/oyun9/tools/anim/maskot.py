@@ -22,9 +22,13 @@ WAIST = [100, 60]            # waist relative to the box centre (texture px)
 PH = {'torso': '#14b8b0', 'head': '#c98a5a', 'ponytail': '#d21f6e', 'armL': '#c98a5a', 'armR': '#c98a5a', 'handL': '#c98a5a', 'handR': '#c98a5a',
       'contract': '#f4ead0', 'tail1': '#1fd0d8', 'tail2': '#1fd0d8', 'tail3': '#1fd0d8', 'lidL': '#c98a5a', 'lidR': '#c98a5a',
       'mouth_grin': '#7a1630', 'mouth_o': '#7a1630', 'mouth_laugh': '#7a1630'}
-ARC = {'armL': [-70, 20], 'armR': [-20, 70], 'handL': [-25, 25], 'handR': [-30, 30], 'head': [-12, 12], 'tail1': [-10, 10]}
+# 6 Dec 2026, owner ("sabitle"): the arms are FIXED to the body as painted. The parts are cut from one painting with no arm root
+# under the sleeves, so every arm/hand rotation showed a seam or a scroll through the arm. Arms and hands never rotate: no clip
+# channel, no breath, no automatic follow-through (arc [0, 0] = no hinge). Life comes from the float, head, hair, tail, scroll, face.
+FIXED = ('armL', 'armR', 'handL', 'handR')
+ARC = {'armL': [0, 0], 'armR': [0, 0], 'handL': [0, 0], 'handR': [0, 0], 'head': [-12, 12], 'tail1': [-10, 10]}
 SPRING = {'ponytail': {'stiffness': 55, 'damping': 5, 'gain': 0.9, 'max': 16},
-          'contract': {'stiffness': 80, 'damping': 6, 'gain': 1.0, 'max': 18},
+          'contract': {'stiffness': 80, 'damping': 6, 'gain': 1.0, 'max': 6},
           'tail2': {'stiffness': 45, 'damping': 5, 'gain': 0.8, 'max': 12},
           'tail3': {'stiffness': 38, 'damping': 4.5, 'gain': 0.9, 'max': 16}}
 SWAP = ['lidL', 'lidR', 'mouth_grin', 'mouth_o', 'mouth_laugh']
@@ -91,7 +95,8 @@ C['fix_glasses'] = {'dur': 0.9, 'tracks': {
     'head': {'rot': [[0, 0], [0.16, 2, 'sine'], [0.36, -6, 'out'], [0.56, -5], [0.76, 0.8], [0.9, 0]],
              'y': [[0, 0], [0.36, 4, 'out'], [0.62, 3], [0.9, 0]]},
     'armL': {'rot': [[0, 0], [0.2, 4], [0.46, -3, 'out'], [0.9, 0]]}}}
-C['contract_wave'] = {'dur': 1.0, 'tracks': {
+C['contract_wave'] = {'dur': 1.0, 'tracks': {   # arms fixed (6 Dec): only the scroll flutters from the fist (contract stays outside the arm, -26 +-8)
+    'contract': {'rot': [[0, 0], [0.18, -8], [0.38, 3, 'out'], [0.58, -6], [0.78, 2], [1.0, 0]]},
     'armR': {'rot': [[0, 0], [0.16, 5], [0.34, -8, 'out'], [0.52, -2], [0.68, -6], [1.0, 0]]},
     'handR': {'rot': [[0, 0], [0.2, 6], [0.36, -10, 'out'], [0.52, 8], [0.68, -6], [0.84, 2], [1.0, 0]]}}}
 # spin: finger snap with the raised right arm: wind up (arm up, hand cocked) -> snap down fast -> recoil, ease out
@@ -184,13 +189,15 @@ STATES = {
     'bonus': {'priority': 3, 'next': 'idle'}, 'carpan': {'priority': 2}, 'cikis': {'priority': 3, 'next': 'idle'}}
 
 LAYERS = {
-    'breath': {'period': 4.0, 'parts': {'torso': {'sy': 0.016}, 'head': {'y': -2.5, 'lag': 0.1}, 'armL': {'rot': 1.4, 'lag': 0.15},
-                                        'armR': {'rot': -1.4, 'lag': 0.15}, 'tail1': {'rot': 2.5, 'lag': 0.2}, 'tail2': {'rot': 4, 'lag': 0.35},
+    'breath': {'period': 4.0, 'parts': {'torso': {'sy': 0.016}, 'head': {'y': -2.5, 'lag': 0.1}, 'tail1': {'rot': 2.5, 'lag': 0.2}, 'tail2': {'rot': 4, 'lag': 0.35},
                                         'tail3': {'rot': 6, 'lag': 0.5}}},
     'blink': {'every': [2.4, 5.5], 'dur': 0.16, 'double': 0.18, 'parts': {'lidL': {'visible': True}, 'lidR': {'visible': True}}},
     'look': {'origin': 'head', 'range': 700, 'speed': 7, 'wander': True, 'parts': {'head': {'rot': 3}}}}
 
 if __name__ == '__main__':
+    for cn in C:   # fixed arms: drop every arm/hand channel from every clip
+        for n in FIXED:
+            C[cn]['tracks'].pop(n, None)
     d = {'name': 'genie', 'size': SIZE, 'base': WAIST, 'fade': 0.16,
          'meta': {'waist': WAIST, 'drawScale': 0.5333, 'note': 'k.boyut(size[0]*0.5333, size[1]*0.5333); waist = waist offset from the box centre in texture px; slots finger (index fingertip, handL) and contractTip (scroll end)'},
          'parts': parts(), 'layers': LAYERS, 'initial': 'idle', 'states': STATES, 'clips': C}

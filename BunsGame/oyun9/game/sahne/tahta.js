@@ -293,7 +293,7 @@
       if (sp.slammed) {                             // slam: every reel that has not landed stops together, now
         const tS = sn() + Z.slam; let ilk = true; sayac.slam++;
         for (const reel of sp.reels) {
-          if (reel.vurgu) { reel.vurgu.kaldir(); reel.vurgu = null; yay('beklenti', { c: reel.c, acik: false }); }
+          if (reel.vurgu) { reel.vurgu.kaldir(); reel.vurgu = null; S.sfx('anticipation_end', { reel: reel.c, slam: true }); yay('beklenti', { c: reel.c, acik: false }); }
           if (reel.P === null || (reel.faz === 'yaklas' && reel.ti > tS)) { yaklas(sp, reel, board[reel.c], tS, { slam: true, sessiz: !ilk }); ilk = false; }
         }
       }

@@ -13,7 +13,7 @@ H1.win                  1.16  0       0       0       0       0.64    0      11.
 H1.dim                  0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
 H1.pop                  0.32  0       0       0       0       0.665   0      9.431  yes yes -   50.706
 H2.land                 0.44  0       0       0       0       0.193   100    4.695  -   yes yes 0.018 body
-H2.idle                 3.2   0       0       0       0       0.037   100    0.068  yes yes -   0     body
+H2.idle                 3.2   0       0       0       0       0.039   100    0.054  yes yes -   0     body
 H2.anticipate           0.7   0       0       0       0       0.067   100    0.478  -   yes -   0     body
 H2.win                  1.36  1.83    0       2.498   2.498   0.511   100    3.608  yes yes yes 0     body
 H2.dim                  0.18  0       0       0       0       0.027   0      1.296  -   yes yes 4.049 
@@ -21,7 +21,7 @@ H2.pop                  0.32  0       0       0       0       0.648   0      9.0
 H3.land                 0.46  0       0       0       0       0.26    19     9.278  yes yes yes 0     body
 H3.idle                 3.6   0       0       0       0       0.01    100    0.017  -   -   -   0     
 H3.anticipate           0.54  0       0       0       0       0.03    100    0.272  -   yes -   0     body
-H3.win                  1.3   0       0       0       0       0.317   100    4.543  yes yes yes 0     body
+H3.win                  1.3   0       0       0       0       0.318   100    4.543  yes yes yes 0     body
 H3.dim                  0.18  0       0       0       0       0.028   0      1.356  -   yes yes 4.189 
 H3.pop                  0.32  0       0       0       0       0.665   0      9.431  yes yes -   50.706
 H4.land                 0.42  0       0       0       0       0.133   0      5.543  yes yes yes 0     
@@ -78,16 +78,16 @@ similarity of "win" clips (1 = same motion; limit 0.85)
             BONUS     H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        WILD      
 BONUS       1.00      0.78      0.01      0.01      0.00      0.21      0.01      0.01      0.01      0.01      0.74      0.00      
 H1          0.78      1.00      0.01      0.01      0.01      0.20      0.01      0.01      0.01      0.02      0.79      0.01      
-H2          0.01      0.01      1.00      0.32      0.14      0.19      0.33      0.39      0.18      0.29      0.01      0.41      
-H3          0.01      0.01      0.32      1.00      0.27      0.00      0.39      0.31      0.23      0.46      0.01      0.30      
-H4          0.00      0.01      0.14      0.27      1.00      0.07      0.58      0.74      0.68      0.58      0.01      0.61      
+H2          0.01      0.01      1.00      0.33      0.14      0.19      0.33      0.39      0.18      0.29      0.01      0.41      
+H3          0.01      0.01      0.33      1.00      0.26      0.00      0.39      0.30      0.23      0.46      0.01      0.29      
+H4          0.00      0.01      0.14      0.26      1.00      0.07      0.58      0.74      0.68      0.58      0.01      0.61      
 H5          0.21      0.20      0.19      0.00      0.07      1.00      0.25      0.29      0.26      0.07      0.24      0.10      
 L1          0.01      0.01      0.33      0.39      0.58      0.25      1.00      0.76      0.52      0.56      0.00      0.51      
-L2          0.01      0.01      0.39      0.31      0.74      0.28      0.76      1.00      0.77      0.75      0.01      0.52      
+L2          0.01      0.01      0.39      0.30      0.74      0.28      0.76      1.00      0.77      0.75      0.01      0.52      
 L3          0.01      0.01      0.17      0.23      0.68      0.25      0.52      0.76      1.00      0.38      0.01      0.27      
 L4          0.01      0.02      0.29      0.46      0.58      0.07      0.56      0.75      0.38      1.00      0.01      0.46      
 L5          0.74      0.79      0.01      0.01      0.01      0.24      0.00      0.01      0.01      0.01      1.00      0.00      
-WILD        0.00      0.01      0.41      0.30      0.61      0.10      0.51      0.52      0.28      0.46      0.00      1.00      
+WILD        0.00      0.01      0.41      0.29      0.61      0.10      0.51      0.52      0.28      0.46      0.00      1.00      
 
 similarity of "land" clips (1 = same motion; limit 0.85)
             BONUS     H1        H2        H3        H4        H5        L1        L2        L3        L4        L5        WILD      
@@ -150,18 +150,31 @@ warnings (40):
 
 == PUPPETS (genie)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
 symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
-genie.idle              4.4   0.488   0       2.135   20.156  0.646   93     0.353  yes yes -   0     ponytail,tail1,armL,tail2,handR,handL,tail3,contract
-genie.fix_glasses       0.9   0       0       0       5.999   0.193   100    1.095  yes -   -   0.129 head,ponytail,armL,handL
-genie.contract_wave     1     0       0       0       17.951  0.473   100    2.91   yes yes yes 0.045 armR,handR,contract
-genie.spin              0.82  1.467   0       4.673   32.065  1.017   100    6.349  yes yes yes 0.376 torso,head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
-genie.anticipate        0.72  1.499   0       6.598   26.715  0.23    99     0.892  -   yes -   0     tail2,handL,tail3
-genie.react_small       0.94  0.867   0       2.4     23.357  0.64    100    5.734  yes yes yes 0.157 torso,head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
-genie.react_big         1.6   1.478   0       7.314   34.837  2.9     62     5.072  yes yes yes 0.311 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
-genie.sad               1.5   1.165   0       6.088   23.645  0.689   100    1.95   -   yes yes 0.072 head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
-genie.bonus             2.2   1.27    0       6.486   54.615  2.335   83     3.04   -   yes yes 0.301 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
-genie.carpan            1.4   2.131   0       6.374   35.879  1.065   100    3.581  yes yes yes 0.195 head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
-genie.cikis             2.4   0.949   0       5.485   27.136  2.179   58     1.588  yes yes yes 0.114 head,ponytail,tail1,armR,armL,tail2,handR,handL,tail3,contract
+genie.idle              4.4   0.505   0       1.2     20.709  0.621   86     0.281  yes yes -   0     ponytail,tail1,tail2,handR,handL,tail3,contract
+genie.fix_glasses       0.9   0       0       0       5.999   0.109   100    1.095  yes -   -   0.133 head,ponytail
+genie.contract_wave     1     0       0       0       7.892   0.112   100    1.725  -   -   -   0     contract
+genie.spin              0.82  0.561   0       1.8     5.402   0.403   100    2.257  yes yes -   0.129 torso,head,ponytail,armR,handR,handL,tail3,contract
+genie.anticipate        0.72  2.795   0       6.598   15.279  0.225   98     0.725  -   yes -   0     tail2,tail3
+genie.react_small       0.94  0.794   0       2.4     5.978   0.375   100    1.443  yes yes -   0.155 torso,head,ponytail,armR,armL,handR,handL,tail3,contract
+genie.react_big         1.6   1.193   0       5.381   22.511  2.22    36     2.808  yes yes yes 0.302 head,ponytail,tail1,tail2,tail3,contract
+genie.sad               1.5   0       0       1.117   7.028   0.306   100    0.473  -   yes yes 0.052 head,ponytail,tail2,handR,tail3,contract
+genie.bonus             2.2   1.027   0       5.048   19.199  1.734   40     1.929  yes yes yes 0.285 head,ponytail,tail1,tail2,tail3,contract
+genie.carpan            1.4   0.543   0       1.5     7.596   0.348   100    1.202  yes yes -   0.102 head,ponytail,tail2,handR,handL,tail3,contract
+genie.cikis             2.4   0.745   0       4.19    27.089  1.794   41     1.587  yes yes yes 0.112 head,ponytail,tail1,tail2,tail3,contract
 (* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
 
 PASS: no violations
+
+warnings (11):
+  - genie.idle: reaches 13.685 % into the neighbour cell
+  - genie.fix_glasses: reaches 13.435 % into the neighbour cell
+  - genie.contract_wave: reaches 16.463 % into the neighbour cell
+  - genie.spin: reaches 14.609 % into the neighbour cell
+  - genie.anticipate: reaches 12.712 % into the neighbour cell
+  - genie.react_small: reaches 13.848 % into the neighbour cell
+  - genie.react_big: reaches 18.882 % into the neighbour cell
+  - genie.sad: reaches 13.876 % into the neighbour cell
+  - genie.bonus: reaches 16.232 % into the neighbour cell
+  - genie.carpan: reaches 13.912 % into the neighbour cell
+  - genie.cikis: reaches 16.27 % into the neighbour cell
 states of genie: idle (base) p0, spin p1, anticipate (held) p1, react_small p1, react_big p2, sad p1, bonus p3, carpan p2, cikis p3

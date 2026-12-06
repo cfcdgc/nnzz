@@ -1,6 +1,6 @@
 {
  "gorunum": "buns",
- "tarih": "2026-12-03T05:12:33.166Z",
+ "tarih": "2026-12-06T17:36:31.462Z",
  "boyutlar": [
   "305x560",
   "320x568",
@@ -66,8 +66,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -359,8 +359,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -652,8 +652,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -875,8 +875,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1124,8 +1124,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1137,8 +1137,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1150,8 +1150,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1319,8 +1319,8 @@
      "scope": "buy",
      "win": "305x560",
      "u": 3.05,
-     "minFont": 9.2,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1492,8 +1492,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -1785,8 +1785,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2078,8 +2078,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2301,8 +2301,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2550,8 +2550,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2563,8 +2563,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2576,8 +2576,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2745,8 +2745,8 @@
      "scope": "buy",
      "win": "320x568",
      "u": 3.2,
-     "minFont": 9.6,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -2918,8 +2918,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -3211,8 +3211,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -3504,8 +3504,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -3727,8 +3727,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -3976,8 +3976,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -3989,8 +3989,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -4002,8 +4002,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -4171,8 +4171,8 @@
      "scope": "buy",
      "win": "360x640",
      "u": 3.6,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -4344,8 +4344,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -4637,8 +4637,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -4930,8 +4930,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5153,8 +5153,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5402,8 +5402,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5415,8 +5415,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5428,8 +5428,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5597,8 +5597,8 @@
      "scope": "buy",
      "win": "375x667",
      "u": 3.75,
-     "minFont": 11.3,
-     "minFontAt": "buy-item-desc",
+     "minFont": 9.2,
+     "minFontAt": "buy-item-tag",
      "minHit": 45,
      "minHitAt": "buy-bet-minus"
     }
@@ -5770,8 +5770,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6063,8 +6063,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6356,8 +6356,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6579,8 +6579,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6828,8 +6828,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6841,8 +6841,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -6854,8 +6854,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -7023,8 +7023,8 @@
      "scope": "buy",
      "win": "390x844",
      "u": 3.9,
-     "minFont": 11.7,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9.6,
+     "minFontAt": "buy-item-tag",
      "minHit": 46.8,
      "minHitAt": "buy-item-action#super"
     }
@@ -10048,8 +10048,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -10341,8 +10341,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -10634,8 +10634,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -10857,8 +10857,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -11106,8 +11106,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -11119,8 +11119,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -11132,8 +11132,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -11301,8 +11301,8 @@
      "scope": "buy",
      "win": "800x450",
      "u": 4.5,
-     "minFont": 10.8,
-     "minFontAt": "buy-bet-label",
+     "minFont": 9,
+     "minFontAt": "buy-item-tag",
      "minHit": 44,
      "minHitAt": "buy-bet-minus"
     }
@@ -11474,8 +11474,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -11767,8 +11767,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12060,8 +12060,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12283,8 +12283,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12532,8 +12532,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 14.7,
-     "minFontAt": "buy-item-price",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12545,8 +12545,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12558,8 +12558,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12727,8 +12727,8 @@
      "scope": "buy",
      "win": "1280x720",
      "u": 7.2,
-     "minFont": 16.2,
-     "minFontAt": "buy-bet-label",
+     "minFont": 13.3,
+     "minFontAt": "buy-item-tag",
      "minHit": 50.4,
      "minHitAt": "buy-close"
     }
@@ -12900,8 +12900,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13193,8 +13193,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13486,8 +13486,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13709,8 +13709,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13958,8 +13958,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 22.1,
-     "minFontAt": "buy-item-price",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13971,8 +13971,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -13984,8 +13984,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }
@@ -14153,8 +14153,8 @@
      "scope": "buy",
      "win": "1920x1080",
      "u": 10.8,
-     "minFont": 24,
-     "minFontAt": "buy-bet-label",
+     "minFont": 19.7,
+     "minFontAt": "buy-item-tag",
      "minHit": 75.6,
      "minHitAt": "buy-close"
     }

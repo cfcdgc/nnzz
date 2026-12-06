@@ -52,6 +52,7 @@
     'rules.disc': 'Malfunction voids all wins and plays. A consistent internet connection is required. In the event of a disconnection, reload the game to finish any uncompleted rounds. The expected return is calculated over many plays. The game display is not representative of any physical device and is for illustrative purposes only. Winnings are settled according to the amount received from the Remote Game Server and not from events within the web browser. TM and © 2026 Engine.',
     // intro
     'intro.loading': 'Loading', 'intro.continue': 'PRESS TO CONTINUE',
+    'intro.maxWin': 'MAX WIN', 'intro.bonusCount': '{n} BONUSES', 'intro.bonusOne': 'BONUS GAME',      // 0.4.0: the kit's own intro cards (oyun.giris)
     // moments
     'win.big': 'BIG WIN', 'win.mega': 'MEGA WIN', 'win.epic': 'EPIC WIN', 'win.max': 'MAX WIN', 'win.total': 'TOTAL WIN',
     'win.tap': 'Tap to continue', 'win.x': '{x}×',
@@ -126,7 +127,7 @@
     'rules.keys.menu': 'Ayarları ve bu sayfayı açar.',
     'rules.keys.sound': 'Bütün sesi açar ya da kapatır.',
     'rules.disc': 'Arıza bütün kazançları ve oyunları geçersiz kılar. Kesintisiz internet bağlantısı gerekir; bağlantı koparsa açık turu tamamlamak için oyunu yeniden yükleyin. Beklenen dönüş çok büyük sayıda tur üzerinden hesaplanır. Oyun görüntüsü yalnızca bir canlandırmadır ve fiziksel bir cihazı temsil etmez. Kazançlar tarayıcıda olanlardan değil, Uzak Oyun Sunucusunun döndürdüğü tutarlardan ödenir. TM ve © 2026 Engine.',
-    'intro.loading': 'Yükleniyor', 'intro.continue': 'DEVAM ETMEK İÇİN DOKUNUN',
+    'intro.loading': 'Yükleniyor', 'intro.continue': 'DEVAM ETMEK İÇİN DOKUNUN', 'intro.maxWin': 'MAKS. KAZANÇ', 'intro.bonusCount': '{n} BONUS', 'intro.bonusOne': 'BONUS OYUNU',
     'win.big': 'BÜYÜK KAZANÇ', 'win.mega': 'MEGA KAZANÇ', 'win.epic': 'EFSANE KAZANÇ', 'win.max': 'MAKS. KAZANÇ', 'win.total': 'TOPLAM KAZANÇ',
     'win.tap': 'Devam için dokunun',
     'bonus.spins': 'BEDAVA SPİN', 'bonus.start': 'BAŞLA', 'bonus.continue': 'DEVAM',
@@ -146,7 +147,7 @@
 
   // social overlay (stake.us): every English string that would use a restricted phrase
   const social = {
-    'bar.bet': 'PLAY', 'bar.buy': 'GET<br>BONUS',
+    'bar.bet': 'PLAY', 'bar.buy': 'GET<br>BONUS', 'intro.maxWin': 'MAX WIN', 'intro.bonusCount': '{n} FEATURES', 'intro.bonusOne': 'FEATURE GAME',
     'aria.betDn': 'Lower play amount', 'aria.betUp': 'Raise play amount', 'aria.bet': 'Choose your play amount',
     'buy.sub': 'Amounts follow your play amount.', 'buy.buy': 'PLAY', 'buy.kind.buy': 'One play',
     'cf.buy': 'Play this feature?', 'cf.cost': 'Amount', 'cf.perSpin': 'Amount per spin',

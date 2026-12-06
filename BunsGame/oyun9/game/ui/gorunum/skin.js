@@ -37,7 +37,7 @@
 
   Arayuz.gorunum({
     ad: 'buns',
-    surum: '3.2.2',
+    surum: '3.3.0',
     duzen: 'orta',                // core bar variant: SPIN in the middle between auto and turbo (ui-core arayuz.css "orta")
     taban,
 
