@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-06T20:17:25.987Z",
+ "tarih": "2026-12-07T02:07:30.430Z",
  "kurallar": {
   "yanKacis": 5,
   "kokDonme": 3,
@@ -4101,20 +4101,20 @@
       "sure": 4.4,
       "dongu": true,
       "auto": false,
-      "yanKacis": 0.505,
-      "agirlikKacis": 0.327,
-      "kutuKacis": 0.321,
+      "yanKacis": 0.527,
+      "agirlikKacis": 0.334,
+      "kutuKacis": 0.46,
       "tasma": {
-       "yan": 13.685,
+       "yan": 17.57,
        "ust": 0,
-       "alt": 0
+       "alt": 7.315
       },
       "kokDonme": 0,
       "govdeDonme": 1.2,
-      "parcaDonme": 20.709,
-      "enerji": 0.621,
-      "icEnerji": 0.536,
-      "icPay": 0.864,
+      "parcaDonme": 20.644,
+      "enerji": 0.637,
+      "icEnerji": 0.549,
+      "icPay": 0.862,
       "hareketliParca": [
        "ponytail",
        "tail1",
@@ -4124,21 +4124,21 @@
        "tail3",
        "contract"
       ],
-      "hizTepe": 0.199,
+      "hizTepe": 0.204,
       "hizTepeT": 4.133,
-      "atlama": 0.281,
+      "atlama": 0.277,
       "atlamaT": 4.05,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
-       "beklentiT": 0.767,
-       "beklentiOran": 0.726,
+       "beklentiT": 0.817,
+       "beklentiOran": 0.761,
        "eylem": true,
-       "eylemT": 2.967,
-       "eylemBoy": 3.278,
+       "eylemT": 3,
+       "eylemBoy": 3.315,
        "oturma": false,
-       "oturmaLob": 3,
-       "sonHiz": 0.861
+       "oturmaLob": 4,
+       "sonHiz": 0.881
       },
       "sonPoz": 0,
       "yalnizOlcek": false,
@@ -4146,7 +4146,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 13.685 % into the neighbour cell"
+       "reaches 17.57 % into the neighbour cell"
       ]
      },
      "fix_glasses": {
@@ -4161,9 +4161,9 @@
       "agirlikKacis": 0.393,
       "kutuKacis": 0,
       "tasma": {
-       "yan": 13.435,
+       "yan": 17.085,
        "ust": 0,
-       "alt": 0
+       "alt": 6.228
       },
       "kokDonme": 0,
       "govdeDonme": 0,
@@ -4197,7 +4197,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 13.435 % into the neighbour cell"
+       "reaches 17.085 % into the neighbour cell"
       ]
      },
      "contract_wave": {
@@ -4209,12 +4209,12 @@
       "dongu": false,
       "auto": false,
       "yanKacis": 0,
-      "agirlikKacis": 0.265,
-      "kutuKacis": 1.514,
+      "agirlikKacis": 0.156,
+      "kutuKacis": 0.527,
       "tasma": {
-       "yan": 16.463,
+       "yan": 18.138,
        "ust": 0,
-       "alt": 0
+       "alt": 6.228
       },
       "kokDonme": 0,
       "govdeDonme": 0,
@@ -4247,7 +4247,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 16.463 % into the neighbour cell"
+       "reaches 18.138 % into the neighbour cell"
       ]
      },
      "spin": {
@@ -4258,47 +4258,48 @@
       "sure": 0.82,
       "dongu": false,
       "auto": false,
-      "yanKacis": 0.561,
-      "agirlikKacis": 0.839,
-      "kutuKacis": 0.872,
+      "yanKacis": 0.619,
+      "agirlikKacis": 0.849,
+      "kutuKacis": 0.942,
       "tasma": {
-       "yan": 14.609,
+       "yan": 18.336,
        "ust": 0,
-       "alt": 0
+       "alt": 7.176
       },
       "kokDonme": 0,
       "govdeDonme": 1.8,
-      "parcaDonme": 5.402,
-      "enerji": 0.403,
-      "icEnerji": 0.403,
+      "parcaDonme": 5.419,
+      "enerji": 0.421,
+      "icEnerji": 0.421,
       "icPay": 1,
       "hareketliParca": [
        "torso",
        "head",
        "ponytail",
        "armR",
+       "tail2",
        "handR",
        "handL",
        "tail3",
        "contract"
       ],
-      "hizTepe": 3.54,
+      "hizTepe": 3.656,
       "hizTepeT": 0.217,
-      "atlama": 2.257,
+      "atlama": 2.293,
       "atlamaT": 0.217,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.2,
-       "beklentiOran": 0.833,
+       "beklentiOran": 0.835,
        "eylem": true,
        "eylemT": 0.333,
-       "eylemBoy": 1.582,
+       "eylemBoy": 1.578,
        "oturma": false,
        "oturmaLob": 1,
        "sonHiz": 0.007
       },
-      "sonPoz": 0.129,
+      "sonPoz": 0.163,
       "yalnizOlcek": false,
       "olaylar": [
        {
@@ -4315,7 +4316,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 14.609 % into the neighbour cell"
+       "reaches 18.336 % into the neighbour cell"
       ]
      },
      "anticipate": {
@@ -4326,27 +4327,27 @@
       "sure": 0.72,
       "dongu": true,
       "auto": false,
-      "yanKacis": 2.795,
-      "agirlikKacis": 2.028,
-      "kutuKacis": 1.979,
+      "yanKacis": 3.038,
+      "agirlikKacis": 1.991,
+      "kutuKacis": 2.624,
       "tasma": {
-       "yan": 12.712,
+       "yan": 15.332,
        "ust": 0,
-       "alt": 0
+       "alt": 5.517
       },
       "kokDonme": 0,
       "govdeDonme": 6.598,
-      "parcaDonme": 15.279,
-      "enerji": 0.225,
-      "icEnerji": 0.221,
-      "icPay": 0.981,
+      "parcaDonme": 15.06,
+      "enerji": 0.222,
+      "icEnerji": 0.218,
+      "icPay": 0.985,
       "hareketliParca": [
        "tail2",
        "tail3"
       ],
-      "hizTepe": 0.444,
-      "hizTepeT": 0.283,
-      "atlama": 0.725,
+      "hizTepe": 0.436,
+      "hizTepeT": 0.267,
+      "atlama": 0.714,
       "atlamaT": 0.25,
       "kisaTakas": 0,
       "evre": {
@@ -4355,10 +4356,10 @@
        "beklentiOran": 0,
        "eylem": true,
        "eylemT": 0.517,
-       "eylemBoy": 5.254,
+       "eylemBoy": 5.291,
        "oturma": false,
        "oturmaLob": 1,
-       "sonHiz": 0.785
+       "sonHiz": 0.776
       },
       "sonPoz": 0,
       "yalnizOlcek": false,
@@ -4366,7 +4367,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 12.712 % into the neighbour cell"
+       "reaches 15.332 % into the neighbour cell"
       ]
      },
      "react_small": {
@@ -4377,19 +4378,19 @@
       "sure": 0.94,
       "dongu": false,
       "auto": false,
-      "yanKacis": 0.794,
-      "agirlikKacis": 0.979,
-      "kutuKacis": 0.882,
+      "yanKacis": 0.739,
+      "agirlikKacis": 0.989,
+      "kutuKacis": 1.077,
       "tasma": {
-       "yan": 13.848,
+       "yan": 17.684,
        "ust": 0,
-       "alt": 0
+       "alt": 6.36
       },
       "kokDonme": 0,
       "govdeDonme": 2.4,
-      "parcaDonme": 5.978,
-      "enerji": 0.375,
-      "icEnerji": 0.375,
+      "parcaDonme": 5.996,
+      "enerji": 0.38,
+      "icEnerji": 0.38,
       "icPay": 1,
       "hareketliParca": [
        "torso",
@@ -4397,34 +4398,35 @@
        "ponytail",
        "armR",
        "armL",
+       "tail2",
        "handR",
        "handL",
        "tail3",
        "contract"
       ],
-      "hizTepe": 2.293,
+      "hizTepe": 2.315,
       "hizTepeT": 0.183,
-      "atlama": 1.443,
+      "atlama": 1.453,
       "atlamaT": 0.2,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.15,
-       "beklentiOran": 0.5,
+       "beklentiOran": 0.501,
        "eylem": true,
        "eylemT": 0.35,
-       "eylemBoy": 1.858,
+       "eylemBoy": 1.838,
        "oturma": false,
        "oturmaLob": 1,
-       "sonHiz": 0.01
+       "sonHiz": 0.012
       },
-      "sonPoz": 0.155,
+      "sonPoz": 0.184,
       "yalnizOlcek": false,
       "olaylar": [],
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 13.848 % into the neighbour cell"
+       "reaches 17.684 % into the neighbour cell"
       ]
      },
      "react_big": {
@@ -4435,20 +4437,20 @@
       "sure": 1.6,
       "dongu": false,
       "auto": false,
-      "yanKacis": 1.193,
-      "agirlikKacis": 1.082,
-      "kutuKacis": 1.151,
+      "yanKacis": 1.183,
+      "agirlikKacis": 1.003,
+      "kutuKacis": 0.637,
       "tasma": {
-       "yan": 18.882,
+       "yan": 21.35,
        "ust": 0,
-       "alt": 0
+       "alt": 7.912
       },
       "kokDonme": 0,
-      "govdeDonme": 5.381,
-      "parcaDonme": 22.511,
-      "enerji": 2.22,
-      "icEnerji": 0.794,
-      "icPay": 0.358,
+      "govdeDonme": 5.383,
+      "parcaDonme": 23.242,
+      "enerji": 2.341,
+      "icEnerji": 0.887,
+      "icPay": 0.379,
       "hareketliParca": [
        "head",
        "ponytail",
@@ -4457,23 +4459,23 @@
        "tail3",
        "contract"
       ],
-      "hizTepe": 5.914,
+      "hizTepe": 6,
       "hizTepeT": 0.883,
-      "atlama": 2.808,
+      "atlama": 2.863,
       "atlamaT": 0.883,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.233,
-       "beklentiOran": 0.429,
+       "beklentiOran": 0.391,
        "eylem": true,
-       "eylemT": 0.517,
-       "eylemBoy": 6.156,
+       "eylemT": 0.533,
+       "eylemBoy": 6.273,
        "oturma": true,
-       "oturmaLob": 4,
-       "sonHiz": 0.01
+       "oturmaLob": 3,
+       "sonHiz": 0.015
       },
-      "sonPoz": 0.302,
+      "sonPoz": 0.326,
       "yalnizOlcek": false,
       "olaylar": [
        {
@@ -4485,7 +4487,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 18.882 % into the neighbour cell"
+       "reaches 21.35 % into the neighbour cell"
       ]
      },
      "sad": {
@@ -4497,30 +4499,31 @@
       "dongu": false,
       "auto": false,
       "yanKacis": 0,
-      "agirlikKacis": 0.353,
-      "kutuKacis": 0.304,
+      "agirlikKacis": 0.354,
+      "kutuKacis": 0.21,
       "tasma": {
-       "yan": 13.876,
+       "yan": 17.362,
        "ust": 0,
-       "alt": 0
+       "alt": 8.499
       },
       "kokDonme": 0,
-      "govdeDonme": 1.117,
-      "parcaDonme": 7.028,
-      "enerji": 0.306,
-      "icEnerji": 0.306,
+      "govdeDonme": 1.14,
+      "parcaDonme": 7.031,
+      "enerji": 0.333,
+      "icEnerji": 0.333,
       "icPay": 1,
       "hareketliParca": [
        "head",
        "ponytail",
        "tail2",
        "handR",
+       "handL",
        "tail3",
        "contract"
       ],
-      "hizTepe": 0.947,
+      "hizTepe": 1.025,
       "hizTepeT": 0.167,
-      "atlama": 0.473,
+      "atlama": 0.569,
       "atlamaT": 0.167,
       "kisaTakas": 0,
       "evre": {
@@ -4528,19 +4531,19 @@
        "beklentiT": 0,
        "beklentiOran": 0,
        "eylem": true,
-       "eylemT": 0.617,
-       "eylemBoy": 1.655,
+       "eylemT": 0.633,
+       "eylemBoy": 1.726,
        "oturma": true,
        "oturmaLob": 3,
        "sonHiz": 0.005
       },
-      "sonPoz": 0.052,
+      "sonPoz": 0.063,
       "yalnizOlcek": false,
       "olaylar": [],
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 13.876 % into the neighbour cell"
+       "reaches 17.362 % into the neighbour cell"
       ]
      },
      "bonus": {
@@ -4552,19 +4555,19 @@
       "dongu": false,
       "auto": false,
       "yanKacis": 1.027,
-      "agirlikKacis": 0.721,
-      "kutuKacis": 0.948,
+      "agirlikKacis": 0.771,
+      "kutuKacis": 0.627,
       "tasma": {
-       "yan": 16.232,
+       "yan": 19.857,
        "ust": 0,
-       "alt": 0
+       "alt": 6.606
       },
       "kokDonme": 0,
-      "govdeDonme": 5.048,
-      "parcaDonme": 19.199,
-      "enerji": 1.734,
-      "icEnerji": 0.686,
-      "icPay": 0.396,
+      "govdeDonme": 4.72,
+      "parcaDonme": 19.668,
+      "enerji": 1.781,
+      "icEnerji": 0.748,
+      "icPay": 0.42,
       "hareketliParca": [
        "head",
        "ponytail",
@@ -4573,23 +4576,23 @@
        "tail3",
        "contract"
       ],
-      "hizTepe": 3.885,
+      "hizTepe": 3.908,
       "hizTepeT": 0.267,
-      "atlama": 1.929,
+      "atlama": 1.956,
       "atlamaT": 0.267,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.217,
-       "beklentiOran": 0.167,
+       "beklentiOran": 0.164,
        "eylem": true,
-       "eylemT": 0.567,
-       "eylemBoy": 6.165,
+       "eylemT": 0.583,
+       "eylemBoy": 6.027,
        "oturma": true,
-       "oturmaLob": 7,
-       "sonHiz": 0.02
+       "oturmaLob": 8,
+       "sonHiz": 0.028
       },
-      "sonPoz": 0.285,
+      "sonPoz": 0.375,
       "yalnizOlcek": false,
       "olaylar": [
        {
@@ -4601,7 +4604,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 16.232 % into the neighbour cell"
+       "reaches 19.857 % into the neighbour cell"
       ]
      },
      "carpan": {
@@ -4612,19 +4615,19 @@
       "sure": 1.4,
       "dongu": false,
       "auto": false,
-      "yanKacis": 0.543,
-      "agirlikKacis": 0.77,
-      "kutuKacis": 0.474,
+      "yanKacis": 0.713,
+      "agirlikKacis": 0.772,
+      "kutuKacis": 0.609,
       "tasma": {
-       "yan": 13.912,
+       "yan": 17.779,
        "ust": 0,
-       "alt": 0
+       "alt": 8.181
       },
       "kokDonme": 0,
-      "govdeDonme": 1.5,
-      "parcaDonme": 7.596,
-      "enerji": 0.348,
-      "icEnerji": 0.348,
+      "govdeDonme": 2.029,
+      "parcaDonme": 7.591,
+      "enerji": 0.367,
+      "icEnerji": 0.367,
       "icPay": 1,
       "hareketliParca": [
        "head",
@@ -4635,23 +4638,23 @@
        "tail3",
        "contract"
       ],
-      "hizTepe": 1.25,
+      "hizTepe": 1.315,
       "hizTepeT": 0.217,
-      "atlama": 1.202,
+      "atlama": 1.21,
       "atlamaT": 0.217,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.167,
-       "beklentiOran": 0.194,
+       "beklentiOran": 0.206,
        "eylem": true,
        "eylemT": 0.883,
-       "eylemBoy": 1.994,
+       "eylemBoy": 2.023,
        "oturma": false,
        "oturmaLob": 1,
-       "sonHiz": 0.019
+       "sonHiz": 0.021
       },
-      "sonPoz": 0.102,
+      "sonPoz": 0.119,
       "yalnizOlcek": false,
       "olaylar": [
        {
@@ -4663,7 +4666,7 @@
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 13.912 % into the neighbour cell"
+       "reaches 17.779 % into the neighbour cell"
       ]
      },
      "cikis": {
@@ -4674,20 +4677,20 @@
       "sure": 2.4,
       "dongu": false,
       "auto": false,
-      "yanKacis": 0.745,
-      "agirlikKacis": 0.497,
-      "kutuKacis": 1.167,
+      "yanKacis": 0.785,
+      "agirlikKacis": 0.527,
+      "kutuKacis": 0.632,
       "tasma": {
-       "yan": 16.27,
-       "ust": 0.703,
-       "alt": 15.151
+       "yan": 19.874,
+       "ust": 1.806,
+       "alt": 27.387
       },
       "kokDonme": 0,
-      "govdeDonme": 4.19,
-      "parcaDonme": 27.089,
-      "enerji": 1.794,
-      "icEnerji": 0.726,
-      "icPay": 0.405,
+      "govdeDonme": 4.168,
+      "parcaDonme": 27.495,
+      "enerji": 1.848,
+      "icEnerji": 0.807,
+      "icPay": 0.437,
       "hareketliParca": [
        "head",
        "ponytail",
@@ -4696,29 +4699,29 @@
        "tail3",
        "contract"
       ],
-      "hizTepe": 3.723,
+      "hizTepe": 3.716,
       "hizTepeT": 0.283,
-      "atlama": 1.587,
+      "atlama": 1.605,
       "atlamaT": 0.283,
       "kisaTakas": 0,
       "evre": {
        "beklenti": true,
        "beklentiT": 0.25,
-       "beklentiOran": 0.215,
+       "beklentiOran": 0.198,
        "eylem": true,
-       "eylemT": 0.983,
-       "eylemBoy": 8.93,
+       "eylemT": 1,
+       "eylemBoy": 9.595,
        "oturma": true,
        "oturmaLob": 3,
-       "sonHiz": 0.017
+       "sonHiz": 0.02
       },
-      "sonPoz": 0.112,
+      "sonPoz": 0.121,
       "yalnizOlcek": false,
       "olaylar": [],
       "uyarilar": [],
       "ihlal": [],
       "uyari": [
-       "reaches 16.27 % into the neighbour cell"
+       "reaches 19.874 % into the neighbour cell"
       ]
      }
     },
@@ -4729,17 +4732,17 @@
   "benzerlik": {},
   "ihlal": [],
   "uyari": [
-   "genie.idle: reaches 13.685 % into the neighbour cell",
-   "genie.fix_glasses: reaches 13.435 % into the neighbour cell",
-   "genie.contract_wave: reaches 16.463 % into the neighbour cell",
-   "genie.spin: reaches 14.609 % into the neighbour cell",
-   "genie.anticipate: reaches 12.712 % into the neighbour cell",
-   "genie.react_small: reaches 13.848 % into the neighbour cell",
-   "genie.react_big: reaches 18.882 % into the neighbour cell",
-   "genie.sad: reaches 13.876 % into the neighbour cell",
-   "genie.bonus: reaches 16.232 % into the neighbour cell",
-   "genie.carpan: reaches 13.912 % into the neighbour cell",
-   "genie.cikis: reaches 16.27 % into the neighbour cell"
+   "genie.idle: reaches 17.57 % into the neighbour cell",
+   "genie.fix_glasses: reaches 17.085 % into the neighbour cell",
+   "genie.contract_wave: reaches 18.138 % into the neighbour cell",
+   "genie.spin: reaches 18.336 % into the neighbour cell",
+   "genie.anticipate: reaches 15.332 % into the neighbour cell",
+   "genie.react_small: reaches 17.684 % into the neighbour cell",
+   "genie.react_big: reaches 21.35 % into the neighbour cell",
+   "genie.sad: reaches 17.362 % into the neighbour cell",
+   "genie.bonus: reaches 19.857 % into the neighbour cell",
+   "genie.carpan: reaches 17.779 % into the neighbour cell",
+   "genie.cikis: reaches 19.874 % into the neighbour cell"
   ],
   "gecti": true
  }

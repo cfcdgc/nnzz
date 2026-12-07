@@ -61,7 +61,7 @@ def parts():
     # slots (not drawn): index finger tip of the pointing hand, end of the contract scroll
     hl, ct = by['handL'], by['contract']
     out.append({'name': 'finger', 'parent': 'handL', 'slot': True, 'x': r1(0 - hl['pivot'][0] * hl['size'][0]),
-                'y': r1(12.5 - hl['pivot'][1] * hl['size'][1]), 'z': 7})
+                'y': r1(12.5 - hl['pivot'][1] * hl['size'][1]), 'z': 6.5})
     out.append({'name': 'contractTip', 'parent': 'contract', 'slot': True, 'x': r1(139 - ct['pivot'][0] * ct['size'][0]),
                 'y': r1(366 - ct['pivot'][1] * ct['size'][1]), 'z': 4})
     return out

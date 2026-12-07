@@ -150,31 +150,31 @@ warnings (40):
 
 == PUPPETS (genie)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
 symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
-genie.idle              4.4   0.505   0       1.2     20.709  0.621   86     0.281  yes yes -   0     ponytail,tail1,tail2,handR,handL,tail3,contract
+genie.idle              4.4   0.527   0       1.2     20.644  0.637   86     0.277  yes yes -   0     ponytail,tail1,tail2,handR,handL,tail3,contract
 genie.fix_glasses       0.9   0       0       0       5.999   0.109   100    1.095  yes -   -   0.133 head,ponytail
 genie.contract_wave     1     0       0       0       7.892   0.112   100    1.725  -   -   -   0     contract
-genie.spin              0.82  0.561   0       1.8     5.402   0.403   100    2.257  yes yes -   0.129 torso,head,ponytail,armR,handR,handL,tail3,contract
-genie.anticipate        0.72  2.795   0       6.598   15.279  0.225   98     0.725  -   yes -   0     tail2,tail3
-genie.react_small       0.94  0.794   0       2.4     5.978   0.375   100    1.443  yes yes -   0.155 torso,head,ponytail,armR,armL,handR,handL,tail3,contract
-genie.react_big         1.6   1.193   0       5.381   22.511  2.22    36     2.808  yes yes yes 0.302 head,ponytail,tail1,tail2,tail3,contract
-genie.sad               1.5   0       0       1.117   7.028   0.306   100    0.473  -   yes yes 0.052 head,ponytail,tail2,handR,tail3,contract
-genie.bonus             2.2   1.027   0       5.048   19.199  1.734   40     1.929  yes yes yes 0.285 head,ponytail,tail1,tail2,tail3,contract
-genie.carpan            1.4   0.543   0       1.5     7.596   0.348   100    1.202  yes yes -   0.102 head,ponytail,tail2,handR,handL,tail3,contract
-genie.cikis             2.4   0.745   0       4.19    27.089  1.794   41     1.587  yes yes yes 0.112 head,ponytail,tail1,tail2,tail3,contract
+genie.spin              0.82  0.619   0       1.8     5.419   0.421   100    2.293  yes yes -   0.163 torso,head,ponytail,armR,tail2,handR,handL,tail3,contract
+genie.anticipate        0.72  3.038   0       6.598   15.06   0.222   99     0.714  -   yes -   0     tail2,tail3
+genie.react_small       0.94  0.739   0       2.4     5.996   0.38    100    1.453  yes yes -   0.184 torso,head,ponytail,armR,armL,tail2,handR,handL,tail3,contract
+genie.react_big         1.6   1.183   0       5.383   23.242  2.341   38     2.863  yes yes yes 0.326 head,ponytail,tail1,tail2,tail3,contract
+genie.sad               1.5   0       0       1.14    7.031   0.333   100    0.569  -   yes yes 0.063 head,ponytail,tail2,handR,handL,tail3,contract
+genie.bonus             2.2   1.027   0       4.72    19.668  1.781   42     1.956  yes yes yes 0.375 head,ponytail,tail1,tail2,tail3,contract
+genie.carpan            1.4   0.713   0       2.029   7.591   0.367   100    1.21   yes yes -   0.119 head,ponytail,tail2,handR,handL,tail3,contract
+genie.cikis             2.4   0.785   0       4.168   27.495  1.848   44     1.605  yes yes yes 0.121 head,ponytail,tail1,tail2,tail3,contract
 (* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
 
 PASS: no violations
 
 warnings (11):
-  - genie.idle: reaches 13.685 % into the neighbour cell
-  - genie.fix_glasses: reaches 13.435 % into the neighbour cell
-  - genie.contract_wave: reaches 16.463 % into the neighbour cell
-  - genie.spin: reaches 14.609 % into the neighbour cell
-  - genie.anticipate: reaches 12.712 % into the neighbour cell
-  - genie.react_small: reaches 13.848 % into the neighbour cell
-  - genie.react_big: reaches 18.882 % into the neighbour cell
-  - genie.sad: reaches 13.876 % into the neighbour cell
-  - genie.bonus: reaches 16.232 % into the neighbour cell
-  - genie.carpan: reaches 13.912 % into the neighbour cell
-  - genie.cikis: reaches 16.27 % into the neighbour cell
+  - genie.idle: reaches 17.57 % into the neighbour cell
+  - genie.fix_glasses: reaches 17.085 % into the neighbour cell
+  - genie.contract_wave: reaches 18.138 % into the neighbour cell
+  - genie.spin: reaches 18.336 % into the neighbour cell
+  - genie.anticipate: reaches 15.332 % into the neighbour cell
+  - genie.react_small: reaches 17.684 % into the neighbour cell
+  - genie.react_big: reaches 21.35 % into the neighbour cell
+  - genie.sad: reaches 17.362 % into the neighbour cell
+  - genie.bonus: reaches 19.857 % into the neighbour cell
+  - genie.carpan: reaches 17.779 % into the neighbour cell
+  - genie.cikis: reaches 19.874 % into the neighbour cell
 states of genie: idle (base) p0, spin p1, anticipate (held) p1, react_small p1, react_big p2, sad p1, bonus p3, carpan p2, cikis p3

@@ -2,8 +2,8 @@
  "_meta": {
   "stage": "real",
   "marka": "buns",
-  "tarih": "2026-12-06T20:21:56.419Z",
-  "sure": 155,
+  "tarih": "2026-12-07T02:07:30.215Z",
+  "sure": 252,
   "tam": true,
   "gruplar": [
    "kurulum",
@@ -223,7 +223,7 @@
  },
  "skip: skip: the rest of the bonus is NOT played (a real-speed bonus would take far longer)": {
   "pass": true,
-  "note": "{\"r\":true,\"ms\":189,\"fsSpin\":2}"
+  "note": "{\"r\":true,\"ms\":186,\"fsSpin\":2}"
  },
  "skip: skip: the total card shows the FULL bonus win": {
   "pass": true,
@@ -243,7 +243,7 @@
  },
  "slam: slam stop: the spin ends at once (the stage is told once)": {
   "pass": true,
-  "note": "{\"tam\":1895,\"kisa\":353,\"slam\":1}"
+  "note": "{\"tam\":1905,\"kisa\":386,\"slam\":1}"
  },
  "slam: after a slam the clock is back to normal": {
   "pass": true,
@@ -255,7 +255,7 @@
  },
  "turbo: turbo: the stage is told the speed and the spin is shorter": {
   "pass": true,
-  "note": "{\"normal\":1932,\"hizli\":435,\"hiz\":[[2,1,false],[4,2,false]]}"
+  "note": "{\"normal\":1888,\"hizli\":412,\"hiz\":[[2,1,false],[4,2,false]]}"
  },
  "turbo: no page error": {
   "pass": true,
@@ -339,7 +339,7 @@
  },
  "buyuk: big win: the stage celebrates behind the card (rays + coin fountain running)": {
   "pass": true,
-  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"serit\":3,\"muhur\":3,\"fx\":3,\"goster\":1}"
+  "note": "{\"tur\":1,\"olay\":{\"reveal\":1,\"win\":1,\"finalWin\":1},\"kutlama\":1,\"gecis\":0,\"serit\":3,\"muhur\":3,\"fx\":4,\"goster\":1}"
  },
  "buyuk: big win: the celebration ends with the card; the amount is the RGS's": {
   "pass": true,
@@ -463,7 +463,7 @@
  },
  "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
   "pass": true,
-  "note": "{\"kare\":595,\"ort\":25.13,\"fps\":39.8,\"p95\":47.1,\"enKotu\":90.1}"
+  "note": "{\"kare\":512,\"ort\":30.55,\"fps\":32.7,\"p95\":55.9,\"enKotu\":80.3}"
  },
  "temizlik: no page error": {
   "pass": true,

@@ -98,3 +98,15 @@ zemin olarak kalsın, tahta tabanı barın üstünde bitsin.
   nefeste ya da otomatik ikincil harekette dönmez (arc [0,0]). Hayat: süzülme, gövde eğimi, baş, saç, duman kuyruğu, yüz;
   `contract_wave` artık yalnız kağıdı yumruktan sallar (-8..+3, yay en çok 6; +16'da kağıt bileğe değiyordu). Oyunda 27 anatomi
   karesi + üç bonus girişi (`qa/dev/giris-film.js`) şefin gözüyle temiz. Studio front v4 (6 Ara ~21:30).
+
+## 7 Aralık (v0.2.3, sahibin Kukla Masası düzenlemesi)
+- karar: sahip (Kukla Masası'nda kendi eliyle, 6 Ara 23:37–23:38; "Olmuş", sonra "düzelttim gönder ikisini"): baş x 172,57 y 27,31;
+  armL x 61,56 y 188,82 z 8,5; armR x 290,89 z 7,5; handL z 5,5; handR z 4,5; torso z 8; contract x 60,9 y 62,32 z 10 (kağıt
+  yumruğun önünde); tail2 x 206,51 y 213,7; tail3 x 129,95 y 180,88. Değerler `art/maskot/parcalar.json`'da; `maskot.py`
+  aynı dosyayı yeniden üretiyor (yalnız yuvarlama). Önceki dosyalar `.kukla-masa-yedek/` (commit edilmez).
+- karar: şef (`finger` üreticinin kendi parçası, kaynakta yok: `tools/anim/maskot.py` z 7 → 6,5, sahibin el sırasına uyar).
+- not: tail2/tail3 oyunda çizilmiyor (`renderable=false`); duman lambadan tail1'e kod şeridi (`kuyrukKur`). Kukla Masası'nda
+  görülen kuyruk ek yeri oyunda yok.
+- not: ilk kayıt denemesi kayboldu (şef test sunucusunu kapatmıştı, uygulama sessizce başarısız oldu). Kukla Masası artık kayıt
+  hatasında uyarı veriyor ve taslağı yerelde tutuyor (studio-kit d6b700b).
+- kapılar: anatomi 27/27 kare kopuksuz (`qa/dev/anatomi.js`), giriş filmi, `checks.js`, `kanit.js`; paket v0.2.3.

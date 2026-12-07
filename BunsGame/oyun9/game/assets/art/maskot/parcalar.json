@@ -38,8 +38,8 @@
    "parent": "tail2",
    "rot": 0,
    "z": 1,
-   "x": 177.0,
-   "y": 175.5,
+   "x": 129.95,
+   "y": 180.88,
    "rest_world": [
     178.5,
     274.5,
@@ -60,8 +60,8 @@
    "parent": "tail1",
    "rot": 0,
    "z": 2,
-   "x": 266.2,
-   "y": 130.5,
+   "x": 206.51,
+   "y": 213.7,
    "rest_world": [
     132.0,
     116.2,
@@ -103,9 +103,9 @@
    ],
    "parent": "handR",
    "rot": -26,
-   "z": 4,
-   "x": 59.2,
-   "y": 52.5,
+   "z": 10,
+   "x": 60.9,
+   "y": 62.32,
    "rest_world": [
     185.8,
     -354.6,
@@ -124,10 +124,10 @@
     0.9191
    ],
    "parent": "armR",
-   "rot": 40,
-   "z": 5,
-   "x": 199.5,
-   "y": 16.5,
+   "rot": 18,
+   "z": 4.5,
+   "x": 195.5,
+   "y": 20.2,
    "rest_world": [
     179.1,
     -284.9,
@@ -147,9 +147,9 @@
    ],
    "parent": "torso",
    "rot": -52,
-   "z": 6,
-   "x": 300.0,
-   "y": 143.2,
+   "z": 7.5,
+   "x": 290.89,
+   "y": 158.7,
    "rest_world": [
     111.8,
     -111.0,
@@ -168,10 +168,10 @@
     0.5036
    ],
    "parent": "armL",
-   "rot": 6,
-   "z": 7,
-   "x": 31.5,
-   "y": 75.8,
+   "rot": 2,
+   "z": 5.5,
+   "x": 23.5,
+   "y": 64.6,
    "rest_world": [
     -361.3,
     -184.0,
@@ -191,9 +191,9 @@
    ],
    "parent": "torso",
    "rot": 26,
-   "z": 8,
-   "x": 40.0,
-   "y": 205.0,
+   "z": 8.5,
+   "x": 61.56,
+   "y": 188.82,
    "rest_world": [
     -153.8,
     -91.5,
@@ -213,7 +213,7 @@
    ],
    "parent": null,
    "rot": 0,
-   "z": 9,
+   "z": 8,
    "rest_world": [
     0.0,
     0.0,
@@ -234,8 +234,8 @@
    "parent": "torso",
    "rot": 0,
    "z": 10,
-   "x": 163.5,
-   "y": 38.2,
+   "x": 172.57,
+   "y": 27.31,
    "rest_world": [
     -24.8,
     -216.0,
@@ -358,5 +358,7 @@
    ]
   }
  ],
- "note2": "6 Dec 2026 (owner): armL attach moved down into the sleeve opening (34.5,162.8 -> 40,205; rot 32 -> 26, handL 0 -> 6); contract rot 12 -> -26 so the scroll hangs outside the raised forearm, rod gripped by the fist. Old file art/parcalar-yedek-6ara.json."
+ "note2": "6 Dec 2026 (owner): armL attach moved down into the sleeve opening (34.5,162.8 -> 40,205; rot 32 -> 26, handL 0 -> 6); contract rot 12 -> -26 so the scroll hangs outside the raised forearm, rod gripped by the fist. Old file art/parcalar-yedek-6ara.json.",
+ "note3": "6 Dec 2026 evening (owner: 'is this hand coming from the wrist?'): handR rot 40 -> 18, attach (199.5,16.5) -> (197,24): the fist's wrist now runs along the forearm axis into the middle of the cuff (it leaned left and its wrist stub stood out beside the cuff). handL rot 6 -> 2, attach (31.5,75.8) -> (30,70): the palm heel no longer shows under the cuff. Later: the cuffs' painted flat skin disk and far rim are cleared (tools/anim/bilezik-ac.py --arka, backups art/arm*-yedek-6ara.webp) and handR sits deeper (195,34): the fist comes straight out of the cuff's mouth.",
+ "note4": "6 Dec 2026 ~22:00: owner's own values from the drag-and-drop editor (qa/kol-duzenle.html): {\"handL\": {\"x\": 23.5, \"y\": 64.6, \"rot\": 2}, \"armR\": {\"x\": 292.2, \"y\": 158.7, \"rot\": -52}, \"handR\": {\"x\": 195.5, \"y\": 20.2, \"rot\": 18}}"
 }
