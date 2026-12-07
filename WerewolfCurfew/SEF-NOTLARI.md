@@ -133,3 +133,13 @@ Oyunun içinde tam boy ekran görüntüsüyle (boşta + kazançta hamle) **kendi
   Full Moon tabelası için tek düzenleme (0,054 $; defter 1,535 $ / 1,85 $): yalnız tabelanın alanı plakaya döner. Telefon büyük
   kazanç ipucu kit'te; oyun tarafı yalnız arkasını sakinleştirir (ay çarpanı söner, koyu şerit). WILD için yeni görsel yok, mevcut
   kalın şerit büyütüldü.
+
+## 7 Aralık 2026: kurt oyundan silindi (v0.2.2, Studio front v4)
+- karar: sahip ("ÇABUK BUNU FRONTENDDEN SİL MASKOTSUZ KALSIN") — yayındaki oyunda kurdun kolu kopuk göründü. `sahne-oyun.js`
+  `kurtGizle`: kuklanın boyalı her parçası `renderable = false` (kukla `.visible`'a dokunur, `.renderable`'a değil; kalıcı gizli).
+  Kapı, tahta, ay penceresi, tahtalar ayrı nesneler, çizilmeye devam eder. Bonus girişlerindeki kurt da gizli; pençe izleri kaldı.
+  `ERISIM = null`: yerleşim yalnız kapı çerçevesine göre; dikeyde tahta ortalandı (kurt sağda yer kaplamıyor).
+- test: checks 172/174 (2 FAIL "kit kopyası güncel değil": oyun onaylı kitin kopyasını taşıyor, bilinen); yatay, dikey, bonus girişi
+  kareleri bakıldı, sayfa hatası yok. Paket elle: `release/v0.2.2/frontend` = v0.2.1 + yeni `sahne-oyun.js` (Studio: 1 dosya, 472 aynı).
+- Studio: front v4 yayınlandı. Oyun canlı; yeni front Engine onayıyla yayına girer. Approval thread kapalı; açmak sahibin sözüyle.
+- WebGL basamak düzeltmesi (kit d373c96) bu sürüme konmadı (sahip: Genie/Mimic için "şimdilik bekle").

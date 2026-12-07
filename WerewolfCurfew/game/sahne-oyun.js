@@ -82,7 +82,7 @@
     rakam = await rakamAtlasi(o.ui || 'ui/');
     S.Efekt.dokuKoy('para', S.doku.al('sym/c/H1_tip'));
     ilerleme(0.75);
-    ERISIM = erisimOlc(mt);
+    ERISIM = null;   // 7 Dec 2026: the werewolf is hidden (kurtGizle), the layout fits the door frame alone (was erisimOlc(mt))
     arkaKur(); kapiKur(mt); tahtaKur(5); ayKur(); hayatKur();
     S.dinle('fit', diz); diz();
     S.test.kaydet('oyun', () => ({ bonus: durum.bonus, turbo: durum.turbo, mesgul: durum.mesgul, sayac: SO.sayac, maskot: kurt ? kurt.durum : null,
@@ -309,6 +309,7 @@
     grup = new P.Container(); grup.label = 'kapiGrup'; S.katman.sahne.addChild(grup);
     kurt = S.Kukla.olustur(tanim, { tohum: 27 }); kurt.boyut(520, 760); kurt.on('fx', e => fx(e, kurt));
     kurt.view.position.set(NECK[0], NECK[1]); grup.addChild(kurt.view);
+    kurtGizle(kurt);   // 7 Dec 2026, owner: no werewolf on screen ("maskotsuz kalsin"); the puppet stays only as the door group's frame of reference
     const tahtalar = spr('board/planks', PLANK.w, { ax: 0, ay: 0 }); tahtalar.label = 'tahtalar'; tahtalar.scale.y = PLANK.h / tahtalar.texture.height;
     tahtalar.position.set(...T_(PLANK.x, PLANK.y)); kurt.araya(tahtalar, 0.5, { uzay: 'tanim' });
     tahtaKap = new P.Container(); tahtaKap.label = 'tahtaKap'; tahtaKap.position.set(...T_(TAHTA_M[0], TAHTA_M[1])); kurt.araya(tahtaKap, 1, { uzay: 'tanim' });
@@ -423,9 +424,9 @@
       // (was a hand-set f.w / 905; 2 Dec night); where his head is under the logo, the room it rises above the frame is kept too
       // the group stands on the floor: the front barricade's foot (742) on the top of the bar, the logo at the top, the sky between
       // (2 Dec night audit K14: the crates floated in the middle of the screen over an empty band of fog)
-      const E = ERISIM || { ust: 0, sol: KAPI.x + KAPI.w, sag: 1203 }, gen = E.sag + 12 - KAPI.x, AYAK = 742, ust0 = f.y + m;
+      const E = ERISIM || { ust: 0, sol: KAPI.x, sag: KAPI.x + KAPI.w }, gen = E.sag + 12 - KAPI.x, AYAK = 742, ust0 = f.y + m;
       let s = Math.min(f.w * 0.988 / gen, (f.h - m - lh - gap) / (AYAK - KAPI.y));
-      const lx0 = f.x + f.w / 2 - lw / 2, lx1 = lx0 + lw, gx = k => f.x + f.w * 0.012 - KAPI.x * k;
+      const lx0 = f.x + f.w / 2 - lw / 2, lx1 = lx0 + lw, gx = k => f.x + (f.w - KAPI.w * k) / 2 - KAPI.x * k;   // 7 Dec: centred (no werewolf on the right)
       const ek = (gx(s) + E.sol * s < lx1 && gx(s) + E.sag * s > lx0) ? Math.max(0, KAPI.y - (E.ust - 8)) : 0;
       s = Math.min(s, (f.h - m - lh - gap) / (AYAK - KAPI.y + ek));
       L.scale.set(lw / L.texture.width); L.position.set(lx0, ust0);
@@ -863,10 +864,14 @@
   // a second werewolf for the scene, the same puppet as on the door: neck at (x, y) in kap, scale f (design px per puppet unit).
   // Nothing to grip in these scenes, so the open claw (the swipe's hand) instead of a fist closed on nothing; no copy of the game's
   // door post comes along (2 Dec night audit K7)
+  // 7 Dec 2026 (owner): the werewolf is not drawn anywhere. Every painted part of a puppet is made non-renderable; the planks, the
+  // board, the moon window and the door frame that the game hangs between its parts (araya) are separate objects and still draw.
+  function kurtGizle(k) { for (const p of SO.maskotTanim.parts) { const d = k.parca(p.name); if (d) d.renderable = false; } }
   function girisKurt(kap, x, y, f) {
     const k = S.Kukla.olustur(SO.maskotTanim, { tohum: 41 }); k.boyut(520 * f, 760 * f);
     k.view.position.set(x, y); kap.addChild(k.view);
     k.boya('handR', { goster: false }); k.boya('handR_open', { goster: true });
+    kurtGizle(k);
     return k;
   }
   // where a scene werewolf stands (in the camera's space): his whole figure in any clip inside the window by the margin, also at the
