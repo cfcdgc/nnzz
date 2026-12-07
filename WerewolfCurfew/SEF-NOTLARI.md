@@ -143,3 +143,20 @@ Oyunun içinde tam boy ekran görüntüsüyle (boşta + kazançta hamle) **kendi
   kareleri bakıldı, sayfa hatası yok. Paket elle: `release/v0.2.2/frontend` = v0.2.1 + yeni `sahne-oyun.js` (Studio: 1 dosya, 472 aynı).
 - Studio: front v4 yayınlandı. Oyun canlı; yeni front Engine onayıyla yayına girer. Approval thread kapalı; açmak sahibin sözüyle.
 - WebGL basamak düzeltmesi (kit d373c96) bu sürüme konmadı (sahip: Genie/Mimic için "şimdilik bekle").
+
+## 7 Aralık 2026 akşam: kurdun yerine köy canlandı (v0.2.3)
+- karar: sahip ("ekle bana göster açalım") — kurt kalkınca sağdaki köy evleri ve gökyüzü tamamen durağandı (`kanit hareket`:
+  bar dışı en kötü saniyede durağan %36,1).
+- `sahne-oyun.js` `arka.koy` (yalnız 16:9; 9:16 levhada başka evler var):
+  - 4 pencerede mum ışığı titrer (üç sinüs); her pencere kendi döngüsünde (11/13/17/19 sn) 2–3 sn söner: "sokağa çıkma yasağı".
+    Levhada camlar zaten aydınlık boyalı, bu yüzden sönüşte camın boyunda yumuşak koyu dikdörtgen çıkar (camlar levhadan ölçüldü).
+  - 3 bacadan duman: baca başına 4 bulut parçası, 6 sn döngüde 150 px yükselir, büyür, rüzgârla sağa eğilir.
+  - Evlerin önünde ikinci sis bandı kayar; sağda üçüncü ay huzmesi; bulutlar iki kat hızlı.
+- test: checks 172/174 (2 FAIL bilinen "kit kopyası güncel değil"); `kanit hareket` %36,1 → %32,4 (ölçüm yumuşak ve yavaş
+  hareketi saymıyor; hedef ≤ %12 eski kural, 7 Ara'dan beri kapı değil). Video `qa/kanit/werewolf-koy-v023.mp4` (12 sn, sönüş dahil).
+- Not: gökyüzü bulutları evlerin çatısının önünden geçiyor (eskiden de öyleydi, levha tek parça).
+- Studio (7 Aralık 2026 akşam, sahibin "yes" sözüyle): front **v5** yayınlandı (1 dosya, 472 aynı); Play Game `math=2&front=5` ile
+  gerçek RGS'te 1 spin (bakiye 1000 → 999, hata yok, köy hareketi görünür). Onaylı sürüm Math v2 · Front v3 idi; v4 (kurt silindi)
+  thread'e hiç gönderilmemişti, bu yüzden not iki değişikliği birden anlatır. Kapalı thread'de Front Version = 5, İngilizce yorum,
+  Reopen Request & Comment, "Let the reviewer know you are done" ile hakeme geri gönderildi: "Waiting to hear back".
+  Canlı oyun Engine onaylayana kadar front v3'te (kurtlu) kalır.

@@ -125,17 +125,34 @@
      - the inn sign swings on its bracket (a heavy pendulum, a creak when it is kicked), the lantern's light breathes
      - a low fog bank sways (slow, wide; never a flicker) and every 6-12 s a bat crosses the sky
      - the bottom (the bar's strip and the street) is calm and dark (floor band), so the bar sits on a quiet base */
-  const ARKA = { kayma: [16, 8], kaymaP: [26, 31], tabela: { aci: 6, periyot: 5.2 }, isik: { aci: 8, periyot: [10.5, 12.5] } };
+  const ARKA = { kayma: [16, 8], kaymaP: [26, 31], tabela: { aci: 6, periyot: 5.2 }, isik: { aci: 8, periyot: [10.5, 12.5, 9.3] } };
+  // the village windows [x, y, glow width, pane w, pane h] (panes measured on the plate; the far window is unlit in the plate) and
+  // chimney tops [x, y, puff scale], plate design coords (7 Dec 2026)
+  const KOY = { pencere: [[1185, 312, 150, 38, 58], [1010, 352, 100, 16, 20], [1094, 457, 100, 17, 30], [920, 478, 70, 0, 0]], baca: [[1252, 62, 1.2], [1075, 182, 1], [965, 364, 0.8]],
+    sonme: [[11, 2.4, 0], [13, 3, 4], [17, 2.2, 9], [19, 2.8, 14]] };   // per window: cycle s, dark s, phase s
   function arkaKur() {
     const P = PX(), K = S.katman.arka;
     arka = { kap: new P.Container(), plaka: spr('bg/far_land', 1280, { ax: 0, ay: 0 }), kx: 0, ky: 0, kick: 0, kickV: 0 };
     arka.kap.label = 'arka'; K.addChild(arka.kap); arka.kap.addChild(arka.plaka);
     // two big clouds plus two thin high wisps along the top of the sky (3 Dec motion proof: the top strip of sky never moved, 13.5 %
     // still blocks outside the bar against the 12 % target); the four are spread over the 1780 px wrap so the top is never empty
+    // 7 Dec 2026 (v0.2.3): the village on the right, where the werewolf stood, comes alive instead (owner: "ekle bana göster"):
+    // candle-lit windows that flicker and now and then go dark for the curfew, chimney smoke, a mist band in front of the houses.
+    // Plate design coords (1280 x 720, measured on far_land.webp); 16:9 only, the 9:16 plate has other houses.
+    arka.koy = new P.Container(); arka.koy.label = 'koy'; arka.kap.addChild(arka.koy);
+    // the painted panes are lit in the plate: a soft dark disc over each pane puts the light out for the curfew, the glow on top lights it
+    arka.pencere = KOY.pencere.map(([x, y, w, cw, ch]) => {
+      // the pane goes dark: a rounded rect the size of the painted pane, softened by a small blur so it reads as unlit glass
+      const k = new P.Graphics(); if (cw) k.roundRect(-cw / 2 - 1, -ch / 2 - 1, cw + 2, ch + 2, Math.min(cw, ch) * 0.25).fill(0x161b34);
+      k.filters = [new P.BlurFilter({ strength: 1.5 })]; k.alpha = 0; k.position.set(x, y); arka.koy.addChild(k);
+      const g = spr('fx/glow_amber', w); g.blendMode = 'add'; g.tint = 0xffb24a; g.position.set(x, y); g.a = 1; g.karart = k; arka.koy.addChild(g); return g; });
+    arka.duman = [];
+    KOY.baca.forEach(([x, y, olc], j) => { for (let i = 0; i < 4; i++) { const d = spr('bg/cloud_b', 130 * olc); d.tint = 0xc4cbea; d.alpha = 0; d.x0 = x; d.y0 = y; d.olc = olc; d.faz = i / 4 + j * 0.13; arka.koy.addChild(d); arka.duman.push(d); } });
+    arka.koySis = spr('bg/fog', 1000, { ax: 0.5, ay: 0.5 }); arka.koySis.position.set(1130, 560); arka.koySis.alpha = 0.4; arka.koy.addChild(arka.koySis);
     arka.bulut = [spr('bg/cloud_a', 420), spr('bg/cloud_b', 360), spr('bg/cloud_b', 300), spr('bg/cloud_a', 330)];
-    arka.bulut.forEach((b, i) => { b.alpha = [0.85, 0.85, 0.6, 0.55][i]; b.bx = [300, 980, 1420, 620][i]; b.by = [70, 140, 22, 30][i]; b.hiz = [11, 8, 14, 12][i]; arka.kap.addChild(b); });
+    arka.bulut.forEach((b, i) => { b.alpha = [0.85, 0.85, 0.6, 0.55][i]; b.bx = [300, 980, 1420, 620][i]; b.by = [70, 140, 22, 30][i]; b.hiz = [22, 16, 26, 24][i]; arka.kap.addChild(b); });
     // the moonlight beams come from behind the clouds (3 Dec visual audit 3: a beam crossed in front of a cloud)
-    arka.isik = [0, 1].map(i => { const b = spr('fx/beam', 260, { ax: 0.5, ay: 0 }); b.blendMode = 'add'; b.alpha = 0.16; b.position.set(i ? 760 : 520, -20); arka.kap.addChildAt(b, 1); return b; });
+    arka.isik = [0, 1, 2].map(i => { const b = spr('fx/beam', 260, { ax: 0.5, ay: 0 }); b.blendMode = 'add'; b.alpha = 0.16; b.position.set([520, 760, 1150][i], -20); arka.kap.addChildAt(b, 1); return b; });
     arka.yarasa = new P.Container(); arka.yarasa.label = 'yarasalar'; arka.kap.addChild(arka.yarasa);
     arka.braket = spr('bg/bracket', 120, { ax: 0, ay: 0.3 }); arka.braket.position.set(0, 150);
     arka.tabela = spr('bg/inn_sign', 170, { ax: 0.5, ay: 0.03 }); arka.tabela.position.set(70, 168);
@@ -153,13 +170,29 @@
       arka.kx = ARKA.kayma[0] * Math.sin(TAU * s / ARKA.kaymaP[0]); arka.ky = ARKA.kayma[1] * Math.sin(TAU * s / ARKA.kaymaP[1] + 1);
       arka.kap.position.set(arka.x0 + arka.kx * arka.k, arka.y0 + arka.ky * arka.k);
       arka.bulut.forEach(b => { const w = 1280 + 500; b.position.set(((b.bx + b.hiz * s + 250) % w) - 250, b.by + 6 * Math.sin(TAU * s / 19 + b.bx)); });
-      arka.isik.forEach((b, i) => { b.rotation = (i ? -0.25 : 0.25) + (ARKA.isik.aci * Math.PI / 180) * Math.sin(TAU * s / ARKA.isik.periyot[i] + i * 2); b.alpha = 0.19 + 0.06 * Math.sin(TAU * s / 7 + i); });
+      arka.isik.forEach((b, i) => { b.rotation = [0.25, -0.25, -0.15][i] + (ARKA.isik.aci * Math.PI / 180) * Math.sin(TAU * s / ARKA.isik.periyot[i] + i * 2); b.alpha = 0.19 + 0.06 * Math.sin(TAU * s / 7 + i); });
       // the sign hangs still under its bracket (3 Dec visual audit 2, Y4: the swing and the big-win kicks pulled the chains off the
       // bracket and threw the board almost off the screen); no pendulum, no kicks
       arka.tabela.rotation = 0;
       // the sign fades (0.35 s) instead of vanishing when a big-win card opens or closes (audit 3 yellow: it blinked out)
       { const hedef = tabelaHedef() ? 1 : 0, a0 = arka.tabelaA === undefined ? hedef : arka.tabelaA; arka.tabelaA = hedef > a0 ? Math.min(1, a0 + dt / 350) : Math.max(0, a0 - dt / 350);
         arka.tabela.alpha = arka.braket.alpha = arka.tabelaA; arka.tabela.visible = arka.braket.visible = !durum.port && arka.tabelaA > 0; }
+      if (arka.koy.visible) {
+        // candle flicker (three unrelated sines) times the curfew dimmer: each window goes dark for a few seconds on its own cycle
+        arka.pencere.forEach((g, i) => {
+          const [P_, kar, faz] = KOY.sonme[i], ic = (s + faz) % P_, hedef = ic < kar ? 0.04 : 1;
+          g.a += (hedef - g.a) * Math.min(1, dt / (hedef < g.a ? 180 : 420));
+          const titre = 0.5 + 0.12 * Math.sin(TAU * s / 0.61 + i) + 0.08 * Math.sin(TAU * s / 1.37 + 2 * i) + 0.06 * Math.sin(TAU * s / 0.23 + i * 3);
+          g.alpha = titre * g.a; g.karart.alpha = (1 - g.a) * (KOY.pencere[i][3] >= 30 ? 1 : 0.5);   // the small far panes sit in the fog: half as dark g.s0 = g.s0 || g.scale.x; g.scale.set(g.s0 * (0.96 + 0.05 * titre));
+        });
+        // chimney smoke: four puffs per chimney on a 6 s loop, rising 120 px, growing, leaning with the wind, fading in and out
+        arka.duman.forEach(d => {
+          const u = ((s / 6) + d.faz) % 1, sk = d.olc * (0.45 + 0.9 * u);
+          d.position.set(d.x0 + 70 * u * u * d.olc + 8 * Math.sin(TAU * s / 3 + d.faz * 9), d.y0 - 150 * u * d.olc);
+          d.scale.set(sk * 130 / d.texture.width); d.alpha = 0.62 * Math.sin(Math.PI * u) * (1 - 0.35 * u);
+        });
+        arka.koySis.position.x = 1130 + 120 * Math.sin(TAU * s / 9); arka.koySis.alpha = 0.45 + 0.15 * Math.sin(TAU * s / 6 + 1);
+      }
       arka.fenerIsik.alpha = 0.42 + 0.08 * Math.sin(TAU * s / 2.9) + 0.03 * Math.sin(TAU * s / 4.7 + 1);
       arka.sis.position.x = 640 + 40 * Math.sin(TAU * s / 14); arka.sis.alpha = 0.675 + 0.125 * Math.sin(TAU * s / 17);
       // the logo hangs from the inn's sign rail: a slow breath (+-1.8 %) and a small bob (+-3 design px), around its centre
@@ -194,6 +227,7 @@
     // stood without its lamp); both stay in 16:9
     arka.fener.visible = arka.fenerIsik.visible = !port; tabelaGoster();
     arka.barikat.visible = !port; arka.sis.position.y = port ? 1180 : 690;
+    arka.koy.visible = !port; arka.isik[2].visible = !port;   // the village life and the third beam: 16:9 plate only
     arka.isik[0].position.set(port ? 260 : 330, -20);   // 16:9: over the street beside the door (it hid behind the board at 520) arka.isik[1].position.set(port ? 460 : 760, -20);
     arka.bulut[0].by = port ? 120 : 70; arka.bulut[1].by = port ? 240 : 140; arka.bulut[2].by = port ? 40 : 22; arka.bulut[3].by = port ? 50 : 30;
     // the floor band: from just above the bar to the bottom of the screen
