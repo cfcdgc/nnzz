@@ -145,9 +145,27 @@
       document.head.appendChild(st);
     }
     if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
-    const app = new PX.Application();
-    await app.init({ preference: 'webgl', autoStart: false, sharedTicker: false, antialias: o.antialias !== false, background: o.arkaRenk !== undefined ? o.arkaRenk : '#050407',
-      resolution: Math.min(o.enCokCoz || 2, root.devicePixelRatio || 1), autoDensity: true, width: design.land[0], height: design.land[1], powerPreference: 'high-performance' });
+    /* Renderer ladder (7 Dec 2026, Engine review of Roll Model: "Connection problem ... WebGL is off or not supported" on older
+       iPhones, iOS 18.6.2 Safari). Pixi's WebGL probe passed but the real context, asked with antialias + high-performance,
+       came back null and the game stopped. Each step asks for less: no antialias and the default GPU, then WebGL 1 at 1x.
+       Pixi's canvas renderer is not a step: it cannot draw the kit's meshes (tested: the stage went blank in a bonus), so a
+       device with no WebGL at all keeps the clear WebGL message. S.renderTuru tells which step started. */
+    const coz = Math.min(o.enCokCoz || 2, root.devicePixelRatio || 1);
+    const ortak = { autoStart: false, sharedTicker: false, background: o.arkaRenk !== undefined ? o.arkaRenk : '#050407',
+      autoDensity: true, width: design.land[0], height: design.land[1] };
+    const basamaklar = [
+      { ad: 'webgl', preference: ['webgl'], antialias: o.antialias !== false, resolution: coz, powerPreference: 'high-performance' },
+      { ad: 'webgl-sade', preference: ['webgl'], antialias: false, resolution: coz, powerPreference: 'default' },
+      { ad: 'webgl1', preference: ['webgl'], antialias: false, resolution: 1, powerPreference: 'default', webgl: { preferWebGLVersion: 1 } }];
+    let app = null, sonHata = null;
+    for (const b of basamaklar) {
+      const a = new PX.Application(), sec = Object.assign({}, ortak, b); delete sec.ad;
+      try { await a.init(sec); app = a; S.renderTuru = b.ad; break; } catch (err) {
+        sonHata = err; root.console && root.console.warn('Sahne.kur: renderer step "' + b.ad + '" failed:', String(err && err.message || err));
+        try { a.destroy(true); } catch (e) { /* half-built app */ }
+      }
+    }
+    if (!app) throw new Error('Sahne.kur: WebGL could not start (' + String(sonHata && sonHata.message || sonHata) + ')');
     app.canvas.classList.add('sahne-tuval'); host.appendChild(app.canvas);
     S.app = app;
     const kok = S.kok = new PX.Container(); kok.label = 'kok'; app.stage.addChild(kok);

@@ -327,3 +327,14 @@ Motor, `math/`, `publish/`, sahne ve anim tanımları değişmedi. Bütün karar
 - Koşular: `checks` tam **128/0** (416 sn), `ui-olcum buns` 10 boyut **820/0**, `ses-adlar` 73 ad eksik 0. `kanit.js` ve `ses-denetim` koşulmadı (kapının izlediği dosyalar değişmedi).
 - Paket: `--kuru` yeşil (unused 13, aynı geliştirme dosyaları) → `release/v1.0.0/` yeniden yazıldı: ön yüz 508 dosya 10,5 MB (zip 9,3 MB), matematik 237,5 MB, mağaza 6 dosya 3,3 MB, diskte 462 MB.
 - Doğrulanmayan: `count_end`'in kart sonunda kulağa nasıl geldiği dinlenmedi; `BG7-oyun-altsent-kart.jpg` yeniden çekilmedi (kart tutarı checks'te ölçüldü).
+
+## 7 Aralık 2026: v1.3.2 (front v6), Engine teknik incelemesi "WebGL is off" (eski iPhone, iOS 18.6.2 Safari)
+- Roll Model onaylanmıştı (6 Ara) ama Yeni Çıkanlar'a alınmadı: Engine eski iPhone'da açılışta "Connection problem ... WebGL is off or
+  not supported" gördü. Sorun Issues sekmesinde yoktu, yalnız thread yorumundaydı; gözden kaçtı (sahip: "issues'ta görünmüyordu").
+- Neden: Pixi'nin WebGL yoklaması geçiyor, sahne bağlamı antialias + high-performance ile istenince boş dönüyor, kit başka yol denemiyordu.
+- Düzeltme: `game/sahne/cekirdek.js` `S.kur` renderer basamakları (kit d373c96 ile aynı blok; oyunun kit kopyası 30 Kas sürümü, tüm kit
+  yükseltilmedi). Deneme: `getContext`'i antialias/high-performance isteğinde `null` döndüren betik: önce hata ekranı, sonra açılış +
+  bonus temiz (`webgl-sade`). WebGL tamamen kapalıyken açık mesaj kalır (Pixi canvas yedeği bonusta sahneyi boşaltıyordu).
+- Paket: `release/v1.3.2/frontend` = onaylı v1.3.1 + yeni `cekirdek.js` (Studio: 1 dosya değişti, 507 aynı). `package-release.py`
+  çalışmadı: checks'in iki kurulum maddesi kit kopyasının güncel kitle bayt eşitliğini istiyor; davranış maddeleri 202/202 geçti.
+- Studio: front v6 yayınlandı, açık istek v6'ya güncellendi, Studio oynatıcısında v6 açıldı; thread'e özür + açıklama yazıldı.
