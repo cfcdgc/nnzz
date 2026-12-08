@@ -1,0 +1,204 @@
+== SYMBOLS (A, B, C, D, H, J, K, P, Q, S, T, W)
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+A.land                  0.4   0       0       0       0       0.208   0      7.822  yes yes yes 0     
+A.idle                  3.8   0       0       0       0       0.024   100    0.032  -   yes -   0     g
+A.win                   1.15  0       0       0       0       0.307   100    3.075  yes yes yes 0     g
+A.dim*                  0.18  0       0       0       0       0.025   0      1.206  -   yes yes 3.717 
+A.pop*                  0.32  0       0       0       0       0.59    0      8.387  yes yes -   44.998
+B.land                  0.44  0       0       0       0       0.28    100    5.501  yes yes yes 0     taban,kubbe
+B.idle                  2.4   0       0       0       0       0.044   100    0.053  -   yes -   0     kubbe
+B.anticipate            0.5   0       0       0       0       0.042   100    0.649  -   yes -   0     kubbe
+B.win                   1.25  0       0       0       0       0.601   100    7.762  yes yes yes 0     taban,kubbe
+B.dim*                  0.18  0       0       0       0       0.046   0      1.287  -   yes -   3.438 
+B.pop*                  0.32  0       0       0       0       1.107   0      9.35   yes yes -   41.621
+C.land                  0.4   1.059   0       1.317   1.317   0.157   26     6.581  yes yes yes 0     g
+C.idle                  3.8   0       0       0       0       0.023   100    0.03   -   yes -   0     g
+C.win                   1.3   4.912   0       5       5       0.445   100    3.714  yes yes yes 0     g
+C.dim*                  0.18  0       0       0       0       0.024   0      1.16   -   yes yes 3.601 
+C.pop*                  0.32  0       0       0       0       0.572   0      8.069  yes yes -   43.597
+D.land                  0.4   0       0       0       0.71    0.339   4      9.013  yes yes yes 0.031 
+D.idle                  2.8   0       0       0       0.025   0.037   100    0.038  -   -   -   0     g
+D.anticipate            0.5   0       0       0       0.042   0.024   100    0.22   -   -   -   0     
+D.win                   1.2   0       0       0       19.313  1.779   100    7.407  yes yes yes 0.267 g,etiket
+D.titre                 0.5   0       0       0       1.087   0.212   100    3.494  -   yes yes 0.04  g,etiket
+D.dim*                  0.18  0       0       0       0.671   0.048   16     1.369  -   yes yes 3.48  
+D.pop*                  0.32  0       0       0       12      1.12    16     9.69   yes yes -   45.11 etiket
+H.land                  0.42  0       0       0       0       0.228   0      8.832  yes yes yes 0     
+H.idle                  3.4   0       0       0       0       0.067   100    1.101  -   yes yes 0     g
+H.win                   1.2   0       0       0       0       0.534   100    8.682  yes yes yes 0     g
+H.dim*                  0.18  0       0       0       0       0.024   0      1.258  -   yes -   3.766 
+H.pop*                  0.32  0       0       0       0       0.59    0      8.913  yes yes -   45.588
+J.land                  0.42  0       0       0       0       0.203   0      8.779  yes yes yes 0     
+J.idle                  3.6   0.787   0       1       1       0.043   100    0.09   yes yes -   0     g
+J.win                   1.1   2.787   0       3       3       0.376   100    6.898  yes yes yes 0     g
+J.dim*                  0.18  0       0       0       0       0.024   0      1.247  -   yes yes 3.712 
+J.pop*                  0.32  0       0       0       0       0.579   0      8.904  yes yes -   44.933
+K.land                  0.44  0       0       0       0       0.225   0      8.109  yes yes yes 0     
+K.idle                  3.4   0       0       0       0       0.024   100    0.037  -   yes -   0     g
+K.win                   1.15  0       0       0       0       0.573   41     6.768  yes yes yes 0     g
+K.dim*                  0.18  0       0       0       0       0.025   0      1.271  -   yes yes 3.837 
+K.pop*                  0.32  0       0       0       0       0.604   0      8.926  yes yes -   46.454
+P.land                  0.42  0       0       0       0       0.199   19     7.391  yes yes yes 0.001 g
+P.idle                  3.8   0       0       0       0       0.024   100    0.031  -   yes -   0     g
+P.win                   1.25  2.012   0       3       3       0.362   100    3.024  yes yes yes 0     g
+P.dim*                  0.18  0       0       0       0       0.025   0      1.2    -   yes yes 3.701 
+P.pop*                  0.32  0       0       0       0       0.587   0      8.344  yes yes -   44.809
+Q.land                  0.36  0       0       0       0       0.241   0      11.851 yes yes yes 0     
+Q.idle                  4     0       0       0       0       0.034   100    0.044  -   yes -   0     g
+Q.win                   1.3   0       0       0       0       0.886   0      12.833 yes yes yes 0     
+Q.dim*                  0.18  0       0       0       0       0.025   0      1.274  -   yes yes 3.849 
+Q.pop*                  0.32  0       0       0       0       0.606   0      8.928  yes yes -   46.599
+S.land                  0.4   1.156   0       1.4     1.4     0.202   21     8.063  yes yes yes 0     g
+S.idle                  3.6   0       0       0       0       0.035   100    0.132  -   yes -   0     g
+S.win                   1.4   0       0       0       0       0.245   100    4.577  yes yes yes 0     g
+S.dim*                  0.18  0       0       0       0       0.025   0      1.243  -   yes yes 3.81  
+S.pop*                  0.32  0       0       0       0       0.603   0      8.641  yes yes -   46.125
+T.land                  0.38  0       0       0       0       0.226   0      9.708  yes yes yes 0     
+T.idle                  3.2   0       0       0       0       0.024   100    0.038  -   yes -   0     g
+T.win                   1.2   0       0       0       0       0.612   0      8.661  yes yes yes 0     
+T.dim*                  0.18  0       0       0       0       0.025   0      1.223  -   yes yes 3.76  
+T.pop*                  0.32  0       0       0       0       0.596   0      8.504  yes yes -   45.516
+W.land                  0.4   0       0       0       0       0.204   0      8.546  yes yes yes 0     
+W.idle                  3     0       0       0       0       0.026   100    0.044  -   yes -   0     g
+W.anticipate            0.56  0       0       0       0       0.025   100    0.337  -   yes -   0     g
+W.win                   1.2   3.93    0       4.999   4.999   0.461   100    3.742  yes yes yes 0     g
+W.dim*                  0.18  0       0       0       0       0.027   0      1.317  -   yes yes 4.034 
+W.pop*                  0.32  0       0       0       0       0.638   0      9.156  yes yes -   48.836
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+similarity of "win" clips (1 = same motion; limit 0.85)
+            A         B         C         D         H         J         K         P         Q         S         T         W         
+A           1.00      0.00      0.04      0.05      0.09      0.00      0.00      0.50      0.00      0.06      0.01      0.11      
+B           0.00      1.00      0.77      0.08      0.29      0.79      0.63      0.09      0.00      0.67      0.00      0.53      
+C           0.04      0.77      1.00      0.03      0.35      0.59      0.51      0.16      0.00      0.63      0.00      0.47      
+D           0.05      0.08      0.03      1.00      0.31      0.17      0.15      0.19      0.01      0.07      0.01      0.00      
+H           0.09      0.29      0.37      0.31      1.00      0.12      0.08      0.58      0.01      0.30      0.01      0.37      
+J           0.00      0.79      0.59      0.17      0.11      1.00      0.67      0.23      0.00      0.48      0.00      0.28      
+K           0.00      0.63      0.51      0.15      0.08      0.67      1.00      0.11      0.27      0.47      0.12      0.22      
+P           0.49      0.09      0.16      0.19      0.58      0.23      0.11      1.00      0.01      0.09      0.00      0.37      
+Q           0.00      0.00      0.00      0.01      0.01      0.00      0.26      0.01      1.00      0.00      0.09      0.01      
+S           0.06      0.67      0.63      0.07      0.30      0.48      0.47      0.09      0.00      1.00      0.01      0.21      
+T           0.01      0.00      0.00      0.01      0.01      0.00      0.12      0.00      0.09      0.01      1.00      0.01      
+W           0.11      0.51      0.46      0.00      0.36      0.28      0.22      0.37      0.01      0.19      0.01      1.00      
+
+similarity of "land" clips (1 = same motion; limit 0.85)
+            A         B         C         D         H         J         K         P         Q         S         T         W         
+A           1.00      0.01      0.96      0.61      1.00      0.99      0.99      0.95      0.99      0.98      1.00      1.00      
+B           0.01      1.00      0.00      0.01      0.01      0.01      0.01      0.01      0.01      0.00      0.01      0.01      
+C           0.96      0.00      1.00      0.63      0.96      0.97      0.96      0.94      0.96      0.99      0.97      0.97      
+D           0.63      0.02      0.62      1.00      0.62      0.61      0.60      0.59      0.66      0.62      0.65      0.63      
+H           1.00      0.01      0.96      0.61      1.00      1.00      1.00      0.95      0.99      0.98      1.00      1.00      
+J           0.99      0.01      0.97      0.64      1.00      1.00      0.99      0.95      0.99      0.98      0.99      1.00      
+K           0.99      0.01      0.96      0.60      1.00      0.99      1.00      0.95      0.98      0.97      0.99      0.99      
+P           0.95      0.01      0.94      0.60      0.95      0.95      0.95      1.00      0.94      0.96      0.95      0.95      
+Q           0.99      0.01      0.96      0.66      0.99      0.98      0.98      0.94      1.00      0.98      1.00      0.99      
+S           0.98      0.00      0.99      0.63      0.98      0.98      0.97      0.96      0.98      1.00      0.98      0.98      
+T           1.00      0.01      0.97      0.64      1.00      0.99      0.99      0.95      1.00      0.98      1.00      1.00      
+W           1.00      0.01      0.97      0.63      1.00      1.00      0.99      0.95      0.99      0.98      1.00      1.00      
+
+PASS: no violations
+
+warnings (73):
+  - A.dim: placeholder clip (auto): write this symbol's own dim
+  - A.pop: placeholder clip (auto): write this symbol's own pop
+  - B.dim: placeholder clip (auto): write this symbol's own dim
+  - B.pop: placeholder clip (auto): write this symbol's own pop
+  - C.dim: placeholder clip (auto): write this symbol's own dim
+  - C.pop: placeholder clip (auto): write this symbol's own pop
+  - D.land: reaches 13.414 % into the neighbour cell
+  - D.win: reaches 12.274 % into the neighbour cell
+  - D.titre: reaches 12.756 % into the neighbour cell
+  - D.dim: placeholder clip (auto): write this symbol's own dim
+  - D.pop: placeholder clip (auto): write this symbol's own pop
+  - D.pop: reaches 21.333 % into the neighbour cell
+  - H.dim: placeholder clip (auto): write this symbol's own dim
+  - H.pop: placeholder clip (auto): write this symbol's own pop
+  - J.dim: placeholder clip (auto): write this symbol's own dim
+  - J.pop: placeholder clip (auto): write this symbol's own pop
+  - K.dim: placeholder clip (auto): write this symbol's own dim
+  - K.pop: placeholder clip (auto): write this symbol's own pop
+  - P.dim: placeholder clip (auto): write this symbol's own dim
+  - P.pop: placeholder clip (auto): write this symbol's own pop
+  - Q.dim: placeholder clip (auto): write this symbol's own dim
+  - Q.pop: placeholder clip (auto): write this symbol's own pop
+  - S.dim: placeholder clip (auto): write this symbol's own dim
+  - S.pop: placeholder clip (auto): write this symbol's own pop
+  - T.dim: placeholder clip (auto): write this symbol's own dim
+  - T.pop: placeholder clip (auto): write this symbol's own pop
+  - W.dim: placeholder clip (auto): write this symbol's own dim
+  - W.pop: placeholder clip (auto): write this symbol's own pop
+  - land: A and C move alike (0.96 > 0.85)
+  - land: A and H move alike (0.997 > 0.85)
+  - land: A and J move alike (0.989 > 0.85)
+  - land: A and K move alike (0.994 > 0.85)
+  - land: A and P move alike (0.946 > 0.85)
+  - land: A and Q move alike (0.992 > 0.85)
+  - land: A and S move alike (0.976 > 0.85)
+  - land: A and T move alike (0.997 > 0.85)
+  - land: A and W move alike (0.996 > 0.85)
+  - land: C and H move alike (0.963 > 0.85)
+  - land: C and J move alike (0.966 > 0.85)
+  - land: C and K move alike (0.959 > 0.85)
+  - land: C and P move alike (0.945 > 0.85)
+  - land: C and Q move alike (0.965 > 0.85)
+  - land: C and S move alike (0.992 > 0.85)
+  - land: C and T move alike (0.966 > 0.85)
+  - land: C and W move alike (0.967 > 0.85)
+  - land: H and J move alike (0.996 > 0.85)
+  - land: H and K move alike (0.999 > 0.85)
+  - land: H and P move alike (0.95 > 0.85)
+  - land: H and Q move alike (0.987 > 0.85)
+  - land: H and S move alike (0.978 > 0.85)
+  - land: H and T move alike (0.996 > 0.85)
+  - land: H and W move alike (0.998 > 0.85)
+  - land: J and K move alike (0.995 > 0.85)
+  - land: J and P move alike (0.949 > 0.85)
+  - land: J and Q move alike (0.987 > 0.85)
+  - land: J and S move alike (0.977 > 0.85)
+  - land: J and T move alike (0.993 > 0.85)
+  - land: J and W move alike (0.997 > 0.85)
+  - land: K and P move alike (0.948 > 0.85)
+  - land: K and Q move alike (0.98 > 0.85)
+  - land: K and S move alike (0.975 > 0.85)
+  - land: K and T move alike (0.991 > 0.85)
+  - land: K and W move alike (0.995 > 0.85)
+  - land: P and Q move alike (0.941 > 0.85)
+  - land: P and S move alike (0.958 > 0.85)
+  - land: P and T move alike (0.947 > 0.85)
+  - land: P and W move alike (0.95 > 0.85)
+  - land: Q and S move alike (0.976 > 0.85)
+  - land: Q and T move alike (0.997 > 0.85)
+  - land: Q and W move alike (0.993 > 0.85)
+  - land: S and T move alike (0.979 > 0.85)
+  - land: S and W move alike (0.98 > 0.85)
+  - land: T and W move alike (0.998 > 0.85)
+
+== PUPPETS (maskot)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+maskot.idle             4.4   0.726   0       1.802   17.4    0.532   100    1.14   -   yes yes 0     bas,kolUstL,kolAltL,elL,kolAltR,elR
+maskot.spin             0.9   1.361   0       4       15.839  0.483   100    3.454  -   yes yes 0     govde,bas,kolUstL,kolAltL,elL,kolUstR,kolAltR,elR
+maskot.anticipate       0.6   1.7     0       5       37      0.133   100    0.624  -   yes -   0     bas,elR
+maskot.lick             0.9   1.021   0       3       11      0.283   100    1.249  -   yes -   0     govde,bas,elL,kolUstR,kolAltR,elR
+maskot.react_small      1.1   0       0       0.196   28.541  0.789   100    4.653  -   yes yes 0     bas,elL,kolAltR,elR
+maskot.react_big        1.8   1.958   0       6.386   168.11  5.792   57     14.158 -   yes yes 0     bas,kolUstL,kolAltL,elL,kolUstR,kolAltR,elR
+maskot.sad              1.5   0       0       0.392   42.895  0.896   100    6.123  -   yes -   0     bas,kolUstR,kolAltR,elR
+maskot.bonus            2     1.805   0       5.24    179.976 6.628   54     15.547 -   yes -   0     bas,kolUstL,kolAltL,elL,kolAltR,elR
+maskot.smash            1.5   3.216   0       6.939   179.714 5.178   100    16.583 -   yes -   0     govde,bas,kolUstL,kolAltL,elL,kolUstR,kolAltR,elR
+maskot.alarm            0.9   0       0       0.589   11.775  0.597   49     4.031  -   yes yes 0     bas,kolUstR,kolAltR,elR
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+
+warnings (11):
+  - maskot.idle: reaches 16.02 % into the neighbour cell
+  - maskot.anticipate: bounding box leans 8.397 % to one side (a part reaches out)
+  - maskot.react_small: bounding box leans 8.475 % to one side (a part reaches out)
+  - maskot.react_small: reaches 22.898 % into the neighbour cell
+  - maskot.react_big: bounding box leans 30.214 % to one side (a part reaches out)
+  - maskot.react_big: reaches 41.514 % into the neighbour cell
+  - maskot.sad: bounding box leans 9.605 % to one side (a part reaches out)
+  - maskot.bonus: bounding box leans 27.784 % to one side (a part reaches out)
+  - maskot.bonus: reaches 38.588 % into the neighbour cell
+  - maskot.smash: bounding box leans 34.691 % to one side (a part reaches out)
+  - maskot.smash: reaches 44.473 % into the neighbour cell
+states of maskot: idle (base) p0, spin p1, anticipate (held) p2, lick p3, react_small p2, react_big p3, sad p1, bonus p4, smash p5, alarm p2

@@ -1,0 +1,23 @@
+{
+ "format":2,
+ "pack":"asteraworks-ui",
+ "brand":"aw",
+ "built":"2026-11-25T23:28:05Z",
+ "formats":["webm","mp3"],
+ "sampleRate":48000,
+ "events":{
+  "ui_click":{"role":"ui","files":["ui_click","ui_click_2","ui_click_3"],"dur":[0.405,0.2,0.2],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.04},
+  "ui_toggle":{"role":"ui","files":["ui_toggle","ui_toggle_2","ui_toggle_3"],"dur":[0.2,0.2,0.33],"vol":1,"p":1,"db":-20.0},
+  "ui_bet_up":{"role":"ui","files":["ui_bet_up","ui_bet_up_2","ui_bet_up_3","ui_bet_up_4"],"dur":[0.2,0.43,0.2,0.22],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.05},
+  "ui_bet_down":{"role":"ui","files":["ui_bet_down","ui_bet_down_2","ui_bet_down_3"],"dur":[0.2,0.355,0.2],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.05},
+  "ui_spin":{"role":"ui","files":["ui_spin","ui_spin_2","ui_spin_3"],"dur":[0.415,0.365,0.4],"vol":1,"p":1,"db":-18,"cap":1,"send":0.08,"body":0.12},
+  "ui_stop":{"role":"ui","files":["ui_stop","ui_stop_2","ui_stop_3","ui_stop_4"],"dur":[0.2,0.38,0.345,0.2],"vol":1,"p":1,"db":-18,"cap":1,"body":0.1},
+  "ui_menu_open":{"role":"ui","files":["ui_menu_open","ui_menu_open_2","ui_menu_open_3"],"dur":[0.375,0.37,0.2],"vol":1,"p":1,"db":-20.0},
+  "ui_menu_close":{"role":"ui","files":["ui_menu_close","ui_menu_close_2","ui_menu_close_3"],"dur":[0.23,0.345,0.31],"vol":1,"p":1,"db":-20.0},
+  "ui_buy_confirm":{"role":"ui","files":["ui_buy_confirm","ui_buy_confirm_2","ui_buy_confirm_3"],"dur":[0.24,0.3,0.2],"vol":1,"p":1,"db":-17,"cap":1,"cool":0.3,"send":0.12,"body":0.25,"maxDur":1.0},
+  "ui_error":{"role":"ui","files":["ui_error","ui_error_2","ui_error_3"],"dur":[0.315,0.305,0.26],"vol":1,"p":1,"db":-20.0,"cap":1,"cool":0.25},
+  "ui_stamp":{"role":"ui","files":["ui_stamp","ui_stamp_2","ui_stamp_3"],"dur":[0.29,0.335,0.33],"vol":1,"p":1,"db":-15,"cap":1,"cool":1,"send":0.3,"body":0.5,"maxDur":1.7}
+ },
+ "music":{},
+ "missing":{"events":[],"takes":{}}
+}

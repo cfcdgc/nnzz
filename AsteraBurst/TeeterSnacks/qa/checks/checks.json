@@ -1,0 +1,663 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "burst-ab",
+  "tarih": "2026-12-04T15:58:42.983Z",
+  "sure": 565,
+  "tam": true,
+  "gruplar": [
+   "kurulum",
+   "acilis",
+   "giris",
+   "kurallar",
+   "tur",
+   "secim",
+   "olaylar",
+   "alim",
+   "maks",
+   "otomatik",
+   "turbo",
+   "slam",
+   "replay",
+   "social",
+   "buyuk",
+   "boyut",
+   "rgs",
+   "hata",
+   "temizlik"
+  ],
+  "sayi": 139,
+  "kalan": 0,
+  "hiz": 6,
+  "olcum": {
+   "bosluk1280": {
+    "pill": 648,
+    "band": 40,
+    "mak": 608,
+    "kiz": 608,
+    "gap": 40
+   },
+   "giris": {
+    "kart": 3
+   },
+   "bet5": "$5.00",
+   "dususler": {
+    "sallanma": {
+     "slide": 1
+    },
+    "dusus": {
+     "tumble": 1
+    }
+   },
+   "tur": {
+    "normal": 3657,
+    "turbo": 1244,
+    "mode": "soda1",
+    "id": 4
+   },
+   "slam": {
+    "kisa": 1676
+   },
+   "boyut": {
+    "390x844": {
+     "pill": 706,
+     "band": 75,
+     "mak": 631,
+     "kiz": 632,
+     "gap": 75
+    },
+    "400x225": {
+     "pill": 189,
+     "band": 16,
+     "mak": 173,
+     "kiz": 173,
+     "gap": 16
+    },
+    "640x360": {
+     "pill": 316,
+     "band": 20,
+     "mak": 296,
+     "kiz": 296,
+     "gap": 20
+    },
+    "800x450": {
+     "pill": 389,
+     "band": 36,
+     "mak": 353,
+     "kiz": 354,
+     "gap": 36
+    },
+    "1920x1080": {
+     "pill": 973,
+     "band": 60,
+     "mak": 912,
+     "kiz": 913,
+     "gap": 60
+    },
+    "1280x720": {
+     "pill": 648,
+     "band": 40,
+     "mak": 608,
+     "kiz": 610,
+     "gap": 40
+    }
+   }
+  }
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "791eae658dfe09a6671abb80a3b40618c4400577cbfa8ba455f3d8509bf669ca"
+ },
+ "kurulum: one brand: tools/ayar.json, game/ui/SURUM.json (the kit core), Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"burst-ab\",\"burst-ab\"]"
+ },
+ "kurulum: game/ui is unchanged since kit-kur (111 files, core 0.4.0, skin burst-ab 2.0.0)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: every event type of the engine is known to the stage (math/OLAYLAR.md)": {
+  "pass": true,
+  "note": "[\"insert\",\"key\",\"stuck\",\"finalWin\",\"drop\",\"ticket\",\"kick\",\"nightShift\",\"wincap\",\"dump\",\"shake\"]"
+ },
+ "kurulum: modes and prices (12 shelf modes at 1/3/5 coins + shake 60)": {
+  "pass": true,
+  "note": "[\"candy1:1\",\"candy3:3\",\"candy5:5\",\"chips1:1\",\"chips3:3\",\"chips5:5\",\"goldrow1:1\",\"goldrow3:3\",\"goldrow5:5\",\"shake:60\",\"soda1:1\",\"soda3:3\",\"soda5:5\"]"
+ },
+ "kurulum: test ids found (demo pack examples + engine search)": {
+  "pass": true,
+  "note": "{\"kayip\":2,\"kazanc\":1,\"tekme\":1,\"dump\":275,\"bilet\":10000001,\"gece\":20000001,\"maks\":20000001,\"kurus\":5,\"orta\":4,\"soda5\":3,\"candy1\":1,\"bes\":1,\"gold3\":2,\"shake\":1,\"shakeGece\":10000001}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: every texture the stage lists is in game/assets/art (32)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: shake: always pays something, never the price back for sure (min 10.2x)": {
+  "pass": true,
+  "note": ""
+ },
+ "acilis: ready on the mock RGS: playable": {
+  "pass": true,
+  "note": "oyun"
+ },
+ "acilis: balance and the bet come from the RGS (BET $1.00)": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "acilis: the action word is VEND; the choice is COINS: 1 / 3 / 5, soda1 first": {
+  "pass": true,
+  "note": "[\"VEND\",\"COINS\",[\"1\",\"3\",\"5\"],\"soda1\"]"
+ },
+ "acilis: the machine is inside the free area (centre in, foot above the bar)": {
+  "pass": true,
+  "note": "{\"mak\":[340,77,500,531],\"free\":[0,0,1280,608]}"
+ },
+ "acilis: 40 px between the machine's foot and the pill (K2 condition 5): 40 px; the girl's feet are not lower": {
+  "pass": true,
+  "note": "{\"pill\":648,\"band\":40,\"mak\":608,\"kiz\":608,\"gap\":40}"
+ },
+ "acilis: the live number is inside the free area and readable (>= 28 px high at 1280x720)": {
+  "pass": true,
+  "note": "{\"x\":515.3764136224469,\"y\":408.36781919863546,\"w\":50.56348993961751,\"h\":55.81205671646728,\"gorunur\":true}"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,39]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "giris: welcome screen opens (oyun.giris)": {
+  "pass": true,
+  "note": ""
+ },
+ "giris: welcome: the special round and the max win are on it": {
+  "pass": true,
+  "note": "Pick a shelfTags are printed on the lip. Will the snack drop or stick?Shake The Machine60×: kick the machine and all 20 front snacks teeter at once.MAX WIN×When the NIGHT SHIFT box falls off the roof.LoadingPRESS TO CONTINUE 5,000"
+ },
+ "giris: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: the page opens from the shell": {
+  "pass": true,
+  "note": ""
+ },
+ "kurallar: rules: 6 sections; every picture loads (4 img)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the numbers come from the report (RTP, max win) and every feature is named": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: no slot words (reel, scatter, free spins, payline, wild, bonus buy, mystery, lives)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: losing round: one play request, no end-round, balance = start - bet": {
+  "pass": true,
+  "note": "[1,0,999000000]"
+ },
+ "tur: losing round: hooks in order": {
+  "pass": true,
+  "note": "[\"spinStart\",\"spinEnd\",\"final\"]"
+ },
+ "tur: winning round: hooks in order (spinStart, a win per change of the total, spinEnd, final)": {
+  "pass": true,
+  "note": "[\"spinStart\",[\"spinEnd\",\"final\"],1,300]"
+ },
+ "tur: winning round: end-round once, balance = RGS, the bar shows the paid amount": {
+  "pass": true,
+  "note": "[1,1001000000,\"$3.00\"]"
+ },
+ "tur: the stage number ends on the book's total": {
+  "pass": true,
+  "note": "300"
+ },
+ "tur: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "tur: sub-cent win shown with every decimal the RGS pays ($0.005)": {
+  "pass": true,
+  "note": "$0.005"
+ },
+ "tur: balance and bet in 2 decimals, cut ($999.99)": {
+  "pass": true,
+  "note": "[\"$999.99\",\"$0.01\"]"
+ },
+ "secim: [31] 5 COINS from 1: the confirmation card with the new price per round; nothing switched yet": {
+  "pass": true,
+  "note": "[true,\"$5.00\",\"soda1\",0]"
+ },
+ "secim: [31] Cancel: still 1 coin (soda1)": {
+  "pass": true,
+  "note": "[false,\"soda1\"]"
+ },
+ "secim: [31] 3 COINS from 1 asks too ($3.00)": {
+  "pass": true,
+  "note": "[true,\"$3.00\"]"
+ },
+ "secim: [31] Confirm: 3 coins on (soda3)": {
+  "pass": true,
+  "note": "[false,\"soda3\"]"
+ },
+ "secim: 5 COINS: mode soda5, no second question while coins stay on; BET stays $1.00 (the coins are the price of the pull, not a bet multiplier); the stage is told": {
+  "pass": true,
+  "note": "[false,\"soda5\",[2,\"soda5\"]]"
+ },
+ "secim: 5 COINS: one play in mode soda5; total = book (9x)": {
+  "pass": true,
+  "note": "[[\"soda5\"],900]"
+ },
+ "secim: [31] back on 1 coin: no card": {
+  "pass": true,
+  "note": ""
+ },
+ "secim: [31] 5 COINS again after 1: it asks again": {
+  "pass": true,
+  "note": ""
+ },
+ "secim: shelf card Candy: the stage shows the Candy shelf, the pill keeps 1 coin, the mode is candy1": {
+  "pass": true,
+  "note": "[\"candy\",\"candy1\",\"candy\"]"
+ },
+ "secim: Candy 1 coin: one play in mode candy1; total = book": {
+  "pass": true,
+  "note": "[\"candy1\",500]"
+ },
+ "secim: a shelf card does nothing while a round runs": {
+  "pass": true,
+  "note": "true"
+ },
+ "secim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "olaylar: kazanc (soda1 1): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":1,\"tekme\":1,\"itme\":0,\"gece\":0,\"bilet\":0}"
+ },
+ "olaylar: kazanc: played in mode soda1": {
+  "pass": true,
+  "note": "[\"soda1\"]"
+ },
+ "olaylar: kazanc: the number visits the book's totals in order (3)": {
+  "pass": true,
+  "note": "{\"book\":[300],\"shown\":[0,300]}"
+ },
+ "olaylar: kazanc: the stage ends on the book's total": {
+  "pass": true,
+  "note": "300"
+ },
+ "olaylar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "olaylar: tekme (soda1 1): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":1,\"tekme\":1,\"itme\":0,\"gece\":0,\"bilet\":0}"
+ },
+ "olaylar: tekme: played in mode soda1": {
+  "pass": true,
+  "note": "[\"soda1\"]"
+ },
+ "olaylar: tekme: the number visits the book's totals in order (3)": {
+  "pass": true,
+  "note": "{\"book\":[300],\"shown\":[0,167.47199999999813,300]}"
+ },
+ "olaylar: tekme: the stage ends on the book's total": {
+  "pass": true,
+  "note": "300"
+ },
+ "olaylar: dump (soda1 275): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":1,\"tekme\":0,\"itme\":0,\"gece\":0,\"bilet\":0}"
+ },
+ "olaylar: dump: played in mode soda1": {
+  "pass": true,
+  "note": "[\"soda1\"]"
+ },
+ "olaylar: dump: the number visits the book's totals in order (20)": {
+  "pass": true,
+  "note": "{\"book\":[2000],\"shown\":[0,1105.9199999999807,2000]}"
+ },
+ "olaylar: dump: the stage ends on the book's total": {
+  "pass": true,
+  "note": "2000"
+ },
+ "olaylar: bilet (soda1 10000001): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":1,\"tekme\":0,\"itme\":0,\"gece\":0,\"bilet\":1}"
+ },
+ "olaylar: bilet: played in mode soda1": {
+  "pass": true,
+  "note": "[\"soda1\"]"
+ },
+ "olaylar: bilet: the number visits the book's totals in order (15)": {
+  "pass": true,
+  "note": "{\"book\":[1500],\"shown\":[0,837.3599999999906,1500]}"
+ },
+ "olaylar: bilet: the stage ends on the book's total": {
+  "pass": true,
+  "note": "1500"
+ },
+ "olaylar: bes (soda5 3): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":2,\"tekme\":1,\"itme\":0,\"gece\":0,\"bilet\":0}"
+ },
+ "olaylar: bes: played in mode soda5": {
+  "pass": true,
+  "note": "[\"soda5\"]"
+ },
+ "olaylar: bes: the number visits the book's totals in order (5 > 9)": {
+  "pass": true,
+  "note": "{\"book\":[500,900],\"shown\":[0,500,548.3017142857099,900]}"
+ },
+ "olaylar: bes: the stage ends on the book's total": {
+  "pass": true,
+  "note": "900"
+ },
+ "olaylar: chips5 (chips5 1): every event staged as the book says (stamps, kicks, night shift, tickets)": {
+  "pass": true,
+  "note": "{\"damga\":5,\"tekme\":1,\"itme\":0,\"gece\":0,\"bilet\":0}"
+ },
+ "olaylar: chips5: played in mode chips5": {
+  "pass": true,
+  "note": "[\"chips5\"]"
+ },
+ "olaylar: chips5: the number visits the book's totals in order (0.2 > 2.2 > 3.2 > 4.2 > 9)": {
+  "pass": true,
+  "note": "{\"book\":[20,220,320,420,900],\"shown\":[0,20,220,275.82400000000257,320,420,477.36960000000124,900]}"
+ },
+ "olaylar: chips5: the stage ends on the book's total": {
+  "pass": true,
+  "note": "900"
+ },
+ "alim: FEATURES menu lists Shake The Machine (shake)": {
+  "pass": true,
+  "note": "[\"shake\"]"
+ },
+ "alim: Shake The Machine: confirmation before anything is played; price = 60 x bet": {
+  "pass": true,
+  "note": "[true,\"$60.00\",0]"
+ },
+ "alim: Shake The Machine: one play in mode shake at the base bet; the special round opened and closed once": {
+  "pass": true,
+  "note": "[[\"shake:1000000\"],1,1]"
+ },
+ "alim: Shake The Machine: total = book; balance = 1000 - 60 + payout (x251); the bar shows it": {
+  "pass": true,
+  "note": "[25100,1191000000,\"$251.00\"]"
+ },
+ "alim: Shake The Machine: kick, shoulder, kick; every drop stamped as the book says": {
+  "pass": true,
+  "note": "{\"damga\":2,\"tekme\":2,\"itme\":1,\"gece\":0,\"bilet\":0}"
+ },
+ "alim: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "alim: the SHAKE flyer path: the same confirmation, nothing played yet": {
+  "pass": true,
+  "note": "[true,0]"
+ },
+ "alim: shake with the NIGHT SHIFT box: staged once; total = book (x1009)": {
+  "pass": true,
+  "note": "[1,100900]"
+ },
+ "maks: max win: a natural round (the NIGHT SHIFT box) reaches it; the stage tells the shell (wincap); the total is the cap": {
+  "pass": true,
+  "note": "[true,1,500000,104999000000]"
+ },
+ "maks: max win: the shell's MAX WIN moment ran": {
+  "pass": true,
+  "note": "[[\"final\",500000,5000000000],[\"an\",\"bigwin\",\"max\"],[\"eylem\",\"continue\"],[\"kademe\",\"mega\"],[\"kademe\",\"epic\"],[\"kademe\",\"max\"],[\"bigwin\",\"max\",\"$5,000.00\"],[\"eylem\",\"continue\"]]"
+ },
+ "maks: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "otomatik: autoplay: three rounds, three play requests, then idle": {
+  "pass": true,
+  "note": "[3,3,0]"
+ },
+ "otomatik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "turbo: normal speed: an ordinary pull takes 2-12 s (3657 ms)": {
+  "pass": true,
+  "note": "3657"
+ },
+ "turbo: super turbo: the stage is told the speed; the same round is at least twice as fast (1244 ms)": {
+  "pass": true,
+  "note": "{\"hizli\":1244,\"hiz\":[[2,1,false],[4,2,false]]}"
+ },
+ "turbo: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "slam: slam stop: a long round ends fast (1676 ms) and pays the book": {
+  "pass": true,
+  "note": "{\"kisa\":1676,\"slam\":1}"
+ },
+ "slam: after a slam the clock is back to normal": {
+  "pass": true,
+  "note": "[false,false]"
+ },
+ "slam: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "replay: replay: the card is up before anything plays; six rows": {
+  "pass": true,
+  "note": "[true,0,[\"mode\",\"bet\",\"cost\",\"real\",\"pm\",\"win\"]]"
+ },
+ "replay: replay: amounts not rounded (bet $2, win $6)": {
+  "pass": true,
+  "note": "[\"ModeSoda · 1 coin\",\"Base Bet$2.00\",\"Cost Multiplier1×\",\"Total Bet Cost$2.00\",\"Payout Multiplier3×\",\"Total Win$6.00\"]"
+ },
+ "replay: replay: the recorded round is played on the stage, no wallet call": {
+  "pass": true,
+  "note": "[[300],0,0,300]"
+ },
+ "replay: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "social: social mode: the buy name is clean and the shell finds no restricted word in any game text": {
+  "pass": true,
+  "note": "[[\"Shake The Machine\"],[]]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":25,\"ekran\":425,\"sozluk\":186,\"oyun\":52},\"not\":[]}"
+ },
+ "social: social rules: no buy / bet / cost / purchase words": {
+  "pass": true,
+  "note": "[]"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "buyuk: big win: the celebration opens for a 20x round (a dump)": {
+  "pass": true,
+  "note": ""
+ },
+ "buyuk: big win: the amount is the RGS's; the bar shows it like the stage": {
+  "pass": true,
+  "note": "[1019000000,\"$20.00\"]"
+ },
+ "buyuk: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "boyut: 390x844: the window size took effect": {
+  "pass": true,
+  "note": "[390,844]"
+ },
+ "boyut: 390x844: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[128,365,250,266],\"free\":[0,0,390,631]}"
+ },
+ "boyut: 390x844: the machine stands on the empty band above the pill: gap 75 px = band 75": {
+  "pass": true,
+  "note": "{\"pill\":706,\"band\":75,\"mak\":631,\"kiz\":632,\"gap\":75}"
+ },
+ "boyut: 400x225: the window size took effect": {
+  "pass": true,
+  "note": "[400,225]"
+ },
+ "boyut: 400x225: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[115,22,142,151],\"free\":[0,0,400,173]}"
+ },
+ "boyut: 400x225: the machine stands on the empty band above the pill: gap 16 px = band 16": {
+  "pass": true,
+  "note": "{\"pill\":189,\"band\":16,\"mak\":173,\"kiz\":173,\"gap\":16}"
+ },
+ "boyut: 640x360: the window size took effect": {
+  "pass": true,
+  "note": "[640,360]"
+ },
+ "boyut: 640x360: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[174,37,244,259],\"free\":[0,0,640,296]}"
+ },
+ "boyut: 640x360: the machine stands on the empty band above the pill: gap 20 px = band 20": {
+  "pass": true,
+  "note": "{\"pill\":316,\"band\":20,\"mak\":296,\"kiz\":296,\"gap\":20}"
+ },
+ "boyut: 800x450: the window size took effect": {
+  "pass": true,
+  "note": "[800,450]"
+ },
+ "boyut: 800x450: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[226,45,290,309],\"free\":[0,0,800,353]}"
+ },
+ "boyut: 800x450: the machine stands on the empty band above the pill: gap 36 px = band 36": {
+  "pass": true,
+  "note": "{\"pill\":389,\"band\":36,\"mak\":353,\"kiz\":354,\"gap\":36}"
+ },
+ "boyut: 1920x1080: the window size took effect": {
+  "pass": true,
+  "note": "[1920,1080]"
+ },
+ "boyut: 1920x1080: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[510,115,750,797],\"free\":[0,0,1920,912]}"
+ },
+ "boyut: 1920x1080: the machine stands on the empty band above the pill: gap 60 px = band 60": {
+  "pass": true,
+  "note": "{\"pill\":973,\"band\":60,\"mak\":912,\"kiz\":913,\"gap\":60}"
+ },
+ "boyut: 1280x720: the window size took effect": {
+  "pass": true,
+  "note": "[1280,720]"
+ },
+ "boyut: 1280x720: the machine is inside the free area; nothing scrolls": {
+  "pass": true,
+  "note": "{\"mak\":[340,77,500,531],\"free\":[0,0,1280,608]}"
+ },
+ "boyut: 1280x720: the machine stands on the empty band above the pill: gap 40 px = band 40 = 40 (1280x720)": {
+  "pass": true,
+  "note": "{\"pill\":648,\"band\":40,\"mak\":608,\"kiz\":610,\"gap\":40}"
+ },
+ "boyut: a round still plays after the resizes": {
+  "pass": true,
+  "note": ""
+ },
+ "boyut: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "rgs: #242 bet levels from authenticate: opens on the default, stops at both ends": {
+  "pass": true,
+  "note": "[\"$1.50\",\"$2.00\",\"$1.00\"]"
+ },
+ "rgs: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "rgs: #187 an open round is resumed with its own bet ($2.00), closed once, paid": {
+  "pass": true,
+  "note": "[\"$2.00\",2000000,true,1004000000]"
+ },
+ "rgs: #222 balance too low: no play request; a message is shown": {
+  "pass": true,
+  "note": "[0,true]"
+ },
+ "rgs: #228 Space bar plays one round": {
+  "pass": true,
+  "note": "1"
+ },
+ "rgs: #104 one press on AUTO opens a choice, plays nothing": {
+  "pass": true,
+  "note": "1"
+ },
+ "rgs: #240 lang=zz: English, no keys or placeholders": {
+  "pass": true,
+  "note": "[\"VEND\",false]"
+ },
+ "rgs: #274 rgs_url=example.com: an error is shown, the game does not start": {
+  "pass": true,
+  "note": "{\"err\":null,\"st\":{\"hazir\":false,\"fatal\":true,\"metin\":\"CONNECTION PROBLEM\"}}"
+ },
+ "hata: the stage breaks mid-round: the round is still closed at the RGS and paid": {
+  "pass": true,
+  "note": "[null,1,1002000000]"
+ },
+ "hata: a refused play is not sent again and nothing is played": {
+  "pass": true,
+  "note": "[1,0]"
+ },
+ "temizlik: after six rounds: the stage does not grow (layer children 6, tray 13), few particles left (0)": {
+  "pass": true,
+  "note": "{\"parcacik\":0,\"n\":6,\"tepsi\":13}"
+ },
+ "temizlik: stage timing: frames arrive (median frame under 50 ms in the headless browser)": {
+  "pass": true,
+  "note": "{\"kare\":309,\"ort\":35.92,\"fps\":27.8,\"p95\":51.7,\"enKotu\":236.2}"
+ },
+ "temizlik: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

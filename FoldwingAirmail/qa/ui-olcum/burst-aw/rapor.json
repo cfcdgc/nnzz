@@ -1,0 +1,2651 @@
+{
+ "marka": "burst-aw",
+ "tarih": "2026-12-04T13:07:22.612Z",
+ "boyutlar": [
+  "305x560",
+  "320x568",
+  "360x640",
+  "375x667",
+  "390x844",
+  "400x225",
+  "480x270",
+  "640x360",
+  "800x450",
+  "844x390",
+  "1024x576",
+  "1280x720",
+  "1920x1080"
+ ],
+ "sonuc": {
+  "305x560": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.1,
+      "platePctH": 0,
+      "spinPctH": 8.6,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 293,
+     "pillWpct": 96.1,
+     "pillH": 119,
+     "pillHpct": 21.3,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "149x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 18.8,
+     "betFont": 13,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "256.1,4.9"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.1,
+      "platePctH": 0,
+      "spinPctH": 8.6,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 293,
+     "pillWpct": 96.1,
+     "pillH": 119,
+     "pillHpct": 21.3,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "149x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 18.8,
+     "betFont": 13,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "256.1,4.9"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "rules",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9.2,
+     "minFontAt": "rules-version",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "settings",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9.2,
+     "minFontAt": "settings-version",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "auto",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9.2,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "bet",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 17.1,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "confirm",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9.2,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "305x560",
+     "u": 3.05,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.1,
+      "platePctH": 0,
+      "spinPctH": 8.6,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 293,
+     "pillWpct": 96.1,
+     "pillH": 119,
+     "pillHpct": 21.3,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "149x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 18.8,
+     "betFont": 13,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "256.1,4.9"
+    }
+   }
+  },
+  "320x568": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.3,
+      "platePctH": 0,
+      "spinPctH": 8.5,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 308,
+     "pillWpct": 96.3,
+     "pillH": 119,
+     "pillHpct": 21,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "164x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 19.7,
+     "betFont": 13.1,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "270.9,5.1"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.3,
+      "platePctH": 0,
+      "spinPctH": 8.5,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 308,
+     "pillWpct": 96.3,
+     "pillH": 119,
+     "pillHpct": 21,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "164x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 19.7,
+     "betFont": 13.1,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "270.9,5.1"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "rules",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9.6,
+     "minFontAt": "rules-mode-name",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "settings",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9.6,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "auto",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9.6,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "bet",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 17.9,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "confirm",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9.6,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "320x568",
+     "u": 3.2,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 96.3,
+      "platePctH": 0,
+      "spinPctH": 8.5,
+      "bottomGapPx": 8,
+      "zonePctH": 100,
+      "valuePx": 11,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 308,
+     "pillWpct": 96.3,
+     "pillH": 119,
+     "pillHpct": 21,
+     "bottom": 8,
+     "nefes": 65.1,
+     "verb": "164x48",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 192,
+     "verbFont": 19.7,
+     "betFont": 13.1,
+     "topFont": 11,
+     "labelFont": 9,
+     "sound": "270.9,5.1"
+    }
+   }
+  },
+  "360x640": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 9.4,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.3,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 8.6,
+      "zonePctH": 100,
+      "valuePx": 11.2,
+      "labelPx": 9.4
+     }
+    },
+    "hap": {
+     "pillW": 336,
+     "pillWpct": 93.3,
+     "pillH": 122,
+     "pillHpct": 19.1,
+     "bottom": 8.6,
+     "nefes": 66.3,
+     "verb": "188x51",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 197,
+     "verbFont": 22.1,
+     "betFont": 14.8,
+     "topFont": 11.2,
+     "labelFont": 9.4,
+     "sound": "310.3,5.8"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 9.4,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.3,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 8.6,
+      "zonePctH": 100,
+      "valuePx": 11.2,
+      "labelPx": 9.4
+     }
+    },
+    "hap": {
+     "pillW": 336,
+     "pillWpct": 93.3,
+     "pillH": 122,
+     "pillHpct": 19.1,
+     "bottom": 8.6,
+     "nefes": 66.3,
+     "verb": "188x51",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 197,
+     "verbFont": 22.1,
+     "betFont": 14.8,
+     "topFont": 11.2,
+     "labelFont": 9.4,
+     "sound": "310.3,5.8"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "rules",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 10.8,
+     "minFontAt": "rules-mode-name",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "settings",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 10.8,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "auto",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 10.8,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "bet",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 20.2,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "confirm",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 10.8,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "360x640",
+     "u": 3.6,
+     "minFont": 9.4,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.3,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 8.6,
+      "zonePctH": 100,
+      "valuePx": 11.2,
+      "labelPx": 9.4
+     }
+    },
+    "hap": {
+     "pillW": 336,
+     "pillWpct": 93.3,
+     "pillH": 122,
+     "pillHpct": 19.1,
+     "bottom": 8.6,
+     "nefes": 66.3,
+     "verb": "188x51",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 197,
+     "verbFont": 22.1,
+     "betFont": 14.8,
+     "topFont": 11.2,
+     "labelFont": 9.4,
+     "sound": "310.3,5.8"
+    }
+   }
+  },
+  "375x667": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 9.8,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.6,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 9,
+      "zonePctH": 100,
+      "valuePx": 11.6,
+      "labelPx": 9.8
+     }
+    },
+    "hap": {
+     "pillW": 351,
+     "pillWpct": 93.6,
+     "pillH": 124.5,
+     "pillHpct": 18.7,
+     "bottom": 9,
+     "nefes": 68.2,
+     "verb": "203x53.5",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 202,
+     "verbFont": 23.1,
+     "betFont": 15.4,
+     "topFont": 11.6,
+     "labelFont": 9.8,
+     "sound": "325,6"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 9.8,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.6,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 9,
+      "zonePctH": 100,
+      "valuePx": 11.6,
+      "labelPx": 9.8
+     }
+    },
+    "hap": {
+     "pillW": 351,
+     "pillWpct": 93.6,
+     "pillH": 124.5,
+     "pillHpct": 18.7,
+     "bottom": 9,
+     "nefes": 68.2,
+     "verb": "203x53.5",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 202,
+     "verbFont": 23.1,
+     "betFont": 15.4,
+     "topFont": 11.6,
+     "labelFont": 9.8,
+     "sound": "325,6"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "rules",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 11.3,
+     "minFontAt": "rules-version",
+     "minHit": 45,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "settings",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 11.3,
+     "minFontAt": "settings-version",
+     "minHit": 44,
+     "minHitAt": "settings-lang-opt#en"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "auto",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 11.3,
+     "minFontAt": "auto-pick",
+     "minHit": 45,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "bet",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 21,
+     "minFontAt": "bet-title",
+     "minHit": 45,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "confirm",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 11.3,
+     "minFontAt": "confirm-desc",
+     "minHit": 45,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "375x667",
+     "u": 3.75,
+     "minFont": 9.8,
+     "minFontAt": "bar-bet-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.6,
+      "platePctH": 0,
+      "spinPctH": 8,
+      "bottomGapPx": 9,
+      "zonePctH": 100,
+      "valuePx": 11.6,
+      "labelPx": 9.8
+     }
+    },
+    "hap": {
+     "pillW": 351,
+     "pillWpct": 93.6,
+     "pillH": 124.5,
+     "pillHpct": 18.7,
+     "bottom": 9,
+     "nefes": 68.2,
+     "verb": "203x53.5",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 202,
+     "verbFont": 23.1,
+     "betFont": 15.4,
+     "topFont": 11.6,
+     "labelFont": 9.8,
+     "sound": "325,6"
+    }
+   }
+  },
+  "390x844": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 10.1,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.8,
+      "platePctH": 0,
+      "spinPctH": 6.6,
+      "bottomGapPx": 9.4,
+      "zonePctH": 100,
+      "valuePx": 12.1,
+      "labelPx": 10.1
+     }
+    },
+    "hap": {
+     "pillW": 366,
+     "pillWpct": 93.8,
+     "pillH": 128.8,
+     "pillHpct": 15.3,
+     "bottom": 9.4,
+     "nefes": 70.1,
+     "verb": "218x56",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 208,
+     "verbFont": 24,
+     "betFont": 16,
+     "topFont": 12.1,
+     "labelFont": 10.1,
+     "sound": "339.8,6.2"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 10.1,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.8,
+      "platePctH": 0,
+      "spinPctH": 6.6,
+      "bottomGapPx": 9.4,
+      "zonePctH": 100,
+      "valuePx": 12.1,
+      "labelPx": 10.1
+     }
+    },
+    "hap": {
+     "pillW": 366,
+     "pillWpct": 93.8,
+     "pillH": 128.8,
+     "pillHpct": 15.3,
+     "bottom": 9.4,
+     "nefes": 70.1,
+     "verb": "218x56",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 208,
+     "verbFont": 24,
+     "betFont": 16,
+     "topFont": 12.1,
+     "labelFont": 10.1,
+     "sound": "339.8,6.2"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "rules",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 11.7,
+     "minFontAt": "rules-mode-name",
+     "minHit": 46.8,
+     "minHitAt": "rules-tab#gen"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "settings",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 11.7,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-lang-opt#en"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "auto",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 11.7,
+     "minFontAt": "auto-pick",
+     "minHit": 46.8,
+     "minHitAt": "auto-start"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "bet",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 21.8,
+     "minFontAt": "bet-title",
+     "minHit": 46.8,
+     "minHitAt": "bet-level#1000000000"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "confirm",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 11.7,
+     "minFontAt": "confirm-desc",
+     "minHit": 46.8,
+     "minHitAt": "confirm-ok#express"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "port",
+     "scope": "root",
+     "win": "390x844",
+     "u": 3.9,
+     "minFont": 10.1,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 93.8,
+      "platePctH": 0,
+      "spinPctH": 6.6,
+      "bottomGapPx": 9.4,
+      "zonePctH": 100,
+      "valuePx": 12.1,
+      "labelPx": 10.1
+     }
+    },
+    "hap": {
+     "pillW": 366,
+     "pillWpct": 93.8,
+     "pillH": 128.8,
+     "pillHpct": 15.3,
+     "bottom": 9.4,
+     "nefes": 70.1,
+     "verb": "218x56",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 208,
+     "verbFont": 24,
+     "betFont": 16,
+     "topFont": 12.1,
+     "labelFont": 10.1,
+     "sound": "339.8,6.2"
+    }
+   }
+  },
+  "400x225": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 98,
+      "platePctH": 0,
+      "spinPctH": 12.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 98,
+     "pillH": 32,
+     "pillHpct": 14.2,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "372,4"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 98,
+      "platePctH": 0,
+      "spinPctH": 12.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 98,
+     "pillH": 32,
+     "pillHpct": 14.2,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "372,4"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "rules",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "rules-p",
+     "minHit": 18,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "settings",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "settings-sound-label",
+     "minHit": 18,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "auto",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "auto-pick",
+     "minHit": 18,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "bet",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 11.3,
+     "minFontAt": "bet-title",
+     "minHit": 18,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "confirm",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "confirm-desc",
+     "minHit": 18,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "400x225",
+     "u": 2.25,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 98,
+      "platePctH": 0,
+      "spinPctH": 12.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 98,
+     "pillH": 32,
+     "pillHpct": 14.2,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "372,4"
+    }
+   }
+  },
+  "480x270": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 81.7,
+      "platePctH": 0,
+      "spinPctH": 10.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 81.7,
+     "pillH": 32,
+     "pillHpct": 11.9,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "452,4"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 81.7,
+      "platePctH": 0,
+      "spinPctH": 10.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 81.7,
+     "pillH": 32,
+     "pillHpct": 11.9,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "452,4"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "rules",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "rules-modes-h",
+     "minHit": 21.6,
+     "minHitAt": "rules-tab#gen"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "settings",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 21.6,
+     "minHitAt": "settings-rules"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "auto",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "auto-pick",
+     "minHit": 21.6,
+     "minHitAt": "auto-start"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "bet",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 13.5,
+     "minFontAt": "bet-title",
+     "minHit": 21.6,
+     "minHitAt": "bet-level#1000000000"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "confirm",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "confirm-desc",
+     "minHit": 21.6,
+     "minHitAt": "confirm-ok#express"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "480x270",
+     "u": 2.7,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "bar": {
+      "widthPctW": 81.7,
+      "platePctH": 0,
+      "spinPctH": 10.4,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 9,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 392,
+     "pillWpct": 81.7,
+     "pillH": 32,
+     "pillHpct": 11.9,
+     "bottom": 4,
+     "nefes": 16,
+     "verb": "163x28",
+     "minHit": 20,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 52,
+     "verbFont": 13,
+     "betFont": 10,
+     "topFont": 9,
+     "labelFont": 9,
+     "sound": "452,4"
+    }
+   }
+  },
+  "640x360": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-minus",
+     "bar": {
+      "widthPctW": 62,
+      "platePctH": 0,
+      "spinPctH": 8.9,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 10,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 396.8,
+     "pillWpct": 62,
+     "pillH": 39.6,
+     "pillHpct": 11,
+     "bottom": 4,
+     "nefes": 20,
+     "verb": "137x32",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 64,
+     "verbFont": 15.1,
+     "betFont": 13,
+     "topFont": 10,
+     "labelFont": 9,
+     "sound": "608.6,4"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-minus",
+     "bar": {
+      "widthPctW": 62,
+      "platePctH": 0,
+      "spinPctH": 8.9,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 10,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 396.8,
+     "pillWpct": 62,
+     "pillH": 39.6,
+     "pillHpct": 11,
+     "bottom": 4,
+     "nefes": 20,
+     "verb": "137x32",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 64,
+     "verbFont": 15.1,
+     "betFont": 13,
+     "topFont": 10,
+     "labelFont": 9,
+     "sound": "608.6,4"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "rules",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "rules-modes-h",
+     "minHit": 28,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "settings",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 24.5,
+     "minHitAt": "settings-lang-opt#tr"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "auto",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "auto-pick",
+     "minHit": 28,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "bet",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 15,
+     "minFontAt": "bet-title",
+     "minHit": 28,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "confirm",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "confirm-desc",
+     "minHit": 28,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "mini",
+     "scope": "root",
+     "win": "640x360",
+     "u": 3.6,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-minus",
+     "bar": {
+      "widthPctW": 62,
+      "platePctH": 0,
+      "spinPctH": 8.9,
+      "bottomGapPx": 4,
+      "zonePctH": 100,
+      "valuePx": 10,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 396.8,
+     "pillWpct": 62,
+     "pillH": 39.6,
+     "pillHpct": 11,
+     "bottom": 4,
+     "nefes": 20,
+     "verb": "137x32",
+     "minHit": 23.8,
+     "minHitAt": "bar-bet-plus",
+     "zoneB": 64,
+     "verbFont": 15.1,
+     "betFont": 13,
+     "topFont": 10,
+     "labelFont": 9,
+     "sound": "608.6,4"
+    }
+   }
+  },
+  "800x450": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 74.6,
+      "platePctH": 0,
+      "spinPctH": 9.8,
+      "bottomGapPx": 8.8,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 597.1,
+     "pillWpct": 74.6,
+     "pillH": 52,
+     "pillHpct": 11.6,
+     "bottom": 8.8,
+     "nefes": 36,
+     "verb": "125.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 97,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "751.1,4.9"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 74.6,
+      "platePctH": 0,
+      "spinPctH": 9.8,
+      "bottomGapPx": 8.8,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 597.1,
+     "pillWpct": 74.6,
+     "pillH": 52,
+     "pillHpct": 11.6,
+     "bottom": 8.8,
+     "nefes": 36,
+     "verb": "125.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 97,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "751.1,4.9"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "rules",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 9,
+     "minFontAt": "rules-modes-h",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "settings",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 10.8,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "auto",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 10.8,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "bet",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 19.8,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "confirm",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 10.8,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "800x450",
+     "u": 4.5,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 74.6,
+      "platePctH": 0,
+      "spinPctH": 9.8,
+      "bottomGapPx": 8.8,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 597.1,
+     "pillWpct": 74.6,
+     "pillH": 52,
+     "pillHpct": 11.6,
+     "bottom": 8.8,
+     "nefes": 36,
+     "verb": "125.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 97,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "751.1,4.9"
+    }
+   }
+  },
+  "844x390": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 68.8,
+      "platePctH": 0,
+      "spinPctH": 11.3,
+      "bottomGapPx": 7.6,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 580.4,
+     "pillWpct": 68.8,
+     "pillH": 52,
+     "pillHpct": 13.3,
+     "bottom": 7.6,
+     "nefes": 36,
+     "verb": "118x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 96,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "795.7,4.3"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 68.8,
+      "platePctH": 0,
+      "spinPctH": 11.3,
+      "bottomGapPx": 7.6,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 580.4,
+     "pillWpct": 68.8,
+     "pillH": 52,
+     "pillHpct": 13.3,
+     "bottom": 7.6,
+     "nefes": 36,
+     "verb": "118x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 96,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "795.7,4.3"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "rules",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9,
+     "minFontAt": "rules-modes-h",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "settings",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9.4,
+     "minFontAt": "settings-version",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "auto",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9.4,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "bet",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 17.2,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "confirm",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9.4,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "land-short",
+     "scope": "root",
+     "win": "844x390",
+     "u": 3.9,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 68.8,
+      "platePctH": 0,
+      "spinPctH": 11.3,
+      "bottomGapPx": 7.6,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 580.4,
+     "pillWpct": 68.8,
+     "pillH": 52,
+     "pillHpct": 13.3,
+     "bottom": 7.6,
+     "nefes": 36,
+     "verb": "118x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 96,
+     "verbFont": 14,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "795.7,4.3"
+    }
+   }
+  },
+  "1024x576": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 61.7,
+      "platePctH": 0,
+      "spinPctH": 7.6,
+      "bottomGapPx": 11.2,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 632.1,
+     "pillWpct": 61.7,
+     "pillH": 52,
+     "pillHpct": 9,
+     "bottom": 11.2,
+     "nefes": 36,
+     "verb": "160.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 99,
+     "verbFont": 17.6,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "973.7,6.3"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 61.7,
+      "platePctH": 0,
+      "spinPctH": 7.6,
+      "bottomGapPx": 11.2,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 632.1,
+     "pillWpct": 61.7,
+     "pillH": 52,
+     "pillHpct": 9,
+     "bottom": 11.2,
+     "nefes": 36,
+     "verb": "160.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 99,
+     "verbFont": 17.6,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "973.7,6.3"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "rules",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 10.4,
+     "minFontAt": "rules-modes-h",
+     "minHit": 44,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "settings",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 11.5,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-close"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "auto",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 11.5,
+     "minFontAt": "auto-pick",
+     "minHit": 44,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "bet",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 21.9,
+     "minFontAt": "bet-title",
+     "minHit": 44,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "confirm",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 11.5,
+     "minFontAt": "confirm-desc",
+     "minHit": 44,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1024x576",
+     "u": 5.76,
+     "minFont": 9,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 61.7,
+      "platePctH": 0,
+      "spinPctH": 7.6,
+      "bottomGapPx": 11.2,
+      "zonePctH": 100,
+      "valuePx": 12,
+      "labelPx": 9
+     }
+    },
+    "hap": {
+     "pillW": 632.1,
+     "pillWpct": 61.7,
+     "pillH": 52,
+     "pillHpct": 9,
+     "bottom": 11.2,
+     "nefes": 36,
+     "verb": "160.1x44",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 99,
+     "verbFont": 17.6,
+     "betFont": 13,
+     "topFont": 12,
+     "labelFont": 9,
+     "sound": "973.7,6.3"
+    }
+   }
+  },
+  "1280x720": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 10,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 14,
+      "zonePctH": 100,
+      "valuePx": 14,
+      "labelPx": 10
+     }
+    },
+    "hap": {
+     "pillW": 676.8,
+     "pillWpct": 52.9,
+     "pillH": 57.6,
+     "pillHpct": 8,
+     "bottom": 14,
+     "nefes": 40.3,
+     "verb": "200.2x46.1",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 112,
+     "verbFont": 22,
+     "betFont": 16,
+     "topFont": 14,
+     "labelFont": 10,
+     "sound": "1228.1,7.9"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 10,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 14,
+      "zonePctH": 100,
+      "valuePx": 14,
+      "labelPx": 10
+     }
+    },
+    "hap": {
+     "pillW": 676.8,
+     "pillWpct": 52.9,
+     "pillH": 57.6,
+     "pillHpct": 8,
+     "bottom": 14,
+     "nefes": 40.3,
+     "verb": "200.2x46.1",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 112,
+     "verbFont": 22,
+     "betFont": 16,
+     "topFont": 14,
+     "labelFont": 10,
+     "sound": "1228.1,7.9"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "rules",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 13,
+     "minFontAt": "rules-modes-h",
+     "minHit": 46.1,
+     "minHitAt": "rules-tab#gen"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "settings",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 14.4,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 44,
+     "minHitAt": "settings-lang-opt#en"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "auto",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 14.4,
+     "minFontAt": "auto-pick",
+     "minHit": 46.1,
+     "minHitAt": "auto-start"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "bet",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 27.4,
+     "minFontAt": "bet-title",
+     "minHit": 46.1,
+     "minHitAt": "bet-level#1000000000"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "confirm",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 14.4,
+     "minFontAt": "confirm-desc",
+     "minHit": 46.1,
+     "minHitAt": "confirm-ok#express"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1280x720",
+     "u": 7.2,
+     "minFont": 10,
+     "minFontAt": "canli-best-label",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 14,
+      "zonePctH": 100,
+      "valuePx": 14,
+      "labelPx": 10
+     }
+    },
+    "hap": {
+     "pillW": 676.8,
+     "pillWpct": 52.9,
+     "pillH": 57.6,
+     "pillHpct": 8,
+     "bottom": 14,
+     "nefes": 40.3,
+     "verb": "200.2x46.1",
+     "minHit": 44,
+     "minHitAt": "bar-menu",
+     "zoneB": 112,
+     "verbFont": 22,
+     "betFont": 16,
+     "topFont": 14,
+     "labelFont": 10,
+     "sound": "1228.1,7.9"
+    }
+   }
+  },
+  "1920x1080": {
+   "bar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 15,
+     "minFontAt": "canli-best-label",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 21,
+      "zonePctH": 100,
+      "valuePx": 21.1,
+      "labelPx": 15
+     }
+    },
+    "hap": {
+     "pillW": 1015.2,
+     "pillWpct": 52.9,
+     "pillH": 86.4,
+     "pillHpct": 8,
+     "bottom": 21,
+     "nefes": 60.5,
+     "verb": "300.2x69.1",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "zoneB": 168,
+     "verbFont": 32.9,
+     "betFont": 24,
+     "topFont": 21.1,
+     "labelFont": 15,
+     "sound": "1842.3,11.9"
+    }
+   },
+   "spin": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 15,
+     "minFontAt": "canli-best-label",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 21,
+      "zonePctH": 100,
+      "valuePx": 21.1,
+      "labelPx": 15
+     }
+    },
+    "hap": {
+     "pillW": 1015.2,
+     "pillWpct": 52.9,
+     "pillH": 86.4,
+     "pillHpct": 8,
+     "bottom": 21,
+     "nefes": 60.5,
+     "verb": "300.2x69.1",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "zoneB": 168,
+     "verbFont": 32.9,
+     "betFont": 24,
+     "topFont": 21.1,
+     "labelFont": 15,
+     "sound": "1842.3,11.9"
+    }
+   },
+   "kurallar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "rules",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 19.4,
+     "minFontAt": "rules-modes-h",
+     "minHit": 69.1,
+     "minHitAt": "rules-close"
+    }
+   },
+   "ayar": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "settings",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 21,
+     "minFontAt": "settings-sound-toggle#0",
+     "minHit": 57.2,
+     "minHitAt": "settings-lang-opt#tr"
+    }
+   },
+   "otomatik": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "auto",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 21,
+     "minFontAt": "auto-pick",
+     "minHit": 69.1,
+     "minHitAt": "auto-close"
+    }
+   },
+   "bahis": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "bet",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 40,
+     "minFontAt": "bet-title",
+     "minHit": 69.1,
+     "minHitAt": "bet-close"
+    }
+   },
+   "onay": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "confirm",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 21,
+     "minFontAt": "confirm-desc",
+     "minHit": 69.1,
+     "minHitAt": "confirm-cancel"
+    }
+   },
+   "social": {
+    "err": [],
+    "info": {
+     "layout": "land",
+     "scope": "root",
+     "win": "1920x1080",
+     "u": 10.8,
+     "minFont": 15,
+     "minFontAt": "canli-best-label",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "bar": {
+      "widthPctW": 52.9,
+      "platePctH": 0,
+      "spinPctH": 6.4,
+      "bottomGapPx": 21,
+      "zonePctH": 100,
+      "valuePx": 21.1,
+      "labelPx": 15
+     }
+    },
+    "hap": {
+     "pillW": 1015.2,
+     "pillWpct": 52.9,
+     "pillH": 86.4,
+     "pillHpct": 8,
+     "bottom": 21,
+     "nefes": 60.5,
+     "verb": "300.2x69.1",
+     "minHit": 49.3,
+     "minHitAt": "bar-secim-opt",
+     "zoneB": 168,
+     "verbFont": 32.9,
+     "betFont": 24,
+     "topFont": 21.1,
+     "labelFont": 15,
+     "sound": "1842.3,11.9"
+    }
+   }
+  }
+ },
+ "hap": {
+  "305x560": {
+   "layout": "port",
+   "pillW": 293,
+   "pillWpct": 96.1,
+   "pillH": 119,
+   "pillHpct": 21.3,
+   "bottom": 8,
+   "nefes": 65.1,
+   "verb": "149x48",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 192,
+   "verbFont": 18.8,
+   "betFont": 13,
+   "topFont": 11,
+   "labelFont": 9,
+   "sound": "256.1,4.9"
+  },
+  "320x568": {
+   "layout": "port",
+   "pillW": 308,
+   "pillWpct": 96.3,
+   "pillH": 119,
+   "pillHpct": 21,
+   "bottom": 8,
+   "nefes": 65.1,
+   "verb": "164x48",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 192,
+   "verbFont": 19.7,
+   "betFont": 13.1,
+   "topFont": 11,
+   "labelFont": 9,
+   "sound": "270.9,5.1"
+  },
+  "360x640": {
+   "layout": "port",
+   "pillW": 336,
+   "pillWpct": 93.3,
+   "pillH": 122,
+   "pillHpct": 19.1,
+   "bottom": 8.6,
+   "nefes": 66.3,
+   "verb": "188x51",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 197,
+   "verbFont": 22.1,
+   "betFont": 14.8,
+   "topFont": 11.2,
+   "labelFont": 9.4,
+   "sound": "310.3,5.8"
+  },
+  "375x667": {
+   "layout": "port",
+   "pillW": 351,
+   "pillWpct": 93.6,
+   "pillH": 124.5,
+   "pillHpct": 18.7,
+   "bottom": 9,
+   "nefes": 68.2,
+   "verb": "203x53.5",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 202,
+   "verbFont": 23.1,
+   "betFont": 15.4,
+   "topFont": 11.6,
+   "labelFont": 9.8,
+   "sound": "325,6"
+  },
+  "390x844": {
+   "layout": "port",
+   "pillW": 366,
+   "pillWpct": 93.8,
+   "pillH": 128.8,
+   "pillHpct": 15.3,
+   "bottom": 9.4,
+   "nefes": 70.1,
+   "verb": "218x56",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 208,
+   "verbFont": 24,
+   "betFont": 16,
+   "topFont": 12.1,
+   "labelFont": 10.1,
+   "sound": "339.8,6.2"
+  },
+  "400x225": {
+   "layout": "mini",
+   "pillW": 392,
+   "pillWpct": 98,
+   "pillH": 32,
+   "pillHpct": 14.2,
+   "bottom": 4,
+   "nefes": 16,
+   "verb": "163x28",
+   "minHit": 20,
+   "minHitAt": "bar-bet-plus",
+   "zoneB": 52,
+   "verbFont": 13,
+   "betFont": 10,
+   "topFont": 9,
+   "labelFont": 9,
+   "sound": "372,4"
+  },
+  "480x270": {
+   "layout": "mini",
+   "pillW": 392,
+   "pillWpct": 81.7,
+   "pillH": 32,
+   "pillHpct": 11.9,
+   "bottom": 4,
+   "nefes": 16,
+   "verb": "163x28",
+   "minHit": 20,
+   "minHitAt": "bar-bet-plus",
+   "zoneB": 52,
+   "verbFont": 13,
+   "betFont": 10,
+   "topFont": 9,
+   "labelFont": 9,
+   "sound": "452,4"
+  },
+  "640x360": {
+   "layout": "mini",
+   "pillW": 396.8,
+   "pillWpct": 62,
+   "pillH": 39.6,
+   "pillHpct": 11,
+   "bottom": 4,
+   "nefes": 20,
+   "verb": "137x32",
+   "minHit": 23.8,
+   "minHitAt": "bar-bet-plus",
+   "zoneB": 64,
+   "verbFont": 15.1,
+   "betFont": 13,
+   "topFont": 10,
+   "labelFont": 9,
+   "sound": "608.6,4"
+  },
+  "800x450": {
+   "layout": "land-short",
+   "pillW": 597.1,
+   "pillWpct": 74.6,
+   "pillH": 52,
+   "pillHpct": 11.6,
+   "bottom": 8.8,
+   "nefes": 36,
+   "verb": "125.1x44",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 97,
+   "verbFont": 14,
+   "betFont": 13,
+   "topFont": 12,
+   "labelFont": 9,
+   "sound": "751.1,4.9"
+  },
+  "844x390": {
+   "layout": "land-short",
+   "pillW": 580.4,
+   "pillWpct": 68.8,
+   "pillH": 52,
+   "pillHpct": 13.3,
+   "bottom": 7.6,
+   "nefes": 36,
+   "verb": "118x44",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 96,
+   "verbFont": 14,
+   "betFont": 13,
+   "topFont": 12,
+   "labelFont": 9,
+   "sound": "795.7,4.3"
+  },
+  "1024x576": {
+   "layout": "land",
+   "pillW": 632.1,
+   "pillWpct": 61.7,
+   "pillH": 52,
+   "pillHpct": 9,
+   "bottom": 11.2,
+   "nefes": 36,
+   "verb": "160.1x44",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 99,
+   "verbFont": 17.6,
+   "betFont": 13,
+   "topFont": 12,
+   "labelFont": 9,
+   "sound": "973.7,6.3"
+  },
+  "1280x720": {
+   "layout": "land",
+   "pillW": 676.8,
+   "pillWpct": 52.9,
+   "pillH": 57.6,
+   "pillHpct": 8,
+   "bottom": 14,
+   "nefes": 40.3,
+   "verb": "200.2x46.1",
+   "minHit": 44,
+   "minHitAt": "bar-menu",
+   "zoneB": 112,
+   "verbFont": 22,
+   "betFont": 16,
+   "topFont": 14,
+   "labelFont": 10,
+   "sound": "1228.1,7.9"
+  },
+  "1920x1080": {
+   "layout": "land",
+   "pillW": 1015.2,
+   "pillWpct": 52.9,
+   "pillH": 86.4,
+   "pillHpct": 8,
+   "bottom": 21,
+   "nefes": 60.5,
+   "verb": "300.2x69.1",
+   "minHit": 49.3,
+   "minHitAt": "bar-secim-opt",
+   "zoneB": 168,
+   "verbFont": 32.9,
+   "betFont": 24,
+   "topFont": 21.1,
+   "labelFont": 15,
+   "sound": "1842.3,11.9"
+  }
+ },
+ "kontrol": 104,
+ "hatali": 0
+}

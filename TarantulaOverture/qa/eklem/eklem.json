@@ -1,0 +1,126 @@
+{
+ "oyun": "TarantulaOverture",
+ "tarih": "2026-12-04T15:25:44.917Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "spider_queen",
+   "capa": {
+    "abdomen": "torso",
+    "legPostL1": null,
+    "legPostL2": null,
+    "legPostR1": null,
+    "legPostR2": null,
+    "torso": "abdomen",
+    "legNearR1": "torso",
+    "legNearL1": "torso",
+    "legNearR2": "torso",
+    "legNearL2": "torso",
+    "collar": "abdomen",
+    "head": "torso",
+    "armUpL": "torso",
+    "armUpR": "torso",
+    "handPluck": "armUpL",
+    "handOpen": "armUpR"
+   },
+   "gomulu": {
+    "abdomen": 0.134,
+    "legNearR1": 0.519,
+    "legNearL1": 0.45,
+    "legNearR2": 0.545,
+    "legNearL2": 0.468,
+    "head": 0.138,
+    "armUpL": 0.328,
+    "armUpR": 0.587,
+    "handPluck": 0.368,
+    "handOpen": 0.2
+   },
+   "cerceve": [
+    584,
+    435
+   ],
+   "olcek": 0.7547,
+   "ms": 5920,
+   "anSayisi": 79,
+   "dinlenmeParca": 5,
+   "kirmizi": 0,
+   "sari": 4,
+   "bulgular": [
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "bonus",
+     "an": 0.567,
+     "eklem": "armUpR>handOpen",
+     "deger": 62.1,
+     "anSayisi": 15,
+     "klipler": [
+      "pluck",
+      "anticipate",
+      "sad",
+      "bonus"
+     ]
+    },
+    {
+     "renk": "sari",
+     "tur": "uzuv-govdeye-yapisik",
+     "klip": "react_big",
+     "an": 0.467,
+     "eklem": "torso>legNearR1",
+     "deger": 20,
+     "anSayisi": 15,
+     "klipler": [
+      "anticipate",
+      "react_big",
+      "bonus"
+     ]
+    },
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-arka-planda",
+     "klip": "bonus",
+     "an": 0.5,
+     "eklem": "torso>abdomen",
+     "parca": "abdomen",
+     "deger": 0.568,
+     "anSayisi": 16,
+     "klipler": [
+      "react_big",
+      "bonus"
+     ],
+     "arka": 49,
+     "ust": 0
+    },
+    {
+     "renk": "sari",
+     "tur": "kesik-kenar-arka-planda",
+     "klip": "bonus",
+     "an": 0.5,
+     "eklem": "abdomen>torso",
+     "parca": "abdomen",
+     "deger": 0.444,
+     "anSayisi": 16,
+     "klipler": [
+      "react_big",
+      "bonus"
+     ],
+     "arka": 29,
+     "ust": 0
+    }
+   ]
+  }
+ ]
+}

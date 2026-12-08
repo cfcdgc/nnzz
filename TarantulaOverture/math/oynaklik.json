@@ -1,0 +1,56 @@
+{
+  "formula": "sqrt(sum(w * p^2) / sum(w) - mean^2), p = payout / 100 (x bet), from lookUpTable_<mode>_0.csv",
+  "modes": {
+    "base": {
+      "cost": 1,
+      "meanX": 0.9622,
+      "stdDevX": 30.084,
+      "stdDevPerCost": 30.084
+    },
+    "ante": {
+      "cost": 3,
+      "meanX": 2.8866,
+      "stdDevX": 51.348,
+      "stdDevPerCost": 17.116
+    },
+    "bite": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 348.078,
+      "stdDevPerCost": 3.481
+    },
+    "aria": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 188.021,
+      "stdDevPerCost": 1.88
+    },
+    "duet": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 213.063,
+      "stdDevPerCost": 2.131
+    },
+    "finale": {
+      "cost": 100,
+      "meanX": 96.22,
+      "stdDevX": 330.483,
+      "stdDevPerCost": 3.305
+    },
+    "black": {
+      "cost": 300,
+      "meanX": 288.66,
+      "stdDevX": 511.813,
+      "stdDevPerCost": 1.706
+    },
+    "mystery": {
+      "cost": 300,
+      "meanX": 288.66,
+      "stdDevX": 807.57,
+      "stdDevPerCost": 2.692
+    }
+  },
+  "checkedAt": "2026-12-04T10:43:17.429Z",
+  "base": 30.084,
+  "note": "AsteraWorks has no volatility target (reported only). BunsGame target: base std <= 7.5 (Studio Low seen up to 7.70)."
+}

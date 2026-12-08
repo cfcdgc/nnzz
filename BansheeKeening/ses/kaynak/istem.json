@@ -1,0 +1,505 @@
+{
+ "meta": {
+  "note": "Banshee Keening (AW42) game sound pack. A ruined Celtic chapel window on a cliff over a moonlit turquoise sea; the board is the stained-glass window, a pale banshee leans over the arch and her scream turns columns into walking ghost wilds. Irish folk, minor, glass and silver; AW room. UI sounds come from the AW kit (ui_*). No ambience bed (no constant wind or hiss). Tools: studio-kit/kits/ses/araclar.",
+  "pack": "banshee-keening",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no hiss, no wind, no noise, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     250,
+     6000
+    ],
+    "maxHigh": 0.4,
+    "maxSub": 0.5
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "events": {
+  "reel_start": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy wooden shutter rattling once in a stone window frame, close and firm: a quick woody clatter.",
+    "A wooden window shutter knocked open against a stone wall, close and firm: a quick woody clack and rattle.",
+    "A wooden window shutter swung open and knocking against its frame, close and firm: a quick woody clatter and creak.",
+    "A wooden lid lifted and rattled on a wooden crate, close and firm: a quick woody clatter."
+   ],
+   "cap": 1
+  },
+  "reel_stop": {
+   "role": "land",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A thick stained glass pane set firmly into a stone window frame: one clear knock of glass on stone with a tiny ring.",
+    "A wooden drawer slammed shut in an oak cabinet, close and firm: one solid woody knock.",
+    "A thick wooden chess piece put down hard on a wooden board, close and firm: one solid knock.",
+    "A heavy book dropped flat on a wooden table, close and firm: one solid thump with a short rattle.",
+    "A heavy wooden box set down firmly on a stone floor: a solid knock with a small rattle."
+   ],
+   "cap": 3,
+   "gap": 0.03
+  },
+  "anticipation": {
+   "role": "reel",
+   "s": 4,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A tense trembling tremolo of violins and violas on one held minor chord, a faint high glass harmonica note on top, clearly audible, getting no louder, constant and even, clean recording."
+   ],
+   "cap": 1,
+   "db": -17,
+   "loop": true
+  },
+  "scream": {
+   "role": "voice",
+   "s": 1.2,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A ghostly woman's high piercing wail rising and fading, an eerie banshee scream, loud and close, no words.",
+    "A banshee's sharp high scream that breaks into a trembling wail, eerie and loud, close, no words.",
+    "A ghost woman giving one long high keening cry, piercing and mournful, close, no words.",
+    "A short shrill ghostly shriek of a woman spirit with an airy tail, loud and close, no words."
+   ],
+   "cap": 1,
+   "group": "voice"
+  },
+  "sigh": {
+   "role": "voice",
+   "s": 1.5,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A ghostly woman sighing softly and sadly, a breathy mournful exhale with a faint hum, close, no words.",
+    "A ghost woman humming a short sad falling note, breathy and eerie, close, no words.",
+    "An eerie female spirit giving a long breathy moan that fades, close, no words."
+   ],
+   "group": "voice"
+  },
+  "comb_one": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "alias": {
+    "of": "sym_harp",
+    "semis": 0,
+    "vol": 0.9
+   }
+  },
+  "comb_two": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "alias": {
+    "of": "sym_harp",
+    "semis": 3,
+    "vol": 0.9
+   }
+  },
+  "comb_three": {
+   "role": "land",
+   "p": 1,
+   "n": 0,
+   "cap": 1,
+   "tonal": true,
+   "body": 0.5,
+   "alias": {
+    "of": "sym_harp",
+    "semis": 7,
+    "vol": 0.9
+   }
+  },
+  "sym_low": {
+   "role": "win",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A light glass chime ting, one clear bright note on a small glass bell, close.",
+    "A wooden marimba note struck once, warm and clear, close.",
+    "A wine glass rim struck lightly, one clear ringing note, close.",
+    "Two quick notes on a wooden xylophone, warm and clear, close."
+   ],
+   "cap": 2
+  },
+  "sym_bell": {
+   "role": "win",
+   "s": 0.9,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A large bronze church bell struck once with a heavy wooden mallet: a full warm bong that rings out, close.",
+    "A big bronze bell rung once by its rope: a full warm clang that rings out, close.",
+    "A heavy bronze ship's bell struck twice: two full warm rings, close."
+   ],
+   "cap": 1
+  },
+  "sym_harp": {
+   "role": "win",
+   "s": 0.9,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A Celtic harp: a fast rising glissando of five plucked notes in a minor key, close and clear.",
+    "A small Irish harp plucked in a quick bright rising arpeggio, close and clear.",
+    "A Celtic harp strummed once across all strings, a warm bright shimmering chord, close."
+   ],
+   "cap": 1
+  },
+  "sym_lantern": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "An oil lantern flame flaring up with a soft whoosh and the clink of its glass, close.",
+    "A burning torch swung through the air with a full whoosh and a crackle, close.",
+    "A torch catching fire with a full whoosh and a crackle, close."
+   ],
+   "cap": 1
+  },
+  "sym_brooch": {
+   "role": "win",
+   "s": 0.8,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A heavy iron latch snapping shut with a solid clack and a short warm metallic ring, close.",
+    "A wooden jewellery box lid closing with a firm knock and a brass click, close.",
+    "A heavy brass clasp closing with a firm clunk, close."
+   ],
+   "cap": 1
+  },
+  "sym_wild": {
+   "role": "win",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A ghostly airy whoosh rising into a high eerie female hum, spectral, close, no words.",
+    "A ghostly breathy whoosh with a female hum and a low cello note under it, close, no words.",
+    "A spectral wind gust rising into a breathy female hum over a low string note, close, no words."
+   ],
+   "cap": 1
+  },
+  "win_small": {
+   "role": "win",
+   "s": 1,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A short bright Irish tin whistle trill of three notes in a minor key, cheerful, close.",
+    "A quick three note Celtic harp phrase going up, bright and clear, close.",
+    "A light fiddle flourish of three quick notes, bright and clear, close."
+   ],
+   "cap": 1
+  },
+  "win_mid": {
+   "role": "win",
+   "s": 1.3,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A rising Celtic fiddle and tin whistle phrase of five notes ending on a bright held note, close and clear.",
+    "A bright rising Irish harp run with a glockenspiel sparkle on the last note, close and clear.",
+    "A quick rising tin whistle melody with a bodhran drum hit at the end, close and clear."
+   ],
+   "cap": 1
+  },
+  "win_big": {
+   "role": "win",
+   "s": 1.6,
+   "n": 3,
+   "p": 2,
+   "t": [
+    "A bold Celtic fanfare: fiddle and tin whistle playing a rising minor phrase with a bodhran drum roll and a cymbal swell, close.",
+    "A big bright Irish folk flourish with fiddle, harp and bodhran ending on a strong chord, close and clear.",
+    "A triumphant tin whistle and fiddle phrase rising over a bodhran roll, ending with a bell, close and clear."
+   ],
+   "cap": 1
+  },
+  "count_loop": {
+   "role": "win",
+   "s": 3,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A bright Celtic harp playing a fast repeating run of plucked notes, clearly audible, constant and even, clean recording."
+   ],
+   "cap": 1,
+   "db": -17,
+   "loop": true
+  },
+  "count_end": {
+   "role": "win",
+   "s": 0.8,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A warm bronze bell struck once with a wooden mallet, full and ringing, close.",
+    "A single hand drum hit with a warm bronze bell ring after it, close.",
+    "A wooden marimba chord struck once with a warm bell ring, close."
+   ],
+   "cap": 1
+  },
+  "walk_step": {
+   "role": "multiplier",
+   "s": 0.7,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A fluttering rustle of a ghostly cloth sweeping sideways with a rising glassy tone, close.",
+    "A quick swish of a long veil through the air with a high shimmering note, close.",
+    "A spectral whoosh moving sideways with a soft rising chime, close and clear."
+   ],
+   "cap": 2
+  },
+  "rose_whoosh": {
+   "role": "multiplier",
+   "s": 1,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A breathy whispering whoosh flying upward into a soft glassy chime, close, no words.",
+    "A rising airy swoosh that ends in a bright glass chime, close and clear.",
+    "A ghostly breath rushing upward and a small crystal ting at the end, close, no words."
+   ],
+   "cap": 1
+  },
+  "rose_lock": {
+   "role": "multiplier",
+   "s": 0.8,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A heavy stone wheel turning and clunking into place with a firm thud and a short warm ring, close.",
+    "A big wooden lever pulled and locking with a solid clunk, close.",
+    "An iron gate bolt sliding shut with a firm clank and a short rumble, close."
+   ],
+   "cap": 1
+  },
+  "rose_mult": {
+   "role": "multiplier",
+   "s": 1,
+   "n": 3,
+   "p": 1,
+   "t": [
+    "A bright glass chime chord swelling up with a quick rising shimmer, close and clear.",
+    "A crystal glass harmonica chord blooming up quickly and ringing, close and clear.",
+    "A bright rising sparkle of glass bells ending on a ringing chord, close and clear."
+   ],
+   "cap": 1
+  },
+  "fs_spin": {
+   "role": "reel",
+   "s": 0.5,
+   "n": 4,
+   "p": 1,
+   "t": [
+    "A quick bright whoosh of cloth through cold air ending in a soft wooden knock, close, no low rumble.",
+    "A quick breath of wind and a light hand drum tap, close and clear.",
+    "A quick swing of a wooden rattle and a firm frame drum tap, close.",
+    "A fast airy swish of a linen veil and a crisp wooden tap, close, mid frequencies."
+   ],
+   "cap": 1
+  },
+  "retrigger": {
+   "role": "win",
+   "s": 1.5,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "Three warm bronze bell strikes in a quick rising run followed by two strong bodhran drum hits, close.",
+    "A quick rising run of three bell tones and then a double drum hit with a cymbal, close and clear."
+   ],
+   "cap": 1
+  },
+  "expand": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "Heavy stone blocks grinding and sliding apart, then a deep resonant chime as a chapel arch opens, close and clear.",
+    "A large stone slab sliding with a long grinding scrape and settling with a thud, then a bright choir-like glass chord, close."
+   ],
+   "cap": 1
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2,
+   "n": 2,
+   "p": 1,
+   "t": [
+    "A dramatic Celtic sting: a fiddle tremolo rising fast into a loud bodhran hit and a ringing bell, close and clear.",
+    "A quick rising whoosh into a big bell strike and a short fiddle chord, dramatic, close and clear."
+   ],
+   "cap": 1
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A short dramatic Irish folk fanfare: fiddles and tin whistle in a minor key over a rolling bodhran, ending on a strong chord, no vocals.",
+    "An epic Celtic opening: uilleann pipes and fiddle playing a bold minor phrase over pounding drums, ending cleanly, no vocals."
+   ],
+   "cap": 1
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A calm Celtic harp and fiddle phrase settling onto a warm final chord, gentle ending, no vocals."
+   ],
+   "cap": 1
+  },
+  "total_card": {
+   "role": "win",
+   "s": 2,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A bright Celtic flourish: harp run and tin whistle trill ending with a ringing chapel bell, close and clear.",
+    "A rising fiddle phrase with glockenspiel sparkles ending on a bright bell, close and clear."
+   ],
+   "cap": 1
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "A big Celtic celebration sting: fiddle and tin whistle playing a fast bright reel phrase over bodhran drums, ending on a chord, no vocals.",
+    "An exciting Irish folk flourish with fiddles, harp and pounding bodhran, ending on a strong bright chord, no vocals."
+   ],
+   "cap": 1
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 2,
+   "t": [
+    "A grand Celtic fanfare with fiddles, uilleann pipes, big drums and cymbals, rising and triumphant, ending cleanly, no vocals.",
+    "A powerful Irish folk orchestra hit: fiddles, pipes and taiko drums climbing to a huge chord, no vocals."
+   ],
+   "cap": 1
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3,
+   "n": 2,
+   "p": 2,
+   "t": [
+    "An epic Celtic orchestral climax: wordless female choir, fiddles, pipes and thundering drums rising to a massive final chord, no words.",
+    "A huge triumphant Irish folk finale with choir aahs, fiddles, bells and big drums, ending on a long bright chord, no words."
+   ],
+   "cap": 1
+  },
+  "max_win": {
+   "role": "big",
+   "s": 3.5,
+   "n": 1,
+   "p": 3,
+   "t": [
+    "A massive epic Celtic finale: wordless choir, church bells, fiddles, pipes and thundering drums building to a huge final chord, no words."
+   ],
+   "cap": 1
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental slow haunting Irish folk air at 84 BPM in 3/4, minor key: a lonely tin whistle melody, a soft Celtic harp arpeggio on every beat, a low cello drone and a light frame drum on the downbeat. A moonlit ruined chapel on a cliff above the sea, mysterious and beautiful, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 34000,
+   "bpm": 84,
+   "beats": 3,
+   "maxLoop": 32
+  },
+  "bonus": {
+   "t": "Instrumental fast driving Irish folk reel at 140 BPM in 4/4, minor key: a fierce fiddle melody, pounding bodhran on every beat, a tin whistle countermelody and plucked harp. A wild ghostly chase on a stormy cliff, exciting and dark, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 28000,
+   "bpm": 140,
+   "beats": 4,
+   "maxLoop": 26
+  }
+ }
+}

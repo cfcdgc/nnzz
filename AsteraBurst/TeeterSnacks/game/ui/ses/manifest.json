@@ -1,0 +1,25 @@
+{
+ "format":2,
+ "pack":"asteraburst-ui",
+ "brand":"burst",
+ "built":"2026-12-01T08:49:14Z",
+ "formats":["webm","mp3"],
+ "sampleRate":48000,
+ "room":{"secs":1.1,"dark":6000,"lowcut":180,"level":0.75,"sendScale":0.6,"musicSend":0.04,"low":[200,2],"high":[9000,-1]},
+ "events":{
+  "ui_click":{"role":"ui","files":["ui_click","ui_click_2","ui_click_3"],"dur":[0.2,0.7,0.455],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.04},
+  "ui_toggle":{"role":"ui","files":["ui_toggle","ui_toggle_2","ui_toggle_3","ui_toggle_4","ui_toggle_5"],"dur":[0.2,0.2,0.2,0.49,0.2],"vol":1,"p":1,"db":-20.0},
+  "ui_bet_up":{"role":"ui","files":["ui_bet_up","ui_bet_up_2","ui_bet_up_3","ui_bet_up_4","ui_bet_up_5"],"dur":[0.55,0.57,0.55,0.3,0.47],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.05},
+  "ui_bet_down":{"role":"ui","files":["ui_bet_down","ui_bet_down_2","ui_bet_down_3"],"dur":[0.565,0.41,0.625],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.05},
+  "ui_select":{"role":"ui","files":["ui_select","ui_select_2","ui_select_3","ui_select_4"],"dur":[0.515,0.395,0.7,0.7],"vol":1,"p":1,"db":-20.0,"cap":2,"gap":0.04},
+  "ui_spin":{"role":"ui","files":["ui_spin","ui_spin_2","ui_spin_3"],"dur":[0.2,0.295,0.545],"vol":1,"p":1,"db":-20.0,"cap":1,"gap":0.08},
+  "ui_stop":{"role":"ui","files":["ui_stop","ui_stop_2","ui_stop_3"],"dur":[0.54,0.305,0.2],"vol":1,"p":1,"db":-20.0,"cap":1},
+  "ui_menu_open":{"role":"ui","files":["ui_menu_open","ui_menu_open_2","ui_menu_open_3"],"dur":[0.7,0.2,0.575],"vol":1,"p":2,"db":-20.0},
+  "ui_menu_close":{"role":"ui","files":["ui_menu_close","ui_menu_close_2","ui_menu_close_3"],"dur":[0.45,0.2,0.7],"vol":1,"p":2,"db":-20.0},
+  "ui_buy_confirm":{"role":"ui","files":["ui_buy_confirm","ui_buy_confirm_2","ui_buy_confirm_3"],"dur":[0.7,0.7,0.2],"vol":1,"p":2,"db":-20.0,"body":0.2},
+  "ui_error":{"role":"ui","files":["ui_error","ui_error_2","ui_error_3"],"dur":[0.67,0.555,0.2],"vol":1,"p":2,"db":-20.0},
+  "ui_burst":{"role":"ui","files":["ui_burst","ui_burst_2","ui_burst_3","ui_burst_4","ui_burst_5"],"dur":[0.565,0.28,0.54,0.82,0.295],"vol":1,"p":1,"db":-15,"cap":1,"cool":1,"send":0.3,"body":0.5,"maxDur":1.9}
+ },
+ "music":{},
+ "missing":{"events":[],"takes":{"ui_toggle":"5/7","ui_bet_up":"5/7","ui_bet_down":"3/4","ui_select":"4/6","ui_buy_confirm":"3/7","ui_burst":"5/7"}}
+}

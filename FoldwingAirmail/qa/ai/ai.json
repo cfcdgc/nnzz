@@ -1,0 +1,113 @@
+{
+ "invalidRgs": "BEST – BALANCE $0.00 WIN TOTAL $0.00 LETTERS 1 3 5 FLY CONNECTION PROBLEM The game server did not respond. Check your connection and reload the game. RELOAD",
+ "zeroBalance": {
+  "play": 0,
+  "text": "BEST – BALANCE $0.00 WIN TOTAL $1.00 LETTERS 1 3 5 FLY Balance too low for this bet."
+ },
+ "space": {
+  "play": 1,
+  "rounds": 1,
+  "scrollY": 0
+ },
+ "para": {
+  "USD": [
+   "$1,237.51",
+   "$1.00"
+  ],
+  "EUR": [
+   "€1,237.51",
+   "€1.00"
+  ],
+  "CAD": [
+   "CA$1,237.51",
+   "CA$1.00"
+  ],
+  "MXN": [
+   "MX$1,237.51",
+   "MX$1.00"
+  ],
+  "JPY": [
+   "¥1,237",
+   "¥1"
+  ],
+  "USDT": [
+   "1,237.51 USDT",
+   "1.00 USDT"
+  ],
+  "BTC": [
+   "1,237.517800 BTC",
+   "1.000000 BTC"
+  ],
+  "XGC": [
+   "1,237.51 GC",
+   "1.00 GC"
+  ],
+  "XSC": [
+   "1,237.51 SC",
+   "1.00 SC"
+  ]
+ },
+ "langZz": "BEST – BALANCE $1,000.00 WIN TOTAL $1.00 LETTERS 1 3 5 FLY",
+ "kurallar": {
+  "tabs": [
+   "how",
+   "pay",
+   "feat",
+   "modes",
+   "keys",
+   "gen"
+  ],
+  "len": 31864,
+  "malfunction": true,
+  "rtp": [
+   "17.1%",
+   "0.9%",
+   "42.3%",
+   "1.6%",
+   "0.2%",
+   "64.7%",
+   "24.5%",
+   "6.6%",
+   "3.5%",
+   "0.6%",
+   "0.1%",
+   "96.22%"
+  ]
+ },
+ "replay400": {
+  "kart": "BEST – WIN REPLAY Mode Glider Base Play 2.00 SC Feature Multiplier 1× Total Play Worth 2.00 SC Final Multiplier 1.5× Total Win 3.00 SC START REPLAY This is a replay of a previous round. Nothing will be played.",
+  "rounds": 1,
+  "yasak": false,
+  "scroll": false
+ },
+ "boy1024x576": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ },
+ "boy800x450": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ },
+ "boy425x812": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ },
+ "boy640x360": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ },
+ "boy400x225": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ },
+ "boy390x844": {
+  "rounds": 1,
+  "scroll": false,
+  "errors": []
+ }
+}

@@ -1,0 +1,115 @@
+{
+  "oyun": "bunsgame_game15_alligator_distillery",
+  "studyo": "BunsGame",
+  "hedefRtp": 96.69,
+  "bant": [
+    96.685,
+    96.695
+  ],
+  "stakeBandi": [
+    96,
+    96.7
+  ],
+  "modFarki": 0.5,
+  "tabanStdSiniri": 7.5,
+  "plan": {
+    "base": {
+      "dogal": {
+        "sims": 150000,
+        "search": 3000000,
+        "keep": 30
+      },
+      "boil": {
+        "sims": 15000,
+        "search": 300000,
+        "keep": 500
+      },
+      "bayou": {
+        "sims": 8000,
+        "search": 150000,
+        "keep": 1500
+      },
+      "hundred": {
+        "sims": 8000
+      }
+    },
+    "ante": {
+      "dogal": {
+        "sims": 150000,
+        "search": 3000000,
+        "keep": 30
+      },
+      "boil": {
+        "sims": 15000,
+        "search": 300000,
+        "keep": 500
+      },
+      "bayou": {
+        "sims": 8000,
+        "search": 150000,
+        "keep": 1500
+      },
+      "hundred": {
+        "sims": 8000
+      }
+    },
+    "onejug": {
+      "jug": {
+        "sims": 75000,
+        "search": 3000000,
+        "keep": 1000
+      }
+    },
+    "fullboil": {
+      "boil": {
+        "sims": 16000,
+        "search": 1500000,
+        "keep": 1000
+      }
+    },
+    "bayouproof": {
+      "bayou": {
+        "sims": 25000,
+        "search": 2000000,
+        "keep": 2000
+      }
+    },
+    "mystery": {
+      "boil": {
+        "sims": 15000,
+        "search": 400000,
+        "keep": 1000
+      },
+      "bayou": {
+        "sims": 12000,
+        "search": 250000,
+        "keep": 2000
+      },
+      "hundred": {
+        "sims": 10000
+      }
+    }
+  },
+  "paket": {
+    "varsayilan": 3000,
+    "base": 6000,
+    "ante": 6000
+  },
+  "paketSiniriMB": 300,
+  "tiltSiniri": 0.1,
+  "maksKazanc": {
+    "zorunlu": true,
+    "enSeyrek": 10000000
+  },
+  "tabanMod": "base",
+  "tabanIsabet": 3,
+  "imzaOlayEnAz": 0.08,
+  "tekSpinTabani": 0.2,
+  "risk": {
+    "p5000x": 0.01,
+    "p10000x": 0.002,
+    "etl40": 0.8,
+    "cvarMaliyet": 700,
+    "enCokMaliyet": 1000
+  }
+}

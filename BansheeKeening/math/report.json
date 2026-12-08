@@ -1,0 +1,846 @@
+{
+  "game": "banshee_keening",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T10:19:56.882Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 25000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.4421,
+      "hitOneIn": 2.262,
+      "winBelowCostPct": 35.53,
+      "maxWin": 25000,
+      "maxWinOneIn": 3273264,
+      "maxWinNatural": {
+        "found": 914,
+        "searched": 2200000
+      },
+      "tilt": 0.00236,
+      "naturalRtp": 95.849,
+      "books": 345022,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9975351516,
+          "oneIn": 1.00247,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5082,
+          "tableShare": 0.9975351516,
+          "meanWinX": 0.5106
+        },
+        {
+          "ad": "wake",
+          "firstId": 10000001,
+          "probability": 0.002222526157,
+          "oneIn": 449.938,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 6098,
+          "published": 21098,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 96.2581,
+          "tableShare": 0.002222526157,
+          "meanWinX": 96.6937
+        },
+        {
+          "ad": "storm",
+          "firstId": 20000001,
+          "probability": 0.0001427173987,
+          "oneIn": 7006.85,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 562,
+          "published": 12562,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 284.95,
+          "tableShare": 0.0001427173988,
+          "meanWinX": 285.4568
+        },
+        {
+          "ad": "lastkeen",
+          "firstId": 30000001,
+          "probability": 0.0000996048512,
+          "oneIn": 10039.7,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 9000,
+          "keptFromSearch": 5362,
+          "published": 11362,
+          "maxWinRoundsFound": 914,
+          "naturalMeanX": 1977.1557,
+          "tableShare": 0.00009960485153,
+          "meanWinX": 1980.3405
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "name": "Wake",
+          "oneIn": 449.938,
+          "meanWinX": 96.2451,
+          "meanSpins": 10.469,
+          "retriggerPct": 8.53,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 1,
+            "meanEnd": 13.167,
+            "atLeast50Pct": 0.708
+          },
+          "meanBansheesLanded": 4.176,
+          "pAtLeast5000xPct": 0.0082,
+          "maxWinPct": 0
+        },
+        "storm": {
+          "name": "Storm of Wails",
+          "oneIn": 7006.85,
+          "meanWinX": 285.0499,
+          "meanSpins": 10.215,
+          "retriggerPct": 4.19,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 4,
+            "meanEnd": 16.355,
+            "atLeast50Pct": 3.593
+          },
+          "meanBansheesLanded": 9.109,
+          "pAtLeast5000xPct": 0.0501,
+          "maxWinPct": 0
+        },
+        "lastkeen": {
+          "name": "The Last Keen",
+          "oneIn": 10039.7,
+          "meanWinX": 1980.0007,
+          "meanSpins": 12.916,
+          "retriggerPct": 14.88,
+          "floorSpinsPct": 1.27,
+          "rose": {
+            "start": 10,
+            "meanEnd": 53.36,
+            "atLeast50Pct": 25.99
+          },
+          "meanBansheesLanded": 5.906,
+          "pAtLeast5000xPct": 5.7099,
+          "maxWinPct": 0.3067
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 1134.33,
+        "withWayMultAtLeast250Pct": 0,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 9.559,
+        "oneIn": 10.4613,
+        "twoBansheesPct": 0.5155,
+        "meanRespins": 3.284
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 208.108,
+        "atLeast100xOneIn": 1134.33,
+        "atLeast1000xOneIn": 11119.5
+      },
+      "risk": {
+        "stdDevBet": 33.22,
+        "stdDevPerCost": 33.22,
+        "pAtLeast5000x": 0.000005941,
+        "pAtLeast10000x": 0.000001573,
+        "etlOver40xCost": 0.4897,
+        "cvar1pctBet": 64,
+        "cvar1pctPerCost": 64.04
+      },
+      "seconds": 101.2,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.511,
+            "belowPricePct": 100
+          },
+          "wake": {
+            "minX": 0.01,
+            "p10X": 3.24,
+            "medianX": 37.09,
+            "meanX": 96.694,
+            "belowPricePct": 92.7993
+          },
+          "storm": {
+            "minX": 0.9,
+            "p10X": 85.6,
+            "medianX": 198.93,
+            "meanX": 285.457,
+            "belowPricePct": 72.6803
+          },
+          "lastkeen": {
+            "minX": 300.02,
+            "p10X": 641.91,
+            "medianX": 1400.72,
+            "meanX": 1980.341,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "omen": {
+      "cost": 3,
+      "label": "Omen",
+      "rtp": 96.22,
+      "hitRate": 0.4498,
+      "hitOneIn": 2.223,
+      "winBelowCostPct": 39.66,
+      "maxWin": 25000,
+      "maxWinOneIn": 1124875,
+      "maxWinNatural": {
+        "found": 895,
+        "searched": 2200000
+      },
+      "tilt": 0.00018,
+      "naturalRtp": 96.197,
+      "books": 345185,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9831378746,
+          "oneIn": 1.01715,
+          "sims": 300000,
+          "search": 300000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 300000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5124,
+          "tableShare": 0.9831378746,
+          "meanWinX": 0.5125
+        },
+        {
+          "ad": "wake",
+          "firstId": 10000001,
+          "probability": 0.01546803589,
+          "oneIn": 64.6494,
+          "sims": 15000,
+          "search": 1000000,
+          "keepX": 1000,
+          "keptFromSearch": 6277,
+          "published": 21277,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 96.3411,
+          "tableShare": 0.0154680359,
+          "meanWinX": 96.3717
+        },
+        {
+          "ad": "storm",
+          "firstId": 20000001,
+          "probability": 0.00110111442,
+          "oneIn": 908.171,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 547,
+          "published": 12547,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 284.8906,
+          "tableShare": 0.00110111442,
+          "meanWinX": 284.9277
+        },
+        {
+          "ad": "lastkeen",
+          "firstId": 30000001,
+          "probability": 0.0002929750866,
+          "oneIn": 3413.26,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 9000,
+          "keptFromSearch": 5361,
+          "published": 11361,
+          "maxWinRoundsFound": 894,
+          "naturalMeanX": 1973.653,
+          "tableShare": 0.0002929750867,
+          "meanWinX": 1973.888
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "name": "Wake",
+          "oneIn": 64.6494,
+          "meanWinX": 95.9162,
+          "meanSpins": 10.472,
+          "retriggerPct": 8.73,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 1,
+            "meanEnd": 13.178,
+            "atLeast50Pct": 0.669
+          },
+          "meanBansheesLanded": 4.165,
+          "pAtLeast5000xPct": 0.0072,
+          "maxWinPct": 0.0001
+        },
+        "storm": {
+          "name": "Storm of Wails",
+          "oneIn": 908.171,
+          "meanWinX": 284.4753,
+          "meanSpins": 10.213,
+          "retriggerPct": 4.17,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 4,
+            "meanEnd": 16.376,
+            "atLeast50Pct": 3.464
+          },
+          "meanBansheesLanded": 9.118,
+          "pAtLeast5000xPct": 0.0452,
+          "maxWinPct": 0
+        },
+        "lastkeen": {
+          "name": "The Last Keen",
+          "oneIn": 3413.26,
+          "meanWinX": 1973.5888,
+          "meanSpins": 12.88,
+          "retriggerPct": 14.08,
+          "floorSpinsPct": 1.295,
+          "rose": {
+            "start": 10,
+            "meanEnd": 53.174,
+            "atLeast50Pct": 24.339
+          },
+          "meanBansheesLanded": 5.885,
+          "pAtLeast5000xPct": 5.61,
+          "maxWinPct": 0.2981
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 583.278,
+        "withWayMultAtLeast250Pct": 0,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 9.612,
+        "oneIn": 10.4036,
+        "twoBansheesPct": 0.5512,
+        "meanRespins": 3.286
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 69.544,
+        "atLeast100xOneIn": 184.884,
+        "atLeast1000xOneIn": 2916.7
+      },
+      "risk": {
+        "stdDevBet": 61.272,
+        "stdDevPerCost": 20.424,
+        "pAtLeast5000x": 0.00001805,
+        "pAtLeast10000x": 0.000004649,
+        "etlOver40xCost": 0.657,
+        "cvar1pctBet": 233.7,
+        "cvar1pctPerCost": 77.89
+      },
+      "seconds": 82.2,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.513,
+            "belowPricePct": 99.9997
+          },
+          "wake": {
+            "minX": 0,
+            "p10X": 3.22,
+            "medianX": 36.89,
+            "meanX": 96.372,
+            "belowPricePct": 92.7918
+          },
+          "storm": {
+            "minX": 3.34,
+            "p10X": 85.03,
+            "medianX": 199.29,
+            "meanX": 284.928,
+            "belowPricePct": 72.4617
+          },
+          "lastkeen": {
+            "minX": 300.23,
+            "p10X": 635.16,
+            "medianX": 1400.65,
+            "meanX": 1973.888,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "scream": {
+      "cost": 100,
+      "label": "One Scream",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 82.78,
+      "maxWin": 25000,
+      "maxWinOneIn": 27539,
+      "maxWinNatural": {
+        "found": 210,
+        "searched": 5000000
+      },
+      "tilt": -0.02838,
+      "naturalRtp": 100.736,
+      "books": 214329,
+      "layers": [
+        {
+          "ad": "scream",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 200000,
+          "search": 5000000,
+          "keepX": 3000,
+          "keptFromSearch": 14329,
+          "published": 214329,
+          "maxWinRoundsFound": 210,
+          "naturalMeanX": 100.736,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xCostOneIn": 3531.14,
+        "withWayMultAtLeast250Pct": 0,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 100,
+        "oneIn": 1,
+        "twoBansheesPct": 100,
+        "meanRespins": 4.267
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.98409,
+        "atLeast100xOneIn": 5.80778,
+        "atLeast1000xOneIn": 71.938
+      },
+      "risk": {
+        "stdDevBet": 422.644,
+        "stdDevPerCost": 4.226,
+        "pAtLeast5000x": 0.001095,
+        "pAtLeast10000x": 0.0002832,
+        "etlOver40xCost": 0.1232,
+        "cvar1pctBet": 2955.1,
+        "cvar1pctPerCost": 29.55
+      },
+      "seconds": 66.3,
+      "screamZeroPayPct": 0
+    },
+    "wake": {
+      "cost": 100,
+      "label": "Wake",
+      "rtp": 96.22,
+      "hitRate": 0.9998,
+      "hitOneIn": 1,
+      "winBelowCostPct": 73.5,
+      "maxWin": 25000,
+      "maxWinOneIn": 7981406,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 8000000
+      },
+      "tilt": 0.00046,
+      "naturalRtp": 96.182,
+      "books": 68003,
+      "layers": [
+        {
+          "ad": "wake",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 50000,
+          "search": 8000000,
+          "keepX": 1500,
+          "keptFromSearch": 18003,
+          "published": 68003,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 96.1818,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "name": "Wake",
+          "oneIn": 1,
+          "meanWinX": 95.7525,
+          "meanSpins": 10.47,
+          "retriggerPct": 8.63,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 1,
+            "meanEnd": 13.084,
+            "atLeast50Pct": 0.627
+          },
+          "meanBansheesLanded": 4.156,
+          "pAtLeast5000xPct": 0.0076,
+          "maxWinPct": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 105050,
+        "withWayMultAtLeast250Pct": 0,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 9.692,
+        "oneIn": 10.3181,
+        "twoBansheesPct": 0.6238,
+        "meanRespins": 3.287
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.57618,
+        "atLeast100xOneIn": 3.77577,
+        "atLeast1000xOneIn": 160.974
+      },
+      "risk": {
+        "stdDevBet": 191.746,
+        "stdDevPerCost": 1.917,
+        "pAtLeast5000x": 0.00007551,
+        "pAtLeast10000x": 0.000009519,
+        "etlOver40xCost": 0.0086,
+        "cvar1pctBet": 1341.7,
+        "cvar1pctPerCost": 13.42
+      },
+      "seconds": 242.1
+    },
+    "storm": {
+      "cost": 300,
+      "label": "Storm of Wails",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 72.11,
+      "maxWin": 25000,
+      "maxWinOneIn": 3523247,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 4000000
+      },
+      "tilt": 0.03295,
+      "naturalRtp": 94.889,
+      "books": 48568,
+      "layers": [
+        {
+          "ad": "storm",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 45000,
+          "search": 4000000,
+          "keepX": 4000,
+          "keptFromSearch": 3568,
+          "published": 48568,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 284.6658,
+          "tableShare": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "storm": {
+          "name": "Storm of Wails",
+          "oneIn": 1,
+          "meanWinX": 288.2478,
+          "meanSpins": 10.224,
+          "retriggerPct": 4.39,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 4,
+            "meanEnd": 16.376,
+            "atLeast50Pct": 3.806
+          },
+          "meanBansheesLanded": 9.112,
+          "pAtLeast5000xPct": 0.0521,
+          "maxWinPct": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withWayMultAtLeast250Pct": null,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 9.543,
+        "oneIn": 10.479,
+        "twoBansheesPct": 0.3872,
+        "meanRespins": 3.278
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.00333,
+        "atLeast100xOneIn": 1.17194,
+        "atLeast1000xOneIn": 31.4966
+      },
+      "risk": {
+        "stdDevBet": 382.935,
+        "stdDevPerCost": 1.276,
+        "pAtLeast5000x": 0.0005206,
+        "pAtLeast10000x": 0.00002361,
+        "etlOver40xCost": 0.0006,
+        "cvar1pctBet": 3006.2,
+        "cvar1pctPerCost": 10.02
+      },
+      "seconds": 130.3
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Omen",
+      "rtp": 96.22,
+      "hitRate": 0.8541,
+      "hitOneIn": 1.171,
+      "winBelowCostPct": 65.53,
+      "maxWin": 25000,
+      "maxWinOneIn": 4106,
+      "maxWinNatural": {
+        "found": 580,
+        "searched": 1420000
+      },
+      "tilt": 0.01848,
+      "naturalRtp": 95.296,
+      "books": 67547,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.25,
+          "oneIn": 4,
+          "sims": 20000,
+          "search": 20000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 20000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5099,
+          "tableShare": 0.25,
+          "meanWinX": 0.5104
+        },
+        {
+          "ad": "wake",
+          "firstId": 10000001,
+          "probability": 0.33,
+          "oneIn": 3.0303,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 1000,
+          "keptFromSearch": 3628,
+          "published": 18628,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 95.7223,
+          "tableShare": 0.33,
+          "meanWinX": 96.6162
+        },
+        {
+          "ad": "storm",
+          "firstId": 20000001,
+          "probability": 0.34,
+          "oneIn": 2.94118,
+          "sims": 15000,
+          "search": 600000,
+          "keepX": 4000,
+          "keptFromSearch": 554,
+          "published": 15554,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 284.991,
+          "tableShare": 0.34,
+          "meanWinX": 287.2155
+        },
+        {
+          "ad": "lastkeen",
+          "firstId": 30000001,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "sims": 10000,
+          "search": 200000,
+          "keepX": 9000,
+          "keptFromSearch": 3365,
+          "published": 13365,
+          "maxWinRoundsFound": 580,
+          "naturalMeanX": 1965.9224,
+          "tableShare": 0.08,
+          "meanWinX": 1987.4474
+        }
+      ],
+      "bonuses": {
+        "wake": {
+          "name": "Wake",
+          "oneIn": 3.0303,
+          "meanWinX": 96.1101,
+          "meanSpins": 10.47,
+          "retriggerPct": 8.62,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 1,
+            "meanEnd": 13.177,
+            "atLeast50Pct": 0.627
+          },
+          "meanBansheesLanded": 4.183,
+          "pAtLeast5000xPct": 0.0048,
+          "maxWinPct": 0
+        },
+        "storm": {
+          "name": "Storm of Wails",
+          "oneIn": 2.94118,
+          "meanWinX": 286.7534,
+          "meanSpins": 10.225,
+          "retriggerPct": 4.39,
+          "floorSpinsPct": 0,
+          "rose": {
+            "start": 4,
+            "meanEnd": 16.303,
+            "atLeast50Pct": 3.674
+          },
+          "meanBansheesLanded": 9.121,
+          "pAtLeast5000xPct": 0.0527,
+          "maxWinPct": 0
+        },
+        "lastkeen": {
+          "name": "The Last Keen",
+          "oneIn": 12.5,
+          "meanWinX": 1986.9851,
+          "meanSpins": 12.919,
+          "retriggerPct": 14.77,
+          "floorSpinsPct": 1.356,
+          "rose": {
+            "start": 10,
+            "meanEnd": 53.36,
+            "atLeast50Pct": 24.996
+          },
+          "meanBansheesLanded": 5.96,
+          "pAtLeast5000xPct": 5.6924,
+          "maxWinPct": 0.3044
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withWayMultAtLeast250Pct": null,
+        "note": "way multiplier = banshees on the way (added) x the rose window of that spin"
+      },
+      "signatureEvent": {
+        "name": "The Keen: a banshee lands on the opening spin and walks (Keen respins)",
+        "pct": 9.599,
+        "oneIn": 10.4177,
+        "twoBansheesPct": 0.4609,
+        "meanRespins": 3.808
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.58821,
+        "atLeast100xOneIn": 2.18301,
+        "atLeast1000xOneIn": 14.1666
+      },
+      "risk": {
+        "stdDevBet": 881.628,
+        "stdDevPerCost": 2.939,
+        "pAtLeast5000x": 0.004749,
+        "pAtLeast10000x": 0.001237,
+        "etlOver40xCost": 0.0568,
+        "cvar1pctBet": 6461.7,
+        "cvar1pctPerCost": 21.54
+      },
+      "seconds": 53.1,
+      "mysteryShares": {
+        "none": 0.25,
+        "wake": 0.33,
+        "storm": 0.34,
+        "lastkeen": 0.08
+      },
+      "mysteryFirstTwo": {
+        "books": 67547,
+        "withTwoOnReels12": 67547,
+        "bonusCountByResult": {
+          "none": {
+            "2": 20000
+          },
+          "wake": {
+            "3": 18628
+          },
+          "storm": {
+            "4": 15554
+          },
+          "lastkeen": {
+            "5": 13365
+          }
+        }
+      },
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.51,
+            "belowPricePct": 100
+          },
+          "wake": {
+            "minX": 0,
+            "p10X": 3.27,
+            "medianX": 36.99,
+            "meanX": 96.616,
+            "belowPricePct": 92.7507
+          },
+          "storm": {
+            "minX": 0,
+            "p10X": 85.48,
+            "medianX": 199.6,
+            "meanX": 287.216,
+            "belowPricePct": 72.1021
+          },
+          "lastkeen": {
+            "minX": 300.01,
+            "p10X": 642.62,
+            "medianX": 1414.6,
+            "meanX": 1987.447,
+            "belowPricePct": 0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "mysterySharesExact": true,
+    "screamAlwaysPays": true,
+    "signatureEventBase": true,
+    "mysteryFirstTwoReels": true,
+    "mysteryTopFloor": true
+  }
+}

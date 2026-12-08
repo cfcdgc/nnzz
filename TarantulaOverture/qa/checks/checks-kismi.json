@@ -1,0 +1,116 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "aw",
+  "tarih": "2026-12-04T15:01:11.631Z",
+  "sure": 613,
+  "tam": false,
+  "gruplar": [
+   "kurulum",
+   "acilis"
+  ],
+  "sayi": 25,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "kurulum: engine.js and game/engine.js are the same file": {
+  "pass": true,
+  "note": "feb5efaa43cbeab6d276c852d9e21fbcc450fb2c35b648998299cd9655e54275"
+ },
+ "kurulum: one brand everywhere: tools/ayar.json, game/ui/SURUM.json, Oyun.MARKA": {
+  "pass": true,
+  "note": "[\"aw\",\"aw\"]"
+ },
+ "kurulum: game/ui is a byte copy of the current kit (else: node tools/kit-kur.js)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: UI sounds in one place: game/ui/ses only (no gorunum/ses copy), every file the skin names is there": {
+  "pass": true,
+  "note": "{\"ikiz\":[],\"sesYok\":[]}"
+ },
+ "kurulum: game/sahne, game/ses, game/rgs are byte copies of the current kits": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: the engine is deterministic and every book ends with finalWin = payoutMultiplier": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: test ids found by the engine": {
+  "pass": true,
+  "note": "{\"kayip\":1,\"kazanc\":56,\"kurus\":6,\"buyuk\":1875,\"pluck\":112,\"bonus\":10000004,\"bonusBuyuk\":10000005,\"uzun\":10000006,\"maks\":14054,\"toplama\":2,\"bos\":1,\"myDuet\":10000001,\"acilis\":30000012,\"bite\":1}"
+ },
+ "kurulum: demo pack: every mode has ids and every id belongs to a layer": {
+  "pass": true,
+  "note": ""
+ },
+ "kurulum: math verification passed for this engine (node math/verify.js)": {
+  "pass": true,
+  "note": "{\"passed\":true,\"full\":true}"
+ },
+ "kurulum: clip audit: no violation in the symbol and mascot clips (kits/sahne/kanit/klip-denetim.js)": {
+  "pass": true,
+  "note": "  - land: H1 and H2 move alike (0.956 > 0.85) |   - land: H1 and H3 move alike (0.979 > 0.85) |   - land: H1 and H4 move alike (0.92 > 0.85) |   - land: H1 and H5 move alike (0.926 > 0.85)"
+ },
+ "kurulum: every engine symbol has a definition": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: every sound the handlers play is in a pack with files (49 names)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurulum: Queen assembly: abdomen and pillar legs behind the frame, near legs / head / arms in front, hands on their arms": {
+  "pass": true,
+  "note": "[true,true,true,\"armUpL\",\"armUpR\",\"torso\",\"torso\"]"
+ },
+ "acilis: ready on the mock RGS: playable, the brand of game/ui is loaded": {
+  "pass": true,
+  "note": "[\"oyun\",\"aw\",\"ui/\"]"
+ },
+ "acilis: balance and bet come from the RGS": {
+  "pass": true,
+  "note": "[1000000000,1000000,\"$1,000.00\",\"$1.00\"]"
+ },
+ "acilis: one WebGL canvas under the shell; no missing texture": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: the composition (board + mascot) lies inside the free area the shell reports": {
+  "pass": true,
+  "note": "{\"kutu\":{\"x\":321.6823932743443,\"y\":54.74524252578168,\"w\":636.6352134513114,\"h\":548.6297574742184,\"olcek\":0.936228255075458,\"hucre\":71.1533473857348,\"grupUst\":3.7449130203018317,\"maskot\":{\"x\":293.21061935950667,\"y\":14.862010225389994,\"w\":693.7524260638581,\"h\":588.5129897746101},\"logo\":{\"x\":14.322073523138252,\"y\":11.233046128605977,\"w\":257.31515711613815,\"h\":119.13691774477199}},\"free\":{\"x\":0,\"y\":0,"
+ },
+ "acilis: the board is large: it takes at least 30 % of the window": {
+  "pass": true,
+  "note": "37.9 %"
+ },
+ "acilis: a full board of symbol actors (7 x 6)": {
+  "pass": true,
+  "note": "42"
+ },
+ "acilis: idle life: every symbol loops its idle clip, the Queen is in her idle state": {
+  "pass": true,
+  "note": "[42,43,\"idle\"]"
+ },
+ "acilis: the Queen plucks her web within 6 s of the game opening (signature move in the first 30 s)": {
+  "pass": true,
+  "note": "{\"tur\":0,\"olay\":{},\"kutlama\":0,\"gecis\":0,\"pluck\":1,\"pluckBosta\":1,\"yol\":0,\"damla\":0,\"toplama\":0,\"buyume\":0,\"bostaHal\":1,\"kaybet\":0,\"ilkPluckMs\":5273}"
+ },
+ "acilis: sound: one engine for shell and stage; the brand pack and the game pack are both loaded": {
+  "pass": true,
+  "note": "[\"function\",true,true,60]"
+ },
+ "acilis: shell told the stage its speed and layout": {
+  "pass": true,
+  "note": "[true,true,true]"
+ },
+ "acilis: no warnings from the shell (brand mix, restricted words)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "acilis: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

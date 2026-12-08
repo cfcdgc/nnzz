@@ -1,0 +1,944 @@
+{
+  "game": "tarantula_overture",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T10:07:25.384Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 25000,
+  "simsScale": 0.02,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.4003,
+      "hitOneIn": 2.498,
+      "winBelowCostPct": 30.52,
+      "maxWin": 25000,
+      "maxWinOneIn": 213039782,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 531000
+      },
+      "tilt": 0.02657,
+      "naturalRtp": 91.107,
+      "books": 6783,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9964566047,
+          "oneIn": 1.00356,
+          "sims": 6000,
+          "search": 500000,
+          "keepX": 1000,
+          "keptFromSearch": 15,
+          "published": 6015,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5241,
+          "tableShare": 0.9964566047,
+          "meanWinX": 0.5646
+        },
+        {
+          "ad": "duet",
+          "firstId": 10000001,
+          "probability": 0.003403594507,
+          "oneIn": 293.807,
+          "sims": 300,
+          "search": 20000,
+          "keepX": 1500,
+          "keptFromSearch": 28,
+          "published": 328,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 96.0871,
+          "tableShare": 0.003403594507,
+          "meanWinX": 98.7647
+        },
+        {
+          "ad": "black",
+          "firstId": 20000001,
+          "probability": 0.0001267295827,
+          "oneIn": 7890.82,
+          "sims": 200,
+          "search": 8000,
+          "keepX": 4000,
+          "keptFromSearch": 18,
+          "published": 218,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 276.9931,
+          "tableShare": 0.0001267295827,
+          "meanWinX": 286.4141
+        },
+        {
+          "ad": "hidden",
+          "firstId": 30000001,
+          "probability": 0.00001307125125,
+          "oneIn": 76503.8,
+          "sims": 200,
+          "search": 3000,
+          "keepX": 10000,
+          "keptFromSearch": 22,
+          "published": 222,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 2042.9627,
+          "tableShare": 0.00001307125125,
+          "meanWinX": 2077.1342
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "name": "Duet",
+          "oneIn": 293.807,
+          "meanWinX": 98.3687,
+          "meanSpins": 10.554,
+          "retriggerPct": 10.2,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 10.57,
+          "endsWithQueenAtLeast100Pct": 0.07,
+          "pAtLeast5000xPct": 0.0227,
+          "maxWinPct": 0
+        },
+        "black": {
+          "name": "Black Opera",
+          "oneIn": 7890.82,
+          "meanWinX": 286.032,
+          "meanSpins": 10.548,
+          "retriggerPct": 10.91,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 52.25,
+          "endsWithQueenAtLeast100Pct": 14.24,
+          "pAtLeast5000xPct": 0.2068,
+          "maxWinPct": 0
+        },
+        "hidden": {
+          "name": "Opening Night",
+          "oneIn": 76503.8,
+          "meanWinX": 2076.9489,
+          "meanSpins": 12.497,
+          "retriggerPct": 8.73,
+          "floorSpinsPct": 2.245,
+          "meanEndQueen": 123.52,
+          "endsWithQueenAtLeast100Pct": 58.28,
+          "pAtLeast5000xPct": 6.5685,
+          "maxWinPct": 0.0359
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 743.398,
+        "withLineMultAtLeast250Pct": 2.73,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 12.129,
+        "oneIn": 8.24454,
+        "with10xOrMorePct": 3.227
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 179.46,
+        "atLeast100xOneIn": 743.398,
+        "atLeast1000xOneIn": 17580.7
+      },
+      "risk": {
+        "stdDevBet": 29.437,
+        "stdDevPerCost": 29.437,
+        "pAtLeast5000x": 0.00000944,
+        "pAtLeast10000x": 0.000002665,
+        "etlOver40xCost": 0.5456,
+        "cvar1pctBet": 66,
+        "cvar1pctPerCost": 65.98
+      },
+      "seconds": 6.9,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.565,
+            "belowPricePct": 99.9963
+          },
+          "duet": {
+            "minX": 2.9,
+            "p10X": 15.8,
+            "medianX": 59.65,
+            "meanX": 98.765,
+            "belowPricePct": 94.9169
+          },
+          "black": {
+            "minX": 5.75,
+            "p10X": 33.85,
+            "medianX": 152.5,
+            "meanX": 286.414,
+            "belowPricePct": 72.0138
+          },
+          "hidden": {
+            "minX": 308.35,
+            "p10X": 547.2,
+            "medianX": 1522,
+            "meanX": 2077.134,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "ante": {
+      "cost": 3,
+      "label": "Silk Thread",
+      "rtp": 96.22,
+      "hitRate": 0.4044,
+      "hitOneIn": 2.473,
+      "winBelowCostPct": 35.99,
+      "maxWin": 25000,
+      "maxWinOneIn": 242256,
+      "maxWinNatural": {
+        "found": 3,
+        "searched": 531000
+      },
+      "tilt": 0.00539,
+      "naturalRtp": 95.464,
+      "books": 6784,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9786865365,
+          "oneIn": 1.02178,
+          "sims": 6000,
+          "search": 500000,
+          "keepX": 1000,
+          "keptFromSearch": 12,
+          "published": 6012,
+          "maxWinRoundsFound": 2,
+          "naturalMeanX": 0.6025,
+          "tableShare": 0.9786865365,
+          "meanWinX": 0.6127
+        },
+        {
+          "ad": "duet",
+          "firstId": 10000001,
+          "probability": 0.02050037298,
+          "oneIn": 48.7796,
+          "sims": 300,
+          "search": 20000,
+          "keepX": 1500,
+          "keptFromSearch": 28,
+          "published": 328,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 94.8062,
+          "tableShare": 0.02050037298,
+          "meanWinX": 95.3347
+        },
+        {
+          "ad": "black",
+          "firstId": 20000001,
+          "probability": 0.0007540075262,
+          "oneIn": 1326.25,
+          "sims": 200,
+          "search": 8000,
+          "keepX": 4000,
+          "keptFromSearch": 22,
+          "published": 222,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 281.9954,
+          "tableShare": 0.0007540075262,
+          "meanWinX": 283.8966
+        },
+        {
+          "ad": "hidden",
+          "firstId": 30000001,
+          "probability": 0.00005908296348,
+          "oneIn": 16925.4,
+          "sims": 200,
+          "search": 3000,
+          "keepX": 10000,
+          "keptFromSearch": 22,
+          "published": 222,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 1998.9926,
+          "tableShare": 0.00005908296348,
+          "meanWinX": 2005.3863
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "name": "Duet",
+          "oneIn": 48.7796,
+          "meanWinX": 95.0893,
+          "meanSpins": 10.406,
+          "retriggerPct": 6.81,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 10.93,
+          "endsWithQueenAtLeast100Pct": 0.1,
+          "pAtLeast5000xPct": 0.0205,
+          "maxWinPct": 0
+        },
+        "black": {
+          "name": "Black Opera",
+          "oneIn": 1326.25,
+          "meanWinX": 283.5897,
+          "meanSpins": 10.49,
+          "retriggerPct": 9.23,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 53.23,
+          "endsWithQueenAtLeast100Pct": 11.88,
+          "pAtLeast5000xPct": 0.1276,
+          "maxWinPct": 0
+        },
+        "hidden": {
+          "name": "Opening Night",
+          "oneIn": 16925.4,
+          "meanWinX": 2005.1989,
+          "meanSpins": 12.425,
+          "retriggerPct": 8.4,
+          "floorSpinsPct": 0.385,
+          "meanEndQueen": 121.15,
+          "endsWithQueenAtLeast100Pct": 55.37,
+          "pAtLeast5000xPct": 6.1837,
+          "maxWinPct": 0.0338
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 968.74,
+        "withLineMultAtLeast250Pct": 5.25,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 11.725,
+        "oneIn": 8.52871,
+        "with10xOrMorePct": 4.65
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 48.4725,
+        "atLeast100xOneIn": 157.572,
+        "atLeast1000xOneIn": 6627.68
+      },
+      "risk": {
+        "stdDevBet": 67.67,
+        "stdDevPerCost": 22.557,
+        "pAtLeast5000x": 0.00001702,
+        "pAtLeast10000x": 0.000007897,
+        "etlOver40xCost": 0.5575,
+        "cvar1pctBet": 209.7,
+        "cvar1pctPerCost": 69.91
+      },
+      "seconds": 7.3,
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.613,
+            "belowPricePct": 99.9975
+          },
+          "duet": {
+            "minX": 2.35,
+            "p10X": 16.5,
+            "medianX": 55.2,
+            "meanX": 95.335,
+            "belowPricePct": 96.3816
+          },
+          "black": {
+            "minX": 4.9,
+            "p10X": 35.75,
+            "medianX": 156.6,
+            "meanX": 283.897,
+            "belowPricePct": 72.5493
+          },
+          "hidden": {
+            "minX": 315.4,
+            "p10X": 550.95,
+            "medianX": 1486.2,
+            "meanX": 2005.386,
+            "belowPricePct": 0
+          }
+        }
+      }
+    },
+    "bite": {
+      "cost": 100,
+      "label": "One Bite",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 78.06,
+      "maxWin": 25000,
+      "maxWinOneIn": 7853,
+      "maxWinNatural": {
+        "found": 5,
+        "searched": 40000
+      },
+      "tilt": 0.00366,
+      "naturalRtp": 95.781,
+      "books": 3132,
+      "layers": [
+        {
+          "ad": "bite",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 3000,
+          "search": 40000,
+          "keepX": 2000,
+          "keptFromSearch": 132,
+          "published": 3132,
+          "maxWinRoundsFound": 5,
+          "naturalMeanX": 95.7809,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xCostOneIn": 4912.44,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 0,
+        "oneIn": null,
+        "with10xOrMorePct": null
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.73823,
+        "atLeast100xOneIn": 4.55726,
+        "atLeast1000xOneIn": 103.904
+      },
+      "risk": {
+        "stdDevBet": 395.858,
+        "stdDevPerCost": 3.959,
+        "pAtLeast5000x": 0.0006598,
+        "pAtLeast10000x": 0.0002036,
+        "etlOver40xCost": 0.0802,
+        "cvar1pctBet": 2333.5,
+        "cvar1pctPerCost": 23.33
+      },
+      "seconds": 1.1,
+      "biteZeroPayPct": 0
+    },
+    "aria": {
+      "cost": 100,
+      "label": "Aria",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 69.81,
+      "maxWin": 25000,
+      "maxWinOneIn": 41278,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 40000
+      },
+      "tilt": -0.00635,
+      "naturalRtp": 96.519,
+      "books": 629,
+      "layers": [
+        {
+          "ad": "aria",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 600,
+          "search": 40000,
+          "keepX": 1500,
+          "keptFromSearch": 29,
+          "published": 629,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 96.5191,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "aria": {
+          "name": "Aria",
+          "oneIn": 1,
+          "meanWinX": 95.8691,
+          "meanSpins": 15.547,
+          "retriggerPct": 10.52,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 10.57,
+          "endsWithQueenAtLeast100Pct": 0.11,
+          "pAtLeast5000xPct": 0.0122,
+          "maxWinPct": 0.0024
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 13723.2,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 12.71,
+        "oneIn": 7.86812,
+        "with10xOrMorePct": 97.512
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.13722,
+        "atLeast100xOneIn": 3.31258,
+        "atLeast1000xOneIn": 840.091
+      },
+      "risk": {
+        "stdDevBet": 200.764,
+        "stdDevPerCost": 2.008,
+        "pAtLeast5000x": 0.0001217,
+        "pAtLeast10000x": 0.00007287,
+        "etlOver40xCost": 0.0182,
+        "cvar1pctBet": 950.5,
+        "cvar1pctPerCost": 9.5
+      },
+      "seconds": 6.2
+    },
+    "duet": {
+      "cost": 100,
+      "label": "Duet",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 70.77,
+      "maxWin": 25000,
+      "maxWinOneIn": 30574,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 30000
+      },
+      "tilt": -0.00382,
+      "naturalRtp": 96.427,
+      "books": 633,
+      "layers": [
+        {
+          "ad": "duet",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 600,
+          "search": 30000,
+          "keepX": 1500,
+          "keptFromSearch": 33,
+          "published": 633,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 96.4274,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "name": "Duet",
+          "oneIn": 1,
+          "meanWinX": 95.9146,
+          "meanSpins": 10.434,
+          "retriggerPct": 8.04,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 10.55,
+          "endsWithQueenAtLeast100Pct": 0.07,
+          "pAtLeast5000xPct": 0.0131,
+          "maxWinPct": 0.0033
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 15269.7,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 12.23,
+        "oneIn": 8.17681,
+        "with10xOrMorePct": 97.701
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.1784,
+        "atLeast100xOneIn": 3.4207,
+        "atLeast1000xOneIn": 919.153
+      },
+      "risk": {
+        "stdDevBet": 220.022,
+        "stdDevPerCost": 2.2,
+        "pAtLeast5000x": 0.0001312,
+        "pAtLeast10000x": 0.00006549,
+        "etlOver40xCost": 0.0234,
+        "cvar1pctBet": 1044.8,
+        "cvar1pctPerCost": 10.45
+      },
+      "seconds": 2.8
+    },
+    "finale": {
+      "cost": 100,
+      "label": "Finale",
+      "rtp": 96.22,
+      "hitRate": 0.9975,
+      "hitOneIn": 1.003,
+      "winBelowCostPct": 77.06,
+      "maxWin": 21107,
+      "maxWinOneIn": null,
+      "maxWinNatural": {
+        "found": 0,
+        "searched": 20000
+      },
+      "tilt": 0.01835,
+      "naturalRtp": 94.409,
+      "books": 639,
+      "layers": [
+        {
+          "ad": "finale",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 600,
+          "search": 20000,
+          "keepX": 2500,
+          "keptFromSearch": 39,
+          "published": 639,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 94.4092,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "finale": {
+          "name": "Finale",
+          "oneIn": 1,
+          "meanWinX": 95.7096,
+          "meanSpins": 6.285,
+          "retriggerPct": 5.05,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 23.68,
+          "endsWithQueenAtLeast100Pct": 1.79,
+          "pAtLeast5000xPct": 0.059,
+          "maxWinPct": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 18286.5,
+        "withLineMultAtLeast250Pct": 100,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 11.812,
+        "oneIn": 8.46575,
+        "with10xOrMorePct": 88.882
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.47235,
+        "atLeast100xOneIn": 4.40788,
+        "atLeast1000xOneIn": 122.471
+      },
+      "risk": {
+        "stdDevBet": 295.223,
+        "stdDevPerCost": 2.952,
+        "pAtLeast5000x": 0.0005896,
+        "pAtLeast10000x": 0.00005469,
+        "etlOver40xCost": 0.0524,
+        "cvar1pctBet": 1978.3,
+        "cvar1pctPerCost": 19.78
+      },
+      "seconds": 0.8
+    },
+    "black": {
+      "cost": 300,
+      "label": "Black Opera",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 72.49,
+      "maxWin": 14115,
+      "maxWinOneIn": null,
+      "maxWinNatural": {
+        "found": 0,
+        "searched": 12000
+      },
+      "tilt": -0.00413,
+      "naturalRtp": 96.475,
+      "books": 536,
+      "layers": [
+        {
+          "ad": "black",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 500,
+          "search": 12000,
+          "keepX": 4000,
+          "keptFromSearch": 36,
+          "published": 536,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 289.4264,
+          "tableShare": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "black": {
+          "name": "Black Opera",
+          "oneIn": 1,
+          "meanWinX": 288.4719,
+          "meanSpins": 10.348,
+          "retriggerPct": 6.82,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 49.4,
+          "endsWithQueenAtLeast100Pct": 11.3,
+          "pAtLeast5000xPct": 0.1236,
+          "maxWinPct": 0
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 9.115,
+        "oneIn": 10.9706,
+        "with10xOrMorePct": 100
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.03761,
+        "atLeast100xOneIn": 1.50141,
+        "atLeast1000xOneIn": 23.0765
+      },
+      "risk": {
+        "stdDevBet": 482.161,
+        "stdDevPerCost": 1.607,
+        "pAtLeast5000x": 0.001236,
+        "pAtLeast10000x": 0.0001644,
+        "etlOver40xCost": 0.0074,
+        "cvar1pctBet": 3586.5,
+        "cvar1pctPerCost": 11.95
+      },
+      "seconds": 0.8
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Cocoon",
+      "rtp": 96.22,
+      "hitRate": 0.8256,
+      "hitOneIn": 1.211,
+      "winBelowCostPct": 63.79,
+      "maxWin": 25000,
+      "maxWinOneIn": 34440,
+      "maxWinNatural": {
+        "found": 1,
+        "searched": 23400
+      },
+      "tilt": 0.03264,
+      "naturalRtp": 94.61,
+      "books": 1130,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.25,
+          "oneIn": 4,
+          "sims": 400,
+          "search": 400,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 400,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.3926,
+          "tableShare": 0.25,
+          "meanWinX": 0.393
+        },
+        {
+          "ad": "duet",
+          "firstId": 10000001,
+          "probability": 0.33,
+          "oneIn": 3.0303,
+          "sims": 240,
+          "search": 12000,
+          "keepX": 1500,
+          "keptFromSearch": 12,
+          "published": 252,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 93.689,
+          "tableShare": 0.33,
+          "meanWinX": 94.7248
+        },
+        {
+          "ad": "black",
+          "firstId": 20000001,
+          "probability": 0.34,
+          "oneIn": 2.94118,
+          "sims": 240,
+          "search": 8000,
+          "keepX": 4000,
+          "keptFromSearch": 15,
+          "published": 255,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 274.5601,
+          "tableShare": 0.34,
+          "meanWinX": 279.7427
+        },
+        {
+          "ad": "hidden",
+          "firstId": 30000001,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "sims": 200,
+          "search": 3000,
+          "keepX": 10000,
+          "keptFromSearch": 23,
+          "published": 223,
+          "maxWinRoundsFound": 1,
+          "naturalMeanX": 1993.29,
+          "tableShare": 0.08,
+          "meanWinX": 2027.3753
+        }
+      ],
+      "bonuses": {
+        "duet": {
+          "name": "Duet",
+          "oneIn": 3.0303,
+          "meanWinX": 94.5316,
+          "meanSpins": 10.335,
+          "retriggerPct": 6.3,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 9.85,
+          "endsWithQueenAtLeast100Pct": 0.09,
+          "pAtLeast5000xPct": 0.0186,
+          "maxWinPct": 0
+        },
+        "black": {
+          "name": "Black Opera",
+          "oneIn": 2.94118,
+          "meanWinX": 279.4243,
+          "meanSpins": 10.364,
+          "retriggerPct": 7.26,
+          "floorSpinsPct": 0,
+          "meanEndQueen": 47.53,
+          "endsWithQueenAtLeast100Pct": 9.49,
+          "pAtLeast5000xPct": 0.0686,
+          "maxWinPct": 0
+        },
+        "hidden": {
+          "name": "Opening Night",
+          "oneIn": 12.5,
+          "meanWinX": 2027.2396,
+          "meanSpins": 12.711,
+          "retriggerPct": 13.04,
+          "floorSpinsPct": 2.539,
+          "meanEndQueen": 125.11,
+          "endsWithQueenAtLeast100Pct": 59.39,
+          "pAtLeast5000xPct": 6.6927,
+          "maxWinPct": 0.0363
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withLineMultAtLeast250Pct": null,
+        "note": "shown multiplier = product of the dew drops on a path (base game, One Bite: the Queen Drop) or the Queen Drop of the spin (free spins)"
+      },
+      "signatureEvent": {
+        "name": "the Queen plucks the web: dew drops land on a base spin",
+        "pct": 13.524,
+        "oneIn": 7.39427,
+        "with10xOrMorePct": 73.449
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.45271,
+        "atLeast100xOneIn": 2.49802,
+        "atLeast1000xOneIn": 13.9796
+      },
+      "risk": {
+        "stdDevBet": 805.665,
+        "stdDevPerCost": 2.686,
+        "pAtLeast5000x": 0.005649,
+        "pAtLeast10000x": 0.000818,
+        "etlOver40xCost": 0.0246,
+        "cvar1pctBet": 6084.8,
+        "cvar1pctPerCost": 20.28
+      },
+      "seconds": 1.9,
+      "mysteryShares": {
+        "none": 0.25,
+        "duet": 0.33,
+        "black": 0.34,
+        "hidden": 0.08
+      },
+      "mysteryFirstTwo": {
+        "books": 1130,
+        "withTwoOnReels12": 1130,
+        "bonusCountByResult": {
+          "none": {
+            "2": 400
+          },
+          "duet": {
+            "3": 252
+          },
+          "black": {
+            "4": 255
+          },
+          "hidden": {
+            "5": 223
+          }
+        }
+      },
+      "resultFloor": {
+        "price": 300,
+        "layers": {
+          "none": {
+            "minX": 0,
+            "p10X": 0,
+            "medianX": 0,
+            "meanX": 0.393,
+            "belowPricePct": 100
+          },
+          "duet": {
+            "minX": 4.1,
+            "p10X": 16.85,
+            "medianX": 57.45,
+            "meanX": 94.725,
+            "belowPricePct": 96.221
+          },
+          "black": {
+            "minX": 1.25,
+            "p10X": 35.4,
+            "medianX": 153.1,
+            "meanX": 279.743,
+            "belowPricePct": 71.9915
+          },
+          "hidden": {
+            "minX": 313.1,
+            "p10X": 555.95,
+            "medianX": 1456.7,
+            "meanX": 2027.375,
+            "belowPricePct": 0
+          }
+        }
+      }
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": false,
+    "maxWinFrequency": false,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "mysterySharesExact": true,
+    "biteAlwaysPays": true,
+    "signatureEventAtLeast8pct": true,
+    "mysteryFirstTwoReels": true,
+    "mysteryTopFloor": true
+  }
+}

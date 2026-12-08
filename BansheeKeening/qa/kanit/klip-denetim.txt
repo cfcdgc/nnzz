@@ -1,0 +1,156 @@
+== SYMBOLS (H1, H2, H3, H4, L1, L2, L3, L4, L5, S, W)
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+H1.win                  1.18  0       0       0       0       0.347   0      6.202  yes yes yes 0     
+H1.land                 0.4   0       0       0       0       0.193   0      8.903  yes yes yes 0     
+H1.idle                 3.4   0       0       0       0       0.023   0      0.041  -   -   -   0     
+H1.dim                  0.2   0       0       0       0       0.018   0      0.812  -   yes yes 2.49  
+H1.pop                  0.34  0       0       0       0       0.537   0      6.895  yes yes -   40.468
+H2.win                  1.3   3.1     0       5.666   5.666   0.381   76     5.715  yes yes yes 0     glyph
+H2.land                 0.44  1.394   0       1.634   1.634   0.196   32     7.191  yes yes yes 0.007 glyph
+H2.idle                 4.6   0       0       0       0       0.025   0      0.034  -   -   -   0     
+H2.dim                  0.2   0       0       0       0       0.018   0      0.816  -   yes yes 2.473 
+H2.pop                  0.34  0       0       0       0       0.531   0      6.931  yes yes -   40.192
+H3.win                  1.25  0       0       0       0       0.721   61     6.589  yes yes yes 0     flame
+H3.land                 0.42  0       0       0       5.294   0.312   45     5.807  yes yes yes 0.002 flame
+H3.idle                 2.6   0       0       0       0       0.089   80     0.349  -   -   -   0     flame
+H3.dim                  0.2   0       0       0       0       0.028   0      0.807  -   yes yes 2.028 
+H3.pop                  0.34  0       0       0       0       0.869   0      6.852  yes yes -   32.963
+H4.win                  1.3   1.698   0       3.057   25.918  0.756   86     5.066  yes yes yes 0.006 body,clapper
+H4.land                 0.42  0       0       0       12.379  0.379   49     6.28   yes yes yes 0.014 clapper
+H4.idle                 3.8   0       0       0       6.101   0.125   76     0.654  yes yes yes 0     clapper
+H4.dim                  0.2   0       0       0       0       0.027   0      0.79   -   yes yes 1.973 
+H4.pop                  0.34  0       0       0       0       0.82    0      6.707  yes yes yes 32.057
+L1.win                  1.2   0       0       0       0       0.502   0      11.273 yes yes yes 0     
+L1.land                 0.44  0       0       0       0       0.193   0      7.559  yes yes yes 0     
+L1.idle                 3.6   0       0       0       0       0.025   0      0.044  -   -   -   0     
+L1.dim                  0.2   0       0       0       0       0.019   0      0.855  -   yes yes 2.673 
+L1.pop                  0.34  0       0       0       0       0.58    0      7.265  yes yes -   43.436
+L2.win                  1.25  2.199   0       5.572   5.572   0.527   35     9.647  yes yes yes 0     glyph
+L2.land                 0.44  0       0       0       0       0.287   0      9.45   yes yes yes 0     
+L2.idle                 4     0       0       0       0       0.024   0      0.039  -   -   -   0     
+L2.dim                  0.2   0       0       0       0       0.018   0      0.818  -   yes yes 2.482 
+L2.pop                  0.34  0       0       0       0       0.551   0      7.123  yes yes -   40.34 
+L3.win                  1.3   0       0       0       0       0.409   0      3.96   yes yes yes 0     
+L3.land                 0.44  0       0       0       0       0.129   0      5.327  yes yes yes 0     
+L3.idle                 4.4   0       0       0       0       0.025   0      0.036  -   -   -   0     
+L3.dim                  0.2   0       0       0       0       0.019   0      0.842  -   yes -   2.606 
+L3.pop                  0.34  0       0       0       0       0.601   0      7.574  yes yes -   42.344
+L4.win                  1.22  0       0       0       0       0.708   0      7.45   yes yes yes 0     
+L4.land                 0.44  0       0       0       0       0.269   0      10.375 yes yes yes 0     
+L4.idle                 3.8   0       0       0       0       0.025   0      0.042  -   -   -   0     
+L4.dim                  0.2   0       0       0       0       0.019   0      0.851  -   yes yes 2.653 
+L4.pop                  0.34  0       0       0       0       0.632   0      8.017  yes yes -   43.11 
+L5.win                  1.25  0       0       0       0       1.583   0      9.452  yes yes yes 0     
+L5.land                 0.44  0       0       0       0       0.24    0      7.224  yes yes yes 0     
+L5.idle                 4.2   0       0       0       0       0.026   0      0.038  -   -   -   0     
+L5.dim                  0.2   0       0       0       0       0.02    0      0.869  -   yes yes 2.739 
+L5.pop                  0.34  0       0       0       0       0.673   0      8.488  yes yes -   44.507
+S.win                   1.32  0       0       0       8.629   1.307   36     6.415  yes yes yes 0     comb
+S.land                  0.46  0       0       0       0       0.42    18     7.708  yes yes yes 0     comb
+S.idle                  3.2   0       0       0       0       0.079   39     0.485  -   yes yes 0     comb
+S.anticipate            0.6   0       0       0       0       0.16    42     0.784  -   yes -   0     comb
+S.dim                   0.2   0       0       0       0       0.016   0      0.414  -   -   -   1.13  
+S.pop                   0.34  0       0       0       0       1       0      7.024  yes yes -   36.716
+W.win                   1.3   0       0       0       0       0.352   0      5.217  yes yes yes 0     
+W.land                  0.46  0       0       0       0       0.264   0      9.284  yes yes yes 0     
+W.idle                  3     0       0       0       0       0.025   0      0.054  -   -   -   0     
+W.anticipate            0.6   0       0       0       0       0.035   0      0.391  -   yes -   0     
+W.dim                   0.2   0       0       0       0       0.018   0      0.843  -   yes -   2.574 
+W.pop                   0.34  0       0       0       0       0.554   0      7.162  yes yes -   41.828
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+similarity of "win" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        L1        L2        L3        L4        L5        S         W         
+H1          1.00      0.58      0.73      0.53      0.70      0.66      0.76      0.44      0.42      0.59      0.00      
+H2          0.58      1.00      0.64      0.77      0.49      0.73      0.56      0.28      0.34      0.35      0.00      
+H3          0.73      0.64      1.00      0.70      0.59      0.80      0.52      0.46      0.50      0.49      0.19      
+H4          0.53      0.77      0.70      1.00      0.52      0.75      0.47      0.21      0.30      0.51      0.03      
+L1          0.70      0.49      0.59      0.52      1.00      0.58      0.54      0.45      0.26      0.57      0.08      
+L2          0.66      0.73      0.80      0.75      0.58      1.00      0.48      0.68      0.45      0.70      0.05      
+L3          0.76      0.56      0.52      0.47      0.54      0.48      1.00      0.17      0.45      0.49      0.00      
+L4          0.43      0.28      0.46      0.21      0.45      0.68      0.15      1.00      0.22      0.44      0.48      
+L5          0.42      0.34      0.50      0.30      0.26      0.45      0.45      0.22      1.00      0.28      0.00      
+S           0.59      0.35      0.49      0.51      0.57      0.70      0.49      0.43      0.28      1.00      0.23      
+W           0.00      0.00      0.21      0.07      0.10      0.07      0.00      0.48      0.00      0.25      1.00      
+
+similarity of "land" clips (1 = same motion; limit 0.85)
+            H1        H2        H3        H4        L1        L2        L3        L4        L5        S         W         
+H1          1.00      0.94      0.96      0.70      0.99      0.95      0.95      0.94      0.91      0.92      0.96      
+H2          0.96      1.00      0.93      0.65      0.97      0.97      0.95      0.91      0.91      0.95      0.97      
+H3          0.96      0.90      1.00      0.74      0.95      0.90      0.89      0.86      0.83      0.88      0.90      
+H4          0.72      0.66      0.75      1.00      0.69      0.64      0.63      0.61      0.56      0.60      0.64      
+L1          0.99      0.96      0.95      0.68      1.00      0.98      0.95      0.92      0.91      0.94      0.97      
+L2          0.96      0.97      0.92      0.61      0.98      1.00      0.95      0.92      0.94      0.97      0.98      
+L3          0.97      0.97      0.92      0.63      0.98      0.97      1.00      0.98      0.96      0.98      0.99      
+L4          0.95      0.94      0.88      0.59      0.94      0.93      0.98      1.00      0.98      0.96      0.98      
+L5          0.92      0.93      0.84      0.55      0.92      0.95      0.97      0.98      1.00      0.98      0.97      
+S           0.94      0.96      0.90      0.59      0.96      0.98      0.98      0.95      0.96      1.00      0.98      
+W           0.98      0.97      0.92      0.62      0.99      0.98      0.99      0.96      0.96      0.98      1.00      
+
+PASS: no violations
+
+warnings (44):
+  - land: H1 and H2 move alike (0.941 > 0.85)
+  - land: H1 and H3 move alike (0.962 > 0.85)
+  - land: H1 and L1 move alike (0.989 > 0.85)
+  - land: H1 and L2 move alike (0.954 > 0.85)
+  - land: H1 and L3 move alike (0.955 > 0.85)
+  - land: H1 and L4 move alike (0.942 > 0.85)
+  - land: H1 and L5 move alike (0.906 > 0.85)
+  - land: H1 and S move alike (0.924 > 0.85)
+  - land: H1 and W move alike (0.965 > 0.85)
+  - land: H2 and H3 move alike (0.928 > 0.85)
+  - land: H2 and L1 move alike (0.969 > 0.85)
+  - land: H2 and L2 move alike (0.966 > 0.85)
+  - land: H2 and L3 move alike (0.953 > 0.85)
+  - land: H2 and L4 move alike (0.914 > 0.85)
+  - land: H2 and L5 move alike (0.907 > 0.85)
+  - land: H2 and S move alike (0.949 > 0.85)
+  - land: H2 and W move alike (0.97 > 0.85)
+  - land: H3 and L1 move alike (0.952 > 0.85)
+  - land: H3 and L2 move alike (0.901 > 0.85)
+  - land: H3 and L3 move alike (0.893 > 0.85)
+  - land: H3 and L4 move alike (0.863 > 0.85)
+  - land: H3 and S move alike (0.876 > 0.85)
+  - land: H3 and W move alike (0.904 > 0.85)
+  - land: L1 and L2 move alike (0.982 > 0.85)
+  - land: L1 and L3 move alike (0.955 > 0.85)
+  - land: L1 and L4 move alike (0.922 > 0.85)
+  - land: L1 and L5 move alike (0.906 > 0.85)
+  - land: L1 and S move alike (0.94 > 0.85)
+  - land: L1 and W move alike (0.971 > 0.85)
+  - land: L2 and L3 move alike (0.955 > 0.85)
+  - land: L2 and L4 move alike (0.92 > 0.85)
+  - land: L2 and L5 move alike (0.938 > 0.85)
+  - land: L2 and S move alike (0.967 > 0.85)
+  - land: L2 and W move alike (0.981 > 0.85)
+  - land: L3 and L4 move alike (0.984 > 0.85)
+  - land: L3 and L5 move alike (0.965 > 0.85)
+  - land: L3 and S move alike (0.98 > 0.85)
+  - land: L3 and W move alike (0.993 > 0.85)
+  - land: L4 and L5 move alike (0.977 > 0.85)
+  - land: L4 and S move alike (0.956 > 0.85)
+  - land: L4 and W move alike (0.978 > 0.85)
+  - land: L5 and S move alike (0.981 > 0.85)
+  - land: L5 and W move alike (0.975 > 0.85)
+  - land: S and W move alike (0.982 > 0.85)
+
+== PUPPETS (banshee)  [win-slot rules do not apply; drift, rotation of the mass, jumps and loop closure do]
+symbol.clip             dur   drift%  rootRot massRot partRot energy  inner% jump%  ant act set end%  moving parts
+banshee.idle            4.8   0.647   0       2.845   3.454   0.26    80     0.065  -   -   -   0     head,sleeveL,sleeveR,armL,armR,hair
+banshee.spin            0.8   0       0       0       14      0.379   59     2.388  yes yes -   0.057 head,armL,hair
+banshee.scream          1.7   1.023   0       5.249   41.792  1.429   84     6.746  yes yes yes 0.001 head,sleeveL,sleeveR,armL,armR,hair
+banshee.walk            1     0       0       0       26      0.539   82     4.036  yes yes yes 0.006 head,sleeveL,armL,hair
+banshee.absorb          1.1   0.806   0       4       16      0.644   91     2.7    -   yes yes 0.017 head,sleeveL,sleeveR,armL,armR,hair
+banshee.anticipate      0.7   0.439   0       2       19.197  0.228   96     0.769  -   yes -   0     head,sleeveL,sleeveR,armL,armR,hair
+banshee.react_small     0.9   0       0       0       16      0.456   75     3.797  -   yes yes 0.038 head,sleeveR,armR,hair
+banshee.react_big       1.6   1.185   0       6.183   41.28   1.488   80     6.841  yes yes yes 0.016 head,sleeveL,sleeveR,armL,armR,hair
+banshee.bonus           2.1   0.862   0       3.999   49.452  1.973   76     6.932  yes yes yes 0.002 head,sleeveL,sleeveR,armL,armR,hair
+banshee.expand          1.5   0       0       0       30.982  0.823   86     2.507  yes yes yes 0     sleeveL,sleeveR,armL,armR
+banshee.sad             1.8   0       0       0       10      0.313   65     0.652  -   yes yes 0.006 head,armL,armR,hair
+banshee.toss            1.2   0       0       0       7.838   0.331   68     1.981  yes yes yes 0.051 head,hair
+banshee.beckon          1.4   0       0       0       27.223  0.366   100    1.972  -   yes yes 0.016 head,sleeveL,armL,hair
+(* = auto placeholder clip; drift/jump/end in % of the cell; energy in cell diagonals; ant/act/set = anticipation/action/settle)
+
+PASS: no violations
+states of banshee: idle (base) p0, spin p1, scream p2, walk p1, absorb p2, anticipate (held) p1, react_small p1, react_big p2, bonus p3, expand p3, sad p1

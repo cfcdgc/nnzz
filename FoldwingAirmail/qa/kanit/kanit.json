@@ -1,0 +1,80 @@
+{
+ "tarih": "2026-12-04T14:52:57.531Z",
+ "marka": "burst-aw",
+ "parcalar": {
+  "denetim": {
+   "gecti": true,
+   "dosya": "qa/kanit/denetim.json",
+   "sonuc": {
+    "kimlik": 10000008,
+    "kare": 213,
+    "hareketliKare": 204,
+    "enBuyukSicramaOran": 0.358,
+    "enKotu": {
+     "kare": 63,
+     "d": 42.2,
+     "w": 117.9,
+     "from": [
+      175,
+      484
+     ],
+     "to": [
+      181,
+      442
+     ]
+    },
+    "gecti": true
+   }
+  },
+  "serit": {
+   "gecti": true,
+   "kare": 48,
+   "sayfa": "qa/kanit/serit.jpg",
+   "kimlik": {
+    "g5": 10000008,
+    "stunt": 10000003,
+    "express": 40000001,
+    "hava": 60000001,
+    "altin": 50000001,
+    "orta": 30000001
+   }
+  },
+  "gecis": {
+   "gecti": true,
+   "kare": 12,
+   "araMs": 300,
+   "kimlik": 60000001,
+   "sayfa": "qa/kanit/gecis.jpg"
+  },
+  "hareket": {
+   "gecti": true,
+   "rapor": "qa/kanit/hareket.txt",
+   "harita": "qa/kanit/hareket/map.png"
+  },
+  "maskot": {
+   "gecti": true,
+   "sayfa": "qa/kanit/maskot.jpg",
+   "pozlar": [
+    "rest",
+    "stamp",
+    "shrug",
+    "caw",
+    "fly",
+    "preen"
+   ]
+  },
+  "an": {
+   "gecti": true,
+   "kareler": [
+    "an-bosta.jpg",
+    "an-yaklasma.jpg",
+    "an-buyuk.jpg"
+   ]
+  },
+  "olcum": {
+   "gecti": true,
+   "rapor": "qa/kanit/olcum.md",
+   "not": "statistics against the 3-star range: a measure, not a verdict"
+  }
+ }
+}

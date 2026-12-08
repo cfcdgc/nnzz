@@ -1,0 +1,6 @@
+hareket: 40 frames, 3.9 s, 10.0 shots/s
+  pixels that changed at least once in the whole run: 45.8%
+  blocks (40px) that never moved in the whole run: 8.5%
+  still blocks per 1 s window: best 5.7%  median 7.3%  worst 10.4%
+  pixels changing per 1 s window: median 38.7%
+  outside the control bar (11% of the screen): still blocks in the worst 1 s window 6.1%

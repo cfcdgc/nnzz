@@ -1,0 +1,132 @@
+[
+ {
+  "take": "coin_in.mp3",
+  "kaynak": "coin_in_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "key_beep.mp3",
+  "kaynak": "key_beep_3.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "motor_spin_2.mp3",
+  "kaynak": "motor_spin.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "teeter_creak.mp3",
+  "kaynak": "teeter_creak_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "teeter_creak_3.mp3",
+  "kaynak": "teeter_creak_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "lip_clack.mp3",
+  "kaynak": "lip_clack_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "lip_clack_3.mp3",
+  "kaynak": "lip_clack_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "stamp.mp3",
+  "kaynak": "stamp_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "kick_hit.mp3",
+  "kaynak": "kick_hit_3.mp3",
+  "yariton": 4,
+  "tempo": 1.08,
+  "alcakGecis": 3500
+ },
+ {
+  "take": "box_wobble_3.mp3",
+  "kaynak": "box_wobble.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "ticket_chime.mp3",
+  "kaynak": "ticket_chime_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "ticket_chime_3.mp3",
+  "kaynak": "ticket_chime_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "box_crash.mp3",
+  "kaynak": "box_crash_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "box_crash_3.mp3",
+  "kaynak": "box_crash_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "snack_rain.mp3",
+  "kaynak": "snack_rain_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "tube_tick_2.mp3",
+  "kaynak": "tube_tick.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "gum_pop.mp3",
+  "kaynak": "gum_pop_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "gum_pop_3.mp3",
+  "kaynak": "gum_pop_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "lip_clack_3.mp3",
+  "kaynak": "lip_clack_2.mp3",
+  "yariton": -3
+ },
+ {
+  "take": "box_wobble_3.mp3",
+  "kaynak": "box_wobble.mp3",
+  "yariton": -3
+ },
+ {
+  "take": "count_loop.mp3",
+  "kaynak": "count_loop_2.mp3",
+  "yariton": 2
+ },
+ {
+  "take": "count_loop_3.mp3",
+  "kaynak": "count_loop_2.mp3",
+  "yariton": -2
+ },
+ {
+  "take": "stamp_3.mp3",
+  "kaynak": "stamp_2.mp3",
+  "yariton": -5,
+  "tempo": 0.92
+ },
+ {
+  "take": "kick_hit_2.mp3",
+  "kaynak": "kick_hit_3.mp3",
+  "yariton": -5,
+  "tempo": 0.92
+ },
+ {
+  "take": "lip_clack.mp3",
+  "kaynak": "lip_clack_2.mp3",
+  "yariton": -5,
+  "tempo": 0.92
+ }
+]

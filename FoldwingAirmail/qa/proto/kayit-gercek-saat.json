@@ -1,0 +1,827 @@
+{
+ "rounds": {
+  "a-glider-kilpayi": {
+   "mode": "glider",
+   "id": 30000001,
+   "simSeconds": 3.13,
+   "frames": [
+    "a-glider-kilpayi-00.jpg",
+    "a-glider-kilpayi-03.jpg",
+    "a-glider-kilpayi-06.jpg",
+    "a-glider-kilpayi-09.jpg",
+    "a-glider-kilpayi-12.jpg",
+    "a-glider-kilpayi-15.jpg",
+    "a-glider-kilpayi-18.jpg",
+    "a-glider-kilpayi-21.jpg",
+    "a-glider-kilpayi-24.jpg",
+    "a-glider-kilpayi-27.jpg",
+    "a-glider-kilpayi-30.jpg",
+    "a-glider-kilpayi-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 30000001,
+    "payout": 250,
+    "cost": 1,
+    "sched": 3.1,
+    "wall": 0.768,
+    "sim": 3.133
+   }
+  },
+  "b-glider-sepet": {
+   "mode": "glider",
+   "id": 5,
+   "simSeconds": 2.1,
+   "frames": [
+    "b-glider-sepet-00.jpg",
+    "b-glider-sepet-03.jpg",
+    "b-glider-sepet-06.jpg",
+    "b-glider-sepet-09.jpg",
+    "b-glider-sepet-12.jpg",
+    "b-glider-sepet-15.jpg",
+    "b-glider-sepet-18.jpg",
+    "b-glider-sepet-21.jpg",
+    "b-glider-sepet-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 5,
+    "payout": 0,
+    "cost": 1,
+    "sched": 2.099,
+    "wall": 0.528,
+    "sim": 2.1
+   }
+  },
+  "c-stunt-cerceve": {
+   "mode": "stunt",
+   "id": 6,
+   "simSeconds": 3.33,
+   "frames": [
+    "c-stunt-cerceve-00.jpg",
+    "c-stunt-cerceve-03.jpg",
+    "c-stunt-cerceve-06.jpg",
+    "c-stunt-cerceve-09.jpg",
+    "c-stunt-cerceve-12.jpg",
+    "c-stunt-cerceve-15.jpg",
+    "c-stunt-cerceve-18.jpg",
+    "c-stunt-cerceve-21.jpg",
+    "c-stunt-cerceve-24.jpg",
+    "c-stunt-cerceve-27.jpg",
+    "c-stunt-cerceve-30.jpg",
+    "c-stunt-cerceve-33.jpg",
+    "c-stunt-cerceve-son.jpg"
+   ],
+   "rec": {
+    "mode": "stunt",
+    "id": 6,
+    "payout": 0,
+    "cost": 1,
+    "sched": 3.3,
+    "wall": 0.917,
+    "sim": 3.333
+   }
+  },
+  "d-dart5": {
+   "mode": "dart5",
+   "id": 30000001,
+   "simSeconds": 4.43,
+   "frames": [
+    "d-dart5-00.jpg",
+    "d-dart5-03.jpg",
+    "d-dart5-06.jpg",
+    "d-dart5-09.jpg",
+    "d-dart5-12.jpg",
+    "d-dart5-15.jpg",
+    "d-dart5-18.jpg",
+    "d-dart5-21.jpg",
+    "d-dart5-24.jpg",
+    "d-dart5-27.jpg",
+    "d-dart5-30.jpg",
+    "d-dart5-33.jpg",
+    "d-dart5-36.jpg",
+    "d-dart5-39.jpg",
+    "d-dart5-42.jpg",
+    "d-dart5-son.jpg"
+   ],
+   "rec": {
+    "mode": "dart5",
+    "id": 30000001,
+    "payout": 560,
+    "cost": 5,
+    "sched": 4.4,
+    "wall": 0.986,
+    "sim": 4.433
+   }
+  },
+  "e-express": {
+   "mode": "express",
+   "id": 50000001,
+   "simSeconds": 3.3,
+   "frames": [
+    "e-express-00.jpg",
+    "e-express-03.jpg",
+    "e-express-06.jpg",
+    "e-express-09.jpg",
+    "e-express-12.jpg",
+    "e-express-15.jpg",
+    "e-express-18.jpg",
+    "e-express-21.jpg",
+    "e-express-24.jpg",
+    "e-express-27.jpg",
+    "e-express-30.jpg",
+    "e-express-33.jpg",
+    "e-express-son.jpg"
+   ],
+   "rec": {
+    "mode": "express",
+    "id": 50000001,
+    "payout": 17650,
+    "cost": 90,
+    "sched": 3.27,
+    "wall": 0.79,
+    "sim": 3.3
+   }
+  },
+  "f-glider-airmail": {
+   "mode": "glider",
+   "id": 60000001,
+   "simSeconds": 4.13,
+   "frames": [
+    "f-glider-airmail-00.jpg",
+    "f-glider-airmail-03.jpg",
+    "f-glider-airmail-06.jpg",
+    "f-glider-airmail-09.jpg",
+    "f-glider-airmail-12.jpg",
+    "f-glider-airmail-15.jpg",
+    "f-glider-airmail-18.jpg",
+    "f-glider-airmail-21.jpg",
+    "f-glider-airmail-24.jpg",
+    "f-glider-airmail-27.jpg",
+    "f-glider-airmail-30.jpg",
+    "f-glider-airmail-33.jpg",
+    "f-glider-airmail-36.jpg",
+    "f-glider-airmail-39.jpg",
+    "f-glider-airmail-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 60000001,
+    "payout": 500000,
+    "cost": 1,
+    "sched": 4.11,
+    "wall": 0.912,
+    "sim": 4.133
+   }
+  }
+ },
+ "errors": [],
+ "input": {
+  "trayStunt": "stunt",
+  "letters3": 3,
+  "betUp": 2,
+  "betDown": 1,
+  "expressCard": true,
+  "cardClosed": true,
+  "letters1": 1,
+  "trayGlider": "glider",
+  "spaceStarts": true,
+  "balanceDropped": 1,
+  "lowBalanceNoRound": true
+ },
+ "real": [
+  {
+   "mode": "glider",
+   "id": 10002194,
+   "payout": 30,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.113,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 20003513,
+   "payout": 160,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.11,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 4282,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.966,
+   "sim": 2.967
+  },
+  {
+   "mode": "glider",
+   "id": 3255,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.096,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 40002786,
+   "payout": 5000,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 927,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.099,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 2477,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.098,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 20000780,
+   "payout": 180,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 818,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.958,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 3518,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.967
+  },
+  {
+   "mode": "glider",
+   "id": 753,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.098,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 4233,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 10003985,
+   "payout": 40,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 10001659,
+   "payout": 60,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 3244,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.099,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 10002384,
+   "payout": 30,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.116,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 30001047,
+   "payout": 250,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.113,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 10001344,
+   "payout": 20,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 10001101,
+   "payout": 30,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 10004946,
+   "payout": 50,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.116,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 1596,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.098,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 20003241,
+   "payout": 200,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 10000163,
+   "payout": 60,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 3822,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.961,
+   "sim": 2.967
+  },
+  {
+   "mode": "glider",
+   "id": 3126,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.095,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 10004897,
+   "payout": 40,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 2928,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.099,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 1223,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.097,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 4365,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.098,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 30000102,
+   "payout": 500,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.116,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 20004238,
+   "payout": 180,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 20000628,
+   "payout": 200,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 10000776,
+   "payout": 50,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.115,
+   "sim": 3.117
+  },
+  {
+   "mode": "glider",
+   "id": 4437,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 3254,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.967
+  },
+  {
+   "mode": "glider",
+   "id": 4771,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 20002265,
+   "payout": 200,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 3.114,
+   "sim": 3.116
+  },
+  {
+   "mode": "glider",
+   "id": 999,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.964,
+   "sim": 2.967
+  },
+  {
+   "mode": "glider",
+   "id": 3015,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 2.099,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 4463,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 2.965,
+   "sim": 2.966
+  },
+  {
+   "mode": "stunt",
+   "id": 20002351,
+   "payout": 120,
+   "cost": 1,
+   "sched": 3.45,
+   "wall": 3.465,
+   "sim": 3.467
+  },
+  {
+   "mode": "stunt",
+   "id": 3527,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.316,
+   "wall": 2.314,
+   "sim": 2.316
+  },
+  {
+   "mode": "stunt",
+   "id": 30002129,
+   "payout": 250,
+   "cost": 1,
+   "sched": 3.45,
+   "wall": 3.466,
+   "sim": 3.466
+  },
+  {
+   "mode": "stunt",
+   "id": 4087,
+   "payout": 0,
+   "cost": 1,
+   "sched": 3.3,
+   "wall": 3.313,
+   "sim": 3.316
+  },
+  {
+   "mode": "stunt",
+   "id": 20003996,
+   "payout": 150,
+   "cost": 1,
+   "sched": 3.45,
+   "wall": 3.465,
+   "sim": 3.466
+  },
+  {
+   "mode": "stunt",
+   "id": 2450,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.316,
+   "wall": 2.315,
+   "sim": 2.317
+  },
+  {
+   "mode": "stunt",
+   "id": 507,
+   "payout": 0,
+   "cost": 1,
+   "sched": 3.05,
+   "wall": 3.065,
+   "sim": 3.066
+  },
+  {
+   "mode": "stunt",
+   "id": 1860,
+   "payout": 0,
+   "cost": 1,
+   "sched": 3.3,
+   "wall": 3.315,
+   "sim": 3.316
+  },
+  {
+   "mode": "stunt",
+   "id": 3561,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.316,
+   "wall": 2.315,
+   "sim": 2.317
+  },
+  {
+   "mode": "stunt",
+   "id": 20001298,
+   "payout": 160,
+   "cost": 1,
+   "sched": 3.45,
+   "wall": 3.459,
+   "sim": 3.466
+  },
+  {
+   "mode": "glider3",
+   "id": 10003251,
+   "payout": 120,
+   "cost": 3,
+   "sched": 3.9,
+   "wall": 3.915,
+   "sim": 3.916
+  },
+  {
+   "mode": "glider3",
+   "id": 10002199,
+   "payout": 60,
+   "cost": 3,
+   "sched": 3.35,
+   "wall": 3.364,
+   "sim": 3.367
+  },
+  {
+   "mode": "glider3",
+   "id": 30001393,
+   "payout": 600,
+   "cost": 3,
+   "sched": 3.9,
+   "wall": 3.915,
+   "sim": 3.916
+  },
+  {
+   "mode": "glider3",
+   "id": 10000145,
+   "payout": 40,
+   "cost": 3,
+   "sched": 3.35,
+   "wall": 3.363,
+   "sim": 3.366
+  },
+  {
+   "mode": "glider3",
+   "id": 30004031,
+   "payout": 950,
+   "cost": 3,
+   "sched": 3.5,
+   "wall": 3.515,
+   "sim": 3.516
+  },
+  {
+   "mode": "glider3",
+   "id": 10003481,
+   "payout": 40,
+   "cost": 3,
+   "sched": 3.5,
+   "wall": 3.514,
+   "sim": 3.517
+  },
+  {
+   "mode": "glider3",
+   "id": 241,
+   "payout": 0,
+   "cost": 3,
+   "sched": 3.35,
+   "wall": 3.366,
+   "sim": 3.366
+  },
+  {
+   "mode": "glider3",
+   "id": 10004357,
+   "payout": 80,
+   "cost": 3,
+   "sched": 3.5,
+   "wall": 3.514,
+   "sim": 3.516
+  },
+  {
+   "mode": "glider3",
+   "id": 10003856,
+   "payout": 40,
+   "cost": 3,
+   "sched": 3.35,
+   "wall": 3.365,
+   "sim": 3.367
+  },
+  {
+   "mode": "glider3",
+   "id": 30001724,
+   "payout": 250,
+   "cost": 3,
+   "sched": 3.75,
+   "wall": 3.765,
+   "sim": 3.766
+  }
+ ],
+ "turbo": [
+  {
+   "mode": "glider",
+   "id": 941,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 1.047,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 30000831,
+   "payout": 500,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 1.549,
+   "sim": 3.1
+  },
+  {
+   "mode": "glider",
+   "id": 3185,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 1.482,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 3977,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 1.048,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 20001778,
+   "payout": 150,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 1.565,
+   "sim": 3.133
+  },
+  {
+   "mode": "glider",
+   "id": 10003892,
+   "payout": 50,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 1.565,
+   "sim": 3.133
+  },
+  {
+   "mode": "glider",
+   "id": 1124,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 1.047,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 4055,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.099,
+   "wall": 1.048,
+   "sim": 2.1
+  },
+  {
+   "mode": "glider",
+   "id": 1414,
+   "payout": 0,
+   "cost": 1,
+   "sched": 2.95,
+   "wall": 1.482,
+   "sim": 2.966
+  },
+  {
+   "mode": "glider",
+   "id": 30001081,
+   "payout": 600,
+   "cost": 1,
+   "sched": 3.1,
+   "wall": 1.564,
+   "sim": 3.133
+  }
+ ],
+ "pageErrors": []
+}

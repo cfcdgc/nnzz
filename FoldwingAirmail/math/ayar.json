@@ -1,0 +1,29 @@
+{
+  "oyun": "foldwing-airmail",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "sims": {
+    "varsayilan": 4000,
+    "katman": { "miss": 2000, "low": 4000, "mid": 4000, "high": 4000, "top": 4000, "gold": 4000, "air": 3000, "airmax": 300 },
+    "mod": {
+      "dart3":   { "low": 10000, "mid": 15000, "high": 15000, "top": 12000, "gold": 8000, "air": 5000, "airmax": 800 },
+      "glider3": { "low": 10000, "mid": 15000, "high": 15000, "top": 12000, "gold": 8000, "air": 5000, "airmax": 800 },
+      "stunt3":  { "low": 10000, "mid": 15000, "high": 15000, "top": 12000, "gold": 8000, "air": 5000, "airmax": 800 },
+      "dart5":   { "low": 12000, "mid": 20000, "high": 20000, "top": 15000, "gold": 10000, "air": 6000, "airmax": 1000 },
+      "glider5": { "low": 12000, "mid": 20000, "high": 20000, "top": 15000, "gold": 10000, "air": 6000, "airmax": 1000 },
+      "stunt5":  { "low": 12000, "mid": 20000, "high": 20000, "top": 15000, "gold": 10000, "air": 6000, "airmax": 1000 },
+      "express": { "top": 40000, "gold": 25000, "air": 8000, "airmax": 1000 }
+    }
+  },
+  "paket": { "varsayilan": 3000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "glider",
+  "tekMektupModlari": ["dart", "glider", "stunt"],
+  "tabanIsabet": 3,
+  "tabanStd": [8, 20],
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

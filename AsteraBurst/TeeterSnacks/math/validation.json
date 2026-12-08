@@ -1,0 +1,449 @@
+{
+  "checkedAt": "2026-12-04T09:21:16.999Z",
+  "fullVerification": true,
+  "engineSha256": "791eae658dfe09a6671abb80a3b40618c4400577cbfa8ba455f3d8509bf669ca",
+  "rtpBand": [
+    96.2,
+    96.5
+  ],
+  "modes": {
+    "goldrow1": {
+      "passed": true,
+      "books": 225000,
+      "engineSamples": 950,
+      "rtp": 96.399998,
+      "hitPct": 3.578926,
+      "maxWin": 5000,
+      "maxWinOneIn": 499001,
+      "nightShiftOneIn": 49999.98,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.97,
+          "want": 99.97
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.027999,
+          "want": 0.028
+        },
+        {
+          "ad": "night",
+          "pct": 0.002,
+          "want": 0.002
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "win": 29,
+        "nightShift": 20000001,
+        "maxWin": 20000004
+      },
+      "errors": []
+    },
+    "goldrow3": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 732,
+      "rtp": 96.399997,
+      "hitPct": 10.398928,
+      "maxWin": 5000,
+      "maxWinOneIn": 172536,
+      "nightShiftOneIn": 16667,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.910026,
+          "want": 99.910027
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.083973,
+          "want": 0.083973
+        },
+        {
+          "ad": "night",
+          "pct": 0.005999,
+          "want": 0.006
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000028
+      },
+      "errors": []
+    },
+    "goldrow5": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 775,
+      "rtp": 96.39999,
+      "hitPct": 16.763422,
+      "maxWin": 5000,
+      "maxWinOneIn": 95242,
+      "nightShiftOneIn": 10000.41,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.850089,
+          "want": 99.85009
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.13991,
+          "want": 0.13991
+        },
+        {
+          "ad": "night",
+          "pct": 0.009999,
+          "want": 0.01
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "win": 10,
+        "nightShift": 20000001,
+        "maxWin": 20000008
+      },
+      "errors": []
+    },
+    "candy1": {
+      "passed": true,
+      "books": 225000,
+      "engineSamples": 966,
+      "rtp": 96.399999,
+      "hitPct": 17.21537,
+      "maxWin": 5000,
+      "maxWinOneIn": 483559,
+      "nightShiftOneIn": 50000.03,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.948,
+          "want": 99.948
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.049999,
+          "want": 0.05
+        },
+        {
+          "ad": "night",
+          "pct": 0.001999,
+          "want": 0.002
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000001
+      },
+      "errors": []
+    },
+    "candy3": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 767,
+      "rtp": 96.400005,
+      "hitPct": 43.206362,
+      "maxWin": 5000,
+      "maxWinOneIn": 160877,
+      "nightShiftOneIn": 16666.97,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.844081,
+          "want": 99.844081
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.149919,
+          "want": 0.149919
+        },
+        {
+          "ad": "night",
+          "pct": 0.005999,
+          "want": 0.006
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000007
+      },
+      "errors": []
+    },
+    "candy5": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 695,
+      "rtp": 96.400001,
+      "hitPct": 61.028477,
+      "maxWin": 5000,
+      "maxWinOneIn": 111611,
+      "nightShiftOneIn": 10000.4,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.74027,
+          "want": 99.74027
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.24973,
+          "want": 0.24973
+        },
+        {
+          "ad": "night",
+          "pct": 0.009999,
+          "want": 0.01
+        }
+      ],
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000039
+      },
+      "errors": []
+    },
+    "soda1": {
+      "passed": true,
+      "books": 225000,
+      "engineSamples": 933,
+      "rtp": 96.4,
+      "hitPct": 36.548815,
+      "maxWin": 5000,
+      "maxWinOneIn": 515462,
+      "nightShiftOneIn": 50000.02,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.827999,
+          "want": 99.828
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.17,
+          "want": 0.17
+        },
+        {
+          "ad": "night",
+          "pct": 0.001999,
+          "want": 0.002
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000001
+      },
+      "errors": []
+    },
+    "soda3": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 778,
+      "rtp": 96.399998,
+      "hitPct": 74.510267,
+      "maxWin": 5000,
+      "maxWinOneIn": 157831,
+      "nightShiftOneIn": 16667,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.484886,
+          "want": 99.484887
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.509113,
+          "want": 0.509113
+        },
+        {
+          "ad": "night",
+          "pct": 0.005999,
+          "want": 0.006
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 2,
+        "nightShift": 20000001,
+        "maxWin": 20000008
+      },
+      "errors": []
+    },
+    "soda5": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 766,
+      "rtp": 96.400005,
+      "hitPct": 89.759142,
+      "maxWin": 5000,
+      "maxWinOneIn": 96902,
+      "nightShiftOneIn": 10000.39,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.142953,
+          "want": 99.142953
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.847047,
+          "want": 0.847047
+        },
+        {
+          "ad": "night",
+          "pct": 0.009999,
+          "want": 0.01
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 9,
+        "nightShift": 20000001,
+        "maxWin": 20000068
+      },
+      "errors": []
+    },
+    "chips1": {
+      "passed": true,
+      "books": 225000,
+      "engineSamples": 948,
+      "rtp": 96.399999,
+      "hitPct": 77.175613,
+      "maxWin": 5000,
+      "maxWinOneIn": 502008,
+      "nightShiftOneIn": 49999.99,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.637999,
+          "want": 99.638
+        },
+        {
+          "ad": "ticket",
+          "pct": 0.36,
+          "want": 0.36
+        },
+        {
+          "ad": "night",
+          "pct": 0.002,
+          "want": 0.002
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 3,
+        "nightShift": 20000001,
+        "maxWin": 20000008
+      },
+      "errors": []
+    },
+    "chips3": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 758,
+      "rtp": 96.400002,
+      "hitPct": 98.833826,
+      "maxWin": 5000,
+      "maxWinOneIn": 163722,
+      "nightShiftOneIn": 16666.99,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 98.917926,
+          "want": 98.917927
+        },
+        {
+          "ad": "ticket",
+          "pct": 1.076073,
+          "want": 1.076074
+        },
+        {
+          "ad": "night",
+          "pct": 0.005999,
+          "want": 0.006
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 198,
+        "nightShift": 20000001,
+        "maxWin": 20000005
+      },
+      "errors": []
+    },
+    "chips5": {
+      "passed": true,
+      "books": 125000,
+      "engineSamples": 748,
+      "rtp": 96.399996,
+      "hitPct": 99.940465,
+      "maxWin": 5000,
+      "maxWinOneIn": 100204,
+      "nightShiftOneIn": 10000.4,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 98.203057,
+          "want": 98.203057
+        },
+        {
+          "ad": "ticket",
+          "pct": 1.786943,
+          "want": 1.786943
+        },
+        {
+          "ad": "night",
+          "pct": 0.009999,
+          "want": 0.01
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "loss": 562,
+        "nightShift": 20000001,
+        "maxWin": 20000002
+      },
+      "errors": []
+    },
+    "shake": {
+      "passed": true,
+      "books": 65000,
+      "engineSamples": 637,
+      "rtp": 96.399999,
+      "hitPct": 100,
+      "maxWin": 5000,
+      "maxWinOneIn": 39370,
+      "nightShiftOneIn": 4000,
+      "layers": [
+        {
+          "ad": "plain",
+          "pct": 99.975,
+          "want": 99.975
+        },
+        {
+          "ad": "night",
+          "pct": 0.024999,
+          "want": 0.025
+        }
+      ],
+      "examples": {
+        "win": 1,
+        "nightShift": 10000001,
+        "maxWin": 10000003
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

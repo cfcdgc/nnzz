@@ -1,0 +1,122 @@
+{
+"world/bg-land": [
+1536,
+864
+],
+"world/bg-port": [
+864,
+1536
+],
+"world/wall": [
+1152,
+864
+],
+"props/fan-stand": [
+233,
+289
+],
+"props/fan-blades": [
+262,
+253
+],
+"props/chandelier": [
+262,
+317
+],
+"props/basket": [
+138,
+181
+],
+"props/tray": [
+317,
+125
+],
+"props/bundle": [
+157,
+147
+],
+"props/tag": [
+102,
+219
+],
+"props/paper-balls": [
+104,
+84
+],
+"planes/dart": [
+232,
+64
+],
+"planes/glider": [
+233,
+107
+],
+"planes/stunt": [
+202,
+107
+],
+"props/envelope": [
+102,
+99
+],
+"props/parcel": [
+188,
+155
+],
+"props/pigeon": [
+186,
+143
+],
+"props/pigeon-wing": [
+155,
+164
+],
+"fx/feather1": [
+59,
+117
+],
+"fx/feather2": [
+59,
+101
+],
+"quill/rod": [
+26,
+223
+],
+"quill/stamp": [
+100,
+162
+],
+"fx/postmark": [
+258,
+152
+],
+"fx/splat": [
+141,
+138
+],
+"quill/head": [
+198,
+206
+],
+"quill/wings-open": [
+388,
+239
+],
+"quill/torso": [
+274,
+304
+],
+"quill/wingL": [
+168,
+277
+],
+"quill/wingR": [
+164,
+282
+],
+"ui/logo": [
+895,
+447
+]
+}

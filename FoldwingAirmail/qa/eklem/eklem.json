@@ -1,0 +1,44 @@
+{
+ "oyun": "FoldwingAirmail",
+ "tarih": "2026-12-04T11:13:08.137Z",
+ "esik": {
+  "aciDususKirmizi": 22,
+  "aciDususSari": 15,
+  "aciTavan": 45,
+  "aciUzama": 2.2,
+  "govdeOran": 4,
+  "seamKirmizi": 0.6,
+  "seamSari": 0.3,
+  "seamMinPx": 8,
+  "agizAdi": "jaw|cene|çene|agiz|ağız|mouth|tongue|dil$|beak|gaga",
+  "ortusmeSari": 0.05,
+  "ortusmeMinPx": 40,
+  "icAtla": 0.8
+ },
+ "kuklalar": [
+  {
+   "ad": "quill",
+   "capa": {
+    "wingL": "torso",
+    "wingR": "torso",
+    "torso": "wingR",
+    "head": "torso"
+   },
+   "gomulu": {
+    "wingL": 0.751,
+    "wingR": 0.766
+   },
+   "cerceve": [
+    584,
+    495
+   ],
+   "olcek": 0.8132,
+   "ms": 1519,
+   "anSayisi": 68,
+   "dinlenmeParca": 1,
+   "kirmizi": 0,
+   "sari": 0,
+   "bulgular": []
+  }
+ ]
+}

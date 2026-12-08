@@ -1,0 +1,23 @@
+{
+  "oyun": "teeter-snacks",
+  "studyo": "AsteraBurst",
+  "hedefRtp": 96.4,
+  "bant": [96.2, 96.5],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.02,
+  "sims": {
+    "varsayilan": 100000,
+    "katman": { "plain": 100000, "ticket": 20000, "night": 5000 },
+    "mod": {
+      "goldrow1": { "plain": 200000 }, "candy1": { "plain": 200000 }, "soda1": { "plain": 200000 }, "chips1": { "plain": 200000 },
+      "shake": { "plain": 60000, "night": 5000 }
+    }
+  },
+  "paket": { "varsayilan": 3000, "soda1": 6000 },
+  "tiltSiniri": 0.25,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "soda1",
+  "tabanIsabet": 2.86,
+  "tabanStd": [8, 20],
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 0.6 }
+}

@@ -1,0 +1,118 @@
+{
+  "oyun": "krampus_hamper",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [
+    96.15,
+    96.3
+  ],
+  "stakeBandi": [
+    96.0,
+    96.7
+  ],
+  "modFarki": 0.5,
+  "plan": {
+    "base": {
+      "none": {
+        "sims": 150000
+      },
+      "night": {
+        "sims": 15000,
+        "search": 1200000,
+        "keep": 3000
+      },
+      "sleigh": {
+        "sims": 6000,
+        "search": 300000,
+        "keep": 4000
+      },
+      "long": {
+        "sims": 6000,
+        "search": 60000,
+        "keep": 10000
+      }
+    },
+    "ante": {
+      "none": {
+        "sims": 150000
+      },
+      "night": {
+        "sims": 15000,
+        "search": 1200000,
+        "keep": 3000
+      },
+      "sleigh": {
+        "sims": 6000,
+        "search": 300000,
+        "keep": 4000
+      },
+      "long": {
+        "sims": 6000,
+        "search": 60000,
+        "keep": 10000
+      }
+    },
+    "lash": {
+      "lash": {
+        "sims": 60000,
+        "search": 3000000,
+        "keep": 1500
+      }
+    },
+    "night": {
+      "night": {
+        "sims": 25000,
+        "search": 2000000,
+        "keep": 3000
+      }
+    },
+    "sleigh": {
+      "sleigh": {
+        "sims": 30000,
+        "search": 1000000,
+        "keep": 4000
+      }
+    },
+    "mystery": {
+      "none": {
+        "sims": 20000
+      },
+      "night": {
+        "sims": 12000,
+        "search": 600000,
+        "keep": 3000
+      },
+      "sleigh": {
+        "sims": 12000,
+        "search": 300000,
+        "keep": 4000
+      },
+      "long": {
+        "sims": 8000,
+        "search": 60000,
+        "keep": 10000
+      }
+    }
+  },
+  "paket": {
+    "varsayilan": 3000,
+    "base": 6000,
+    "ante": 6000
+  },
+  "toplamAgirlik": 1000000000000000.0,
+  "tiltSiniri": 0.05,
+  "maksKazanc": {
+    "zorunlu": true,
+    "enSeyrek": 10000000
+  },
+  "tabanMod": "base",
+  "tabanIsabet": 4,
+  "risk": {
+    "p5000x": 0.01,
+    "p10000x": 0.002,
+    "etl40": 0.8,
+    "cvarMaliyet": 700,
+    "enCokMaliyet": 1000,
+    "tabanSapma": 0.6
+  }
+}

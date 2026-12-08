@@ -1,0 +1,35 @@
+{
+ "tarih": "2026-12-04T16:25:06.660Z",
+ "ortam": {
+  "tarayici": "headless Edge (kits/tools/cdp.js)",
+  "bayrak": "GPU açık",
+  "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics        ",
+  "cekirdek": 16,
+  "ram": "34 GB",
+  "yuk": [
+   0,
+   0,
+   0
+  ],
+  "not": "makine paylaşımlı: başka oturumların testleri aynı anda koşuyor olabilir"
+ },
+ "bosta": {
+  "kare": 600,
+  "ort": 6.66,
+  "fps": 150.2,
+  "p95": 11.4,
+  "enKotu": 30.2
+ },
+ "buyukKazanc": {
+  "kimlik": 5775,
+  "kare": 600,
+  "ort": 6.21,
+  "fps": 160.9,
+  "p95": 7.9,
+  "enKotu": 39.8
+ },
+ "gecti": {
+  "bosta": true,
+  "buyukKazanc": true
+ }
+}

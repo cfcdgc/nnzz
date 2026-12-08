@@ -1,0 +1,288 @@
+{
+  "checkedAt": "2026-12-04T09:12:04.433Z",
+  "fullVerification": true,
+  "engineSha256": "3eeabae106399e5687fb21b2f6df51be2d46ded74173a84673570894bac9c681",
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "modes": {
+    "base": {
+      "passed": true,
+      "books": 180265,
+      "overtime": {
+        "longBooks": 6282,
+        "withExtraSpins": 8,
+        "extraSpins": 9,
+        "maxExtra": 2,
+        "topUps": 0,
+        "minRoundTotalX": 305.1
+      },
+      "engineSamples": 419,
+      "rtp": 96.22,
+      "hitPct": 64.939845,
+      "stdDevX": 22.046,
+      "maxWin": 25000,
+      "maxWinOneIn": 9683988,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 99.623906,
+          "want": 99.623907
+        },
+        {
+          "ad": "night",
+          "pct": 0.364922,
+          "want": 0.364923
+        },
+        {
+          "ad": "sleigh",
+          "pct": 0.010217,
+          "want": 0.010218
+        },
+        {
+          "ad": "long",
+          "pct": 0.000952,
+          "want": 0.000952
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "meanWinX": 93.5748,
+          "oneIn": 274.03
+        },
+        "sleigh": {
+          "meanWinX": 281.7631,
+          "oneIn": 9786.8
+        },
+        "long": {
+          "meanWinX": 1964.3304,
+          "oneIn": 104992.57
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 4,
+        "night": 10000001,
+        "maxWin": 10016192,
+        "sleigh": 20000001,
+        "long": 30000001
+      },
+      "errors": []
+    },
+    "ante": {
+      "passed": true,
+      "books": 180206,
+      "overtime": {
+        "longBooks": 6294,
+        "withExtraSpins": 5,
+        "extraSpins": 6,
+        "maxExtra": 2,
+        "topUps": 0,
+        "minRoundTotalX": 314.8
+      },
+      "engineSamples": 421,
+      "rtp": 96.22,
+      "hitPct": 65.446264,
+      "stdDevX": 53.472,
+      "maxWin": 25000,
+      "maxWinOneIn": 1406035,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 97.78912,
+          "want": 97.78912
+        },
+        {
+          "ad": "night",
+          "pct": 2.145051,
+          "want": 2.145052
+        },
+        {
+          "ad": "sleigh",
+          "pct": 0.059935,
+          "want": 0.059935
+        },
+        {
+          "ad": "long",
+          "pct": 0.005892,
+          "want": 0.005893
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "meanWinX": 95.1545,
+          "oneIn": 46.61
+        },
+        "sleigh": {
+          "meanWinX": 284.0993,
+          "oneIn": 1668.46
+        },
+        "long": {
+          "meanWinX": 1961.7247,
+          "oneIn": 16970.48
+        }
+      },
+      "examples": {
+        "loss": 1,
+        "win": 2,
+        "night": 10000001,
+        "maxWin": 10003701,
+        "sleigh": 20000001,
+        "long": 30000001
+      },
+      "errors": []
+    },
+    "lash": {
+      "passed": true,
+      "books": 77527,
+      "engineSamples": 225,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "stdDevX": 345.426,
+      "maxWin": 25000,
+      "maxWinOneIn": 43485,
+      "layers": [
+        {
+          "ad": "lash",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {},
+      "examples": {
+        "win": 1,
+        "maxWin": 51716
+      },
+      "errors": []
+    },
+    "night": {
+      "passed": true,
+      "books": 29048,
+      "engineSamples": 129,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "stdDevX": 318.148,
+      "maxWin": 25000,
+      "maxWinOneIn": 31269,
+      "layers": [
+        {
+          "ad": "night",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "meanWinX": 95.7641,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "night": 1,
+        "maxWin": 26826
+      },
+      "errors": []
+    },
+    "sleigh": {
+      "passed": true,
+      "books": 31710,
+      "engineSamples": 83,
+      "rtp": 96.22,
+      "hitPct": 100,
+      "stdDevX": 429.927,
+      "maxWin": 25000,
+      "maxWinOneIn": 48530,
+      "layers": [
+        {
+          "ad": "sleigh",
+          "pct": 100,
+          "want": 100
+        }
+      ],
+      "bonuses": {
+        "sleigh": {
+          "meanWinX": 288.2361,
+          "oneIn": 1
+        }
+      },
+      "examples": {
+        "sleigh": 1,
+        "maxWin": 19173
+      },
+      "errors": []
+    },
+    "mystery": {
+      "passed": true,
+      "books": 53994,
+      "firstTwoColumns": {
+        "books": 53994,
+        "atLeastTwo": 53994,
+        "pct": 100,
+        "noneBooks": 20000,
+        "noneExactlyTwo": 20000
+      },
+      "overtime": {
+        "longBooks": 8297,
+        "withExtraSpins": 6,
+        "extraSpins": 10,
+        "maxExtra": 3,
+        "topUps": 0,
+        "minRoundTotalX": 303.35
+      },
+      "engineSamples": 150,
+      "rtp": 96.219999,
+      "hitPct": 90.068711,
+      "stdDevX": 744.078,
+      "maxWin": 25000,
+      "maxWinOneIn": 29335,
+      "layers": [
+        {
+          "ad": "none",
+          "pct": 25,
+          "want": 25
+        },
+        {
+          "ad": "night",
+          "pct": 32.999999,
+          "want": 33
+        },
+        {
+          "ad": "sleigh",
+          "pct": 33.999999,
+          "want": 34
+        },
+        {
+          "ad": "long",
+          "pct": 7.999999,
+          "want": 8
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "meanWinX": 96.9905,
+          "oneIn": 3.03
+        },
+        "sleigh": {
+          "meanWinX": 286.6813,
+          "oneIn": 2.94
+        },
+        "long": {
+          "meanWinX": 1984.0824,
+          "oneIn": 12.5
+        }
+      },
+      "examples": {
+        "win": 1,
+        "loss": 3,
+        "night": 10000001,
+        "maxWin": 10028673,
+        "sleigh": 20000001,
+        "long": 30000001
+      },
+      "errors": []
+    }
+  },
+  "errors": [],
+  "passed": true
+}

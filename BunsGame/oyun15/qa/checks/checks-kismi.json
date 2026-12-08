@@ -1,0 +1,297 @@
+{
+ "_meta": {
+  "stage": "real",
+  "marka": "buns",
+  "tarih": "2026-12-04T16:03:46.013Z",
+  "sure": 1803,
+  "tam": false,
+  "gruplar": [
+   "bonus",
+   "social",
+   "sosyal",
+   "kurallar",
+   "kart",
+   "dikey",
+   "maskot"
+  ],
+  "sayi": 69,
+  "kalan": 0,
+  "hiz": 6
+ },
+ "bonus: bonus trigger: the shell's bonus card opens and waits for the player": {
+  "pass": true,
+  "note": "bonusintro"
+ },
+ "bonus: bonus card: name and spins from the game": {
+  "pass": true,
+  "note": "[\"Full Boil\",\"10\"]"
+ },
+ "bonus: bonus intro: the scene of the game for this bonus kind, not the kit card": {
+  "pass": true,
+  "note": "[true,\"boil\",\"ad_full_boil\",true]"
+ },
+ "bonus: the bonus palette waits under the scene (the lid rolls it in on the way out)": {
+  "pass": true,
+  "note": "[false,\"base\"]"
+ },
+ "bonus: bonus runs in its own palette (stage flag set after the lid)": {
+  "pass": true,
+  "note": "[true,\"boil\"]"
+ },
+ "bonus: bar is in bonus mode during the free spins": {
+  "pass": true,
+  "note": ""
+ },
+ "bonus: hooks: bonusStart, one fsSpin per free spin, bonusEnd, final": {
+  "pass": true,
+  "note": "[1,10,1,\"final\"]"
+ },
+ "bonus: bonus total shows the round total (= the bar after it = the book; the bonus alone is 155)": {
+  "pass": true,
+  "note": "[275,275,false,275]"
+ },
+ "bonus: one transition here (the lid out; the fast path skips the lid in); the stage is back in the base look": {
+  "pass": true,
+  "note": "[1,false,\"base\",null]"
+ },
+ "bonus: bonus intro scene removed once the bonus started": {
+  "pass": true,
+  "note": "true"
+ },
+ "bonus: balance after the bonus = RGS": {
+  "pass": true,
+  "note": "1001750000"
+ },
+ "bonus: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "bonus: retrigger: the shell is told the added spins": {
+  "pass": true,
+  "note": "[true,3]"
+ },
+ "social: social: the game info shows the same 6 sections as the normal page (How to win · Symbol wins · Features · Modes · Controls · General) and Symbol Wins the same 10 symbols, 70 rows and amounts, every picture loaded": {
+  "pass": true,
+  "note": "{\"normal\":[\"how:0/0/0\",\"pay:10/10/70\",\"feat:9/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"],\"social\":[\"how:0/0/0\",\"pay:10/10/70\",\"feat:9/0/0\",\"modes:0/0/0\",\"keys:0/0/0\",\"gen:0/0/0\"]}"
+ },
+ "social: social mode: names shown and the shell finds no restricted word in the game's texts": {
+  "pass": true,
+  "note": "[\"Swamp Fire\",[]]"
+ },
+ "social: social scan (Kabuk.sosyalTara): clean, no \"$\" in XGC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":16,\"ekran\":523,\"sozluk\":186,\"oyun\":69},\"not\":[]}"
+ },
+ "social: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "sosyal: kit sweep (Kabuk.sosyalTara): clean in social mode, XGC, no \"$\"": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"taranan\":{\"dom\":15,\"ekran\":523,\"sozluk\":186,\"oyun\":69},\"not\":[]}"
+ },
+ "sosyal: social Mystery Jug: the bonus card names the hidden Hundred Proof": {
+  "pass": true,
+  "note": "Hundred Proof"
+ },
+ "sosyal: kit sweep in XSC too: clean, the balance ends in SC": {
+  "pass": true,
+  "note": "{\"bulunan\":[],\"dolar\":[],\"bakiye\":\"1,000.00 SC\"}"
+ },
+ "sosyal: social mode: no restricted phrase in any text a player can read (816 texts: game object 64, screens 752)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode (XGC): no \"$\" on any screen, the balance ends in GC": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: social mode: the shell has no warning": {
+  "pass": true,
+  "note": "[]"
+ },
+ "sosyal: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kurallar: rules: 6 sections; every picture loads (19, pay table and features 12 symbols)": {
+  "pass": true,
+  "note": "[]"
+ },
+ "kurallar: rules: the pay table shows amounts for the bet (70 cells)": {
+  "pass": true,
+  "note": "[\"$30.00\",\"$12.00\",\"$5.00\",\"$2.50\",\"$1.50\",\"$1.00\"]"
+ },
+ "kurallar: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kart: 1280x720: bonus intro card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus intro 1280x720: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[]}"
+ },
+ "kart: 1280x720: bonus total card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus total 1280x720: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.702,\"hedef\":0.561,\"px\":86.4,\"ortaY\":0.5452365451388889}}"
+ },
+ "kart: bonus total 1280x720: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.702,\"hedef\":0.561,\"px\":86.4,\"ortaY\":0.5452365451388889}"
+ },
+ "kart: bonus total 1280x720: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
+  "pass": true,
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
+ },
+ "kart: 1280x720: big win card open with the stage celebrating behind it": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: big win 1280x720: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[],\"zb\":118}"
+ },
+ "kart: big win 1280x720: no canvas (stage, particles) paints over the card or outside its dim": {
+  "pass": true,
+  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+ },
+ "kart: big win 1280x720: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+  "pass": true,
+  "note": "{\"bant\":118,\"alt\":0.479,\"ust\":0.448,\"hucre\":1197,\"acik\":0}"
+ },
+ "kart: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "kart: 720x1280: bonus intro card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus intro 720x1280: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[]}"
+ },
+ "kart: 720x1280: bonus total card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus total 720x1280: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.394,\"hedef\":0.306,\"px\":79.04,\"ortaY\":0.29801025390625}}"
+ },
+ "kart: bonus total 720x1280: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.394,\"hedef\":0.306,\"px\":79.04,\"ortaY\":0.29801025390625}"
+ },
+ "kart: bonus total 720x1280: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
+  "pass": true,
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
+ },
+ "kart: 720x1280: big win card open with the stage celebrating behind it": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: big win 720x1280: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[],\"zb\":240}"
+ },
+ "kart: big win 720x1280: no canvas (stage, particles) paints over the card or outside its dim": {
+  "pass": true,
+  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+ },
+ "kart: big win 720x1280: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+  "pass": true,
+  "note": "{\"bant\":240,\"alt\":0.478,\"ust\":0.457,\"hucre\":1349,\"acik\":0}"
+ },
+ "kart: 390x844: bonus intro card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus intro 390x844: the scene of the game is on, the tap layer covers the bar strip (the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[]}"
+ },
+ "kart: 390x844: bonus total card open": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: bonus total 390x844: the game scene is on (oyun.sayimSahnesi) under the kit amount (the bar strip is the kit one in this mode)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":6,\"sahne\":{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.374,\"hedef\":0.279,\"px\":59.28,\"ortaY\":0.26987374111374407}}"
+ },
+ "kart: bonus total 390x844: the kit amount stands on the scene line (its middle within 3 % of the height; yer 0.15-0.9), at least 9 px": {
+  "pass": true,
+  "note": "{\"sahne\":true,\"kind\":\"boil\",\"yer\":0.374,\"hedef\":0.279,\"px\":59.28,\"ortaY\":0.26987374111374407}"
+ },
+ "kart: bonus total 390x844: while the count runs the bar shows no second amount (WIN and TOTAL empty)": {
+  "pass": true,
+  "note": "{\"win\":\"\",\"total\":\"\",\"sayiyor\":false}"
+ },
+ "kart: 390x844: big win card open with the stage celebrating behind it": {
+  "pass": true,
+  "note": ""
+ },
+ "kart: big win 390x844: the dim covers the bar strip (every point of the strip hits the card, the bar paints under it)": {
+  "pass": true,
+  "note": "{\"bar\":false,\"delik\":[],\"zb\":180}"
+ },
+ "kart: big win 390x844: no canvas (stage, particles) paints over the card or outside its dim": {
+  "pass": true,
+  "note": "[{\"ad\":\"sahne-tuval\",\"icte\":false,\"ustte\":false},{\"ad\":\"fx\",\"icte\":true,\"ustte\":false}]"
+ },
+ "kart: big win 390x844: screenshot: the bar strip is dimmed like the strip above it (no undimmed band)": {
+  "pass": true,
+  "note": "{\"bant\":180,\"alt\":0.477,\"ust\":0.459,\"hucre\":552,\"acik\":0}"
+ },
+ "dikey: 720x1280: board and composition inside the free area, board at least 90 % of the width": {
+  "pass": true,
+  "note": "{\"kutu\":[18,0,685,1040],\"free\":[0,0,720,1040],\"en\":\"91.2 %\"}"
+ },
+ "dikey: 720x1280: the logo is inside the free area, above the still": {
+  "pass": true,
+  "note": "{\"logo\":[22,8,309,179],\"tahtaUst\":405}"
+ },
+ "dikey: 720x1280: the alligator is on screen and stands on the still's header": {
+  "pass": true,
+  "note": "{\"maskot\":[296,22,387,424],\"kiris\":405,\"izgara\":655}"
+ },
+ "dikey: 720x1280: a winning spin plays in portrait": {
+  "pass": true,
+  "note": ""
+ },
+ "dikey: 390x844: board and composition inside the free area, board at least 90 % of the width": {
+  "pass": true,
+  "note": "{\"kutu\":[0,72,390,592],\"free\":[0,0,390,664],\"en\":\"95.9 %\"}"
+ },
+ "dikey: 390x844: the logo is inside the free area, above the still": {
+  "pass": true,
+  "note": "{\"logo\":[2,76,176,102],\"tahtaUst\":303}"
+ },
+ "dikey: 390x844: the alligator is on screen and stands on the still's header": {
+  "pass": true,
+  "note": "{\"maskot\":[159,84,220,242],\"kiris\":303,\"izgara\":445}"
+ },
+ "dikey: 390x844: a winning spin plays in portrait": {
+  "pass": true,
+  "note": ""
+ },
+ "dikey: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ },
+ "maskot: the alligator never leaves the screen in his widest states (3 sizes x 8 states, sampled every 30 ms): 0 px over": {
+  "pass": true,
+  "note": "[[\"1280x720\",\"react_big\",202,831,1198],[\"1280x720\",\"bonus\",201,831,1198],[\"1280x720\",\"vana\",201,831,1198]]"
+ },
+ "maskot: no page error": {
+  "pass": true,
+  "note": "0 errors"
+ }
+}

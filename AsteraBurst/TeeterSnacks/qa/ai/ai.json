@@ -1,0 +1,101 @@
+{
+ "tarih": "2026-12-04T14:08:00.672Z",
+ "ortam": {
+  "cpu": "AMD Ryzen 7 260 w/ Radeon 780M Graphics        ",
+  "gpu": true,
+  "tarayici": "headless Edge (kits/tools/cdp.js)"
+ },
+ "idler": {
+  "kazanc": 1,
+  "dump": 275,
+  "shakeId": 1
+ },
+ "fpsBosta": {
+  "kare": 600,
+  "ort": 7.45,
+  "fps": 134.3,
+  "p95": 16.9,
+  "enKotu": 116.7
+ },
+ "fpsTur": {
+  "kare": 600,
+  "ort": 6.28,
+  "fps": 159.1,
+  "p95": 9.6,
+  "enKotu": 18.7
+ },
+ "para": {
+  "USD": {
+   "balance": "$1,239.51",
+   "bet": "$1.00",
+   "win": "$3.00"
+  },
+  "EUR": {
+   "balance": "€1,239.51",
+   "bet": "€1.00",
+   "win": "€3.00"
+  },
+  "CAD": {
+   "balance": "CA$1,239.51",
+   "bet": "CA$1.00",
+   "win": "CA$3.00"
+  },
+  "JPY": {
+   "balance": "¥1,239",
+   "bet": "¥1",
+   "win": "¥3"
+  },
+  "USDT": {
+   "balance": "1,239.51 USDT",
+   "bet": "1.00 USDT",
+   "win": "3.00 USDT"
+  },
+  "BTC": {
+   "balance": "1,239.517800 BTC",
+   "bet": "1.000000 BTC",
+   "win": "3.000000 BTC"
+  },
+  "XSC": {
+   "balance": "1,239.51 SC",
+   "bet": "1.00 SC",
+   "win": "3.00 SC",
+   "dollar": false
+  },
+  "XGC": {
+   "balance": "1,239.51 GC",
+   "bet": "1.00 GC",
+   "win": "3.00 GC",
+   "dollar": false
+  }
+ },
+ "kurallar": {
+  "rtpSatir": 15,
+  "maks": 15,
+  "disclaimer": "7/7",
+  "eksik": [],
+  "kontrollerEksik": [],
+  "anahtar": false
+ },
+ "loader": false,
+ "boyut": {
+  "1024x576": {
+   "plays": 1,
+   "scroll": false,
+   "errors": 0
+  },
+  "425x812": {
+   "plays": 1,
+   "scroll": false,
+   "errors": 0
+  }
+ },
+ "replay400": {
+  "card": "REPLAY Mode Shake The Machine Base Play 2.00 SC Feature Multiplier 60× Total Play Worth 120.00 SC Final Multiplier 251× Total Win 502.00 SC START REPLAY This is a replay of a previous round. Nothing will be played.",
+  "restricted": [],
+  "dollar": false,
+  "wallet": 0,
+  "again": "REPLAY Mode Shake The Machine Base Play 2.00 SC Feature Multiplier 60× Total Play Worth 120.00 SC Final Multiplier 251× Total Win 502.00 SC PLAY AGAIN This is a",
+  "scroll": false
+ },
+ "errors": []
+}

@@ -1,0 +1,20 @@
+{
+ "kimlik": 10000008,
+ "kare": 213,
+ "hareketliKare": 204,
+ "enBuyukSicramaOran": 0.358,
+ "enKotu": {
+  "kare": 63,
+  "d": 42.2,
+  "w": 117.9,
+  "from": [
+   175,
+   484
+  ],
+  "to": [
+   181,
+   442
+  ]
+ },
+ "gecti": true
+}

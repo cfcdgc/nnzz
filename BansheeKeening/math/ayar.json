@@ -1,0 +1,24 @@
+{
+  "oyun": "banshee_keening",
+  "studyo": "AsteraWorks",
+  "hedefRtp": 96.22,
+  "bant": [96.15, 96.3],
+  "stakeBandi": [96.0, 96.7],
+  "modFarki": 0.5,
+  "plan": {
+    "base":    { "none": { "sims": 300000 }, "wake": { "sims": 15000, "search": 1000000, "keep": 1000 }, "storm": { "sims": 12000, "search": 600000, "keep": 4000 }, "lastkeen": { "sims": 6000, "search": 300000, "keep": 9000 } },
+    "omen":    { "none": { "sims": 300000 }, "wake": { "sims": 15000, "search": 1000000, "keep": 1000 }, "storm": { "sims": 12000, "search": 600000, "keep": 4000 }, "lastkeen": { "sims": 6000, "search": 300000, "keep": 9000 } },
+    "scream":  { "scream": { "sims": 200000, "search": 5000000, "keep": 3000 } },
+    "wake":    { "wake": { "sims": 50000, "search": 8000000, "keep": 1500 } },
+    "storm":   { "storm": { "sims": 45000, "search": 4000000, "keep": 4000 } },
+    "mystery": { "none": { "sims": 20000 }, "wake": { "sims": 15000, "search": 600000, "keep": 1000 }, "storm": { "sims": 15000, "search": 600000, "keep": 4000 }, "lastkeen": { "sims": 10000, "search": 200000, "keep": 9000 } }
+  },
+  "paket": { "varsayilan": 3000, "base": 6000, "omen": 6000 },
+  "toplamAgirlik": 1000000000000000.0,
+  "tiltSiniri": 0.1,
+  "maksKazanc": { "zorunlu": true, "enSeyrek": 10000000 },
+  "tabanMod": "base",
+  "tabanIsabet": 4,
+  "imzaOlayHedef": 0.08,
+  "risk": { "p5000x": 0.01, "p10000x": 0.002, "etl40": 0.8, "cvarMaliyet": 700, "enCokMaliyet": 1000, "tabanSapma": 15 }
+}

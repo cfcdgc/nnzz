@@ -1,0 +1,240 @@
+{
+ "sym/T": [
+  300,
+  280
+ ],
+ "sym/J": [
+  243,
+  300
+ ],
+ "sym/Q": [
+  280,
+  300
+ ],
+ "sym/K": [
+  277,
+  300
+ ],
+ "sym/A": [
+  300,
+  275
+ ],
+ "sym/C": [
+  300,
+  261
+ ],
+ "sym/H_k2": [
+  258,
+  300
+ ],
+ "sym/S": [
+  300,
+  286
+ ],
+ "sym/P": [
+  300,
+  273
+ ],
+ "sym/B_k2": [
+  300,
+  276
+ ],
+ "sym/W": [
+  300,
+  291
+ ],
+ "sym/D": [
+  300,
+  253
+ ],
+ "sym/parca/etiket": [
+  300,
+  212
+ ],
+ "sym/parca/kubbe": [
+  285,
+  300
+ ],
+ "sym/parca/taban": [
+  300,
+  155
+ ],
+ "sym/parca/bocek": [
+  300,
+  231
+ ],
+ "sym/parca/kabukL": [
+  157,
+  300
+ ],
+ "sym/parca/kabukR": [
+  155,
+  300
+ ],
+ "sym/parca/kalp": [
+  285,
+  300
+ ],
+ "sym/parca/zincir": [
+  300,
+  174
+ ],
+ "sym/parca/yildiz": [
+  284,
+  300
+ ],
+ "esya/mavi_kalp": [
+  300,
+  277
+ ],
+ "maskot/bas": [
+  458,
+  426
+ ],
+ "maskot/bas_acik": [
+  457,
+  460
+ ],
+ "maskot/govde": [
+  440,
+  389
+ ],
+ "maskot/kol_ust": [
+  227,
+  437
+ ],
+ "maskot/kol_alt": [
+  180,
+  430
+ ],
+ "maskot/el_acik": [
+  358,
+  410
+ ],
+ "maskot/el_yumruk": [
+  278,
+  374
+ ],
+ "maskot/el_tutan": [
+  377,
+  255
+ ],
+ "maskot/cekic": [
+  443,
+  276
+ ],
+ "esya/lamba": [
+  242,
+  216
+ ],
+ "esya/lamba_yanik": [
+  242,
+  216
+ ],
+ "esya/zil": [
+  320,
+  300
+ ],
+ "esya/avize": [
+  343,
+  381
+ ],
+ "esya/kamera": [
+  340,
+  280
+ ],
+ "esya/fener": [
+  353,
+  172
+ ],
+ "esya/kaide1": [
+  246,
+  378
+ ],
+ "esya/kaide2": [
+  246,
+  377
+ ],
+ "esya/ip": [
+  140,
+  374
+ ],
+ "esya/canta": [
+  292,
+  320
+ ],
+ "esya/cam": [
+  237,
+  290
+ ],
+ "esya/para": [
+  348,
+  209
+ ],
+ "logo/logo": [
+  900,
+  376
+ ],
+ "yazi/lights": [
+  900,
+  223
+ ],
+ "yazi/crown": [
+  900,
+  198
+ ],
+ "yazi/blue": [
+  900,
+  214
+ ],
+ "yazi/smash": [
+  900,
+  185
+ ],
+ "yazi/fs": [
+  900,
+  212
+ ],
+ "sahne/arka": [
+  1536,
+  864
+ ],
+ "giris/plaka_lights": [
+  1280,
+  720
+ ],
+ "giris/plaka_crown": [
+  1280,
+  720
+ ],
+ "giris/plaka_blue": [
+  1280,
+  720
+ ],
+ "cerceve/cerceve": [
+  1536,
+  1270
+ ],
+ "cerceve/ic": [
+  40,
+  131,
+  1456,
+  1040
+ ],
+ "maskot/alt": [
+  367,
+  394
+ ],
+ "maskot/alt_comel": [
+  480,
+  308
+ ],
+ "maskot/kuyruk": [
+  243,
+  302
+ ],
+ "maskot/dil_uc": [
+  354,
+  259
+ ]
+}

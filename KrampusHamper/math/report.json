@@ -1,0 +1,670 @@
+{
+  "game": "krampus_hamper",
+  "studio": "AsteraWorks",
+  "builtAt": "2026-12-04T08:53:39.050Z",
+  "targetRtp": 96.22,
+  "rtpBand": [
+    96.15,
+    96.3
+  ],
+  "wincap": 25000,
+  "simsScale": 1,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "label": "Base game",
+      "rtp": 96.22,
+      "hitRate": 0.6494,
+      "hitOneIn": 1.54,
+      "winBelowCostPct": 51.09,
+      "maxWin": 25000,
+      "maxWinOneIn": 9683989,
+      "maxWinNatural": {
+        "found": 58,
+        "searched": 1710000
+      },
+      "tilt": -0.0331,
+      "naturalRtp": 99.998,
+      "books": 180265,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9962390698,
+          "oneIn": 1.00378,
+          "sims": 150000,
+          "search": 150000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 150000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5969,
+          "tableShare": 0.9962390698,
+          "meanWinX": 0.5737
+        },
+        {
+          "ad": "night",
+          "firstId": 10000001,
+          "probability": 0.003649227362,
+          "oneIn": 274.031,
+          "sims": 15000,
+          "search": 1200000,
+          "keepX": 3000,
+          "keptFromSearch": 2429,
+          "published": 17429,
+          "maxWinRoundsFound": 40,
+          "naturalMeanX": 97.833,
+          "tableShare": 0.003649227362,
+          "meanWinX": 94.018
+        },
+        {
+          "ad": "sleigh",
+          "firstId": 20000001,
+          "probability": 0.0001021783661,
+          "oneIn": 9786.81,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 4000,
+          "keptFromSearch": 554,
+          "published": 6554,
+          "maxWinRoundsFound": 6,
+          "naturalMeanX": 287.0574,
+          "tableShare": 0.0001021783661,
+          "meanWinX": 282.1759
+        },
+        {
+          "ad": "long",
+          "firstId": 30000001,
+          "probability": 0.000009524483414,
+          "oneIn": 104993,
+          "sims": 6000,
+          "search": 60000,
+          "keepX": 10000,
+          "keptFromSearch": 282,
+          "published": 6282,
+          "maxWinRoundsFound": 12,
+          "naturalMeanX": 1990.5899,
+          "tableShare": 0.000009524483389,
+          "meanWinX": 1964.6819
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "name": "Krampusnacht",
+          "oneIn": 274.031,
+          "meanWinX": 93.5748,
+          "meanSpins": 10.389,
+          "retriggerPct": 7.21,
+          "meanEndLid": 15.74,
+          "meanCollects": 7.786,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.0673,
+          "maxWinPct": 0.0027
+        },
+        "sleigh": {
+          "name": "Black Sleigh",
+          "oneIn": 9786.81,
+          "meanWinX": 281.7631,
+          "meanSpins": 8.298,
+          "retriggerPct": 5.64,
+          "meanEndLid": 22.31,
+          "meanCollects": 6.996,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.1232,
+          "maxWinPct": 0.0017
+        },
+        "long": {
+          "name": "The Long Night",
+          "oneIn": 104993,
+          "meanWinX": 1964.3305,
+          "meanSpins": 10.386,
+          "retriggerPct": 7.18,
+          "meanEndLid": 232.08,
+          "meanCollects": 9.814,
+          "overtimePct": 0.141,
+          "pAtLeast5000xPct": 4.1829,
+          "maxWinPct": 0.0183
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 994.658,
+        "withCollectMultAtLeast250Pct": 1.96
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 8.025,
+        "collectOneIn": 12.4614,
+        "coalOnOpeningDropPct": 40.1,
+        "hamperOnOpeningDropPct": 15.84
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 208.561,
+        "atLeast100xOneIn": 994.658,
+        "atLeast1000xOneIn": 25298
+      },
+      "risk": {
+        "stdDevBet": 22.046,
+        "stdDevPerCost": 22.046,
+        "pAtLeast5000x": 0.000002981,
+        "pAtLeast10000x": 5.197e-7,
+        "etlOver40xCost": 0.4173,
+        "cvar1pctBet": 51.6,
+        "cvar1pctPerCost": 51.64
+      },
+      "seconds": 207.3
+    },
+    "ante": {
+      "cost": 3,
+      "label": "Naughty List",
+      "rtp": 96.22,
+      "hitRate": 0.6545,
+      "hitOneIn": 1.528,
+      "winBelowCostPct": 61.29,
+      "maxWin": 25000,
+      "maxWinOneIn": 1406036,
+      "maxWinNatural": {
+        "found": 61,
+        "searched": 1710000
+      },
+      "tilt": -0.0184,
+      "naturalRtp": 98.057,
+      "books": 180206,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.9778912047,
+          "oneIn": 1.02261,
+          "sims": 150000,
+          "search": 150000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 150000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.5694,
+          "tableShare": 0.9778912047,
+          "meanWinX": 0.5621
+        },
+        {
+          "ad": "night",
+          "firstId": 10000001,
+          "probability": 0.02145051675,
+          "oneIn": 46.6189,
+          "sims": 15000,
+          "search": 1200000,
+          "keepX": 3000,
+          "keptFromSearch": 2389,
+          "published": 17389,
+          "maxWinRoundsFound": 43,
+          "naturalMeanX": 97.7265,
+          "tableShare": 0.02145051675,
+          "meanWinX": 95.6043
+        },
+        {
+          "ad": "sleigh",
+          "firstId": 20000001,
+          "probability": 0.0005993526739,
+          "oneIn": 1668.47,
+          "sims": 6000,
+          "search": 300000,
+          "keepX": 4000,
+          "keptFromSearch": 523,
+          "published": 6523,
+          "maxWinRoundsFound": 6,
+          "naturalMeanX": 287.2486,
+          "tableShare": 0.0005993526739,
+          "meanWinX": 284.5169
+        },
+        {
+          "ad": "long",
+          "firstId": 30000001,
+          "probability": 0.00005892583131,
+          "oneIn": 16970.5,
+          "sims": 6000,
+          "search": 60000,
+          "keepX": 10000,
+          "keptFromSearch": 294,
+          "published": 6294,
+          "maxWinRoundsFound": 12,
+          "naturalMeanX": 1976.2523,
+          "tableShare": 0.00005892583129,
+          "meanWinX": 1962.1083
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "name": "Krampusnacht",
+          "oneIn": 46.6189,
+          "meanWinX": 95.1545,
+          "meanSpins": 10.375,
+          "retriggerPct": 6.96,
+          "meanEndLid": 16.64,
+          "meanCollects": 7.758,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.0723,
+          "maxWinPct": 0.0032
+        },
+        "sleigh": {
+          "name": "Black Sleigh",
+          "oneIn": 1668.47,
+          "meanWinX": 284.0994,
+          "meanSpins": 8.299,
+          "retriggerPct": 5.57,
+          "meanEndLid": 22.43,
+          "meanCollects": 6.994,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.1289,
+          "maxWinPct": 0.0018
+        },
+        "long": {
+          "name": "The Long Night",
+          "oneIn": 16970.5,
+          "meanWinX": 1961.7247,
+          "meanSpins": 10.366,
+          "retriggerPct": 6.86,
+          "meanEndLid": 231.28,
+          "meanCollects": 9.808,
+          "overtimePct": 0.079,
+          "pAtLeast5000xPct": 3.9874,
+          "maxWinPct": 0.019
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 1173.24,
+        "withCollectMultAtLeast250Pct": 15.86
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 8.056,
+        "collectOneIn": 12.4126,
+        "coalOnOpeningDropPct": 40.08,
+        "hamperOnOpeningDropPct": 15.93
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 44.6711,
+        "atLeast100xOneIn": 186.951,
+        "atLeast1000xOneIn": 5545.5
+      },
+      "risk": {
+        "stdDevBet": 53.472,
+        "stdDevPerCost": 17.824,
+        "pAtLeast5000x": 0.00001863,
+        "pAtLeast10000x": 0.00000323,
+        "etlOver40xCost": 0.4428,
+        "cvar1pctBet": 186.7,
+        "cvar1pctPerCost": 62.24
+      },
+      "seconds": 220.2
+    },
+    "lash": {
+      "cost": 100,
+      "label": "One Lash",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 81.85,
+      "maxWin": 25000,
+      "maxWinOneIn": 43486,
+      "maxWinNatural": {
+        "found": 69,
+        "searched": 3000000
+      },
+      "tilt": -0.00003,
+      "naturalRtp": 96.224,
+      "books": 77527,
+      "layers": [
+        {
+          "ad": "lash",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 60000,
+          "search": 3000000,
+          "keepX": 1500,
+          "keptFromSearch": 17527,
+          "published": 77527,
+          "maxWinRoundsFound": 69,
+          "naturalMeanX": 96.224,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {},
+      "bigWins": {
+        "atLeast100xCostOneIn": 6110.94,
+        "withCollectMultAtLeast250Pct": 80.86
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 100,
+        "collectOneIn": 1,
+        "coalOnOpeningDropPct": 100,
+        "hamperOnOpeningDropPct": 100
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.39205,
+        "atLeast100xOneIn": 5.50905,
+        "atLeast1000xOneIn": 94.4576
+      },
+      "risk": {
+        "stdDevBet": 345.426,
+        "stdDevPerCost": 3.454,
+        "pAtLeast5000x": 0.0007949,
+        "pAtLeast10000x": 0.0001636,
+        "etlOver40xCost": 0.0797,
+        "cvar1pctBet": 2410.6,
+        "cvar1pctPerCost": 24.11
+      },
+      "seconds": 45.2,
+      "lashZeroPayPct": 0
+    },
+    "night": {
+      "cost": 100,
+      "label": "Krampusnacht",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 78.66,
+      "maxWin": 25000,
+      "maxWinOneIn": 31270,
+      "maxWinNatural": {
+        "found": 70,
+        "searched": 2000000
+      },
+      "tilt": -0.01812,
+      "naturalRtp": 97.633,
+      "books": 29048,
+      "layers": [
+        {
+          "ad": "night",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 25000,
+          "search": 2000000,
+          "keepX": 3000,
+          "keptFromSearch": 4048,
+          "published": 29048,
+          "maxWinRoundsFound": 70,
+          "naturalMeanX": 97.6329,
+          "tableShare": 1,
+          "meanWinX": 96.22
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "name": "Krampusnacht",
+          "oneIn": 1,
+          "meanWinX": 95.7641,
+          "meanSpins": 10.413,
+          "retriggerPct": 7.67,
+          "meanEndLid": 16.31,
+          "meanCollects": 7.786,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.0719,
+          "maxWinPct": 0.0032
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": 7646.69,
+        "withCollectMultAtLeast250Pct": 97.52
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 7.4,
+        "collectOneIn": 13.5141,
+        "coalOnOpeningDropPct": 39.89,
+        "hamperOnOpeningDropPct": 15.68
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.04604,
+        "atLeast100xOneIn": 4.68642,
+        "atLeast1000xOneIn": 169.576
+      },
+      "risk": {
+        "stdDevBet": 318.148,
+        "stdDevPerCost": 3.181,
+        "pAtLeast5000x": 0.0007187,
+        "pAtLeast10000x": 0.0001308,
+        "etlOver40xCost": 0.0814,
+        "cvar1pctBet": 2052.4,
+        "cvar1pctPerCost": 20.52
+      },
+      "seconds": 293.6
+    },
+    "sleigh": {
+      "cost": 300,
+      "label": "Black Sleigh",
+      "rtp": 96.22,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "winBelowCostPct": 70.12,
+      "maxWin": 25000,
+      "maxWinOneIn": 48531,
+      "maxWinNatural": {
+        "found": 19,
+        "searched": 1000000
+      },
+      "tilt": 0.02122,
+      "naturalRtp": 95.572,
+      "books": 31710,
+      "layers": [
+        {
+          "ad": "sleigh",
+          "firstId": 1,
+          "probability": 1,
+          "oneIn": 1,
+          "sims": 30000,
+          "search": 1000000,
+          "keepX": 4000,
+          "keptFromSearch": 1710,
+          "published": 31710,
+          "maxWinRoundsFound": 19,
+          "naturalMeanX": 286.7158,
+          "tableShare": 1,
+          "meanWinX": 288.66
+        }
+      ],
+      "bonuses": {
+        "sleigh": {
+          "name": "Black Sleigh",
+          "oneIn": 1,
+          "meanWinX": 288.2362,
+          "meanSpins": 8.347,
+          "retriggerPct": 6.43,
+          "meanEndLid": 22.85,
+          "meanCollects": 7.041,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.1451,
+          "maxWinPct": 0.0021
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withCollectMultAtLeast250Pct": null
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 7.39,
+        "collectOneIn": 13.5313,
+        "coalOnOpeningDropPct": 39.84,
+        "hamperOnOpeningDropPct": 15.8
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.00018,
+        "atLeast100xOneIn": 1.07241,
+        "atLeast1000xOneIn": 78.8572
+      },
+      "risk": {
+        "stdDevBet": 429.927,
+        "stdDevPerCost": 1.433,
+        "pAtLeast5000x": 0.001451,
+        "pAtLeast10000x": 0.0003921,
+        "etlOver40xCost": 0.0138,
+        "cvar1pctBet": 2856.6,
+        "cvar1pctPerCost": 9.52
+      },
+      "seconds": 111.5
+    },
+    "mystery": {
+      "cost": 300,
+      "label": "Mystery Hamper",
+      "rtp": 96.22,
+      "hitRate": 0.9007,
+      "hitOneIn": 1.11,
+      "winBelowCostPct": 71.01,
+      "maxWin": 25000,
+      "maxWinOneIn": 29335,
+      "maxWinNatural": {
+        "found": 43,
+        "searched": 980000
+      },
+      "tilt": -0.00237,
+      "naturalRtp": 96.302,
+      "books": 53994,
+      "layers": [
+        {
+          "ad": "none",
+          "firstId": 1,
+          "probability": 0.25,
+          "oneIn": 4,
+          "sims": 20000,
+          "search": 20000,
+          "keepX": 0,
+          "keptFromSearch": 0,
+          "published": 20000,
+          "maxWinRoundsFound": 0,
+          "naturalMeanX": 0.4923,
+          "tableShare": 0.25,
+          "meanWinX": 0.4922
+        },
+        {
+          "ad": "night",
+          "firstId": 10000001,
+          "probability": 0.33,
+          "oneIn": 3.0303,
+          "sims": 12000,
+          "search": 600000,
+          "keepX": 3000,
+          "keptFromSearch": 1170,
+          "published": 13170,
+          "maxWinRoundsFound": 27,
+          "naturalMeanX": 97.5687,
+          "tableShare": 0.33,
+          "meanWinX": 97.4347
+        },
+        {
+          "ad": "sleigh",
+          "firstId": 20000001,
+          "probability": 0.34,
+          "oneIn": 2.94118,
+          "sims": 12000,
+          "search": 300000,
+          "keepX": 4000,
+          "keptFromSearch": 527,
+          "published": 12527,
+          "maxWinRoundsFound": 9,
+          "naturalMeanX": 287.3434,
+          "tableShare": 0.34,
+          "meanWinX": 287.1272
+        },
+        {
+          "ad": "long",
+          "firstId": 30000001,
+          "probability": 0.08,
+          "oneIn": 12.5,
+          "sims": 8000,
+          "search": 60000,
+          "keepX": 10000,
+          "keptFromSearch": 297,
+          "published": 8297,
+          "maxWinRoundsFound": 7,
+          "naturalMeanX": 1986.1213,
+          "tableShare": 0.08,
+          "meanWinX": 1984.5031
+        }
+      ],
+      "bonuses": {
+        "night": {
+          "name": "Krampusnacht",
+          "oneIn": 3.0303,
+          "meanWinX": 96.9905,
+          "meanSpins": 10.388,
+          "retriggerPct": 7.32,
+          "meanEndLid": 16.13,
+          "meanCollects": 7.781,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.0781,
+          "maxWinPct": 0.0045
+        },
+        "sleigh": {
+          "name": "Black Sleigh",
+          "oneIn": 2.94118,
+          "meanWinX": 286.6814,
+          "meanSpins": 8.313,
+          "retriggerPct": 5.83,
+          "meanEndLid": 22.55,
+          "meanCollects": 7.015,
+          "overtimePct": 0,
+          "pAtLeast5000xPct": 0.1407,
+          "maxWinPct": 0.003
+        },
+        "long": {
+          "name": "The Long Night",
+          "oneIn": 12.5,
+          "meanWinX": 1984.0824,
+          "meanSpins": 10.418,
+          "retriggerPct": 7.68,
+          "meanEndLid": 233.94,
+          "meanCollects": 9.845,
+          "overtimePct": 0.067,
+          "pAtLeast5000xPct": 4.1817,
+          "maxWinPct": 0.0116
+        }
+      },
+      "bigWins": {
+        "atLeast100xCostOneIn": null,
+        "withCollectMultAtLeast250Pct": null
+      },
+      "hamperFeature": {
+        "collectInFirstSpinPct": 7.713,
+        "collectOneIn": 12.9656,
+        "coalOnOpeningDropPct": 39.78,
+        "hamperOnOpeningDropPct": 16.13
+      },
+      "winTiers": {
+        "atLeast20xOneIn": 1.35869,
+        "atLeast100xOneIn": 2.13955,
+        "atLeast1000xOneIn": 13.9252
+      },
+      "risk": {
+        "stdDevBet": 744.078,
+        "stdDevPerCost": 2.48,
+        "pAtLeast5000x": 0.004082,
+        "pAtLeast10000x": 0.0006309,
+        "etlOver40xCost": 0.0186,
+        "cvar1pctBet": 5511.5,
+        "cvar1pctPerCost": 18.37
+      },
+      "seconds": 134.4,
+      "mysteryShares": {
+        "none": 0.25,
+        "night": 0.33,
+        "sleigh": 0.34,
+        "long": 0.08
+      }
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseStdDev": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true,
+    "mysterySharesExact": true,
+    "lashAlwaysPays": true
+  }
+}

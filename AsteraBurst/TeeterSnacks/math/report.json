@@ -1,0 +1,1004 @@
+{
+  "game": "teeter-snacks",
+  "studio": "AsteraBurst",
+  "builtAt": "2026-12-04T09:20:19.682Z",
+  "targetRtp": 96.4,
+  "rtpBand": [
+    96.2,
+    96.5
+  ],
+  "wincap": 5000,
+  "simsScale": 1,
+  "modes": {
+    "goldrow1": {
+      "cost": 1,
+      "label": "GOLD ROW x1",
+      "rtp": 96.4,
+      "hitRate": 0.0358,
+      "hitOneIn": 27.94,
+      "hitAtLeast02Cost": 0.0358,
+      "overCost": 0.0358,
+      "maxWin": 5000,
+      "maxWinOneIn": 499002,
+      "maxWinNaturalRounds": 501,
+      "tilt": 0.001,
+      "naturalRtp": 96.1,
+      "books": 225000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.9997,
+          "oneIn": 1,
+          "naturalMeanX": 0.8503,
+          "maxWinRounds": 0,
+          "tableShare": 0.9997000001
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.00028,
+          "oneIn": 3571.43,
+          "naturalMeanX": 271.9785,
+          "maxWinRounds": 0,
+          "tableShare": 0.0002799998966
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00002,
+          "oneIn": 50000,
+          "naturalMeanX": 1738.7728,
+          "maxWinRounds": 501,
+          "tableShare": 0.0000200000074
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 96.421,
+          "drop": 2.789,
+          "kick": 0.609,
+          "dump": 0.153,
+          "ticket": 0.028
+        },
+        "nightShiftOneIn": 50000,
+        "ticketRoundOneIn": 3571.4
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 0.96,
+        "belowPricePct": 96.4211,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 13.701,
+        "stdDevPerCost": 13.701,
+        "pAtLeast5000x": 0.000002004,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.5962,
+        "cvar1pctBet": 67.5,
+        "cvar1pctPerCost": 67.46
+      },
+      "seconds": 2.8
+    },
+    "goldrow3": {
+      "cost": 3,
+      "label": "GOLD ROW x3",
+      "rtp": 96.4,
+      "hitRate": 0.104,
+      "hitOneIn": 9.62,
+      "hitAtLeast02Cost": 0.104,
+      "overCost": 0.104,
+      "maxWin": 5000,
+      "maxWinOneIn": 172537,
+      "maxWinNaturalRounds": 483,
+      "tilt": 0.003,
+      "naturalRtp": 95.74,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.99910027,
+          "oneIn": 1,
+          "naturalMeanX": 2.5428,
+          "maxWinRounds": 0,
+          "tableShare": 0.99910027
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.000839731227,
+          "oneIn": 1190.86,
+          "naturalMeanX": 271.074,
+          "maxWinRounds": 0,
+          "tableShare": 0.0008397312171
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00005999880001,
+          "oneIn": 16667,
+          "naturalMeanX": 1734.1006,
+          "maxWinRounds": 483,
+          "tableShare": 0.00005999878765
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 96.401,
+          "drop": 2.825,
+          "kick": 0.597,
+          "dump": 0.149,
+          "ticket": 0.028
+        },
+        "nightShiftOneIn": 16667,
+        "ticketRoundOneIn": 1190.8
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 2.89,
+        "belowPricePct": 89.6011,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 23.452,
+        "stdDevPerCost": 7.817,
+        "pAtLeast5000x": 0.000005796,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.1604,
+        "cvar1pctBet": 115.2,
+        "cvar1pctPerCost": 38.41
+      },
+      "seconds": 2.7
+    },
+    "goldrow5": {
+      "cost": 5,
+      "label": "GOLD ROW x5",
+      "rtp": 96.4,
+      "hitRate": 0.1676,
+      "hitOneIn": 5.97,
+      "hitAtLeast02Cost": 0.1676,
+      "overCost": 0.1428,
+      "maxWin": 5000,
+      "maxWinOneIn": 95242,
+      "maxWinNaturalRounds": 525,
+      "tilt": 0.0053,
+      "naturalRtp": 95.47,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9985008997,
+          "oneIn": 1,
+          "naturalMeanX": 4.2225,
+          "maxWinRounds": 0,
+          "tableShare": 0.9985008998
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.00139910427,
+          "oneIn": 714.74,
+          "naturalMeanX": 272.7097,
+          "maxWinRounds": 0,
+          "tableShare": 0.001399104419
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00009999600008,
+          "oneIn": 10000.4,
+          "naturalMeanX": 1755.765,
+          "maxWinRounds": 525,
+          "tableShare": 0.00009999581186
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 96.405,
+          "drop": 2.817,
+          "kick": 0.588,
+          "dump": 0.162,
+          "ticket": 0.028
+        },
+        "nightShiftOneIn": 10000,
+        "ticketRoundOneIn": 714.7
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 4.82,
+        "belowPricePct": 83.2366,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 30.663,
+        "stdDevPerCost": 6.133,
+        "pAtLeast5000x": 0.0000105,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.1177,
+        "cvar1pctBet": 157.3,
+        "cvar1pctPerCost": 31.46
+      },
+      "seconds": 2.6
+    },
+    "candy1": {
+      "cost": 1,
+      "label": "CANDY x1",
+      "rtp": 96.4,
+      "hitRate": 0.1722,
+      "hitOneIn": 5.81,
+      "hitAtLeast02Cost": 0.1722,
+      "overCost": 0.144,
+      "maxWin": 5000,
+      "maxWinOneIn": 483559,
+      "maxWinNaturalRounds": 517,
+      "tilt": 0.0006,
+      "naturalRtp": 96.3,
+      "books": 225000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.99948,
+          "oneIn": 1,
+          "naturalMeanX": 0.8985,
+          "maxWinRounds": 0,
+          "tableShare": 0.99948
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.0005,
+          "oneIn": 2000,
+          "naturalMeanX": 60.9445,
+          "maxWinRounds": 0,
+          "tableShare": 0.0004999999936
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00002,
+          "oneIn": 50000,
+          "naturalMeanX": 1724.7356,
+          "maxWinRounds": 517,
+          "tableShare": 0.00001999998669
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 82.785,
+          "drop": 14.092,
+          "kick": 2.482,
+          "dump": 0.592,
+          "ticket": 0.05
+        },
+        "nightShiftOneIn": 50000,
+        "ticketRoundOneIn": 2000
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 0.96,
+        "belowPricePct": 82.7846,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 10.046,
+        "stdDevPerCost": 10.046,
+        "pAtLeast5000x": 0.000002068,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0791,
+        "cvar1pctBet": 26,
+        "cvar1pctPerCost": 25.98
+      },
+      "seconds": 1.8
+    },
+    "candy3": {
+      "cost": 3,
+      "label": "CANDY x3",
+      "rtp": 96.4,
+      "hitRate": 0.4321,
+      "hitOneIn": 2.31,
+      "hitAtLeast02Cost": 0.4321,
+      "overCost": 0.2429,
+      "maxWin": 5000,
+      "maxWinOneIn": 160878,
+      "maxWinNaturalRounds": 518,
+      "tilt": -0.0001,
+      "naturalRtp": 96.41,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9984408111,
+          "oneIn": 1,
+          "naturalMeanX": 2.6986,
+          "maxWinRounds": 0,
+          "tableShare": 0.9984408107
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.001499190141,
+          "oneIn": 667.03,
+          "naturalMeanX": 63.1069,
+          "maxWinRounds": 0,
+          "tableShare": 0.001499190441
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00005999880001,
+          "oneIn": 16667,
+          "naturalMeanX": 1720.9238,
+          "maxWinRounds": 518,
+          "tableShare": 0.00005999887568
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 82.838,
+          "drop": 14.015,
+          "kick": 2.521,
+          "dump": 0.577,
+          "ticket": 0.05
+        },
+        "nightShiftOneIn": 16667,
+        "ticketRoundOneIn": 667
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 2.89,
+        "belowPricePct": 69.3421,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 17.354,
+        "stdDevPerCost": 5.785,
+        "pAtLeast5000x": 0.000006216,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0442,
+        "cvar1pctBet": 47.3,
+        "cvar1pctPerCost": 15.76
+      },
+      "seconds": 1.8
+    },
+    "candy5": {
+      "cost": 5,
+      "label": "CANDY x5",
+      "rtp": 96.4,
+      "hitRate": 0.6103,
+      "hitOneIn": 1.64,
+      "hitAtLeast02Cost": 0.6103,
+      "overCost": 0.2799,
+      "maxWin": 5000,
+      "maxWinOneIn": 111611,
+      "maxWinNaturalRounds": 448,
+      "tilt": 0.0069,
+      "naturalRtp": 95.94,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9974027026,
+          "oneIn": 1,
+          "naturalMeanX": 4.4797,
+          "maxWinRounds": 0,
+          "tableShare": 0.9974027025
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.002497301406,
+          "oneIn": 400.43,
+          "naturalMeanX": 64.6343,
+          "maxWinRounds": 0,
+          "tableShare": 0.002497301568
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00009999600008,
+          "oneIn": 10000.4,
+          "naturalMeanX": 1677.0464,
+          "maxWinRounds": 448,
+          "tableShare": 0.00009999597398
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 82.83,
+          "drop": 14.014,
+          "kick": 2.491,
+          "dump": 0.615,
+          "ticket": 0.05
+        },
+        "nightShiftOneIn": 10000,
+        "ticketRoundOneIn": 400.4
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 2,
+        "mean": 4.82,
+        "belowPricePct": 63.847,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 21.7,
+        "stdDevPerCost": 4.34,
+        "pAtLeast5000x": 0.00000896,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0403,
+        "cvar1pctBet": 64.3,
+        "cvar1pctPerCost": 12.86
+      },
+      "seconds": 2
+    },
+    "soda1": {
+      "cost": 1,
+      "label": "SODA x1",
+      "rtp": 96.4,
+      "hitRate": 0.3655,
+      "hitOneIn": 2.74,
+      "hitAtLeast02Cost": 0.3655,
+      "overCost": 0.2332,
+      "maxWin": 5000,
+      "maxWinOneIn": 515462,
+      "maxWinNaturalRounds": 485,
+      "tilt": 0.0071,
+      "naturalRtp": 95.64,
+      "books": 225000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.99828,
+          "oneIn": 1,
+          "naturalMeanX": 0.8747,
+          "maxWinRounds": 0,
+          "tableShare": 0.9982799999
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.0017,
+          "oneIn": 588.24,
+          "naturalMeanX": 29.0218,
+          "maxWinRounds": 0,
+          "tableShare": 0.001700000092
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00002,
+          "oneIn": 50000,
+          "naturalMeanX": 1695.3974,
+          "maxWinRounds": 485,
+          "tableShare": 0.00001999998855
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 63.451,
+          "drop": 30.873,
+          "kick": 4.48,
+          "dump": 1.025,
+          "ticket": 0.17
+        },
+        "nightShiftOneIn": 50000,
+        "ticketRoundOneIn": 588.2
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0,
+        "mean": 0.96,
+        "belowPricePct": 69.6219,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 9.584,
+        "stdDevPerCost": 9.584,
+        "pAtLeast5000x": 0.00000194,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0627,
+        "cvar1pctBet": 19,
+        "cvar1pctPerCost": 18.98
+      },
+      "seconds": 1.8
+    },
+    "soda3": {
+      "cost": 3,
+      "label": "SODA x3",
+      "rtp": 96.4,
+      "hitRate": 0.7451,
+      "hitOneIn": 1.34,
+      "hitAtLeast02Cost": 0.6697,
+      "overCost": 0.3061,
+      "maxWin": 5000,
+      "maxWinOneIn": 157832,
+      "maxWinNaturalRounds": 528,
+      "tilt": -0.0042,
+      "naturalRtp": 96.61,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9948488701,
+          "oneIn": 1.01,
+          "naturalMeanX": 2.652,
+          "maxWinRounds": 0,
+          "tableShare": 0.9948488699
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.005091131088,
+          "oneIn": 196.42,
+          "naturalMeanX": 30.8069,
+          "maxWinRounds": 0,
+          "tableShare": 0.005091131276
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00005999880001,
+          "oneIn": 16667,
+          "naturalMeanX": 1718.6138,
+          "maxWinRounds": 528,
+          "tableShare": 0.00005999877902
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 63.426,
+          "drop": 30.883,
+          "kick": 4.508,
+          "dump": 1.012,
+          "ticket": 0.17
+        },
+        "nightShiftOneIn": 16667,
+        "ticketRoundOneIn": 196.4
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 1.5,
+        "mean": 2.89,
+        "belowPricePct": 65.8038,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 16.848,
+        "stdDevPerCost": 5.616,
+        "pAtLeast5000x": 0.000006336,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0385,
+        "cvar1pctBet": 38.1,
+        "cvar1pctPerCost": 12.69
+      },
+      "seconds": 2
+    },
+    "soda5": {
+      "cost": 5,
+      "label": "SODA x5",
+      "rtp": 96.4,
+      "hitRate": 0.8976,
+      "hitOneIn": 1.11,
+      "hitAtLeast02Cost": 0.8479,
+      "overCost": 0.3589,
+      "maxWin": 5000,
+      "maxWinOneIn": 96903,
+      "maxWinNaturalRounds": 516,
+      "tilt": 0.0238,
+      "naturalRtp": 95.66,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9914295332,
+          "oneIn": 1.01,
+          "naturalMeanX": 4.3709,
+          "maxWinRounds": 0,
+          "tableShare": 0.9914295333
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.008470470841,
+          "oneIn": 118.06,
+          "naturalMeanX": 32.7716,
+          "maxWinRounds": 0,
+          "tableShare": 0.008470470615
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00009999600008,
+          "oneIn": 10000.4,
+          "naturalMeanX": 1717.8898,
+          "maxWinRounds": 516,
+          "tableShare": 0.00009999606197
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 63.328,
+          "drop": 31.076,
+          "kick": 4.428,
+          "dump": 0.998,
+          "ticket": 0.17
+        },
+        "nightShiftOneIn": 10000,
+        "ticketRoundOneIn": 118
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 3.5,
+        "mean": 4.82,
+        "belowPricePct": 57.5455,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 21.674,
+        "stdDevPerCost": 4.335,
+        "pAtLeast5000x": 0.00001032,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.039,
+        "cvar1pctBet": 54.2,
+        "cvar1pctPerCost": 10.85
+      },
+      "seconds": 2.4
+    },
+    "chips1": {
+      "cost": 1,
+      "label": "CHIPS x1",
+      "rtp": 96.4,
+      "hitRate": 0.7718,
+      "hitOneIn": 1.3,
+      "hitAtLeast02Cost": 0.7718,
+      "overCost": 0.2255,
+      "maxWin": 5000,
+      "maxWinOneIn": 502008,
+      "maxWinNaturalRounds": 498,
+      "tilt": 0.0053,
+      "naturalRtp": 96.15,
+      "books": 225000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 200000,
+          "probability": 0.99638,
+          "oneIn": 1,
+          "naturalMeanX": 0.8837,
+          "maxWinRounds": 0,
+          "tableShare": 0.9963799998
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.0036,
+          "oneIn": 277.78,
+          "naturalMeanX": 13.0193,
+          "maxWinRounds": 0,
+          "tableShare": 0.003600000223
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00002,
+          "oneIn": 50000,
+          "naturalMeanX": 1706.8187,
+          "maxWinRounds": 498,
+          "tableShare": 0.00002000000327
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 22.824,
+          "drop": 61.792,
+          "kick": 12.065,
+          "dump": 2.959,
+          "ticket": 0.36
+        },
+        "nightShiftOneIn": 50000,
+        "ticketRoundOneIn": 277.8
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0,
+        "median": 0.6,
+        "mean": 0.96,
+        "belowPricePct": 62.4907,
+        "price": 1
+      },
+      "risk": {
+        "stdDevBet": 9.413,
+        "stdDevPerCost": 9.413,
+        "pAtLeast5000x": 0.000001992,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0399,
+        "cvar1pctBet": 13.3,
+        "cvar1pctPerCost": 13.32
+      },
+      "seconds": 1.9
+    },
+    "chips3": {
+      "cost": 3,
+      "label": "CHIPS x3",
+      "rtp": 96.4,
+      "hitRate": 0.9883,
+      "hitOneIn": 1.01,
+      "hitAtLeast02Cost": 0.9463,
+      "overCost": 0.3241,
+      "maxWin": 5000,
+      "maxWinOneIn": 163723,
+      "maxWinNaturalRounds": 509,
+      "tilt": 0.0129,
+      "naturalRtp": 96.18,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9891792658,
+          "oneIn": 1.01,
+          "naturalMeanX": 2.653,
+          "maxWinRounds": 0,
+          "tableShare": 0.9891792658
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.01076073544,
+          "oneIn": 92.93,
+          "naturalMeanX": 14.7459,
+          "maxWinRounds": 0,
+          "tableShare": 0.01076073537
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00005999880001,
+          "oneIn": 16667,
+          "naturalMeanX": 1705.0691,
+          "maxWinRounds": 509,
+          "tableShare": 0.00005999882693
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 22.621,
+          "drop": 61.962,
+          "kick": 12,
+          "dump": 3.057,
+          "ticket": 0.36
+        },
+        "nightShiftOneIn": 16667,
+        "ticketRoundOneIn": 92.9
+      },
+      "dist": {
+        "min": 0,
+        "p10": 0.9,
+        "median": 2.5,
+        "mean": 2.89,
+        "belowPricePct": 61.3224,
+        "price": 3
+      },
+      "risk": {
+        "stdDevBet": 16.316,
+        "stdDevPerCost": 5.439,
+        "pAtLeast5000x": 0.000006108,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0341,
+        "cvar1pctBet": 28,
+        "cvar1pctPerCost": 9.34
+      },
+      "seconds": 1.7
+    },
+    "chips5": {
+      "cost": 5,
+      "label": "CHIPS x5",
+      "rtp": 96.4,
+      "hitRate": 0.9994,
+      "hitOneIn": 1,
+      "hitAtLeast02Cost": 0.9892,
+      "overCost": 0.3008,
+      "maxWin": 5000,
+      "maxWinOneIn": 100205,
+      "maxWinNaturalRounds": 499,
+      "tilt": 0.0366,
+      "naturalRtp": 96.05,
+      "books": 125000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 100000,
+          "probability": 0.9820305705,
+          "oneIn": 1.02,
+          "naturalMeanX": 4.4144,
+          "maxWinRounds": 0,
+          "tableShare": 0.9820305706
+        },
+        {
+          "ad": "ticket",
+          "firstId": 10000001,
+          "sims": 20000,
+          "probability": 0.01786943352,
+          "oneIn": 55.96,
+          "naturalMeanX": 16.5649,
+          "maxWinRounds": 0,
+          "tableShare": 0.01786943342
+        },
+        {
+          "ad": "night",
+          "firstId": 20000001,
+          "sims": 5000,
+          "probability": 0.00009999600008,
+          "oneIn": 10000.4,
+          "naturalMeanX": 1712.8411,
+          "maxWinRounds": 499,
+          "tableShare": 0.00009999598826
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": {
+          "stuck": 22.601,
+          "drop": 62.071,
+          "kick": 11.99,
+          "dump": 2.978,
+          "ticket": 0.36
+        },
+        "nightShiftOneIn": 10000,
+        "ticketRoundOneIn": 56
+      },
+      "dist": {
+        "min": 0,
+        "p10": 2.2,
+        "median": 4.3,
+        "mean": 4.82,
+        "belowPricePct": 66.7823,
+        "price": 5
+      },
+      "risk": {
+        "stdDevBet": 21.046,
+        "stdDevPerCost": 4.209,
+        "pAtLeast5000x": 0.00000998,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0344,
+        "cvar1pctBet": 40.8,
+        "cvar1pctPerCost": 8.17
+      },
+      "seconds": 2.7
+    },
+    "shake": {
+      "cost": 60,
+      "label": "Shake The Machine",
+      "rtp": 96.4,
+      "hitRate": 1,
+      "hitOneIn": 1,
+      "hitAtLeast02Cost": 0.9353,
+      "overCost": 0.3677,
+      "maxWin": 5000,
+      "maxWinOneIn": 39370,
+      "maxWinNaturalRounds": 508,
+      "tilt": 0.0156,
+      "naturalRtp": 95.97,
+      "books": 65000,
+      "layers": [
+        {
+          "ad": "plain",
+          "firstId": 1,
+          "sims": 60000,
+          "probability": 0.99975,
+          "oneIn": 1,
+          "naturalMeanX": 57.1584,
+          "maxWinRounds": 0,
+          "tableShare": 0.99975
+        },
+        {
+          "ad": "night",
+          "firstId": 10000001,
+          "sims": 5000,
+          "probability": 0.00025,
+          "oneIn": 4000,
+          "naturalMeanX": 1758.5314,
+          "maxWinRounds": 508,
+          "tableShare": 0.0002499999662
+        }
+      ],
+      "outcomes": {
+        "perCoinPct": null,
+        "nightShiftOneIn": 4000,
+        "ticketRoundOneIn": null
+      },
+      "dist": {
+        "min": 0.6,
+        "p10": 14.6,
+        "median": 43,
+        "mean": 57.84,
+        "belowPricePct": 63.0015,
+        "price": 60
+      },
+      "risk": {
+        "stdDevBet": 59.513,
+        "stdDevPerCost": 0.992,
+        "pAtLeast5000x": 0.0000254,
+        "pAtLeast10000x": 0,
+        "etlOver40xCost": 0.0021,
+        "cvar1pctBet": 338,
+        "cvar1pctPerCost": 5.63
+      },
+      "seconds": 1.3
+    }
+  },
+  "checks": {
+    "rtpInBrandBand": true,
+    "rtpInStakeBand": true,
+    "rtpSpreadBetweenModes": true,
+    "baseHitRate": true,
+    "baseHitAtLeast02": true,
+    "baseOverCost": true,
+    "baseStdInBand": true,
+    "buysAlwaysWin": true,
+    "maxWinObtainable": true,
+    "maxWinFrequency": true,
+    "tiltSmall": true,
+    "pAtLeast5000x": true,
+    "pAtLeast10000x": true,
+    "etlOver40x": true,
+    "cvarPerCost": true,
+    "maxCost": true
+  }
+}

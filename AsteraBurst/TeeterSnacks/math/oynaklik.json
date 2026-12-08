@@ -1,0 +1,62 @@
+{
+  "olcu": "lookup std = sqrt(sum w*p^2 / sum w - mean^2), p = payoutMultiplier / 100 (x base bet)",
+  "tabanMod": "soda1",
+  "tabanBandi": [
+    8,
+    20
+  ],
+  "modlar": {
+    "goldrow1": {
+      "std": 13.701,
+      "stdPerCost": 13.701
+    },
+    "goldrow3": {
+      "std": 23.452,
+      "stdPerCost": 7.817
+    },
+    "goldrow5": {
+      "std": 30.663,
+      "stdPerCost": 6.133
+    },
+    "candy1": {
+      "std": 10.046,
+      "stdPerCost": 10.046
+    },
+    "candy3": {
+      "std": 17.354,
+      "stdPerCost": 5.785
+    },
+    "candy5": {
+      "std": 21.7,
+      "stdPerCost": 4.34
+    },
+    "soda1": {
+      "std": 9.584,
+      "stdPerCost": 9.584
+    },
+    "soda3": {
+      "std": 16.848,
+      "stdPerCost": 5.616
+    },
+    "soda5": {
+      "std": 21.674,
+      "stdPerCost": 4.335
+    },
+    "chips1": {
+      "std": 9.413,
+      "stdPerCost": 9.413
+    },
+    "chips3": {
+      "std": 16.316,
+      "stdPerCost": 5.439
+    },
+    "chips5": {
+      "std": 21.046,
+      "stdPerCost": 4.209
+    },
+    "shake": {
+      "std": 59.513,
+      "stdPerCost": 0.992
+    }
+  }
+}

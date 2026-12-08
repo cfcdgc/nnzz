@@ -1,0 +1,161 @@
+{
+ "rounds": {
+  "a-glider-kilpayi": {
+   "mode": "glider",
+   "id": 30000001,
+   "simSeconds": 3.13,
+   "frames": [
+    "a-glider-kilpayi-00.jpg",
+    "a-glider-kilpayi-04.jpg",
+    "a-glider-kilpayi-08.jpg",
+    "a-glider-kilpayi-12.jpg",
+    "a-glider-kilpayi-16.jpg",
+    "a-glider-kilpayi-20.jpg",
+    "a-glider-kilpayi-24.jpg",
+    "a-glider-kilpayi-28.jpg",
+    "a-glider-kilpayi-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 30000001,
+    "payout": 400,
+    "cost": 1,
+    "sched": 3.1,
+    "wall": 0.852,
+    "sim": 3.133
+   }
+  },
+  "b-glider-sepet": {
+   "mode": "glider",
+   "id": 5,
+   "simSeconds": 2.1,
+   "frames": [
+    "b-glider-sepet-00.jpg",
+    "b-glider-sepet-04.jpg",
+    "b-glider-sepet-08.jpg",
+    "b-glider-sepet-12.jpg",
+    "b-glider-sepet-16.jpg",
+    "b-glider-sepet-20.jpg",
+    "b-glider-sepet-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 5,
+    "payout": 0,
+    "cost": 1,
+    "sched": 2.099,
+    "wall": 0.689,
+    "sim": 2.1
+   }
+  },
+  "c-stunt-cerceve": {
+   "mode": "stunt",
+   "id": 6,
+   "simSeconds": 3.27,
+   "frames": [
+    "c-stunt-cerceve-00.jpg",
+    "c-stunt-cerceve-04.jpg",
+    "c-stunt-cerceve-08.jpg",
+    "c-stunt-cerceve-12.jpg",
+    "c-stunt-cerceve-16.jpg",
+    "c-stunt-cerceve-20.jpg",
+    "c-stunt-cerceve-24.jpg",
+    "c-stunt-cerceve-28.jpg",
+    "c-stunt-cerceve-32.jpg",
+    "c-stunt-cerceve-son.jpg"
+   ],
+   "rec": {
+    "mode": "stunt",
+    "id": 6,
+    "payout": 0,
+    "cost": 1,
+    "sched": 3.25,
+    "wall": 0.752,
+    "sim": 3.267
+   }
+  },
+  "d-dart5": {
+   "mode": "dart5",
+   "id": 30000005,
+   "simSeconds": 4.03,
+   "frames": [
+    "d-dart5-00.jpg",
+    "d-dart5-04.jpg",
+    "d-dart5-08.jpg",
+    "d-dart5-12.jpg",
+    "d-dart5-16.jpg",
+    "d-dart5-20.jpg",
+    "d-dart5-24.jpg",
+    "d-dart5-28.jpg",
+    "d-dart5-32.jpg",
+    "d-dart5-36.jpg",
+    "d-dart5-40.jpg",
+    "d-dart5-son.jpg"
+   ],
+   "rec": {
+    "mode": "dart5",
+    "id": 30000005,
+    "payout": 300,
+    "cost": 5,
+    "sched": 4,
+    "wall": 1.284,
+    "sim": 4.033
+   }
+  },
+  "e-express": {
+   "mode": "express",
+   "id": 50000001,
+   "simSeconds": 3.4,
+   "frames": [
+    "e-express-00.jpg",
+    "e-express-04.jpg",
+    "e-express-08.jpg",
+    "e-express-12.jpg",
+    "e-express-16.jpg",
+    "e-express-20.jpg",
+    "e-express-24.jpg",
+    "e-express-28.jpg",
+    "e-express-32.jpg",
+    "e-express-son.jpg"
+   ],
+   "rec": {
+    "mode": "express",
+    "id": 50000001,
+    "payout": 16320,
+    "cost": 90,
+    "sched": 3.39,
+    "wall": 0.893,
+    "sim": 3.4
+   }
+  },
+  "f-glider-airmail": {
+   "mode": "glider",
+   "id": 60000001,
+   "simSeconds": 4.13,
+   "frames": [
+    "f-glider-airmail-00.jpg",
+    "f-glider-airmail-04.jpg",
+    "f-glider-airmail-08.jpg",
+    "f-glider-airmail-12.jpg",
+    "f-glider-airmail-16.jpg",
+    "f-glider-airmail-20.jpg",
+    "f-glider-airmail-24.jpg",
+    "f-glider-airmail-28.jpg",
+    "f-glider-airmail-32.jpg",
+    "f-glider-airmail-36.jpg",
+    "f-glider-airmail-40.jpg",
+    "f-glider-airmail-son.jpg"
+   ],
+   "rec": {
+    "mode": "glider",
+    "id": 60000001,
+    "payout": 500000,
+    "cost": 1,
+    "sched": 4.11,
+    "wall": 1.174,
+    "sim": 4.133
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,29 @@
+pack     loop                   role          sec    flat    >4k   lvlSD  verdict
+ses      antic_loop             reel          4.5   0.000  0.000     8.7  ok
+ses      count_loop             win           3.5   0.000  0.000     6.4  ok
+ses      music:base             music        34.4   0.000  0.003    10.8  ok
+ses      music:bonus            music        13.8   0.001  0.007     4.8  ok
+ses      music:hidden           music        26.2   0.001  0.001     3.3  ok
+noise-bed loops: 0 (must not be played: check Ses.durum().ambience / the idle sound log)
+
+coal one-shot                 sec     >4k  tail s  verdict
+coal_land                    0.32   0.005   0.096  ok
+coal_land_2                  0.20   0.000   0.112  ok
+coal_land_3                  0.32   0.128   0.160  ok
+coal_fly                     0.40   0.000   0.373  ok
+coal_fly_2                   0.28   0.000   0.261  ok
+coal_fly_3                   0.40   0.000   0.336  ok
+coal_fly_4                   0.40   0.000   0.229  ok
+coal_fizzle                  0.24   0.004   0.171  ok
+coal_fizzle_2                0.34   0.025   0.149  ok
+coal_fizzle_3                0.30   0.006   0.075  ok
+hamper_thud                  0.28   0.005   0.128  ok
+hamper_thud_2                0.30   0.002   0.224  ok
+hamper_thud_3                0.46   0.008   0.069  ok
+collect_total                0.43   0.009   0.101  ok
+collect_total_2              0.20   0.003   0.069  ok
+collect_total_3              0.21   0.102   0.101  ok
+collect_swipe                0.21   0.003   0.133  ok
+collect_swipe_2              0.29   0.003   0.117  ok
+collect_swipe_3              0.23   0.002   0.192  ok
+hissing coal takes: 0

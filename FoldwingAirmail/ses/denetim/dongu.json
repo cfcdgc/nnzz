@@ -1,0 +1,45 @@
+{
+ "kural": "red = median flatness(200-8k) > 0.30 and median >4 kHz share > 0.20; noise bed = flatness(100-16k) > 0.08 and level SD < 6 dB",
+ "kirmizi": 0,
+ "donguler": {
+  "count_loop / count_loop.mp3": {
+   "sn": 3.5,
+   "duzluk": 0.001,
+   "duzluk_p90": 0.027,
+   "ust4k": 0.0005,
+   "ust4k_ort": 0.0113,
+   "merkez_hz": 405,
+   "duzluk_genis": 0.0,
+   "seviyeSapma_db": 10.9,
+   "rms_db": -24.1,
+   "kirmizi": false,
+   "gurultuYatagi": false
+  },
+  "amb_post / amb_post.mp3": {
+   "sn": 30.25,
+   "duzluk": 0.03,
+   "duzluk_p90": 0.137,
+   "ust4k": 0.0061,
+   "ust4k_ort": 0.1317,
+   "merkez_hz": 200,
+   "duzluk_genis": 0.002,
+   "seviyeSapma_db": 9.2,
+   "rms_db": -29.3,
+   "kirmizi": false,
+   "gurultuYatagi": false
+  },
+  "music:base / music_base.mp3": {
+   "sn": 43.0,
+   "duzluk": 0.0,
+   "duzluk_p90": 0.002,
+   "ust4k": 0.0004,
+   "ust4k_ort": 0.0012,
+   "merkez_hz": 341,
+   "duzluk_genis": 0.0,
+   "seviyeSapma_db": 5.7,
+   "rms_db": -17.5,
+   "kirmizi": false,
+   "gurultuYatagi": false
+  }
+ }
+}

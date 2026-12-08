@@ -1,0 +1,12 @@
+{
+  "ad": "Teeter Snacks",
+  "slug": "teeter-snacks",
+  "surum": "1.0.0",
+  "marka": "burst-ab",
+  "port": 8940,
+  "maskot": true,
+  "magaza": "art/store",
+  "tanimlar": [
+    "game/sahne-oyun.js"
+  ]
+}

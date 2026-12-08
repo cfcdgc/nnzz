@@ -1,0 +1,500 @@
+{
+ "arac": "ses-cakisma.js",
+ "tarih": "2026-12-04T16:09:41.033Z",
+ "oyun": "http://127.0.0.1:8967/index.html?sessionID=test580871&rgs_url=127.0.0.1%3A8967&currency=USD&lang=en&giris=0",
+ "esik": {
+  "donguOmurMs": 8000,
+  "aynidaAnda": 12,
+  "tekrar100": 2,
+  "istif": 3,
+  "kapanmayan": 0,
+  "yeniden": 1,
+  "bekleyen": 0
+ },
+ "senaryolar": {
+  "url": {
+   "sureMs": 4305,
+   "kaynakBaslangic": 28,
+   "cagri": 31,
+   "tepeAyniAnda": 6,
+   "tepeAni": 1264.3,
+   "enCokAyniSes": {
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "takeoff": 3,
+    "express_bundle": 2,
+    "ui_stop": 1,
+    "gust": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 2,
+    "win_big": 1,
+    "raven_caw": 1,
+    "stamp_grey": 1,
+    "postmark_total": 1,
+    "count_end": 1,
+    "bigwin": 1
+   },
+   "tekrar100": {
+    "ui_click": 1,
+    "ui_buy_confirm": 1,
+    "takeoff": 2,
+    "express_bundle": 2,
+    "ui_stop": 1,
+    "gust": 1,
+    "wobble": 1,
+    "slide_in": 1,
+    "stamp_red": 1,
+    "win_big": 1,
+    "raven_caw": 1,
+    "stamp_grey": 1,
+    "postmark_total": 1,
+    "count_end": 1,
+    "bigwin": 1
+   },
+   "cagriSayim": {
+    "cal:ui_click": 1,
+    "cal:ui_buy_confirm": 1,
+    "cal:express_bundle": 2,
+    "cal:takeoff": 4,
+    "cal:ui_stop": 1,
+    "cal:loop_whoosh": 1,
+    "cal:gust": 1,
+    "cal:wobble": 1,
+    "cal:quill_hop": 4,
+    "cal:slide_in": 1,
+    "cal:stamp_red": 3,
+    "cal:win_big": 1,
+    "cal:win_small": 4,
+    "cal:raven_caw": 2,
+    "cal:stamp_grey": 1,
+    "cal:postmark_total": 1,
+    "cal:count_end": 1,
+    "cal:bigwin": 1
+   },
+   "kapanmayan": [],
+   "uzunDongu": [],
+   "dongulerBaslangic": {},
+   "dongulerYeniden": {},
+   "govdeKatman": 7,
+   "bekleyen": [],
+   "zaman": [
+    {
+     "t": 1.5,
+     "ad": "ui_click",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 205.1,
+     "sureMs": 204
+    },
+    {
+     "t": 721.9,
+     "ad": "ui_buy_confirm",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1030,
+     "sureMs": 308
+    },
+    {
+     "t": 722.9,
+     "ad": "ui_buy_confirm#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 875.4,
+     "sureMs": 152
+    },
+    {
+     "t": 788.4,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 991.2,
+     "sureMs": 203
+    },
+    {
+     "t": 816.6,
+     "ad": "express_bundle",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1607.9,
+     "sureMs": 791
+    },
+    {
+     "t": 816.9,
+     "ad": "express_bundle#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 961.8,
+     "sureMs": 145
+    },
+    {
+     "t": 825.4,
+     "ad": "express_bundle",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1326,
+     "sureMs": 501
+    },
+    {
+     "t": 934.2,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1125,
+     "sureMs": 191
+    },
+    {
+     "t": 1012.5,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1399.8,
+     "sureMs": 387
+    },
+    {
+     "t": 1100.3,
+     "ad": "takeoff",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1375.5,
+     "sureMs": 275
+    },
+    {
+     "t": 1192.1,
+     "ad": "ui_stop",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1390.6,
+     "sureMs": 198
+    },
+    {
+     "t": 1192.3,
+     "ad": "ui_stop#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1344.3,
+     "sureMs": 152
+    },
+    {
+     "t": 1264.3,
+     "ad": "gust",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1768.1,
+     "sureMs": 504
+    },
+    {
+     "t": 1345.9,
+     "ad": "wobble",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1692.7,
+     "sureMs": 347
+    },
+    {
+     "t": 1430.6,
+     "ad": "slide_in",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1626.7,
+     "sureMs": 196
+    },
+    {
+     "t": 1620.8,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1817,
+     "sureMs": 196
+    },
+    {
+     "t": 1621.2,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1776.3,
+     "sureMs": 155
+    },
+    {
+     "t": 1643.9,
+     "ad": "win_big",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3183.8,
+     "sureMs": 1540
+    },
+    {
+     "t": 1755.7,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2021.1,
+     "sureMs": 265
+    },
+    {
+     "t": 1755.9,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 1910.5,
+     "sureMs": 155
+    },
+    {
+     "t": 1774.2,
+     "ad": "raven_caw",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2153.9,
+     "sureMs": 380
+    },
+    {
+     "t": 1849.3,
+     "ad": "stamp_grey",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2043.9,
+     "sureMs": 195
+    },
+    {
+     "t": 1932.2,
+     "ad": "stamp_red#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2109.8,
+     "sureMs": 178
+    },
+    {
+     "t": 1934.2,
+     "ad": "stamp_red",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2127.6,
+     "sureMs": 193
+    },
+    {
+     "t": 1998.9,
+     "ad": "postmark_total",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2205.2,
+     "sureMs": 206
+    },
+    {
+     "t": 2113.2,
+     "ad": "count_end",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2502.4,
+     "sureMs": 389
+    },
+    {
+     "t": 2113.4,
+     "ad": "count_end#govde",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 2285.3,
+     "sureMs": 172
+    },
+    {
+     "t": 2143.7,
+     "ad": "bigwin",
+     "tur": "sfx",
+     "dongu": false,
+     "bitis": 3628.2,
+     "sureMs": 1485
+    }
+   ],
+   "cagrilar": [
+    {
+     "t": 0.9,
+     "fn": "cal",
+     "ad": "ui_click",
+     "take": 3
+    },
+    {
+     "t": 721.4,
+     "fn": "cal",
+     "ad": "ui_buy_confirm",
+     "take": 2
+    },
+    {
+     "t": 783.5,
+     "fn": "cal",
+     "ad": "express_bundle",
+     "take": 2
+    },
+    {
+     "t": 784.1,
+     "fn": "cal",
+     "ad": "express_bundle",
+     "take": 1
+    },
+    {
+     "t": 788.2,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 2
+    },
+    {
+     "t": 933.6,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 1
+    },
+    {
+     "t": 1012.1,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 3
+    },
+    {
+     "t": 1099.5,
+     "fn": "cal",
+     "ad": "takeoff",
+     "take": 4
+    },
+    {
+     "t": 1191.9,
+     "fn": "cal",
+     "ad": "ui_stop",
+     "take": 4
+    },
+    {
+     "t": 1250.4,
+     "fn": "cal",
+     "ad": "loop_whoosh",
+     "take": 0
+    },
+    {
+     "t": 1266.7,
+     "fn": "cal",
+     "ad": "gust",
+     "take": 3
+    },
+    {
+     "t": 1345.6,
+     "fn": "cal",
+     "ad": "wobble",
+     "take": 1
+    },
+    {
+     "t": 1346.4,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 0
+    },
+    {
+     "t": 1409.3,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 0
+    },
+    {
+     "t": 1429.8,
+     "fn": "cal",
+     "ad": "slide_in",
+     "take": 1
+    },
+    {
+     "t": 1468.2,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 0
+    },
+    {
+     "t": 1524.8,
+     "fn": "cal",
+     "ad": "quill_hop",
+     "take": 0
+    },
+    {
+     "t": 1620.1,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 4
+    },
+    {
+     "t": 1642.2,
+     "fn": "cal",
+     "ad": "win_big",
+     "take": 1
+    },
+    {
+     "t": 1714.9,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 0
+    },
+    {
+     "t": 1755.5,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 1
+    },
+    {
+     "t": 1776.7,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 2
+    },
+    {
+     "t": 1789.9,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 0
+    },
+    {
+     "t": 1848.7,
+     "fn": "cal",
+     "ad": "stamp_grey",
+     "take": 2
+    },
+    {
+     "t": 1873.1,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 0
+    },
+    {
+     "t": 1936.6,
+     "fn": "cal",
+     "ad": "stamp_red",
+     "take": 2
+    },
+    {
+     "t": 1956.6,
+     "fn": "cal",
+     "ad": "win_small",
+     "take": 0
+    },
+    {
+     "t": 1998.7,
+     "fn": "cal",
+     "ad": "postmark_total",
+     "take": 1
+    },
+    {
+     "t": 2113.1,
+     "fn": "cal",
+     "ad": "count_end",
+     "take": 1
+    },
+    {
+     "t": 2129,
+     "fn": "cal",
+     "ad": "bigwin",
+     "take": 1
+    },
+    {
+     "t": 2285.6,
+     "fn": "cal",
+     "ad": "raven_caw",
+     "take": 0
+    }
+   ],
+   "ihlal": [],
+   "hatalar": []
+  }
+ },
+ "ihlalVar": false
+}

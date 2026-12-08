@@ -1,0 +1,82 @@
+{
+  "measuredAt": "2026-12-04T10:50:10.707Z",
+  "source": "publish",
+  "unit": "x base bet (payout / 100)",
+  "studioVolatility": "weighted std of the base table",
+  "targetBaseStd": 7.5,
+  "modes": {
+    "base": {
+      "cost": 1,
+      "rows": 186659,
+      "meanX": 0.9669,
+      "rtpPct": 96.69,
+      "stdX": 6.17,
+      "stdPerCost": 6.17,
+      "hitRate": 0.8357,
+      "p99X": 6.05,
+      "p999X": 13.95,
+      "maxX": 5000
+    },
+    "ante": {
+      "cost": 2,
+      "rows": 186845,
+      "meanX": 1.9338,
+      "rtpPct": 96.69,
+      "stdX": 25.591,
+      "stdPerCost": 12.796,
+      "hitRate": 0.8364,
+      "p99X": 12.65,
+      "p999X": 189.05,
+      "maxX": 5000
+    },
+    "onejug": {
+      "cost": 60,
+      "rows": 94649,
+      "meanX": 58.014,
+      "rtpPct": 96.69,
+      "stdX": 223.552,
+      "stdPerCost": 3.726,
+      "hitRate": 1,
+      "p99X": 678.3,
+      "p999X": 3752.25,
+      "maxX": 5000
+    },
+    "fullboil": {
+      "cost": 104,
+      "rows": 26508,
+      "meanX": 100.5576,
+      "rtpPct": 96.69,
+      "stdX": 218.285,
+      "stdPerCost": 2.099,
+      "hitRate": 1,
+      "p99X": 756.8,
+      "p999X": 3549.65,
+      "maxX": 5000
+    },
+    "bayouproof": {
+      "cost": 305,
+      "rows": 25918,
+      "meanX": 294.9045,
+      "rtpPct": 96.69,
+      "stdX": 218.777,
+      "stdPerCost": 0.717,
+      "hitRate": 1,
+      "p99X": 1102.95,
+      "p999X": 1742.2,
+      "maxX": 5000
+    },
+    "mystery": {
+      "cost": 270,
+      "rows": 39740,
+      "meanX": 261.0629,
+      "rtpPct": 96.69,
+      "stdX": 523.43,
+      "stdPerCost": 1.939,
+      "hitRate": 1,
+      "p99X": 2949.8,
+      "p999X": 5000,
+      "maxX": 5000
+    }
+  },
+  "baseStdWithinTarget": true
+}

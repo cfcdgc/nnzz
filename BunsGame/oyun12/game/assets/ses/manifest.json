@@ -1,0 +1,932 @@
+{
+ "format": 2,
+ "pack": "chameleon-showcase",
+ "brand": "buns",
+ "built": "2026-12-04T11:05:43Z",
+ "formats": [
+  "webm",
+  "mp3"
+ ],
+ "sampleRate": 48000,
+ "groups": {
+  "voice": {
+   "cap": 1,
+   "fade": 0.06
+  },
+  "eye": {
+   "cap": 1,
+   "fade": 0.04
+  }
+ },
+ "events": {
+  "spin_start": {
+   "role": "reel",
+   "files": [
+    "spin_start",
+    "spin_start_2",
+    "spin_start_3"
+   ],
+   "dur": [
+    0.255,
+    0.37,
+    0.275
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -16.0,
+   "cap": 1,
+   "gap": 0.08
+  },
+  "reel_stop": {
+   "role": "land",
+   "files": [
+    "reel_stop",
+    "reel_stop_2",
+    "reel_stop_3"
+   ],
+   "dur": [
+    0.405,
+    0.205,
+    0.48
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -15.0,
+   "cap": 2,
+   "gap": 0.05
+  },
+  "anticipation": {
+   "role": "reel",
+   "files": [
+    "anticipation"
+   ],
+   "dur": [
+    3.75
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -25,
+   "loop": [
+    0.25,
+    4.0
+   ],
+   "cap": 1,
+   "duck": [
+    3,
+    0.7
+   ]
+  },
+  "anticipation_end": {
+   "role": "reel",
+   "files": [
+    "anticipation_end",
+    "anticipation_end_2",
+    "anticipation_end_3"
+   ],
+   "dur": [
+    0.295,
+    0.44,
+    0.385
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -16.0,
+   "cap": 1
+  },
+  "siren_land": {
+   "role": "land",
+   "files": [
+    "siren_land",
+    "siren_land_2",
+    "siren_land_3"
+   ],
+   "dur": [
+    0.545,
+    0.6,
+    0.6
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -15.0,
+   "cap": 2,
+   "gap": 0.12
+  },
+  "diamond_land": {
+   "role": "land",
+   "files": [
+    "diamond_land",
+    "diamond_land_2",
+    "diamond_land_3"
+   ],
+   "dur": [
+    0.305,
+    0.31,
+    0.39
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -15.0,
+   "cap": 3,
+   "gap": 0.06
+  },
+  "letter_land": {
+   "role": "land",
+   "files": [
+    "letter_land",
+    "letter_land_2",
+    "letter_land_3"
+   ],
+   "dur": [
+    0.25,
+    0.275,
+    0.335
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -18,
+   "cap": 3,
+   "gap": 0.04
+  },
+  "jewel_land": {
+   "role": "land",
+   "files": [
+    "jewel_land",
+    "jewel_land_2",
+    "jewel_land_3"
+   ],
+   "dur": [
+    0.415,
+    0.2,
+    0.395
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -17,
+   "cap": 2,
+   "gap": 0.06
+  },
+  "finger_tap": {
+   "role": "land",
+   "files": [
+    "finger_tap",
+    "finger_tap_2",
+    "finger_tap_3"
+   ],
+   "dur": [
+    0.36,
+    0.45,
+    0.34
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -15.0,
+   "cap": 1,
+   "gap": 0.1
+  },
+  "eye_swivel": {
+   "role": "voice",
+   "files": [
+    "eye_swivel",
+    "eye_swivel_2",
+    "eye_swivel_3"
+   ],
+   "dur": [
+    0.47,
+    0.405,
+    0.43
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -14.0,
+   "cool": 0.5,
+   "group": "eye",
+   "turbo": false
+  },
+  "tongue_out": {
+   "role": "multiplier",
+   "files": [
+    "tongue_out",
+    "tongue_out_2"
+   ],
+   "dur": [
+    0.2,
+    0.2
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.1,
+   "body": 0.15
+  },
+  "tongue_lick": {
+   "role": "multiplier",
+   "files": [
+    "tongue_lick",
+    "tongue_lick_2",
+    "tongue_lick_3"
+   ],
+   "dur": [
+    0.46,
+    0.2,
+    0.41
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.1,
+   "body": 0.15
+  },
+  "tongue_back": {
+   "role": "multiplier",
+   "files": [
+    "tongue_back",
+    "tongue_back_2",
+    "tongue_back_3"
+   ],
+   "dur": [
+    0.345,
+    0.335,
+    0.465
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.1,
+   "body": 0.15
+  },
+  "wild_transform": {
+   "role": "multiplier",
+   "files": [
+    "wild_transform",
+    "wild_transform_2"
+   ],
+   "dur": [
+    0.64,
+    0.625
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.3
+  },
+  "chameleon_snicker": {
+   "role": "voice",
+   "files": [
+    "chameleon_snicker",
+    "chameleon_snicker_2",
+    "chameleon_snicker_3"
+   ],
+   "dur": [
+    0.735,
+    0.48,
+    0.705
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -14.0,
+   "cool": 1.5,
+   "group": "voice",
+   "turbo": false
+  },
+  "chameleon_gasp": {
+   "role": "voice",
+   "files": [
+    "chameleon_gasp",
+    "chameleon_gasp_2",
+    "chameleon_gasp_3"
+   ],
+   "dur": [
+    0.495,
+    0.575,
+    0.61
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -14.0,
+   "cool": 1.5,
+   "group": "voice",
+   "turbo": false
+  },
+  "chameleon_grumble": {
+   "role": "voice",
+   "files": [],
+   "alias": {
+    "of": "chameleon_gasp",
+    "semis": -5,
+    "vol": 0.8
+   },
+   "_gecici": true,
+   "p": 3,
+   "cool": 3,
+   "turbo": false,
+   "group": "voice"
+  },
+  "win_small": {
+   "role": "win",
+   "files": [
+    "win_small",
+    "win_small_2",
+    "win_small_3"
+   ],
+   "dur": [
+    0.485,
+    0.49,
+    0.6
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -13.0,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.18
+  },
+  "win_mid": {
+   "role": "win",
+   "files": [
+    "win_mid",
+    "win_mid_2",
+    "win_mid_3"
+   ],
+   "dur": [
+    0.51,
+    0.495,
+    0.715
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 2,
+   "gap": 0.1,
+   "body": 0.45
+  },
+  "win_big": {
+   "role": "win",
+   "files": [
+    "win_big",
+    "win_big_2"
+   ],
+   "dur": [
+    0.835,
+    0.735
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.2,
+   "body": 0.7
+  },
+  "mult_x2": {
+   "role": "multiplier",
+   "files": [
+    "mult_x2"
+   ],
+   "dur": [
+    0.345
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.35,
+   "tonal": true
+  },
+  "count_tick": {
+   "role": "win",
+   "files": [
+    "count_tick",
+    "count_tick_2",
+    "count_tick_3"
+   ],
+   "dur": [
+    0.2,
+    0.215,
+    0.2
+   ],
+   "vol": 1,
+   "p": 1,
+   "db": -18,
+   "body": 0,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   }
+  },
+  "count_end": {
+   "role": "win",
+   "files": [
+    "count_end",
+    "count_end_2"
+   ],
+   "dur": [
+    0.5,
+    0.58
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -14,
+   "cap": 1,
+   "body": 0.4
+  },
+  "sym_letter": {
+   "role": "win",
+   "files": [
+    "sym_letter",
+    "sym_letter_2"
+   ],
+   "dur": [
+    0.68,
+    0.5
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.25
+  },
+  "sym_crown": {
+   "role": "win",
+   "files": [
+    "sym_crown"
+   ],
+   "dur": [
+    0.45
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.3
+  },
+  "sym_heart": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "win_mid",
+    "semis": -3,
+    "vol": 0.9
+   },
+   "_gecici": true,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15
+  },
+  "sym_scarab": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "eye_swivel",
+    "semis": 3,
+    "vol": 0.9
+   },
+   "_gecici": true,
+   "p": 2,
+   "cap": 1,
+   "gap": 0.15
+  },
+  "sym_pearl": {
+   "role": "win",
+   "files": [
+    "sym_pearl",
+    "sym_pearl_2"
+   ],
+   "dur": [
+    0.62,
+    0.38
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.15,
+   "body": 0.25
+  },
+  "glass_smash": {
+   "role": "big",
+   "files": [
+    "glass_smash",
+    "glass_smash_2"
+   ],
+   "dur": [
+    0.625,
+    1.2
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    1.2,
+    0.5
+   ],
+   "body": 0.51
+  },
+  "alarm_wail": {
+   "role": "multiplier",
+   "files": [
+    "alarm_wail",
+    "alarm_wail_2"
+   ],
+   "dur": [
+    1.0,
+    1.0
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.2,
+   "body": 0.3,
+   "tonal": true
+  },
+  "respin_tick": {
+   "role": "reel",
+   "files": [
+    "respin_tick",
+    "respin_tick_2",
+    "respin_tick_3"
+   ],
+   "dur": [
+    0.2,
+    0.22,
+    0.265
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -16.0,
+   "cap": 1,
+   "gap": 0.08
+  },
+  "diamond_lock": {
+   "role": "land",
+   "files": [
+    "diamond_lock",
+    "diamond_lock_2",
+    "diamond_lock_3"
+   ],
+   "dur": [
+    0.2,
+    0.2,
+    0.2
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -15.0,
+   "cap": 4,
+   "gap": 0.05
+  },
+  "counter_reset": {
+   "role": "reel",
+   "files": [
+    "counter_reset",
+    "counter_reset_2",
+    "counter_reset_3"
+   ],
+   "dur": [
+    0.455,
+    0.225,
+    0.355
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -16.0,
+   "cap": 1,
+   "gap": 0.15
+  },
+  "collect_tick": {
+   "role": "win",
+   "files": [
+    "collect_tick",
+    "collect_tick_2",
+    "collect_tick_3"
+   ],
+   "dur": [
+    0.35,
+    0.22,
+    0.23
+   ],
+   "vol": 1,
+   "p": 2,
+   "db": -17,
+   "body": 0,
+   "series": {
+    "scale": [
+     0,
+     2,
+     4,
+     7,
+     9
+    ],
+    "max": 24,
+    "reset": 0.7
+   }
+  },
+  "crown_jewel": {
+   "role": "big",
+   "files": [
+    "crown_jewel",
+    "crown_jewel_2"
+   ],
+   "dur": [
+    1.05,
+    1.15
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    2,
+    0.5
+   ],
+   "body": 0.51
+  },
+  "bell_ring": {
+   "role": "multiplier",
+   "files": [
+    "bell_ring",
+    "bell_ring_2",
+    "bell_ring_3"
+   ],
+   "dur": [
+    0.705,
+    0.755,
+    0.695
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -13.0,
+   "cap": 1,
+   "gap": 0.12,
+   "body": 0.35,
+   "tonal": true
+  },
+  "lights_out": {
+   "role": "big",
+   "files": [
+    "lights_out"
+   ],
+   "dur": [
+    0.64
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    1.8,
+    0.4
+   ]
+  },
+  "blue_heart_open": {
+   "role": "big",
+   "files": [
+    "blue_heart_open"
+   ],
+   "dur": [
+    1.205
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    2,
+    0.5
+   ],
+   "body": 0.51
+  },
+  "retrigger": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "win_mid",
+    "semis": 3,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1
+  },
+  "floor_topup": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "count_end",
+    "semis": 2,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1
+  },
+  "bonus_enter": {
+   "role": "big",
+   "files": [],
+   "alias": {
+    "of": "crown_jewel",
+    "semis": -2,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2.5,
+    0.45
+   ]
+  },
+  "bonus_exit": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "count_end",
+    "semis": -2,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    2,
+    0.6
+   ]
+  },
+  "bonus_card": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "win_mid",
+    "semis": 0,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1,
+    0.7
+   ]
+  },
+  "total_card": {
+   "role": "win",
+   "files": [],
+   "alias": {
+    "of": "count_end",
+    "semis": 0,
+    "vol": 1.0
+   },
+   "_gecici": true,
+   "p": 3,
+   "cap": 1,
+   "duck": [
+    1.5,
+    0.6
+   ]
+  },
+  "bigwin_1": {
+   "role": "big",
+   "files": [
+    "bigwin_1"
+   ],
+   "dur": [
+    1.845
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    3,
+    0.45
+   ],
+   "body": 0.51
+  },
+  "bigwin_2": {
+   "role": "big",
+   "files": [
+    "bigwin_2"
+   ],
+   "dur": [
+    2.19
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    4,
+    0.4
+   ],
+   "body": 1.0
+  },
+  "bigwin_3": {
+   "role": "big",
+   "files": [
+    "bigwin_3"
+   ],
+   "dur": [
+    2.745
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    5,
+    0.35
+   ],
+   "body": 1.2
+  },
+  "bigwin_max": {
+   "role": "big",
+   "files": [
+    "bigwin_max"
+   ],
+   "dur": [
+    2.765
+   ],
+   "vol": 1,
+   "p": 3,
+   "db": -11.0,
+   "cap": 1,
+   "duck": [
+    5.5,
+    0.3
+   ],
+   "body": 1.4
+  }
+ },
+ "music": {
+  "base": {
+   "file": "music_base",
+   "loop": [
+    0.25,
+    12.25
+   ],
+   "dur": 12.0,
+   "gain": 1.0,
+   "bpm": 100,
+   "beats": 4
+  },
+  "bonus": {
+   "file": "music_bonus",
+   "loop": [
+    0.25,
+    19.77085
+   ],
+   "dur": 19.521,
+   "gain": 1.0,
+   "bpm": 138,
+   "beats": 4
+  },
+  "smash": {
+   "alias": "bonus"
+  }
+ },
+ "missing": {
+  "events": [
+   "chameleon_grumble",
+   "sym_heart",
+   "sym_scarab",
+   "retrigger",
+   "floor_topup",
+   "bonus_enter",
+   "bonus_exit",
+   "bonus_card",
+   "total_card"
+  ],
+  "takes": {
+   "reel_stop": "3/5",
+   "anticipation": "1/2",
+   "diamond_land": "3/4",
+   "tongue_out": "2/3",
+   "wild_transform": "2/3",
+   "win_big": "2/3",
+   "mult_x2": "1/3",
+   "count_end": "2/3",
+   "sym_letter": "2/4",
+   "sym_crown": "1/2",
+   "alarm_wail": "2/3",
+   "diamond_lock": "3/4",
+   "lights_out": "1/2",
+   "blue_heart_open": "1/2"
+  }
+ },
+ "_gecici": "Events marked _gecici are stand-ins (aliases of this game's own takes) until credits return; see tools/ses-gecici-alias.py"
+}

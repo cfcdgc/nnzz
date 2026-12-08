@@ -1,0 +1,689 @@
+{
+ "meta": {
+  "note": "Tarantula Overture (AW44) game sound pack. An abandoned opera house; the board is a giant spider web strung across the proscenium, the spider queen (an opera diva above the waist, a tarantula below) plucks a silk thread like a harp string and dew drops fall onto the web knots. AW room (long, dark, wet). UI sounds come from the AW kit (ui_*). No ambience bed (no hiss). Events without 't' are synthesised in code by ses/sentez.py (raw WAV into ham/); events with 't' come from ElevenLabs (ses/araclar/ses-uret.js, cap 2700 for the whole game).",
+  "pack": "tarantula-overture",
+  "brand": "aw",
+  "model": "eleven_text_to_sound_v2",
+  "pi": 0.6,
+  "formats": [
+   "webm",
+   "mp3"
+  ],
+  "suffix": {
+   "reel": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "land": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "win": "Clear and close, dry, no background music, no voice, no background noise.",
+   "multiplier": "Close microphone, clear, dry, no reverb, no music, no voice, no background noise.",
+   "big": "Clear and full, no spoken words, no background noise, ends cleanly.",
+   "voice": "Close microphone, clear, dry, no reverb, no music, no spoken words, no background noise.",
+   "loop": "Steady and even from start to end, no hiss, no wind, no noise, no spoken words."
+  },
+  "character": {
+   "reel": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "land": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   },
+   "win": {
+    "centroid": [
+     150,
+     4800
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75
+   },
+   "multiplier": {
+    "centroid": [
+     120,
+     5000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "big": {
+    "centroid": [
+     120,
+     4200
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.75
+   },
+   "voice": {
+    "centroid": [
+     200,
+     4800
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.6
+   }
+  },
+  "groups": {
+   "voice": {
+    "cap": 1,
+    "fade": 0.06
+   }
+  }
+ },
+ "events": {
+  "reel_start": {
+   "role": "reel",
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "synth": "silk thread drawn taut: rising bowed-string glide + small wooden tick"
+  },
+  "reel_stop": {
+   "role": "land",
+   "n": 5,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.03,
+   "tonal": true,
+   "synth": "silk string tension twang (Karplus-Strong, D) + soft woody landing; the scene passes semis per column"
+  },
+  "wild_land": {
+   "role": "land",
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "synth": "spider legs tapping chitin on wood + silk thrum"
+  },
+  "cocoon_land_1": {
+   "role": "land",
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.4,
+   "send": 0.3,
+   "character": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "synth": "one heartbeat in silk + sparse silk crackles + glass chime (D5); ElevenLabs heartbeats were 96-100 % under 150 Hz (rejected)"
+  },
+  "cocoon_land_2": {
+   "role": "land",
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.55,
+   "send": 0.34,
+   "character": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "synth": "lub-dub in silk + crackles + chime (F5); ElevenLabs heartbeats were 96-100 % under 150 Hz (rejected)"
+  },
+  "cocoon_land_3": {
+   "role": "land",
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.75,
+   "send": 0.4,
+   "character": {
+    "centroid": [
+     100,
+     3600
+    ],
+    "maxHigh": 0.25,
+    "maxSub": 0.8,
+    "maxTone": 0.9
+   },
+   "synth": "three racing beats + crackles + chime cascade (A5); ElevenLabs heartbeats were 96-100 % under 150 Hz (rejected)"
+  },
+  "anticipation": {
+   "role": "reel",
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "synth": "string tremolo loop, D minor with a minor-second rub, integer-cycle seamless, no noise",
+   "hp": 0
+  },
+  "pluck": {
+   "role": "multiplier",
+   "s": 1.2,
+   "n": 4,
+   "p": 1,
+   "cap": 1,
+   "body": 0.35,
+   "send": 0.36,
+   "tonal": true,
+   "t": [
+    "A single harp string plucked firmly with a finger, a bright clear twang in the middle register that wobbles and shivers like a vibrating spider web thread, close.",
+    "A concert harp string snapped hard, one ringing twang with a fast trembling wobble, as if a giant web shakes, bright and clear, close.",
+    "A taut silk cord plucked like a guitar string, a clear twanging note with a quivering vibrato and a light buzz, middle register, close.",
+    "A tight rope-like string plucked like a concert harp, one bold clear note that quivers and buzzes as it rings out, close."
+   ]
+  },
+  "drop_land": {
+   "role": "land",
+   "n": 4,
+   "p": 1,
+   "cap": 3,
+   "gap": 0.06,
+   "synth": "glass dew drop: plink with inharmonic partials + droplet bloop"
+  },
+  "path_glow": {
+   "role": "land",
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.05,
+   "db": -17,
+   "tonal": true,
+   "series": {
+    "step": 2,
+    "max": 12,
+    "reset": 1.2
+   },
+   "synth": "silk shimmer: celesta partials with a tremolo sheen, the scene steps the pitch along the path"
+  },
+  "drop_join": {
+   "role": "multiplier",
+   "n": 3,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.06,
+   "body": 0.3,
+   "synth": "two glass tings a fifth apart + a low plucked thrum"
+  },
+  "win_small": {
+   "role": "win",
+   "n": 3,
+   "p": 1,
+   "cap": 1,
+   "body": 0.3,
+   "synth": "harp arpeggio (3-4 notes, D minor) + celesta"
+  },
+  "win_mid": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.5,
+   "synth": "harp run + pizzicato + chord"
+  },
+  "win_big": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.8,
+   "synth": "two-octave harp run, chord with organ-like swell and bells"
+  },
+  "sym_low": {
+   "role": "win",
+   "n": 4,
+   "p": 1,
+   "cap": 2,
+   "gap": 0.04,
+   "body": 0.2,
+   "synth": "jewelled harp pluck, a different chord per take"
+  },
+  "sym_glasses": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "lorgnette snapping open: brass click + lens glint"
+  },
+  "sym_rose": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "romantic violin pizzicato pair + falling sparkle"
+  },
+  "sym_vial": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "glass vial cork pop + rising poison bubbles"
+  },
+  "sym_mask": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "harpsichord mordent flourish (masquerade)"
+  },
+  "sym_chandelier": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.3,
+   "synth": "crystal prisms tinkling + one bell"
+  },
+  "sym_wild": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "low web-thread thrum with wobble + spider taps"
+  },
+  "sym_cocoon": {
+   "role": "land",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "single lub-dub heartbeat with a silk tick"
+  },
+  "queen_inhale": {
+   "role": "voice",
+   "s": 1.0,
+   "n": 2,
+   "p": 2,
+   "group": "voice",
+   "need": 2,
+   "t": [
+    "An opera soprano taking one deep dramatic breath in before singing, a sharp theatrical gasp, female voice, close.",
+    "A diva drawing a quick deep breath through the mouth, a theatrical intake of air before a high note, female voice, close."
+   ],
+   "character": {
+    "centroid": [
+     200,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.6
+   }
+  },
+  "diva_high_note": {
+   "role": "voice",
+   "s": 2.5,
+   "n": 3,
+   "p": 3,
+   "group": "voice",
+   "tonal": true,
+   "send": 0.4,
+   "duck": [
+    2.5,
+    0.6
+   ],
+   "t": [
+    "An operatic soprano singing one long high note on 'ah' with strong vibrato, powerful and clear, a single held note, no words.",
+    "A dramatic opera diva hitting a single piercing high note, wordless 'aaah', rising slightly and held with rich vibrato.",
+    "A female opera singer belting a soaring high C on an open vowel, one sustained note with vibrato, then a quick release."
+   ]
+  },
+  "queen_laugh": {
+   "role": "voice",
+   "s": 1.5,
+   "n": 3,
+   "p": 2,
+   "group": "voice",
+   "t": [
+    "A short wicked giggle of a theatrical opera diva, a high musical 'ha-ha-ha', playful and villainous, female voice, close.",
+    "A haughty theatrical female laugh, a quick descending trill of 'ha ha ha', amused and a little sinister, close.",
+    "A short delighted cackle of an elegant villainous lady, high and musical, three or four quick laughs, close."
+   ]
+  },
+  "queen_sigh": {
+   "role": "voice",
+   "s": 1.5,
+   "n": 2,
+   "p": 2,
+   "group": "voice",
+   "need": 2,
+   "t": [
+    "A long bored theatrical sigh of an elegant lady, a weary 'hmmm' exhale, female voice, close.",
+    "A dramatic disappointed sigh of an opera diva, a melodic falling 'ahhh' breath out, female voice, close."
+   ]
+  },
+  "cocoon_burst": {
+   "role": "big",
+   "s": 1.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    1.5,
+    0.6
+   ],
+   "t": [
+    "A thick silk sack torn open with both hands, a coarse ripping of heavy canvas, a soft papery burst and a few glass tinkles, close and full.",
+    "Thick silk webbing ripped apart in one strong tear, a padded burst and a cascade of tinkling glass sparkles."
+   ],
+   "character": {
+    "centroid": [
+     120,
+     6000
+    ],
+    "maxHigh": 0.35,
+    "maxSub": 0.75
+   },
+   "peaky": true
+  },
+  "curtain_swish": {
+   "role": "reel",
+   "s": 1.2,
+   "n": 3,
+   "p": 3,
+   "cap": 1,
+   "t": [
+    "A heavy velvet theatre curtain swept closed in one quick motion, a thick fabric swoosh ending with a soft thud of the curtain rings.",
+    "Heavy stage curtains drawn fast along a brass rail, a full velvet whoosh and the clack of wooden curtain rings.",
+    "A heavy wool theatre curtain dragged quickly along a wooden rail, a thick cloth sweep and the knocking of wooden curtain rings."
+   ],
+   "character": {
+    "centroid": [
+     100,
+     5000
+    ],
+    "maxHigh": 0.3,
+    "maxSub": 0.75,
+    "maxTone": 0.9
+   }
+  },
+  "playbill_drop": {
+   "role": "land",
+   "s": 1.2,
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "need": 2,
+   "t": [
+    "A large canvas theatre banner unrolled and dropped on ropes, a heavy cloth flap, ropes creaking and a wooden batten knock.",
+    "A painted stage backdrop lowered fast on hemp ropes, a pulley squeak, a canvas flutter and a firm wooden knock as it stops."
+   ]
+  },
+  "fs_end_applause": {
+   "role": "big",
+   "s": 3.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.5
+   ],
+   "t": [
+    "A full opera house audience giving a standing ovation, warm enthusiastic applause with a few cheers, starting strong and fading at the end.",
+    "Thunderous theatre applause from a large crowd, clapping and joyful cheering, a big burst then slowly dying away."
+   ]
+  },
+  "encore": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.0,
+    0.6
+   ],
+   "t": [
+    "An opera audience clapping in rhythm and cheering, demanding an encore, excited, a short burst.",
+    "A theatre crowd erupting in cheers and rhythmic clapping calling for more, a short excited burst."
+   ]
+  },
+  "collect_fly": {
+   "role": "reel",
+   "n": 3,
+   "p": 2,
+   "cap": 3,
+   "gap": 0.05,
+   "synth": "glass glide upward with shimmer (no noise)"
+  },
+  "queen_tick": {
+   "role": "multiplier",
+   "n": 4,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.05,
+   "body": 0.25,
+   "tonal": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10,
+     12
+    ],
+    "max": 16,
+    "reset": 1.0
+   },
+   "synth": "crystal tick + low pizzicato note"
+  },
+  "grow": {
+   "role": "multiplier",
+   "n": 3,
+   "p": 2,
+   "cap": 2,
+   "gap": 0.08,
+   "body": 0.3,
+   "synth": "glass bubble swelling upward with vibrato"
+  },
+  "retrigger": {
+   "role": "win",
+   "n": 2,
+   "p": 3,
+   "cap": 1,
+   "body": 0.6,
+   "need": 2,
+   "synth": "harp glissando up two octaves + bell chord"
+  },
+  "fs_spin": {
+   "role": "reel",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "synth": "silk thread drawn, brighter than reel_start, with a harp tick"
+  },
+  "count_tick": {
+   "role": "win",
+   "n": 3,
+   "p": 1,
+   "cap": 4,
+   "gap": 0.04,
+   "body": 0,
+   "db": -18,
+   "peaky": true,
+   "series": {
+    "scale": [
+     0,
+     2,
+     3,
+     5,
+     7,
+     8,
+     10
+    ],
+    "max": 20,
+    "reset": 0.5
+   },
+   "synth": "celesta tick"
+  },
+  "count_loop": {
+   "role": "win",
+   "n": 1,
+   "p": 2,
+   "cap": 1,
+   "db": -17,
+   "loop": true,
+   "body": 0,
+   "synth": "celesta + harp arpeggio rolling 16ths, integer-cycle seamless",
+   "hp": 0
+  },
+  "count_end": {
+   "role": "win",
+   "n": 3,
+   "p": 2,
+   "cap": 1,
+   "body": 0.7,
+   "send": 0.36,
+   "synth": "harp + string + bell chord stab"
+  },
+  "bigwin_big": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "A short grand opera fanfare: a full orchestra chord with brass, timpani roll and a cymbal crash, a harp glissando on top, triumphant, minor key turning major.",
+    "A dramatic gothic orchestral hit: pipe organ and brass blast a big chord over a timpani roll, harp runs upward, triumphant ending."
+   ]
+  },
+  "bigwin_mega": {
+   "role": "big",
+   "s": 3.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.5,
+    0.5
+   ],
+   "t": [
+    "A bigger grand opera fanfare: rising brass and strings in two steps, timpani and crash cymbals, a pipe organ chord and sparkling harp, very triumphant.",
+    "A grand theatrical orchestra swell: brass fanfare climbing, pounding timpani, organ and a shower of glockenspiel, ending on a huge major chord."
+   ]
+  },
+  "bigwin_epic": {
+   "role": "big",
+   "s": 3.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    4.0,
+    0.45
+   ],
+   "t": [
+    "An epic opera finale fanfare: full symphony orchestra and pipe organ, thundering timpani, crash cymbals, soaring brass and harp glissandi, colossal triumphant last chord.",
+    "A colossal orchestral climax for an opera house: brass and organ blast, rolling timpani, bells ringing and strings soaring, a giant victorious final chord."
+   ]
+  },
+  "max_win": {
+   "role": "big",
+   "s": 4.0,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    4.5,
+    0.4
+   ],
+   "t": "The ultimate grand opera finale: full orchestra, pipe organ and church bells, timpani thunder, crash cymbals, soaring brass and strings in one huge triumphant cadence, ending on a held major chord."
+  },
+  "bonus_trigger": {
+   "role": "big",
+   "s": 2.0,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    2.5,
+    0.5
+   ],
+   "t": [
+    "A dramatic gothic organ and string stab, a deep pipe organ chord with a harp glissando and a shimmer of glass, mysterious and exciting.",
+    "A sudden theatrical orchestra hit: low strings and pipe organ chord, a timpani hit and tinkling crystal, suspenseful and grand."
+   ]
+  },
+  "bonus_intro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 2,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.5
+   ],
+   "t": [
+    "An opera overture opening: a short rising brass and string fanfare, timpani roll and harp glissando into a grand chord, the curtain rises.",
+    "A theatre orchestra announcing the show: rising strings, a bold brass call, timpani and a sparkling harp sweep into a bright chord."
+   ]
+  },
+  "bonus_outro": {
+   "role": "big",
+   "s": 2.5,
+   "n": 1,
+   "p": 3,
+   "duck": [
+    3.0,
+    0.55
+   ],
+   "t": "A short closing cadence of an opera orchestra: strings and pipe organ resolve on a warm final chord, harp arpeggio and a soft timpani roll, satisfied ending."
+  },
+  "bonus_card": {
+   "role": "win",
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.6,
+   "synth": "harp glissando down + held chord with bell"
+  },
+  "total_card": {
+   "role": "win",
+   "n": 2,
+   "p": 3,
+   "need": 2,
+   "body": 0.7,
+   "synth": "chord swell + bells + harp roll"
+  },
+  "mystery_card": {
+   "role": "win",
+   "n": 1,
+   "p": 3,
+   "need": 1,
+   "body": 0.6,
+   "synth": "mysterious harp + low string tremolo swell"
+  }
+ },
+ "music": {
+  "base": {
+   "t": "Instrumental gothic opera overture at 96 BPM in 4/4, D minor: a pipe organ holding dark sustained chords in an empty grand opera house, a driving staccato string ostinato of violas and cellos in steady eighth notes, pizzicato double bass on every downbeat, a harp arpeggio answering every two bars and a faint celesta. Mysterious, elegant and a little playful, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 34000,
+   "bpm": 96,
+   "beats": 4,
+   "maxLoop": 32
+  },
+  "bonus": {
+   "t": "Dramatic opera aria at 108 BPM in 4/4, D minor: a soprano diva sings a soaring wordless melody on an open 'ah' vowel (vocalise only, no lyrics, no words), over tremolo strings, a pipe organ, harp runs and pounding timpani on every downbeat. Thrilling and grand, steady level from the first bar to the last, no intro, no outro, no fade.",
+   "ms": 28000,
+   "bpm": 108,
+   "beats": 4,
+   "maxLoop": 26,
+   "instrumental": false
+  },
+  "hidden": {
+   "t": "Instrumental grand opera finale at 120 BPM in 4/4, D major: a full symphony orchestra at full power, brass fanfares, sweeping strings, pipe organ, timpani and crash cymbals, harp glissandi and bells. Opening night in a glittering opera house, triumphant and spectacular, steady level from the first bar to the last, no intro, no outro, no fade, no vocals.",
+   "ms": 22000,
+   "bpm": 120,
+   "beats": 4,
+   "maxLoop": 20,
+   "minLoop": 14
+  }
+ }
+}
